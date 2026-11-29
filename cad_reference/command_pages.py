@@ -1,5 +1,6 @@
 """Generate command pages from exact registry records and optional typed evidence."""
 from collections import defaultdict
+from .history import history_html
 from html import escape
 import json
 
@@ -8,7 +9,7 @@ def formatted(value):
     return escape(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True))
 
 
-def detail(base, backend, version, record, versions, target, page):
+def detail(base, backend, version, record, versions, target, page, history=None):
     key = record["id"]
     label = str(record.get("label", key))
     body = [
@@ -41,6 +42,8 @@ def detail(base, backend, version, record, versions, target, page):
                     body.append(f"<pre>{formatted(contract[field])}</pre>")
     else:
         body.append("<p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p>")
+    if history:
+        body.append(history_html(history, version, key))
     body.append("<h2>Other versions</h2><ul>")
     for item in versions:
         other = item["version"]
