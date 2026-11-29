@@ -66,6 +66,10 @@
     wrapper.append(table);
   }
 
+  if (root.dataset.kind === 'overview') {
+    for (const table of body.querySelectorAll('table')) wrapTable(table, 'release-table');
+  }
+
   if (root.dataset.kind === 'catalog') {
     const solid = root.dataset.backend === 'solidcraft';
     const headings = [...body.children].filter(e => e.tagName === (solid ? 'H3' : 'H2'));
@@ -162,7 +166,8 @@
   if (root.dataset.kind === 'changes') {
     for (const heading of [...body.children].filter(e => e.tagName === 'H3')) {
       const group = disclosure(heading, 'api-disclosure change-group');
-      group.open = heading.textContent.includes(': changed');
+      // Keep nonempty command lists directly visible; users can collapse them.
+      group.open = !heading.textContent.endsWith('(0)');
       for (const table of group.querySelectorAll('table')) wrapTable(table, 'change-table');
     }
   }
