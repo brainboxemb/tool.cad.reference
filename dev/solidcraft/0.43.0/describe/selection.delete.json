@@ -1,0 +1,541 @@
+[
+  {
+    "id": "selection.delete",
+    "input": {
+      "$defs": {
+        "IdList": {
+          "description": "Ids (numbers) or names. Anything else is ignored.",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "minimum": 0,
+                "type": "integer"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "JointList": {
+          "description": "Joint ids (numbers) or names.",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "minimum": 0,
+                "type": "integer"
+              }
+            ]
+          },
+          "maxItems": 10000,
+          "type": "array"
+        },
+        "SelectionItems": {
+          "description": "Selection items: objects with a `type` and the keys that type needs.",
+          "items": {
+            "anyOf": [
+              {
+                "properties": {
+                  "path": {
+                    "items": {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  },
+                  "type": {
+                    "enum": [
+                      "occurrence"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "path"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "body"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "name"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "body": {
+                    "type": "string"
+                  },
+                  "index": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "point": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "type": {
+                    "enum": [
+                      "edge"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "body",
+                  "index",
+                  "point"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "body": {
+                    "type": "string"
+                  },
+                  "index": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "point": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "type": {
+                    "enum": [
+                      "face"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "body",
+                  "index",
+                  "point"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "id": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "type": {
+                    "enum": [
+                      "feature"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "sketch": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "type": {
+                    "enum": [
+                      "sketch_curve"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "sketch_point"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "sketch_midpoint"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "sketch": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "type": {
+                    "enum": [
+                      "external_sketch_curve"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "sketch",
+                  "id"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "sketch": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "type": {
+                    "enum": [
+                      "external_sketch_point"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "sketch",
+                  "id"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "sketch_constraint"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "index": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "sketch": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "type": {
+                    "enum": [
+                      "profile"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "sketch",
+                  "index"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "plane"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "name"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "construction_point"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "name"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "axis"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "name"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "body": {
+                    "type": "string"
+                  },
+                  "point": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "type": {
+                    "enum": [
+                      "vertex"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "body",
+                  "point"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Delete what is selected, in one undo step: sketch entities (while sketching), timeline features\nand sketches (with the features that depend on them), construction planes and axes, bodies (a\nRemove feature from here on in the timeline), occurrences and components, canvases, point\nclouds and joints. `dry_run` reports what would go and what would fail without changing\nanything. Give something to delete in `items` or one of the lists; otherwise the call is\nrefused.",
+      "properties": {
+        "canvases": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IdList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Canvases and decals to delete, by id or name. Only the first 10000 are read."
+        },
+        "components": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IdList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Components to delete, by id or name (not the design itself). Only the first 10000 are\nread."
+        },
+        "dry_run": {
+          "default": null,
+          "description": "Only report what would be deleted and what would fail, and change nothing. Default:\nfalse.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "items": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SelectionItems"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What to delete, as selection items: `{\"type\": \"feature\", \"id\": 3}`, `{\"type\": \"body\",\n\"name\": \"Body1\"}`, `{\"type\": \"sketch_curve\", \"id\": \"c1\"}` and so on. At most 10000. Items\nthat can't be deleted (an origin plane, an edge or vertex, a profile outside the sketch\nbeing edited) are named in `skipped`."
+        },
+        "joints": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JointList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Joints to delete, by id or name (at most 10000)."
+        },
+        "occurrences": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IdList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Occurrences to delete, by id or name. One goes alone while its component has others; the\nlast one takes the component. Only the first 10000 are read."
+        },
+        "point_clouds": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IdList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Point clouds to delete, by id or name. Only the first 10000 are read."
+        }
+      },
+      "title": "SelectionDeleteParams",
+      "type": "object"
+    },
+    "label": "Delete",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `selection.delete` returns. With `dry_run` it says what would happen.",
+      "properties": {
+        "bodies": {
+          "description": "The bodies still there that got a Remove feature, by name.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "deleted": {
+          "description": "The names of the timeline features that went (or would go), the selected ones and those\nthat depended on them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "deleted_joints": {
+          "description": "The ids of the joints that went (or would go): the ones asked for, and those on an\noccurrence deleted.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "skipped": {
+          "description": "Why some items were not deleted (an origin plane, an edge or vertex, \u2026), each reason once.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "would_fail": {
+          "description": "The names of the features that would fail (or now fail) to rebuild without what went,\nalso those after a rolled-back marker.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "deleted",
+        "deleted_joints",
+        "bodies",
+        "would_fail",
+        "skipped"
+      ],
+      "title": "SelectionDeleteResult",
+      "type": "object"
+    },
+    "params": "items?: [selection items]; components?, occurrences?, canvases?, point_clouds?, joints?: [ids or names]; dry_run?: bool \u2192 deleted, deleted_joints, would_fail, skipped (one undo step)"
+  }
+]

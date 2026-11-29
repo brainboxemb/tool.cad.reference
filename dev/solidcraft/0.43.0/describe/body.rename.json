@@ -1,0 +1,115 @@
+[
+  {
+    "id": "body.rename",
+    "input": {
+      "$defs": {
+        "BodyName": {
+          "description": "A body's name. A placed copy's name (`KB (K:2)`) means the body it shows.",
+          "type": "string"
+        },
+        "BodyNames": {
+          "description": "Body names, as `body` takes one. The first body gets `name`, the next ones `name (2)`, `name (3)` and so on; a numbered name another body already has is skipped.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 1000,
+          "minItems": 1,
+          "type": "array"
+        },
+        "NewName": {
+          "description": "Text of 1 to 128 bytes once surrounding spaces are cut.",
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "body"
+          ]
+        },
+        {
+          "required": [
+            "bodies"
+          ]
+        }
+      ],
+      "description": "Rename a body, or several bodies with one name (numbered after the first); the features that\nuse them follow. A placed copy's name means the body it shows. One undo step.",
+      "properties": {
+        "bodies": {
+          "$ref": "#/$defs/BodyNames",
+          "description": "Several bodies renamed together, in place of `body` (#12341)."
+        },
+        "body": {
+          "$ref": "#/$defs/BodyName"
+        },
+        "name": {
+          "$ref": "#/$defs/NewName",
+          "description": "The new name, 1 to 128 characters once surrounding spaces are cut; no other body may have it."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "BodyRenameParams",
+      "type": "object"
+    },
+    "label": "Rename Body",
+    "output": {
+      "$defs": {
+        "RenamedBody": {
+          "description": "One body `body.rename` renamed with `bodies`.",
+          "properties": {
+            "body": {
+              "description": "Its name before.",
+              "type": "string"
+            },
+            "name": {
+              "description": "Its name now.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "body",
+            "name"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `body.rename` returns.",
+      "properties": {
+        "body": {
+          "description": "The body's name before (the body a placed copy's name shows); with `bodies`, the first one's.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Its name now, without surrounding spaces.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "renamed": {
+          "description": "With `bodies`: each body's name before and after, in the order given.",
+          "items": {
+            "$ref": "#/$defs/RenamedBody"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "body",
+        "name"
+      ],
+      "title": "BodyRenamed",
+      "type": "object"
+    },
+    "params": "body: its name, or bodies: several body names (each in turn gets the first of name, name (2), name (3)\u2026 that no other body has), name: the new name (features that use the bodies follow)"
+  }
+]

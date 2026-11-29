@@ -1,0 +1,145 @@
+[
+  {
+    "id": "sketch.finish",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "restore_marker": {
+          "description": "Restore the temporary editor marker (default true). False transfers it directly to\nanother editor without rebuilding the intermediate timeline.",
+          "type": "boolean"
+        }
+      },
+      "title": "ExitParams",
+      "type": "object"
+    },
+    "label": "Finish Sketch",
+    "output": {
+      "$defs": {
+        "FinishResult": {
+          "properties": {
+            "param_warnings": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "profiles": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "sketch": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "sketch",
+            "profiles"
+          ],
+          "type": "object"
+        },
+        "Point": {
+          "properties": {
+            "at": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "fixed": {
+              "type": "boolean"
+            },
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "at",
+            "fixed"
+          ],
+          "type": "object"
+        },
+        "Reading": {
+          "properties": {
+            "constraints": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "curves": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "dof": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "drawing": {
+              "type": "string"
+            },
+            "editing": {
+              "type": "boolean"
+            },
+            "name": {
+              "type": "string"
+            },
+            "points": {
+              "items": {
+                "$ref": "#/$defs/Point"
+              },
+              "type": "array"
+            },
+            "sheet": {
+              "type": "string"
+            },
+            "sketch": {
+              "type": "string"
+            },
+            "solved": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "drawing",
+            "sheet",
+            "sketch",
+            "name",
+            "editing",
+            "solved",
+            "dof",
+            "points",
+            "curves",
+            "constraints"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FinishResult"
+        },
+        {
+          "$ref": "#/$defs/Reading"
+        }
+      ],
+      "description": "Finish keeps the model reply and reports the drawing-owned receiver as a sheet reading.",
+      "title": "FinishResult"
+    },
+    "params": "restore_marker?: bool (default true); false transfers the temporary marker directly to another editor without rebuilding the intervening timeline"
+  }
+]

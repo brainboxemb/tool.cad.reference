@@ -1,0 +1,72 @@
+[
+  {
+    "id": "contact.create",
+    "input": {
+      "$defs": {
+        "OccurrenceKeys": {
+          "description": "Two or more occurrences, each by id (a number) or name; not the root.",
+          "items": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "maxItems": 10000,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Make a contact set: occurrences whose bodies may touch but not pass through each other while\njoints move. Contact sets are turned on. One undo step.",
+      "properties": {
+        "name": {
+          "default": null,
+          "description": "The set's name. Default: \"Contact Set\" and the first number no set's name has.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "occurrences": {
+          "$ref": "#/$defs/OccurrenceKeys"
+        }
+      },
+      "required": [
+        "occurrences"
+      ],
+      "title": "ContactCreateParams",
+      "type": "object"
+    },
+    "label": "New Contact Set",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `contact.create` returns.",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "set": {
+          "description": "The new set's id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "set",
+        "name"
+      ],
+      "title": "ContactSetCreated",
+      "type": "object"
+    },
+    "params": "occurrences: [ids or names] (two or more); name?"
+  }
+]

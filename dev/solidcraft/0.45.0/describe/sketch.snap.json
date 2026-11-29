@@ -1,0 +1,253 @@
+[
+  {
+    "id": "sketch.snap",
+    "input": {
+      "$defs": {
+        "Point2": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "What a click at a point in the sketch being edited would snap to or infer, best first: a\npoint, a line's midpoint, a point on a curve, and horizontal or vertical alignment with the\nprevious click. Changes nothing.",
+      "properties": {
+        "at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The click, [x, y] in the sketch's coordinates, in mm."
+        },
+        "from": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The previous click, [x, y]: horizontal and vertical alignment with it is offered. Default:\nnone."
+        },
+        "radius": {
+          "default": null,
+          "description": "The snap distance in mm (a number of 0 or less, or of 1e9 or more, is read as the\ndefault). Default: 1.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "at"
+      ],
+      "title": "SnapParams",
+      "type": "object"
+    },
+    "label": "Snap Inference",
+    "output": {
+      "$defs": {
+        "Snap": {
+          "description": "One thing a click would snap to or infer.",
+          "oneOf": [
+            {
+              "description": "An existing point (an end point, a centre, the origin): the click is made coincident.",
+              "properties": {
+                "at": {
+                  "description": "Where it is, [x, y].",
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "point": {
+                  "description": "The point's id.",
+                  "type": "string"
+                },
+                "type": {
+                  "const": "coincident",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "point",
+                "at"
+              ],
+              "type": "object"
+            },
+            {
+              "description": "The middle of a line.",
+              "properties": {
+                "at": {
+                  "description": "The middle, [x, y].",
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "curve": {
+                  "description": "The line's id.",
+                  "type": "string"
+                },
+                "type": {
+                  "const": "midpoint",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "curve",
+                "at"
+              ],
+              "type": "object"
+            },
+            {
+              "description": "The nearest place on a curve.",
+              "properties": {
+                "at": {
+                  "description": "That place, [x, y].",
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "curve": {
+                  "description": "The curve's id.",
+                  "type": "string"
+                },
+                "type": {
+                  "const": "on_curve",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "curve",
+                "at"
+              ],
+              "type": "object"
+            },
+            {
+              "description": "Level with the previous click (`from`).",
+              "properties": {
+                "at": {
+                  "description": "The click moved to that level, [x, y].",
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "type": {
+                  "const": "horizontal",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "at"
+              ],
+              "type": "object"
+            },
+            {
+              "description": "Straight above or below the previous click (`from`).",
+              "properties": {
+                "at": {
+                  "description": "The click moved to that line, [x, y].",
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "type": {
+                  "const": "vertical",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "at"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.snap` returns.",
+      "properties": {
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "snaps": {
+          "description": "At most eight, best first: the first is what a click would use.",
+          "items": {
+            "$ref": "#/$defs/Snap"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "snaps"
+      ],
+      "title": "SnapResult",
+      "type": "object"
+    },
+    "params": "at: [x,y], from?: [x,y] (previous click), radius?: mm (snap distance, default 1): what a click there would snap to and infer"
+  }
+]

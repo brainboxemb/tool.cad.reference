@@ -1,0 +1,128 @@
+[
+  {
+    "id": "joint.solve",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Re-place the occurrences from the joints, and report conflicts, errors and degrees of freedom.",
+      "properties": {
+        "quiet": {
+          "default": null,
+          "description": "Leave out `dof` and `fixed` in the reply. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "title": "SolveJointsParams",
+      "type": "object"
+    },
+    "label": "Solve Joints",
+    "output": {
+      "$defs": {
+        "JointProblem": {
+          "description": "A joint the solve reports: its id, name and why.",
+          "properties": {
+            "joint": {
+              "description": "The joint, by id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "description": "The joint's name.",
+              "type": "string"
+            },
+            "why": {
+              "description": "Why it conflicts or could not be applied.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "joint",
+            "name",
+            "why"
+          ],
+          "type": "object"
+        },
+        "OccurrenceDof": {
+          "description": "The degrees of freedom one occurrence keeps (6 free, 0 fixed).",
+          "properties": {
+            "dof": {
+              "description": "Its remaining degrees of freedom.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "occurrence": {
+              "description": "The occurrence, by id (0 is the root).",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "occurrence",
+            "dof"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `joint.limits` and `joint.solve` return: the solve.",
+      "properties": {
+        "conflicts": {
+          "description": "The joints that disagree with the placement found through others.",
+          "items": {
+            "$ref": "#/$defs/JointProblem"
+          },
+          "type": "array"
+        },
+        "dof": {
+          "description": "Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with `quiet`.",
+          "items": {
+            "$ref": "#/$defs/OccurrenceDof"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "errors": {
+          "description": "The joints that could not be applied (a lost origin, an expression that no longer works).",
+          "items": {
+            "$ref": "#/$defs/JointProblem"
+          },
+          "type": "array"
+        },
+        "fixed": {
+          "description": "The occurrences fixed in place (grounded, or the root), by id. Left out with `quiet`.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "conflicts",
+        "errors"
+      ],
+      "title": "SolveResult",
+      "type": "object"
+    },
+    "params": "re-place the occurrences from the joints \u2192 conflicts, errors, dof"
+  }
+]

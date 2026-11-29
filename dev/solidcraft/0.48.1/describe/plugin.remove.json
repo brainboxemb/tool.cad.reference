@@ -1,0 +1,48 @@
+[
+  {
+    "id": "plugin.remove",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "RemoveParams",
+      "type": "object"
+    },
+    "label": "Remove Plugin",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "removed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "removed"
+      ],
+      "title": "RemoveResult",
+      "type": "object"
+    },
+    "params": "id: installed plugin id; removes its folder and stored grants without executing code"
+  }
+]

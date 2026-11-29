@@ -1,0 +1,83 @@
+[
+  {
+    "id": "component.edit_in_place",
+    "input": {
+      "$defs": {
+        "IdOrName": {
+          "description": "A feature's id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Edit a linked component's design in place. In the app window: open the design it links in a\ntab of its own, with the rest of the assembly drawn faded around it as the placement `path`\nputs it; `component.finish_edit` goes back. It fails when the component is not linked, the\nassembly has no file yet, something is open or running in it, or the linked file is missing,\non a network location not allowed yet or open in another SolidCraft. Asked while the\nassembly's agent is in its turn, the part opens once the turn ends (`queued`). Outside the\nwindow it only checks the component and the placement.",
+      "properties": {
+        "component": {
+          "$ref": "#/$defs/IdOrName",
+          "description": "The linked component, by id or name."
+        },
+        "path": {
+          "default": null,
+          "description": "The placement to edit it at, as occurrence ids from the top of the assembly down\n(`component.list`). Default: the component's first placement.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "component"
+      ],
+      "title": "EditInPlaceParams",
+      "type": "object"
+    },
+    "label": "Edit in Place",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `component.edit_in_place` returns.",
+      "properties": {
+        "component": {
+          "description": "The component, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "path": {
+          "description": "The placement it is edited at.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "queued": {
+          "description": "In the app window, asked while the design's agent is in its turn: the part opens once the\nturn ends (Stop cancels it).",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "component",
+        "path"
+      ],
+      "title": "EditInPlaceResult",
+      "type": "object"
+    },
+    "params": "component: id or name of a linked component; path?: its placement (occurrence ids, default its first) \u2192 in the app window: open the design it links in a tab of its own with the assembly drawn around it (component.finish_edit goes back); fails when it is not linked, the assembly has no file yet, something is open or running in it, or the file is missing, on a network location not allowed yet or open in another SolidCraft; asked during the agent's turn it opens once the turn ends (queued: true); elsewhere it only checks"
+  }
+]
