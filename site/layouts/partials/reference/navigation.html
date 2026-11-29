@@ -8,6 +8,7 @@
     <summary>API navigation · {{ $version }}</summary>
     <nav>
       <a class="reference-nav-heading" href="{{ relURL (printf "%s/" $backend) }}">{{ if eq $backend "solidcraft" }}SolidCraft{{ else }}Mitcad{{ end }}</a>
+      <a class="reference-category" href="{{ relURL (printf "%s/" $backend) }}">Version overview</a>
       <p class="reference-nav-label">Version</p>
       <div class="reference-release-links">
       {{ range $entry.versions }}
@@ -15,15 +16,15 @@
       {{ end }}
       </div>
       {{ $catalog := relURL (printf "%s/%s/" $backend $version) }}
+      {{ with $.GetPage (printf "/%s/%s/changes" $backend $version) }}
+        <a class="reference-category" href="{{ .RelPermalink }}">Version changes</a>
+      {{ end }}
       <p class="reference-nav-label">{{ if eq $backend "solidcraft" }}Namespaces{{ else }}Categories{{ end }}</p>
       <a class="reference-category" href="{{ $catalog }}">All entries</a>
       {{ range index $entry.categories $version }}
         {{ $href := printf "%s#category-%s" $catalog .name }}
         {{ if eq $backend "solidcraft" }}{{ $href = printf "%s?namespace=%s#commands" $catalog (.name | urlquery) }}{{ end }}
         <a class="reference-category" href="{{ $href }}"{{ if eq .name $category }} aria-current="true"{{ end }}><span>{{ .name }}</span><small>{{ .count }}</small></a>
-      {{ end }}
-      {{ with $.GetPage (printf "/%s/%s/changes" $backend $version) }}
-        <a class="reference-category" href="{{ .RelPermalink }}">Version changes</a>
       {{ end }}
     </nav>
   </details>
