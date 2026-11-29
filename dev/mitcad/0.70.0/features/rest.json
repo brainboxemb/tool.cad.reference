@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"rest\", \"body\": \"F10.b0\", \"face\": \"F10:top\", \"point\": [430, 30, 3],\n \"along\": [1, 0, 0], \"width\": 10, \"length\": 20, \"height\": 4,\n \"draft_angle\": \"2 deg\", \"thickness\": 1, \"rule\": \"F2\"}",
+    "feature": "rest",
+    "path": "Plastic part features > rest",
+    "permitted": true,
+    "section": "rest",
+    "text": "### rest\n\n```json\n{\"type\": \"rest\", \"body\": \"F10.b0\", \"face\": \"F10:top\", \"point\": [430, 30, 3],\n \"along\": [1, 0, 0], \"width\": 10, \"length\": 20, \"height\": 4,\n \"draft_angle\": \"2 deg\", \"thickness\": 1, \"rule\": \"F2\"}\n```\n\nA pad centred on the point: round (`width` the diameter) or, with\n`length`, a rectangle `length` along `along` (default the direction × X,\nas a boss's first rib) and `width` across; `height` high, narrowing\nby its draft (default the rule's, else none), solid or with `thickness` a\nwall (thinner than half its width). Faces: its walls `side(c1)` …\n`side(c4)` (round: `side(c1)`), its hollow's `side(c5)` … (`side(c2)`),\nits top `end(…)`. Refused: a draft that closes it (or its wall) before its\ntop. It can be patterned and mirrored.\n\nTests: `core/model-tests/parts/src/plastic_tests.rs` (mock kernel),\n`cli.plastic` (`tools/cli/tests/plastic.json`: analytic volumes, round\nrims, the rules' defaults and warnings, refusals), the `.solidcraft` test\ndesign `plastic` (`cli.import_solidcraft`) and `tools/ui-plastic-test.sh`.\n",
+    "truncated": false
+  }
+]

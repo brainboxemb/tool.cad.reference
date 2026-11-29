@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Renames a table; the expressions that use it follow. Its reference: model_reference {\"command\": \"rename_table\"}.",
+  "examples": [
+    {
+      "cmd": "rename_table",
+      "name": "Screws",
+      "new_name": "Bolts"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "rename_table"
+    },
+    "name": {
+      "description": "The table",
+      "type": "string"
+    },
+    "new_name": {
+      "description": "Its new name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "name",
+    "new_name"
+  ],
+  "title": "rename_table",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

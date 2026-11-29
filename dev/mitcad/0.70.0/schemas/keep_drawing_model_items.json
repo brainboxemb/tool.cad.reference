@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Keeps the model's annotations a view draws as the drawing's own annotations of that view, to be moved and edited without changing the model (the design's drawings only). One undo step. Its reference: model_reference {\"command\": \"keep_drawing_model_items\"}.",
+  "examples": [
+    {
+      "cmd": "keep_drawing_model_items",
+      "drawing": "D1",
+      "view": 1
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "keep_drawing_model_items"
+    },
+    "drawing": {
+      "description": "The drawing: its id (D1) or name",
+      "type": "string"
+    },
+    "names": {
+      "description": "The model's annotations by the names the drawing query lists; all of the view's when left out",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "view": {
+      "description": "The view by its id in the drawing (the drawing query lists them)",
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "view"
+  ],
+  "title": "keep_drawing_model_items",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Recomputes the design. Result: notices (when an older design's drawings were pinned to what they show); with all, changed (whether it made the undo step Recompute All). Its reference: model_reference {\"command\": \"recompute\"}.",
+  "examples": [
+    {
+      "cmd": "recompute"
+    },
+    {
+      "all": true,
+      "cmd": "recompute"
+    }
+  ],
+  "properties": {
+    "all": {
+      "description": "Every feature evaluated again from the start, without cached or stored results",
+      "type": "boolean"
+    },
+    "cmd": {
+      "const": "recompute"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "recompute",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

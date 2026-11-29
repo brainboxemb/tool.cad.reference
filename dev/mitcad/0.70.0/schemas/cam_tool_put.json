@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Puts a tool into a machine's tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {\"command\": \"cam_tool_put\"}.",
+  "examples": [
+    {
+      "cmd": "cam_tool_put",
+      "machine": "router",
+      "tool": {
+        "cutting": {
+          "feed": 1200,
+          "plunge_feed": 300,
+          "spindle_rpm": 18000
+        },
+        "diameter": 6,
+        "flutes": 2,
+        "name": "6 mm flat",
+        "number": 1,
+        "shape": {
+          "kind": "flat"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "cam_tool_put"
+    },
+    "machine": {
+      "description": "The machine's id",
+      "minLength": 1,
+      "type": "string"
+    },
+    "tool": {
+      "additionalProperties": false,
+      "description": "The tool; lengths and angles as values with units (model_reference {\"section\": \"CAM: setups, operations and machines\"})",
+      "properties": {
+        "cutting": {
+          "description": "Its default {spindle_rpm, feed, plunge_feed}, values (a feed is a length per minute)",
+          "type": "object"
+        },
+        "diameter": {
+          "description": "Its cutting diameter: a number in mm, mm/min, rpm or degrees (the design's units), or an expression with units (\"0.25 in\", \"thickness + 1\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "flute_length": {
+          "description": "Its flute length; three diameters when left out: a number in mm, mm/min, rpm or degrees (the design's units), or an expression with units (\"0.25 in\", \"thickness + 1\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "flutes": {
+          "description": "Its number of flutes",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "holder": {
+          "description": "Its holder",
+          "type": "string"
+        },
+        "length": {
+          "description": "Its stick-out; the flute length and 5 mm when left out: a number in mm, mm/min, rpm or degrees (the design's units), or an expression with units (\"0.25 in\", \"thickness + 1\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "name": {
+          "description": "Its name",
+          "type": "string"
+        },
+        "number": {
+          "description": "Its number",
+          "maximum": 999,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "shank_diameter": {
+          "description": "Its shank's diameter: a number in mm, mm/min, rpm or degrees (the design's units), or an expression with units (\"0.25 in\", \"thickness + 1\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "shape": {
+          "description": "{\"kind\": \"flat\"}, {\"kind\": \"ball\"}, {\"kind\": \"bull\", \"corner_radius\"}, {\"kind\": \"drill\", \"point_angle\"}, {\"kind\": \"chamfer\", \"angle\", \"tip_diameter\"} or {\"kind\": \"engraver\", \"angle\", \"tip_diameter\"}",
+          "properties": {
+            "kind": {
+              "enum": [
+                "flat",
+                "ball",
+                "bull",
+                "drill",
+                "chamfer",
+                "engraver"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "number",
+        "shape",
+        "diameter"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "cmd",
+    "machine",
+    "tool"
+  ],
+  "title": "cam_tool_put",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Adds a drawing to a component's Drawings folder with one sheet, or the sheets an export lays out (layout). Result: drawing, name, warnings. Its reference: model_reference {\"command\": \"add_drawing\"}.",
+  "examples": [
+    {
+      "cmd": "add_drawing",
+      "name": "Bracket",
+      "projection": "first_angle",
+      "size": "A3"
+    },
+    {
+      "cmd": "add_drawing",
+      "size": {
+        "height": 300,
+        "width": 500
+      },
+      "template": "iso",
+      "title_block": {
+        "author": "MK",
+        "title": "Bracket"
+      }
+    }
+  ],
+  "properties": {
+    "annotations": {
+      "additionalProperties": false,
+      "description": "What the sheet works out by itself",
+      "properties": {
+        "dimensions": {
+          "default": false,
+          "description": "Overall sizes and hole diameters",
+          "type": "boolean"
+        },
+        "hole_table": {
+          "default": false,
+          "type": "boolean"
+        },
+        "sketch_dimensions": {
+          "default": false,
+          "description": "Sketch dimensions seen square on",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "cmd": {
+      "const": "add_drawing"
+    },
+    "component": {
+      "description": "The component (uid or name); the root's when left out",
+      "type": "string"
+    },
+    "decimals": {
+      "description": "The decimals of its dimensions and annotations without their own",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "layout": {
+      "description": "export_drawing's options and bodies: its sheets laid out as File > Export Drawing does (the root's drawings only) (model_reference {\"section\": \"Drawings in the design\"})",
+      "type": "object"
+    },
+    "name": {
+      "description": "Its name; default the next Drawing<n>",
+      "type": "string"
+    },
+    "orientation": {
+      "description": "The sheet's orientation",
+      "enum": [
+        "landscape",
+        "portrait"
+      ],
+      "type": "string"
+    },
+    "projection": {
+      "description": "The projection method (ISO 5456-2)",
+      "enum": [
+        "third_angle",
+        "first_angle"
+      ],
+      "type": "string"
+    },
+    "size": {
+      "description": "The sheet size: a named one, or {\"width\", \"height\"} in mm of the user's own (10 to 10 000 each way)",
+      "oneOf": [
+        {
+          "enum": [
+            "A4",
+            "A3",
+            "A2",
+            "A1",
+            "A0",
+            "ANSI_A",
+            "ANSI_B",
+            "ANSI_C",
+            "ANSI_D",
+            "ANSI_E"
+          ],
+          "type": "string"
+        },
+        {
+          "properties": {
+            "height": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "width",
+            "height"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "standard": {
+      "description": "The dimensioning standard: iso (ISO 129-1, values along their dimension lines) or asme (ASME Y14.5, values horizontal in a break of the line; inch values without a leading zero or the unit); the template's when left out (ANSI's asme), else iso",
+      "enum": [
+        "iso",
+        "asme"
+      ],
+      "type": "string"
+    },
+    "template": {
+      "description": "The sheet's template: a built-in one's id (iso, ansi), a template's data as the drawing_templates query lists it, or \"\" or null for the simple title block",
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "text_height": {
+      "description": "The letters' height of its annotations without their own, mm",
+      "type": "number"
+    },
+    "title_block": {
+      "additionalProperties": false,
+      "description": "The title block's fields: left out, a field stays; \"\" clears it",
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "units": {
+      "description": "The sheet's length unit by its symbol (mm, in); \"\" for the design's",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "add_drawing",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

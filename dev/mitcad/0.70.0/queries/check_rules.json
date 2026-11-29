@@ -1,0 +1,12 @@
+[
+  {
+    "brief": false,
+    "path": "Configurations: options, rows and rules > Commands and queries",
+    "permitted": true,
+    "query": "check_rules",
+    "section": "Commands and queries",
+    "sections": [],
+    "text": "Configurations: options, rows and rules > Commands and queries\n\n| Query | Fields | Result |\n|---|---|---|\n| `check_rules` | `limit` (optional, default 100000) | the report below |\n\n### Component libraries > Configuration tables\n\nA design's table of sizes and options (`configurations` in the design\nfile, left out when empty) is described in\n[Configurations](#configurations-options-rows-and-rules) (mitcad#797):\nits options, open and closed tables, rows, rules, the cascade, the\n`configure` command and query and `check_rules`. A library's design is\ninserted in one of its rows (`config` below). A design written before\nmitcad#798, whose table has `selectors`, opens as a closed table whose\noptions are text parameters made from the selectors.\n\n### Configurations: options, rows and rules > Commands and queries\n\n**Check Rules** (`check_rules`) goes through every combination of the\noptions' finite domains (lists, and ranges with a step, a minimum and a\nmaximum) up to `limit` combinations; above it, it samples `limit` of them\nevenly and says so. The report: `combinations` (how many there are, or\nnull when a domain is not finite), `checked`, `sampled`, `never_allowed`\n([{`option`, `text`}]: values the cascade never keeps), `never_applies`\n(rules whose `when` never holds), `empty` ([{`option`, `rules`,\n`values`}]: combinations of earlier options that leave an option no\nvalue), `rows` ([{`row`, `rule`, `message`}]: rows that break a rule),\n`unrepairable` ([{`values`, `rule`, `message`}], at most 20: combinations\nthe cascade cannot repair), `problems` and `lines` (the report in words).\n",
+    "truncated": false
+  }
+]

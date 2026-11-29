@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Shows an analysis (hiding the others) or hides it. Its reference: model_reference {\"command\": \"set_analysis_visible\"}.",
+  "examples": [
+    {
+      "cmd": "set_analysis_visible",
+      "name": "Section1",
+      "visible": false
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_analysis_visible"
+    },
+    "name": {
+      "description": "The analysis by its name",
+      "minLength": 1,
+      "type": "string"
+    },
+    "visible": {
+      "description": "Shown or hidden",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cmd",
+    "name",
+    "visible"
+  ],
+  "title": "set_analysis_visible",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
