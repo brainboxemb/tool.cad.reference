@@ -1,0 +1,110 @@
+[
+  {
+    "id": "note.update",
+    "input": {
+      "$defs": {
+        "Point3": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "z": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Change a note's text, anchor, or hidden flag.",
+      "properties": {
+        "anchor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point3"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The new anchor point: `[x, y, z]` (mm)."
+        },
+        "hidden": {
+          "default": null,
+          "description": "Show or hide the note.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "note": {
+          "description": "The note's id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "text": {
+          "default": null,
+          "description": "The new text (may span lines).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "note"
+      ],
+      "title": "NoteUpdateParams",
+      "type": "object"
+    },
+    "label": "Edit Note",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "The result of `note.add` and `note.update`: the note's id.",
+      "properties": {
+        "note": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "note"
+      ],
+      "title": "NoteId",
+      "type": "object"
+    },
+    "params": "note: id; text?: the new text; anchor?: [x,y,z] (move the anchor); hidden?: bool (show or hide) \u2192 note: id"
+  }
+]

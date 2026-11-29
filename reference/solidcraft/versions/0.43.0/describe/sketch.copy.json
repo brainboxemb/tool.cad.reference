@@ -1,0 +1,118 @@
+[
+  {
+    "id": "sketch.copy",
+    "input": {
+      "$defs": {
+        "SketchRef": {
+          "description": "A sketch's feature id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "StringList": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10000,
+              "type": "array"
+            }
+          ],
+          "description": "A name, or a list of names."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Copy sketch curves and points, with the constraints and dimensions among them, to the sketch\nclipboard. The design is unchanged.",
+      "properties": {
+        "entities": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StringList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Curve or point ids (default: the selected sketch geometry)."
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch they are in (default: the one being edited)."
+        }
+      },
+      "title": "CopyParams",
+      "type": "object"
+    },
+    "label": "Copy Sketch Entities",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.copy` and `sketch.cut` return: what is on the clipboard.",
+      "properties": {
+        "center": {
+          "description": "The centre of what was copied, in sketch coordinates: where `at` puts it.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "constraints": {
+          "description": "How many constraints and dimensions among them came along.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "curves": {
+          "description": "How many curves, those of copied text included.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "points": {
+          "description": "How many points that belong to no copied curve.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "texts": {
+          "description": "How many texts.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "curves",
+        "points",
+        "texts",
+        "constraints",
+        "center"
+      ],
+      "title": "Copied",
+      "type": "object"
+    },
+    "params": "entities?: [curve or point ids] (default: the selected sketch geometry); the constraints and dimensions among them come along"
+  }
+]

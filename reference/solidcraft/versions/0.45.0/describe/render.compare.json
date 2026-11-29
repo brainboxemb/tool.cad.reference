@@ -1,0 +1,133 @@
+[
+  {
+    "id": "render.compare",
+    "input": {
+      "$defs": {
+        "CompareOff": {
+          "additionalProperties": false,
+          "properties": {
+            "off": {
+              "description": "Must be true. Leave comparison without changing retained results.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "off"
+          ],
+          "type": "object"
+        },
+        "ComparePair": {
+          "additionalProperties": false,
+          "properties": {
+            "left": {
+              "$ref": "#/$defs/CompareSide"
+            },
+            "right": {
+              "$ref": "#/$defs/CompareSide"
+            }
+          },
+          "required": [
+            "left",
+            "right"
+          ],
+          "type": "object"
+        },
+        "CompareSide": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LiveSide"
+            },
+            {
+              "format": "uint32",
+              "maximum": 7,
+              "minimum": 0,
+              "type": "integer"
+            }
+          ],
+          "description": "A live product view or a retained result's zero-based index (oldest first)."
+        },
+        "LiveSide": {
+          "enum": [
+            "live"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CompareOff"
+        },
+        {
+          "$ref": "#/$defs/ComparePair"
+        }
+      ],
+      "title": "CompareParams"
+    },
+    "label": "Compare Images",
+    "output": {
+      "$defs": {
+        "CompareOff": {
+          "additionalProperties": false,
+          "properties": {
+            "off": {
+              "description": "Must be true. Leave comparison without changing retained results.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "off"
+          ],
+          "type": "object"
+        },
+        "ComparePair": {
+          "additionalProperties": false,
+          "properties": {
+            "left": {
+              "$ref": "#/$defs/CompareSide"
+            },
+            "right": {
+              "$ref": "#/$defs/CompareSide"
+            }
+          },
+          "required": [
+            "left",
+            "right"
+          ],
+          "type": "object"
+        },
+        "CompareSide": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LiveSide"
+            },
+            {
+              "format": "uint32",
+              "maximum": 7,
+              "minimum": 0,
+              "type": "integer"
+            }
+          ],
+          "description": "A live product view or a retained result's zero-based index (oldest first)."
+        },
+        "LiveSide": {
+          "enum": [
+            "live"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CompareOff"
+        },
+        {
+          "$ref": "#/$defs/ComparePair"
+        }
+      ],
+      "title": "CompareParams"
+    },
+    "params": "left, right: live or retained result index 0..7 (oldest first), distinct and retained; OR off:true. Validated per-document comparison view request; headless echo, no rendering or design/history change."
+  }
+]

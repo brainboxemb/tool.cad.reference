@@ -1,0 +1,68 @@
+[
+  {
+    "id": "parameters.graph",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "`parameters.graph` takes no parameters.",
+      "title": "ParamGraphParams",
+      "type": "object"
+    },
+    "label": "Parameter Graph",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `parameters.graph` returns: the dependency graph of the parameters.",
+      "properties": {
+        "cycles": {
+          "description": "The names whose expressions refer to themselves, directly or through others.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "edges": {
+          "description": "`[user, used]`: the first's expression uses the second; a user may be `Feature:<name>`.",
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "errors": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "The parameters that can't be worked out, with why, by name.",
+          "type": "object"
+        },
+        "nodes": {
+          "description": "Every parameter name: the user's, the dimensions' and the feature inputs'.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "nodes",
+        "edges",
+        "cycles",
+        "errors"
+      ],
+      "title": "ParamGraphResult",
+      "type": "object"
+    },
+    "params": "\u2192 nodes, edges [user, used] (users include Feature:<name>), cycles, errors"
+  }
+]

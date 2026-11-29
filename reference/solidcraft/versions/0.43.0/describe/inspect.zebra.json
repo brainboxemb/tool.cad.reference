@@ -1,0 +1,156 @@
+[
+  {
+    "id": "inspect.zebra",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "clear": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "stripes": {
+          "description": "Stripe frequency across the view, including fractional values. Default 12; 1\u2026200.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "title": "ZebraParams",
+      "type": "object"
+    },
+    "label": "Zebra Analysis",
+    "output": {
+      "$defs": {
+        "Analysis": {
+          "oneOf": [
+            {
+              "properties": {
+                "stripes": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "type": {
+                  "const": "zebra",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "stripes"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "angle": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "pull": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "type": {
+                  "const": "draft",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "pull",
+                "angle"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "radius": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "type": {
+                  "const": "curvature",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "radius"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "type": {
+                  "const": "environment",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "dir": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "type": {
+                  "const": "access",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "dir"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "analysis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Analysis"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "analysis"
+      ],
+      "title": "AnalysisResult",
+      "type": "object"
+    },
+    "params": "stripes?: number across the view (default 12); clear?: true turns the analysis off"
+  }
+]

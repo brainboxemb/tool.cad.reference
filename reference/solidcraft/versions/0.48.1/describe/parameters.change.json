@@ -1,0 +1,437 @@
+[
+  {
+    "id": "parameters.change",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "changes"
+          ]
+        },
+        {
+          "properties": {
+            "delete": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "delete"
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "expression": {
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                }
+              },
+              "required": [
+                "expression"
+              ]
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                }
+              },
+              "required": [
+                "value"
+              ]
+            },
+            {
+              "required": [
+                "new_name"
+              ]
+            },
+            {
+              "required": [
+                "favorite"
+              ]
+            },
+            {
+              "required": [
+                "comment"
+              ]
+            }
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "description": "What `parameters.change` takes, in the form it's read in: see [`ParamChangeParams`].",
+      "properties": {
+        "changes": {
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "description": "Several existing parameters at once, `{name: expression}`: they are checked together and\nthe design is rebuilt once, all or nothing. Renaming isn't done this way. When given,\nno other key is read.",
+          "minProperties": 1,
+          "type": "object"
+        },
+        "comment": {
+          "default": null,
+          "description": "A note to show with the parameter.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "delete": {
+          "default": null,
+          "description": "Delete this user parameter (refused while something uses it). When given as text, no\nother key but `changes` is read.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expression": {
+          "default": null,
+          "description": "The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text\nparameter's expression is its text, quotes round it optional. `name = value` renames\nthe parameter to `name` and sets the value (or sets `name` when the value is just\n`name`). Needed unless `new_name`, `favorite` or `comment` is given.",
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "favorite": {
+          "default": null,
+          "description": "List it with the favourites, first, or not.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The parameter to change, by name: a user parameter, a sketch dimension or a feature's\nnamed input. Spaces at either end are dropped.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "new_name": {
+          "default": null,
+          "description": "Rename the parameter: the expressions, feature inputs and dimensions that use it follow.\nWith an `expression` the new value is set too.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "default": null,
+          "description": "The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `\"\"` (no unit) or `text`. Default:\nthe parameter's own, or for a new one its value's unit, a length in the design's units.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "default": null,
+          "description": "Another name for `expression`, read when `expression` isn't a number or text.",
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        }
+      },
+      "title": "ParamChangeParams",
+      "type": "object"
+    },
+    "label": "Change Parameters",
+    "output": {
+      "$defs": {
+        "FailedFeature": {
+          "description": "A feature that failed to rebuild: its name and error.",
+          "properties": {
+            "error": {
+              "description": "Why it failed.",
+              "type": "string"
+            },
+            "feature": {
+              "description": "The feature's name.",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "feature",
+            "error"
+          ],
+          "type": "object"
+        },
+        "ParamChangedOne": {
+          "description": "What changing one parameter returns.",
+          "properties": {
+            "changed_through": {
+              "description": "Set when `name = expression` set the parameter that the changed value's expression named:\nthe name asked for.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "display_value": {
+              "description": "Its value in its own unit; `null` if it can't be worked out.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "errors": {
+              "description": "The features that failed to rebuild.",
+              "items": {
+                "$ref": "#/$defs/FailedFeature"
+              },
+              "type": "array"
+            },
+            "expression": {
+              "description": "The expression it has now; `null` when only its name, comment or favourite changed.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "name": {
+              "description": "The parameter's name now.",
+              "type": "string"
+            },
+            "recomputed": {
+              "description": "How many features were rebuilt.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "renamed": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ParamRename"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Set when the parameter was renamed (`new_name`, or `name = expression`)."
+            },
+            "restored": {
+              "description": "How many features reused an earlier result for the same inputs (a value set back).",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "switched": {
+              "description": "The features the configuration rules switched, when they did.",
+              "items": {
+                "$ref": "#/$defs/SwitchedFeature"
+              },
+              "type": "array"
+            },
+            "text": {
+              "description": "A text parameter's text.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "value": {
+              "description": "Its value in mm for a length and degrees for an angle, as in every reply; `null` if it\ncan't be worked out.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "expression",
+            "value",
+            "display_value",
+            "recomputed",
+            "restored",
+            "errors"
+          ],
+          "type": "object"
+        },
+        "ParamRename": {
+          "description": "A parameter that was renamed.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "from": {
+              "description": "The old name.",
+              "type": "string"
+            },
+            "references_updated": {
+              "description": "How many expressions, feature inputs and dimensions were changed to use the new name.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "to": {
+              "description": "The new name.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "references_updated"
+          ],
+          "type": "object"
+        },
+        "SwitchedFeature": {
+          "description": "A feature a configuration rule switched on or off.",
+          "properties": {
+            "feature": {
+              "description": "The feature's id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "name": {
+              "description": "Its name; `null` if it is gone.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "suppressed": {
+              "description": "Whether it is suppressed now.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "feature",
+            "name",
+            "suppressed"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "anyOf": [
+        {
+          "description": "A parameter was deleted (`delete`).",
+          "properties": {
+            "deleted": {
+              "description": "The deleted parameter's name.",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "deleted"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Several parameters were set (`changes`).",
+          "properties": {
+            "changed": {
+              "additionalProperties": {
+                "format": "double",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "description": "Each changed parameter's value, in mm for a length and degrees for an angle; `null`\nwhere it can't be worked out.",
+              "type": "object"
+            },
+            "errors": {
+              "description": "The features that failed to rebuild.",
+              "items": {
+                "$ref": "#/$defs/FailedFeature"
+              },
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "recomputed": {
+              "description": "How many features were rebuilt.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "restored": {
+              "description": "How many features reused an earlier result for the same inputs (a value set back).",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "switched": {
+              "description": "The features the configuration rules switched, when they did.",
+              "items": {
+                "$ref": "#/$defs/SwitchedFeature"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "changed",
+            "recomputed",
+            "restored",
+            "errors"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/ParamChangedOne",
+          "description": "One parameter was changed."
+        }
+      ],
+      "description": "What `parameters.change` returns: one of three shapes, by what was asked.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "ParamChanged",
+      "type": "object"
+    },
+    "params": "name, expression (number or text), unit?: mm|cm|m|in|ft|deg|rad|\"\"|text (new parameters default to their value's unit, a length the design's units; a text parameter's expression is its text, quotes round it optional: sketch texts' words are built from it), comment?, favorite?: bool, new_name?: rename (references follow; an expression `new = value` renames to `new` and sets value, or sets `new` when the expression is just `new`); or delete: name; or changes: {name: expression, \u2026} (existing parameters, checked together and rebuilt once, all or nothing) \u2192 changed?: {name: value} (with changes), recomputed: features rebuilt, restored: features whose earlier result for the same inputs was reused (e.g. a value set back), switched?: [{feature, name, suppressed}] (the configuration rules that switch a feature's suppression and read a parameter whose value changed run in their order, as on activation; driven parameters and restrictions wait for a configuration edit or activation)"
+  }
+]

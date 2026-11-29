@@ -1,0 +1,62 @@
+[
+  {
+    "id": "plugin.run",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "approval": {
+          "description": "Exact approval hash returned by plugin.inspect, after permission review.",
+          "type": "string"
+        },
+        "entry": {
+          "type": "string"
+        },
+        "params": {
+          "default": {}
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "approval",
+        "entry"
+      ],
+      "title": "RunParams",
+      "type": "object"
+    },
+    "label": "Run Plugin",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "result": true,
+        "sketch_exits": {
+          "description": "Sketches closed by accepted guest commands, for the caller's authoring-state cleanup.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "title": "RunResult",
+      "type": "object"
+    },
+    "params": "path, approval: exact hash from plugin.inspect after reviewing permissions, entry, params?: JSON; explicit native Wasm component execution, one undo step; errors discard all edits"
+  }
+]
