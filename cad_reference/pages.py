@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 
 from .command_pages import detail, catalog
+from .schema_diff import schema_diff_html
 from .publish import git, remote_sha, fetch_parent, output_tree, publish_tree
 
 
@@ -61,6 +62,10 @@ def render_scope(source, target, lane):
                     changes += f"<details><summary>{category.title()} ({len(entries)})</summary><ul>"
                     changes += "".join(f"<li><code>{escape(key)}</code></li>" for key in entries)
                     changes += "</ul></details>"
+            if "schema_compared_to" in item:
+                old = item["schema_compared_to"]
+                delta = json.loads((base / f"schema-changes-from-{old}.json").read_text(encoding="utf-8"))
+                changes += schema_diff_html(delta, old)
             content = f'<nav><a href="../../">Reference index</a> · <a href="index.json">Command index (JSON)</a> · <a href="SOURCE.md">Source evidence</a></nav><h1>{escape(backend)} {escape(version)}</h1><p>{len(ids)} registered commands. Registry metadata does not prove runtime behavior.</p>{changes}{registry}'
             (base / "index.html").write_text(page(f"{backend} {version}", content), encoding="utf-8")
         parts.append("</ul>")
