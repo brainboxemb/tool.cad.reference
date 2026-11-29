@@ -134,14 +134,14 @@ Referenced types
 	<meta itemprop="name" content="sheet.export_dxf">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Export a sheet’s flat pattern as a DXF drawing (AutoCAD 2000, mm): the outline, the cut-outs, the letters, the bend lines and their notes, each on the layer for its role.
 Field Type Required here Description / constraints bend_lines boolean | null No The bend lines on layers BEND_UP and BEND_DOWN. Default: true; false leaves them out, for a cutter that would cut them. default: null bend_notes boolean | null No A note beside each bend line on layer BEND_NOTES, `B1 UP 90° R1`. Default: false. default: null body string | null No The sheet metal body. Default: the last sheet. Not with `per_body`. default: null curves DxfCurves | null No exact: an ellipse as ELLIPSE, splines, text outlines and the other Béziers as SPLINE. arcs: tangent arcs and lines within 0.001 mm, for machines that read only those. Default: exact. layers DxfLayers | null No roles: the layer for each role. single: every entity on layer 0. Default: roles. note_height DxfNoteHeight | null No How high those notes’ letters are, in mm. Default: 3; only a call with `bend_notes` uses it, but a value out of range is refused either way. path string | null No The file to write. Default (or blank): no file, and the reply holds the DXF text. With `per_body`, one file per sheet body, `&lt;path&gt;-&lt;body&gt;.dxf`. default: null per_body boolean | null No A file for every sheet body, or their DXF texts when there is no `path`. Not with `body`. Default: false. default: null text DxfText | null No cut: the letters text cut through the sheet are cut contours on layer TEXT. etch: single contours on layer ETCH, and the sheet keeps its material there. Text machined to a depth is always on ETCH. Default: cut. Structure: curves anyOf 1 — DxfCurves anyOf 2 — null Structure: layers anyOf 1 — DxfLayers anyOf 2 — null Structure: note_height anyOf 1 — DxfNoteHeight anyOf 2 — null Structure: text anyOf 1 — DxfText anyOf 2 — null Referenced types Input JSON Schema type DxfCurves string">
-	<meta itemprop="wordCount" content="1932">
+	<meta itemprop="wordCount" content="1928">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sheet.export_dxf">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Export a sheet’s flat pattern as a DXF drawing (AutoCAD 2000, mm): the outline, the cut-outs, the letters, the bend lines and their notes, each on the layer for its role.
 Field Type Required here Description / constraints bend_lines boolean | null No The bend lines on layers BEND_UP and BEND_DOWN. Default: true; false leaves them out, for a cutter that would cut them. default: null bend_notes boolean | null No A note beside each bend line on layer BEND_NOTES, `B1 UP 90° R1`. Default: false. default: null body string | null No The sheet metal body. Default: the last sheet. Not with `per_body`. default: null curves DxfCurves | null No exact: an ellipse as ELLIPSE, splines, text outlines and the other Béziers as SPLINE. arcs: tangent arcs and lines within 0.001 mm, for machines that read only those. Default: exact. layers DxfLayers | null No roles: the layer for each role. single: every entity on layer 0. Default: roles. note_height DxfNoteHeight | null No How high those notes’ letters are, in mm. Default: 3; only a call with `bend_notes` uses it, but a value out of range is refused either way. path string | null No The file to write. Default (or blank): no file, and the reply holds the DXF text. With `per_body`, one file per sheet body, `&lt;path&gt;-&lt;body&gt;.dxf`. default: null per_body boolean | null No A file for every sheet body, or their DXF texts when there is no `path`. Not with `body`. Default: false. default: null text DxfText | null No cut: the letters text cut through the sheet are cut contours on layer TEXT. etch: single contours on layer ETCH, and the sheet keeps its material there. Text machined to a depth is always on ETCH. Default: cut. Structure: curves anyOf 1 — DxfCurves anyOf 2 — null Structure: layers anyOf 1 — DxfLayers anyOf 2 — null Structure: note_height anyOf 1 — DxfNoteHeight anyOf 2 — null Structure: text anyOf 1 — DxfText anyOf 2 — null Referenced types Input JSON Schema type DxfCurves string">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" as="style" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" rel="stylesheet" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
 
   
 
@@ -727,7 +727,7 @@ Field Type Required here Description / constraints bend_lines boolean | null No 
 <li><code>anyOf 1</code> — <code>object</code>: The DXF went to `path`.
 <ul>
 <li><code>bends</code> — <code>integer</code> (required in this object): How many bend lines the drawing has, which its notes and bend layers describe. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></li>
-<li><code>param_warnings</code> — <code>array&lt; `` string `` &gt;</code>: In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.
+<li><code>param_warnings</code> — <code>array</code> of (<code>string</code>): In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.
 <ul>
 <li><code>Array item</code> — <code>string</code></li>
 </ul>
@@ -739,7 +739,7 @@ Field Type Required here Description / constraints bend_lines boolean | null No 
 <ul>
 <li><code>bends</code> — <code>integer</code> (required in this object): How many bend lines the drawing has. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></li>
 <li><code>dxf</code> — <code>string</code> (required in this object)</li>
-<li><code>param_warnings</code> — <code>array&lt; `` string `` &gt;</code>: In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.
+<li><code>param_warnings</code> — <code>array</code> of (<code>string</code>): In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.
 <ul>
 <li><code>Array item</code> — <code>string</code></li>
 </ul>
@@ -748,14 +748,14 @@ Field Type Required here Description / constraints bend_lines boolean | null No 
 </li>
 <li><code>anyOf 3</code> — <code>object</code>: `per_body`: one entry per sheet body, in the order the design lists them.
 <ul>
-<li><code>files</code> — <code>array&lt;</code><a href="#output-json-schema-type-dxffile"><code>DxfFile</code></a>
-<code>&gt;</code> (required in this object)
+<li><code>files</code> — <code>array</code> of (<a href="#output-json-schema-type-dxffile"><code>DxfFile</code></a>
+) (required in this object)
 <ul>
 <li><code>Array item</code> — <a href="#output-json-schema-type-dxffile"><code>DxfFile</code></a>
 </li>
 </ul>
 </li>
-<li><code>param_warnings</code> — <code>array&lt; `` string `` &gt;</code>: In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.
+<li><code>param_warnings</code> — <code>array</code> of (<code>string</code>): In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.
 <ul>
 <li><code>Array item</code> — <code>string</code></li>
 </ul>

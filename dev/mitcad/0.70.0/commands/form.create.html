@@ -42,15 +42,15 @@ Native command JSON Schema
 	<meta itemprop="description" content="Commands · headless MCP
 Native JSON Form: subdivision surfaces from a control cage: `form` and `form.*`
 Schema-only JSON Native command JSON Schema Adds a Form at the timeline marker: a body whose surface is the Catmull-Clark limit surface of a control cage made from a primitive (a solid when the cage is closed, a surface body when open). Result: uid, name, vertices, faces (the stored half’s counts), closed, error when the Form failed. Its reference: model_reference {“command”: “form.create”}.">
-	<meta itemprop="wordCount" content="2129">
+	<meta itemprop="wordCount" content="2103">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="form.create">
 	<meta name="twitter:description" content="Commands · headless MCP
 Native JSON Form: subdivision surfaces from a control cage: `form` and `form.*`
 Schema-only JSON Native command JSON Schema Adds a Form at the timeline marker: a body whose surface is the Catmull-Clark limit surface of a control cage made from a primitive (a solid when the cage is closed, a surface body when open). Result: uid, name, vertices, faces (the stored half’s counts), closed, error when the Form failed. Its reference: model_reference {“command”: “form.create”}.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" as="style" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" rel="stylesheet" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
 
   
 
@@ -241,7 +241,7 @@ Schema-only JSON Native command JSON Schema Adds a Form at the timeline marker: 
 			</tr>
 			<tr>
 					<td><code>center</code></td>
-					<td><code>array&lt; `` number `` &gt;</code></td>
+					<td><code>array</code> of (<code>number</code>)</td>
 					<td>No</td>
 					<td>Where a box, cylinder, sphere or plane is centred, mm (a face&rsquo;s outline stays where it is); default: <code>[0, 0, 0]</code>; minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
@@ -259,7 +259,7 @@ Schema-only JSON Native command JSON Schema Adds a Form at the timeline marker: 
 			</tr>
 			<tr>
 					<td><code>participants</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>The bodies (F2.b0) a join, cut or intersect acts on</td>
 			</tr>
@@ -284,22 +284,22 @@ Schema-only JSON Native command JSON Schema Adds a Form at the timeline marker: 
 <li><code>body</code> — <code>string</code></li>
 <li><code>cage</code> — <code>object</code>: The cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {&ldquo;feature&rdquo;: &ldquo;form&rdquo;})
 <ul>
-<li><code>corners</code> — <code>array&lt; `` integer `` &gt;</code>
+<li><code>corners</code> — <code>array</code> of (<code>integer</code>)
 <ul>
 <li><code>Array item</code> — <code>integer</code></li>
 </ul>
 </li>
-<li><code>creases</code> — <code>array&lt; `` object `` &gt;</code>
+<li><code>creases</code> — <code>array</code> of (<code>object</code>)
 <ul>
 <li><code>Array item</code> — <code>object</code></li>
 </ul>
 </li>
-<li><code>faces</code> — <code>array&lt; `` object `` &gt;</code> (required in this object)
+<li><code>faces</code> — <code>array</code> of (<code>object</code>) (required in this object)
 <ul>
 <li><code>Array item</code> — <code>object</code>
 <ul>
 <li><code>id</code> — <code>integer</code> (required in this object): minimum: <code>1</code></li>
-<li><code>vertices</code> — <code>array&lt; `` integer `` &gt;</code> (required in this object): minItems: <code>3</code>
+<li><code>vertices</code> — <code>array</code> of (<code>integer</code>) (required in this object): minItems: <code>3</code>
 <ul>
 <li>Further nesting: see exact JSON Schema.</li>
 </ul>
@@ -312,23 +312,23 @@ Schema-only JSON Native command JSON Schema Adds a Form at the timeline marker: 
 <li><code>next_vertex</code> — <code>integer</code>: minimum: <code>0</code></li>
 <li><code>symmetry</code> — <code>object</code>
 <ul>
-<li><code>normal</code> — <code>array&lt; `` number `` &gt;</code> (required in this object): Towards the stored half; minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>normal</code> — <code>array</code> of (<code>number</code>) (required in this object): Towards the stored half; minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>
 </li>
-<li><code>origin</code> — <code>array&lt; `` number `` &gt;</code> (required in this object): A point of the plane; minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>origin</code> — <code>array</code> of (<code>number</code>) (required in this object): A point of the plane; minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><code>vertices</code> — <code>array&lt; `` object `` &gt;</code> (required in this object)
+<li><code>vertices</code> — <code>array</code> of (<code>object</code>) (required in this object)
 <ul>
 <li><code>Array item</code> — <code>object</code>
 <ul>
-<li><code>at</code> — <code>array&lt; `` number `` &gt;</code> (required in this object): mm; minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>at</code> — <code>array</code> of (<code>number</code>) (required in this object): mm; minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li>Further nesting: see exact JSON Schema.</li>
 </ul>
@@ -345,7 +345,7 @@ Schema-only JSON Native command JSON Schema Adds a Form at the timeline marker: 
 <li><code>height</code> — <code>number</code></li>
 <li><code>rows</code> — <code>integer</code></li>
 <li><code>segments</code> — <code>integer \| array</code></li>
-<li><code>size</code> — <code>array&lt; `` number `` &gt;</code>
+<li><code>size</code> — <code>array</code> of (<code>number</code>)
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>
@@ -358,12 +358,12 @@ Schema-only JSON Native command JSON Schema Adds a Form at the timeline marker: 
 <li><code>oneOf 1</code> — <code>string</code>: enum: <code>[&quot;x&quot;, &quot;y&quot;, &quot;z&quot;]</code></li>
 <li><code>oneOf 2</code> — <code>object</code>
 <ul>
-<li><code>normal</code> — <code>array&lt; `` number `` &gt;</code> (required in this object): Its normal; minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>normal</code> — <code>array</code> of (<code>number</code>) (required in this object): Its normal; minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>
 </li>
-<li><code>origin</code> — <code>array&lt; `` number `` &gt;</code> (required in this object): A point of the plane; minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>origin</code> — <code>array</code> of (<code>number</code>) (required in this object): A point of the plane; minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>

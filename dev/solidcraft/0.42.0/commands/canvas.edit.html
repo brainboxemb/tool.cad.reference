@@ -121,14 +121,14 @@ Referenced types
 	<meta itemprop="name" content="canvas.edit">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Change a canvas or decal: its place, size, angle, opacity, mirroring, visibility or name. Keys left out stay as they are. One undo step.
 Field Type Required here Description / constraints canvas CanvasRef Yes The canvas, by id or name. angle number | null No Its new rotation on the plane, in degrees (a number of 1e9 or more is ignored). default: null; format: &#34;double&#34; center Point2 | null No The image’s new centre on its plane, in mm. flip boolean | null No Mirror it left to right, or not. default: null locked boolean | null No Lock it or unlock it. A locked canvas refuses a new centre, width, angle or flip, Calibrate and Delete until it is unlocked; its opacity, visibility and name can still change. default: null name string | null No Its new name; blank text keeps the name. default: null opacity number | null No Its new opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). default: null; format: &#34;double&#34; visible boolean | null No Show it or hide it. default: null width CanvasWidth | null No Its new width, in mm (above 0, below 1e7); its height follows the image. Structure: center anyOf 1 — Point2 anyOf 2 — null Structure: width anyOf 1 — CanvasWidth anyOf 2 — null Referenced types Input JSON Schema type CanvasRef number \| string">
-	<meta itemprop="wordCount" content="965">
+	<meta itemprop="wordCount" content="959">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="canvas.edit">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Change a canvas or decal: its place, size, angle, opacity, mirroring, visibility or name. Keys left out stay as they are. One undo step.
 Field Type Required here Description / constraints canvas CanvasRef Yes The canvas, by id or name. angle number | null No Its new rotation on the plane, in degrees (a number of 1e9 or more is ignored). default: null; format: &#34;double&#34; center Point2 | null No The image’s new centre on its plane, in mm. flip boolean | null No Mirror it left to right, or not. default: null locked boolean | null No Lock it or unlock it. A locked canvas refuses a new centre, width, angle or flip, Calibrate and Delete until it is unlocked; its opacity, visibility and name can still change. default: null name string | null No Its new name; blank text keeps the name. default: null opacity number | null No Its new opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). default: null; format: &#34;double&#34; visible boolean | null No Show it or hide it. default: null width CanvasWidth | null No Its new width, in mm (above 0, below 1e7); its height follows the image. Structure: center anyOf 1 — Point2 anyOf 2 — null Structure: width anyOf 1 — CanvasWidth anyOf 2 — null Referenced types Input JSON Schema type CanvasRef number \| string">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" as="style" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" rel="stylesheet" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
 
   
 
@@ -559,10 +559,10 @@ Field Type Required here Description / constraints canvas CanvasRef Yes The canv
     <a href="#input-json-schema-type-canvaswidth" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number</code></p>
 <p>A width in mm: more than 0.000001 and below 10 000 000. exclusiveMinimum: <code>1e-06</code>; exclusiveMaximum: <code>10000000.0</code></p>
 <h4 data-hextra-search-id="input-json-schema-type-point2">Input JSON Schema type Point2<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-point2"></span>
-    <a href="#input-json-schema-type-point2" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt; `` number `` &gt;</code> | <code>object</code></p>
+    <a href="#input-json-schema-type-point2" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<code>number</code>) | <code>object</code></p>
 <p>A sketch point in mm: [x, y] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;}.</p>
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>2</code>; maxItems: <code>2</code>
 <ul>
 <li><code>Array item</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
 </ul>
@@ -746,7 +746,7 @@ Field Type Required here Description / constraints canvas CanvasRef Yes The canv
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
 			</tr>

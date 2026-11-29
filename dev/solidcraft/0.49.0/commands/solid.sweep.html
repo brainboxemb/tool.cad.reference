@@ -272,14 +272,14 @@ Referenced types
 	<meta itemprop="name" content="solid.sweep">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Sweep sketch profiles along a path of sketch curves into a solid.
 Field Type Required here Description / constraints body string | null No With `face`, among placed instances: the body whose placement `face` is read in (read by the engine’s frame mapping, before the command runs). Default: `face_body`, else the body nearest the point. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. exact_regions boolean | null No Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face’s projected outline) cuts into regions takes the whole drawn profile. The dialogs send `true`: they highlight the regions they pick. default: null face Point3 | null No A point on a planar body face to sweep instead of a sketch profile. face_body string | null No The body whose face to use, where faces of several bodies meet at `face`. default: null fixed boolean | null No With `face`: the face’s plane as a fixed plane, as `solid.extrude`’s. default: null name string | null No The feature’s name in the timeline. default: null operation Operation | null No How the sweep combines with existing bodies. Default: new. orientation SweepOrientation | null No How the profile turns as it follows the path. Default: perpendicular. participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. path PathList No The path’s curve ids, in order along the path; an entry may be `{“sketch”: &lt;sketch&gt;, “curve”: &lt;id&gt;}` for a curve of another sketch (#16168). Not needed when the path is a body’s edges. path_body string | null No The name of the body whose edges are the path, instead of a sketch’s curves. path_edges PathEdgePoints No The points on that body’s edges that are the path, 1 to 1000. path_sketch SketchRef No The sketch holding the path, by id or name. Not needed when the path is a body’s edges. profiles Profiles No Which of the sketch’s profiles to sweep. Default: all of them. rail_fit RailFit | null No How the rails reshape the profile. Default: scale. Used only with `rails`. rails SweepRails | null No Guide rails, each meeting every plane square to the path once along it, followed from the end nearest the path’s start. One rail turns the profile so that its point where the rail starts stays on the rail, and scales it with the rail’s distance from the path; two rails carry it between them, its points where they start staying on both. The path must have no sharp corners. scale NumberExpr | null No The profile’s scale at the end of the path, changing linearly along it from 1 at the start: 0.01 to 100. Default: 1. sketch IdOrName No The sketch holding the profiles, by id or name. Default: the active sketch, else the last one. targets StringList | null No The bodies a join, cut or intersect works on; given, they win over `participants`. Default: `participants`, else for a join from a sketch on a body’s face that body, else every body in the active component (an intersect removes those the sweep doesn’t meet), or for a cut or intersect where it has none, every body. touching Touching | null No What a join makes of pieces that share no face. Default: separate. twist AngleExpr | null No How far the profile turns about the path over its length, from none at the start: within four turns (1440 deg) either way. Default: none. Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: face anyOf 1 — Point3 anyOf 2 — null Structure: operation anyOf 1 — Operation anyOf 2 — null Structure: orientation anyOf 1 — SweepOrientation anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: rail_fit anyOf 1 — RailFit anyOf 2 — null Structure: rails anyOf 1 — SweepRails anyOf 2 — null Structure: scale anyOf 1 — NumberExpr anyOf 2 — null Structure: targets anyOf 1 — StringList anyOf 2 — null Structure: touching anyOf 1 — Touching anyOf 2 — null Structure: twist anyOf 1 — AngleExpr anyOf 2 — null Referenced types Input JSON Schema type AngleExpr number | string">
-	<meta itemprop="wordCount" content="5212">
+	<meta itemprop="wordCount" content="5154">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="solid.sweep">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Sweep sketch profiles along a path of sketch curves into a solid.
 Field Type Required here Description / constraints body string | null No With `face`, among placed instances: the body whose placement `face` is read in (read by the engine’s frame mapping, before the command runs). Default: `face_body`, else the body nearest the point. default: null body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. exact_regions boolean | null No Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face’s projected outline) cuts into regions takes the whole drawn profile. The dialogs send `true`: they highlight the regions they pick. default: null face Point3 | null No A point on a planar body face to sweep instead of a sketch profile. face_body string | null No The body whose face to use, where faces of several bodies meet at `face`. default: null fixed boolean | null No With `face`: the face’s plane as a fixed plane, as `solid.extrude`’s. default: null name string | null No The feature’s name in the timeline. default: null operation Operation | null No How the sweep combines with existing bodies. Default: new. orientation SweepOrientation | null No How the profile turns as it follows the path. Default: perpendicular. participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. path PathList No The path’s curve ids, in order along the path; an entry may be `{“sketch”: &lt;sketch&gt;, “curve”: &lt;id&gt;}` for a curve of another sketch (#16168). Not needed when the path is a body’s edges. path_body string | null No The name of the body whose edges are the path, instead of a sketch’s curves. path_edges PathEdgePoints No The points on that body’s edges that are the path, 1 to 1000. path_sketch SketchRef No The sketch holding the path, by id or name. Not needed when the path is a body’s edges. profiles Profiles No Which of the sketch’s profiles to sweep. Default: all of them. rail_fit RailFit | null No How the rails reshape the profile. Default: scale. Used only with `rails`. rails SweepRails | null No Guide rails, each meeting every plane square to the path once along it, followed from the end nearest the path’s start. One rail turns the profile so that its point where the rail starts stays on the rail, and scales it with the rail’s distance from the path; two rails carry it between them, its points where they start staying on both. The path must have no sharp corners. scale NumberExpr | null No The profile’s scale at the end of the path, changing linearly along it from 1 at the start: 0.01 to 100. Default: 1. sketch IdOrName No The sketch holding the profiles, by id or name. Default: the active sketch, else the last one. targets StringList | null No The bodies a join, cut or intersect works on; given, they win over `participants`. Default: `participants`, else for a join from a sketch on a body’s face that body, else every body in the active component (an intersect removes those the sweep doesn’t meet), or for a cut or intersect where it has none, every body. touching Touching | null No What a join makes of pieces that share no face. Default: separate. twist AngleExpr | null No How far the profile turns about the path over its length, from none at the start: within four turns (1440 deg) either way. Default: none. Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: face anyOf 1 — Point3 anyOf 2 — null Structure: operation anyOf 1 — Operation anyOf 2 — null Structure: orientation anyOf 1 — SweepOrientation anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: rail_fit anyOf 1 — RailFit anyOf 2 — null Structure: rails anyOf 1 — SweepRails anyOf 2 — null Structure: scale anyOf 1 — NumberExpr anyOf 2 — null Structure: targets anyOf 1 — StringList anyOf 2 — null Structure: touching anyOf 1 — Touching anyOf 2 — null Structure: twist anyOf 1 — AngleExpr anyOf 2 — null Referenced types Input JSON Schema type AngleExpr number | string">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" as="style" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" rel="stylesheet" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
 
   
 
@@ -893,19 +893,19 @@ Field Type Required here Description / constraints body string | null No With `f
     <a href="#input-json-schema-type-operation" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code></p>
 <p>How the feature combines with existing bodies: new, join, cut or intersect. The others are aliases. Matching ignores case, spaces, &lsquo;_&rsquo; and &lsquo;-&rsquo;. enum: <code>[&quot;new&quot;, &quot;join&quot;, &quot;cut&quot;, &quot;intersect&quot;, &quot;new_body&quot;, &quot;newbody&quot;, &quot;new_component&quot;, &quot;newcomponent&quot;, &quot;union&quot;, &quot;add&quot;, &quot;subtract&quot;, &quot;difference&quot;, &quot;intersection&quot;]</code></p>
 <h4 data-hextra-search-id="input-json-schema-type-pathedgepoints">Input JSON Schema type PathEdgePoints<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-pathedgepoints"></span>
-    <a href="#input-json-schema-type-pathedgepoints" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;</code><a href="#input-json-schema-type-point3"><code>Point3</code></a>
-<code>&gt;</code></p>
+    <a href="#input-json-schema-type-pathedgepoints" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<a href="#input-json-schema-type-point3"><code>Point3</code></a>
+)</p>
 <p>The points on the body&rsquo;s edges that are the path, one on each edge of the chain: 1 to 1000. minItems: <code>1</code>; maxItems: <code>1000</code></p>
 <ul>
 <li><code>Array item</code> — <a href="#input-json-schema-type-point3"><code>Point3</code></a>
 </li>
 </ul>
 <h4 data-hextra-search-id="input-json-schema-type-pathlist">Input JSON Schema type PathList<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-pathlist"></span>
-    <a href="#input-json-schema-type-pathlist" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code> | <code>array&lt; `` string</code> | <code>object `` &gt;</code></p>
+    <a href="#input-json-schema-type-pathlist" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code> | <code>array</code> of (<code>string</code> | <code>object</code>)</p>
 <p>A curve id of the path&rsquo;s sketch, or a list of path entries; an entry is a curve id or {&ldquo;sketch&rdquo;: &lt;sketch&gt;, &ldquo;curve&rdquo;: &lt;id&gt;} for a curve of another sketch.</p>
 <ul>
 <li><code>anyOf 1</code> — <code>string</code></li>
-<li><code>anyOf 2</code> — <code>array&lt; `` string</code> | <code>object `` &gt;</code>: maxItems: <code>1000</code>
+<li><code>anyOf 2</code> — <code>array</code> of (<code>string</code> | <code>object</code>): maxItems: <code>1000</code>
 <ul>
 <li><code>Array item</code> — <code>string</code> | <code>object</code>
 <ul>
@@ -922,10 +922,10 @@ Field Type Required here Description / constraints body string | null No With `f
 </li>
 </ul>
 <h4 data-hextra-search-id="input-json-schema-type-point2">Input JSON Schema type Point2<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-point2"></span>
-    <a href="#input-json-schema-type-point2" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt; `` number `` &gt;</code> | <code>object</code></p>
+    <a href="#input-json-schema-type-point2" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<code>number</code>) | <code>object</code></p>
 <p>A sketch point in mm: [x, y] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;}.</p>
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>2</code>; maxItems: <code>2</code>
 <ul>
 <li><code>Array item</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
 </ul>
@@ -938,10 +938,10 @@ Field Type Required here Description / constraints body string | null No With `f
 </li>
 </ul>
 <h4 data-hextra-search-id="input-json-schema-type-point3">Input JSON Schema type Point3<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-point3"></span>
-    <a href="#input-json-schema-type-point3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt; `` number `` &gt;</code> | <code>object</code></p>
+    <a href="#input-json-schema-type-point3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<code>number</code>) | <code>object</code></p>
 <p>A point in mm: [x, y, z] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;}.</p>
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
 </ul>
@@ -955,17 +955,17 @@ Field Type Required here Description / constraints body string | null No With `f
 </li>
 </ul>
 <h4 data-hextra-search-id="input-json-schema-type-profiles">Input JSON Schema type Profiles<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-profiles"></span>
-    <a href="#input-json-schema-type-profiles" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code> | <code>integer</code> | <code>array&lt; `` integer `` &gt;</code> | <code>array&lt; `` object `` &gt;</code> | <code>array&lt; `` array&lt; `` string `` &gt;</code> | <code>object</code> | <code>object `` &gt;</code> | <code>object</code> | <code>object</code> | <code>object</code></p>
+    <a href="#input-json-schema-type-profiles" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code> | <code>integer</code> | <code>array</code> of (<code>integer</code>) | <code>array</code> of (<code>object</code>) | <code>array</code> of (<code>array</code> of (<code>string</code>) | <code>object</code> | <code>object</code>) | <code>object</code> | <code>object</code> | <code>object</code></p>
 <p>Which sketch profiles to use: &ldquo;all&rdquo; (the default, any case), an index, or a list of indices, of {&ldquo;point&rdquo;: [x, y]} inside a profile, or of curve selections (a list of curve ids, {&ldquo;curves&rdquo;: [ids]} or {&ldquo;loops&rdquo;: [&hellip;]}). Picks by index or point are stored by the curves around the profile.</p>
 <ul>
 <li><code>anyOf 1</code> — <code>string</code>: pattern: <code>&quot;^[Aa][Ll][Ll]$&quot;</code></li>
 <li><code>anyOf 2</code> — <code>integer</code>: minimum: <code>0</code>; maximum: <code>18446744073709551615</code></li>
-<li><code>anyOf 3</code> — <code>array&lt; `` integer `` &gt;</code>: minItems: <code>1</code>; maxItems: <code>10000</code>
+<li><code>anyOf 3</code> — <code>array</code> of (<code>integer</code>): minItems: <code>1</code>; maxItems: <code>10000</code>
 <ul>
 <li><code>Array item</code> — <code>integer</code>: minimum: <code>0</code>; maximum: <code>18446744073709551615</code></li>
 </ul>
 </li>
-<li><code>anyOf 4</code> — <code>array&lt; `` object `` &gt;</code>: minItems: <code>1</code>; maxItems: <code>10000</code>
+<li><code>anyOf 4</code> — <code>array</code> of (<code>object</code>): minItems: <code>1</code>; maxItems: <code>10000</code>
 <ul>
 <li><code>Array item</code> — <code>object</code>
 <ul>
@@ -975,18 +975,18 @@ Field Type Required here Description / constraints body string | null No With `f
 </li>
 </ul>
 </li>
-<li><code>anyOf 5</code> — <code>array&lt; `` array&lt; `` string `` &gt;</code> | <code>object</code> | <code>object `` &gt;</code>: minItems: <code>1</code>; maxItems: <code>10000</code>
+<li><code>anyOf 5</code> — <code>array</code> of (<code>array</code> of (<code>string</code>) | <code>object</code> | <code>object</code>): minItems: <code>1</code>; maxItems: <code>10000</code>
 <ul>
-<li><code>Array item</code> — <code>array&lt; `` string `` &gt;</code> | <code>object</code> | <code>object</code>
+<li><code>Array item</code> — <code>array</code> of (<code>string</code>) | <code>object</code> | <code>object</code>
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` string `` &gt;</code>: minItems: <code>1</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>string</code>): minItems: <code>1</code>
 <ul>
 <li><code>Array item</code> — <code>string</code></li>
 </ul>
 </li>
 <li><code>anyOf 2</code> — <code>object</code>
 <ul>
-<li><code>curves</code> — <code>string</code> | <code>array&lt; `` string `` &gt;</code> (required in this object)
+<li><code>curves</code> — <code>string</code> | <code>array</code> of (<code>string</code>) (required in this object)
 <ul>
 <li>Further nesting: see exact JSON Schema.</li>
 </ul>
@@ -995,7 +995,7 @@ Field Type Required here Description / constraints body string | null No With `f
 </li>
 <li><code>anyOf 3</code> — <code>object</code>
 <ul>
-<li><code>loops</code> — <code>array&lt; `` object `` &gt;</code> (required in this object): minItems: <code>1</code>
+<li><code>loops</code> — <code>array</code> of (<code>object</code>) (required in this object): minItems: <code>1</code>
 <ul>
 <li>Further nesting: see exact JSON Schema.</li>
 </ul>
@@ -1015,7 +1015,7 @@ Field Type Required here Description / constraints body string | null No With `f
 </li>
 <li><code>anyOf 2</code> — <code>object</code>
 <ul>
-<li><code>offset_boundaries</code> — <code>array&lt; `` string `` &gt;</code> (required in this object): minItems: <code>1</code>; maxItems: <code>128</code>
+<li><code>offset_boundaries</code> — <code>array</code> of (<code>string</code>) (required in this object): minItems: <code>1</code>; maxItems: <code>128</code>
 <ul>
 <li><code>Array item</code> — <code>string</code>: minLength: <code>1</code>; maxLength: <code>512</code></li>
 </ul>
@@ -1024,7 +1024,7 @@ Field Type Required here Description / constraints body string | null No With `f
 </li>
 <li><code>anyOf 3</code> — <code>object</code>
 <ul>
-<li><code>associations</code> — <code>array&lt; `` string `` &gt;</code> (required in this object): minItems: <code>1</code>; maxItems: <code>128</code>
+<li><code>associations</code> — <code>array</code> of (<code>string</code>) (required in this object): minItems: <code>1</code>; maxItems: <code>128</code>
 <ul>
 <li><code>Array item</code> — <code>string</code>: minLength: <code>1</code>; maxLength: <code>512</code></li>
 </ul>
@@ -1042,11 +1042,11 @@ Field Type Required here Description / constraints body string | null No With `f
     <a href="#input-json-schema-type-sketchref" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
 <p>A sketch&rsquo;s feature id (a number) or its name.</p>
 <h4 data-hextra-search-id="input-json-schema-type-stringlist">Input JSON Schema type StringList<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-stringlist"></span>
-    <a href="#input-json-schema-type-stringlist" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code> | <code>array&lt; `` string `` &gt;</code></p>
+    <a href="#input-json-schema-type-stringlist" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code> | <code>array</code> of (<code>string</code>)</p>
 <p>A name, or a list of names.</p>
 <ul>
 <li><code>anyOf 1</code> — <code>string</code></li>
-<li><code>anyOf 2</code> — <code>array&lt; `` string `` &gt;</code>: maxItems: <code>10000</code>
+<li><code>anyOf 2</code> — <code>array</code> of (<code>string</code>): maxItems: <code>10000</code>
 <ul>
 <li><code>Array item</code> — <code>string</code></li>
 </ul>
@@ -1068,15 +1068,15 @@ Field Type Required here Description / constraints body string | null No With `f
 </li>
 </ul>
 <h4 data-hextra-search-id="input-json-schema-type-sweeprails">Input JSON Schema type SweepRails<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-sweeprails"></span>
-    <a href="#input-json-schema-type-sweeprails" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt; `` object `` &gt;</code></p>
+    <a href="#input-json-schema-type-sweeprails" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<code>object</code>)</p>
 <p>One or two guide rails, each {&ldquo;sketch&rdquo;?: the sketch its curves are in (default: the path&rsquo;s sketch), &ldquo;curves&rdquo;: its curve ids in order, 1 to 1000 (one id may be given as text)}. minItems: <code>1</code>; maxItems: <code>2</code></p>
 <ul>
 <li><code>Array item</code> — <code>object</code>
 <ul>
-<li><code>curves</code> — <code>string</code> | <code>array&lt; `` string `` &gt;</code> (required in this object)
+<li><code>curves</code> — <code>string</code> | <code>array</code> of (<code>string</code>) (required in this object)
 <ul>
 <li><code>anyOf 1</code> — <code>string</code></li>
-<li><code>anyOf 2</code> — <code>array&lt; `` string `` &gt;</code>: minItems: <code>1</code>; maxItems: <code>1000</code>
+<li><code>anyOf 2</code> — <code>array</code> of (<code>string</code>): minItems: <code>1</code>; maxItems: <code>1000</code>
 <ul>
 <li><code>Array item</code> — <code>string</code></li>
 </ul>
@@ -1823,19 +1823,19 @@ Field Type Required here Description / constraints body string | null No With `f
 	<tbody>
 			<tr>
 					<td><code>bodies</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Every body after the feature.</td>
 			</tr>
 			<tr>
 					<td><code>changed_bodies</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that were there before and now have other geometry.</td>
 			</tr>
 			<tr>
 					<td><code>created_bodies</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies the feature made.</td>
 			</tr>
@@ -1859,7 +1859,7 @@ Field Type Required here Description / constraints body string | null No With `f
 			</tr>
 			<tr>
 					<td><code>removed_bodies</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that are gone.</td>
 			</tr>
@@ -1884,7 +1884,7 @@ Field Type Required here Description / constraints body string | null No With `f
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
 			</tr>

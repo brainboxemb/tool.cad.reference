@@ -20,7 +20,8 @@
     for (let node = target; node && node !== body; node = node.parentElement) {
       if (node.tagName === 'DETAILS') node.open = true;
     }
-    requestAnimationFrame(() => (target.closest('h2,h3,h4,h5,h6') || target).scrollIntoView({block: 'start'}));
+    const heading = target.closest('h2,h3,h4,h5,h6') || target;
+    requestAnimationFrame(() => heading.scrollIntoView({block: 'start', behavior: 'instant'}));
   }
   window.addEventListener('hashchange', revealAnchor);
   body.addEventListener('click', event => {
@@ -166,7 +167,19 @@
     }
   }
   if (root.dataset.kind === 'change-detail') {
-    for (const table of body.querySelectorAll('table')) wrapTable(table, 'change-table');
+    for (const table of body.querySelectorAll('table')) {
+      const headers = [...table.querySelectorAll('thead th')].map(th => th.textContent.trim());
+      for (const row of table.querySelectorAll('tbody tr')) {
+        [...row.cells].forEach((cell, index) => {
+          const label = document.createElement('span');
+          label.className = 'change-cell-label';
+          label.setAttribute('aria-hidden', 'true');
+          label.textContent = headers[index] || '';
+          cell.prepend(label);
+        });
+      }
+      wrapTable(table, 'change-table');
+    }
   }
   revealAnchor();
 })();

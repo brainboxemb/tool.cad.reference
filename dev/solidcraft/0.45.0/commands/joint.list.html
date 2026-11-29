@@ -110,14 +110,14 @@ Referenced types
 	<meta itemprop="name" content="joint.list">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema List the joints, motion links and joint origins, with the solve. With no filter every joint is listed, as always; the filters keep a joint only when it passes all of them, and `omitted` then counts what they left out.
 Field Type Required here Description / constraints dof_free_only boolean | null No In `dof`, list only the occurrences that can still move (dof above 0); `omitted.dof` counts the others. Default: false. default: null exclude_rigid boolean | null No Leave out every rigid joint. Default: false. default: null exclude_rigid_groups boolean | null No Leave out the rigid joints that hold a component’s contents together (an imported assembly’s placements: both ends inside the same component other than the root, as `component.unlock` removes them). Rigid joints between top-level parts stay. Default: false. default: null kinds array | null No Keep only joints of these types (as the reply’s `type` names them). Default: every type. moving_only boolean | null No Keep only joints that let something move: leave out rigid joints and suppressed joints (a suppressed joint places nothing). Default: false. default: null occurrences array | null No Keep only joints with an end at one of these occurrences (by id or name) or at an occurrence placed inside one, at any depth (a component placed twice shares its contents, so they count for both); `dof` then lists only those occurrences. The root (0) matches only joints on the root itself. Default: every joint. quiet boolean | null No Leave out `dof` and `fixed` in the reply. Default: false. default: null summary boolean | null No Add `summary`: every joint counted by type, the suppressed ones, and the rigid joints that hold components’ contents, one row per component. Default: false. default: null Structure: kinds Array item — JointType Structure: occurrences Array item — OccurrenceKey Referenced types Input JSON Schema type JointType string">
-	<meta itemprop="wordCount" content="4812">
+	<meta itemprop="wordCount" content="4816">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="joint.list">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema List the joints, motion links and joint origins, with the solve. With no filter every joint is listed, as always; the filters keep a joint only when it passes all of them, and `omitted` then counts what they left out.
 Field Type Required here Description / constraints dof_free_only boolean | null No In `dof`, list only the occurrences that can still move (dof above 0); `omitted.dof` counts the others. Default: false. default: null exclude_rigid boolean | null No Leave out every rigid joint. Default: false. default: null exclude_rigid_groups boolean | null No Leave out the rigid joints that hold a component’s contents together (an imported assembly’s placements: both ends inside the same component other than the root, as `component.unlock` removes them). Rigid joints between top-level parts stay. Default: false. default: null kinds array | null No Keep only joints of these types (as the reply’s `type` names them). Default: every type. moving_only boolean | null No Keep only joints that let something move: leave out rigid joints and suppressed joints (a suppressed joint places nothing). Default: false. default: null occurrences array | null No Keep only joints with an end at one of these occurrences (by id or name) or at an occurrence placed inside one, at any depth (a component placed twice shares its contents, so they count for both); `dof` then lists only those occurrences. The root (0) matches only joints on the root itself. Default: every joint. quiet boolean | null No Leave out `dof` and `fixed` in the reply. Default: false. default: null summary boolean | null No Add `summary`: every joint counted by type, the suppressed ones, and the rigid joints that hold components’ contents, one row per component. Default: false. default: null Structure: kinds Array item — JointType Structure: occurrences Array item — OccurrenceKey Referenced types Input JSON Schema type JointType string">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" as="style" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" rel="stylesheet" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
 
   
 
@@ -690,43 +690,43 @@ Field Type Required here Description / constraints dof_free_only boolean | null 
 	<tbody>
 			<tr>
 					<td><code>conflicts</code></td>
-					<td><code>array&lt;</code><a href="#output-json-schema-type-jointproblem"><code>JointProblem</code></a>
-<code>&gt;</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-jointproblem"><code>JointProblem</code></a>
+)</td>
 					<td>Yes</td>
 					<td>The joints that disagree with the placement found through others.</td>
 			</tr>
 			<tr>
 					<td><code>errors</code></td>
-					<td><code>array&lt;</code><a href="#output-json-schema-type-jointproblem"><code>JointProblem</code></a>
-<code>&gt;</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-jointproblem"><code>JointProblem</code></a>
+)</td>
 					<td>Yes</td>
 					<td>The joints that could not be applied (a lost origin, an expression that no longer works).</td>
 			</tr>
 			<tr>
 					<td><code>floating</code></td>
-					<td><code>array&lt;</code><a href="#output-json-schema-type-floatingchain"><code>FloatingChain</code></a>
-<code>&gt;</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-floatingchain"><code>FloatingChain</code></a>
+)</td>
 					<td>Yes</td>
 					<td>Joint chains joined to nothing grounded (with a joint filter, only the chains holding a joint it keeps).</td>
 			</tr>
 			<tr>
 					<td><code>joints</code></td>
-					<td><code>array&lt;</code><a href="#output-json-schema-type-listedjoint"><code>ListedJoint</code></a>
-<code>&gt;</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-listedjoint"><code>ListedJoint</code></a>
+)</td>
 					<td>Yes</td>
 					<td>Every joint.</td>
 			</tr>
 			<tr>
 					<td><code>links</code></td>
-					<td><code>array&lt;</code><a href="#output-json-schema-type-linkinfo"><code>LinkInfo</code></a>
-<code>&gt;</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-linkinfo"><code>LinkInfo</code></a>
+)</td>
 					<td>Yes</td>
 					<td>Every motion link, by its index.</td>
 			</tr>
 			<tr>
 					<td><code>origins</code></td>
-					<td><code>array&lt;</code><a href="#output-json-schema-type-listedorigin"><code>ListedOrigin</code></a>
-<code>&gt;</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-listedorigin"><code>ListedOrigin</code></a>
+)</td>
 					<td>Yes</td>
 					<td>Every named joint origin.</td>
 			</tr>
@@ -751,14 +751,14 @@ Field Type Required here Description / constraints dof_free_only boolean | null 
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
 			</tr>
 			<tr>
 					<td><code>rigid_groups</code></td>
-					<td><code>array&lt;</code><a href="#output-json-schema-type-listedrigidgroup"><code>ListedRigidGroup</code></a>
-<code>&gt;</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-listedrigidgroup"><code>ListedRigidGroup</code></a>
+)</td>
 					<td>No</td>
 					<td>Every rigid group: the parts an import placed, held where they are in their parents, one row however many parts it holds. Absent when there are none.</td>
 			</tr>
@@ -908,13 +908,13 @@ Field Type Required here Description / constraints dof_free_only boolean | null 
 	<tbody>
 			<tr>
 					<td><code>joints</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Its joints, by name. Driving them moves nothing.</td>
 			</tr>
 			<tr>
 					<td><code>occurrences</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The chain&rsquo;s occurrences, by name.</td>
 			</tr>
@@ -947,7 +947,7 @@ Field Type Required here Description / constraints dof_free_only boolean | null 
 			</tr>
 			<tr>
 					<td><code>values</code></td>
-					<td><code>array&lt; `` string | null `` &gt;</code></td>
+					<td><code>array</code> of (<code>string | null</code>)</td>
 					<td>No</td>
 					<td>The expression of each value by index, `null` for a value that is a number.</td>
 			</tr>
@@ -968,13 +968,13 @@ Field Type Required here Description / constraints dof_free_only boolean | null 
 	<tbody>
 			<tr>
 					<td><code>origin</code></td>
-					<td><code>array&lt; `` number `` &gt;</code></td>
+					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
 					<td>The origin [x, y, z], in mm. minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>z</code></td>
-					<td><code>array&lt; `` number `` &gt;</code></td>
+					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
 					<td>The z axis [x, y, z]. minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
@@ -1043,8 +1043,8 @@ Field Type Required here Description / constraints dof_free_only boolean | null 
 			</tr>
 			<tr>
 					<td><code>rigid_groups</code></td>
-					<td><code>array&lt;</code><a href="#output-json-schema-type-rigidgroupsummary"><code>RigidGroupSummary</code></a>
-<code>&gt;</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-rigidgroupsummary"><code>RigidGroupSummary</code></a>
+)</td>
 					<td>Yes</td>
 					<td>The rigid joints that hold components&rsquo; contents together (an imported assembly&rsquo;s placements), one row per component: the innermost component holding both ends of each. The largest first, at most 20.</td>
 			</tr>
@@ -1206,7 +1206,7 @@ Field Type Required here Description / constraints dof_free_only boolean | null 
 			</tr>
 			<tr>
 					<td><code>offset_xy</code></td>
-					<td><code>array&lt; `` number `` &gt;</code></td>
+					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
 					<td>The offsets along a&rsquo;s frame x and y, in mm, before the joint&rsquo;s motion. minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
@@ -1225,8 +1225,8 @@ Field Type Required here Description / constraints dof_free_only boolean | null 
 			</tr>
 			<tr>
 					<td><code>values</code></td>
-					<td><code>array&lt;</code><a href="#output-json-schema-type-namedvalue"><code>NamedValue</code></a>
-<code>&gt;</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-namedvalue"><code>NamedValue</code></a>
+)</td>
 					<td>Yes</td>
 					<td>Its values as the solver places them (after motion links), with their limits.</td>
 			</tr>

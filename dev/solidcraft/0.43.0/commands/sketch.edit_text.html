@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="sketch.edit_text">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Change texts: one by `link` (or `entity`, one of its curves) with the keys to change, or several at once by `edits`, the design rebuilt once, all or nothing. What is left out stays; a number replaces an expression, and so does moving the text. With `edits`, the other keys of the call (but `live`) are not read.">
-	<meta itemprop="wordCount" content="4031">
+	<meta itemprop="wordCount" content="4029">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="sketch.edit_text">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Change texts: one by `link` (or `entity`, one of its curves) with the keys to change, or several at once by `edits`, the design rebuilt once, all or nothing. What is left out stays; a number replaces an expression, and so does moving the text. With `edits`, the other keys of the call (but `live`) are not read.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" as="style" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" rel="stylesheet" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
 
   
 
@@ -413,8 +413,8 @@ Input JSON Schema
 			</tr>
 			<tr>
 					<td><code>at</code></td>
-					<td><code>array&lt;</code><a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
-<code>&gt;</code> | <a href="#input-json-schema-type-point2"><code>Point2</code></a>
+					<td><code>array</code> of (<a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+) | <a href="#input-json-schema-type-point2"><code>Point2</code></a>
 </td>
 					<td>No</td>
 					<td>The baseline start, [x, y] in mm, or {x, y}; in `[x, y]` each is a number or an expression over the design&rsquo;s parameters as a string (`&ldquo;plate_width / 2&rdquo;`), which the text keeps and follows. Needed to make a text; when editing, kept when left out (and moving a text replaces its expressions with numbers). Does not place a text on a `path`.</td>
@@ -427,8 +427,8 @@ Input JSON Schema
 			</tr>
 			<tr>
 					<td><code>edits</code></td>
-					<td><code>array&lt;</code><a href="#input-json-schema-type-textedit"><code>TextEdit</code></a>
-<code>&gt;</code></td>
+					<td><code>array</code> of (<a href="#input-json-schema-type-textedit"><code>TextEdit</code></a>
+)</td>
 					<td>No</td>
 					<td>Several texts changed together: each is `link` or `entity` with the keys to change. minItems: <code>1</code>; maxItems: <code>1000</code></td>
 			</tr>
@@ -519,8 +519,8 @@ Input JSON Schema
 </ul>
 <h3 data-hextra-search-id="structure-at">Structure: <code>at</code><span class="hx:absolute hx:-mt-20" id="structure-at"></span>
     <a href="#structure-at" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>anyOf 1</code> — <code>array&lt;</code><a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
-<code>&gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+): minItems: <code>2</code>; maxItems: <code>2</code>
 <ul>
 <li><code>Array item</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
 </li>
@@ -548,10 +548,10 @@ Input JSON Schema
 <li><code>anyOf 2</code> — <code>string</code>: minLength: <code>1</code>; maxLength: <code>4096</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></li>
 </ul>
 <h4 data-hextra-search-id="input-json-schema-type-point2">Input JSON Schema type Point2<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-point2"></span>
-    <a href="#input-json-schema-type-point2" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt; `` number `` &gt;</code> | <code>object</code></p>
+    <a href="#input-json-schema-type-point2" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<code>number</code>) | <code>object</code></p>
 <p>A sketch point in mm: [x, y] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;}.</p>
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>2</code>; maxItems: <code>2</code>
 <ul>
 <li><code>Array item</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
 </ul>
@@ -590,8 +590,8 @@ Input JSON Schema
 			</tr>
 			<tr>
 					<td><code>at</code></td>
-					<td><code>array&lt;</code><a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
-<code>&gt;</code> | <a href="#input-json-schema-type-point2"><code>Point2</code></a>
+					<td><code>array</code> of (<a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+) | <a href="#input-json-schema-type-point2"><code>Point2</code></a>
 </td>
 					<td>No</td>
 					<td>The baseline start, [x, y] in mm, or {x, y}; in `[x, y]` each is a number or an expression over the design&rsquo;s parameters as a string (`&ldquo;plate_width / 2&rdquo;`), which the text keeps and follows. Needed to make a text; when editing, kept when left out (and moving a text replaces its expressions with numbers). Does not place a text on a `path`.</td>
@@ -1033,7 +1033,7 @@ Input JSON Schema
 	<tbody>
 			<tr>
 					<td><code>curves</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The ids of its curves.</td>
 			</tr>
@@ -1073,8 +1073,8 @@ Input JSON Schema
 	<tbody>
 			<tr>
 					<td><code>edits</code></td>
-					<td><code>array&lt;</code><a href="#output-json-schema-type-textchange"><code>TextChange</code></a>
-<code>&gt;</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-textchange"><code>TextChange</code></a>
+)</td>
 					<td>Yes</td>
 					<td>Each edit&rsquo;s result, in order.</td>
 			</tr>
@@ -1086,7 +1086,7 @@ Input JSON Schema
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
 			</tr>
@@ -1152,7 +1152,7 @@ Input JSON Schema
 	<tbody>
 			<tr>
 					<td><code>curves</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The ids of its curves.</td>
 			</tr>
@@ -1183,7 +1183,7 @@ Input JSON Schema
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
 			</tr>

@@ -10,7 +10,7 @@
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
 <title>inspect.measure – CAD Reference</title>
   <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema How `inspect.measure` selects: bodies, or one or two picked items. With `items`, `bodies` and `names_only` are not read, so the check leaves them alone.
-Field Type Required here Description / constraints bodies string | array&lt; `` string `` &gt; | null No The bodies to measure, by name. Default: all. Not read with `items`. items array&lt; `` object `` &gt; No One or two selections to measure, instead of bodies: a face or edge `{type, body, point}`, `{type, body, index}` (as `model.faces` and `model.edges` list it) or both, or a body, vertex, sketch curve or profile as `Sel` has it. minItems: 1; maxItems: 1000 names_only boolean | null No Give each body’s name and its definition’s and measure nothing. Default: false. Not read with `items`. default: null Structure: bodies anyOf 1 — string anyOf 2 — array&lt; `` string `` &gt;: maxItems: 10000 Array item — string anyOf 3 — null Structure: items Array item — object Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;How `inspect.measure` selects: bodies, or one or two picked items. With `items`, `bodies` and\n`names_only` are not read, so the check leaves them alone.&#34;, &#34;properties&#34;: { &#34;bodies&#34;: { &#34;anyOf&#34;: [ { &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;maxItems&#34;: 10000, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ], &#34;description&#34;: &#34;The bodies to measure, by name. Default: all. Not read with `items`.&#34; }, &#34;items&#34;: { &#34;description&#34;: &#34;One or two selections to measure, instead of bodies: a face or edge `{type, body, point}`,\n`{type, body, index}` (as `model.faces` and `model.edges` list it) or both, or a body,\nvertex, sketch curve or profile as `Sel` has it.&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;maxItems&#34;: 1000, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; }, &#34;names_only&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Give each body&#39;s name and its definition&#39;s and measure nothing. Default: false. Not read\nwith `items`.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;MeasureParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.45.0/commands/inspect.measure.html" itemprop="url" />
+Field Type Required here Description / constraints bodies string | array of (string) | null No The bodies to measure, by name. Default: all. Not read with `items`. items array of (object) No One or two selections to measure, instead of bodies: a face or edge `{type, body, point}`, `{type, body, index}` (as `model.faces` and `model.edges` list it) or both, or a body, vertex, sketch curve or profile as `Sel` has it. minItems: 1; maxItems: 1000 names_only boolean | null No Give each body’s name and its definition’s and measure nothing. Default: false. Not read with `items`. default: null Structure: bodies anyOf 1 — string anyOf 2 — array of (string): maxItems: 10000 Array item — string anyOf 3 — null Structure: items Array item — object Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;How `inspect.measure` selects: bodies, or one or two picked items. With `items`, `bodies` and\n`names_only` are not read, so the check leaves them alone.&#34;, &#34;properties&#34;: { &#34;bodies&#34;: { &#34;anyOf&#34;: [ { &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;maxItems&#34;: 10000, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ], &#34;description&#34;: &#34;The bodies to measure, by name. Default: all. Not read with `items`.&#34; }, &#34;items&#34;: { &#34;description&#34;: &#34;One or two selections to measure, instead of bodies: a face or edge `{type, body, point}`,\n`{type, body, index}` (as `model.faces` and `model.edges` list it) or both, or a body,\nvertex, sketch curve or profile as `Sel` has it.&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;maxItems&#34;: 1000, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; }, &#34;names_only&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Give each body&#39;s name and its definition&#39;s and measure nothing. Default: false. Not read\nwith `items`.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;MeasureParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.45.0/commands/inspect.measure.html" itemprop="url" />
 
 <meta property="og:title" content="inspect.measure">
 <meta
@@ -34,13 +34,13 @@ Input JSON Schema
 	
 			
 					bodies
-					string | array&lt; `` string `` &gt; | null
+					string | array of (string) | null
 					No
 					The bodies to measure, by name. Default: all. Not read with `items`.
 			
 			
 					items
-					array&lt; `` object `` &gt;
+					array of (object)
 					No
 					One or two selections to measure, instead of bodies: a face or edge `{type, body, point}`, `{type, body, index}` (as `model.faces` and `model.edges` list it) or both, or a body, vertex, sketch curve or profile as `Sel` has it. minItems: 1; maxItems: 1000
 			
@@ -55,7 +55,7 @@ Input JSON Schema
 Structure: bodies
     
 anyOf 1 — string
-anyOf 2 — array&lt; `` string `` &gt;: maxItems: 10000
+anyOf 2 — array of (string): maxItems: 10000
 
 Array item — string
 
@@ -134,15 +134,15 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 	<meta itemprop="name" content="inspect.measure">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema How `inspect.measure` selects: bodies, or one or two picked items. With `items`, `bodies` and `names_only` are not read, so the check leaves them alone.
-Field Type Required here Description / constraints bodies string | array&lt; `` string `` &gt; | null No The bodies to measure, by name. Default: all. Not read with `items`. items array&lt; `` object `` &gt; No One or two selections to measure, instead of bodies: a face or edge `{type, body, point}`, `{type, body, index}` (as `model.faces` and `model.edges` list it) or both, or a body, vertex, sketch curve or profile as `Sel` has it. minItems: 1; maxItems: 1000 names_only boolean | null No Give each body’s name and its definition’s and measure nothing. Default: false. Not read with `items`. default: null Structure: bodies anyOf 1 — string anyOf 2 — array&lt; `` string `` &gt;: maxItems: 10000 Array item — string anyOf 3 — null Structure: items Array item — object Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;How `inspect.measure` selects: bodies, or one or two picked items. With `items`, `bodies` and\n`names_only` are not read, so the check leaves them alone.&#34;, &#34;properties&#34;: { &#34;bodies&#34;: { &#34;anyOf&#34;: [ { &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;maxItems&#34;: 10000, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ], &#34;description&#34;: &#34;The bodies to measure, by name. Default: all. Not read with `items`.&#34; }, &#34;items&#34;: { &#34;description&#34;: &#34;One or two selections to measure, instead of bodies: a face or edge `{type, body, point}`,\n`{type, body, index}` (as `model.faces` and `model.edges` list it) or both, or a body,\nvertex, sketch curve or profile as `Sel` has it.&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;maxItems&#34;: 1000, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; }, &#34;names_only&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Give each body&#39;s name and its definition&#39;s and measure nothing. Default: false. Not read\nwith `items`.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;MeasureParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
-	<meta itemprop="wordCount" content="3282">
+Field Type Required here Description / constraints bodies string | array of (string) | null No The bodies to measure, by name. Default: all. Not read with `items`. items array of (object) No One or two selections to measure, instead of bodies: a face or edge `{type, body, point}`, `{type, body, index}` (as `model.faces` and `model.edges` list it) or both, or a body, vertex, sketch curve or profile as `Sel` has it. minItems: 1; maxItems: 1000 names_only boolean | null No Give each body’s name and its definition’s and measure nothing. Default: false. Not read with `items`. default: null Structure: bodies anyOf 1 — string anyOf 2 — array of (string): maxItems: 10000 Array item — string anyOf 3 — null Structure: items Array item — object Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;How `inspect.measure` selects: bodies, or one or two picked items. With `items`, `bodies` and\n`names_only` are not read, so the check leaves them alone.&#34;, &#34;properties&#34;: { &#34;bodies&#34;: { &#34;anyOf&#34;: [ { &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;maxItems&#34;: 10000, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ], &#34;description&#34;: &#34;The bodies to measure, by name. Default: all. Not read with `items`.&#34; }, &#34;items&#34;: { &#34;description&#34;: &#34;One or two selections to measure, instead of bodies: a face or edge `{type, body, point}`,\n`{type, body, index}` (as `model.faces` and `model.edges` list it) or both, or a body,\nvertex, sketch curve or profile as `Sel` has it.&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;maxItems&#34;: 1000, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; }, &#34;names_only&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Give each body&#39;s name and its definition&#39;s and measure nothing. Default: false. Not read\nwith `items`.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;MeasureParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="3270">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="inspect.measure">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema How `inspect.measure` selects: bodies, or one or two picked items. With `items`, `bodies` and `names_only` are not read, so the check leaves them alone.
-Field Type Required here Description / constraints bodies string | array&lt; `` string `` &gt; | null No The bodies to measure, by name. Default: all. Not read with `items`. items array&lt; `` object `` &gt; No One or two selections to measure, instead of bodies: a face or edge `{type, body, point}`, `{type, body, index}` (as `model.faces` and `model.edges` list it) or both, or a body, vertex, sketch curve or profile as `Sel` has it. minItems: 1; maxItems: 1000 names_only boolean | null No Give each body’s name and its definition’s and measure nothing. Default: false. Not read with `items`. default: null Structure: bodies anyOf 1 — string anyOf 2 — array&lt; `` string `` &gt;: maxItems: 10000 Array item — string anyOf 3 — null Structure: items Array item — object Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;How `inspect.measure` selects: bodies, or one or two picked items. With `items`, `bodies` and\n`names_only` are not read, so the check leaves them alone.&#34;, &#34;properties&#34;: { &#34;bodies&#34;: { &#34;anyOf&#34;: [ { &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;maxItems&#34;: 10000, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ], &#34;description&#34;: &#34;The bodies to measure, by name. Default: all. Not read with `items`.&#34; }, &#34;items&#34;: { &#34;description&#34;: &#34;One or two selections to measure, instead of bodies: a face or edge `{type, body, point}`,\n`{type, body, index}` (as `model.faces` and `model.edges` list it) or both, or a body,\nvertex, sketch curve or profile as `Sel` has it.&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;maxItems&#34;: 1000, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; }, &#34;names_only&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Give each body&#39;s name and its definition&#39;s and measure nothing. Default: false. Not read\nwith `items`.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;MeasureParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+Field Type Required here Description / constraints bodies string | array of (string) | null No The bodies to measure, by name. Default: all. Not read with `items`. items array of (object) No One or two selections to measure, instead of bodies: a face or edge `{type, body, point}`, `{type, body, index}` (as `model.faces` and `model.edges` list it) or both, or a body, vertex, sketch curve or profile as `Sel` has it. minItems: 1; maxItems: 1000 names_only boolean | null No Give each body’s name and its definition’s and measure nothing. Default: false. Not read with `items`. default: null Structure: bodies anyOf 1 — string anyOf 2 — array of (string): maxItems: 10000 Array item — string anyOf 3 — null Structure: items Array item — object Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;How `inspect.measure` selects: bodies, or one or two picked items. With `items`, `bodies` and\n`names_only` are not read, so the check leaves them alone.&#34;, &#34;properties&#34;: { &#34;bodies&#34;: { &#34;anyOf&#34;: [ { &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;maxItems&#34;: 10000, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;null&#34; } ], &#34;description&#34;: &#34;The bodies to measure, by name. Default: all. Not read with `items`.&#34; }, &#34;items&#34;: { &#34;description&#34;: &#34;One or two selections to measure, instead of bodies: a face or edge `{type, body, point}`,\n`{type, body, index}` (as `model.faces` and `model.edges` list it) or both, or a body,\nvertex, sketch curve or profile as `Sel` has it.&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;object&#34; }, &#34;maxItems&#34;: 1000, &#34;minItems&#34;: 1, &#34;type&#34;: &#34;array&#34; }, &#34;names_only&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Give each body&#39;s name and its definition&#39;s and measure nothing. Default: false. Not read\nwith `items`.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;MeasureParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" as="style" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" rel="stylesheet" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
 
   
 
@@ -510,13 +510,13 @@ Field Type Required here Description / constraints bodies string | array&lt; `` 
 	<tbody>
 			<tr>
 					<td><code>bodies</code></td>
-					<td><code>string</code> | <code>array&lt; `` string `` &gt;</code> | <code>null</code></td>
+					<td><code>string</code> | <code>array</code> of (<code>string</code>) | <code>null</code></td>
 					<td>No</td>
 					<td>The bodies to measure, by name. Default: all. Not read with `items`.</td>
 			</tr>
 			<tr>
 					<td><code>items</code></td>
-					<td><code>array&lt; `` object `` &gt;</code></td>
+					<td><code>array</code> of (<code>object</code>)</td>
 					<td>No</td>
 					<td>One or two selections to measure, instead of bodies: a face or edge `{type, body, point}`, `{type, body, index}` (as `model.faces` and `model.edges` list it) or both, or a body, vertex, sketch curve or profile as `Sel` has it. minItems: <code>1</code>; maxItems: <code>1000</code></td>
 			</tr>
@@ -531,7 +531,7 @@ Field Type Required here Description / constraints bodies string | array&lt; `` 
 <h3 data-hextra-search-id="structure-bodies">Structure: <code>bodies</code><span class="hx:absolute hx:-mt-20" id="structure-bodies"></span>
     <a href="#structure-bodies" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li><code>anyOf 1</code> — <code>string</code></li>
-<li><code>anyOf 2</code> — <code>array&lt; `` string `` &gt;</code>: maxItems: <code>10000</code>
+<li><code>anyOf 2</code> — <code>array</code> of (<code>string</code>): maxItems: <code>10000</code>
 <ul>
 <li><code>Array item</code> — <code>string</code></li>
 </ul>
@@ -615,7 +615,7 @@ Field Type Required here Description / constraints bodies string | array&lt; `` 
 	<tbody>
 			<tr>
 					<td><code>param_warnings</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
 			</tr>
@@ -736,7 +736,7 @@ Field Type Required here Description / constraints bodies string | array&lt; `` 
 			</tr>
 			<tr>
 					<td><code>notes</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Anything the measurement says about itself.</td>
 			</tr>
@@ -796,8 +796,8 @@ Field Type Required here Description / constraints bodies string | array&lt; `` 
 	<tbody>
 			<tr>
 					<td><code>bodies</code></td>
-					<td><code>array&lt;</code><a href="#output-json-schema-type-bodyname"><code>BodyName</code></a>
-<code>&gt;</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-bodyname"><code>BodyName</code></a>
+)</td>
 					<td>Yes</td>
 					<td></td>
 			</tr>
@@ -824,13 +824,13 @@ Field Type Required here Description / constraints bodies string | array&lt; `` 
 	<tbody>
 			<tr>
 					<td><code>max</code></td>
-					<td><code>array&lt; `` number `` &gt;</code></td>
+					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
 					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>min</code></td>
-					<td><code>array&lt; `` number `` &gt;</code></td>
+					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
 					<td>minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
@@ -950,8 +950,8 @@ Field Type Required here Description / constraints bodies string | array&lt; `` 
 	<tbody>
 			<tr>
 					<td><code>bodies</code></td>
-					<td><code>array&lt;</code><a href="#output-json-schema-type-measuredbody"><code>MeasuredBody</code></a>
-<code>&gt;</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-measuredbody"><code>MeasuredBody</code></a>
+)</td>
 					<td>Yes</td>
 					<td></td>
 			</tr>
@@ -1032,7 +1032,7 @@ Field Type Required here Description / constraints bodies string | array&lt; `` 
 	<tbody>
 			<tr>
 					<td><code>items</code></td>
-					<td><code>array&lt; `` object `` &gt;</code></td>
+					<td><code>array</code> of (<code>object</code>)</td>
 					<td>Yes</td>
 					<td>Each item described: its kind, what it is and its own figures.</td>
 			</tr>

@@ -83,14 +83,14 @@ Referenced types
 	<meta itemprop="name" content="library.apply">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Copy one library entry, at an exact revision, into this design in one undo step: an appearance onto bodies, faces or components, or a physical material (assigned to bodies).
 Field Type Required here Description / constraints entry string Yes The entry’s qualified id, as `library.inspect` lists it (at most 129 bytes). path string Yes The library file. revision string Yes The entry’s revision, as `library.inspect` lists it: the SHA-256 of its content, 64 hex digits. An entry whose content has changed since is refused. name string | null No For a physical material: the name to give it in this design (1 to 128 bytes). Default: the entry’s name. A material of that name already in the design is reused if it is the same, and refused if it differs. An appearance entry refuses it. targets LibraryTargets No What to copy it onto. An appearance needs at least one target; a physical material takes bodies only, and with none it is only added to the design. default: {&#34;bodies&#34;: [], &#34;components&#34;: [], &#34;faces&#34;: []} Referenced types Input JSON Schema type LibraryFace object">
-	<meta itemprop="wordCount" content="1341">
+	<meta itemprop="wordCount" content="1325">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="library.apply">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Copy one library entry, at an exact revision, into this design in one undo step: an appearance onto bodies, faces or components, or a physical material (assigned to bodies).
 Field Type Required here Description / constraints entry string Yes The entry’s qualified id, as `library.inspect` lists it (at most 129 bytes). path string Yes The library file. revision string Yes The entry’s revision, as `library.inspect` lists it: the SHA-256 of its content, 64 hex digits. An entry whose content has changed since is refused. name string | null No For a physical material: the name to give it in this design (1 to 128 bytes). Default: the entry’s name. A material of that name already in the design is reused if it is the same, and refused if it differs. An appearance entry refuses it. targets LibraryTargets No What to copy it onto. An appearance needs at least one target; a physical material takes bodies only, and with none it is only added to the design. default: {&#34;bodies&#34;: [], &#34;components&#34;: [], &#34;faces&#34;: []} Referenced types Input JSON Schema type LibraryFace object">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" as="style" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" rel="stylesheet" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
 
   
 
@@ -515,7 +515,7 @@ Field Type Required here Description / constraints entry string Yes The entry’
 			</tr>
 			<tr>
 					<td><code>point</code></td>
-					<td><code>array&lt; `` number `` &gt;</code></td>
+					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
 					<td>A point on the face. minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
@@ -536,20 +536,20 @@ Field Type Required here Description / constraints entry string Yes The entry’
 	<tbody>
 			<tr>
 					<td><code>bodies</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>Bodies, by name. default: <code>[]</code></td>
 			</tr>
 			<tr>
 					<td><code>components</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>Components, by name. default: <code>[]</code></td>
 			</tr>
 			<tr>
 					<td><code>faces</code></td>
-					<td><code>array&lt;</code><a href="#input-json-schema-type-libraryface"><code>LibraryFace</code></a>
-<code>&gt;</code></td>
+					<td><code>array</code> of (<a href="#input-json-schema-type-libraryface"><code>LibraryFace</code></a>
+)</td>
 					<td>No</td>
 					<td>Faces, each by its body and a point on it (each coordinate finite and under 1e9 in size). default: <code>[]</code></td>
 			</tr>
@@ -714,7 +714,7 @@ Field Type Required here Description / constraints entry string Yes The entry’
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
 			</tr>
@@ -729,22 +729,22 @@ Field Type Required here Description / constraints entry string Yes The entry’
 <li><code>anyOf 1</code> — <code>object</code>: An appearance: what appearance.assign assigned it to, and the look.
 <ul>
 <li><code>appearance</code> — <code>object \| null</code> (required in this object): The look assigned: name, colour (`#rrggbb`), opacity and pbr when it has one.</li>
-<li><code>bodies</code> — <code>array&lt; `` string `` &gt;</code> (required in this object): The bodies.
+<li><code>bodies</code> — <code>array</code> of (<code>string</code>) (required in this object): The bodies.
 <ul>
 <li><code>Array item</code> — <code>string</code></li>
 </ul>
 </li>
-<li><code>components</code> — <code>array&lt; `` string `` &gt;</code> (required in this object): The components.
+<li><code>components</code> — <code>array</code> of (<code>string</code>) (required in this object): The components.
 <ul>
 <li><code>Array item</code> — <code>string</code></li>
 </ul>
 </li>
-<li><code>faces</code> — <code>array&lt; `` object `` &gt;</code> (required in this object): The faces, each by its body and the point given.
+<li><code>faces</code> — <code>array</code> of (<code>object</code>) (required in this object): The faces, each by its body and the point given.
 <ul>
 <li><code>Array item</code> — <code>object</code>
 <ul>
 <li><code>body</code> — <code>string</code></li>
-<li><code>point</code> — <code>array&lt; `` number `` &gt;</code>
+<li><code>point</code> — <code>array</code> of (<code>number</code>)
 <ul>
 <li>Further nesting: see exact JSON Schema.</li>
 </ul>
@@ -757,7 +757,7 @@ Field Type Required here Description / constraints entry string Yes The entry’
 </li>
 <li><code>anyOf 2</code> — <code>object</code>: A physical material: its name in this design, whether one already there was reused, and the bodies it was assigned to.
 <ul>
-<li><code>bodies</code> — <code>array&lt; `` string `` &gt;</code> (required in this object): The bodies.
+<li><code>bodies</code> — <code>array</code> of (<code>string</code>) (required in this object): The bodies.
 <ul>
 <li><code>Array item</code> — <code>string</code></li>
 </ul>

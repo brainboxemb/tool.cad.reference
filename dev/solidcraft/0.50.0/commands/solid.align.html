@@ -35,13 +35,13 @@ Input JSON Schema
 
 	<meta itemprop="name" content="solid.align">
 	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Move bodies so that a point, face, plane or frame on them meets another one, as a feature in the timeline (one undo step). Each side is one of: a point (`from`, `to`), a planar face picked by a point on it (`from_face`, `to_face`), a plane (`from_plane`, `to_plane`) or a frame (`from_frame`, `to_frame`); give one key for each side. A plane or a frame is worked out again whenever the design changes, so the bodies follow it. Faces, planes and frames also turn the bodies so that they meet (the first side’s face against the second’s, or with `flip` side by side); a point onto a plane moves along the plane’s normal. `axes` keeps the move to some world axes and only goes with two points. Align makes no body, so `body_name` and `body_names` do nothing here (as for Remove), and `participants` changes nothing in the result.">
-	<meta itemprop="wordCount" content="6563">
+	<meta itemprop="wordCount" content="6495">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="solid.align">
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Move bodies so that a point, face, plane or frame on them meets another one, as a feature in the timeline (one undo step). Each side is one of: a point (`from`, `to`), a planar face picked by a point on it (`from_face`, `to_face`), a plane (`from_plane`, `to_plane`) or a frame (`from_frame`, `to_frame`); give one key for each side. A plane or a frame is worked out again whenever the design changes, so the bodies follow it. Faces, planes and frames also turn the bodies so that they meet (the first side’s face against the second’s, or with `flip` side by side); a point onto a plane moves along the plane’s normal. `axes` keeps the move to some world axes and only goes with two points. Align makes no body, so `body_name` and `body_names` do nothing here (as for Remove), and `participants` changes nothing in the result.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" as="style" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" rel="stylesheet" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
 
   
 
@@ -417,7 +417,7 @@ Input JSON Schema
 	<tbody>
 			<tr>
 					<td><code>bodies</code></td>
-					<td><code>string</code> | <code>array&lt; `` string `` &gt;</code></td>
+					<td><code>string</code> | <code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies to move, by name: one, or a list of 1 to 10 000.</td>
 			</tr>
@@ -534,7 +534,7 @@ Input JSON Schema
 <h3 data-hextra-search-id="structure-bodies">Structure: <code>bodies</code><span class="hx:absolute hx:-mt-20" id="structure-bodies"></span>
     <a href="#structure-bodies" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li><code>anyOf 1</code> — <code>string</code></li>
-<li><code>anyOf 2</code> — <code>array&lt; `` string `` &gt;</code>: minItems: <code>1</code>; maxItems: <code>10000</code>
+<li><code>anyOf 2</code> — <code>array</code> of (<code>string</code>): minItems: <code>1</code>; maxItems: <code>10000</code>
 <ul>
 <li><code>Array item</code> — <code>string</code></li>
 </ul>
@@ -554,7 +554,7 @@ Input JSON Schema
 </ul>
 <h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
     <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="input-json-schema-type-alignaxes">Input JSON Schema type AlignAxes<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-alignaxes"></span>
-    <a href="#input-json-schema-type-alignaxes" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt; `` boolean `` &gt;</code></p>
+    <a href="#input-json-schema-type-alignaxes" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<code>boolean</code>)</p>
 <p>Which world axes the move follows: [x, y, z] booleans, at least one true. minItems: <code>3</code>; maxItems: <code>3</code></p>
 <ul>
 <li><code>Array item</code> — <code>boolean</code></li>
@@ -591,10 +591,10 @@ Input JSON Schema
 </li>
 </ul>
 <h4 data-hextra-search-id="input-json-schema-type-alignpoint">Input JSON Schema type AlignPoint<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-alignpoint"></span>
-    <a href="#input-json-schema-type-alignpoint" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt; `` number `` &gt;</code> | <code>string</code> | <code>object</code></p>
+    <a href="#input-json-schema-type-alignpoint" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<code>number</code>) | <code>string</code> | <code>object</code></p>
 <p>A point: [x, y, z] in mm, the text &ldquo;origin&rdquo; (any case), or {&ldquo;snap&rdquo;?, &ldquo;at&rdquo;}: the nearest vertex, edge midpoint, planar face centre or circular edge centre of the model to the point `at`. {&ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;} is not a point here.</p>
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
 </ul>
@@ -602,9 +602,9 @@ Input JSON Schema
 <li><code>anyOf 2</code> — <code>string</code>: pattern: <code>&quot;^[Oo][Rr][Ii][Gg][Ii][Nn]$&quot;</code></li>
 <li><code>anyOf 3</code> — <code>object</code>
 <ul>
-<li><code>at</code> — <code>array&lt; `` number `` &gt;</code> | <code>object</code> (required in this object): The point to snap near: [x, y, z] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;}, in mm.
+<li><code>at</code> — <code>array</code> of (<code>number</code>) | <code>object</code> (required in this object): The point to snap near: [x, y, z] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;}, in mm.
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
 </ul>
@@ -643,11 +643,11 @@ Input JSON Schema
 </ul>
 </li>
 <li><code>body</code> — <code>string</code>: The body a face name is on.</li>
-<li><code>circle</code> — <code>array&lt; `` number `` &gt;</code> | <code>object</code> | <code>string</code>: The centre of a round end: a point [x, y, z] on its wall, rim or centre, or the round face&rsquo;s name.
+<li><code>circle</code> — <code>array</code> of (<code>number</code>) | <code>object</code> | <code>string</code>: The centre of a round end: a point [x, y, z] on its wall, rim or centre, or the round face&rsquo;s name.
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code> | <code>object</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>) | <code>object</code>
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li>Further nesting: see exact JSON Schema.</li>
 </ul>
@@ -662,9 +662,9 @@ Input JSON Schema
 <li><code>anyOf 2</code> — <code>string</code></li>
 </ul>
 </li>
-<li><code>corner</code> — <code>array&lt; `` number `` &gt;</code> | <code>object</code>: An edge origin: a point near one end of the edge, for the corner there.
+<li><code>corner</code> — <code>array</code> of (<code>number</code>) | <code>object</code>: An edge origin: a point near one end of the edge, for the corner there.
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>
@@ -678,9 +678,9 @@ Input JSON Schema
 </li>
 </ul>
 </li>
-<li><code>edge</code> — <code>array&lt; `` number `` &gt;</code> | <code>object</code>: A point [x, y, z] on an edge of a planar face.
+<li><code>edge</code> — <code>array</code> of (<code>number</code>) | <code>object</code>: A point [x, y, z] on an edge of a planar face.
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>
@@ -695,11 +695,11 @@ Input JSON Schema
 </ul>
 </li>
 <li><code>end</code> — <code>string</code>: A circle&rsquo;s end: the name of the face across its rim there.</li>
-<li><code>face</code> — <code>array&lt; `` number `` &gt;</code> | <code>object</code> | <code>string</code>: The centre of a planar face: a point on it [x, y, z], or its name.
+<li><code>face</code> — <code>array</code> of (<code>number</code>) | <code>object</code> | <code>string</code>: The centre of a planar face: a point on it [x, y, z], or its name.
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code> | <code>object</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>) | <code>object</code>
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li>Further nesting: see exact JSON Schema.</li>
 </ul>
@@ -716,9 +716,9 @@ Input JSON Schema
 </li>
 <li><code>frame</code> — <code>object</code>: An explicit frame {origin: [x, y, z], z: [x, y, z], x?: [x, y, z]}.</li>
 <li><code>occurrence</code> — <code>number \| string</code>: The occurrence the origin is on, by id or name. Default: found from the point, or the named face&rsquo;s component.</li>
-<li><code>on</code> — <code>array&lt; `` number `` &gt;</code> | <code>object</code>: An edge origin: a point on the face to use.
+<li><code>on</code> — <code>array</code> of (<code>number</code>) | <code>object</code>: An edge origin: a point on the face to use.
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>
@@ -746,9 +746,9 @@ Input JSON Schema
 <li><code>anyOf 2</code> — <code>object</code></li>
 </ul>
 </li>
-<li><code>point</code> — <code>array&lt; `` number `` &gt;</code> | <code>object</code>: A point [x, y, z].
+<li><code>point</code> — <code>array</code> of (<code>number</code>) | <code>object</code>: A point [x, y, z].
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>
@@ -762,11 +762,11 @@ Input JSON Schema
 </li>
 </ul>
 </li>
-<li><code>x</code> — <code>array&lt; `` number `` &gt;</code> | <code>object</code> | <code>string</code> | <code>object</code>: The frame&rsquo;s turn about z: a direction [x, y, z], a face&rsquo;s name or {face: [x, y, z]}.
+<li><code>x</code> — <code>array</code> of (<code>number</code>) | <code>object</code> | <code>string</code> | <code>object</code>: The frame&rsquo;s turn about z: a direction [x, y, z], a face&rsquo;s name or {face: [x, y, z]}.
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code> | <code>object</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>) | <code>object</code>
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li>Further nesting: see exact JSON Schema.</li>
 </ul>
@@ -782,9 +782,9 @@ Input JSON Schema
 <li><code>anyOf 3</code> — <code>object</code></li>
 </ul>
 </li>
-<li><code>z</code> — <code>array&lt; `` number `` &gt;</code> | <code>object</code>: The frame&rsquo;s z axis, a direction [x, y, z], where it is not the face&rsquo;s normal.
+<li><code>z</code> — <code>array</code> of (<code>number</code>) | <code>object</code>: The frame&rsquo;s z axis, a direction [x, y, z], where it is not the face&rsquo;s normal.
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>
@@ -828,7 +828,7 @@ Input JSON Schema
 <li><code>anyOf 2</code> — <code>string</code>: minLength: <code>1</code>; maxLength: <code>4096</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></li>
 </ul>
 <h4 data-hextra-search-id="input-json-schema-type-occurrencepath">Input JSON Schema type OccurrencePath<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-occurrencepath"></span>
-    <a href="#input-json-schema-type-occurrencepath" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt; `` integer `` &gt;</code></p>
+    <a href="#input-json-schema-type-occurrencepath" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<code>integer</code>)</p>
 <p>An exact placement path: 1 to 64 occurrence ids from the root down. minItems: <code>1</code>; maxItems: <code>64</code></p>
 <ul>
 <li><code>Array item</code> — <code>integer</code>: minimum: <code>0</code>; maximum: <code>18446744073709551615</code></li>
@@ -861,10 +861,10 @@ Input JSON Schema
 </li>
 </ul>
 <h4 data-hextra-search-id="input-json-schema-type-point3">Input JSON Schema type Point3<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-point3"></span>
-    <a href="#input-json-schema-type-point3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt; `` number `` &gt;</code> | <code>object</code></p>
+    <a href="#input-json-schema-type-point3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<code>number</code>) | <code>object</code></p>
 <p>A point in mm: [x, y, z] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;}.</p>
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt; `` number `` &gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
 </ul>
@@ -878,12 +878,12 @@ Input JSON Schema
 </li>
 </ul>
 <h4 data-hextra-search-id="input-json-schema-type-pointexpr3">Input JSON Schema type PointExpr3<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-pointexpr3"></span>
-    <a href="#input-json-schema-type-pointexpr3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;</code><a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
-<code>&gt;</code> | <code>object</code></p>
+    <a href="#input-json-schema-type-pointexpr3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+) | <code>object</code></p>
 <p>A point: [x, y, z] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;}, each a number in mm or a length expression.</p>
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt;</code><a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
-<code>&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
 </li>
@@ -904,11 +904,11 @@ Input JSON Schema
     <a href="#input-json-schema-type-sketchref" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
 <p>A sketch&rsquo;s feature id (a number) or its name.</p>
 <h4 data-hextra-search-id="input-json-schema-type-stringlist">Input JSON Schema type StringList<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-stringlist"></span>
-    <a href="#input-json-schema-type-stringlist" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code> | <code>array&lt; `` string `` &gt;</code></p>
+    <a href="#input-json-schema-type-stringlist" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code> | <code>array</code> of (<code>string</code>)</p>
 <p>A name, or a list of names.</p>
 <ul>
 <li><code>anyOf 1</code> — <code>string</code></li>
-<li><code>anyOf 2</code> — <code>array&lt; `` string `` &gt;</code>: maxItems: <code>10000</code>
+<li><code>anyOf 2</code> — <code>array</code> of (<code>string</code>): maxItems: <code>10000</code>
 <ul>
 <li><code>Array item</code> — <code>string</code></li>
 </ul>
@@ -2167,19 +2167,19 @@ Input JSON Schema
 	<tbody>
 			<tr>
 					<td><code>bodies</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Every body after the feature.</td>
 			</tr>
 			<tr>
 					<td><code>changed_bodies</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that were there before and now have other geometry.</td>
 			</tr>
 			<tr>
 					<td><code>created_bodies</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The bodies the feature made.</td>
 			</tr>
@@ -2203,7 +2203,7 @@ Input JSON Schema
 			</tr>
 			<tr>
 					<td><code>removed_bodies</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>Bodies that are gone.</td>
 			</tr>
@@ -2228,7 +2228,7 @@ Input JSON Schema
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
-					<td><code>array&lt; `` string `` &gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
 			</tr>
