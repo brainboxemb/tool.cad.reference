@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Adds a view to a sheet: a base view of the model, or a projected, section or detail view of another view; points in sheet mm. Not on a cut sheet. Result: the view's id and place. Its reference: model_reference {\"command\": \"add_drawing_view\"}.",
+  "examples": [
+    {
+      "at": [
+        120,
+        150
+      ],
+      "cmd": "add_drawing_view",
+      "direction": "front",
+      "drawing": "D1",
+      "scale": "1:2",
+      "type": "base"
+    },
+    {
+      "cmd": "add_drawing_view",
+      "drawing": "D1",
+      "parent": 1,
+      "side": "right",
+      "type": "projected"
+    },
+    {
+      "cmd": "add_drawing_view",
+      "drawing": "D1",
+      "line": [
+        [
+          100,
+          150
+        ],
+        [
+          140,
+          150
+        ]
+      ],
+      "parent": 1,
+      "type": "section"
+    }
+  ],
+  "properties": {
+    "at": {
+      "description": "Where the view's middle goes (a detail's centre); beside its parent or in the sheet's middle when left out: [x, y] in sheet mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "center": {
+      "description": "A detail's circle on its parent: its centre: [x, y] in sheet mm",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "center_marks": {
+      "description": "Centre marks and centre lines worked out from the model (on when left out)",
+      "type": "boolean"
+    },
+    "cmd": {
+      "const": "add_drawing_view"
+    },
+    "direction": {
+      "description": "A base view's direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {\"toward_eye\": [x, y, z], \"x_axis\": [x, y, z]} or {\"toward_eye\", \"up\"} (a camera's); the front when left out",
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "drawing": {
+      "description": "The drawing: its id (D1) or name",
+      "type": "string"
+    },
+    "flip": {
+      "default": false,
+      "description": "A section seen the other way",
+      "type": "boolean"
+    },
+    "hatch": {
+      "description": "A section's cut faces hatched (on when left out)",
+      "type": "boolean"
+    },
+    "label": {
+      "description": "Its label; the default when left out",
+      "type": "string"
+    },
+    "letter": {
+      "description": "A section's or a detail's letter; the next free one when left out",
+      "type": "string"
+    },
+    "line": {
+      "description": "A section's line on its parent: two sheet points [[x, y], [x, y]]",
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "model_annotations": {
+      "description": "The model's annotations it sees square on (off when left out)",
+      "type": "boolean"
+    },
+    "parent": {
+      "description": "The view it comes from (projected, section and detail views)",
+      "type": "integer"
+    },
+    "radius": {
+      "description": "A detail's circle on its parent: its radius on the sheet, mm",
+      "type": "number"
+    },
+    "retrieved_dimensions": {
+      "description": "The sketch dimensions it sees square on (off when left out)",
+      "type": "boolean"
+    },
+    "scale": {
+      "description": "\"1:2\", \"2:1\" or a positive number; \"parent\" for its parent's; \"fit\" for one that fits the sheet (a base view's)",
+      "type": [
+        "string",
+        "number"
+      ]
+    },
+    "sheet": {
+      "description": "The sheet, from 0 (default 0)",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "side": {
+      "description": "A projected view's side of its parent; from at when left out",
+      "enum": [
+        "right",
+        "left",
+        "above",
+        "below",
+        "above_right",
+        "above_left",
+        "below_right",
+        "below_left"
+      ],
+      "type": "string"
+    },
+    "style": {
+      "additionalProperties": false,
+      "description": "How the view is drawn",
+      "properties": {
+        "hidden_lines": {
+          "default": false,
+          "type": "boolean"
+        },
+        "polygonal": {
+          "default": false,
+          "description": "Projected from a triangulation (quicker on large bodies)",
+          "type": "boolean"
+        },
+        "shaded": {
+          "default": false,
+          "type": "boolean"
+        },
+        "tangent_edges": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "subject": {
+      "description": "What a base view shows: {\"type\": \"design\"} (the bodies shown now), {\"type\": \"occurrence\", \"occurrence\": \"O1/O4\"} or {\"type\": \"bodies\", \"bodies\": [{\"body\": \"F2.b0\", \"occurrence\": \"O1\"}]}",
+      "properties": {
+        "type": {
+          "enum": [
+            "design",
+            "occurrence",
+            "bodies"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "type": {
+      "description": "The view's type",
+      "enum": [
+        "base",
+        "projected",
+        "section",
+        "detail"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "type"
+  ],
+  "title": "add_drawing_view",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

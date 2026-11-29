@@ -1,0 +1,12 @@
+[
+  {
+    "brief": false,
+    "path": "CAM: setups, operations and machines",
+    "permitted": true,
+    "query": "cam_setups",
+    "section": "CAM: setups, operations and machines",
+    "sections": [],
+    "text": "CAM: setups, operations and machines\n\n| Query | Fields | Result |\n|---|---|---|\n| `cam_setups` | | `setups`: each setup's fields (`visible` always) with `operations` (each with its `state`), `work` (`{origin, x, y, z}` in model coordinates, `stock_min`, `stock_max`, `bodies_top`, `safe_z` in work coordinates; or `{error}`) and `effective_dialect`; `machines`: `[{id, name, controller, tools}]` |\n\n## CAM: setups, operations and machines\n\n- **Eye** (`visible`, default true; the file writes it only when false):\n  the setup's toolpaths drawn in the view, the Browser's eye, kept in the\n  design. `cam_setup_edit` with `{\"visible\"}` alone is one undo step\n  named as a body's eye (`Hide Setup 1`, `Show Setup 1`), checks nothing\n  else and marks no toolpath out of date; `cam_setups` reports it on\n  every setup.\n\n## CAM: turning on a lathe\n\n- **A lathe setup:** the work Z is the spindle axis, `wcs.z` an axis or\n  a cylindrical face (the design's Z through the middle of the bodies\n  when left out), pointing away from the chuck; the work zero on the axis\n  at the part's face (or at the Z of `wcs.origin`'s point); `stock`\n  `around_bodies` is a bar: `side` on the radius, `top` in front of the\n  face, `bottom` behind the back; or a stock `body`. `lathe`\n  `{\"stock_bore\" (a diameter: a tube or a drilled hole), \"change_diameter\",\n  \"change_z\" (the tool change position; 50 mm clear of the stock when\n  left out), \"program_number\" (O1000), \"chuck_gap\" (how far the jaws are\n  behind the stock's back, for the lathe check)}`, cleared by null.\n  `cam_setups` gives such a setup `\"turning\": true` and its `work` with\n  `turning` `{part, stock_back, change}`: the turned profile (outside and\n  bore as chains `{x, z, bulge}`, x a radius) and the stock.\n",
+    "truncated": false
+  }
+]

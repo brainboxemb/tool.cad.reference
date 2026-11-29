@@ -1,0 +1,36 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Save a document as a MitCad project inside the workspace. An existing file requires overwrite:true.",
+  "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "document": {
+        "description": "Explicit document handle returned by document_create or document_open",
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string"
+      },
+      "overwrite": {
+        "default": false,
+        "description": "Explicitly allow replacement of an existing file",
+        "type": "boolean"
+      },
+      "path": {
+        "description": "Path within the configured workspace",
+        "maxLength": 4096,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "document",
+      "path"
+    ],
+    "type": "object"
+  },
+  "name": "document_save"
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sets a component's default material for its bodies without one of their own. Its reference: model_reference {\"command\": \"set_component_material\"}.",
+  "examples": [
+    {
+      "cmd": "set_component_material",
+      "component": "C0",
+      "material": "pla"
+    }
+  ],
+  "properties": {
+    "appearance_id": {
+      "description": "One of the material's appearances for its bodies without one of their own; left out: the material's default",
+      "type": "string"
+    },
+    "cmd": {
+      "const": "set_component_material"
+    },
+    "component": {
+      "description": "The component by uid (C0 the root) or name",
+      "type": "string"
+    },
+    "library": {
+      "description": "The material is that library's item, copied into the design (or its copy reused) in the same undo step",
+      "enum": [
+        "base",
+        "user",
+        "project"
+      ],
+      "type": "string"
+    },
+    "material": {
+      "description": "A material's id (with library: that library's item); null or left out: none of its own",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "project": {
+      "description": "The project's folder, when the design is in one (the project library's place)",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "component"
+  ],
+  "title": "set_component_material",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "MCP refuses its library form: library given as a library's name (or based_on as an object) reads or writes that library's folder; leave them out to work on the design's own items.",
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

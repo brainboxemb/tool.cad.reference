@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Break (crossings) or Split at Point (point): splits a curve into pieces that all stay, sharing their ends; a line's pieces collinear, an arc's equal; constraints and dimensions go to the piece they belong to. Result: made (the pieces, the curve first), notes. Its reference: model_reference {\"command\": \"sketch.break\"}.",
+  "examples": [
+    {
+      "at": [
+        5,
+        0
+      ],
+      "cmd": "sketch.break",
+      "curve": "c3",
+      "sketch": "F1"
+    },
+    {
+      "at": [
+        2,
+        0
+      ],
+      "cmd": "sketch.break",
+      "curve": "c3",
+      "mode": "point",
+      "sketch": "F1"
+    }
+  ],
+  "properties": {
+    "at": {
+      "description": "The pick [x, y]; with mode point also an existing point id (p<n>) that becomes the shared end",
+      "type": [
+        "array",
+        "string"
+      ]
+    },
+    "cmd": {
+      "const": "sketch.break"
+    },
+    "curve": {
+      "description": "The curve (c<n>)",
+      "type": "string"
+    },
+    "mode": {
+      "description": "crossings (default): at the crossings around the pick; point: at the curve point nearest the pick",
+      "enum": [
+        "crossings",
+        "point"
+      ],
+      "type": "string"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch",
+    "curve",
+    "at"
+  ],
+  "title": "sketch.break",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

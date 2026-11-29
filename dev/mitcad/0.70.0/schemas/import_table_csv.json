@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Creates a table from CSV text, or replaces it whole. Result: what it did (as the table_csv_preview query), moves. Its reference: model_reference {\"command\": \"import_table_csv\"}.",
+  "examples": [
+    {
+      "cmd": "import_table_csv",
+      "csv": "Size [Text],dk [mm]\r\nM5,8.5\r\nM6,10\r\n",
+      "name": "Screws"
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "import_table_csv"
+    },
+    "csv": {
+      "description": "The CSV text: a header of column names with their units in brackets (Size [Text],d [mm]), then a row per line",
+      "type": "string"
+    },
+    "name": {
+      "description": "The table",
+      "type": "string"
+    }
+  },
+  "required": [
+    "cmd",
+    "name",
+    "csv"
+  ],
+  "title": "import_table_csv",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
