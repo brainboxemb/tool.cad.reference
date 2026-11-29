@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"ruled_surface\", \"body\": \"F2.b0\", \"edges\": [\"E{…|…}\"], \"openings\": [],\n \"face\": \"F2:end(r{…})\", \"distance\": 3, \"mode\": \"tangent\", \"angle\": 0.5,\n \"direction\": [0, 0, 1], \"flip\": false, \"corners\": \"mitre\"}",
+    "feature": "ruled_surface",
+    "path": "Surface modelling > ruled_surface",
+    "permitted": true,
+    "section": "ruled_surface",
+    "text": "### ruled_surface\n\n```json\n{\"type\": \"ruled_surface\", \"body\": \"F2.b0\", \"edges\": [\"E{…|…}\"], \"openings\": [],\n \"face\": \"F2:end(r{…})\", \"distance\": 3, \"mode\": \"tangent\", \"angle\": 0.5,\n \"direction\": [0, 0, 1], \"flip\": false, \"corners\": \"mitre\"}\n```\n\nA new surface body: strips `distance` wide (more than 0) off chains of\nthe body's edges (`edges` and the free edges of `openings` together, each\nrun of them joined end to end a chain, open or closed; none branches).\nEach edge leaves the\nface beside it (`face` where an edge lies between two faces), and the\nstrip goes\n- `normal` (the default): along that face's normal;\n- `tangent`: continuing the face, square to the edge, away from it;\n- `angle`: at `angle` (radians) from the face's normal (or from\n  `direction` when given), turned towards the tangent mode's direction;\n- `direction`: along the fixed `direction`;\n\nand the other way with `flip`. At a sharp corner of the chain the\nneighbouring strips are `mitre`d (their ends lean to meet along the\ncorner's bisector) or joined by a `round` sector turned about the corner.\nFaces `<feature>:ruled(<edge>)`, for a free edge `<feature>:ruled(<face>)`\nafter the face it leaves (`#k` pieces), and `<feature>:corner(<vertex>)`;\nthe strips are sewn into one body. Refused: no edges, a distance of 0 or\nless, the direction mode without `direction`, the angle mode without\n`angle`, a direction of no length; the kernel fails edges that branch\n(three at a vertex) and an edge between two faces without `face`.\n",
+    "truncated": false
+  }
+]

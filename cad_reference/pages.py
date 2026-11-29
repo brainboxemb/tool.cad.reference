@@ -7,6 +7,7 @@ import shutil
 
 from .command_pages import detail, catalog
 from .schema_diff import schema_diff_html
+from .mitcad_reference import render_version as render_mitcad
 from .publish import git, remote_sha, fetch_parent, output_tree, publish_tree
 
 
@@ -35,6 +36,10 @@ def render_scope(source, target, lane):
         for item in versions:
             version = item["version"]
             prefix = f"{backend}/{version}"
+            if item.get("native_reference"):
+                parts.append(f'<li><a href="{escape(prefix)}/">{escape(version)}</a> — headless MCP reference</li>')
+                render_mitcad(target / prefix, item, page)
+                continue
             if not item["registry"]:
                 parts.append(f"<li>{escape(version)} — historical evidence only</li>")
                 continue

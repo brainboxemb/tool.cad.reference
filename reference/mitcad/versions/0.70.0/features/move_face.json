@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"move_face\", \"body\": \"F2.b0\", \"faces\": [\"F2:side(c1)\"],\n \"transform\": {\"type\": \"translate_xyz\", \"x\": -1.856, \"y\": 0, \"z\": -0.361}}",
+    "feature": "move_face",
+    "path": "Move face",
+    "permitted": true,
+    "section": "Move face",
+    "text": "## Move face\n\n```json\n{\"type\": \"move_face\", \"body\": \"F2.b0\", \"faces\": [\"F2:side(c1)\"],\n \"transform\": {\"type\": \"translate_xyz\", \"x\": -1.856, \"y\": 0, \"z\": -0.361}}\n```\n\nMoves faces of one body by a rigid motion (mitcad#343; the `.f3d`\nimport's moved faces). `transform` is a move's\n([move, align, scale](#move-align-scale): `free`, `translate_xyz`,\n`translate_along`, `rotate`, `point_to_point`, `point_to_position`); it\nmust be a rotation and a translation and must move something. Each face\nkeeps its surface, moved; the neighbouring faces stay on their surfaces\nand extend or shorten up to the moved ones: an edge between a moved face\nand one that stays becomes their surfaces' intersection next to where it\nwas, and the vertices follow. A rod's side moved square to its axis, its\nends planes square to it, moves the whole rod. Every face keeps its\nnames, and the body keeps its faces, edges and vertices: a motion that\nwould make a face vanish or split, or leave an edge's faces apart near\nit, fails (\"the neighbouring faces cannot follow the moved faces\").\nIts preview reports what a `rotate`, `point_to_point` or\n`point_to_position` motion was worked out from as `motion`, as a move's\ndoes ([preview](#preview), mitcad#854): a circular edge's axis in its\ncanonical direction, which the app's Rotate ring turns about.\n\nCode: `core/model/src/features/move_face.rs`,\n`geometry/src/move_faces.cpp` (`move_faces_rigidly`: OCCT's\n`BRepTools_Modifier` with the moved surfaces, the new edges and the\nvertices where they meet). Tests: `move_face_moves_faces_by_a_rigid_motion`\n(`core/model/src/features/f2_tests.rs`, mock kernel), `geometry`\n(`geometry/tests/test_move_faces.cpp`, OCCT).\n",
+    "truncated": false
+  }
+]

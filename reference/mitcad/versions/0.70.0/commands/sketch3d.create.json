@@ -1,0 +1,53 @@
+[
+  {
+    "brief": false,
+    "command": "sketch3d.create",
+    "path": "3D sketches: `spatial_sketch` and `sketch3d`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Adds a 3D sketch at the timeline marker. Result: uid, name. Its reference: model_reference {\"command\": \"sketch3d.create\"}.",
+      "examples": [
+        {
+          "cmd": "sketch3d.create"
+        },
+        {
+          "cmd": "sketch3d.create",
+          "name": "Route",
+          "support": "xz"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch3d.create"
+        },
+        "name": {
+          "description": "Its name; default the next 3DSketch<n>",
+          "type": "string"
+        },
+        "support": {
+          "description": "What its frame follows: xy (the default), xz, yz, a construction plane \"F5\" or a planar face {\"face\", \"body\"}",
+          "type": [
+            "string",
+            "object"
+          ]
+        }
+      },
+      "required": [
+        "cmd"
+      ],
+      "title": "sketch3d.create",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "3D sketches: `spatial_sketch` and `sketch3d`",
+    "sections": [],
+    "text": "3D sketches: `spatial_sketch` and `sketch3d`\n\n| Command | Fields | Result |\n|---|---|---|\n| `sketch3d.create` | `support` (default `xy`; `xz`, `yz`, a construction plane `\"F5\"` or a planar face `{\"face\", \"body\"}`), `name` (optional) | `uid`, `name` (`3DSketch1`) |\n\n## 3D sketches: `spatial_sketch` and `sketch3d`\n\n**One edit, one undo step.** Every `sketch3d.*` command but\n`sketch3d.create` names its sketch (`\"sketch\": \"F2\"`) and is one edit of\nthe model: a segment or arc with its new points, attachments, axis or\nnormal alignment, tangency and dimensions is solved with the support and\nthe sources where they are now and taken whole, as one undo step (`Add Line\nin 3DSketch1`); one that does not solve, or whose input is invalid, is\nrefused with nothing changed (definition, parameters, ids, history). The\nrefusal says why in plain words for a person and, in its detail for\nagents, names the relations involved (mitcad#1644, `docs/ui-conventions.md`\n\"What a message says\": shown `3DSketch1: relations of the sketch\ncontradict each other`, detail `3DSketch1: the relations k2, k7 contradict\neach other`, carried as the refusal's `[placed: ...]` tail); the\n`sketch3d` query's `failure` gives a failed evaluation's `kind`\n(`definition`, `support`, `reference`, `value`, `conflict`,\n`not_converged`, `invalid_geometry`), `message` (plain words), `detail`\n(the same with the ids, names and points, when it says more), `places` (a\nsource's vertex, edge or face, when it has one), `constraints` and\n`entities` (the sketch's own places, by id). Refused input: a coordinate that is not\nfinite, a segment, radius or spacing of an arc's ends or of a spline's\nsuccessive points at most 1e-6 mm, three Three-Point points on one line, a\nsense without an axis, a field of another mode, a driving spline length.\nConsistent redundant relations are kept with one warning (`a relation is\nredundant: ...`, its detail `k7 is redundant: ...`) and take no freedom;\nthe query marks them `redundant`.\n",
+    "truncated": false
+  }
+]
