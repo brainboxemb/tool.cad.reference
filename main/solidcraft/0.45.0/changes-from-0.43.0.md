@@ -1,0 +1,252 @@
+# 0.43.0 → 0.45.0
+
+Registry comparison; not a runtime compatibility guarantee.
+
+## Added (161)
+
+- `assembly.bom.item.set`
+- `assembly.bom.renumber`
+- `browser.find`
+- `browser.toggle_planes`
+- `browser.toggle_reference`
+- `canvas.frame_sketch`
+- `drawing.annotations.align`
+- `drawing.annotations.space`
+- `drawing.balloon`
+- `drawing.balloon.add`
+- `drawing.balloon.auto`
+- `drawing.balloon.edit`
+- `drawing.balloon.inspect`
+- `drawing.balloon.repair`
+- `drawing.break.preview`
+- `drawing.centre_mark`
+- `drawing.check`
+- `drawing.check.planned`
+- `drawing.close`
+- `drawing.create`
+- `drawing.datum`
+- `drawing.delete`
+- `drawing.dimension`
+- `drawing.dimension.add`
+- `drawing.dimension.chain`
+- `drawing.dimension.edit`
+- `drawing.dimension.from_model`
+- `drawing.dimension.from_model.planned`
+- `drawing.dimension.inspect`
+- `drawing.dimension.repair`
+- `drawing.dimension.suggest`
+- `drawing.dimension.tidy`
+- `drawing.export`
+- `drawing.export.planned`
+- `drawing.fill.delete`
+- `drawing.fill.edit`
+- `drawing.fill.inspect`
+- `drawing.fill.profiles`
+- `drawing.gdt`
+- `drawing.hatch`
+- `drawing.hole_callout`
+- `drawing.image`
+- `drawing.image.add`
+- `drawing.inspect`
+- `drawing.leader`
+- `drawing.line`
+- `drawing.list`
+- `drawing.note`
+- `drawing.note.add`
+- `drawing.note.chamfer`
+- `drawing.note.edit`
+- `drawing.note.inspect`
+- `drawing.open`
+- `drawing.parts_list`
+- `drawing.parts_list.renumber`
+- `drawing.pattern.delete`
+- `drawing.pattern.import`
+- `drawing.pattern.inspect`
+- `drawing.print`
+- `drawing.properties`
+- `drawing.properties.remove`
+- `drawing.properties.set`
+- `drawing.replace_model`
+- `drawing.resources`
+- `drawing.revise`
+- `drawing.revise.planned`
+- `drawing.revision`
+- `drawing.revision.add`
+- `drawing.revision.delete`
+- `drawing.revision.edit`
+- `drawing.revision.tag.add`
+- `drawing.revision.tag.add.planned`
+- `drawing.revision.tag.delete`
+- `drawing.revision.tag.edit`
+- `drawing.revision_table`
+- `drawing.scene`
+- `drawing.scene.hit`
+- `drawing.scene.line`
+- `drawing.set`
+- `drawing.sheet.add`
+- `drawing.sheet.delete`
+- `drawing.sheet.reorder`
+- `drawing.sheet.set`
+- `drawing.sheet_sketch`
+- `drawing.sketch.create`
+- `drawing.sketch.edit`
+- `drawing.sketch.fill`
+- `drawing.sketch.inspect`
+- `drawing.status`
+- `drawing.surface_texture`
+- `drawing.symbol.define`
+- `drawing.symbol.delete`
+- `drawing.symbol.edit`
+- `drawing.table.add`
+- `drawing.table.delete`
+- `drawing.table.edit`
+- `drawing.table.edit.planned`
+- `drawing.table.inspect`
+- `drawing.template.apply`
+- `drawing.template.list`
+- `drawing.template.save`
+- `drawing.title_block.logo`
+- `drawing.update`
+- `drawing.update.planned`
+- `drawing.view.auxiliary`
+- `drawing.view.auxiliary.planned`
+- `drawing.view.base`
+- `drawing.view.base.planned`
+- `drawing.view.break`
+- `drawing.view.copy_to_sheet`
+- `drawing.view.copy_to_sheet.planned`
+- `drawing.view.detail`
+- `drawing.view.draft`
+- `drawing.view.edit`
+- `drawing.view.flat`
+- `drawing.view.flat_pattern`
+- `drawing.view.inspect`
+- `drawing.view.move`
+- `drawing.view.move_to_sheet`
+- `drawing.view.move_to_sheet.planned`
+- `drawing.view.pictorial`
+- `drawing.view.projected`
+- `drawing.view.projected.planned`
+- `drawing.view.projection_for`
+- `drawing.view.section`
+- `drawing.view.section.planned`
+- `drawing.view.snapshot`
+- `drawing.view.standard`
+- `drawing.views.align`
+- `drawing.weld`
+- `file.copy`
+- `file.export_sdf`
+- `file.gerber_files`
+- `file.import`
+- `file.insert_gerber`
+- `file.move`
+- `file.trash`
+- `occurrence.bom_type`
+- `parts.seats`
+- `plugin.check`
+- `plugin.grants`
+- `plugin.revoke`
+- `plugin.tools`
+- `pointcloud.deviation`
+- `select.all`
+- `select.sharp_edges`
+- `sheet.measure_body`
+- `sheet.recognize`
+- `sheet.rule_library`
+- `sketch.constraint.along_axis`
+- `sketch.constraint.on_plane`
+- `sketch.spline.control_knots`
+- `storage.delete_blob`
+- `storage.get`
+- `storage.get_blob`
+- `storage.list`
+- `storage.patch`
+- `storage.put_blob`
+- `storage.set`
+- `ui.dialog_ok`
+- `view.pick`
+
+## Removed (0)
+
+None.
+
+## Changed (76)
+
+- `assembly.bom`: params
+- `canvas.decal`: params
+- `canvas.edit`: params
+- `canvas.insert`: params
+- `component.create`: params
+- `component.insert_design`: params
+- `component.metadata`: params
+- `component.metadata.set`: params
+- `component.properties`: params
+- `component.update_links`: params
+- `construct.plane.at_angle`: params
+- `doc.open`: params
+- `file.export`: params
+- `file.export_obj`: params
+- `file.insert_step`: params
+- `inspect.clearance`: params
+- `inspect.interference`: params
+- `inspect.section`: params
+- `joint.create`: params
+- `joint.edit`: params
+- `joint.inspect`: params
+- `joint.list`: params
+- `joint.solve`: params
+- `model.faces`: params
+- `occurrence.ground`: params
+- `occurrence.properties`: params
+- `plugin.install`: params
+- `plugin.run`: params
+- `pointcloud.insert`: params
+- `select.set`: params
+- `selection.delete`: params
+- `sheet.convert`: params
+- `sheet.export_dxf`: params
+- `sheet.fold`: params
+- `sheet.hem`: params
+- `sheet.manage_rules`: params
+- `sketch.arc3d`: params
+- `sketch.break`: params
+- `sketch.circle.center`: params
+- `sketch.constraint.coincident`: params
+- `sketch.constraint.collinear`: params
+- `sketch.constraint.equal`: params
+- `sketch.constraint.fix`: params
+- `sketch.constraint.parallel`: params
+- `sketch.constraint.perpendicular`: params
+- `sketch.constraint.tangent`: params
+- `sketch.dimension`: params
+- `sketch.ellipse`: params
+- `sketch.line`: params
+- `sketch.line3d`: params
+- `sketch.move3d`: params
+- `sketch.point`: params
+- `sketch.point3d`: params
+- `sketch.rectangle.center`: params
+- `sketch.rectangle.rounded`: params
+- `sketch.rectangle.two_point`: params
+- `sketch.redefine`: params
+- `sketch.spline.control_point`: params
+- `sketch.spline.control_point_5`: params
+- `sketch.spline3d`: params
+- `sketch.transform`: params
+- `sketch.trim`: params
+- `sketch.trim.path`: params
+- `solid.bounding_solid`: params
+- `solid.extrude`: params
+- `solid.move`: params
+- `solid.press_pull`: params
+- `solid.rib`: params
+- `solid.split_body`: params
+- `solid.sweep`: params
+- `solid.web`: params
+- `timeline.export_script`: params
+- `view.fit`: params
+- `view.home`: params
+- `view.save`: params
+- `view.tool`: params
+
+Unchanged: 582. See JSON for exact before/after values.

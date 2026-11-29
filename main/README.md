@@ -2,8 +2,11 @@
 
 ## solidcraft
 
-- [0.42.0: historical evidence only](solidcraft/0.42.0/README.md)
+- 0.42.0: [command index](solidcraft/0.42.0/index.json), [source](solidcraft/0.42.0/SOURCE.md), [catalog](solidcraft/0.42.0/commands.md)
+- 0.43.0: [command index](solidcraft/0.43.0/index.json), [source](solidcraft/0.43.0/SOURCE.md), [catalog](solidcraft/0.43.0/commands.md)
+  - [Changes from 0.42.0](solidcraft/0.43.0/changes-from-0.42.0.md)
 - 0.45.0: [command index](solidcraft/0.45.0/index.json), [source](solidcraft/0.45.0/SOURCE.md), [catalog](solidcraft/0.45.0/commands.md)
+  - [Changes from 0.43.0](solidcraft/0.45.0/changes-from-0.43.0.md)
 - 0.48.1: [command index](solidcraft/0.48.1/index.json), [source](solidcraft/0.48.1/SOURCE.md), [catalog](solidcraft/0.48.1/commands.md)
   - [Changes from 0.45.0](solidcraft/0.48.1/changes-from-0.45.0.md)
 - 0.49.0: [command index](solidcraft/0.49.0/index.json), [source](solidcraft/0.49.0/SOURCE.md), [catalog](solidcraft/0.49.0/commands.md)
