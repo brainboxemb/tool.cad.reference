@@ -1,0 +1,145 @@
+# 0.45.0 → 0.48.1
+
+Registry comparison; not a runtime compatibility guarantee.
+
+## Added (50)
+
+- `body.print_faces`
+- `config.update_from_design`
+- `construct.plane.square_to_line`
+- `document.activate`
+- `document.list`
+- `drawing.view.detail.planned`
+- `frame.multi_trim`
+- `frame.plate`
+- `frame.remove_member`
+- `frame.rotate_member`
+- `inspect.classify_points`
+- `mesh.reduce`
+- `motion.simulate`
+- `plugin.edit`
+- `select.invert`
+- `select.mode`
+- `sheet.tab`
+- `sketch.rectangle.edge_center`
+- `sketch.spline.fit_tolerance`
+- `tab.layout.apply`
+- `tab.layout.list`
+- `tab.layout.remove`
+- `tab.layout.rename`
+- `tab.layout.save`
+- `tab.view.beside`
+- `tab.view.close_others`
+- `tab.view.close_right`
+- `tab.view.equal_sizes`
+- `tab.view.layout`
+- `tab.view.link`
+- `tab.view.move_to_window`
+- `tab.view.pop_out`
+- `tab.view.reset_cameras`
+- `tab.window.clean`
+- `tab.window.close`
+- `tab.window.focus`
+- `tab.window.list`
+- `tab.window.move_to_display`
+- `tab.window.options`
+- `tab.window.rename`
+- `tab.window.set_options`
+- `ui.appBarCustomize`
+- `ui.appBarReset`
+- `view.browser`
+- `view.orbit_mode`
+- `view.pan_mode`
+- `view.set_compass`
+- `view.toolbar_reset_all`
+- `view.zoom_mode`
+- `window.options.use_as_default`
+
+## Removed (3)
+
+- `drawing.export.planned`
+- `storage.get_blob`
+- `storage.put_blob`
+
+## Changed (78)
+
+- `appearance.favorite`: params
+- `appearance.paste`: params
+- `canvas.decal`: params
+- `canvas.insert`: params
+- `component.insert_design`: params
+- `config.row`: params
+- `doc.open`: params
+- `document.revision`: params
+- `drawing.balloon.add`: params
+- `drawing.centre_mark`: label
+- `drawing.create`: params
+- `drawing.dimension.add`: params
+- `drawing.dimension.edit`: params
+- `drawing.dimension.from_model`: params
+- `drawing.dimension.inspect`: params
+- `drawing.export`: panel, params, tab
+- `drawing.note.add`: params
+- `drawing.note.edit`: params
+- `drawing.note.inspect`: params
+- `drawing.print`: disabled_reason, icon, params, planned, shortcut
+- `drawing.sketch.create`: params
+- `drawing.sketch.edit`: params
+- `drawing.sketch.inspect`: params
+- `drawing.template.apply`: params
+- `drawing.template.save`: params
+- `drawing.view.detail`: disabled_reason, icon, panel, params, planned, tab
+- `drawing.view.section`: params
+- `face.delete`: params
+- `file.export`: params
+- `file.export_stl`: params
+- `file.insert_mesh`: params
+- `file.insert_step`: params
+- `file.new`: params
+- `file.save`: params
+- `file.save_as`: params
+- `frame.member`: params
+- `inspect.compare_picture`: params
+- `joint.create`: params
+- `joint.edit`: params
+- `joint.limits`: params
+- `joint.list`: params
+- `joint.reach`: params
+- `model.faces`: params
+- `model.mesh`: params
+- `plugin.install`: params
+- `plugin.run`: params
+- `plugin.tools`: params
+- `pointcloud.insert`: params
+- `selection.delete`: params
+- `sheet.export_dxf`: params
+- `sheet.flange`: params
+- `sheet.fold`: params
+- `sheet.manage_rules`: params
+- `sheet.unfold`: params
+- `sketch.constraint.midpoint`: params
+- `sketch.copy`: params
+- `sketch.create`: params
+- `sketch.edit`: params
+- `sketch.fillet`: params
+- `sketch.move`: params
+- `sketch.polygon.circumscribed`: params
+- `sketch.rectangle.center`: params
+- `sketch.rectangle.two_point`: params
+- `sketch.scale`: params
+- `sketch.toggle_diameter`: params
+- `solid.cell_grid`: params
+- `solid.coil`: params
+- `solid.emboss`: params
+- `solid.extrude`: params
+- `solid.hole`: params
+- `solid.pattern.path`: params
+- `solid.pattern.rectangular`: params
+- `solid.sweep`: params
+- `storage.get`: params
+- `surface.trim`: params
+- `tab.view.activate`: params
+- `tab.view.open`: params
+- `view.pick`: params
+
+Unchanged: 738. See JSON for exact before/after values.
