@@ -1,0 +1,57 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "drawing",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "drawing.hole_callout",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/drawing.hole_callout.html"
+}
+
+Hole Callout
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.hole_callout.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.hole_callout.json)
+
+## Input JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Output JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+
+```
+
+```json
+{
+  "disabled_reason": "not supported yet (issue #4896)",
+  "enabled": false,
+  "icon": "drawing_hole_callout",
+  "id": "drawing.hole_callout",
+  "label": "Hole Callout",
+  "panel": "MEASURE",
+  "params": "",
+  "planned": "4896",
+  "shortcut": null,
+  "tab": "DRAWING ANNOTATE"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/drawing.hole_callout.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/drawing.hole_callout.md) | unchanged | unchanged |
+| 0.48.1 (current) | unchanged | unchanged |
+| [0.45.0](../../0.45.0/commands/drawing.hole_callout.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

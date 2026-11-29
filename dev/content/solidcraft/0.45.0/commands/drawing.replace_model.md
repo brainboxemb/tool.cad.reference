@@ -1,0 +1,57 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "drawing",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "drawing.replace_model",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/drawing.replace_model.html"
+}
+
+Replace Model
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.replace_model.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.replace_model.json)
+
+## Input JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Output JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+
+```
+
+```json
+{
+  "disabled_reason": "not supported yet (issue #13029)",
+  "enabled": false,
+  "icon": "drawing_replace_model",
+  "id": "drawing.replace_model",
+  "label": "Replace Model",
+  "panel": "CHANGES",
+  "params": "",
+  "planned": "13029",
+  "shortcut": null,
+  "tab": "DRAWING REVIEW"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/drawing.replace_model.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/drawing.replace_model.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/drawing.replace_model.md) | unchanged | unchanged |
+| 0.45.0 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

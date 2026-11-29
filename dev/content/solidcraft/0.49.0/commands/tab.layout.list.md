@@ -1,0 +1,108 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "tab",
+  "referenceKind": "command",
+  "referenceVersion": "0.49.0",
+  "title": "tab.layout.list",
+  "type": "reference",
+  "url": "/solidcraft/0.49.0/commands/tab.layout.list.html"
+}
+
+List Saved View Layouts
+
+[Registry JSON](../../../../solidcraft/0.49.0/commands/tab.layout.list.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/tab.layout.list.json)
+
+## Input JSON Schema
+
+\`tab.view.reopen\` and \`tab.view.list\` take no parameters.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`tab.view.reopen` and `tab.view.list` take no parameters.",
+  "title": "TabViewNoParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+The app's saved layout names.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` layouts ` | ` array<string> ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Structure: ` layouts `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The app's saved layout names.",
+  "properties": {
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "layouts": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "layouts"
+  ],
+  "title": "TabLayoutListReply",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+no parameters → layouts: names of the app's saved view layouts; read-only
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "list",
+  "id": "tab.layout.list",
+  "label": "List Saved View Layouts",
+  "panel": "",
+  "params": "no parameters → layouts: names of the app's saved view layouts; read-only",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/tab.layout.list.md) | unchanged | unchanged |
+| 0.49.0 (current) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/tab.layout.list.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

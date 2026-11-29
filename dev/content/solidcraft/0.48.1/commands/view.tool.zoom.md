@@ -1,0 +1,111 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "view",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "view.tool.zoom",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/view.tool.zoom.html"
+}
+
+Drag to Zoom
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/view.tool.zoom.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/view.tool.zoom.json)
+
+## Input JSON Schema
+
+Latch or release the viewport's Zoom tool. With no flag, the UI toggles it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` on ` | ` boolean ` | No |  |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Latch or release the viewport's Zoom tool. With no flag, the UI toggles it.",
+  "properties": {
+    "on": {
+      "type": "boolean"
+    }
+  },
+  "title": "ZoomTool",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+Latch or release the viewport's Zoom tool. With no flag, the UI toggles it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` on ` | ` boolean ` | No |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Latch or release the viewport's Zoom tool. With no flag, the UI toggles it.",
+  "properties": {
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "on": {
+      "type": "boolean"
+    }
+  },
+  "title": "ZoomTool",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+on?: bool (omitted: toggle) → on?; latch the Zoom tool for left-button drags. A shortcut assigned in the UI zooms while held
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "zoom",
+  "id": "view.tool.zoom",
+  "label": "Drag to Zoom",
+  "panel": "",
+  "params": "on?: bool (omitted: toggle) → on?; latch the Zoom tool for left-button drags. A shortcut assigned in the UI zooms while held",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/view.tool.zoom.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/view.tool.zoom.md) | unchanged | unchanged |
+| 0.48.1 (current) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/view.tool.zoom.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/view.tool.zoom.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/view.tool.zoom.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

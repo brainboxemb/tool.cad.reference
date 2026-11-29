@@ -1,0 +1,168 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "sketch.toggle_diameter",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/sketch.toggle_diameter.html"
+}
+
+Toggle Radius / Diameter
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.toggle_diameter.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.toggle_diameter.json)
+
+## Input JSON Schema
+
+Switch a circle's or an arc's dimension between its radius and its diameter.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` constraint ` | ` string ` | Yes | The radius or diameter dimension's constraint id. |
+| ` diameter ` | ` boolean \| null ` | No | \`true\` for a diameter, \`false\` for a radius (default: the other one).; default: ` null ` |
+| ` sketch ` | ` SketchRef ` | No | The sketch (default: the one being edited). |
+
+
+### Referenced types
+
+#### ` SketchRef `
+
+` number \| string `
+
+A sketch's feature id (a number) or its name.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "SketchRef": {
+      "description": "A sketch's feature id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Switch a circle's or an arc's dimension between its radius and its diameter.",
+  "properties": {
+    "constraint": {
+      "description": "The radius or diameter dimension's constraint id.",
+      "type": "string"
+    },
+    "diameter": {
+      "default": null,
+      "description": "`true` for a diameter, `false` for a radius (default: the other one).",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "sketch": {
+      "$ref": "#/$defs/SketchRef",
+      "description": "The sketch (default: the one being edited)."
+    }
+  },
+  "required": [
+    "constraint"
+  ],
+  "title": "ToggleDiameterParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.toggle\_diameter\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` constraint ` | ` string ` | Yes | The dimension's constraint id (unchanged). |
+| ` diameter ` | ` boolean ` | Yes | Whether it now holds the diameter. |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.toggle_diameter` returns.",
+  "properties": {
+    "constraint": {
+      "description": "The dimension's constraint id (unchanged).",
+      "type": "string"
+    },
+    "diameter": {
+      "description": "Whether it now holds the diameter.",
+      "type": "boolean"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "constraint",
+    "diameter",
+    "sketch"
+  ],
+  "title": "ToggleDiameterResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+constraint: a circle's or an arc's radius or diameter dimension id; diameter?: bool (default: the other one); sketch?: id|name (default: the one being edited). The circle stays the same size: its parameter is halved or doubled (a plain value is rewritten, an expression becomes `(e) / 2` or `2 * (e)`); refused when anything else uses that parameter
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "dimension",
+  "id": "sketch.toggle_diameter",
+  "label": "Toggle Radius / Diameter",
+  "panel": "",
+  "params": "constraint: a circle's or an arc's radius or diameter dimension id; diameter?: bool (default: the other one); sketch?: id|name (default: the one being edited). The circle stays the same size: its parameter is halved or doubled (a plain value is rewritten, an expression becomes `(e) / 2` or `2 * (e)`); refused when anything else uses that parameter",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.toggle_diameter.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.toggle_diameter.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.toggle_diameter.md) | metadata changed | input: modified, output: modified |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/sketch.toggle_diameter.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.toggle_diameter.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

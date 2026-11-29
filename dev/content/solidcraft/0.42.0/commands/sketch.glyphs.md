@@ -1,0 +1,293 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.42.0",
+  "title": "sketch.glyphs",
+  "type": "reference",
+  "url": "/solidcraft/0.42.0/commands/sketch.glyphs.html"
+}
+
+Constraint Glyphs
+
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.glyphs.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.glyphs.json)
+
+## Input JSON Schema
+
+List every constraint of a sketch with where its glyph is drawn (sketch coordinates), what it is and whether it fails or is redundant, with the sketch's freedom. Changes nothing.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "List every constraint of a sketch with where its glyph is drawn (sketch coordinates), what it\nis and whether it fails or is redundant, with the sketch's freedom. Changes nothing.",
+  "properties": {
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch (default: the one being edited)."
+    }
+  },
+  "title": "GlyphsParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.glyphs\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` conflicts ` | ` array<string> ` | Yes | The ids of the constraints that fail. |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left.; minimum: ` 0 `; format: ` "uint" ` |
+| ` fully_constrained ` | ` boolean ` | Yes | Whether nothing is left free. |
+| ` glyphs ` | ` array<Glyph> ` | Yes | Its constraints, in order. |
+| ` sketch ` | ` integer ` | Yes | The sketch's feature id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` conflicts `
+
+- ` Array item ` — ` string `
+
+### Structure: ` glyphs `
+
+- ` Array item ` — ` Glyph `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` Glyph `
+
+` object `
+
+One constraint of \`sketch.glyphs\`, with where its glyph goes.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` at ` | ` array \| null ` | Yes | Where to draw the glyph, \[x, y\] in sketch coordinates; \`null\` when it has no place.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` dimension ` | ` boolean ` | Yes | Whether it is a dimension. |
+| ` driven ` | ` boolean ` | Yes | Whether it is driven (it measures; it does not constrain). |
+| ` failing ` | ` boolean ` | Yes | Whether it is one of the constraints the solver could not satisfy. |
+| ` id ` | ` string ` | Yes | The constraint's id. |
+| ` name ` | ` string ` | Yes | Its kind, such as \`Horizontal\` or \`Radius\`. |
+| ` param ` | ` string \| null ` | Yes | The parameter a driving dimension takes its value from; \`null\` for none. |
+| ` redundant ` | ` boolean ` | Yes | Whether the others imply it (it removes no freedom) though it holds: shown dimmed. |
+| ` value ` | ` number \| null ` | Yes | A dimension's value (mm, or radians for an angle); \`null\` for another constraint.; format: ` "double" ` |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "Glyph": {
+      "description": "One constraint of `sketch.glyphs`, with where its glyph goes.",
+      "properties": {
+        "at": {
+          "description": "Where to draw the glyph, [x, y] in sketch coordinates; `null` when it has no place.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "dimension": {
+          "description": "Whether it is a dimension.",
+          "type": "boolean"
+        },
+        "driven": {
+          "description": "Whether it is driven (it measures; it does not constrain).",
+          "type": "boolean"
+        },
+        "failing": {
+          "description": "Whether it is one of the constraints the solver could not satisfy.",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "The constraint's id.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Its kind, such as `Horizontal` or `Radius`.",
+          "type": "string"
+        },
+        "param": {
+          "description": "The parameter a driving dimension takes its value from; `null` for none.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "redundant": {
+          "description": "Whether the others imply it (it removes no freedom) though it holds: shown dimmed.",
+          "type": "boolean"
+        },
+        "value": {
+          "description": "A dimension's value (mm, or radians for an angle); `null` for another constraint.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "dimension",
+        "driven",
+        "value",
+        "param",
+        "at",
+        "failing",
+        "redundant"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.glyphs` returns.",
+  "properties": {
+    "conflicts": {
+      "description": "The ids of the constraints that fail.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "dof": {
+      "description": "The degrees of freedom left.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "fully_constrained": {
+      "description": "Whether nothing is left free.",
+      "type": "boolean"
+    },
+    "glyphs": {
+      "description": "Its constraints, in order.",
+      "items": {
+        "$ref": "#/$defs/Glyph"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's feature id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "sketch",
+    "glyphs",
+    "dof",
+    "fully_constrained",
+    "conflicts"
+  ],
+  "title": "GlyphsResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+sketch?: id|name: every constraint with where to draw its glyph (sketch coordinates)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "eye",
+  "id": "sketch.glyphs",
+  "label": "Constraint Glyphs",
+  "panel": "",
+  "params": "sketch?: id|name: every constraint with where to draw its glyph (sketch coordinates)",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.glyphs.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.glyphs.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.glyphs.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.glyphs.md) | unchanged | output: modified |
+| [0.43.0](../../0.43.0/commands/sketch.glyphs.md) | unchanged | unchanged |
+| 0.42.0 (current) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

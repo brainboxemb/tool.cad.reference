@@ -1,0 +1,294 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.42.0",
+  "title": "sketch.transform",
+  "type": "reference",
+  "url": "/solidcraft/0.42.0/commands/sketch.transform.html"
+}
+
+Transform
+
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.transform.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.transform.json)
+
+## Input JSON Schema
+
+Scale, turn and move sketch curves and points in one step: the selection is scaled about \`center\`, then turned about it, then moved by \`translate\`. Circles and arcs scale their radii, an ellipse takes its axis lines along, and a fixed or projected point cannot move. The constraints tied to the sketch axes turn with the geometry, and the driving lengths wholly inside the selection scale with it. One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` entities ` | ` StringList ` | Yes | The curves and points to transform, by id (one id is taken as a list of one). |
+| ` angle ` | ` number ` | No | The turn, in degrees (a number). Default: 0.; exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` center ` | ` SketchPointOrId ` | No | What the scale and the turn keep in place: a point \[x, y\] in mm or a point's id. Default: the sketch origin. |
+| ` factor ` | ` number ` | No | The factor, a number above 1e-9 and below 1e6. Default: 1, which leaves every size as it is.; exclusiveMinimum: ` 1e-09 `; exclusiveMaximum: ` 1000000.0 ` |
+| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` translate ` | ` Point2 ` | No | The move, \`\[dx, dy\]\` in mm, applied after the scale and the turn. Default: none. |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` Point2 `
+
+` array<number> \| object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` SketchPointOrId `
+
+` Point2 \| string `
+
+A point of the sketch: \[x, y\] or \{"x", "y"\} in mm, or the id of an existing point.
+
+- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 2 ` — ` string `
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+#### ` StringList `
+
+` string \| array<string> `
+
+A name, or a list of names.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    },
+    "SketchPointOrId": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Point2"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "A point of the sketch: [x, y] or {\"x\", \"y\"} in mm, or the id of an existing point."
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    },
+    "StringList": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      ],
+      "description": "A name, or a list of names."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Scale, turn and move sketch curves and points in one step: the selection is scaled about\n`center`, then turned about it, then moved by `translate`. Circles and arcs scale their radii,\nan ellipse takes its axis lines along, and a fixed or projected point cannot move. The\nconstraints tied to the sketch axes turn with the geometry, and the driving lengths wholly\ninside the selection scale with it. One undo step.",
+  "properties": {
+    "angle": {
+      "description": "The turn, in degrees (a number). Default: 0.",
+      "exclusiveMaximum": 1000000000.0,
+      "exclusiveMinimum": -1000000000.0,
+      "type": "number"
+    },
+    "center": {
+      "$ref": "#/$defs/SketchPointOrId",
+      "description": "What the scale and the turn keep in place: a point [x, y] in mm or a point's id.\nDefault: the sketch origin."
+    },
+    "entities": {
+      "$ref": "#/$defs/StringList",
+      "description": "The curves and points to transform, by id (one id is taken as a list of one)."
+    },
+    "factor": {
+      "description": "The factor, a number above 1e-9 and below 1e6. Default: 1, which leaves every size as it is.",
+      "exclusiveMaximum": 1000000.0,
+      "exclusiveMinimum": 1e-09,
+      "type": "number"
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch (default: the one being edited)."
+    },
+    "translate": {
+      "$ref": "#/$defs/Point2",
+      "description": "The move, `[dx, dy]` in mm, applied after the scale and the turn. Default: none."
+    }
+  },
+  "required": [
+    "entities"
+  ],
+  "title": "TransformParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.transform\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` curves ` | ` array<string> ` | Yes | The curves that moved, by id (an ellipse's axes come with it). |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` curves `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.transform` returns.",
+  "properties": {
+    "curves": {
+      "description": "The curves that moved, by id (an ellipse's axes come with it).",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "curves",
+    "sketch"
+  ],
+  "title": "TransformResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+entities: [curve/point ids], factor?: number (scale), angle?: degrees (turn), center?: [x,y] or point ref (what scales and turns stay put; default [0,0]), translate?: [dx,dy] (applied last); scales, turns and moves in one step
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "sketch_move",
+  "id": "sketch.transform",
+  "label": "Transform",
+  "panel": "MODIFY",
+  "params": "entities: [curve/point ids], factor?: number (scale), angle?: degrees (turn), center?: [x,y] or point ref (what scales and turns stay put; default [0,0]), translate?: [dx,dy] (applied last); scales, turns and moves in one step",
+  "shortcut": "G",
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.transform.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.transform.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.transform.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.transform.md) | metadata changed | output: modified |
+| [0.43.0](../../0.43.0/commands/sketch.transform.md) | unchanged | unchanged |
+| 0.42.0 (current) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

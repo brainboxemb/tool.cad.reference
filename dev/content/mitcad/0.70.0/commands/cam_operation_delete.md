@@ -1,0 +1,85 @@
+{
+  "referenceBackend": "mitcad",
+  "referenceCategory": "commands",
+  "referenceKind": "command",
+  "referenceVersion": "0.70.0",
+  "title": "cam_operation_delete",
+  "type": "reference",
+  "url": "/mitcad/0.70.0/commands/cam_operation_delete.html"
+}
+
+Commands · headless MCP
+
+[Native JSON](../../../../mitcad/0.70.0/commands/cam_operation_delete.json)
+
+CAM: setups, operations and machines
+
+[Schema-only JSON](../../../../mitcad/0.70.0/schemas/cam_operation_delete.json)
+
+## Native command JSON Schema
+
+Deletes a CAM operation. Its reference: model\_reference \{"command": "cam\_operation\_delete"\}.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` cmd ` | ` "cam_operation_delete" ` | Yes |  |
+| ` operation ` | ` integer ` | Yes | The operation's id; minimum: ` 0 ` |
+
+
+### Upstream examples (not replay-verified)
+
+```json
+[
+  {
+    "cmd": "cam_operation_delete",
+    "operation": 4
+  }
+]
+```
+
+### Exact Native command JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Deletes a CAM operation. Its reference: model_reference {\"command\": \"cam_operation_delete\"}.",
+  "examples": [
+    {
+      "cmd": "cam_operation_delete",
+      "operation": 4
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "cam_operation_delete"
+    },
+    "operation": {
+      "description": "The operation's id",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "operation"
+  ],
+  "title": "cam_operation_delete",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Native reference text
+
+CAM: setups, operations and machines
+
+| Command | Fields | Result |
+|---|---|---|
+| `cam_operation_delete` | `operation` | `{}`; undo `Delete CAM Operation` |

@@ -1,0 +1,893 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "joint",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "joint.reach",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/joint.reach.html"
+}
+
+Reach Point
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/joint.reach.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/joint.reach.json)
+
+## Input JSON Schema
+
+Move an occurrence's point to a place in the world by changing the values of the joints on its chain, from where they are to the nearest pose within their limits, through motion links and keeping closed loops closed as joint.drive does. With contact sets on, the joints stop where two parts of a set would pass into each other (\`stopped\_by\_contact\`). With \`z\` the occurrence's axis is turned to point that way too. Reaches as far as it can: the reply says how close it got and what stopped it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` occurrence ` | ` OccurrenceKey ` | Yes | The occurrence to move, by id or name. |
+| ` point ` | ` WorldPoint ` | Yes | Where its point goes, in world coordinates (mm). |
+| ` at ` | ` WorldPoint ` | No | The occurrence's point, in the world where it is now (mm). Default: the centre of the box around its bodies. |
+| ` axis ` | ` WorldDirection ` | No | The occurrence's axis, a direction in the world now, that \`z\` is the way it points. Default: its own z. Goes with \`z\`: refused without it. |
+| ` continuous ` | ` boolean \| null ` | No | A frame of a drag: the reply says \`continuous\`, and the app's command line doesn't echo it. Default: false.; default: ` null ` |
+| ` from ` | ` ReachStarts ` | No | The values some joints start from instead of the design's (at most 1000): the pose the last frame of a drag showed, so the one reach that applies the drag ends where the view showed it. With contact sets on, refused unless every value is already the design's, as the move to it would not be checked for contact. Default: every joint starts where the design has it. |
+| ` joints ` | ` JointKeyList ` | No | Only these joints move toward the point, each by id or name (at most 1000); the other joints of a closed loop they are in follow. Default: every joint on its chain. |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false.; default: ` null ` |
+| ` z ` | ` WorldDirection ` | No | The way the occurrence's axis then points, a direction in the world. Without \`z\` the occurrence is not turned, only moved. |
+
+
+### Referenced types
+
+#### ` JointKey `
+
+` number \| string `
+
+A joint's id (a number) or its name.
+
+
+#### ` JointKeyList `
+
+` array<JointKey> `
+
+A list of joints, each by id or name.; maxItems: ` 1000 `
+
+- ` Array item ` — ` JointKey `
+
+#### ` OccurrenceKey `
+
+` number \| string `
+
+An occurrence by id or name (0 or \`root\`: the root), or the name of a component: its first occurrence.
+
+
+#### ` ReachStarts `
+
+` array<object> `
+
+Joints and the values each starts from, as joint.list gives them (degrees and mm), one value for each of the joint's coordinates.; maxItems: ` 1000 `
+
+- ` Array item ` — ` object `
+    - ` joint ` — ` JointKey ` (required in this object)
+    - ` values ` — ` array<number> ` (required in this object)
+        - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` WorldDirection `
+
+` array<number> \| object `
+
+A direction \[x, y, z\] or \{x, y, z\} of numbers below 1e9 in size, not the zero vector.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object)
+    - ` y ` — ` number ` (required in this object)
+    - ` z ` — ` number ` (required in this object)
+
+#### ` WorldPoint `
+
+` array<number> \| object `
+
+A point \[x, y, z\] in mm, or \{x, y, z\}, each number below 1e9 in size.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object)
+    - ` y ` — ` number ` (required in this object)
+    - ` z ` — ` number ` (required in this object)
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "JointKey": {
+      "description": "A joint's id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "JointKeyList": {
+      "description": "A list of joints, each by id or name.",
+      "items": {
+        "$ref": "#/$defs/JointKey"
+      },
+      "maxItems": 1000,
+      "type": "array"
+    },
+    "OccurrenceKey": {
+      "description": "An occurrence by id or name (0 or `root`: the root), or the name of a component: its first occurrence.",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "ReachStarts": {
+      "description": "Joints and the values each starts from, as joint.list gives them (degrees and mm), one value for each of the joint's coordinates.",
+      "items": {
+        "properties": {
+          "joint": {
+            "$ref": "#/$defs/JointKey"
+          },
+          "values": {
+            "items": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "joint",
+          "values"
+        ],
+        "type": "object"
+      },
+      "maxItems": 1000,
+      "type": "array"
+    },
+    "WorldDirection": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "z": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A direction [x, y, z] or {x, y, z} of numbers below 1e9 in size, not the zero vector."
+    },
+    "WorldPoint": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "z": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point [x, y, z] in mm, or {x, y, z}, each number below 1e9 in size."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "dependentRequired": {
+    "axis": [
+      "z"
+    ]
+  },
+  "description": "Move an occurrence's point to a place in the world by changing the values of the joints on its\nchain, from where they are to the nearest pose within their limits, through motion links and\nkeeping closed loops closed as joint.drive does. With contact sets on, the joints stop where\ntwo parts of a set would pass into each other (`stopped_by_contact`). With `z` the\noccurrence's axis is turned to point that way too. Reaches as far as it can: the reply says how\nclose it got and what stopped it.",
+  "properties": {
+    "at": {
+      "$ref": "#/$defs/WorldPoint",
+      "description": "The occurrence's point, in the world where it is now (mm). Default: the centre of the box\naround its bodies."
+    },
+    "axis": {
+      "$ref": "#/$defs/WorldDirection",
+      "description": "The occurrence's axis, a direction in the world now, that `z` is the way it points.\nDefault: its own z. Goes with `z`: refused without it."
+    },
+    "continuous": {
+      "default": null,
+      "description": "A frame of a drag: the reply says `continuous`, and the app's command line doesn't echo it.\nDefault: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "from": {
+      "$ref": "#/$defs/ReachStarts",
+      "description": "The values some joints start from instead of the design's (at most 1000): the pose the last\nframe of a drag showed, so the one reach that applies the drag ends where the view showed\nit. With contact sets on, refused unless every value is already the design's, as the move\nto it would not be checked for contact. Default: every joint starts where the design has it."
+    },
+    "joints": {
+      "$ref": "#/$defs/JointKeyList",
+      "description": "Only these joints move toward the point, each by id or name (at most 1000); the other joints\nof a closed loop they are in follow. Default: every joint on its chain."
+    },
+    "occurrence": {
+      "$ref": "#/$defs/OccurrenceKey",
+      "description": "The occurrence to move, by id or name."
+    },
+    "point": {
+      "$ref": "#/$defs/WorldPoint",
+      "description": "Where its point goes, in world coordinates (mm)."
+    },
+    "quiet": {
+      "default": null,
+      "description": "Leave out `dof` and `fixed` in the reply. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "z": {
+      "$ref": "#/$defs/WorldDirection",
+      "description": "The way the occurrence's axis then points, a direction in the world. Without `z` the\noccurrence is not turned, only moved."
+    }
+  },
+  "required": [
+    "occurrence",
+    "point"
+  ],
+  "title": "ReachParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`joint.reach\` returns: the solve, then how close the occurrence's point got.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` conflicts ` | ` array<JointProblem> ` | Yes | The joints that disagree with the placement found through others. |
+| ` error_mm ` | ` number ` | Yes | How far that is from the target, in mm.; format: ` "double" ` |
+| ` errors ` | ` array<JointProblem> ` | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
+| ` moved ` | ` boolean ` | Yes | Whether any occurrence moved. |
+| ` occurrence ` | ` string ` | Yes | The occurrence moved, by name. |
+| ` point ` | ` array<number> ` | Yes | Where its point is now, in world coordinates (mm).; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` reached ` | ` boolean ` | Yes | Whether the point (and the axis, with \`z\`) is at the target, within tolerance. |
+| ` stopped_by_contact ` | ` ContactStop \| null ` | Yes | With contact sets on: the pair of a set that stopped it where they touch, as \`joint.drive\` says; \`null\` when none. |
+| ` stopped_by_limit ` | ` array \| null ` | Yes | The limits it rests on short of the point; \`null\` when none. |
+| ` stopped_by_loop ` | ` ReachLoopStop \| null ` | Yes | The closed loop that stopped it (its chain alone gets closer); \`null\` when none. |
+| ` values ` | ` array<ReachedJoint> ` | Yes | The joints that moved, with their values now. |
+| ` continuous ` | ` boolean \| null ` | No | True for a \`continuous\` call; left out otherwise. |
+| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
+| ` error_deg ` | ` number \| null ` | No | With \`z\`: how far the axis points from where it was asked to, in degrees. Left out without.; format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` reason ` | ` string \| null ` | No | Why nothing can move. Left out when the reach worked. |
+
+
+### Structure: ` conflicts `
+
+- ` Array item ` — ` JointProblem `
+
+### Structure: ` dof `
+
+- ` Array item ` — ` OccurrenceDof `
+
+### Structure: ` errors `
+
+- ` Array item ` — ` JointProblem `
+
+### Structure: ` fixed `
+
+- ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` point `
+
+- ` Array item ` — ` number `: format: ` "double" `
+
+### Structure: ` stopped_by_contact `
+
+- ` anyOf 1 ` — ` ContactStop `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` stopped_by_limit `
+
+- ` Array item ` — ` LimitStop `
+
+### Structure: ` stopped_by_loop `
+
+- ` anyOf 1 ` — ` ReachLoopStop `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` values `
+
+- ` Array item ` — ` ReachedJoint `
+
+### Referenced types
+
+#### ` ContactStop `
+
+` object `
+
+Where contact stopped a drive.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` a ` | ` string ` | Yes | One of the bodies that touch. |
+| ` b ` | ` string ` | Yes | The other. |
+| ` fraction ` | ` number ` | Yes | How far from the start to the asked-for values the drive got (0 to 1).; format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` JointProblem `
+
+` object `
+
+A joint the solve reports: its id, name and why.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The joint's name. |
+| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` LimitSide `
+
+` "min" \| "max" `
+
+Which limit of a value a reach rests on.
+
+- ` oneOf 1 ` — ` "min" `: The lowest the value goes.
+- ` oneOf 2 ` — ` "max" `: The highest.
+
+#### ` LimitStop `
+
+` object `
+
+A limit a reach came to rest on, short of the point.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` joint ` | ` string ` | Yes | The joint, by name. |
+| ` limit ` | ` LimitSide ` | Yes | Which limit. |
+| ` value ` | ` string \| null ` | Yes | The coordinate that rests on its limit (angle, distance, …), by name. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` NamedValue `
+
+` object `
+
+One of a joint's values, as \`joint.list\` gives it (rounded for reading).
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` limits ` | ` array \| null ` | Yes | Its limits \[min, max\] in \`unit\`, or \`null\` for none.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` name ` | ` string ` | Yes | The coordinate's name (angle, distance, slide, …). |
+| ` unit ` | ` ValueUnit ` | Yes | \`deg\` for an angle, \`mm\` for a distance. |
+| ` value ` | ` number ` | Yes | Its value, in \`unit\`.; format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` OccurrenceDof `
+
+` object `
+
+The degrees of freedom one occurrence keeps (6 free, 0 fixed).
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root).; minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` ReachLoopStop `
+
+` object `
+
+The closed loop that stopped a reach.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` joint ` | ` string ` | Yes | The joint that closes the loop, by name. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` ReachedJoint `
+
+` object `
+
+A joint a reach moved.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name. |
+| ` values ` | ` array<NamedValue> ` | Yes | Its values now, as joint.list gives them. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` ValueUnit `
+
+` "deg" \| "mm" `
+
+The unit of a joint value.
+
+- ` oneOf 1 ` — ` "deg" `: Degrees: an angle.
+- ` oneOf 2 ` — ` "mm" `: Millimetres: a distance.
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "ContactStop": {
+      "description": "Where contact stopped a drive.",
+      "properties": {
+        "a": {
+          "description": "One of the bodies that touch.",
+          "type": "string"
+        },
+        "b": {
+          "description": "The other.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "fraction": {
+          "description": "How far from the start to the asked-for values the drive got (0 to 1).",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "fraction"
+      ],
+      "type": "object"
+    },
+    "JointProblem": {
+      "description": "A joint the solve reports: its id, name and why.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "joint": {
+          "description": "The joint, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "The joint's name.",
+          "type": "string"
+        },
+        "why": {
+          "description": "Why it conflicts or could not be applied.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "joint",
+        "name",
+        "why"
+      ],
+      "type": "object"
+    },
+    "LimitSide": {
+      "description": "Which limit of a value a reach rests on.",
+      "oneOf": [
+        {
+          "const": "min",
+          "description": "The lowest the value goes.",
+          "type": "string"
+        },
+        {
+          "const": "max",
+          "description": "The highest.",
+          "type": "string"
+        }
+      ]
+    },
+    "LimitStop": {
+      "description": "A limit a reach came to rest on, short of the point.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "joint": {
+          "description": "The joint, by name.",
+          "type": "string"
+        },
+        "limit": {
+          "$ref": "#/$defs/LimitSide",
+          "description": "Which limit."
+        },
+        "value": {
+          "description": "The coordinate that rests on its limit (angle, distance, …), by name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "joint",
+        "value",
+        "limit"
+      ],
+      "type": "object"
+    },
+    "NamedValue": {
+      "description": "One of a joint's values, as `joint.list` gives it (rounded for reading).",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "limits": {
+          "description": "Its limits [min, max] in `unit`, or `null` for none.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The coordinate's name (angle, distance, slide, …).",
+          "type": "string"
+        },
+        "unit": {
+          "$ref": "#/$defs/ValueUnit",
+          "description": "`deg` for an angle, `mm` for a distance."
+        },
+        "value": {
+          "description": "Its value, in `unit`.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "unit",
+        "limits"
+      ],
+      "type": "object"
+    },
+    "OccurrenceDof": {
+      "description": "The degrees of freedom one occurrence keeps (6 free, 0 fixed).",
+      "properties": {
+        "dof": {
+          "description": "Its remaining degrees of freedom.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "occurrence": {
+          "description": "The occurrence, by id (0 is the root).",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "occurrence",
+        "dof"
+      ],
+      "type": "object"
+    },
+    "ReachLoopStop": {
+      "description": "The closed loop that stopped a reach.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "joint": {
+          "description": "The joint that closes the loop, by name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "joint"
+      ],
+      "type": "object"
+    },
+    "ReachedJoint": {
+      "description": "A joint a reach moved.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "joint": {
+          "description": "The joint, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "Its name.",
+          "type": "string"
+        },
+        "values": {
+          "description": "Its values now, as joint.list gives them.",
+          "items": {
+            "$ref": "#/$defs/NamedValue"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "joint",
+        "name",
+        "values"
+      ],
+      "type": "object"
+    },
+    "ValueUnit": {
+      "description": "The unit of a joint value.",
+      "oneOf": [
+        {
+          "const": "deg",
+          "description": "Degrees: an angle.",
+          "type": "string"
+        },
+        {
+          "const": "mm",
+          "description": "Millimetres: a distance.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `joint.reach` returns: the solve, then how close the occurrence's point got.",
+  "properties": {
+    "conflicts": {
+      "description": "The joints that disagree with the placement found through others.",
+      "items": {
+        "$ref": "#/$defs/JointProblem"
+      },
+      "type": "array"
+    },
+    "continuous": {
+      "description": "True for a `continuous` call; left out otherwise.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "dof": {
+      "description": "Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with `quiet`.",
+      "items": {
+        "$ref": "#/$defs/OccurrenceDof"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "error_deg": {
+      "description": "With `z`: how far the axis points from where it was asked to, in degrees. Left out without.",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "error_mm": {
+      "description": "How far that is from the target, in mm.",
+      "format": "double",
+      "type": "number"
+    },
+    "errors": {
+      "description": "The joints that could not be applied (a lost origin, an expression that no longer works).",
+      "items": {
+        "$ref": "#/$defs/JointProblem"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "fixed": {
+      "description": "The occurrences fixed in place (grounded, or the root), by id. Left out with `quiet`.",
+      "items": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "moved": {
+      "description": "Whether any occurrence moved.",
+      "type": "boolean"
+    },
+    "occurrence": {
+      "description": "The occurrence moved, by name.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "point": {
+      "description": "Where its point is now, in world coordinates (mm).",
+      "items": {
+        "format": "double",
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "reached": {
+      "description": "Whether the point (and the axis, with `z`) is at the target, within tolerance.",
+      "type": "boolean"
+    },
+    "reason": {
+      "description": "Why nothing can move. Left out when the reach worked.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stopped_by_contact": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ContactStop"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "With contact sets on: the pair of a set that stopped it where they touch, as `joint.drive`\nsays; `null` when none."
+    },
+    "stopped_by_limit": {
+      "description": "The limits it rests on short of the point; `null` when none.",
+      "items": {
+        "$ref": "#/$defs/LimitStop"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "stopped_by_loop": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReachLoopStop"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The closed loop that stopped it (its chain alone gets closer); `null` when none."
+    },
+    "values": {
+      "description": "The joints that moved, with their values now.",
+      "items": {
+        "$ref": "#/$defs/ReachedJoint"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "conflicts",
+    "errors",
+    "occurrence",
+    "point",
+    "error_mm",
+    "reached",
+    "values",
+    "moved",
+    "stopped_by_limit",
+    "stopped_by_loop",
+    "stopped_by_contact"
+  ],
+  "title": "ReachResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+occurrence: id|name; point: [x,y,z] (where its point goes, world); at?: [x,y,z] (its point, in the world where it is now; default: the centre of          its bodies' box); z?: [x,y,z] (the way its axis then points); axis?: [x,y,z] (that axis, in the world now; default: its own z); joints?: [ids          or names] (only these move toward the point; the other joints of a closed loop they are in follow); quiet?: bool; continuous?: bool (a frame          of a drag: the answer says continuous, and the app's command line doesn't echo it). Moves the values of the joints          on its chain from where they are to the nearest pose, within their limits, through motion links, keeping closed loops closed as joint.drive does;          with contact sets on, they stop where two parts of a set would pass into each other; from?: [{joint, values}] (the values those joints start from instead of the design's, as joint.list gives them: the pose a drag's last frame showed; with contact sets on, refused unless every value is already the design's) → reached; error_mm (and error_deg with z): how close it got; point: where its point is; values: [{joint, name,          values}] of the joints that moved, as joint.list gives them; moved; stopped_by_limit: [{joint, value, limit: min|max}]: the limits it rests on          short of the point; stopped_by_loop: {joint}: the closed loop that stopped it (its chain alone gets closer); stopped_by_contact: the pair of a contact set that stopped it, as joint.drive says; reason: why nothing can move
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "reach",
+  "id": "joint.reach",
+  "label": "Reach Point",
+  "panel": "",
+  "params": "occurrence: id|name; point: [x,y,z] (where its point goes, world); at?: [x,y,z] (its point, in the world where it is now; default: the centre of          its bodies' box); z?: [x,y,z] (the way its axis then points); axis?: [x,y,z] (that axis, in the world now; default: its own z); joints?: [ids          or names] (only these move toward the point; the other joints of a closed loop they are in follow); quiet?: bool; continuous?: bool (a frame          of a drag: the answer says continuous, and the app's command line doesn't echo it). Moves the values of the joints          on its chain from where they are to the nearest pose, within their limits, through motion links, keeping closed loops closed as joint.drive does;          with contact sets on, they stop where two parts of a set would pass into each other; from?: [{joint, values}] (the values those joints start from instead of the design's, as joint.list gives them: the pose a drag's last frame showed; with contact sets on, refused unless every value is already the design's) → reached; error_mm (and error_deg with z): how close it got; point: where its point is; values: [{joint, name,          values}] of the joints that moved, as joint.list gives them; moved; stopped_by_limit: [{joint, value, limit: min|max}]: the limits it rests on          short of the point; stopped_by_loop: {joint}: the closed loop that stopped it (its chain alone gets closer); stopped_by_contact: the pair of a contact set that stopped it, as joint.drive says; reason: why nothing can move",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/joint.reach.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/joint.reach.md) | unchanged | output: modified |
+| 0.48.1 (current) | metadata changed | input: modified, output: modified |
+| [0.45.0](../../0.45.0/commands/joint.reach.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/joint.reach.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/joint.reach.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

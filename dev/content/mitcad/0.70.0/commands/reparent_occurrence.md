@@ -1,0 +1,168 @@
+{
+  "referenceBackend": "mitcad",
+  "referenceCategory": "commands",
+  "referenceKind": "command",
+  "referenceVersion": "0.70.0",
+  "title": "reparent_occurrence",
+  "type": "reference",
+  "url": "/mitcad/0.70.0/commands/reparent_occurrence.html"
+}
+
+Commands · headless MCP
+
+[Native JSON](../../../../mitcad/0.70.0/commands/reparent_occurrence.json)
+
+Components and occurrences \> Component commands and queries
+
+[Schema-only JSON](../../../../mitcad/0.70.0/schemas/reparent_occurrence.json)
+
+## Native command JSON Schema
+
+Moves an occurrence (and others of the same parent) under another parent, staying where it is in space. Result: as model\_reference \{"section": "Moving an occurrence to another parent"\} says. Its reference: model\_reference \{"command": "reparent\_occurrence"\}.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` cmd ` | ` "reparent_occurrence" ` | Yes |  |
+| ` occurrence ` | ` string ` | Yes | The occurrence: occurrence ids from the root, "O1/O4"; "" the root itself |
+| ` parent ` | ` string ` | No | The new parent's occurrence path from the root ("O1/O4"); "" or left out: the root; default: ` "" ` |
+| ` with ` | ` array<string> ` | No | More occurrences of the same parent that go along, by their paths from the root; default: ` [] ` |
+
+
+### Structure: ` with `
+
+- ` Array item ` — ` string `
+
+### Upstream examples (not replay-verified)
+
+```json
+[
+  {
+    "cmd": "reparent_occurrence",
+    "occurrence": "O3",
+    "parent": "O1"
+  },
+  {
+    "cmd": "reparent_occurrence",
+    "occurrence": "O1/O4",
+    "with": [
+      "O1/O5"
+    ]
+  }
+]
+```
+
+### Exact Native command JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Moves an occurrence (and others of the same parent) under another parent, staying where it is in space. Result: as model_reference {\"section\": \"Moving an occurrence to another parent\"} says. Its reference: model_reference {\"command\": \"reparent_occurrence\"}.",
+  "examples": [
+    {
+      "cmd": "reparent_occurrence",
+      "occurrence": "O3",
+      "parent": "O1"
+    },
+    {
+      "cmd": "reparent_occurrence",
+      "occurrence": "O1/O4",
+      "with": [
+        "O1/O5"
+      ]
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "reparent_occurrence"
+    },
+    "occurrence": {
+      "description": "The occurrence: occurrence ids from the root, \"O1/O4\"; \"\" the root itself",
+      "type": "string"
+    },
+    "parent": {
+      "default": "",
+      "description": "The new parent's occurrence path from the root (\"O1/O4\"); \"\" or left out: the root",
+      "type": "string"
+    },
+    "with": {
+      "default": [],
+      "description": "More occurrences of the same parent that go along, by their paths from the root",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "occurrence"
+  ],
+  "title": "reparent_occurrence",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Native reference text
+
+Components and occurrences > Component commands and queries
+
+| Command | Fields | Result |
+|---|---|---|
+| `reparent_occurrence` | `occurrence` (path from the root), `parent` (path; empty: the root), `with` (more paths of the same parent that go along, mitcad#1847) | see [Moving an occurrence to another parent](#moving-an-occurrence-to-another-parent) |
+
+## Moving an occurrence to another parent
+
+`reparent_occurrence` (mitcad#219, `document/reparent.rs`) moves one
+occurrence, with its component and everything placed in it, under another
+parent: the root or a placed component. It is a hierarchy move, not a copy:
+the occurrence keeps its uid, number, name, light bulb and grounding, its
+component keeps its uid, features, bodies, parameters and history. Only its
+parent changes, and its own placement, to
+`inverse(new_parent_world) * old_parent_world * placement` so that it stays
+where it is in the design at the timeline marker (through the parents the
+old and the new way do not share; translated and rotated parents alike).
+
+```json
+{"cmd":"reparent_occurrence","occurrence":"O1/O2","parent":""}
+```
+
+`occurrence` is the occurrence's path from the root and `parent` the path
+of the new parent's occurrence (empty: the root), by uids (`O1/O4`) or
+names (`Assembly:1/Part:1`). The result has `occurrence`, `component`,
+`path` (the new uid path), `path_name`, `parent` (the component),
+`updated` (the references that followed it) and `features` (the features
+that place it and went with it, below). One undo step, `Move Part:1 to
+Root`; undo and redo restore or reapply the hierarchy, the placement, the
+references and the carried features together.
+
+**Several occurrences together** (mitcad#1847): `with` lists more
+occurrences of the same parent (paths from the root) that go into the new
+parent in the same step, as Move to Component does for the selected rows
+or a rigid group's members:
+
+```json
+{"cmd":"reparent_occurrence","occurrence":"O2","with":["O3","O1"],"parent":"O4"}
+```
+
+Each keeps its place in the design as one would. A feature that places
+only moved occurrences (a rigid group of them, a joint between two of
+them) goes into the new parent whole, its paths as they were; one that
+also places occurrences that stay is carried or split as below. The
+result adds `moved` (each occurrence's `occurrence`, `component`, `path`
+and `path_name`, the first one first; the other fields are the first
+one's), the undo step is `Move Bearing:1, Tube:1 to Holder`, and
+occurrences of different parents are refused (`Bearing:1 and Plate:1 are
+in different components; …`).
+
+## Folders of a component's occurrences
+
+- **Reparenting** an occurrence (`reparent_occurrence`, Move to
+  Component) leaves its folder: it comes into its new parent in none.

@@ -1,0 +1,442 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.42.0",
+  "title": "sketch.fillet",
+  "type": "reference",
+  "url": "/solidcraft/0.42.0/commands/sketch.fillet.html"
+}
+
+Fillet
+
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.fillet.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.fillet.json)
+
+## Input JSON Schema
+
+Round one or several corners of a sketch with an arc of one radius, tangent to both curves. The corner is two lines, or a line and an arc, or two arcs, that meet at a point. Two lines that share no end are first brought to where they meet (the nearer end of a line that stops short moves there, and a line that runs past is cut there, losing its shorter piece). With several corners the first arc carries the radius dimension and the rest are equal to it. A corner that dimensions or constraints measure to stays as a virtual sharp corner on both curves' extensions. An ellipse's axis line is never a side of a corner. One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` radius ` | ` LengthExpr ` | Yes | The radius: a number in mm or a length expression, above 0. |
+| ` a ` | ` string ` | No | One of the two curves that meet at the corner (used when \`point\` is not text). Two lines that share no end are first brought to where they meet. |
+| ` b ` | ` string ` | No | The other curve of the corner (see \`a\`). |
+| ` point ` | ` string \| null ` | No | A corner's point reference (\`l1.end\`): the point two curves share. Used when \`points\` is not a list; it takes the place of \`a\` and \`b\` when it is text. |
+| ` points ` | ` array \| null ` | No | Several corners in one go, 1 to 500, all cut alike: each a point reference or \`\{a, b\}\` (an object with \`point\`, \`a\` or \`b\`). When it is a list, \`point\`, \`a\` and \`b\` are not used. |
+| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+
+
+### Structure: ` points `
+
+- ` Array item ` — ` SketchCorner `
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` LengthExpr `
+
+` number \| string `
+
+A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` SketchCorner `
+
+` string \| object \| object `
+
+A corner: its point's reference ("l1.end"), or \{"point"\}, or \{"a", "b"\}, the two curves that meet there.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` object `
+    - ` point ` — ` string ` (required in this object)
+- ` anyOf 3 ` — ` object `
+    - ` a ` — ` string ` (required in this object)
+    - ` b ` — ` string ` (required in this object)
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "LengthExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+    },
+    "SketchCorner": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "properties": {
+            "point": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "point"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "a": {
+              "type": "string"
+            },
+            "b": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A corner: its point's reference (\"l1.end\"), or {\"point\"}, or {\"a\", \"b\"}, the two curves that meet there."
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "point"
+      ]
+    },
+    {
+      "required": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "required": [
+        "points"
+      ]
+    }
+  ],
+  "description": "Round one or several corners of a sketch with an arc of one radius, tangent to both curves.\nThe corner is two lines, or a line and an arc, or two arcs, that meet at a point. Two lines\nthat share no end are first brought to where they meet (the nearer end of a line that stops\nshort moves there, and a line that runs past is cut there, losing its shorter piece). With\nseveral corners the first arc carries the radius dimension and the rest are equal to it. A\ncorner that dimensions or constraints measure to stays as a virtual sharp corner on both\ncurves' extensions. An ellipse's axis line is never a side of a corner. One undo step.",
+  "properties": {
+    "a": {
+      "description": "One of the two curves that meet at the corner (used when `point` is not text). Two lines\nthat share no end are first brought to where they meet.",
+      "type": "string"
+    },
+    "b": {
+      "description": "The other curve of the corner (see `a`).",
+      "type": "string"
+    },
+    "point": {
+      "description": "A corner's point reference (`l1.end`): the point two curves share. Used when `points` is\nnot a list; it takes the place of `a` and `b` when it is text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "points": {
+      "description": "Several corners in one go, 1 to 500, all cut alike: each a point reference or `{a, b}`\n(an object with `point`, `a` or `b`). When it is a list, `point`, `a` and `b` are not\nused.",
+      "items": {
+        "$ref": "#/$defs/SketchCorner"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "radius": {
+      "$ref": "#/$defs/LengthExpr",
+      "description": "The radius: a number in mm or a length expression, above 0."
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch (default: the one being edited)."
+    }
+  },
+  "required": [
+    "radius"
+  ],
+  "title": "FilletParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.fillet\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` constraints ` | ` array<string> ` | Yes | The constraints added: the tangencies, and the radius dimension on the first arc with the others equal to it. |
+| ` curves ` | ` array<string> ` | Yes | The arcs made, one per corner, in order. |
+| ` moved_to_virtual_corner ` | ` array<string> ` | Yes | The constraints and dimensions that moved to a virtual corner. |
+| ` param ` | ` string ` | Yes | The parameter that holds the radius. |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` virtual_corners ` | ` array<string> ` | Yes | The points of corners kept as virtual sharp corners. |
+| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
+| ` offset_released ` | ` array<string> ` | No | The offsets whose corners were cut, released into ordinary curves: their curve ids. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` constraints `
+
+- ` Array item ` — ` string `
+
+### Structure: ` created `
+
+- ` anyOf 1 ` — ` Created `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` curves `
+
+- ` Array item ` — ` string `
+
+### Structure: ` moved_to_virtual_corner `
+
+- ` Array item ` — ` string `
+
+### Structure: ` offset_released `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` virtual_corners `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` Created `
+
+` object `
+
+What a command added to its sketch: the ids that the sketch has now and did not before.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array<string> ` | Yes | Curve ids. |
+| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
+| ` points ` | ` array<string> ` | Yes | Point ids. |
+| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "Created": {
+      "description": "What a command added to its sketch: the ids that the sketch has now and did not before.",
+      "properties": {
+        "constraints": {
+          "description": "Constraint ids, dimensions not among them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "curves": {
+          "description": "Curve ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dimensions": {
+          "description": "Dimension ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "points": {
+          "description": "Point ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "wires": {
+          "description": "The ids of 3D curves, when the command made any.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "points",
+        "curves",
+        "constraints",
+        "dimensions"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.fillet` returns.",
+  "properties": {
+    "constraints": {
+      "description": "The constraints added: the tangencies, and the radius dimension on the first arc with the\nothers equal to it.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "created": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Created"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Everything the call added to the sketch: `{points, curves, constraints, dimensions}`."
+    },
+    "curves": {
+      "description": "The arcs made, one per corner, in order.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "moved_to_virtual_corner": {
+      "description": "The constraints and dimensions that moved to a virtual corner.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "offset_released": {
+      "description": "The offsets whose corners were cut, released into ordinary curves: their curve ids.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "param": {
+      "description": "The parameter that holds the radius.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    },
+    "virtual_corners": {
+      "description": "The points of corners kept as virtual sharp corners.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "curves",
+    "constraints",
+    "param",
+    "virtual_corners",
+    "moved_to_virtual_corner",
+    "sketch"
+  ],
+  "title": "FilletResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+point: corner shared by two curves ("l1.end") | points: [corners] (all rounded alike: one radius, the rest equal; a corner is a point reference or {a, b}, the two curves meeting there) | a, b: two lines or arcs meeting at a corner (two lines that share no end are first brought to where they meet: the nearer end of a line that stops short moves there, and a line that runs past is cut there, losing its shorter piece); radius: expr. A corner that dimensions or constraints measure to stays as a virtual sharp corner on both curves' extensions (`virtual_corners`; the moved ones in `moved_to_virtual_corner`). An ellipse's axis line is never a side of a corner (also for the chamfers). A corner of an offset's lines and arcs first releases that offset (also for the chamfers): its curves keep following their sources at the offset's distance, held by dimensions that keep its parameter (`offset_released`: curve ids). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "sketch_fillet",
+  "id": "sketch.fillet",
+  "label": "Fillet",
+  "panel": "MODIFY",
+  "params": "point: corner shared by two curves (\"l1.end\") | points: [corners] (all rounded alike: one radius, the rest equal; a corner is a point reference or {a, b}, the two curves meeting there) | a, b: two lines or arcs meeting at a corner (two lines that share no end are first brought to where they meet: the nearer end of a line that stops short moves there, and a line that runs past is cut there, losing its shorter piece); radius: expr. A corner that dimensions or constraints measure to stays as a virtual sharp corner on both curves' extensions (`virtual_corners`; the moved ones in `moved_to_virtual_corner`). An ellipse's axis line is never a side of a corner (also for the chamfers). A corner of an offset's lines and arcs first releases that offset (also for the chamfers): its curves keep following their sources at the offset's distance, held by dimensions that keep its parameter (`offset_released`: curve ids). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.fillet.md) | metadata changed | input: modified |
+| [0.49.0](../../0.49.0/commands/sketch.fillet.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.fillet.md) | metadata changed | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.fillet.md) | unchanged | output: modified |
+| [0.43.0](../../0.43.0/commands/sketch.fillet.md) | unchanged | unchanged |
+| 0.42.0 (current) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

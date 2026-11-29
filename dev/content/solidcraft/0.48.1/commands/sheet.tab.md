@@ -1,0 +1,710 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sheet",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "sheet.tab",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/sheet.tab.html"
+}
+
+Tab
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/sheet.tab.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sheet.tab.json)
+
+## Input JSON Schema
+
+Add a tab to a sheet metal body: the closed profiles of a sketch drawn on a flat face of the sheet (either side, or in a plane level with one) join that panel through the sheet's thickness, part of its outline. The body stays one sheet: the tab unfolds with its panel (the flat pattern and DXF carry it), and later flanges, hems and folds can use its edges. Refused when the profile doesn't touch or overlap the face's outline, adds nothing to it, reaches into a bend zone, or would overlap another panel once folded or in the flat pattern, and while the sheet is unfolded. Makes no body.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` body ` | ` string \| null ` | No | The sheet metal body to add the tab to. Default: the first sheet with a face in the sketch's plane that the profile meets.; default: ` null ` |
+| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
+| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
+| ` exact_regions ` | ` boolean \| null ` | No | Each index or point pick in \`profiles\` is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (the face's projected outline) cuts into regions takes the whole drawn profile. The dialogs send \`true\`.; default: ` null ` |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
+| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` profiles ` | ` Profiles ` | No | Which of the sketch's closed profiles make the tab. Default: all of them. |
+| ` sketch ` | ` IdOrName ` | No | The tab's sketch, by id or name, drawn on a flat face of the sheet. Default: the active sketch, else the last one. |
+
+
+### Structure: ` body_names `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` participants `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` IdOrName `
+
+` number \| string `
+
+A feature's id (a number) or its name.
+
+
+#### ` Point2 `
+
+` array<number> \| object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` Profiles `
+
+` string \| integer \| array<integer> \| array<object> \| array<array<string> \| object \| object> \| object \| object \| object `
+
+Which sketch profiles to use: "all" (the default, any case), an index, or a list of indices, of \{"point": \[x, y\]\} inside a profile, or of curve selections (a list of curve ids, \{"curves": \[ids\]\} or \{"loops": \[...\]\}). Picks by index or point are stored by the curves around the profile.
+
+- ` anyOf 1 ` — ` string `: pattern: ` "^[Aa][Ll][Ll]$" `
+- ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
+- ` anyOf 3 ` — ` array<integer> `: minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
+- ` anyOf 4 ` — ` array<object> `: minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` object `
+        - ` point ` — ` Point2 ` (required in this object)
+- ` anyOf 5 ` — ` array<array<string> \| object \| object> `: minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` array<string> \| object \| object `
+        - ` anyOf 1 ` — ` array<string> `: minItems: ` 1 `
+            - ` Array item ` — ` string `
+        - ` anyOf 2 ` — ` object `
+            - ` curves ` — ` string \| array<string> ` (required in this object)
+                - Further nesting: see exact JSON Schema.
+        - ` anyOf 3 ` — ` object `
+            - ` loops ` — ` array<object> ` (required in this object): minItems: ` 1 `
+                - Further nesting: see exact JSON Schema.
+- ` anyOf 6 ` — ` object \| object \| object `: Internal selections written by the app.
+    - ` anyOf 1 ` — ` object `
+        - ` type ` — ` enum ` (required in this object): enum: ` ["whole_boundaries"] `
+    - ` anyOf 2 ` — ` object `
+        - ` offset_boundaries ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+            - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
+    - ` anyOf 3 ` — ` object `
+        - ` associations ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+            - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
+        - ` type ` — ` enum ` (required in this object): enum: ` ["offset_boundaries"] `
+
+#### ` StringList `
+
+` string \| array<string> `
+
+A name, or a list of names.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "IdOrName": {
+      "description": "A feature's id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    },
+    "Profiles": {
+      "anyOf": [
+        {
+          "pattern": "^[Aa][Ll][Ll]$",
+          "type": "string"
+        },
+        {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "items": {
+            "properties": {
+              "point": {
+                "$ref": "#/$defs/Point2"
+              }
+            },
+            "required": [
+              "point"
+            ],
+            "type": "object"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "items": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "properties": {
+                  "curves": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "curves"
+                ],
+                "type": "object"
+              },
+              {
+                "not": {
+                  "required": [
+                    "curves"
+                  ]
+                },
+                "properties": {
+                  "loops": {
+                    "items": {
+                      "properties": {
+                        "curves": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "items": {
+                                "type": "string"
+                              },
+                              "minItems": 1,
+                              "type": "array"
+                            }
+                          ]
+                        },
+                        "outer": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "curves"
+                      ],
+                      "type": "object"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "loops"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "not": {
+            "items": {
+              "required": [
+                "point"
+              ],
+              "type": "object"
+            }
+          },
+          "type": "array"
+        },
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "whole_boundaries"
+                  ]
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "type": "object"
+            },
+            {
+              "not": {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "whole_boundaries"
+                    ]
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "properties": {
+                "offset_boundaries": {
+                  "items": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 128,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "offset_boundaries"
+              ],
+              "type": "object"
+            },
+            {
+              "not": {
+                "required": [
+                  "offset_boundaries"
+                ]
+              },
+              "properties": {
+                "associations": {
+                  "items": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 128,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "type": {
+                  "enum": [
+                    "offset_boundaries"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "associations"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "Internal selections written by the app."
+        }
+      ],
+      "description": "Which sketch profiles to use: \"all\" (the default, any case), an index, or a list of indices, of {\"point\": [x, y]} inside a profile, or of curve selections (a list of curve ids, {\"curves\": [ids]} or {\"loops\": [...]}). Picks by index or point are stored by the curves around the profile."
+    },
+    "StringList": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      ],
+      "description": "A name, or a list of names."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Add a tab to a sheet metal body: the closed profiles of a sketch drawn on a flat face of the\nsheet (either side, or in a plane level with one) join that panel through the sheet's\nthickness, part of its outline. The body stays one sheet: the tab unfolds with its panel (the\nflat pattern and DXF carry it), and later flanges, hems and folds can use its edges. Refused\nwhen the profile doesn't touch or overlap the face's outline, adds nothing to it, reaches into\na bend zone, or would overlap another panel once folded or in the flat pattern, and while the\nsheet is unfolded. Makes no body.",
+  "properties": {
+    "body": {
+      "default": null,
+      "description": "The sheet metal body to add the tab to. Default: the first sheet with a face in the\nsketch's plane that the profile meets.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "body_name": {
+      "default": null,
+      "description": "The new body's name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "body_names": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Names for the new bodies, in order."
+    },
+    "exact_regions": {
+      "default": null,
+      "description": "Each index or point pick in `profiles` is exactly the region it names. Without it, a pick\non a drawn profile that reference geometry (the face's projected outline) cuts into\nregions takes the whole drawn profile. The dialogs send `true`.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "name": {
+      "default": null,
+      "description": "The feature's name in the timeline.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "participants": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The bodies taking part, each an existing body or `*`; what that changes depends on the\nfeature."
+    },
+    "profiles": {
+      "$ref": "#/$defs/Profiles",
+      "description": "Which of the sketch's closed profiles make the tab. Default: all of them."
+    },
+    "sketch": {
+      "$ref": "#/$defs/IdOrName",
+      "description": "The tab's sketch, by id or name, drawn on a flat face of the sheet. Default: the active\nsketch, else the last one."
+    }
+  },
+  "title": "TabParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What a feature command returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |
+| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` changed_bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` created_bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` notice `
+
+- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` removed_bodies `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` FeatureNotice `
+
+` object `
+
+Something a feature's result tells the user without stopping them, with an action to take.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
+| ` message ` | ` string ` | Yes | The text to show. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` NoticeAction `
+
+` object `
+
+A command a notice offers to run.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |
+| ` label ` | ` string ` | Yes | The action's label. |
+| ` params ` | ` not specified ` | Yes | Its parameters. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "FeatureNotice": {
+      "description": "Something a feature's result tells the user without stopping them, with an action to take.",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/NoticeAction",
+          "description": "The command that changes the feature as the notice offers."
+        },
+        "contact": {
+          "description": "How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don't hold).",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "message": {
+          "description": "The text to show.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message",
+        "contact",
+        "action"
+      ],
+      "type": "object"
+    },
+    "NoticeAction": {
+      "description": "A command a notice offers to run.",
+      "properties": {
+        "command": {
+          "description": "The command's id.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "label": {
+          "description": "The action's label.",
+          "type": "string"
+        },
+        "params": {
+          "description": "Its parameters."
+        }
+      },
+      "required": [
+        "label",
+        "command",
+        "params"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What a feature command returns.",
+  "properties": {
+    "bodies": {
+      "description": "Every body after the feature.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "changed_bodies": {
+      "description": "Bodies that were there before and now have other geometry.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "created_bodies": {
+      "description": "The bodies the feature made.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "feature": {
+      "description": "The new feature's id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "ms": {
+      "description": "How long the feature took to evaluate, in milliseconds.",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "The new feature's name.",
+      "type": "string"
+    },
+    "notice": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FeatureNotice"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body."
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "removed_bodies": {
+      "description": "Bodies that are gone.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "warning": {
+      "description": "A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "feature",
+    "name",
+    "bodies",
+    "created_bodies",
+    "changed_bodies",
+    "removed_bodies",
+    "warning",
+    "ms"
+  ],
+  "title": "FeatureResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+sketch?: id|name (default: active or last sketch), drawn on a flat face of a sheet (either side) or in a plane level with one; profiles? (default: all): closed profiles touching or overlapping that face's outline; exact_regions?: bool (as solid.extrude); body? (default: the sheet whose face the profile meets). The profile's area joins that panel of the same body through the sheet's thickness (no new body): it unfolds with its panel, and later flanges, hems and folds can use its edges. Refused when the profile doesn't meet the face, adds nothing, reaches into a bend zone, would overlap another panel once folded or flat or would join more than one panel, or the sheet is unfolded
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "sheet_tab",
+  "id": "sheet.tab",
+  "label": "Tab",
+  "panel": "CREATE",
+  "params": "sketch?: id|name (default: active or last sketch), drawn on a flat face of a sheet (either side) or in a plane level with one; profiles? (default: all): closed profiles touching or overlapping that face's outline; exact_regions?: bool (as solid.extrude); body? (default: the sheet whose face the profile meets). The profile's area joins that panel of the same body through the sheet's thickness (no new body): it unfolds with its panel, and later flanges, hems and folds can use its edges. Refused when the profile doesn't meet the face, adds nothing, reaches into a bend zone, would overlap another panel once folded or flat or would join more than one panel, or the sheet is unfolded",
+  "shortcut": null,
+  "tab": "SHEET METAL"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sheet.tab.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sheet.tab.md) | unchanged | unchanged |
+| 0.48.1 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

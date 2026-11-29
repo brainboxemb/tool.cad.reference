@@ -1,0 +1,229 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "canvas",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "canvas.to_sketch",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/canvas.to_sketch.html"
+}
+
+Canvas to Sketch
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/canvas.to_sketch.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/canvas.to_sketch.json)
+
+## Input JSON Schema
+
+Trace a canvas or decal image into a new sketch lying exactly on its plane: the drawing is told from the background, its outlines become lines and cubic splines, and its holes stay holes. The picture is read at up to 512 pixels on a side, at most 40 megapixels.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` canvas ` | ` number \| string \| null ` | No | The canvas, by id or name. Default: the last canvas in the design. |
+| ` name ` | ` string \| null ` | No | The new sketch's name. Default: \`\<the canvas's name\> sketch\`.; default: ` null ` |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Trace a canvas or decal image into a new sketch lying exactly on its plane: the drawing is\ntold from the background, its outlines become lines and cubic splines, and its holes stay\nholes. The picture is read at up to 512 pixels on a side, at most 40 megapixels.",
+  "properties": {
+    "canvas": {
+      "description": "The canvas, by id or name. Default: the last canvas in the design.",
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "default": null,
+      "description": "The new sketch's name. Default: `<the canvas's name> sketch`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "CanvasToSketchParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`canvas.to\_sketch\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` canvas ` | ` integer ` | Yes | The canvas that was traced, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` curves ` | ` integer ` | Yes | How many curves the sketch was given.; minimum: ` 0 `; format: ` "uint" ` |
+| ` holes ` | ` integer ` | Yes | How many of them were holes.; minimum: ` 0 `; format: ` "uint" ` |
+| ` info ` | ` SketchSolve \| null ` | Yes | The sketch's solve: \`\{solved, dof\}\`; null when it was not solved again. |
+| ` name ` | ` string ` | Yes | Its name. |
+| ` outlines ` | ` integer ` | Yes | How many outlines the image held.; minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | ` integer ` | Yes | The new sketch's feature id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` info `
+
+- ` anyOf 1 ` — ` SketchSolve `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` SketchSolve `
+
+` object `
+
+The sketch's solve after an edit.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left.; minimum: ` 0 `; format: ` "uint" ` |
+| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "SketchSolve": {
+      "description": "The sketch's solve after an edit.",
+      "properties": {
+        "dof": {
+          "description": "The degrees of freedom left.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "solved": {
+          "description": "Whether the constraints solved, keeping the sketch's orientation.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "solved",
+        "dof"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `canvas.to_sketch` returns.",
+  "properties": {
+    "canvas": {
+      "description": "The canvas that was traced, by id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "curves": {
+      "description": "How many curves the sketch was given.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "holes": {
+      "description": "How many of them were holes.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "info": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchSolve"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch's solve: `{solved, dof}`; null when it was not solved again."
+    },
+    "name": {
+      "description": "Its name.",
+      "type": "string"
+    },
+    "outlines": {
+      "description": "How many outlines the image held.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The new sketch's feature id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "sketch",
+    "name",
+    "canvas",
+    "curves",
+    "outlines",
+    "holes",
+    "info"
+  ],
+  "title": "CanvasTraced",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+canvas?: id or name (default: the last canvas); name?: the new sketch's name. Traces the canvas image (dark drawing on a light background, or the reverse) into a new sketch on the canvas plane, lying exactly on the image: lines, splines and holes
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "canvas",
+  "id": "canvas.to_sketch",
+  "label": "Canvas to Sketch",
+  "panel": "",
+  "params": "canvas?: id or name (default: the last canvas); name?: the new sketch's name. Traces the canvas image (dark drawing on a light background, or the reverse) into a new sketch on the canvas plane, lying exactly on the image: lines, splines and holes",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/canvas.to_sketch.md) | metadata changed | input: modified |
+| [0.49.0](../../0.49.0/commands/canvas.to_sketch.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/canvas.to_sketch.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/canvas.to_sketch.md) | unchanged | output: modified |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/canvas.to_sketch.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

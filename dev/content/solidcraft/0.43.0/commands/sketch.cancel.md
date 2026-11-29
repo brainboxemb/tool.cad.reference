@@ -1,0 +1,121 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "sketch.cancel",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/sketch.cancel.html"
+}
+
+Cancel Sketch
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.cancel.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.cancel.json)
+
+## Input JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` restore_marker ` | ` boolean ` | No | Restore the temporary editor marker (default true). False transfers it directly to another editor without rebuilding the intermediate timeline. |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "restore_marker": {
+      "description": "Restore the temporary editor marker (default true). False transfers it directly to\nanother editor without rebuilding the intermediate timeline.",
+      "type": "boolean"
+    }
+  },
+  "title": "ExitParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` removed ` | ` boolean ` | Yes |  |
+| ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array<string> ` | No |  |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "removed": {
+      "type": "boolean"
+    },
+    "sketch": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "sketch",
+    "removed"
+  ],
+  "title": "CancelResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+Leaves the sketch without keeping what changed since it was created or opened for editing: the design goes back to how it was then (a new sketch is removed), as one step that Undo brings back. Refused when the undo history no longer leads back to that point (use Undo instead). restore_marker?: bool (default true); false transfers the temporary marker to another editor
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "sketch_cancel",
+  "id": "sketch.cancel",
+  "label": "Cancel Sketch",
+  "panel": "FINISH SKETCH",
+  "params": "Leaves the sketch without keeping what changed since it was created or opened for editing: the design goes back to how it was then (a new sketch is removed), as one step that Undo brings back. Refused when the undo history no longer leads back to that point (use Undo instead). restore_marker?: bool (default true); false transfers the temporary marker to another editor",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.cancel.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.cancel.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.cancel.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.cancel.md) | unchanged | output: modified |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.cancel.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

@@ -1,0 +1,526 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "assembly",
+  "referenceKind": "command",
+  "referenceVersion": "0.42.0",
+  "title": "assembly.mass_properties",
+  "type": "reference",
+  "url": "/solidcraft/0.42.0/commands/assembly.mass_properties.html"
+}
+
+Mass Properties
+
+[Registry JSON](../../../../solidcraft/0.42.0/commands/assembly.mass_properties.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/assembly.mass_properties.json)
+
+## Input JSON Schema
+
+Mass, centre of mass and inertia tensor of every occurrence of the design and of every rigid group (occurrences joined by rigid joints, which move as one body), from each body's material density. Read-only.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Mass, centre of mass and inertia tensor of every occurrence of the design and of every rigid\ngroup (occurrences joined by rigid joints, which move as one body), from each body's material\ndensity. Read-only.",
+  "title": "AssemblyMassParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`assembly.mass\_properties\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` groups ` | ` array<RigidGroupMass> ` | Yes | The rigid groups, in order of their lowest occurrence id. |
+| ` occurrences ` | ` array<OccurrenceMass> ` | Yes | Every occurrence, the design's own bodies (0) first, then by occurrence id. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` warnings ` | ` array<string> ` | No | Approximations made (open bodies, repeated subassemblies, scaled frames). |
+
+
+### Structure: ` groups `
+
+- ` Array item ` — ` RigidGroupMass `
+
+### Structure: ` occurrences `
+
+- ` Array item ` — ` OccurrenceMass `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` BodyMassEntry `
+
+` object `
+
+One body of an occurrence.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` closed ` | ` boolean ` | Yes | A closed solid: an open body (a surface) has no volume and adds no mass. |
+| ` density_g_cm3 ` | ` number ` | Yes | format: ` "double" ` |
+| ` mass_kg ` | ` number \| null ` | Yes | format: ` "double" ` |
+| ` material ` | ` string ` | Yes | Its physical material (the default material when none is assigned). |
+| ` name ` | ` string ` | Yes |  |
+| ` volume_mm3 ` | ` number \| null ` | Yes | Volume in mm³ and mass in kg, for a closed body only.; format: ` "double" ` |
+
+
+#### ` MassFrame `
+
+` object `
+
+A placed coordinate frame in world coordinates (mm): its origin and its unit axes.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` origin ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` y ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` z ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+
+
+#### ` OccurrenceMass `
+
+` object `
+
+One occurrence (0: the design's own bodies, which never move).
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bodies ` | ` array<BodyMassEntry> ` | Yes |  |
+| ` component ` | ` integer ` | Yes | The component it places.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` fixed ` | ` boolean ` | Yes | Grounded, or the design itself. |
+| ` frame ` | ` MassFrame ` | Yes | The occurrence's frame (its component's origin and axes as placed). |
+| ` group ` | ` integer ` | Yes | Index of its rigid group in \`groups\`.; minimum: ` 0 `; format: ` "uint" ` |
+| ` mass ` | ` RigidMass \| null ` | Yes | Its own bodies' totals in its frame; \`null\` when it holds no closed body. |
+| ` name ` | ` string ` | Yes |  |
+| ` occurrence ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| ` open_bodies_skipped ` | ` integer ` | Yes | Bodies left out because they are not closed solids.; minimum: ` 0 `; format: ` "uint" ` |
+| ` path ` | ` array<integer> ` | Yes | Occurrence ids from the top of the assembly down (empty for 0). |
+
+
+#### ` RigidGroupMass `
+
+` object `
+
+Occurrences that move as one body.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` fixed ` | ` boolean ` | Yes | Holds the design itself or a grounded occurrence: it does not move. |
+| ` frame ` | ` MassFrame ` | Yes |  |
+| ` frame_occurrence ` | ` integer ` | Yes | The occurrence whose frame \`frame\` is: 0 (world) for a fixed group holding the design, else the group's lowest occurrence id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` group ` | ` integer ` | Yes | Its index in \`groups\`.; minimum: ` 0 `; format: ` "uint" ` |
+| ` mass ` | ` RigidMass \| null ` | Yes | Totals of all its occurrences in \`frame\` (parallel-axis theorem); \`null\` when massless. |
+| ` occurrences ` | ` array<integer> ` | Yes | The occurrences it holds, ascending (0: the design's own bodies). |
+
+
+#### ` RigidMass `
+
+` object `
+
+Mass, centre of mass and inertia tensor of one rigid body (or of several taken as one).
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` center_of_mass_local_mm ` | ` array<number> ` | Yes | Centre of mass in the frame's coordinates, mm.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center_of_mass_mm ` | ` array<number> ` | Yes | Centre of mass in world coordinates, mm.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` inertia_local_kg_mm2 ` | ` array \| null ` | Yes | The same tensor in the frame's axes, kg·mm². \`null\` as above, or when the frame is scaled (its axes are not a rotation).; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` inertia_world_kg_mm2 ` | ` array \| null ` | Yes | Inertia tensor about the centre of mass, world axes, kg·mm², row by row: the moments on the diagonal (Ixx = ∫ (y² + z²) dm …), the negated products of inertia off it (−∫ x y dm …), as URDF and most dynamics libraries take it. \`null\` when a closed body's mesh does not close (a warning names it).; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` mass_kg ` | ` number ` | Yes | Mass in kg.; format: ` "double" ` |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "BodyMassEntry": {
+      "description": "One body of an occurrence.",
+      "properties": {
+        "closed": {
+          "description": "A closed solid: an open body (a surface) has no volume and adds no mass.",
+          "type": "boolean"
+        },
+        "density_g_cm3": {
+          "format": "double",
+          "type": "number"
+        },
+        "mass_kg": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "material": {
+          "description": "Its physical material (the default material when none is assigned).",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "volume_mm3": {
+          "description": "Volume in mm³ and mass in kg, for a closed body only.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "material",
+        "density_g_cm3",
+        "closed",
+        "volume_mm3",
+        "mass_kg"
+      ],
+      "type": "object"
+    },
+    "MassFrame": {
+      "description": "A placed coordinate frame in world coordinates (mm): its origin and its unit axes.",
+      "properties": {
+        "origin": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "x": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "y": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "z": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "origin",
+        "x",
+        "y",
+        "z"
+      ],
+      "type": "object"
+    },
+    "OccurrenceMass": {
+      "description": "One occurrence (0: the design's own bodies, which never move).",
+      "properties": {
+        "bodies": {
+          "items": {
+            "$ref": "#/$defs/BodyMassEntry"
+          },
+          "type": "array"
+        },
+        "component": {
+          "description": "The component it places.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fixed": {
+          "description": "Grounded, or the design itself.",
+          "type": "boolean"
+        },
+        "frame": {
+          "$ref": "#/$defs/MassFrame",
+          "description": "The occurrence's frame (its component's origin and axes as placed)."
+        },
+        "group": {
+          "description": "Index of its rigid group in `groups`.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mass": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RigidMass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its own bodies' totals in its frame; `null` when it holds no closed body."
+        },
+        "name": {
+          "type": "string"
+        },
+        "occurrence": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "open_bodies_skipped": {
+          "description": "Bodies left out because they are not closed solids.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "description": "Occurrence ids from the top of the assembly down (empty for 0).",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "occurrence",
+        "name",
+        "component",
+        "path",
+        "group",
+        "fixed",
+        "frame",
+        "bodies",
+        "open_bodies_skipped",
+        "mass"
+      ],
+      "type": "object"
+    },
+    "RigidGroupMass": {
+      "description": "Occurrences that move as one body.",
+      "properties": {
+        "fixed": {
+          "description": "Holds the design itself or a grounded occurrence: it does not move.",
+          "type": "boolean"
+        },
+        "frame": {
+          "$ref": "#/$defs/MassFrame"
+        },
+        "frame_occurrence": {
+          "description": "The occurrence whose frame `frame` is: 0 (world) for a fixed group holding the design,\nelse the group's lowest occurrence id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "group": {
+          "description": "Its index in `groups`.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mass": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RigidMass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Totals of all its occurrences in `frame` (parallel-axis theorem); `null` when massless."
+        },
+        "occurrences": {
+          "description": "The occurrences it holds, ascending (0: the design's own bodies).",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "group",
+        "occurrences",
+        "fixed",
+        "frame_occurrence",
+        "frame",
+        "mass"
+      ],
+      "type": "object"
+    },
+    "RigidMass": {
+      "description": "Mass, centre of mass and inertia tensor of one rigid body (or of several taken as one).",
+      "properties": {
+        "center_of_mass_local_mm": {
+          "description": "Centre of mass in the frame's coordinates, mm.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "center_of_mass_mm": {
+          "description": "Centre of mass in world coordinates, mm.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "inertia_local_kg_mm2": {
+          "description": "The same tensor in the frame's axes, kg·mm². `null` as above, or when the frame is\nscaled (its axes are not a rotation).",
+          "items": {
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "inertia_world_kg_mm2": {
+          "description": "Inertia tensor about the centre of mass, world axes, kg·mm², row by row: the moments on\nthe diagonal (Ixx = ∫ (y² + z²) dm …), the negated products of inertia off it\n(−∫ x y dm …), as URDF and most dynamics libraries take it. `null` when a closed body's\nmesh does not close (a warning names it).",
+          "items": {
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "mass_kg": {
+          "description": "Mass in kg.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "mass_kg",
+        "center_of_mass_mm",
+        "center_of_mass_local_mm",
+        "inertia_world_kg_mm2",
+        "inertia_local_kg_mm2"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `assembly.mass_properties` returns.",
+  "properties": {
+    "groups": {
+      "description": "The rigid groups, in order of their lowest occurrence id.",
+      "items": {
+        "$ref": "#/$defs/RigidGroupMass"
+      },
+      "type": "array"
+    },
+    "occurrences": {
+      "description": "Every occurrence, the design's own bodies (0) first, then by occurrence id.",
+      "items": {
+        "$ref": "#/$defs/OccurrenceMass"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "warnings": {
+      "description": "Approximations made (open bodies, repeated subassemblies, scaled frames).",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "occurrences",
+    "groups"
+  ],
+  "title": "AssemblyMassResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+no parameters → occurrences: [{occurrence (0: the design's own bodies), name, component, path, group, fixed, frame {origin, x, y, z}, bodies: [{name, material, density_g_cm3, closed, volume_mm3, mass_kg}], open_bodies_skipped, mass}], groups: [{group, occurrences, fixed, frame_occurrence, frame, mass}] (occurrences an unsuppressed rigid joint ties together, and a nested occurrence no joint places with its parent; fixed: holds the design or a grounded occurrence), warnings. mass: {mass_kg, center_of_mass_mm (world), center_of_mass_local_mm, inertia_world_kg_mm2, inertia_local_kg_mm2 (about the centre of mass, in world and frame axes)} or null when massless. Read-only; pending moves count; each body at its material's density (the default material's when none is assigned)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "measure",
+  "id": "assembly.mass_properties",
+  "label": "Mass Properties",
+  "panel": "",
+  "params": "no parameters → occurrences: [{occurrence (0: the design's own bodies), name, component, path, group, fixed, frame {origin, x, y, z}, bodies: [{name, material, density_g_cm3, closed, volume_mm3, mass_kg}], open_bodies_skipped, mass}], groups: [{group, occurrences, fixed, frame_occurrence, frame, mass}] (occurrences an unsuppressed rigid joint ties together, and a nested occurrence no joint places with its parent; fixed: holds the design or a grounded occurrence), warnings. mass: {mass_kg, center_of_mass_mm (world), center_of_mass_local_mm, inertia_world_kg_mm2, inertia_local_kg_mm2 (about the centre of mass, in world and frame axes)} or null when massless. Read-only; pending moves count; each body at its material's density (the default material's when none is assigned)",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/assembly.mass_properties.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/assembly.mass_properties.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/assembly.mass_properties.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/assembly.mass_properties.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/assembly.mass_properties.md) | unchanged | unchanged |
+| 0.42.0 (current) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

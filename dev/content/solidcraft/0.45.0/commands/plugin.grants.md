@@ -1,0 +1,257 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "plugin",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "plugin.grants",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/plugin.grants.html"
+}
+
+Plugin Approvals
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/plugin.grants.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/plugin.grants.json)
+
+## Input JSON Schema
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "title": "GrantsParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` grants ` | ` array<StoredGrant> ` | Yes |  |
+| ` param_warnings ` | ` array<string> ` | No |  |
+
+
+### Structure: ` grants `
+
+- ` Array item ` — ` StoredGrant `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` FileGrant `
+
+` object `
+
+A named folder resolved by the app after user approval, never a guest-supplied root.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` folder ` | ` string ` | Yes |  |
+| ` name ` | ` string ` | Yes |  |
+| ` read ` | ` boolean ` | Yes |  |
+| ` write ` | ` boolean ` | Yes |  |
+
+
+#### ` GrantStatus `
+
+` "current" \| "changed" \| "not_installed" \| "unreadable" `
+
+Whether a stored approval still applies to the installed plugin.
+
+- ` oneOf 1 ` — ` "current" `: It was approved for the installed manifest and component.
+- ` oneOf 2 ` — ` "changed" `: The installed plugin changed since: it runs only after it is installed and approved again.
+- ` oneOf 3 ` — ` "not_installed" `: No plugin of this id is installed.
+- ` oneOf 4 ` — ` "unreadable" `: The installed plugin could not be read (the caller's file scope, a damaged package).
+
+#### ` StoredGrant `
+
+` object `
+
+What the user approved for one plugin.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` command_groups ` | ` array<string> ` | Yes |  |
+| ` folders ` | ` array<FileGrant> ` | Yes |  |
+| ` id ` | ` string ` | Yes |  |
+| ` package_hash ` | ` string \| null ` | Yes | The exact manifest and component approved (\`approval\` of \`plugin.install\`); none for a record from before approvals were bound to a package, which needs approval again. |
+| ` status ` | ` GrantStatus ` | Yes |  |
+| ` input_folder ` | ` boolean ` | No | Whether an importer may read the files beside the one it opens. |
+| ` memory_mib ` | ` integer \| null ` | No | Memory in MiB approved above the app's ceiling for plugins.; minimum: ` 0 `; format: ` "uint" ` |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "FileGrant": {
+      "additionalProperties": false,
+      "description": "A named folder resolved by the app after user approval, never a guest-supplied root.",
+      "properties": {
+        "folder": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "write": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "folder",
+        "read",
+        "write"
+      ],
+      "type": "object"
+    },
+    "GrantStatus": {
+      "description": "Whether a stored approval still applies to the installed plugin.",
+      "oneOf": [
+        {
+          "const": "current",
+          "description": "It was approved for the installed manifest and component.",
+          "type": "string"
+        },
+        {
+          "const": "changed",
+          "description": "The installed plugin changed since: it runs only after it is installed and approved again.",
+          "type": "string"
+        },
+        {
+          "const": "not_installed",
+          "description": "No plugin of this id is installed.",
+          "type": "string"
+        },
+        {
+          "const": "unreadable",
+          "description": "The installed plugin could not be read (the caller's file scope, a damaged package).",
+          "type": "string"
+        }
+      ]
+    },
+    "StoredGrant": {
+      "description": "What the user approved for one plugin.",
+      "properties": {
+        "command_groups": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "folders": {
+          "items": {
+            "$ref": "#/$defs/FileGrant"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "input_folder": {
+          "description": "Whether an importer may read the files beside the one it opens.",
+          "type": "boolean"
+        },
+        "memory_mib": {
+          "description": "Memory in MiB approved above the app's ceiling for plugins.",
+          "format": "uint",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "package_hash": {
+          "description": "The exact manifest and component approved (`approval` of `plugin.install`); none for a\nrecord from before approvals were bound to a package, which needs approval again.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/GrantStatus"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "package_hash",
+        "command_groups",
+        "folders"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "grants": {
+      "items": {
+        "$ref": "#/$defs/StoredGrant"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "grants"
+  ],
+  "title": "GrantsResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+What the user approved for each plugin (command groups, folders, memory, input_folder), the package each approval is bound to and its status: current, changed (install and approve again), not_installed or unreadable; runs no plugin code
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "inspect",
+  "id": "plugin.grants",
+  "label": "Plugin Approvals",
+  "panel": "",
+  "params": "What the user approved for each plugin (command groups, folders, memory, input_folder), the package each approval is bound to and its status: current, changed (install and approve again), not_installed or unreadable; runs no plugin code",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/plugin.grants.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/plugin.grants.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/plugin.grants.md) | unchanged | output: modified |
+| 0.45.0 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

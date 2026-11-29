@@ -1,0 +1,475 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "drawing",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "drawing.revision.tag.edit",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/drawing.revision.tag.edit.html"
+}
+
+Edit Revision Tag
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.revision.tag.edit.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.revision.tag.edit.json)
+
+## Input JSON Schema
+
+What \`drawing.revision.tag.edit\` takes.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` set ` | ` TagSet ` | Yes |  |
+| ` tag ` | ` RevisionTagId ` | Yes |  |
+
+
+### Referenced types
+
+#### ` RevisionTagId `
+
+` string `
+
+A revision tag's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+
+
+#### ` TagSet `
+
+` object `
+
+A tag's place, size and text: each left out stays as it is.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` at ` | ` array<number> ` | No | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` sheet ` | ` string ` | No | The sheet, by id or name. |
+| ` size_mm ` | ` number ` | No | format: ` "double" ` |
+| ` text ` | ` string \| null ` | No | Shown in place of its row's revision, or \`null\` to show the revision again. |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "RevisionTagId": {
+      "description": "A revision tag's id: 13 characters of lowercase Crockford base32.",
+      "pattern": "^[0-9a-hjkmnp-tv-z]{13}$",
+      "type": "string"
+    },
+    "TagSet": {
+      "additionalProperties": false,
+      "description": "A tag's place, size and text: each left out stays as it is.",
+      "properties": {
+        "at": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "sheet": {
+          "description": "The sheet, by id or name.",
+          "type": "string"
+        },
+        "size_mm": {
+          "format": "double",
+          "type": "number"
+        },
+        "text": {
+          "description": "Shown in place of its row's revision, or `null` to show the revision again.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What `drawing.revision.tag.edit` takes.",
+  "properties": {
+    "set": {
+      "$ref": "#/$defs/TagSet"
+    },
+    "tag": {
+      "$ref": "#/$defs/RevisionTagId"
+    }
+  },
+  "required": [
+    "tag",
+    "set"
+  ],
+  "title": "TagEditParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What the revision commands return.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` next ` | ` string \| null ` | Yes | The revision the next row gets, or none when nothing follows the highest. |
+| ` rows ` | ` array<RowResult> ` | Yes | Every row, the oldest first: the newest is the drawing's revision. |
+| ` changed ` | ` array<string> ` | No | What an edit changed. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` issued ` | ` array<RowResult> ` | No | The issued history, the oldest first: each copy as it read when issued. |
+| ` param_warnings ` | ` array<string> ` | No |  |
+| ` row ` | ` string \| null ` | No | The row added, changed or deleted. |
+| ` tag ` | ` string \| null ` | No | The tag added, changed or deleted. |
+| ` tags ` | ` array<TagResult> ` | No | Every revision tag on the drawing's sheets. |
+| ` tags_lost ` | ` array<string> ` | No | The tags a deleted row leaves showing the revision they had, marked lost. |
+| ` version ` | ` VersionResult \| null ` | No | What \`drawing.revise\` issued against, when there is a version to name. |
+| ` warnings ` | ` array<string> ` | No | A revision in letters with a letter the lettering skips, kept as typed. |
+
+
+### Structure: ` changed `
+
+- ` Array item ` — ` string `
+
+### Structure: ` issued `
+
+- ` Array item ` — ` RowResult `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` rows `
+
+- ` Array item ` — ` RowResult `
+
+### Structure: ` tags `
+
+- ` Array item ` — ` TagResult `
+
+### Structure: ` tags_lost `
+
+- ` Array item ` — ` string `
+
+### Structure: ` version `
+
+- ` anyOf 1 ` — ` VersionResult `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` RowResult `
+
+` object `
+
+One row, as the revision table shows it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` checker ` | ` string ` | Yes |  |
+| ` date ` | ` string ` | Yes |  |
+| ` description ` | ` string ` | Yes |  |
+| ` designer ` | ` string ` | Yes |  |
+| ` hidden ` | ` boolean ` | Yes |  |
+| ` revision ` | ` string ` | Yes |  |
+| ` row ` | ` string ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` version ` | ` VersionResult \| null ` | No | An issued copy's: the design it was issued from, when there is a version to name. |
+
+
+#### ` TagResult `
+
+` object `
+
+One revision tag.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` at ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` lost ` | ` boolean ` | Yes | Its row was deleted. |
+| ` row ` | ` string ` | Yes |  |
+| ` sheet ` | ` string ` | Yes |  |
+| ` shows ` | ` string ` | Yes | What it shows: its row's revision, its own text, or, its row deleted, the revision it had. |
+| ` size_mm ` | ` number ` | Yes | format: ` "double" ` |
+| ` tag ` | ` string ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` VersionResult `
+
+` object `
+
+The design a revision was issued from: both parts opaque text from the version history.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` change ` | ` string ` | Yes |  |
+| ` path ` | ` string ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "RowResult": {
+      "description": "One row, as the revision table shows it.",
+      "properties": {
+        "checker": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "designer": {
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "row": {
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VersionResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "An issued copy's: the design it was issued from, when there is a version to name."
+        }
+      },
+      "required": [
+        "row",
+        "revision",
+        "description",
+        "designer",
+        "checker",
+        "date",
+        "hidden"
+      ],
+      "type": "object"
+    },
+    "TagResult": {
+      "description": "One revision tag.",
+      "properties": {
+        "at": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "lost": {
+          "description": "Its row was deleted.",
+          "type": "boolean"
+        },
+        "row": {
+          "type": "string"
+        },
+        "sheet": {
+          "type": "string"
+        },
+        "shows": {
+          "description": "What it shows: its row's revision, its own text, or, its row deleted, the revision it had.",
+          "type": "string"
+        },
+        "size_mm": {
+          "format": "double",
+          "type": "number"
+        },
+        "tag": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tag",
+        "row",
+        "sheet",
+        "at",
+        "size_mm",
+        "shows",
+        "lost"
+      ],
+      "type": "object"
+    },
+    "VersionResult": {
+      "description": "The design a revision was issued from: both parts opaque text from the version history.",
+      "properties": {
+        "change": {
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "change"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What the revision commands return.",
+  "properties": {
+    "changed": {
+      "description": "What an edit changed.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "issued": {
+      "description": "The issued history, the oldest first: each copy as it read when issued.",
+      "items": {
+        "$ref": "#/$defs/RowResult"
+      },
+      "type": "array"
+    },
+    "next": {
+      "description": "The revision the next row gets, or none when nothing follows the highest.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "row": {
+      "description": "The row added, changed or deleted.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rows": {
+      "description": "Every row, the oldest first: the newest is the drawing's revision.",
+      "items": {
+        "$ref": "#/$defs/RowResult"
+      },
+      "type": "array"
+    },
+    "tag": {
+      "description": "The tag added, changed or deleted.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tags": {
+      "description": "Every revision tag on the drawing's sheets.",
+      "items": {
+        "$ref": "#/$defs/TagResult"
+      },
+      "type": "array"
+    },
+    "tags_lost": {
+      "description": "The tags a deleted row leaves showing the revision they had, marked lost.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "version": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VersionResult"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What `drawing.revise` issued against, when there is a version to name."
+    },
+    "warnings": {
+      "description": "A revision in letters with a letter the lettering skips, kept as typed.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "rows",
+    "next"
+  ],
+  "title": "RevisionsResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+tag: a tag's id; set: {sheet?, at?, size_mm?, text?: text, or null to show the row's revision again} → as tag.add. One undo step, none when nothing changes.
+```
+
+```json
+{
+  "disabled_reason": "open a drawing first (drawing.open, or drawing.create)",
+  "enabled": false,
+  "icon": "edit",
+  "id": "drawing.revision.tag.edit",
+  "label": "Edit Revision Tag",
+  "panel": "",
+  "params": "tag: a tag's id; set: {sheet?, at?, size_mm?, text?: text, or null to show the row's revision again} → as tag.add. One undo step, none when nothing changes.",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/drawing.revision.tag.edit.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/drawing.revision.tag.edit.md) | unchanged | unchanged |
+| 0.48.1 (current) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/drawing.revision.tag.edit.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

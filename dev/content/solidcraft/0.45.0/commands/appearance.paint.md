@@ -1,0 +1,388 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "appearance",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "appearance.paint",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/appearance.paint.html"
+}
+
+Paint Appearance
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/appearance.paint.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/appearance.paint.json)
+
+## Input JSON Schema
+
+\`appearance.paint\` takes a look exactly as \`appearance.assign\` does — the same five keys, read by the same parser (\`cmd::appearance\_look\`) — and \`done: true\` to end the UI's paint tool.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` appearance ` | ` string \| null ` | No | A library appearance's name or a starter recipe's name or stable \`starter.\*\` id (see \`appearance.library\`). With \`color\` too, that colour under this name.; default: ` null ` |
+| ` color ` | ` Color \| null ` | No | The colour, \`"#rrggbb"\` or \`\[r, g, b\]\` (0–255); with \`appearance\`, it replaces the recipe's colour. |
+| ` done ` | ` boolean \| null ` | No | \`true\` ends the UI's paint tool; no look is read.; default: ` null ` |
+| ` name ` | ` LookLabel \| null ` | No | A label for the look: needs \`color\`, not with \`appearance\`. |
+| ` opacity ` | ` number \| null ` | No | 0 (clear) to 1 (opaque). Default: 1, or the appearance's own.; default: ` null `; format: ` "double" ` |
+| ` pbr ` | ` PbrParameters \| null ` | No | The opaque PBR response (needs \`color\` or \`appearance\`, and opacity 1). |
+
+
+### Structure: ` color `
+
+- ` anyOf 1 ` — ` Color `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` name `
+
+- ` anyOf 1 ` — ` LookLabel `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` pbr `
+
+- ` anyOf 1 ` — ` PbrParameters `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` Color `
+
+` string \| array<number> `
+
+A colour: "#rrggbb" or \[r, g, b\] with values 0–255.
+
+- ` anyOf 1 ` — ` string `: pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*#*(?:[0-9A-Fa-f]{2}\|\\+[0-9A-Fa-f]){3}[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
+- ` anyOf 2 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: minimum: ` 0 `; maximum: ` 255 `
+
+#### ` LookLabel `
+
+` string `
+
+A label for a copied look, without control characters.; minLength: ` 1 `; maxLength: ` 128 `
+
+
+#### ` PbrParameters `
+
+` object `
+
+An opaque PBR response.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dielectric_ior ` | ` number ` | Yes | minimum: ` 1 `; maximum: ` 3 ` |
+| ` metallic ` | ` number ` | Yes | minimum: ` 0 `; maximum: ` 1 ` |
+| ` roughness ` | ` number ` | Yes | minimum: ` 0.045 `; maximum: ` 1 ` |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "Color": {
+      "anyOf": [
+        {
+          "pattern": "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*#*(?:[0-9A-Fa-f]{2}|\\+[0-9A-Fa-f]){3}[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      ],
+      "description": "A colour: \"#rrggbb\" or [r, g, b] with values 0–255."
+    },
+    "LookLabel": {
+      "description": "A label for a copied look, without control characters.",
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "PbrParameters": {
+      "additionalProperties": false,
+      "description": "An opaque PBR response.",
+      "properties": {
+        "dielectric_ior": {
+          "maximum": 3,
+          "minimum": 1,
+          "type": "number"
+        },
+        "metallic": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "roughness": {
+          "maximum": 1,
+          "minimum": 0.045,
+          "type": "number"
+        }
+      },
+      "required": [
+        "metallic",
+        "roughness",
+        "dielectric_ior"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`appearance.paint` takes a look exactly as `appearance.assign` does — the same five keys, read\nby the same parser (`cmd::appearance_look`) — and `done: true` to end the UI's paint tool.",
+  "properties": {
+    "appearance": {
+      "default": null,
+      "description": "A library appearance's name or a starter recipe's name or stable `starter.*` id (see\n`appearance.library`). With `color` too, that colour under this name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "color": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Color"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The colour, `\"#rrggbb\"` or `[r, g, b]` (0–255); with `appearance`, it replaces the\nrecipe's colour."
+    },
+    "done": {
+      "default": null,
+      "description": "`true` ends the UI's paint tool; no look is read.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LookLabel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A label for the look: needs `color`, not with `appearance`."
+    },
+    "opacity": {
+      "default": null,
+      "description": "0 (clear) to 1 (opaque). Default: 1, or the appearance's own.",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "pbr": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PbrParameters"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The opaque PBR response (needs `color` or `appearance`, and opacity 1)."
+    }
+  },
+  "title": "AppearancePaintParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What a paint request answers: one of the two objects the handler returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` done ` | ` boolean \| null ` | No | \`true\` when \`done: true\` ended the tool. |
+| ` look ` | ` LookReply \| null ` | No | The look to paint with, when the call gave one. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` look `
+
+- ` anyOf 1 ` — ` LookReply `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` LookReply `
+
+` object `
+
+A look, as the appearance commands report it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
+| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque).; format: ` "double" ` |
+| ` pbr ` | ` PbrReply \| null ` | No | Its opaque PBR response, when it has one. |
+
+
+#### ` PbrReply `
+
+` object `
+
+A look's PBR response, as the appearance commands report it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dielectric_ior ` | ` number ` | Yes | format: ` "double" ` |
+| ` metallic ` | ` number ` | Yes | format: ` "double" ` |
+| ` roughness ` | ` number ` | Yes | format: ` "double" ` |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "LookReply": {
+      "description": "A look, as the appearance commands report it.",
+      "properties": {
+        "color": {
+          "description": "`\"#rrggbb\"`.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The library appearance's or recipe's name, or the look's label (`Custom` for a plain\ncolour).",
+          "type": "string"
+        },
+        "opacity": {
+          "description": "0 (clear) to 1 (opaque).",
+          "format": "double",
+          "type": "number"
+        },
+        "pbr": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PbrReply"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its opaque PBR response, when it has one."
+        }
+      },
+      "required": [
+        "name",
+        "color",
+        "opacity"
+      ],
+      "type": "object"
+    },
+    "PbrReply": {
+      "description": "A look's PBR response, as the appearance commands report it.",
+      "properties": {
+        "dielectric_ior": {
+          "format": "double",
+          "type": "number"
+        },
+        "metallic": {
+          "format": "double",
+          "type": "number"
+        },
+        "roughness": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "metallic",
+        "roughness",
+        "dielectric_ior"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What a paint request answers: one of the two objects the handler returns.",
+  "properties": {
+    "done": {
+      "description": "`true` when `done: true` ended the tool.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "look": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LookReply"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The look to paint with, when the call gave one."
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "title": "AppearancePaintResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+appearance or color/name/opacity/pbr: appearance.assign look parameters; validates and returns look for ui.start paint. done?: true ends the UI tool. Programmatic calls never open UI.
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "appearance",
+  "id": "appearance.paint",
+  "label": "Paint Appearance",
+  "panel": "",
+  "params": "appearance or color/name/opacity/pbr: appearance.assign look parameters; validates and returns look for ui.start paint. done?: true ends the UI tool. Programmatic calls never open UI.",
+  "shortcut": "B",
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/appearance.paint.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/appearance.paint.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/appearance.paint.md) | unchanged | output: modified |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/appearance.paint.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/appearance.paint.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

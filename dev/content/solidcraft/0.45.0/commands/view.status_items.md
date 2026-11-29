@@ -1,0 +1,451 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "view",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "view.status_items",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/view.status_items.html"
+}
+
+Viewport Status Items
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/view.status_items.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.status_items.json)
+
+## Input JSON Schema
+
+Empty input for the read-only viewport effect query.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Empty input for the read-only viewport effect query.",
+  "title": "StatusItemsParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` items ` | ` array<StatusItem> ` | Yes | Oldest active slot first; replacing an analysis retains its position. |
+
+
+### Structure: ` items `
+
+- ` Array item ` — ` StatusItem `
+
+### Referenced types
+
+#### ` StatusClear `
+
+` object `
+
+An executable request that ends this effect, through the same command as other clients.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes |  |
+| ` params ` | ` StatusClearParams ` | Yes |  |
+
+
+#### ` StatusClearParams `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` clear ` | ` boolean ` | Yes |  |
+
+
+#### ` StatusId `
+
+` string \| "continuity" `
+
+Stable identity of an effect slot, retained when its analysis is replaced.
+
+- ` oneOf 1 ` — ` string `: enum: ` ["surface_analysis", "section"] `
+- ` oneOf 2 ` — ` "continuity" `: Independent Continuity slot when the compatibility policy is enabled.
+
+#### ` StatusItem `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` clear ` | ` StatusClear ` | Yes |  |
+| ` command ` | ` string ` | Yes | Source command ID, whose catalog label consumers can translate. |
+| ` has_key ` | ` boolean ` | Yes |  |
+| ` id ` | ` StatusId ` | Yes |  |
+| ` kind ` | ` StatusKind ` | Yes |  |
+| ` setting ` | ` StatusSetting ` | Yes |  |
+
+
+#### ` StatusKind `
+
+` string `
+
+enum: ` ["mode", "result", "attention"] `
+
+
+#### ` StatusSetting `
+
+` object \| object \| object \| object \| object \| object \| object `
+
+Structured settings, without unit formatting or translated text.
+
+- ` oneOf 1 ` — ` object `
+    - ` stripes ` — ` number ` (required in this object): format: ` "double" `
+    - ` type ` — ` "zebra" ` (required in this object)
+- ` oneOf 2 ` — ` object `
+    - ` angle_deg ` — ` number ` (required in this object): The stored Draft threshold is in degrees.; format: ` "double" `
+    - ` pull ` — ` array<number> ` (required in this object): Normalised pull direction.; minItems: ` 3 `; maxItems: ` 3 `
+        - ` Array item ` — ` number `: format: ` "double" `
+    - ` type ` — ` "draft" ` (required in this object)
+- ` oneOf 3 ` — ` object `
+    - ` type ` — ` "environment" ` (required in this object)
+- ` oneOf 4 ` — ` object `
+    - ` direction ` — ` array<number> ` (required in this object): Normalised direction from which the tool approaches.; minItems: ` 3 `; maxItems: ` 3 `
+        - ` Array item ` — ` number `: format: ` "double" `
+    - ` type ` — ` "accessibility" ` (required in this object)
+- ` oneOf 5 ` — ` object `
+    - ` radius_mm ` — ` number ` (required in this object): format: ` "double" `
+    - ` type ` — ` "curvature" ` (required in this object)
+- ` oneOf 6 ` — ` object `
+    - ` edge_count ` — ` integer ` (required in this object): Number of persistent seam records currently shaded.; minimum: ` 0 `; format: ` "uint" `
+    - ` type ` — ` "continuity" ` (required in this object)
+- ` oneOf 7 ` — ` object `
+    - ` hatch ` — ` boolean ` (required in this object)
+    - ` normal ` — ` array<number> ` (required in this object): Normalised world-space plane normal.; minItems: ` 3 `; maxItems: ` 3 `
+        - ` Array item ` — ` number `: format: ` "double" `
+    - ` origin_mm ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` Array item ` — ` number `: format: ` "double" `
+    - ` type ` — ` "section" ` (required in this object)
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "StatusClear": {
+      "additionalProperties": false,
+      "description": "An executable request that ends this effect, through the same command as other clients.",
+      "properties": {
+        "command": {
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/StatusClearParams"
+        }
+      },
+      "required": [
+        "command",
+        "params"
+      ],
+      "type": "object"
+    },
+    "StatusClearParams": {
+      "additionalProperties": false,
+      "properties": {
+        "clear": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "clear"
+      ],
+      "type": "object"
+    },
+    "StatusId": {
+      "description": "Stable identity of an effect slot, retained when its analysis is replaced.",
+      "oneOf": [
+        {
+          "enum": [
+            "surface_analysis",
+            "section"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "continuity",
+          "description": "Independent Continuity slot when the compatibility policy is enabled.",
+          "type": "string"
+        }
+      ]
+    },
+    "StatusItem": {
+      "additionalProperties": false,
+      "properties": {
+        "clear": {
+          "$ref": "#/$defs/StatusClear"
+        },
+        "command": {
+          "description": "Source command ID, whose catalog label consumers can translate.",
+          "type": "string"
+        },
+        "has_key": {
+          "type": "boolean"
+        },
+        "id": {
+          "$ref": "#/$defs/StatusId"
+        },
+        "kind": {
+          "$ref": "#/$defs/StatusKind"
+        },
+        "setting": {
+          "$ref": "#/$defs/StatusSetting"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "command",
+        "setting",
+        "has_key",
+        "clear"
+      ],
+      "type": "object"
+    },
+    "StatusKind": {
+      "enum": [
+        "mode",
+        "result",
+        "attention"
+      ],
+      "type": "string"
+    },
+    "StatusSetting": {
+      "description": "Structured settings, without unit formatting or translated text.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "stripes": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "const": "zebra",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "stripes"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "angle_deg": {
+              "description": "The stored Draft threshold is in degrees.",
+              "format": "double",
+              "type": "number"
+            },
+            "pull": {
+              "description": "Normalised pull direction.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "type": {
+              "const": "draft",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "pull",
+            "angle_deg"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "environment",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "direction": {
+              "description": "Normalised direction from which the tool approaches.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "type": {
+              "const": "accessibility",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "direction"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "radius_mm": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "const": "curvature",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "radius_mm"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "edge_count": {
+              "description": "Number of persistent seam records currently shaded.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": {
+              "const": "continuity",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "edge_count"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "hatch": {
+              "type": "boolean"
+            },
+            "normal": {
+              "description": "Normalised world-space plane normal.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "origin_mm": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "type": {
+              "const": "section",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "origin_mm",
+            "normal",
+            "hatch"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "description": "Oldest active slot first; replacing an analysis retains its position.",
+      "items": {
+        "$ref": "#/$defs/StatusItem"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "title": "StatusItems",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+no parameters → {items}; persistent viewport effects, oldest slot first, with structured settings and executable clear requests; read-only, no model evaluation
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "list",
+  "id": "view.status_items",
+  "label": "Viewport Status Items",
+  "panel": "",
+  "params": "no parameters → {items}; persistent viewport effects, oldest slot first, with structured settings and executable clear requests; read-only, no model evaluation",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/view.status_items.md) | unchanged | output: modified |
+| [0.49.0](../../0.49.0/commands/view.status_items.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/view.status_items.md) | unchanged | output: modified |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/view.status_items.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/view.status_items.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

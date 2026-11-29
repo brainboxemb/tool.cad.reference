@@ -1,0 +1,267 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "sketch.move_point",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/sketch.move_point.html"
+}
+
+Drag Sketch Point
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.move_point.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.move_point.json)
+
+## Input JSON Schema
+
+Move a sketch point to a position and solve the sketch within its constraints: the point goes as far toward it as they allow. One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` point ` | ` string ` | Yes | The point, by id (\`p3\`, \`l1.end\`, \`origin\`). |
+| ` to ` | ` Point2 ` | Yes | Where to move it, in sketch coordinates (mm). |
+| ` sketch ` | ` SketchTarget \| null ` | No | The sketch. Default: the one being edited. |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` Point2 `
+
+` array<number> \| object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Move a sketch point to a position and solve the sketch within its constraints: the point\ngoes as far toward it as they allow. One undo step.",
+  "properties": {
+    "point": {
+      "description": "The point, by id (`p3`, `l1.end`, `origin`).",
+      "type": "string"
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch. Default: the one being edited."
+    },
+    "to": {
+      "$ref": "#/$defs/Point2",
+      "description": "Where to move it, in sketch coordinates (mm)."
+    }
+  },
+  "required": [
+    "point",
+    "to"
+  ],
+  "title": "MovePointParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.move\_point\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` sketch ` | ` SketchSolve \| null ` | Yes | The sketch's solve; null when it was not solved again. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchSolve `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` SketchSolve `
+
+` object `
+
+The sketch's solve after an edit.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left.; minimum: ` 0 `; format: ` "uint" ` |
+| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "SketchSolve": {
+      "description": "The sketch's solve after an edit.",
+      "properties": {
+        "dof": {
+          "description": "The degrees of freedom left.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "solved": {
+          "description": "Whether the constraints solved, keeping the sketch's orientation.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "solved",
+        "dof"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.move_point` returns.",
+  "properties": {
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchSolve"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch's solve; null when it was not solved again."
+    }
+  },
+  "required": [
+    "sketch"
+  ],
+  "title": "MovePointResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+point: ref, to: [x,y]
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "sketch_move",
+  "id": "sketch.move_point",
+  "label": "Drag Sketch Point",
+  "panel": "",
+  "params": "point: ref, to: [x,y]",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.move_point.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.move_point.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.move_point.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.move_point.md) | unchanged | output: modified |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.move_point.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

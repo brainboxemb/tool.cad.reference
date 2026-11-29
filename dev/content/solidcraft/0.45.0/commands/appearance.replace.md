@@ -1,0 +1,58 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "appearance",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "appearance.replace",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/appearance.replace.html"
+}
+
+Replace Appearance
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/appearance.replace.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/appearance.replace.json)
+
+## Input JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Output JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+from: library name | saved look {name,color,opacity,pbr?} (copy appearance.list in_design); to: library name | assignment look {appearance? | color, name?, opacity?, pbr?} (appearance.assign rules; no clear). Matches the full look including name and PBR. scope?: {bodies?: [names], components?: [names or ids]} (a placed copy's name means the body or component it shows), at most 10000 targets; body scope includes face overrides, component scope selects only the component override. Omitted scope means all overrides, including hidden/suppressed ones; physical defaults are unchanged. Duplicate targets count once. Returns count of rewritten overrides; zero adds no history. One undo step, atomic; no dialogs. Designs above 100000 overrides refuse
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "appearance",
+  "id": "appearance.replace",
+  "label": "Replace Appearance",
+  "panel": "",
+  "params": "from: library name | saved look {name,color,opacity,pbr?} (copy appearance.list in_design); to: library name | assignment look {appearance? | color, name?, opacity?, pbr?} (appearance.assign rules; no clear). Matches the full look including name and PBR. scope?: {bodies?: [names], components?: [names or ids]} (a placed copy's name means the body or component it shows), at most 10000 targets; body scope includes face overrides, component scope selects only the component override. Omitted scope means all overrides, including hidden/suppressed ones; physical defaults are unchanged. Duplicate targets count once. Returns count of rewritten overrides; zero adds no history. One undo step, atomic; no dialogs. Designs above 100000 overrides refuse",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/appearance.replace.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/appearance.replace.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/appearance.replace.md) | unchanged | input: introduced, output: introduced |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/appearance.replace.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/appearance.replace.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

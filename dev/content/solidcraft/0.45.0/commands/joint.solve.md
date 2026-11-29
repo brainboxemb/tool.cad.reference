@@ -1,0 +1,327 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "joint",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "joint.solve",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/joint.solve.html"
+}
+
+Solve Joints
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/joint.solve.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/joint.solve.json)
+
+## Input JSON Schema
+
+Re-place the occurrences from the joints, and report conflicts, errors and degrees of freedom.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dof_free_only ` | ` boolean \| null ` | No | In \`dof\`, list only the occurrences that can still move (dof above 0); \`omitted.dof\` counts the others. Default: false.; default: ` null ` |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false.; default: ` null ` |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Re-place the occurrences from the joints, and report conflicts, errors and degrees of freedom.",
+  "properties": {
+    "dof_free_only": {
+      "default": null,
+      "description": "In `dof`, list only the occurrences that can still move (dof above 0); `omitted.dof`\ncounts the others. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "quiet": {
+      "default": null,
+      "description": "Leave out `dof` and `fixed` in the reply. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "title": "SolveJointsParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`joint.limits\` and \`joint.solve\` return: the solve.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` conflicts ` | ` array<JointProblem> ` | Yes | The joints that disagree with the placement found through others. |
+| ` errors ` | ` array<JointProblem> ` | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
+| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
+| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
+| ` omitted ` | ` Omitted \| null ` | No | With \`dof\_free\_only\`: how many occurrences were left out of \`dof\`. Left out when none were. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` conflicts `
+
+- ` Array item ` — ` JointProblem `
+
+### Structure: ` dof `
+
+- ` Array item ` — ` OccurrenceDof `
+
+### Structure: ` errors `
+
+- ` Array item ` — ` JointProblem `
+
+### Structure: ` fixed `
+
+- ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
+
+### Structure: ` omitted `
+
+- ` anyOf 1 ` — ` Omitted `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` JointProblem `
+
+` object `
+
+A joint the solve reports: its id, name and why.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The joint's name. |
+| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
+
+
+#### ` OccurrenceDof `
+
+` object `
+
+The degrees of freedom one occurrence keeps (6 free, 0 fixed).
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root).; minimum: ` 0 `; format: ` "uint64" ` |
+
+
+#### ` Omitted `
+
+` object `
+
+The rows a filter left out of a reply, counted so that a caller knows they are there.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` by_type ` | ` object ` | No | Those joints by type (as \`type\` names them). |
+| ` dof ` | ` integer ` | No | How many occurrences were left out of \`dof\`.; minimum: ` 0 `; format: ` "uint" ` |
+| ` floating ` | ` integer ` | No | How many floating chains were left out.; minimum: ` 0 `; format: ` "uint" ` |
+| ` joints ` | ` integer ` | No | How many joints were left out.; minimum: ` 0 `; format: ` "uint" ` |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "JointProblem": {
+      "description": "A joint the solve reports: its id, name and why.",
+      "properties": {
+        "joint": {
+          "description": "The joint, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "The joint's name.",
+          "type": "string"
+        },
+        "why": {
+          "description": "Why it conflicts or could not be applied.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "joint",
+        "name",
+        "why"
+      ],
+      "type": "object"
+    },
+    "OccurrenceDof": {
+      "description": "The degrees of freedom one occurrence keeps (6 free, 0 fixed).",
+      "properties": {
+        "dof": {
+          "description": "Its remaining degrees of freedom.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "occurrence": {
+          "description": "The occurrence, by id (0 is the root).",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "occurrence",
+        "dof"
+      ],
+      "type": "object"
+    },
+    "Omitted": {
+      "description": "The rows a filter left out of a reply, counted so that a caller knows they are there.",
+      "properties": {
+        "by_type": {
+          "additionalProperties": {
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "description": "Those joints by type (as `type` names them).",
+          "type": "object"
+        },
+        "dof": {
+          "description": "How many occurrences were left out of `dof`.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "floating": {
+          "description": "How many floating chains were left out.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "joints": {
+          "description": "How many joints were left out.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `joint.limits` and `joint.solve` return: the solve.",
+  "properties": {
+    "conflicts": {
+      "description": "The joints that disagree with the placement found through others.",
+      "items": {
+        "$ref": "#/$defs/JointProblem"
+      },
+      "type": "array"
+    },
+    "dof": {
+      "description": "Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with `quiet`.",
+      "items": {
+        "$ref": "#/$defs/OccurrenceDof"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "errors": {
+      "description": "The joints that could not be applied (a lost origin, an expression that no longer works).",
+      "items": {
+        "$ref": "#/$defs/JointProblem"
+      },
+      "type": "array"
+    },
+    "fixed": {
+      "description": "The occurrences fixed in place (grounded, or the root), by id. Left out with `quiet`.",
+      "items": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "omitted": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Omitted"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "With `dof_free_only`: how many occurrences were left out of `dof`. Left out when none were."
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "conflicts",
+    "errors"
+  ],
+  "title": "SolveResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+re-place the occurrences from the joints; quiet?, dof_free_only? (dof lists only occurrences that can still move; omitted.dof counts the rest) → conflicts, errors, dof
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "compute",
+  "id": "joint.solve",
+  "label": "Solve Joints",
+  "panel": "",
+  "params": "re-place the occurrences from the joints; quiet?, dof_free_only? (dof lists only occurrences that can still move; omitted.dof counts the rest) → conflicts, errors, dof",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/joint.solve.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/joint.solve.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/joint.solve.md) | unchanged | output: modified |
+| 0.45.0 (current) | metadata changed | input: modified, output: modified |
+| [0.43.0](../../0.43.0/commands/joint.solve.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/joint.solve.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

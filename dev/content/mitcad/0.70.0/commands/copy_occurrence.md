@@ -1,0 +1,188 @@
+{
+  "referenceBackend": "mitcad",
+  "referenceCategory": "commands",
+  "referenceKind": "command",
+  "referenceVersion": "0.70.0",
+  "title": "copy_occurrence",
+  "type": "reference",
+  "url": "/mitcad/0.70.0/commands/copy_occurrence.html"
+}
+
+Commands · headless MCP
+
+[Native JSON](../../../../mitcad/0.70.0/commands/copy_occurrence.json)
+
+Components and occurrences \> Component commands and queries
+
+[Schema-only JSON](../../../../mitcad/0.70.0/schemas/copy_occurrence.json)
+
+## Native command JSON Schema
+
+Another occurrence of the same component (a linked copy). Result: occurrence, name. Its reference: model\_reference \{"command": "copy\_occurrence"\}.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` cmd ` | ` "copy_occurrence" ` | Yes |  |
+| ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |
+| ` transform ` | ` array<array<number>> \| object ` | No | Where the copy is placed; default where the original is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or \{"translation": \[x, y, z\] (mm, default 0), "rotation": \{"axis": \[x, y, z\], "angle": radians, right-handed\}\} (the rotation about an axis through the origin, applied first) |
+
+
+### Structure: ` transform `
+
+- ` oneOf 1 ` — ` array<array<number>> `: minItems: ` 3 `; maxItems: ` 4 `
+    - ` Array item ` — ` array<number> `: minItems: ` 4 `; maxItems: ` 4 `
+        - ` Array item ` — ` number `
+- ` oneOf 2 ` — ` object `
+    - ` rotation ` — ` object `
+        - ` angle ` — ` number ` (required in this object)
+        - ` axis ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+            - ` Array item ` — ` number `
+    - ` translation ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+        - ` Array item ` — ` number `
+
+### Upstream examples (not replay-verified)
+
+```json
+[
+  {
+    "cmd": "copy_occurrence",
+    "occurrence": "O1",
+    "transform": {
+      "translation": [
+        40,
+        0,
+        0
+      ]
+    }
+  }
+]
+```
+
+### Exact Native command JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Another occurrence of the same component (a linked copy). Result: occurrence, name. Its reference: model_reference {\"command\": \"copy_occurrence\"}.",
+  "examples": [
+    {
+      "cmd": "copy_occurrence",
+      "occurrence": "O1",
+      "transform": {
+        "translation": [
+          40,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "copy_occurrence"
+    },
+    "occurrence": {
+      "description": "The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4)",
+      "type": "string"
+    },
+    "transform": {
+      "description": "Where the copy is placed; default where the original is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {\"translation\": [x, y, z] (mm, default 0), \"rotation\": {\"axis\": [x, y, z], \"angle\": radians, right-handed}} (the rotation about an axis through the origin, applied first)",
+      "oneOf": [
+        {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "rotation": {
+              "additionalProperties": false,
+              "properties": {
+                "angle": {
+                  "type": "number"
+                },
+                "axis": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "axis",
+                "angle"
+              ],
+              "type": "object"
+            },
+            "translation": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "required": [
+    "cmd",
+    "occurrence"
+  ],
+  "title": "copy_occurrence",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Native reference text
+
+Components and occurrences > Component commands and queries
+
+| Command | Fields | Result |
+|---|---|---|
+| `copy_occurrence` | `occurrence`, `transform` (optional) | `occurrence`, `name` |
+
+## Components and occurrences
+
+- **Copies.** `copy_occurrence` places the same component again (one
+  definition). `paste_new` makes a new component, a copy of the
+  definition with its history: its features (new ids and default names;
+  references among them follow), their own parameters (copied with their
+  expressions; other parameters are shared), the components placed in it
+  and, for a component a new-component operation made, that feature. A
+  component made from bodies, or linked, is copied as its bodies (a base
+  feature), retaining body material, visibility and appearance assignments;
+  face overrides follow the snapshot's new face names. Both go into the
+  active component, which must not be in the copied one.
+
+### Joints > Flexible subassemblies
+
+- **Copies keep them** (mitcad#1805). A copy and paste of a flexible
+  occurrence (`copy_occurrence`) is flexible with the same values. A copy
+  of its component with new feature uids (Paste New, an unlinked insert,
+  Save Component as Design) keeps the flexible occurrences placed in it
+  and the one pasted flexible, their values renamed to the copied
+  joints; the values of joints the copy leaves out (after the timeline
+  marker) are left out.

@@ -1,0 +1,171 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.49.0",
+  "title": "sketch.spline.handles",
+  "type": "reference",
+  "url": "/solidcraft/0.49.0/commands/sketch.spline.handles.html"
+}
+
+Add Tangent Handles
+
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.spline.handles.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.spline.handles.json)
+
+## Input JSON Schema
+
+Give a fit point spline a tangent handle at each fit point, where the curve already runs.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` curve ` | ` string ` | Yes | The spline's curve id. |
+| ` sketch ` | ` SketchRef ` | No | The sketch (default: the one being edited). |
+
+
+### Referenced types
+
+#### ` SketchRef `
+
+` number \| string `
+
+A sketch's feature id (a number) or its name.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "SketchRef": {
+      "description": "A sketch's feature id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Give a fit point spline a tangent handle at each fit point, where the curve already runs.",
+  "properties": {
+    "curve": {
+      "description": "The spline's curve id.",
+      "type": "string"
+    },
+    "sketch": {
+      "$ref": "#/$defs/SketchRef",
+      "description": "The sketch (default: the one being edited)."
+    }
+  },
+  "required": [
+    "curve"
+  ],
+  "title": "SplineHandlesParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.spline.handles\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` curve ` | ` string ` | Yes | The spline's curve id (unchanged). |
+| ` handles ` | ` array<string> ` | Yes | The handle point ids, in fit point order. |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` handles `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.spline.handles` returns.",
+  "properties": {
+    "curve": {
+      "description": "The spline's curve id (unchanged).",
+      "type": "string"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "handles": {
+      "description": "The handle point ids, in fit point order.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "curve",
+    "handles",
+    "sketch"
+  ],
+  "title": "SplineHandlesResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+curve: fit point spline id: gives it a tangent handle at each fit point (a free point joined to it by a construction line) where the curve already runs, so its shape does not change until a handle is moved; moving a fit point moves the handles nobody has turned with it. In the app a selected spline shows its handles and the first drag of one adds them. Refused for a spline that has handles already, a control point, projected, offset, patterned or equation spline. Returns curve, handles: the handle point ids in fit point order
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "spline",
+  "id": "sketch.spline.handles",
+  "label": "Add Tangent Handles",
+  "panel": "",
+  "params": "curve: fit point spline id: gives it a tangent handle at each fit point (a free point joined to it by a construction line) where the curve already runs, so its shape does not change until a handle is moved; moving a fit point moves the handles nobody has turned with it. In the app a selected spline shows its handles and the first drag of one adds them. Refused for a spline that has handles already, a control point, projected, offset, patterned or equation spline. Returns curve, handles: the handle point ids in fit point order",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.spline.handles.md) | unchanged | unchanged |
+| 0.49.0 (current) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.spline.handles.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.spline.handles.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/sketch.spline.handles.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.spline.handles.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

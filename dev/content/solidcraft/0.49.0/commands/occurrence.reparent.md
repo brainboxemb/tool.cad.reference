@@ -1,0 +1,58 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "occurrence",
+  "referenceKind": "command",
+  "referenceVersion": "0.49.0",
+  "title": "occurrence.reparent",
+  "type": "reference",
+  "url": "/solidcraft/0.49.0/commands/occurrence.reparent.html"
+}
+
+Move to Component
+
+[Registry JSON](../../../../solidcraft/0.49.0/commands/occurrence.reparent.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/occurrence.reparent.json)
+
+## Input JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Output JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+occurrence; path?: exact placement; parent: component id or name (0 or "root" for the design); parent_path?: the parent's placement to place it by (default: its only one, else the active one; every instance of the parent gets it). The placement keeps its world position; a move that would break a feature is refused
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "move",
+  "id": "occurrence.reparent",
+  "label": "Move to Component",
+  "panel": "",
+  "params": "occurrence; path?: exact placement; parent: component id or name (0 or \"root\" for the design); parent_path?: the parent's placement to place it by (default: its only one, else the active one; every instance of the parent gets it). The placement keeps its world position; a move that would break a feature is refused",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/occurrence.reparent.md) | unchanged | unchanged |
+| 0.49.0 (current) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/occurrence.reparent.md) | unchanged | unchanged |
+| [0.45.0](../../0.45.0/commands/occurrence.reparent.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/occurrence.reparent.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/occurrence.reparent.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

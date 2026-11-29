@@ -1,0 +1,330 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "appearance",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "appearance.library",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/appearance.library.html"
+}
+
+Appearance Library
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/appearance.library.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/appearance.library.json)
+
+## Input JSON Schema
+
+\`appearance.library\` takes no parameters.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`appearance.library` takes no parameters.",
+  "title": "AppearanceLibraryParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`appearance.library\` returns: every appearance \`appearance.assign\` takes by name.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` appearances ` | ` array<LibraryAppearance> ` | Yes |  |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` appearances `
+
+- ` Array item ` — ` LibraryAppearance `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` LibraryAppearance `
+
+` PlainAppearance \| StarterAppearance `
+
+One library entry: a plain appearance or finish, or a starter recipe.
+
+- ` anyOf 1 ` — ` PlainAppearance `
+- ` anyOf 2 ` — ` StarterAppearance `
+
+#### ` PbrReply `
+
+` object `
+
+A look's PBR response, as the appearance commands report it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dielectric_ior ` | ` number ` | Yes | format: ` "double" ` |
+| ` metallic ` | ` number ` | Yes | format: ` "double" ` |
+| ` roughness ` | ` number ` | Yes | format: ` "double" ` |
+
+
+#### ` PlainAppearance `
+
+` object `
+
+A legacy scalar appearance, or an opaque PBR finish (which has \`pbr\`).
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` category ` | ` string ` | Yes | The part of the name before \` - \`, such as \`Aluminum\`. |
+| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
+| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque).; format: ` "double" ` |
+| ` pbr ` | ` PbrReply \| null ` | No | Its opaque PBR response, when it has one. |
+
+
+#### ` StarterAppearance `
+
+` object `
+
+A starter recipe: its look, where it comes from and what showing it needs.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` available ` | ` boolean ` | Yes | False for a recipe this build can't show (the glass ones need refraction). |
+| ` category ` | ` not specified ` | Yes | wood, metal, plastic, glass, solar or regolith. |
+| ` color ` | ` string ` | Yes | Its preview colour, \`"#rrggbb"\`. |
+| ` future_texture_recipe ` | ` not specified ` | Yes | The texture it is meant to get later (\{id, repeat\_mm, grain\_axis\}), or \`null\`. |
+| ` id ` | ` string ` | Yes | Its stable id, \`starter.\*\`, which \`appearance.assign\` takes as \`appearance\`. |
+| ` name ` | ` string ` | Yes |  |
+| ` opacity ` | ` number ` | Yes | format: ` "double" ` |
+| ` pbr ` | ` PbrReply \| null ` | Yes | Its opaque PBR response; \`null\` for a recipe that has none (glass). |
+| ` preview_note ` | ` string ` | Yes |  |
+| ` provenance ` | ` not specified ` | Yes | Who made it and under which licence: \{author, license, source, kind\}. |
+| ` recipe ` | ` not specified ` | Yes | Its optical recipe: \{kind: opaque, color, metallic, roughness, dielectric\_ior\} or \{kind: glass, dielectric\_ior, transmission\_linear\_rgb, reference\_path\_mm, boundary\}. |
+| ` requirements ` | ` not specified ` | Yes | What showing it needs: opaque\_pbr, refraction, certified\_thin\_or\_closed. |
+| ` revision ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "LibraryAppearance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PlainAppearance"
+        },
+        {
+          "$ref": "#/$defs/StarterAppearance"
+        }
+      ],
+      "description": "One library entry: a plain appearance or finish, or a starter recipe."
+    },
+    "PbrReply": {
+      "description": "A look's PBR response, as the appearance commands report it.",
+      "properties": {
+        "dielectric_ior": {
+          "format": "double",
+          "type": "number"
+        },
+        "metallic": {
+          "format": "double",
+          "type": "number"
+        },
+        "roughness": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "metallic",
+        "roughness",
+        "dielectric_ior"
+      ],
+      "type": "object"
+    },
+    "PlainAppearance": {
+      "description": "A legacy scalar appearance, or an opaque PBR finish (which has `pbr`).",
+      "properties": {
+        "category": {
+          "description": "The part of the name before ` - `, such as `Aluminum`.",
+          "type": "string"
+        },
+        "color": {
+          "description": "`\"#rrggbb\"`.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The library appearance's or recipe's name, or the look's label (`Custom` for a plain\ncolour).",
+          "type": "string"
+        },
+        "opacity": {
+          "description": "0 (clear) to 1 (opaque).",
+          "format": "double",
+          "type": "number"
+        },
+        "pbr": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PbrReply"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its opaque PBR response, when it has one."
+        }
+      },
+      "required": [
+        "name",
+        "color",
+        "opacity",
+        "category"
+      ],
+      "type": "object"
+    },
+    "StarterAppearance": {
+      "description": "A starter recipe: its look, where it comes from and what showing it needs.",
+      "properties": {
+        "available": {
+          "description": "False for a recipe this build can't show (the glass ones need refraction).",
+          "type": "boolean"
+        },
+        "category": {
+          "description": "wood, metal, plastic, glass, solar or regolith."
+        },
+        "color": {
+          "description": "Its preview colour, `\"#rrggbb\"`.",
+          "type": "string"
+        },
+        "future_texture_recipe": {
+          "description": "The texture it is meant to get later ({id, repeat_mm, grain_axis}), or `null`."
+        },
+        "id": {
+          "description": "Its stable id, `starter.*`, which `appearance.assign` takes as `appearance`.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "opacity": {
+          "format": "double",
+          "type": "number"
+        },
+        "pbr": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PbrReply"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its opaque PBR response; `null` for a recipe that has none (glass)."
+        },
+        "preview_note": {
+          "type": "string"
+        },
+        "provenance": {
+          "description": "Who made it and under which licence: {author, license, source, kind}."
+        },
+        "recipe": {
+          "description": "Its optical recipe: {kind: opaque, color, metallic, roughness, dielectric_ior} or\n{kind: glass, dielectric_ior, transmission_linear_rgb, reference_path_mm, boundary}."
+        },
+        "requirements": {
+          "description": "What showing it needs: opaque_pbr, refraction, certified_thin_or_closed."
+        },
+        "revision": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "revision",
+        "color",
+        "opacity",
+        "pbr",
+        "available",
+        "requirements",
+        "provenance",
+        "recipe",
+        "preview_note",
+        "future_texture_recipe"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `appearance.library` returns: every appearance `appearance.assign` takes by name.",
+  "properties": {
+    "appearances": {
+      "items": {
+        "$ref": "#/$defs/LibraryAppearance"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "appearances"
+  ],
+  "title": "AppearanceLibraryResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+→ 20 legacy scalar appearances, six opaque PBR finishes and 40 starter recipes with IDs, categories, provenance, requirements and availability; six starter glass recipes are unavailable
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "library",
+  "id": "appearance.library",
+  "label": "Appearance Library",
+  "panel": "",
+  "params": "→ 20 legacy scalar appearances, six opaque PBR finishes and 40 starter recipes with IDs, categories, provenance, requirements and availability; six starter glass recipes are unavailable",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/appearance.library.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/appearance.library.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/appearance.library.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/appearance.library.md) | unchanged | unchanged |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/appearance.library.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

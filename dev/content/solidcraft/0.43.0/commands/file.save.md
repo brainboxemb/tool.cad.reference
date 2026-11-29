@@ -1,0 +1,299 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "file",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "file.save",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/file.save.html"
+}
+
+Save
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/file.save.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/file.save.json)
+
+## Input JSON Schema
+
+Write the design to a file and make that file the design's own: the next \`file.save\` writes it again. With no \`path\`, the design's current file is written; a design that has none yet needs a \`path\`. A name that opens as another kind of file (\`.step\`, \`.stl\`, \`.dxf\` and the like) is refused: \`file.export\` writes those. Not an undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` cache ` | ` boolean \| null ` | No | Keep the evaluated model in the file, so the design opens without rebuilding. Default: true. Plain json has no room for it.; default: ` null ` |
+| ` compression ` | ` string ` | No | fast or compact. Default: fast. The handler refuses any other word.; enum: ` ["fast", "compact"] ` |
+| ` format ` | ` string ` | No | container (\`.sc\`) or json. Default: json for a path ending in \`.json\`, otherwise container. The handler refuses any other word.; enum: ` ["container", "json"] ` |
+| ` overwrite ` | ` boolean \| null ` | No | Replace the design's file even though another program or computer changed it since it was opened or saved; without it that save is refused. Only matters when the path is the design's own file. Default: false.; default: ` null ` |
+| ` path ` | ` string \| null ` | No | The design file to write. Default: the design's current file. A blank value counts as left out.; default: ` null ` |
+| ` preview ` | ` boolean \| null ` | No | Keep the display meshes in the file. Default: false.; default: ` null ` |
+| ` sign ` | ` boolean \| null ` | No | Sign the saved design with GnuPG, appending one record to its provenance. Default: false. Accepted only from the app's own Save (the user chose the key); a script or agent is refused.; default: ` null ` |
+| ` signing_key ` | ` string \| null ` | No | The GnuPG key to sign with: a fingerprint or user id. Default, or a blank value: GnuPG's default signing key. |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Write the design to a file and make that file the design's own: the next `file.save` writes\nit again. With no `path`, the design's current file is written; a design that has none yet\nneeds a `path`. A name that opens as another kind of file (`.step`, `.stl`, `.dxf` and the\nlike) is refused: `file.export` writes those. Not an undo step.",
+  "properties": {
+    "cache": {
+      "default": null,
+      "description": "Keep the evaluated model in the file, so the design opens without rebuilding. Default:\ntrue. Plain json has no room for it.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "compression": {
+      "description": "fast or compact. Default: fast. The handler refuses any other word.",
+      "enum": [
+        "fast",
+        "compact"
+      ],
+      "type": "string"
+    },
+    "format": {
+      "description": "container (`.sc`) or json. Default: json for a path ending in `.json`, otherwise\ncontainer. The handler refuses any other word.",
+      "enum": [
+        "container",
+        "json"
+      ],
+      "type": "string"
+    },
+    "overwrite": {
+      "default": null,
+      "description": "Replace the design's file even though another program or computer changed it since it was\nopened or saved; without it that save is refused. Only matters when the path is the\ndesign's own file. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "path": {
+      "default": null,
+      "description": "The design file to write. Default: the design's current file. A blank value counts as\nleft out.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "preview": {
+      "default": null,
+      "description": "Keep the display meshes in the file. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "sign": {
+      "default": null,
+      "description": "Sign the saved design with GnuPG, appending one record to its provenance. Default: false.\nAccepted only from the app's own Save (the user chose the key); a script or agent is\nrefused.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "signing_key": {
+      "description": "The GnuPG key to sign with: a fingerprint or user id. Default, or a blank value: GnuPG's\ndefault signing key.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "SaveParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`file.save\` and \`file.save\_as\` return.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bytes ` | ` integer ` | Yes | Its size in bytes.; minimum: ` 0 `; format: ` "uint" ` |
+| ` name ` | ` string ` | Yes | The design's name once saved (a design with no name of its own takes the file's). |
+| ` path ` | ` string ` | Yes | The file written. |
+| ` kept_format ` | ` string \| null ` | No | A file a newer SolidCraft saved: the format number it keeps. |
+| ` not_kept ` | ` array \| null ` | No | A newer file: what could not be kept, one item each, when something could not. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` signature ` | ` SignedSave \| null ` | No | With \`sign: true\`: who signed the file that was written. |
+| ` warnings ` | ` array \| null ` | No | A newer file: what could not be kept, in sentences, when something could not. |
+
+
+### Structure: ` not_kept `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` signature `
+
+- ` anyOf 1 ` — ` SignedSave `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` SignedSave `
+
+` object `
+
+What a signed save put in the file.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` fingerprint ` | ` string ` | Yes | The fingerprint of the (sub)key that signed, uppercase hex. |
+| ` method ` | ` string ` | Yes | The signature scheme: \`gpg\` for an OpenPGP record made by GnuPG. |
+| ` user_id ` | ` string \| null ` | No | The primary user id of the signing key. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "SignedSave": {
+      "description": "What a signed save put in the file.",
+      "properties": {
+        "fingerprint": {
+          "description": "The fingerprint of the (sub)key that signed, uppercase hex.",
+          "type": "string"
+        },
+        "method": {
+          "description": "The signature scheme: `gpg` for an OpenPGP record made by GnuPG.",
+          "type": "string"
+        },
+        "user_id": {
+          "description": "The primary user id of the signing key.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "method",
+        "fingerprint"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `file.save` and `file.save_as` return.",
+  "properties": {
+    "bytes": {
+      "description": "Its size in bytes.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "kept_format": {
+      "description": "A file a newer SolidCraft saved: the format number it keeps.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "The design's name once saved (a design with no name of its own takes the file's).",
+      "type": "string"
+    },
+    "not_kept": {
+      "description": "A newer file: what could not be kept, one item each, when something could not.",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "path": {
+      "description": "The file written.",
+      "type": "string"
+    },
+    "signature": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SignedSave"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "With `sign: true`: who signed the file that was written."
+    },
+    "warnings": {
+      "description": "A newer file: what could not be kept, in sentences, when something could not.",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "path",
+    "bytes",
+    "name"
+  ],
+  "title": "SaveResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+path? (default: current file; a name that opens as another kind of file, such as .step, .stl or .dxf, is refused: file.export writes those); format?: container|json (default: json for .json, otherwise container); compression?: fast|compact (default: fast); cache?: bool (the evaluated model, so the design opens without rebuilding; default: true); preview?: bool (saved display meshes, default: false); overwrite?: bool (replace the design's file even though another program or computer changed it since it was opened or saved; without it that save is refused); sign?: bool (the app's own Save only: sign the save with GnuPG, appending a provenance record; container only; a script or agent is refused); signing_key?: fingerprint or user id (default: GnuPG's default signing key) → signature: {method, fingerprint, user_id?} when signed
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "save",
+  "id": "file.save",
+  "label": "Save",
+  "panel": "",
+  "params": "path? (default: current file; a name that opens as another kind of file, such as .step, .stl or .dxf, is refused: file.export writes those); format?: container|json (default: json for .json, otherwise container); compression?: fast|compact (default: fast); cache?: bool (the evaluated model, so the design opens without rebuilding; default: true); preview?: bool (saved display meshes, default: false); overwrite?: bool (replace the design's file even though another program or computer changed it since it was opened or saved; without it that save is refused); sign?: bool (the app's own Save only: sign the save with GnuPG, appending a provenance record; container only; a script or agent is refused); signing_key?: fingerprint or user id (default: GnuPG's default signing key) → signature: {method, fingerprint, user_id?} when signed",
+  "shortcut": "Ctrl+S",
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/file.save.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/file.save.md) | metadata changed | input: modified |
+| [0.48.1](../../0.48.1/commands/file.save.md) | metadata changed | output: modified |
+| [0.45.0](../../0.45.0/commands/file.save.md) | unchanged | output: modified |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/file.save.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

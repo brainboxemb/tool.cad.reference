@@ -1,0 +1,190 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "timeline",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "timeline.rollback",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/timeline.rollback.html"
+}
+
+Move Timeline Marker
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/timeline.rollback.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/timeline.rollback.json)
+
+## Input JSON Schema
+
+Move the history marker: the features after it are not built, as if rolled back, and the selection is cleared. Give \`position\`, the number of features to keep active (or "end"), or \`feature\` to put the marker right after one. \`timeline.roll\_to\` does the same.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` feature ` | ` FeatureRef ` | No | Put the marker right after this feature, by id or name. When given, \`position\` is ignored; \`null\` is refused. |
+| ` position ` | ` MarkerPosition \| null ` | No | How many features stay active, or "end". Default: end, also when \`null\`. Ignored when \`feature\` is given. |
+
+
+### Structure: ` position `
+
+- ` anyOf 1 ` — ` MarkerPosition `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` FeatureRef `
+
+` integer \| string `
+
+A feature by id (a whole number) or by name.; minimum: ` 0 `
+
+
+#### ` MarkerPosition `
+
+` number \| string `
+
+The number of features to keep active (0 or more), as a number or as text holding one, or "end" (any case) for all of them. A number below 0 is refused. A fraction is cut to a whole number, and a number of features or more is the end.
+
+- ` anyOf 1 ` — ` number `: minimum: ` 0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "FeatureRef": {
+      "description": "A feature by id (a whole number) or by name.",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "MarkerPosition": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The number of features to keep active (0 or more), as a number or as text holding one, or \"end\" (any case) for all of them. A number below 0 is refused. A fraction is cut to a whole number, and a number of features or more is the end."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Move the history marker: the features after it are not built, as if rolled back, and the selection is cleared. Give `position`, the number of features to keep active (or \"end\"), or `feature` to put the marker right after one. `timeline.roll_to` does the same.",
+  "properties": {
+    "feature": {
+      "$ref": "#/$defs/FeatureRef",
+      "description": "Put the marker right after this feature, by id or name. When given, `position` is\nignored; `null` is refused."
+    },
+    "position": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MarkerPosition"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "How many features stay active, or \"end\". Default: end, also when `null`. Ignored when\n`feature` is given."
+    }
+  },
+  "title": "TimelineRollbackParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`timeline.rollback\` and \`timeline.roll\_to\` return.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` features ` | ` integer ` | Yes | How many features the timeline holds.; minimum: ` 0 `; format: ` "uint" ` |
+| ` marker ` | ` integer ` | Yes | How many features are active now (before the marker); all of them at the end.; minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `timeline.rollback` and `timeline.roll_to` return.",
+  "properties": {
+    "features": {
+      "description": "How many features the timeline holds.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "marker": {
+      "description": "How many features are active now (before the marker); all of them at the end.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "marker",
+    "features"
+  ],
+  "title": "TimelineMarkerResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+position: number of features to keep active, or "end" (omit = end)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "rollback",
+  "id": "timeline.rollback",
+  "label": "Move Timeline Marker",
+  "panel": "",
+  "params": "position: number of features to keep active, or \"end\" (omit = end)",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/timeline.rollback.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/timeline.rollback.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/timeline.rollback.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/timeline.rollback.md) | unchanged | unchanged |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/timeline.rollback.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

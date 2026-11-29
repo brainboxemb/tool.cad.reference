@@ -1,0 +1,643 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "appearance",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "appearance.assign",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/appearance.assign.html"
+}
+
+Appearance
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/appearance.assign.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/appearance.assign.json)
+
+## Input JSON Schema
+
+Give bodies, faces or components a look, or clear theirs: a library appearance or a starter recipe by \`appearance\`, or a \`color\`. With neither (or \`color: null\`) the targets' own looks are cleared, so a face follows its body, a body its component and a component its material. One undo step; no dialogs.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` appearance ` | ` string \| null ` | No | A library appearance's name or a starter recipe's name or stable \`starter.\*\` id (see \`appearance.library\`). With \`color\` too, that colour under this name. A recipe that needs refraction (the glass ones) is refused.; default: ` null ` |
+| ` bodies ` | ` StringList \| null ` | No | Bodies, by name (a placed copy's name, \`KB (K:2)\`, means the body it shows). |
+| ` body ` | ` string \| null ` | No | The body the \`faces\` points are on, for points that don't name one. Default: the nearest body with a face there.; default: ` null ` |
+| ` color ` | ` Color \| null ` | No | The colour, \`"#rrggbb"\` or \`\[r, g, b\]\` (0–255); with \`appearance\`, it replaces the recipe's colour. \`null\` (without \`appearance\`) clears the targets' looks. |
+| ` components ` | ` StringList \| null ` | No | Components, by name or id, or a placement's name (\`K:2\`). |
+| ` faces ` | ` FaceSpots \| null ` | No | Faces, by a point on each, at most 10000. |
+| ` name ` | ` LookLabel \| null ` | No | A label for a copied look: needs \`color\`, not with \`appearance\`. |
+| ` opacity ` | ` number \| null ` | No | 0 (clear) to 1 (opaque). Default: 1, or the appearance's own. With \`color\` alone it must be within 0–1; with \`appearance\` it is clamped there.; default: ` null `; format: ` "double" ` |
+| ` pbr ` | ` PbrParameters \| null ` | No | The opaque PBR response (needs \`color\` or \`appearance\`, and opacity 1). Left out, a recipe keeps its own; \`null\` clears it. |
+
+
+### Structure: ` bodies `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` color `
+
+- ` anyOf 1 ` — ` Color `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` components `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` faces `
+
+- ` anyOf 1 ` — ` FaceSpots `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` name `
+
+- ` anyOf 1 ` — ` LookLabel `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` pbr `
+
+- ` anyOf 1 ` — ` PbrParameters `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` Color `
+
+` string \| array<number> `
+
+A colour: "#rrggbb" or \[r, g, b\] with values 0–255.
+
+- ` anyOf 1 ` — ` string `: pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*#*(?:[0-9A-Fa-f]{2}\|\\+[0-9A-Fa-f]){3}[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
+- ` anyOf 2 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: minimum: ` 0 `; maximum: ` 255 `
+
+#### ` FaceSpots `
+
+` array<Point3 \| object> `
+
+Points in mm, one on each face: \[x, y, z\], or \{"point": \[x, y, z\], "body": name\} to say which body.; maxItems: ` 10000 `
+
+- ` Array item ` — ` Point3 \| object `
+    - ` anyOf 1 ` — ` Point3 `
+    - ` anyOf 2 ` — ` object `
+        - ` body ` — ` string `
+        - ` point ` — ` Point3 ` (required in this object)
+
+#### ` LookLabel `
+
+` string `
+
+A label for a copied look, without control characters.; minLength: ` 1 `; maxLength: ` 128 `
+
+
+#### ` PbrParameters `
+
+` object `
+
+An opaque PBR response.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dielectric_ior ` | ` number ` | Yes | minimum: ` 1 `; maximum: ` 3 ` |
+| ` metallic ` | ` number ` | Yes | minimum: ` 0 `; maximum: ` 1 ` |
+| ` roughness ` | ` number ` | Yes | minimum: ` 0.045 `; maximum: ` 1 ` |
+
+
+#### ` Point3 `
+
+` array<number> \| object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` StringList `
+
+` string \| array<string> `
+
+A name, or a list of names.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "Color": {
+      "anyOf": [
+        {
+          "pattern": "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*#*(?:[0-9A-Fa-f]{2}|\\+[0-9A-Fa-f]){3}[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      ],
+      "description": "A colour: \"#rrggbb\" or [r, g, b] with values 0–255."
+    },
+    "FaceSpots": {
+      "description": "Points in mm, one on each face: [x, y, z], or {\"point\": [x, y, z], \"body\": name} to say which body.",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Point3"
+          },
+          {
+            "properties": {
+              "body": {
+                "type": "string"
+              },
+              "point": {
+                "$ref": "#/$defs/Point3"
+              }
+            },
+            "required": [
+              "point"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "maxItems": 10000,
+      "type": "array"
+    },
+    "LookLabel": {
+      "description": "A label for a copied look, without control characters.",
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "PbrParameters": {
+      "additionalProperties": false,
+      "description": "An opaque PBR response.",
+      "properties": {
+        "dielectric_ior": {
+          "maximum": 3,
+          "minimum": 1,
+          "type": "number"
+        },
+        "metallic": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "roughness": {
+          "maximum": 1,
+          "minimum": 0.045,
+          "type": "number"
+        }
+      },
+      "required": [
+        "metallic",
+        "roughness",
+        "dielectric_ior"
+      ],
+      "type": "object"
+    },
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    },
+    "StringList": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      ],
+      "description": "A name, or a list of names."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Give bodies, faces or components a look, or clear theirs: a library appearance or a starter\nrecipe by `appearance`, or a `color`. With neither (or `color: null`) the targets' own looks\nare cleared, so a face follows its body, a body its component and a component its material.\nOne undo step; no dialogs.",
+  "properties": {
+    "appearance": {
+      "default": null,
+      "description": "A library appearance's name or a starter recipe's name or stable `starter.*` id (see\n`appearance.library`). With `color` too, that colour under this name. A recipe that\nneeds refraction (the glass ones) is refused.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bodies": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Bodies, by name (a placed copy's name, `KB (K:2)`, means the body it shows)."
+    },
+    "body": {
+      "default": null,
+      "description": "The body the `faces` points are on, for points that don't name one. Default: the\nnearest body with a face there.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "color": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Color"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The colour, `\"#rrggbb\"` or `[r, g, b]` (0–255); with `appearance`, it replaces the\nrecipe's colour. `null` (without `appearance`) clears the targets' looks."
+    },
+    "components": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Components, by name or id, or a placement's name (`K:2`)."
+    },
+    "faces": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaceSpots"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Faces, by a point on each, at most 10000."
+    },
+    "name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LookLabel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A label for a copied look: needs `color`, not with `appearance`."
+    },
+    "opacity": {
+      "default": null,
+      "description": "0 (clear) to 1 (opaque). Default: 1, or the appearance's own. With `color` alone it\nmust be within 0–1; with `appearance` it is clamped there.",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "pbr": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PbrParameters"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The opaque PBR response (needs `color` or `appearance`, and opacity 1). Left out, a\nrecipe keeps its own; `null` clears it."
+    }
+  },
+  "title": "AppearanceAssignParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`appearance.assign\` returns: the targets, and the look they got (\`null\`: cleared).
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` appearance ` | ` LookReply \| null ` | Yes |  |
+| ` bodies ` | ` array<string> ` | Yes |  |
+| ` components ` | ` array<integer> ` | Yes | The components, by id. |
+| ` faces ` | ` array<FaceSpot> ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` appearance `
+
+- ` anyOf 1 ` — ` LookReply `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` components `
+
+- ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
+
+### Structure: ` faces `
+
+- ` Array item ` — ` FaceSpot `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` FaceSpot `
+
+` object `
+
+A face with a look of its own: its body and the point on it the look was given at.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes |  |
+| ` point ` | ` array<number> ` | Yes | \`\[x, y, z\]\` in mm.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` LookReply `
+
+` object `
+
+A look, as the appearance commands report it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
+| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque).; format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` pbr ` | ` PbrReply \| null ` | No | Its opaque PBR response, when it has one. |
+
+
+#### ` PbrReply `
+
+` object `
+
+A look's PBR response, as the appearance commands report it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dielectric_ior ` | ` number ` | Yes | format: ` "double" ` |
+| ` metallic ` | ` number ` | Yes | format: ` "double" ` |
+| ` roughness ` | ` number ` | Yes | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "FaceSpot": {
+      "description": "A face with a look of its own: its body and the point on it the look was given at.",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "point": {
+          "description": "`[x, y, z]` in mm.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "body",
+        "point"
+      ],
+      "type": "object"
+    },
+    "LookReply": {
+      "description": "A look, as the appearance commands report it.",
+      "properties": {
+        "color": {
+          "description": "`\"#rrggbb\"`.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The library appearance's or recipe's name, or the look's label (`Custom` for a plain\ncolour).",
+          "type": "string"
+        },
+        "opacity": {
+          "description": "0 (clear) to 1 (opaque).",
+          "format": "double",
+          "type": "number"
+        },
+        "pbr": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PbrReply"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its opaque PBR response, when it has one."
+        }
+      },
+      "required": [
+        "name",
+        "color",
+        "opacity"
+      ],
+      "type": "object"
+    },
+    "PbrReply": {
+      "description": "A look's PBR response, as the appearance commands report it.",
+      "properties": {
+        "dielectric_ior": {
+          "format": "double",
+          "type": "number"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "metallic": {
+          "format": "double",
+          "type": "number"
+        },
+        "roughness": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "metallic",
+        "roughness",
+        "dielectric_ior"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `appearance.assign` returns: the targets, and the look they got (`null`: cleared).",
+  "properties": {
+    "appearance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LookReply"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "bodies": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "components": {
+      "description": "The components, by id.",
+      "items": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "array"
+    },
+    "faces": {
+      "items": {
+        "$ref": "#/$defs/FaceSpot"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "bodies",
+    "faces",
+    "components",
+    "appearance"
+  ],
+  "title": "AppearanceAssignResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+bodies?: [names]; faces?: [[x,y,z] on faces] (body?: which body, default the nearest); components?: [names or ids, or occurrence names]; appearance?: library name or stable starter.* ID (appearance.library) | color: "#rrggbb" or [r, g, b] (0–255), opacity? (0–1, default 1); name?: inert copied look label (requires color, mutually exclusive with appearance); pbr?: {metallic:0..1, roughness:0.045..1, dielectric_ior:1..3} (requires color/appearance and opacity 1); a starter ID or registered starter name resolves its recipe before color overrides; omitted pbr retains that response and pbr: null explicitly clears it. Unavailable glass recipes refuse through either selector. Other custom labels with an explicit color retain legacy scalar behavior. Neither appearance nor color (or color: null): clear, so the face follows its body, the body its component, the component its material
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "appearance",
+  "id": "appearance.assign",
+  "label": "Appearance",
+  "panel": "MODIFY",
+  "params": "bodies?: [names]; faces?: [[x,y,z] on faces] (body?: which body, default the nearest); components?: [names or ids, or occurrence names]; appearance?: library name or stable starter.* ID (appearance.library) | color: \"#rrggbb\" or [r, g, b] (0–255), opacity? (0–1, default 1); name?: inert copied look label (requires color, mutually exclusive with appearance); pbr?: {metallic:0..1, roughness:0.045..1, dielectric_ior:1..3} (requires color/appearance and opacity 1); a starter ID or registered starter name resolves its recipe before color overrides; omitted pbr retains that response and pbr: null explicitly clears it. Unavailable glass recipes refuse through either selector. Other custom labels with an explicit color retain legacy scalar behavior. Neither appearance nor color (or color: null): clear, so the face follows its body, the body its component, the component its material",
+  "shortcut": "A",
+  "tab": "SOLID"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/appearance.assign.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/appearance.assign.md) | unchanged | unchanged |
+| 0.48.1 (current) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/appearance.assign.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/appearance.assign.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/appearance.assign.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

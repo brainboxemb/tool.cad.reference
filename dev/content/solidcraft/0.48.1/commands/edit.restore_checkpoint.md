@@ -1,0 +1,165 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "edit",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "edit.restore_checkpoint",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/edit.restore_checkpoint.html"
+}
+
+Restore Checkpoint
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/edit.restore_checkpoint.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/edit.restore_checkpoint.json)
+
+## Input JSON Schema
+
+Go back to a checkpoint, undo history included; or, with \`forget\`, drop it without going back. Going back uses it up and every later checkpoint with it: take a new one to go back again. Forgetting drops only this one.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` checkpoint ` | ` CheckpointId ` | Yes | The checkpoint, by the id \`edit.checkpoint\` returned. |
+| ` forget ` | ` boolean \| null ` | No | True to drop the checkpoint without going back; later checkpoints stay. Default: false.; default: ` null ` |
+
+
+### Referenced types
+
+#### ` CheckpointId `
+
+` integer `
+
+A checkpoint's id, from edit.checkpoint.; minimum: ` 0 `
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "CheckpointId": {
+      "description": "A checkpoint's id, from edit.checkpoint.",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Go back to a checkpoint, undo history included; or, with `forget`, drop it without going\nback. Going back uses it up and every later checkpoint with it: take a new one to go back\nagain. Forgetting drops only this one.",
+  "properties": {
+    "checkpoint": {
+      "$ref": "#/$defs/CheckpointId",
+      "description": "The checkpoint, by the id `edit.checkpoint` returned."
+    },
+    "forget": {
+      "default": null,
+      "description": "True to drop the checkpoint without going back; later checkpoints stay. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "checkpoint"
+  ],
+  "title": "RestoreCheckpointParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`edit.checkpoint\` and \`edit.restore\_checkpoint\` return.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` checkpoint ` | ` integer ` | Yes | The checkpoint's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` restored ` | ` boolean \| null ` | No | \`edit.restore\_checkpoint\` only: true when the design went back to it, false when it was dropped (\`forget\`). |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `edit.checkpoint` and `edit.restore_checkpoint` return.",
+  "properties": {
+    "checkpoint": {
+      "description": "The checkpoint's id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "restored": {
+      "description": "`edit.restore_checkpoint` only: true when the design went back to it, false when it was\ndropped (`forget`).",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "checkpoint"
+  ],
+  "title": "CheckpointResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+checkpoint: id; forget?: bool (true = drop it without going back). Goes back to it, undo history included. Restoring uses it and every later checkpoint up: take a new one to go back again. Forgetting drops only it
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "restore",
+  "id": "edit.restore_checkpoint",
+  "label": "Restore Checkpoint",
+  "panel": "",
+  "params": "checkpoint: id; forget?: bool (true = drop it without going back). Goes back to it, undo history included. Restoring uses it and every later checkpoint up: take a new one to go back again. Forgetting drops only it",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/edit.restore_checkpoint.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/edit.restore_checkpoint.md) | unchanged | unchanged |
+| 0.48.1 (current) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/edit.restore_checkpoint.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/edit.restore_checkpoint.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/edit.restore_checkpoint.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

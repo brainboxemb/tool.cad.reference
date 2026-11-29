@@ -1,0 +1,252 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.50.0",
+  "title": "sketch.remove_link",
+  "type": "reference",
+  "url": "/solidcraft/0.50.0/commands/sketch.remove_link.html"
+}
+
+Remove Projection
+
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.remove_link.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.remove_link.json)
+
+## Input JSON Schema
+
+The links a link command works on, in the sketch being edited or the one named. Give \`link\`, \`links\` or \`entities\` (any of them together).
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` entities ` | ` IdList ` | No | Curves or points (or 3D curves) of links: the links they belong to. |
+| ` link ` | ` string \| null ` | No | One link, by id.; default: ` null ` |
+| ` links ` | ` IdList ` | No | Links, by id. |
+| ` sketch ` | ` SketchKey \| null ` | No | The sketch. Default: the sketch being edited. |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchKey `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` IdList `
+
+` array<string> `
+
+A list of ids (only the first 10 000 are read).
+
+- ` Array item ` — ` string `
+
+#### ` SketchKey `
+
+` number \| string `
+
+A sketch's feature id (a number) or its name.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "IdList": {
+      "description": "A list of ids (only the first 10 000 are read).",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "SketchKey": {
+      "description": "A sketch's feature id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The links a link command works on, in the sketch being edited or the one named. Give\n`link`, `links` or `entities` (any of them together).",
+  "properties": {
+    "entities": {
+      "$ref": "#/$defs/IdList",
+      "description": "Curves or points (or 3D curves) of links: the links they belong to."
+    },
+    "link": {
+      "default": null,
+      "description": "One link, by id.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "links": {
+      "$ref": "#/$defs/IdList",
+      "description": "Links, by id."
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchKey"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch. Default: the sketch being edited."
+    }
+  },
+  "title": "LinksParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.remove\_link\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` removed ` | ` array<string> ` | Yes | The links removed. |
+| ` sketch ` | ` SolveInfo \| null ` | Yes | The sketch's solve after the edit, or \`null\` when it wasn't solved. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` removed `
+
+- ` Array item ` — ` string `
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SolveInfo `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` SolveInfo `
+
+` object `
+
+A solve's outcome after the edit.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | Degrees of freedom left.; minimum: ` 0 `; format: ` "uint" ` |
+| ` solved ` | ` boolean ` | Yes | The sketch solved, keeping its shape's orientation. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "SolveInfo": {
+      "description": "A solve's outcome after the edit.",
+      "properties": {
+        "dof": {
+          "description": "Degrees of freedom left.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "solved": {
+          "description": "The sketch solved, keeping its shape's orientation.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "solved",
+        "dof"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.remove_link` returns.",
+  "properties": {
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "removed": {
+      "description": "The links removed.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SolveInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch's solve after the edit, or `null` when it wasn't solved."
+    }
+  },
+  "required": [
+    "removed",
+    "sketch"
+  ],
+  "title": "RemoveLinkResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+link?: id | links?: [ids] | entities?: [curve or point ids]; sketch?: id|name (default: the active sketch). Removes whole links: their curves, points and 3D curves, and the constraints and dimensions on them (Break Link keeps the geometry instead)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "delete",
+  "id": "sketch.remove_link",
+  "label": "Remove Projection",
+  "panel": "",
+  "params": "link?: id | links?: [ids] | entities?: [curve or point ids]; sketch?: id|name (default: the active sketch). Removes whole links: their curves, points and 3D curves, and the constraints and dimensions on them (Break Link keeps the geometry instead)",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.50.0 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

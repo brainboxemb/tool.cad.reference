@@ -1,0 +1,210 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "drawing",
+  "referenceKind": "command",
+  "referenceVersion": "0.50.0",
+  "title": "drawing.balloon.edit",
+  "type": "reference",
+  "url": "/solidcraft/0.50.0/commands/drawing.balloon.edit.html"
+}
+
+Edit Balloon
+
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.balloon.edit.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.balloon.edit.json)
+
+## Input JSON Schema
+
+What \`drawing.balloon.edit\` takes: the balloon, and what to change.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` balloon ` | ` DrawingBalloonId ` | Yes |  |
+| ` set ` | ` BalloonSet ` | Yes |  |
+
+
+### Referenced types
+
+#### ` BalloonSet `
+
+` object `
+
+What \`drawing.balloon.edit\` changes, each only when given. What a balloon points at isn't one of them: to number another part, add a new one.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` at ` | ` array<number> ` | No | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` parts_list ` | ` DrawingTableId \| null ` | No | The parts list it reads, or \`null\` to read its sheet's only one, else the drawing's. |
+
+
+#### ` DrawingBalloonId `
+
+` string `
+
+A balloon's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+
+
+#### ` DrawingTableId `
+
+` string `
+
+A table's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "BalloonSet": {
+      "additionalProperties": false,
+      "description": "What `drawing.balloon.edit` changes, each only when given. What a balloon points at isn't one\nof them: to number another part, add a new one.",
+      "properties": {
+        "at": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "parts_list": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DrawingTableId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The parts list it reads, or `null` to read its sheet's only one, else the drawing's."
+        }
+      },
+      "type": "object"
+    },
+    "DrawingBalloonId": {
+      "description": "A balloon's id: 13 characters of lowercase Crockford base32.",
+      "pattern": "^[0-9a-hjkmnp-tv-z]{13}$",
+      "type": "string"
+    },
+    "DrawingTableId": {
+      "description": "A table's id: 13 characters of lowercase Crockford base32.",
+      "pattern": "^[0-9a-hjkmnp-tv-z]{13}$",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What `drawing.balloon.edit` takes: the balloon, and what to change.",
+  "properties": {
+    "balloon": {
+      "$ref": "#/$defs/DrawingBalloonId"
+    },
+    "set": {
+      "$ref": "#/$defs/BalloonSet"
+    }
+  },
+  "required": [
+    "balloon",
+    "set"
+  ],
+  "title": "EditParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`drawing.balloon.edit\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` balloon ` | ` string ` | Yes |  |
+| ` changed ` | ` array<string> ` | Yes | The fields the edit changed. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No |  |
+
+
+### Structure: ` changed `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `drawing.balloon.edit` returns.",
+  "properties": {
+    "balloon": {
+      "type": "string"
+    },
+    "changed": {
+      "description": "The fields the edit changed.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "balloon",
+    "changed"
+  ],
+  "title": "EditResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+balloon: its id; set: {at?: [x, y], parts_list?: a table's id, or null to read the only list} → {balloon, changed: [fields]}. What it points at stays: to number another part, add a new one. One undo step, none when nothing changes; no model is evaluated.
+```
+
+```json
+{
+  "disabled_reason": "open a drawing first (drawing.open, or drawing.create)",
+  "enabled": false,
+  "icon": "edit",
+  "id": "drawing.balloon.edit",
+  "label": "Edit Balloon",
+  "panel": "",
+  "params": "balloon: its id; set: {at?: [x, y], parts_list?: a table's id, or null to read the only list} → {balloon, changed: [fields]}. What it points at stays: to number another part, add a new one. One undo step, none when nothing changes; no model is evaluated.",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.50.0 (current) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/drawing.balloon.edit.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/drawing.balloon.edit.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/drawing.balloon.edit.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

@@ -1,0 +1,58 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "file",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "file.send_to_slicer",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/file.send_to_slicer.html"
+}
+
+Send to Slicer
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/file.send_to_slicer.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/file.send_to_slicer.json)
+
+## Input JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Output JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+slicer: id or name from file.slicers, or a program the user added under Custom…; bodies?: [names] (default: the selected bodies); wait?: block|return|no (default block: a slicer that drops a file at a cold start is started alone and the call waits up to 10 s for it to be ready, then sends; return: start it and answer {starting}; no: send now); single_instance?: bool (default true: PrusaSlicer, SuperSlicer and Cura load the file in the window that is open); format?: 3mf|stl|3mf-tagged (default 3mf, in millimetres; STL if that can't be written) → saves the bodies in this user's slicer folder and opens the file in the slicer. The file name stays the same for the same design and bodies, so sending again replaces it (use the slicer's Reload from disk)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "mesh_export",
+  "id": "file.send_to_slicer",
+  "label": "Send to Slicer",
+  "panel": "FILES",
+  "params": "slicer: id or name from file.slicers, or a program the user added under Custom…; bodies?: [names] (default: the selected bodies); wait?: block|return|no (default block: a slicer that drops a file at a cold start is started alone and the call waits up to 10 s for it to be ready, then sends; return: start it and answer {starting}; no: send now); single_instance?: bool (default true: PrusaSlicer, SuperSlicer and Cura load the file in the window that is open); format?: 3mf|stl|3mf-tagged (default 3mf, in millimetres; STL if that can't be written) → saves the bodies in this user's slicer folder and opens the file in the slicer. The file name stays the same for the same design and bodies, so sending again replaces it (use the slicer's Reload from disk)",
+  "shortcut": null,
+  "tab": "INSERT"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/file.send_to_slicer.md) | metadata changed | unchanged |
+| [0.49.0](../../0.49.0/commands/file.send_to_slicer.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/file.send_to_slicer.md) | unchanged | unchanged |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/file.send_to_slicer.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/file.send_to_slicer.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

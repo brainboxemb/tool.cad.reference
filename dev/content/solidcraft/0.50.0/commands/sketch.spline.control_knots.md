@@ -1,0 +1,476 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.50.0",
+  "title": "sketch.spline.control_knots",
+  "type": "reference",
+  "url": "/solidcraft/0.50.0/commands/sketch.spline.control_knots.html"
+}
+
+Control Point Spline with Knots
+
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.spline.control_knots.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.spline.control_knots.json)
+
+## Input JSON Schema
+
+Draw a control point spline with its own knots and weights (\`sketch.spline.control\_knots\`): the clamped B-spline of \`degree\` over its points, with exactly the knots it is given (#19524).
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` degree ` | ` integer ` | Yes | The degree: 1 to 9.; minimum: ` 0 `; maximum: ` 255 `; format: ` "uint8" ` |
+| ` knots ` | ` array<number> ` | Yes | The clamped knot vector: points + degree + 1 non-decreasing numbers, the first and last degree + 1 equal to the domain's ends, no interior knot repeated more than degree times. |
+| ` points ` | ` SplinePoints ` | Yes | The control points. |
+| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default: false.; default: ` null ` |
+| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` weights ` | ` array \| null ` | No | One positive weight per point; none: all 1. A weighted spline must have degree 2 (a rational quadratic, exact as conics). |
+
+
+### Structure: ` knots `
+
+- ` Array item ` — ` number `: format: ` "double" `
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` weights `
+
+- ` Array item ` — ` number `: format: ` "double" `
+
+### Referenced types
+
+#### ` LengthExpr `
+
+` number \| string `
+
+A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` Point2 `
+
+` array<number> \| object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` Point3 `
+
+` array<number> \| object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+#### ` SnapPoint `
+
+` Point2 \| array<LengthExpr> \| string \| object \| object \| object \| object `
+
+A sketch point: \[x, y\] in mm (a coordinate may be an expression), an existing point's id ("l1.end"), \{ref\} or \{at\}, a snap as text ("mid:\<line\>", "on:\<curve\>:x,y", "x:\<a\>+\<b\>:x,y", "vertex:x,y,z"), or a model \{vertex\} or \{on\_edge\}.
+
+- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 2 ` — ` array<LengthExpr> `: \[x, y\] where a coordinate may be an expression over the design's parameters and the sketch's other points ("p1.x"), such as \["w / 2", 5\]: a point that follows the parameters and is fixed; text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point.; minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` LengthExpr `
+- ` anyOf 3 ` — ` string `: An existing point's id such as "l1.end" or "p3", or a snap such as "mid:l1".
+- ` anyOf 4 ` — ` object `: An existing point by id.
+    - ` ref ` — ` string ` (required in this object)
+- ` anyOf 5 ` — ` object `: A point by place.
+    - ` at ` — ` Point2 ` (required in this object)
+- ` anyOf 6 ` — ` object `: A model vertex \[x, y, z\] in mm, projected into the sketch.
+    - ` vertex ` — ` Point3 ` (required in this object)
+- ` anyOf 7 ` — ` object `: A point on a model edge \[x, y, z\] in mm, projected into the sketch.
+    - ` on_edge ` — ` Point3 ` (required in this object)
+
+#### ` SplinePoints `
+
+` array<SnapPoint> `
+
+The spline's points, 2 to 500, each \[x, y\], a point id or a snap; consecutive points must differ.; minItems: ` 2 `; maxItems: ` 500 `
+
+- ` Array item ` — ` SnapPoint `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "LengthExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+    },
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    },
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    },
+    "SnapPoint": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Point2"
+        },
+        {
+          "description": "[x, y] where a coordinate may be an expression over the design's parameters and the sketch's other points (\"p1.x\"), such as [\"w / 2\", 5]: a point that follows the parameters and is fixed; text naming no parameter, such as \"5\", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point.",
+          "items": {
+            "$ref": "#/$defs/LengthExpr"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "description": "An existing point's id such as \"l1.end\" or \"p3\", or a snap such as \"mid:l1\".",
+          "type": "string"
+        },
+        {
+          "description": "An existing point by id.",
+          "properties": {
+            "ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ref"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A point by place.",
+          "properties": {
+            "at": {
+              "$ref": "#/$defs/Point2"
+            }
+          },
+          "required": [
+            "at"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A model vertex [x, y, z] in mm, projected into the sketch.",
+          "properties": {
+            "vertex": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "required": [
+            "vertex"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A point on a model edge [x, y, z] in mm, projected into the sketch.",
+          "properties": {
+            "on_edge": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "required": [
+            "on_edge"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point: [x, y] in mm (a coordinate may be an expression), an existing point's id (\"l1.end\"), {ref} or {at}, a snap as text (\"mid:<line>\", \"on:<curve>:x,y\", \"x:<a>+<b>:x,y\", \"vertex:x,y,z\"), or a model {vertex} or {on_edge}."
+    },
+    "SplinePoints": {
+      "description": "The spline's points, 2 to 500, each [x, y], a point id or a snap; consecutive points must differ.",
+      "items": {
+        "$ref": "#/$defs/SnapPoint"
+      },
+      "maxItems": 500,
+      "minItems": 2,
+      "type": "array"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Draw a control point spline with its own knots and weights (`sketch.spline.control_knots`): the\nclamped B-spline of `degree` over its points, with exactly the knots it is given (#19524).",
+  "properties": {
+    "construction": {
+      "default": null,
+      "description": "Make it construction geometry. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "degree": {
+      "description": "The degree: 1 to 9.",
+      "format": "uint8",
+      "maximum": 255,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "knots": {
+      "description": "The clamped knot vector: points + degree + 1 non-decreasing numbers, the first and last\ndegree + 1 equal to the domain's ends, no interior knot repeated more than degree times.",
+      "items": {
+        "format": "double",
+        "type": "number"
+      },
+      "type": "array"
+    },
+    "points": {
+      "$ref": "#/$defs/SplinePoints",
+      "description": "The control points."
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch (default: the one being edited)."
+    },
+    "weights": {
+      "description": "One positive weight per point; none: all 1. A weighted spline must have degree 2 (a\nrational quadratic, exact as conics).",
+      "items": {
+        "format": "double",
+        "type": "number"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "degree",
+    "knots",
+    "points"
+  ],
+  "title": "ControlKnotsSplineParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What the creation commands return: what they made and the sketch's solve.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints made. |
+| ` curves ` | ` array<string> ` | Yes | The ids of the curves made. |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` constraints `
+
+- ` Array item ` — ` string `
+
+### Structure: ` curves `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What the creation commands return: what they made and the sketch's solve.",
+  "properties": {
+    "constraints": {
+      "description": "The ids of the constraints made.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "created": {
+      "description": "What it added: `{points, curves, constraints, dimensions}`."
+    },
+    "curves": {
+      "description": "The ids of the curves made.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "curves",
+    "constraints",
+    "sketch"
+  ],
+  "title": "DrawResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+points: control points (2…500); degree: 1…9; knots: the clamped knot vector, points + degree + 1 non-decreasing numbers (the first and last degree + 1 equal to its ends, no interior knot more than degree times): the curve is exactly this B-spline, drawn and extruded as given; weights?: one positive number per point (none: all 1), with degree 2 only (a rational quadratic, exact as conics). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "spline_cv",
+  "id": "sketch.spline.control_knots",
+  "label": "Control Point Spline with Knots",
+  "panel": "CREATE",
+  "params": "points: control points (2…500); degree: 1…9; knots: the clamped knot vector, points + degree + 1 non-decreasing numbers (the first and last degree + 1 equal to its ends, no interior knot more than degree times): the curve is exactly this B-spline, drawn and extruded as given; weights?: one positive number per point (none: all 1), with degree 2 only (a rational quadratic, exact as conics). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.50.0 (current) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.spline.control_knots.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.spline.control_knots.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.spline.control_knots.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

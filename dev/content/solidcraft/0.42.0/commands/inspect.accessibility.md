@@ -1,0 +1,338 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "inspect",
+  "referenceKind": "command",
+  "referenceVersion": "0.42.0",
+  "title": "inspect.accessibility",
+  "type": "reference",
+  "url": "/solidcraft/0.42.0/commands/inspect.accessibility.html"
+}
+
+Accessibility Analysis
+
+[Registry JSON](../../../../solidcraft/0.42.0/commands/inspect.accessibility.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/inspect.accessibility.json)
+
+## Input JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` clear ` | ` boolean \| null ` | No |  |
+| ` direction ` | ` AxisDir ` | No | Nonzero direction the tool comes from. Default +Z. |
+
+
+### Referenced types
+
+#### ` AxisDir `
+
+` string \| Point3 `
+
+An axis: X, Y or Z (any case), or a direction \[x, y, z\] that isn't zero.
+
+- ` anyOf 1 ` — ` string `: pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*[XYZxyz][\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
+- ` anyOf 2 ` — ` Point3 `
+
+#### ` Point3 `
+
+` array<number> \| object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "AxisDir": {
+      "anyOf": [
+        {
+          "pattern": "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*[XYZxyz][\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$",
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/Point3"
+        }
+      ],
+      "description": "An axis: X, Y or Z (any case), or a direction [x, y, z] that isn't zero."
+    },
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "clear": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "direction": {
+      "$ref": "#/$defs/AxisDir",
+      "description": "Nonzero direction the tool comes from. Default +Z."
+    }
+  },
+  "title": "AccessibilityParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` analysis ` | ` Analysis \| null ` | Yes |  |
+| ` param_warnings ` | ` array<string> ` | No |  |
+
+
+### Structure: ` analysis `
+
+- ` anyOf 1 ` — ` Analysis `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` Analysis `
+
+` object \| object \| object \| object \| object `
+
+
+
+- ` oneOf 1 ` — ` object `
+    - ` stripes ` — ` number ` (required in this object): format: ` "double" `
+    - ` type ` — ` "zebra" ` (required in this object)
+- ` oneOf 2 ` — ` object `
+    - ` angle ` — ` number ` (required in this object): format: ` "double" `
+    - ` pull ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` Array item ` — ` number `: format: ` "double" `
+    - ` type ` — ` "draft" ` (required in this object)
+- ` oneOf 3 ` — ` object `
+    - ` radius ` — ` number ` (required in this object): format: ` "double" `
+    - ` type ` — ` "curvature" ` (required in this object)
+- ` oneOf 4 ` — ` object `
+    - ` type ` — ` "environment" ` (required in this object)
+- ` oneOf 5 ` — ` object `
+    - ` dir ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` Array item ` — ` number `: format: ` "double" `
+    - ` type ` — ` "access" ` (required in this object)
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "Analysis": {
+      "oneOf": [
+        {
+          "properties": {
+            "stripes": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "const": "zebra",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "stripes"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "angle": {
+              "format": "double",
+              "type": "number"
+            },
+            "pull": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "type": {
+              "const": "draft",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "pull",
+            "angle"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "radius": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "const": "curvature",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "radius"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "environment",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "dir": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "type": {
+              "const": "access",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "dir"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "analysis": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Analysis"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "analysis"
+  ],
+  "title": "AnalysisResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+direction?: [x,y,z] the tool comes from (default Z, from above); clear?: true turns the analysis off
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "accessibility",
+  "id": "inspect.accessibility",
+  "label": "Accessibility Analysis",
+  "panel": "INSPECT",
+  "params": "direction?: [x,y,z] the tool comes from (default Z, from above); clear?: true turns the analysis off",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/inspect.accessibility.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/inspect.accessibility.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/inspect.accessibility.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/inspect.accessibility.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/inspect.accessibility.md) | unchanged | unchanged |
+| 0.42.0 (current) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

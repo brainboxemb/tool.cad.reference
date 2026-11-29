@@ -1,0 +1,281 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "inspect",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "inspect.center_of_mass",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/inspect.center_of_mass.html"
+}
+
+Center of Mass
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/inspect.center_of_mass.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/inspect.center_of_mass.json)
+
+## Input JSON Schema
+
+The centre of mass of bodies, at uniform density, each and all together, where the bodies are placed in the assembly.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bodies ` | ` StringList \| null ` | No | The bodies, by name (default: all). A body whose volume can't be measured is left out. |
+
+
+### Structure: ` bodies `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` StringList `
+
+` string \| array<string> `
+
+A name, or a list of names.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "StringList": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      ],
+      "description": "A name, or a list of names."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The centre of mass of bodies, at uniform density, each and all together, where the bodies\nare placed in the assembly.",
+  "properties": {
+    "bodies": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The bodies, by name (default: all). A body whose volume can't be measured is left out."
+    }
+  },
+  "title": "CenterOfMassParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`inspect.center\_of\_mass\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bodies ` | ` array<BodyCenter> ` | Yes | Each body measured. |
+| ` center ` | ` array<number> ` | Yes | The centre of mass of the bodies together.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` skipped ` | ` array<SkippedBody> ` | Yes | The bodies left out: those that enclose no volume or could not be measured. |
+| ` volume ` | ` number ` | Yes | Their volume together (mm³).; format: ` "double" ` |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` bodies `
+
+- ` Array item ` — ` BodyCenter `
+
+### Structure: ` center `
+
+- ` Array item ` — ` number `: format: ` "double" `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` skipped `
+
+- ` Array item ` — ` SkippedBody `
+
+### Referenced types
+
+#### ` BodyCenter `
+
+` object `
+
+One body's centre of mass.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | Its name, in the assembly. |
+| ` center ` | ` array<number> ` | Yes | Its centre of mass.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` volume ` | ` number ` | Yes | Its volume (mm³).; format: ` "double" ` |
+
+
+#### ` SkippedBody `
+
+` object `
+
+A body the centre of mass leaves out, and why.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes |  |
+| ` reason ` | ` string ` | Yes |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "BodyCenter": {
+      "description": "One body's centre of mass.",
+      "properties": {
+        "body": {
+          "description": "Its name, in the assembly.",
+          "type": "string"
+        },
+        "center": {
+          "description": "Its centre of mass.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "volume": {
+          "description": "Its volume (mm³).",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "body",
+        "center",
+        "volume"
+      ],
+      "type": "object"
+    },
+    "SkippedBody": {
+      "description": "A body the centre of mass leaves out, and why.",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "body",
+        "reason"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `inspect.center_of_mass` returns.",
+  "properties": {
+    "bodies": {
+      "description": "Each body measured.",
+      "items": {
+        "$ref": "#/$defs/BodyCenter"
+      },
+      "type": "array"
+    },
+    "center": {
+      "description": "The centre of mass of the bodies together.",
+      "items": {
+        "format": "double",
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "skipped": {
+      "description": "The bodies left out: those that enclose no volume or could not be measured.",
+      "items": {
+        "$ref": "#/$defs/SkippedBody"
+      },
+      "type": "array"
+    },
+    "volume": {
+      "description": "Their volume together (mm³).",
+      "format": "double",
+      "type": "number"
+    }
+  },
+  "required": [
+    "center",
+    "volume",
+    "bodies",
+    "skipped"
+  ],
+  "title": "CentersOfMass",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+bodies?: [names] (default all): the centre of mass (uniform density) of each and of all together, from the exact mass properties `inspect.measure` takes → center, volume, bodies: [{body, center, volume}], skipped: [{body, reason}] (bodies that enclose no volume or could not be measured)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "center_of_mass",
+  "id": "inspect.center_of_mass",
+  "label": "Center of Mass",
+  "panel": "INSPECT",
+  "params": "bodies?: [names] (default all): the centre of mass (uniform density) of each and of all together, from the exact mass properties `inspect.measure` takes → center, volume, bodies: [{body, center, volume}], skipped: [{body, reason}] (bodies that enclose no volume or could not be measured)",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/inspect.center_of_mass.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/inspect.center_of_mass.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/inspect.center_of_mass.md) | unchanged | output: modified |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/inspect.center_of_mass.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/inspect.center_of_mass.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

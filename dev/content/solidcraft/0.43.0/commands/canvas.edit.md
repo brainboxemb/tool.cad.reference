@@ -1,0 +1,294 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "canvas",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "canvas.edit",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/canvas.edit.html"
+}
+
+Edit Canvas
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/canvas.edit.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/canvas.edit.json)
+
+## Input JSON Schema
+
+Change a canvas or decal: its place, size, angle, opacity, mirroring, visibility or name. Keys left out stay as they are. One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` canvas ` | ` CanvasRef ` | Yes | The canvas, by id or name. |
+| ` angle ` | ` number \| null ` | No | Its new rotation on the plane, in degrees (a number of 1e9 or more is ignored).; default: ` null `; format: ` "double" ` |
+| ` center ` | ` Point2 \| null ` | No | The image's new centre on its plane, in mm. |
+| ` flip ` | ` boolean \| null ` | No | Mirror it left to right, or not.; default: ` null ` |
+| ` locked ` | ` boolean \| null ` | No | Lock it or unlock it. A locked canvas refuses a new centre, width, angle or flip, Calibrate and Delete until it is unlocked; its opacity, visibility and name can still change.; default: ` null ` |
+| ` name ` | ` string \| null ` | No | Its new name; blank text keeps the name.; default: ` null ` |
+| ` opacity ` | ` number \| null ` | No | Its new opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out).; default: ` null `; format: ` "double" ` |
+| ` visible ` | ` boolean \| null ` | No | Show it or hide it.; default: ` null ` |
+| ` width ` | ` CanvasWidth \| null ` | No | Its new width, in mm (above 0, below 1e7); its height follows the image. |
+
+
+### Structure: ` center `
+
+- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` width `
+
+- ` anyOf 1 ` — ` CanvasWidth `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` CanvasRef `
+
+` number \| string `
+
+A canvas's id (a number) or its name.
+
+
+#### ` CanvasWidth `
+
+` number `
+
+A width in mm: more than 0.000001 and below 10 000 000.; exclusiveMinimum: ` 1e-06 `; exclusiveMaximum: ` 10000000.0 `
+
+
+#### ` Point2 `
+
+` array<number> \| object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "CanvasRef": {
+      "description": "A canvas's id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "CanvasWidth": {
+      "description": "A width in mm: more than 0.000001 and below 10 000 000.",
+      "exclusiveMaximum": 10000000.0,
+      "exclusiveMinimum": 1e-06,
+      "type": "number"
+    },
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Change a canvas or decal: its place, size, angle, opacity, mirroring, visibility or name. Keys\nleft out stay as they are. One undo step.",
+  "properties": {
+    "angle": {
+      "default": null,
+      "description": "Its new rotation on the plane, in degrees (a number of 1e9 or more is ignored).",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "canvas": {
+      "$ref": "#/$defs/CanvasRef",
+      "description": "The canvas, by id or name."
+    },
+    "center": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Point2"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The image's new centre on its plane, in mm."
+    },
+    "flip": {
+      "default": null,
+      "description": "Mirror it left to right, or not.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "locked": {
+      "default": null,
+      "description": "Lock it or unlock it. A locked canvas refuses a new centre, width, angle or flip, Calibrate\nand Delete until it is unlocked; its opacity, visibility and name can still change.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "name": {
+      "default": null,
+      "description": "Its new name; blank text keeps the name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "opacity": {
+      "default": null,
+      "description": "Its new opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out).",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "visible": {
+      "default": null,
+      "description": "Show it or hide it.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "width": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CanvasWidth"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Its new width, in mm (above 0, below 1e7); its height follows the image."
+    }
+  },
+  "required": [
+    "canvas"
+  ],
+  "title": "CanvasEditParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`canvas.edit\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` canvas ` | ` integer ` | Yes | The canvas's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `canvas.edit` returns.",
+  "properties": {
+    "canvas": {
+      "description": "The canvas's id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "canvas"
+  ],
+  "title": "CanvasEdited",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+canvas: id or name; center?, width?, angle?: deg, opacity?, flip?, visible?, name?, locked? (a locked canvas refuses center, width, angle, flip, Calibrate and Delete)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "canvas",
+  "id": "canvas.edit",
+  "label": "Edit Canvas",
+  "panel": "INSERT",
+  "params": "canvas: id or name; center?, width?, angle?: deg, opacity?, flip?, visible?, name?, locked? (a locked canvas refuses center, width, angle, flip, Calibrate and Delete)",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/canvas.edit.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/canvas.edit.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/canvas.edit.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/canvas.edit.md) | metadata changed | input: modified |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/canvas.edit.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

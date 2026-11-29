@@ -1,0 +1,238 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "view",
+  "referenceKind": "command",
+  "referenceVersion": "0.50.0",
+  "title": "view.render_browser",
+  "type": "reference",
+  "url": "/solidcraft/0.50.0/commands/view.render_browser.html"
+}
+
+Render Browser
+
+[Registry JSON](../../../../solidcraft/0.50.0/commands/view.render_browser.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/view.render_browser.json)
+
+## Input JSON Schema
+
+- ` anyOf 1 ` — ` RenderBrowser `
+- ` anyOf 2 ` — ` RenderBrowserControls `
+
+### Referenced types
+
+#### ` RenderBrowser `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` open ` | ` boolean ` | Yes | Open the floating Browser card in a narrow Render window. |
+
+
+#### ` RenderBrowserControls `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` by_look ` | ` boolean \| null ` | No |  |
+| ` query ` | ` string \| null ` | No |  |
+| ` search ` | ` boolean \| null ` | No |  |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "RenderBrowser": {
+      "additionalProperties": false,
+      "properties": {
+        "open": {
+          "description": "Open the floating Browser card in a narrow Render window.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "open"
+      ],
+      "type": "object"
+    },
+    "RenderBrowserControls": {
+      "additionalProperties": false,
+      "properties": {
+        "by_look": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "query": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "search": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/RenderBrowser"
+    },
+    {
+      "$ref": "#/$defs/RenderBrowserControls"
+    }
+  ],
+  "title": "RenderBrowserRequest"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+- ` anyOf 1 ` — ` RenderBrowser `
+- ` anyOf 2 ` — ` RenderBrowserControls `
+
+### Referenced types
+
+#### ` RenderBrowser `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` open ` | ` boolean ` | Yes | Open the floating Browser card in a narrow Render window. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` RenderBrowserControls `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` by_look ` | ` boolean \| null ` | No |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` query ` | ` string \| null ` | No |  |
+| ` search ` | ` boolean \| null ` | No |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "RenderBrowser": {
+      "additionalProperties": false,
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "open": {
+          "description": "Open the floating Browser card in a narrow Render window.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "open"
+      ],
+      "type": "object"
+    },
+    "RenderBrowserControls": {
+      "additionalProperties": false,
+      "properties": {
+        "by_look": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "query": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "search": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/RenderBrowser"
+    },
+    {
+      "$ref": "#/$defs/RenderBrowserControls"
+    }
+  ],
+  "title": "RenderBrowserRequest"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+open: bool; or by_look?: bool; search?: bool; query?: string (up to 1024 bytes) → validated transient Browser controls; never edits the design or opens a dialog
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "list",
+  "id": "view.render_browser",
+  "label": "Render Browser",
+  "panel": "",
+  "params": "open: bool; or by_look?: bool; search?: bool; query?: string (up to 1024 bytes) → validated transient Browser controls; never edits the design or opens a dialog",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.50.0 (current) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/view.render_browser.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/view.render_browser.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/view.render_browser.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/view.render_browser.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/view.render_browser.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

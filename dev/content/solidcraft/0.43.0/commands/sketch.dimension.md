@@ -1,0 +1,491 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "sketch.dimension",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/sketch.dimension.html"
+}
+
+Sketch Dimension
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.dimension.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.dimension.json)
+
+## Input JSON Schema
+
+Dimension one or two sketch entities: a length, distance, radius, diameter, angle or ellipse half-axis, driving the sketch (it adds a parameter) or only measuring (\`driven: true\`). The kind follows from the entities, \`type\` and where \`text\_at\` is. One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` entities ` | ` DimensionEntities ` | Yes | The entities to dimension, one or two. |
+| ` driven ` | ` boolean ` | No | True to place a driven (reference) dimension: it measures, has no parameter and does not constrain. Default: false. |
+| ` half_axes ` | ` boolean ` | No | For an ellipse with type auto: true gives the half-axis \`text\_at\` picks, false the minor radius wherever \`text\_at\` is. Default: true. |
+| ` if_redundant ` | ` string ` | No | \`driven\` (any case): when the sketch already determines the dimension, place it as a driven (reference) dimension instead of refusing it; the reply then has \`redundant\` and \`determined\_by\`. Any other text refuses it. Read only when the dimension turns out to be determined, and not for a driven dimension. |
+| ` orientation ` | ` string ` | No | With type auto or distance: \`horizontal\` or \`vertical\` measures along that axis, as type does. Any other text is ignored. |
+| ` previous_axis ` | ` string ` | No | For an ellipse with type auto: \`major\` or \`minor\`, the half-axis an earlier placement chose, kept while \`text\_at\` is near the boundary between them (any case; other text is ignored). |
+| ` scale_about_origin ` | ` boolean ` | No | Scale about the sketch origin even when the drawing is free. Default: false. Not read for a driven dimension. |
+| ` scale_sketch ` | ` boolean ` | No | When this is the sketch's first length dimension and nothing in the sketch fixes a size (no other driving length dimension, nothing fixed or projected), scale the whole sketch to the value instead of distorting it (the reply's \`scaled\` is the factor). A free drawing uses its own centre. A drawing tied to the origin scales about the origin. Default: false. Not read for a driven dimension. |
+| ` sketch ` | ` SketchTarget ` | No | The sketch (default: the one being edited). |
+| ` text_at ` | ` Point2 ` | No | Where the dimension's text goes, in sketch coordinates \[x, y\] (mm): with type auto it also chooses what is measured (horizontal or vertical distance, an angle's sector, an ellipse's half-axis). |
+| ` type ` | ` string ` | No | What to measure, in any case: auto (the default: from the entities and where \`text\_at\` is), distance, horizontal (or distance\_x), vertical (or distance\_y), length, radius, diameter, major or minor (an ellipse's half-axis), angle, sweep (an arc's angle), arc\_length (arclength), overall\_length (a slot's overall length), offset. Other text is no known type: the entities' default measure (a length or a radius), with no choice by \`text\_at\`. |
+| ` value ` | ` LengthExpr ` | No | The dimension's value: a number (in the design's units, or degrees for an angle) or an expression such as \`"width / 2"\` or \`"50 mm"\`; or \`name = expression\` (also \`#name = expression\`), which adds the user parameter \`name\` and dimensions with it (refused when the name is taken or reserved; the reply's \`defined\` names it). Default: what the geometry measures now. Not read for a driven dimension, which has no value (a definition is refused there). |
+
+
+### Referenced types
+
+#### ` DimensionEntities `
+
+` string \| array<string \| object \| object> `
+
+One or two entities: a curve or point id (\`l1\`, \`p3\`, \`l1.start\`, \`c1.center\`), \`x\` or \`y\` (a sketch axis), \`mid:\<line id\>\` (a line's midpoint), or a model edge \`\{edge: \[x, y, z\], body?\}\` or vertex \`\{vertex: \[x, y, z\], body?\}\`, projected into the sketch first and measured there. One id may be given as text instead of a list.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string \| object \| object> `: minItems: ` 1 `; maxItems: ` 2 `
+    - ` Array item ` — ` string \| object \| object `
+        - ` anyOf 1 ` — ` string `
+        - ` anyOf 2 ` — ` object `
+            - ` body ` — ` string `: The body's name. Default: any body. Text only; anything else is read as left out.
+            - ` edge ` — ` Point3 ` (required in this object)
+        - ` anyOf 3 ` — ` object `
+            - ` body ` — ` string `: The body's name. Default: any body. Text only; anything else is read as left out.
+            - ` vertex ` — ` Point3 ` (required in this object)
+
+#### ` LengthExpr `
+
+` number \| string `
+
+A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` Point2 `
+
+` array<number> \| object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` Point3 `
+
+` array<number> \| object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "DimensionEntities": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "properties": {
+                  "body": {
+                    "description": "The body's name. Default: any body. Text only; anything else is read as left out.",
+                    "type": "string"
+                  },
+                  "edge": {
+                    "$ref": "#/$defs/Point3"
+                  }
+                },
+                "required": [
+                  "edge"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "body": {
+                    "description": "The body's name. Default: any body. Text only; anything else is read as left out.",
+                    "type": "string"
+                  },
+                  "vertex": {
+                    "$ref": "#/$defs/Point3"
+                  }
+                },
+                "required": [
+                  "vertex"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "type": "array"
+        }
+      ],
+      "description": "One or two entities: a curve or point id (`l1`, `p3`, `l1.start`, `c1.center`), `x` or `y` (a sketch axis), `mid:<line id>` (a line's midpoint), or a model edge `{edge: [x, y, z], body?}` or vertex `{vertex: [x, y, z], body?}`, projected into the sketch first and measured there. One id may be given as text instead of a list."
+    },
+    "LengthExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+    },
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    },
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Dimension one or two sketch entities: a length, distance, radius, diameter, angle or ellipse\nhalf-axis, driving the sketch (it adds a parameter) or only measuring (`driven: true`). The\nkind follows from the entities, `type` and where `text_at` is. One undo step.",
+  "properties": {
+    "driven": {
+      "description": "True to place a driven (reference) dimension: it measures, has no parameter and does not\nconstrain. Default: false.",
+      "type": "boolean"
+    },
+    "entities": {
+      "$ref": "#/$defs/DimensionEntities",
+      "description": "The entities to dimension, one or two."
+    },
+    "half_axes": {
+      "description": "For an ellipse with type auto: true gives the half-axis `text_at` picks, false the minor\nradius wherever `text_at` is. Default: true.",
+      "type": "boolean"
+    },
+    "if_redundant": {
+      "description": "`driven` (any case): when the sketch already determines the dimension, place it as a\ndriven (reference) dimension instead of refusing it; the reply then has `redundant` and\n`determined_by`. Any other text refuses it. Read only when the dimension turns out to be\ndetermined, and not for a driven dimension.",
+      "type": "string"
+    },
+    "orientation": {
+      "description": "With type auto or distance: `horizontal` or `vertical` measures along that axis, as\ntype does. Any other text is ignored.",
+      "type": "string"
+    },
+    "previous_axis": {
+      "description": "For an ellipse with type auto: `major` or `minor`, the half-axis an earlier placement\nchose, kept while `text_at` is near the boundary between them (any case; other text is\nignored).",
+      "type": "string"
+    },
+    "scale_about_origin": {
+      "description": "Scale about the sketch origin even when the drawing is free. Default: false. Not read\nfor a driven dimension.",
+      "type": "boolean"
+    },
+    "scale_sketch": {
+      "description": "When this is the sketch's first length dimension and nothing in the sketch fixes a size\n(no other driving length dimension, nothing fixed or projected), scale the whole sketch\nto the value instead of distorting it (the reply's `scaled` is the factor). A free\ndrawing uses its own centre. A drawing tied to the origin scales about the origin.\nDefault: false. Not read for a driven dimension.",
+      "type": "boolean"
+    },
+    "sketch": {
+      "$ref": "#/$defs/SketchTarget",
+      "description": "The sketch (default: the one being edited)."
+    },
+    "text_at": {
+      "$ref": "#/$defs/Point2",
+      "description": "Where the dimension's text goes, in sketch coordinates [x, y] (mm): with type auto it also\nchooses what is measured (horizontal or vertical distance, an angle's sector, an ellipse's\nhalf-axis)."
+    },
+    "type": {
+      "description": "What to measure, in any case: auto (the default: from the entities and where `text_at`\nis), distance, horizontal (or distance_x), vertical (or distance_y), length, radius,\ndiameter, major or minor (an ellipse's half-axis), angle, sweep (an arc's angle),\narc_length (arclength), overall_length (a slot's overall length), offset. Other text is no\nknown type: the entities' default measure (a length or a radius), with no choice by\n`text_at`.",
+      "type": "string"
+    },
+    "value": {
+      "$ref": "#/$defs/LengthExpr",
+      "description": "The dimension's value: a number (in the design's units, or degrees for an angle) or an\nexpression such as `\"width / 2\"` or `\"50 mm\"`; or `name = expression` (also `#name =\nexpression`), which adds the user parameter `name` and dimensions with it (refused when the\nname is taken or reserved; the reply's `defined` names it). Default: what the geometry\nmeasures now. Not read for a driven dimension, which has no value (a definition is refused\nthere)."
+    }
+  },
+  "required": [
+    "entities"
+  ],
+  "title": "SketchDimensionParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.dimension\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` measured ` | ` number ` | Yes | What the dimension measures on the solved sketch, in \`unit\`.; format: ` "double" ` |
+| ` param ` | ` string \| null ` | Yes | The parameter that holds the dimension's value (\`d1\`, or the name a \`name = expression\` value defined); null for a driven dimension, which has none. |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` type ` | ` string ` | Yes | What the dimension is: \`LinearDimension\`, \`RadialDimension\`, \`DiameterDimension\`, \`AngularDimension\`, \`ArcLengthDimension\` or \`LinearDiameterDimension\`. |
+| ` unit ` | ` string ` | Yes | \`mm\` for a length or \`deg\` for an angle. |
+| ` axis ` | ` string \| null ` | No | For an ellipse: the half-axis the dimension measures, \`major\` or \`minor\`. |
+| ` created ` | ` not specified ` | No | What the command added to its sketch, \`\{points, curves, constraints, dimensions\}\` (lists of ids): the session adds it to the reply of a sketch command, so the handler leaves it out. |
+| ` defined ` | ` string \| null ` | No | The user parameter a \`name = expression\` value added. |
+| ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |
+| ` driven ` | ` boolean \| null ` | No | \`true\` for a driven (reference) dimension, as asked or placed instead of a redundant one. Absent for a driving one. |
+| ` expression ` | ` string \| null ` | No | The parameter's expression, as the design stores it, in the design's units (a driving dimension only). |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` redundant ` | ` boolean \| null ` | No | \`true\` when the sketch already determined the dimension and \`if\_redundant\` was \`driven\`: it was placed as a driven dimension. |
+| ` scaled ` | ` number \| null ` | No | The factor the whole sketch was scaled by (\`scale\_sketch\`), when it was.; format: ` "double" ` |
+
+
+### Structure: ` determined_by `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.dimension` returns.",
+  "properties": {
+    "axis": {
+      "description": "For an ellipse: the half-axis the dimension measures, `major` or `minor`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created": {
+      "description": "What the command added to its sketch, `{points, curves, constraints, dimensions}` (lists\nof ids): the session adds it to the reply of a sketch command, so the handler leaves it out."
+    },
+    "defined": {
+      "description": "The user parameter a `name = expression` value added.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "determined_by": {
+      "description": "With `redundant`: the constraints that determine it, as \"id (Name)\".",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "driven": {
+      "description": "`true` for a driven (reference) dimension, as asked or placed instead of a redundant one.\nAbsent for a driving one.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "expression": {
+      "description": "The parameter's expression, as the design stores it, in the design's units (a driving\ndimension only).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "measured": {
+      "description": "What the dimension measures on the solved sketch, in `unit`.",
+      "format": "double",
+      "type": "number"
+    },
+    "param": {
+      "description": "The parameter that holds the dimension's value (`d1`, or the name a `name = expression`\nvalue defined); null for a driven dimension, which has none.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "redundant": {
+      "description": "`true` when the sketch already determined the dimension and `if_redundant` was `driven`:\nit was placed as a driven dimension.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "scaled": {
+      "description": "The factor the whole sketch was scaled by (`scale_sketch`), when it was.",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    },
+    "type": {
+      "description": "What the dimension is: `LinearDimension`, `RadialDimension`, `DiameterDimension`,\n`AngularDimension`, `ArcLengthDimension` or `LinearDiameterDimension`.",
+      "type": "string"
+    },
+    "unit": {
+      "description": "`mm` for a length or `deg` for an angle.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "param",
+    "type",
+    "measured",
+    "unit",
+    "sketch"
+  ],
+  "title": "DimensionResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+entities: [refs] (a line midpoint is "mid:line_id"; a model edge or vertex, {edge: [x,y,z], body?} or {vertex: [x,y,z], body?}, is projected into the sketch first and measured there: a point against the projected edge measures the distance to it), type?: auto|distance|horizontal|distance_x|vertical|distance_y|length|radius|diameter|major|minor|angle, value?: number or expression (default: current; a bare number is in the design's units, e.g. 2 means 2 in in an inch design; give a unit such as "50 mm" to override), or `name = expression` (e.g. "width = 40"; also `#name = expression`), which adds the user parameter `name` with that expression and dimensions with `name` (refused when the name is taken or reserved; the reply's `defined` names it); text_at?: [x, y]. Two points or a line off the axes: with auto, text_at across from them (between the perpendiculars through them, or a tenth of their distance past) is the distance between them; pulled further past an end, up or down from it horizontal, sideways vertical. Two midpoints: placing text above or below their bounding box measures horizontally, beside it vertically, anywhere else (inside it or past its corners) the distance between them. Two lines: the angle between them (acute, or 180° − it when the value is nearer that) unless text_at picks a sector. A line and a circle or arc: the distance from the line to its edge (the gap, or how far the edge reaches past a line that cuts it; 0 is tangent); dimension the centre point for the distance to the centre. A point and a circle or arc: the distance from the point to its edge (or how far within it a point inside lies). Two circles or arcs: the gap between their edges (or how far they overlap when they cross, or the narrowest gap between them when one lies inside the other), or the centre-to-centre distance when they are the two caps of a slot. An ellipse: a half-axis, the distance from the centre to an axis end (major or minor; with auto, text_at pulled across the major axis gives the major half-axis, pulled out past an end of it the minor one, the minor without text_at; previous_axis?: major|minor, the half-axis an earlier placement chose, kept while text_at is near the boundary between them; the reply's axis names the one chosen; with auto, when a driving dimension already holds one half-axis (or its whole axis), the other one, wherever text_at is; without its major axis line the major half-axis goes to the ellipse's own major end, without its minor axis line the minor half-axis is the minor radius); any other type, radius among them, the minor radius; an ellipse's axis line with auto: its length, the whole axis, wherever text_at is; half_axes?: bool (default true; false: with auto, the minor radius wherever text_at is, as before half-axes, which the Dimension tool sends with Draw ellipses with their axes off). An arc and one of its end points: the arc's length (type arc_length does it from the arc alone). A dimension the sketch already determines is refused (naming what determines it); if_redundant?: "driven" places it as a driven (reference) dimension instead. scale_sketch?: bool (the dimension tool sends the Sketch preference, on by default): when this is the sketch's first length dimension and nothing in the sketch fixes a size (no other driving length dimension, nothing fixed or projected), the whole sketch scales to the value instead of distorting: about the origin when the drawing is tied to it (joined to the origin, or constrained to a sketch axis), otherwise about the middle of the drawing, so it stays where it was drawn (#11043); scale_about_origin?: bool (default false; the dimension tool sends the Sketch preference) scales about the origin always, as before #11043. Returns measured in unit (mm or deg), and scaled: the factor when the sketch was scaled
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "dimension",
+  "id": "sketch.dimension",
+  "label": "Sketch Dimension",
+  "panel": "CREATE",
+  "params": "entities: [refs] (a line midpoint is \"mid:line_id\"; a model edge or vertex, {edge: [x,y,z], body?} or {vertex: [x,y,z], body?}, is projected into the sketch first and measured there: a point against the projected edge measures the distance to it), type?: auto|distance|horizontal|distance_x|vertical|distance_y|length|radius|diameter|major|minor|angle, value?: number or expression (default: current; a bare number is in the design's units, e.g. 2 means 2 in in an inch design; give a unit such as \"50 mm\" to override), or `name = expression` (e.g. \"width = 40\"; also `#name = expression`), which adds the user parameter `name` with that expression and dimensions with `name` (refused when the name is taken or reserved; the reply's `defined` names it); text_at?: [x, y]. Two points or a line off the axes: with auto, text_at across from them (between the perpendiculars through them, or a tenth of their distance past) is the distance between them; pulled further past an end, up or down from it horizontal, sideways vertical. Two midpoints: placing text above or below their bounding box measures horizontally, beside it vertically, anywhere else (inside it or past its corners) the distance between them. Two lines: the angle between them (acute, or 180° − it when the value is nearer that) unless text_at picks a sector. A line and a circle or arc: the distance from the line to its edge (the gap, or how far the edge reaches past a line that cuts it; 0 is tangent); dimension the centre point for the distance to the centre. A point and a circle or arc: the distance from the point to its edge (or how far within it a point inside lies). Two circles or arcs: the gap between their edges (or how far they overlap when they cross, or the narrowest gap between them when one lies inside the other), or the centre-to-centre distance when they are the two caps of a slot. An ellipse: a half-axis, the distance from the centre to an axis end (major or minor; with auto, text_at pulled across the major axis gives the major half-axis, pulled out past an end of it the minor one, the minor without text_at; previous_axis?: major|minor, the half-axis an earlier placement chose, kept while text_at is near the boundary between them; the reply's axis names the one chosen; with auto, when a driving dimension already holds one half-axis (or its whole axis), the other one, wherever text_at is; without its major axis line the major half-axis goes to the ellipse's own major end, without its minor axis line the minor half-axis is the minor radius); any other type, radius among them, the minor radius; an ellipse's axis line with auto: its length, the whole axis, wherever text_at is; half_axes?: bool (default true; false: with auto, the minor radius wherever text_at is, as before half-axes, which the Dimension tool sends with Draw ellipses with their axes off). An arc and one of its end points: the arc's length (type arc_length does it from the arc alone). A dimension the sketch already determines is refused (naming what determines it); if_redundant?: \"driven\" places it as a driven (reference) dimension instead. scale_sketch?: bool (the dimension tool sends the Sketch preference, on by default): when this is the sketch's first length dimension and nothing in the sketch fixes a size (no other driving length dimension, nothing fixed or projected), the whole sketch scales to the value instead of distorting: about the origin when the drawing is tied to it (joined to the origin, or constrained to a sketch axis), otherwise about the middle of the drawing, so it stays where it was drawn (#11043); scale_about_origin?: bool (default false; the dimension tool sends the Sketch preference) scales about the origin always, as before #11043. Returns measured in unit (mm or deg), and scaled: the factor when the sketch was scaled",
+  "shortcut": "D",
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.dimension.md) | metadata changed | input: modified |
+| [0.49.0](../../0.49.0/commands/sketch.dimension.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.dimension.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.dimension.md) | metadata changed | output: modified |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.dimension.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

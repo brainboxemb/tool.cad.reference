@@ -1,0 +1,167 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "note",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "note.list",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/note.list.html"
+}
+
+List Notes
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/note.list.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/note.list.json)
+
+## Input JSON Schema
+
+List the design's notes (takes nothing).
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "List the design's notes (takes nothing).",
+  "title": "NoteListParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+The result of \`note.list\`.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` notes ` | ` array<NoteItem> ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Structure: ` notes `
+
+- ` Array item ` — ` NoteItem `
+
+### Referenced types
+
+#### ` NoteItem `
+
+` object `
+
+One note as \`note.list\` returns it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` anchor ` | ` array<number> ` | Yes | The anchor point \`\[x, y, z\]\` (mm).; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` hidden ` | ` boolean ` | Yes |  |
+| ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| ` text ` | ` string ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "NoteItem": {
+      "description": "One note as `note.list` returns it.",
+      "properties": {
+        "anchor": {
+          "description": "The anchor point `[x, y, z]` (mm).",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "id": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "anchor",
+        "text",
+        "hidden"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The result of `note.list`.",
+  "properties": {
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "notes": {
+      "items": {
+        "$ref": "#/$defs/NoteItem"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "notes"
+  ],
+  "title": "NotesList",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+→ notes: [{id, anchor: [x,y,z], text, hidden}] in creation order
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "list",
+  "id": "note.list",
+  "label": "List Notes",
+  "panel": "",
+  "params": "→ notes: [{id, anchor: [x,y,z], text, hidden}] in creation order",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/note.list.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/note.list.md) | unchanged | unchanged |
+| 0.48.1 (current) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/note.list.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/note.list.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/note.list.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

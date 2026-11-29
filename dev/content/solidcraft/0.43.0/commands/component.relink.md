@@ -1,0 +1,323 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "component",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "component.relink",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/component.relink.html"
+}
+
+Relink Source
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/component.relink.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/component.relink.json)
+
+## Input JSON Schema
+
+Replace the source of a linked component with another saved design, for all its occurrences, keeping their identities and placements, or with \`occurrence\` for that one only. The design is read and checked before anything changes; one undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` component ` | ` ComponentRef ` | Yes | The linked component, by id or name. |
+| ` path ` | ` string ` | Yes | The saved design to link instead, \`.sc\` or \`.json\`.; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` configuration ` | ` RowRef \| null ` | No | Source configuration row, by name or stable id. Omitted preserves the selection for the same source file; a different file follows its saved state. Null clears the selection. |
+| ` occurrence ` | ` integer ` | No | One of its placements, by id. When the component has other placements, only this one comes to show the design, as a placement of the component already linked to it or of a new one under the same parent, keeping its position, grounding and joints.; minimum: ` 0 `; format: ` "uint64" ` |
+
+
+### Structure: ` configuration `
+
+- ` anyOf 1 ` — ` RowRef `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` ComponentRef `
+
+` number \| string `
+
+A component's id (a number) or its name.
+
+
+#### ` RowRef `
+
+` string \| integer `
+
+A configuration row: its name, or its id as \`config.table\` lists it.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` integer `: minimum: ` 0 `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "ComponentRef": {
+      "description": "A component's id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "RowRef": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "minimum": 0,
+          "type": "integer"
+        }
+      ],
+      "description": "A configuration row: its name, or its id as `config.table` lists it."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Replace the source of a linked component with another saved design, for all its occurrences,\nkeeping their identities and placements, or with `occurrence` for that one only. The design is\nread and checked before anything changes; one undo step.",
+  "properties": {
+    "component": {
+      "$ref": "#/$defs/ComponentRef",
+      "description": "The linked component, by id or name."
+    },
+    "configuration": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RowRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Source configuration row, by name or stable id. Omitted preserves the selection for\nthe same source file; a different file follows its saved state. Null clears the selection."
+    },
+    "occurrence": {
+      "description": "One of its placements, by id. When the component has other placements, only this one\ncomes to show the design, as a placement of the component already linked to it or of a\nnew one under the same parent, keeping its position, grounding and joints.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "path": {
+      "description": "The saved design to link instead, `.sc` or `.json`.",
+      "maxLength": 4095,
+      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+      "type": "string"
+    }
+  },
+  "required": [
+    "component",
+    "path"
+  ],
+  "title": "RelinkParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`component.relink\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The component, by id: with \`occurrence\`, the one that placement shows now.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` feature ` | ` integer ` | Yes | The Import feature that holds the linked bodies, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` geometry_changed ` | ` boolean ` | Yes | Whether the linked bodies are not the ones the link had. |
+| ` joint_conflicts ` | ` array<JointDiagnostic> ` | Yes | Joints that conflict with others. |
+| ` joint_errors ` | ` array<JointDiagnostic> ` | Yes | Joints that no longer solve. |
+| ` path ` | ` string ` | Yes | The new file, as the link stores it. |
+| ` previous_path ` | ` string ` | Yes | The file the link had. |
+| ` warnings ` | ` array<string> ` | Yes | What the new design gave that did not come in, and joints to check. |
+| ` occurrence ` | ` integer \| null ` | No | With \`occurrence\`: the placement, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` previous_component ` | ` integer \| null ` | No | With \`occurrence\`: the component the placement showed before, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+
+
+### Structure: ` joint_conflicts `
+
+- ` Array item ` — ` JointDiagnostic `
+
+### Structure: ` joint_errors `
+
+- ` Array item ` — ` JointDiagnostic `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` JointDiagnostic `
+
+` object `
+
+A joint the solver reports after a relink.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |
+| ` why ` | ` string ` | Yes |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "JointDiagnostic": {
+      "description": "A joint the solver reports after a relink.",
+      "properties": {
+        "joint": {
+          "description": "The joint, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "joint",
+        "name",
+        "why"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `component.relink` returns.",
+  "properties": {
+    "component": {
+      "description": "The component, by id: with `occurrence`, the one that placement shows now.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "feature": {
+      "description": "The Import feature that holds the linked bodies, by id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "geometry_changed": {
+      "description": "Whether the linked bodies are not the ones the link had.",
+      "type": "boolean"
+    },
+    "joint_conflicts": {
+      "description": "Joints that conflict with others.",
+      "items": {
+        "$ref": "#/$defs/JointDiagnostic"
+      },
+      "type": "array"
+    },
+    "joint_errors": {
+      "description": "Joints that no longer solve.",
+      "items": {
+        "$ref": "#/$defs/JointDiagnostic"
+      },
+      "type": "array"
+    },
+    "occurrence": {
+      "description": "With `occurrence`: the placement, by id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "path": {
+      "description": "The new file, as the link stores it.",
+      "type": "string"
+    },
+    "previous_component": {
+      "description": "With `occurrence`: the component the placement showed before, by id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "previous_path": {
+      "description": "The file the link had.",
+      "type": "string"
+    },
+    "warnings": {
+      "description": "What the new design gave that did not come in, and joints to check.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "component",
+    "feature",
+    "path",
+    "previous_path",
+    "geometry_changed",
+    "warnings",
+    "joint_errors",
+    "joint_conflicts"
+  ],
+  "title": "RelinkResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+component: id or name of a linked component; path: a saved design (.sc or .json); configuration?: row name or id, null to follow the saved source state (omitted: keep the selection for the same file, otherwise follow the new file) — replaces the source and linked bodies for all its occurrences, preserving identities and placements; occurrence?: one of its placements — when it has others, only that placement comes to show the design, as a placement of the component already linked to it or of a new one under the same parent, keeping its position and joints (component is then the one it shows, previous_component the one it showed); returns path, previous_path, warnings, joint_errors and joint_conflicts
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "update",
+  "id": "component.relink",
+  "label": "Relink Source",
+  "panel": "",
+  "params": "component: id or name of a linked component; path: a saved design (.sc or .json); configuration?: row name or id, null to follow the saved source state (omitted: keep the selection for the same file, otherwise follow the new file) — replaces the source and linked bodies for all its occurrences, preserving identities and placements; occurrence?: one of its placements — when it has others, only that placement comes to show the design, as a placement of the component already linked to it or of a new one under the same parent, keeping its position and joints (component is then the one it shows, previous_component the one it showed); returns path, previous_path, warnings, joint_errors and joint_conflicts",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/component.relink.md) | metadata changed | input: modified |
+| [0.49.0](../../0.49.0/commands/component.relink.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/component.relink.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/component.relink.md) | unchanged | unchanged |
+| 0.43.0 (current) | metadata changed | input: modified |
+| [0.42.0](../../0.42.0/commands/component.relink.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

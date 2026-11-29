@@ -1,0 +1,263 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.42.0",
+  "title": "sketch.construction",
+  "type": "reference",
+  "url": "/solidcraft/0.42.0/commands/sketch.construction.html"
+}
+
+Normal/Construction
+
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.construction.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.construction.json)
+
+## Input JSON Schema
+
+Switch curves between normal and construction. The selection switches together (a slot or polygon as a whole): to construction unless all of it already is. Projected curves may switch too. A centerline that becomes construction stops being a centerline, and a normal line is a finite one. One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` curves ` | ` SketchEntityIds ` | Yes | The curves, by id. |
+| ` sketch ` | ` SketchTarget \| null ` | No | The sketch. Default: the one being edited. |
+| ` value ` | ` boolean \| null ` | No | True makes them construction, false makes them normal. Default: construction unless all of them already are. |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` SketchEntityIds `
+
+` array<string> \| string `
+
+Ids, as a list of text (at least one, at most 10000) or a single id.
+
+- ` anyOf 1 ` — ` array<string> `: minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+- ` anyOf 2 ` — ` string `
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "SketchEntityIds": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Ids, as a list of text (at least one, at most 10000) or a single id."
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Switch curves between normal and construction. The selection switches together (a slot or\npolygon as a whole): to construction unless all of it already is. Projected curves may\nswitch too. A centerline that becomes construction stops being a centerline, and a normal\nline is a finite one. One undo step.",
+  "properties": {
+    "curves": {
+      "$ref": "#/$defs/SketchEntityIds",
+      "description": "The curves, by id."
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch. Default: the one being edited."
+    },
+    "value": {
+      "description": "True makes them construction, false makes them normal. Default: construction unless all of\nthem already are.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "curves"
+  ],
+  "title": "ConstructionParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.construction\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` changed ` | ` integer ` | Yes | How many curves changed.; minimum: ` 0 `; format: ` "uint" ` |
+| ` construction ` | ` boolean ` | Yes | Whether they are construction now. |
+| ` sketch ` | ` SketchSolve \| null ` | Yes | The sketch's solve; null when it was not solved again. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchSolve `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` SketchSolve `
+
+` object `
+
+The sketch's solve after an edit.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left.; minimum: ` 0 `; format: ` "uint" ` |
+| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "SketchSolve": {
+      "description": "The sketch's solve after an edit.",
+      "properties": {
+        "dof": {
+          "description": "The degrees of freedom left.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "solved": {
+          "description": "Whether the constraints solved, keeping the sketch's orientation.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "solved",
+        "dof"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.construction` returns.",
+  "properties": {
+    "changed": {
+      "description": "How many curves changed.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "construction": {
+      "description": "Whether they are construction now.",
+      "type": "boolean"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchSolve"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch's solve; null when it was not solved again."
+    }
+  },
+  "required": [
+    "changed",
+    "construction",
+    "sketch"
+  ],
+  "title": "ConstructionResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+curves: [ids], value?: bool (default: construction unless all of them already are)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "construction",
+  "id": "sketch.construction",
+  "label": "Normal/Construction",
+  "panel": "CREATE",
+  "params": "curves: [ids], value?: bool (default: construction unless all of them already are)",
+  "shortcut": "X",
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.construction.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.construction.md) | unchanged | input: modified |
+| [0.48.1](../../0.48.1/commands/sketch.construction.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.construction.md) | unchanged | output: modified |
+| [0.43.0](../../0.43.0/commands/sketch.construction.md) | unchanged | unchanged |
+| 0.42.0 (current) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

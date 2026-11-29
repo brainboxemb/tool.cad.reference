@@ -1,0 +1,429 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "sketch.move",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/sketch.move.html"
+}
+
+Move/Copy Sketch Entities
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.move.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.move.json)
+
+## Input JSON Schema
+
+Move, turn or copy sketch curves and points: turned by \`angle\` about \`center\`, then moved by \`translate\`. A rotation turns the constraints tied to the sketch axes when all their geometry moves (horizontal and vertical relations and dimensions swap at odd quarter turns and stay at half turns, line angles turn with the line) and removes the horizontal and vertical ones that cannot hold at other angles. Picking a text outline or linked point moves its whole text source once, and copies of text stay editable. One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` entities ` | ` StringList ` | Yes | The curves and points to move or copy, by id (one id is taken as a list of one). With \`copy\`, also drawn 3D curves, which keep their exact arcs and height above the plane. |
+| ` angle ` | ` number ` | No | The turn, in degrees (a number). Default: 0.; exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` center ` | ` SketchPointOrId ` | No | What the turn is about: a point \[x, y\] in mm or a point's id. Default: the sketch origin. |
+| ` copy ` | ` boolean \| null ` | No | Make copies and leave the originals where they are. Default: false.; default: ` null ` |
+| ` rotate_constraints ` | ` boolean \| null ` | No | Turn the constraints tied to the sketch axes with the geometry; false keeps constraints unchanged. Default: true. Not used with \`copy\`.; default: ` null ` |
+| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` translate ` | ` Point2 ` | No | The move, \`\[dx, dy\]\` in mm. Default: none. |
+| ` z ` | ` number \| null ` | No | How far along the sketch's normal, in mm, within 1 km: in a 3D sketch the moved lines and fit-point splines (or their copies) become drawn 3D curves that far off the plane. Default: 0.; default: ` null `; format: ` "double" ` |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` Point2 `
+
+` array<number> \| object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` SketchPointOrId `
+
+` Point2 \| string `
+
+A point of the sketch: \[x, y\] or \{"x", "y"\} in mm, or the id of an existing point.
+
+- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 2 ` — ` string `
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+#### ` StringList `
+
+` string \| array<string> `
+
+A name, or a list of names.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    },
+    "SketchPointOrId": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Point2"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "A point of the sketch: [x, y] or {\"x\", \"y\"} in mm, or the id of an existing point."
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    },
+    "StringList": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      ],
+      "description": "A name, or a list of names."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Move, turn or copy sketch curves and points: turned by `angle` about `center`, then moved by\n`translate`. A rotation turns the constraints tied to the sketch axes when all their geometry\nmoves (horizontal and vertical relations and dimensions swap at odd quarter turns and stay\nat half turns, line angles turn with the line) and removes the horizontal and vertical ones\nthat cannot hold at other angles. Picking a text outline or linked point moves its whole text\nsource once, and copies of text stay editable. One undo step.",
+  "properties": {
+    "angle": {
+      "description": "The turn, in degrees (a number). Default: 0.",
+      "exclusiveMaximum": 1000000000.0,
+      "exclusiveMinimum": -1000000000.0,
+      "type": "number"
+    },
+    "center": {
+      "$ref": "#/$defs/SketchPointOrId",
+      "description": "What the turn is about: a point [x, y] in mm or a point's id. Default: the sketch origin."
+    },
+    "copy": {
+      "default": null,
+      "description": "Make copies and leave the originals where they are. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "entities": {
+      "$ref": "#/$defs/StringList",
+      "description": "The curves and points to move or copy, by id (one id is taken as a list of one). With\n`copy`, also drawn 3D curves, which keep their exact arcs and height above the plane."
+    },
+    "rotate_constraints": {
+      "default": null,
+      "description": "Turn the constraints tied to the sketch axes with the geometry; false keeps constraints\nunchanged. Default: true. Not used with `copy`.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch (default: the one being edited)."
+    },
+    "translate": {
+      "$ref": "#/$defs/Point2",
+      "description": "The move, `[dx, dy]` in mm. Default: none."
+    },
+    "z": {
+      "default": null,
+      "description": "How far along the sketch's normal, in mm, within 1 km: in a 3D sketch the moved lines\nand fit-point splines (or their copies) become drawn 3D curves that far off the plane.\nDefault: 0.",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "entities"
+  ],
+  "title": "MoveParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.move\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` curves ` | ` array<string> ` | Yes | The curves moved, or with \`copy\` the copies made, by id. |
+| ` released ` | ` array<any> ` | Yes | The constraints tying the moved geometry to what stays that the move let go, as \`\{id, kind\}\`. |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` added ` | ` array<any> ` | No | The parallel and perpendicular relations a rotation put in place of the horizontal and vertical ones it could not keep, as \`\{id, kind\}\`. |
+| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` added `
+
+- ` Array item ` — ` any `
+
+### Structure: ` created `
+
+- ` anyOf 1 ` — ` Created `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` curves `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` released `
+
+- ` Array item ` — ` any `
+
+### Referenced types
+
+#### ` Created `
+
+` object `
+
+What a command added to its sketch: the ids that the sketch has now and did not before.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array<string> ` | Yes | Curve ids. |
+| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
+| ` points ` | ` array<string> ` | Yes | Point ids. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "Created": {
+      "description": "What a command added to its sketch: the ids that the sketch has now and did not before.",
+      "properties": {
+        "constraints": {
+          "description": "Constraint ids, dimensions not among them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "curves": {
+          "description": "Curve ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dimensions": {
+          "description": "Dimension ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "points": {
+          "description": "Point ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "wires": {
+          "description": "The ids of 3D curves, when the command made any.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "points",
+        "curves",
+        "constraints",
+        "dimensions"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.move` returns.",
+  "properties": {
+    "added": {
+      "description": "The parallel and perpendicular relations a rotation put in place of the horizontal and\nvertical ones it could not keep, as `{id, kind}`.",
+      "items": true,
+      "type": "array"
+    },
+    "created": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Created"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Everything the call added to the sketch: `{points, curves, constraints, dimensions}`."
+    },
+    "curves": {
+      "description": "The curves moved, or with `copy` the copies made, by id.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "released": {
+      "description": "The constraints tying the moved geometry to what stays that the move let go, as\n`{id, kind}`.",
+      "items": true,
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "curves",
+    "released",
+    "sketch"
+  ],
+  "title": "MoveResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+entities: [ids], translate?: [dx,dy], angle?: deg, center?: [x,y], copy?: bool, z?: mm along the sketch's normal (3D sketches: the moved lines and fit-point splines become drawn 3D curves that far off the plane, and drawn picks move that far along it); rotate_constraints?: bool (default true; false keeps constraints unchanged); a rotation turns the constraints tied to the sketch axes when all their geometry moves (horizontal and vertical relations and dimensions swap at odd quarter turns and stay at half turns, line angles turn with the line) and removes the horizontal and vertical ones that cannot hold at other angles; picking a text outline or linked point transforms its whole text source once, and copies remain editable text; copy also accepts drawn 3D curves, preserving exact arcs and height above the sketch plane; a turned rectangle keeps its shape: parallel and perpendicular relations replace the horizontal and vertical ones lost; `wire@index` picks a drawn 3D point, a drawn curve's id the whole curve: they move with the rest, along the plane and by `z` along its normal; returns `released`: the constraints tying the moved geometry to what stays that the move let go, as {id, kind}, and `added`: the relations put in their place, as {id, kind}. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "sketch_move",
+  "id": "sketch.move",
+  "label": "Move/Copy Sketch Entities",
+  "panel": "MODIFY",
+  "params": "entities: [ids], translate?: [dx,dy], angle?: deg, center?: [x,y], copy?: bool, z?: mm along the sketch's normal (3D sketches: the moved lines and fit-point splines become drawn 3D curves that far off the plane, and drawn picks move that far along it); rotate_constraints?: bool (default true; false keeps constraints unchanged); a rotation turns the constraints tied to the sketch axes when all their geometry moves (horizontal and vertical relations and dimensions swap at odd quarter turns and stay at half turns, line angles turn with the line) and removes the horizontal and vertical ones that cannot hold at other angles; picking a text outline or linked point transforms its whole text source once, and copies remain editable text; copy also accepts drawn 3D curves, preserving exact arcs and height above the sketch plane; a turned rectangle keeps its shape: parallel and perpendicular relations replace the horizontal and vertical ones lost; `wire@index` picks a drawn 3D point, a drawn curve's id the whole curve: they move with the rest, along the plane and by `z` along its normal; returns `released`: the constraints tying the moved geometry to what stays that the move let go, as {id, kind}, and `added`: the relations put in their place, as {id, kind}. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.move.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.move.md) | metadata changed | unchanged |
+| 0.48.1 (current) | metadata changed | input: modified, output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.move.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/sketch.move.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.move.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

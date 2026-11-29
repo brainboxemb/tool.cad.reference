@@ -1,0 +1,676 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sheet",
+  "referenceKind": "command",
+  "referenceVersion": "0.49.0",
+  "title": "sheet.manage_rules",
+  "type": "reference",
+  "url": "/solidcraft/0.49.0/commands/sheet.manage_rules.html"
+}
+
+Sheet Metal Rules
+
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sheet.manage_rules.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sheet.manage_rules.json)
+
+## Input JSON Schema
+
+Create or edit a sheet metal rule, activate it, or delete it. Expressions may use design parameters; \`Thickness\` inside a rule's other expressions is that rule's thickness. The handler evaluates dimensions and ranges against the design after checking the contract.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` name ` | ` SheetRuleName ` | Yes | The rule's name (trimmed, nonempty, at most 128 bytes). A new rule inherits the active rule's fields; an existing rule keeps fields not given here. |
+| ` active ` | ` boolean \| null ` | No | Make this the active rule. Default: true if there is no saved active rule, otherwise false. False leaves the active choice unchanged; ignored when deleting. |
+| ` angle_display ` | ` SheetAngleDisplay \| null ` | No | How DXF bend notes show angles: bend or included, ignoring case and surrounding blanks. Ignored when deleting. |
+| ` bend_method ` | ` string \| null ` | No | With \`gauge\`, the bend method the K-factor estimate is for: air (default), bottoming or coining. Ignored otherwise. |
+| ` bend_radius ` | ` LengthExpr \| null ` | No | Inner bend radius, nonnegative. Ignored when deleting. |
+| ` corner_relief ` | ` LengthExpr \| null ` | No | Corner relief size across. Ignored when deleting. |
+| ` corner_relief_shape ` | ` ReliefShape \| null ` | No | Corner relief shape. Ignored when deleting. |
+| ` delete ` | ` boolean \| null ` | No | Delete the named saved rule instead of editing it. Default: false. Deleting the active rule clears that choice; listing then uses the first remaining rule, else built-in steel. |
+| ` gap ` | ` LengthExpr \| null ` | No | Gap between meeting flanges. Ignored when deleting. |
+| ` gauge ` | ` string \| null ` | No | A gauge or metric thickness of \`material\` in the standard library (\`16\`, \`16 ga\`, \`1.5 mm\`): the rule takes its thickness and keeps its own bend radius; its K-factor is the bend model's estimate, unless \`k\_factor\` is given. Needs \`material\`. Ignored when deleting. |
+| ` hem_gap ` | ` LengthExpr \| null ` | No | Inner radius of flat hems. Ignored when deleting. |
+| ` k_factor ` | ` NumberExpr \| null ` | No | Neutral-axis fraction, from 0 to 1. Ignored when deleting. |
+| ` material ` | ` string \| null ` | No | The material the rule is for: a label of at most 128 characters on one line, saved with the rule; empty clears it. With \`gauge\`, a material of the standard library (\`sheet.rule\_library\`). Ignored when deleting. |
+| ` relief_depth ` | ` LengthExpr \| null ` | No | Bend relief depth. Ignored when deleting. |
+| ` relief_width ` | ` LengthExpr \| null ` | No | Bend relief width. Ignored when deleting. |
+| ` thickness ` | ` LengthExpr \| null ` | No | Thickness, more than 0 and less than 10000 mm. Ignored when deleting. |
+
+
+### Structure: ` angle_display `
+
+- ` anyOf 1 ` — ` SheetAngleDisplay `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` bend_radius `
+
+- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` corner_relief `
+
+- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` corner_relief_shape `
+
+- ` anyOf 1 ` — ` ReliefShape `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` gap `
+
+- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` hem_gap `
+
+- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` k_factor `
+
+- ` anyOf 1 ` — ` NumberExpr `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` relief_depth `
+
+- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` relief_width `
+
+- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` thickness `
+
+- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` LengthExpr `
+
+` number \| string `
+
+A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` NumberExpr `
+
+` number \| string `
+
+A number with no unit, or an expression such as "k / 2".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` ReliefShape `
+
+` string `
+
+notch, round, rectangular or tear, in any case (blanks around it are ignored).; pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Nn][Oo][Tt][Cc][Hh]\|[Rr][Oo][Uu][Nn][Dd]\|[Rr][Ee][Cc][Tt][Aa][Nn][Gg][Uu][Ll][Aa][Rr]\|[Tt][Ee][Aa][Rr])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
+
+
+#### ` SheetAngleDisplay `
+
+` string `
+
+bend or included, ignoring case and surrounding blanks.; pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Bb][Ee][Nn][Dd]\|[Ii][Nn][Cc][Ll][Uu][Dd][Ee][Dd])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
+
+
+#### ` SheetRuleName `
+
+` string `
+
+Trimmed, nonempty rule name, at most 128 bytes after trimming.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "LengthExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+    },
+    "NumberExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A number with no unit, or an expression such as \"k / 2\"."
+    },
+    "ReliefShape": {
+      "description": "notch, round, rectangular or tear, in any case (blanks around it are ignored).",
+      "pattern": "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Nn][Oo][Tt][Cc][Hh]|[Rr][Oo][Uu][Nn][Dd]|[Rr][Ee][Cc][Tt][Aa][Nn][Gg][Uu][Ll][Aa][Rr]|[Tt][Ee][Aa][Rr])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$",
+      "type": "string"
+    },
+    "SheetAngleDisplay": {
+      "description": "bend or included, ignoring case and surrounding blanks.",
+      "pattern": "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Bb][Ee][Nn][Dd]|[Ii][Nn][Cc][Ll][Uu][Dd][Ee][Dd])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$",
+      "type": "string"
+    },
+    "SheetRuleName": {
+      "description": "Trimmed, nonempty rule name, at most 128 bytes after trimming.",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Create or edit a sheet metal rule, activate it, or delete it. Expressions may use design\nparameters; `Thickness` inside a rule's other expressions is that rule's thickness.\nThe handler evaluates dimensions and ranges against the design after checking the contract.",
+  "properties": {
+    "active": {
+      "description": "Make this the active rule. Default: true if there is no saved active rule, otherwise false.\nFalse leaves the active choice unchanged; ignored when deleting.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "angle_display": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SheetAngleDisplay"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "How DXF bend notes show angles: bend or included, ignoring case and surrounding blanks.\nIgnored when deleting."
+    },
+    "bend_method": {
+      "description": "With `gauge`, the bend method the K-factor estimate is for: air (default), bottoming or\ncoining. Ignored otherwise.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bend_radius": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LengthExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Inner bend radius, nonnegative. Ignored when deleting."
+    },
+    "corner_relief": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LengthExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Corner relief size across. Ignored when deleting."
+    },
+    "corner_relief_shape": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReliefShape"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Corner relief shape. Ignored when deleting."
+    },
+    "delete": {
+      "description": "Delete the named saved rule instead of editing it. Default: false. Deleting the active\nrule clears that choice; listing then uses the first remaining rule, else built-in steel.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "gap": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LengthExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Gap between meeting flanges. Ignored when deleting."
+    },
+    "gauge": {
+      "description": "A gauge or metric thickness of `material` in the standard library (`16`, `16 ga`,\n`1.5 mm`): the rule takes its\nthickness and keeps its own bend radius; its K-factor is the bend model's estimate, unless\n`k_factor` is given. Needs `material`. Ignored when deleting.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hem_gap": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LengthExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Inner radius of flat hems. Ignored when deleting."
+    },
+    "k_factor": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NumberExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Neutral-axis fraction, from 0 to 1. Ignored when deleting."
+    },
+    "material": {
+      "description": "The material the rule is for: a label of at most 128 characters on one line, saved with\nthe rule; empty clears it. With `gauge`, a material of the standard library\n(`sheet.rule_library`). Ignored when deleting.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "$ref": "#/$defs/SheetRuleName",
+      "description": "The rule's name (trimmed, nonempty, at most 128 bytes). A new rule inherits the active\nrule's fields; an existing rule keeps fields not given here."
+    },
+    "relief_depth": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LengthExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Bend relief depth. Ignored when deleting."
+    },
+    "relief_width": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LengthExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Bend relief width. Ignored when deleting."
+    },
+    "thickness": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LengthExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Thickness, more than 0 and less than 10000 mm. Ignored when deleting."
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "ManageRulesParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+A successful rule edit or deletion, preserving the existing reply alternatives.
+
+- ` anyOf 1 ` — ` object `
+    - ` errors ` — ` array<RuleFeatureError> ` (required in this object)
+        - ` Array item ` — ` RuleFeatureError `
+    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
+    - ` notes ` — ` array<string> `: What a standard library pick estimated or found (#18304): a K-factor from the bend model, a radius under the material's published minimum.
+        - ` Array item ` — ` string `
+    - ` param_warnings ` — ` array<string> `
+        - ` Array item ` — ` string `
+    - ` rule ` — ` RuleReply ` (required in this object)
+    - ` values ` — ` RuleValuesReply ` (required in this object)
+- ` anyOf 2 ` — ` object `
+    - ` deleted ` — ` string ` (required in this object)
+    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
+    - ` param_warnings ` — ` array<string> `
+        - ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` RuleFeatureError `
+
+` object `
+
+A feature that failed to rebuild after a rule was edited.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` error ` | ` string ` | Yes |  |
+| ` feature ` | ` string ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` RuleReply `
+
+` object `
+
+A saved rule's expressions, including the default bend-angle display which the saved design omits. These are expressions, not evaluated values.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` angle_display ` | ` string ` | Yes |  |
+| ` bend_radius ` | ` string ` | Yes |  |
+| ` corner_relief ` | ` string ` | Yes |  |
+| ` corner_relief_shape ` | ` string ` | Yes |  |
+| ` gap ` | ` string ` | Yes |  |
+| ` hem_gap ` | ` string ` | Yes |  |
+| ` k_factor ` | ` string ` | Yes |  |
+| ` name ` | ` string ` | Yes |  |
+| ` relief_depth ` | ` string ` | Yes |  |
+| ` relief_width ` | ` string ` | Yes |  |
+| ` thickness ` | ` string ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` material ` | ` string ` | No | The material the rule is for; left out when none is set. |
+
+
+#### ` RuleValuesReply `
+
+` object `
+
+Evaluated rule values: lengths in millimetres, dimensionless K-factor and canonical choices.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` angle_display ` | ` string ` | Yes |  |
+| ` bend_radius ` | ` number ` | Yes | format: ` "double" ` |
+| ` corner_relief ` | ` number ` | Yes | format: ` "double" ` |
+| ` corner_relief_shape ` | ` string ` | Yes |  |
+| ` gap ` | ` number ` | Yes | format: ` "double" ` |
+| ` hem_gap ` | ` number ` | Yes | format: ` "double" ` |
+| ` k_factor ` | ` number ` | Yes | format: ` "double" ` |
+| ` relief_depth ` | ` number ` | Yes | format: ` "double" ` |
+| ` relief_width ` | ` number ` | Yes | format: ` "double" ` |
+| ` thickness ` | ` number ` | Yes | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "RuleFeatureError": {
+      "description": "A feature that failed to rebuild after a rule was edited.",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "feature": {
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feature",
+        "error"
+      ],
+      "type": "object"
+    },
+    "RuleReply": {
+      "description": "A saved rule's expressions, including the default bend-angle display which the saved\ndesign omits. These are expressions, not evaluated values.",
+      "properties": {
+        "angle_display": {
+          "type": "string"
+        },
+        "bend_radius": {
+          "type": "string"
+        },
+        "corner_relief": {
+          "type": "string"
+        },
+        "corner_relief_shape": {
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "gap": {
+          "type": "string"
+        },
+        "hem_gap": {
+          "type": "string"
+        },
+        "k_factor": {
+          "type": "string"
+        },
+        "material": {
+          "description": "The material the rule is for; left out when none is set.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "relief_depth": {
+          "type": "string"
+        },
+        "relief_width": {
+          "type": "string"
+        },
+        "thickness": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "thickness",
+        "k_factor",
+        "bend_radius",
+        "relief_width",
+        "relief_depth",
+        "corner_relief",
+        "corner_relief_shape",
+        "hem_gap",
+        "gap",
+        "angle_display"
+      ],
+      "type": "object"
+    },
+    "RuleValuesReply": {
+      "description": "Evaluated rule values: lengths in millimetres, dimensionless K-factor and canonical choices.",
+      "properties": {
+        "angle_display": {
+          "type": "string"
+        },
+        "bend_radius": {
+          "format": "double",
+          "type": "number"
+        },
+        "corner_relief": {
+          "format": "double",
+          "type": "number"
+        },
+        "corner_relief_shape": {
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "gap": {
+          "format": "double",
+          "type": "number"
+        },
+        "hem_gap": {
+          "format": "double",
+          "type": "number"
+        },
+        "k_factor": {
+          "format": "double",
+          "type": "number"
+        },
+        "relief_depth": {
+          "format": "double",
+          "type": "number"
+        },
+        "relief_width": {
+          "format": "double",
+          "type": "number"
+        },
+        "thickness": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "thickness",
+        "k_factor",
+        "bend_radius",
+        "relief_width",
+        "relief_depth",
+        "corner_relief",
+        "corner_relief_shape",
+        "hem_gap",
+        "gap",
+        "angle_display"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "properties": {
+        "errors": {
+          "items": {
+            "$ref": "#/$defs/RuleFeatureError"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "notes": {
+          "description": "What a standard library pick estimated or found (#18304): a K-factor from the bend\nmodel, a radius under the material's published minimum.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rule": {
+          "$ref": "#/$defs/RuleReply"
+        },
+        "values": {
+          "$ref": "#/$defs/RuleValuesReply"
+        }
+      },
+      "required": [
+        "rule",
+        "values",
+        "errors"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "deleted": {
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "deleted"
+      ],
+      "type": "object"
+    }
+  ],
+  "description": "A successful rule edit or deletion, preserving the existing reply alternatives.",
+  "title": "ManageRulesResult"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+name (new or existing); thickness?, k_factor?, bend_radius?, relief_width?, relief_depth?, corner_relief?, hem_gap?, gap? (expressions; `Thickness` is the rule's; gap: between flanges that meet at a corner, whose ends are closed toward each other at any angle); corner_relief_shape?: notch|round|rectangular|tear (what is cut where two bends meet at a corner of the panel they stand on: round and rectangular a relief `corner_relief` across; tear none, each bend's end is cut straight from the corner to its flange's end; default notch); angle_display?: bend|included (how the DXF bend notes read the bend angles: the bend angle, default, or the included angle left between the bend's sides, 180° less it; the bend table gives both, and a flange's `angle` is always the bend angle); active?: bool; delete?: bool; material?: text (the material the rule is for, a label saved with it); gauge?: with material, a gauge (16 ga) or metric thickness (1.5 mm) of the standard library (sheet.rule_library): the rule takes its thickness and keeps its own bend radius; its K-factor is the bend model's estimate at the rule's R/T for bend_method?: air|bottoming|coining (default air), said in notes, unless k_factor is given; notes also say when the radius is under the material's published minimum
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "sheet_rules",
+  "id": "sheet.manage_rules",
+  "label": "Sheet Metal Rules",
+  "panel": "MODIFY",
+  "params": "name (new or existing); thickness?, k_factor?, bend_radius?, relief_width?, relief_depth?, corner_relief?, hem_gap?, gap? (expressions; `Thickness` is the rule's; gap: between flanges that meet at a corner, whose ends are closed toward each other at any angle); corner_relief_shape?: notch|round|rectangular|tear (what is cut where two bends meet at a corner of the panel they stand on: round and rectangular a relief `corner_relief` across; tear none, each bend's end is cut straight from the corner to its flange's end; default notch); angle_display?: bend|included (how the DXF bend notes read the bend angles: the bend angle, default, or the included angle left between the bend's sides, 180° less it; the bend table gives both, and a flange's `angle` is always the bend angle); active?: bool; delete?: bool; material?: text (the material the rule is for, a label saved with it); gauge?: with material, a gauge (16 ga) or metric thickness (1.5 mm) of the standard library (sheet.rule_library): the rule takes its thickness and keeps its own bend radius; its K-factor is the bend model's estimate at the rule's R/T for bend_method?: air|bottoming|coining (default air), said in notes, unless k_factor is given; notes also say when the radius is under the material's published minimum",
+  "shortcut": null,
+  "tab": "SHEET METAL"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sheet.manage_rules.md) | metadata changed | input: modified, output: modified |
+| 0.49.0 (current) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sheet.manage_rules.md) | metadata changed | output: modified |
+| [0.45.0](../../0.45.0/commands/sheet.manage_rules.md) | metadata changed | input: modified, output: modified |
+| [0.43.0](../../0.43.0/commands/sheet.manage_rules.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sheet.manage_rules.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

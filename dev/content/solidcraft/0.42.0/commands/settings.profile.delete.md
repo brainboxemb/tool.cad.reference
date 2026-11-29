@@ -1,0 +1,140 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "settings",
+  "referenceKind": "command",
+  "referenceVersion": "0.42.0",
+  "title": "settings.profile.delete",
+  "type": "reference",
+  "url": "/solidcraft/0.42.0/commands/settings.profile.delete.html"
+}
+
+Delete Settings Profile
+
+[Registry JSON](../../../../solidcraft/0.42.0/commands/settings.profile.delete.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/settings.profile.delete.json)
+
+## Input JSON Schema
+
+\`settings.profile.delete\`: remove a profile.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` name ` | ` ProfileName ` | Yes | The profile to remove. |
+
+
+### Referenced types
+
+#### ` ProfileName `
+
+` string `
+
+A settings profile's name: 1 to 64 characters, without control characters. Surrounding whitespace is trimmed away, so the name that is kept can be shorter.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "ProfileName": {
+      "description": "A settings profile's name: 1 to 64 characters, without control characters. Surrounding whitespace is trimmed away, so the name that is kept can be shorter.",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`settings.profile.delete`: remove a profile.",
+  "properties": {
+    "name": {
+      "$ref": "#/$defs/ProfileName",
+      "description": "The profile to remove."
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "ProfileDeleteParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`settings.profile.delete\` returns: the echo. The app answers with \`deleted\` instead, as its \`params\` text says.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The profile's name, with surrounding whitespace trimmed away. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `settings.profile.delete` returns: the echo. The app answers with `deleted` instead, as its\n`params` text says.",
+  "properties": {
+    "name": {
+      "description": "The profile's name, with surrounding whitespace trimmed away.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "ProfileDeleteResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+name → deleted
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "delete",
+  "id": "settings.profile.delete",
+  "label": "Delete Settings Profile",
+  "panel": "",
+  "params": "name → deleted",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/settings.profile.delete.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/settings.profile.delete.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/settings.profile.delete.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/settings.profile.delete.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/settings.profile.delete.md) | unchanged | unchanged |
+| 0.42.0 (current) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

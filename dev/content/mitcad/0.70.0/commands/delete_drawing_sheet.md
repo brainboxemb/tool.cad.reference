@@ -1,0 +1,93 @@
+{
+  "referenceBackend": "mitcad",
+  "referenceCategory": "commands",
+  "referenceKind": "command",
+  "referenceVersion": "0.70.0",
+  "title": "delete_drawing_sheet",
+  "type": "reference",
+  "url": "/mitcad/0.70.0/commands/delete_drawing_sheet.html"
+}
+
+Commands · headless MCP
+
+[Native JSON](../../../../mitcad/0.70.0/commands/delete_drawing_sheet.json)
+
+Drawings in the design
+
+[Schema-only JSON](../../../../mitcad/0.70.0/schemas/delete_drawing_sheet.json)
+
+## Native command JSON Schema
+
+Deletes a sheet with its views; a drawing keeps one sheet at least. Result: drawing. Its reference: model\_reference \{"command": "delete\_drawing\_sheet"\}.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` cmd ` | ` "delete_drawing_sheet" ` | Yes |  |
+| ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
+| ` sheet ` | ` integer ` | Yes | The sheet, from 0; minimum: ` 0 ` |
+
+
+### Upstream examples (not replay-verified)
+
+```json
+[
+  {
+    "cmd": "delete_drawing_sheet",
+    "drawing": "D1",
+    "sheet": 1
+  }
+]
+```
+
+### Exact Native command JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Deletes a sheet with its views; a drawing keeps one sheet at least. Result: drawing. Its reference: model_reference {\"command\": \"delete_drawing_sheet\"}.",
+  "examples": [
+    {
+      "cmd": "delete_drawing_sheet",
+      "drawing": "D1",
+      "sheet": 1
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "delete_drawing_sheet"
+    },
+    "drawing": {
+      "description": "The drawing: its id (D1) or name",
+      "type": "string"
+    },
+    "sheet": {
+      "description": "The sheet, from 0",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "cmd",
+    "drawing",
+    "sheet"
+  ],
+  "title": "delete_drawing_sheet",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Native reference text
+
+Drawings in the design
+
+| Command | Fields | Result |
+|---|---|---|
+| `delete_drawing_sheet` | `drawing`, `sheet`; refused for the last one | undo step `Delete Sheet2 of Drawing1` |

@@ -1,0 +1,116 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "render",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "render.lights.mute",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/render.lights.mute.html"
+}
+
+Mute Light
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/render.lights.mute.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/render.lights.mute.json)
+
+## Input JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes |  |
+| ` mute ` | ` boolean ` | Yes |  |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "mute": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "mute"
+  ],
+  "title": "MuteParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes |  |
+| ` mute ` | ` boolean ` | Yes |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "mute": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "mute"
+  ],
+  "title": "MuteParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+id: kind:slot light address; mute:bool. Validates and echoes per-document UI view state, applied to live preview and captured render copies only. Never changes saved settings or history.
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "render_scene",
+  "id": "render.lights.mute",
+  "label": "Mute Light",
+  "panel": "LIGHTS",
+  "params": "id: kind:slot light address; mute:bool. Validates and echoes per-document UI view state, applied to live preview and captured render copies only. Never changes saved settings or history.",
+  "shortcut": null,
+  "tab": "RENDER SCENE"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/render.lights.mute.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/render.lights.mute.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/render.lights.mute.md) | unchanged | output: modified |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/render.lights.mute.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/render.lights.mute.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

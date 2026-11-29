@@ -18,3 +18,7 @@
 - 0.50.0: [command index](solidcraft/0.50.0/index.json), [source](solidcraft/0.50.0/SOURCE.md), [catalog](solidcraft/0.50.0/commands.md)
   - [Changes from 0.49.0](solidcraft/0.50.0/changes-from-0.49.0.md)
 
+## Developer documentation
+
+[Generated Markdown reference](content/_index.md)
+

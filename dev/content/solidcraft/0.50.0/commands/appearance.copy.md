@@ -1,0 +1,309 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "appearance",
+  "referenceKind": "command",
+  "referenceVersion": "0.50.0",
+  "title": "appearance.copy",
+  "type": "reference",
+  "url": "/solidcraft/0.50.0/commands/appearance.copy.html"
+}
+
+Copy Look
+
+[Registry JSON](../../../../solidcraft/0.50.0/commands/appearance.copy.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/appearance.copy.json)
+
+## Input JSON Schema
+
+\`appearance.copy\` takes one parameter, the \`appearance.chain\` target whose look goes into the session's look clipboard. Unlike \`appearance.pick\_up\`, which asks the UI to sample one, this call has no form without a target.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` target ` | ` ChainTarget ` | Yes | The body, face or component whose look to copy. |
+
+
+### Referenced types
+
+#### ` ChainTarget `
+
+` object \| object \| object `
+
+A body, one of its faces, or a component: \{body\}, \{body, face\} or \{component\}.
+
+- ` anyOf 1 ` — ` object `
+    - ` body ` — ` string ` (required in this object): minLength: ` 1 `; maxLength: ` 4096 `
+- ` anyOf 2 ` — ` object `
+    - ` body ` — ` string ` (required in this object): minLength: ` 1 `; maxLength: ` 4096 `
+    - ` face ` — ` integer ` (required in this object): minimum: ` 0 `
+- ` anyOf 3 ` — ` object `
+    - ` component ` — ` string \| integer ` (required in this object)
+        - ` anyOf 1 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `
+        - ` anyOf 2 ` — ` integer `: minimum: ` 0 `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "ChainTarget": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "body": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "body"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "body": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "face": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "body",
+            "face"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "component": {
+              "anyOf": [
+                {
+                  "maxLength": 4096,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              ]
+            }
+          },
+          "required": [
+            "component"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A body, one of its faces, or a component: {body}, {body, face} or {component}."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`appearance.copy` takes one parameter, the `appearance.chain` target whose look goes into the\nsession's look clipboard. Unlike `appearance.pick_up`, which asks the UI to sample one, this call\nhas no form without a target.",
+  "properties": {
+    "target": {
+      "$ref": "#/$defs/ChainTarget",
+      "description": "The body, face or component whose look to copy."
+    }
+  },
+  "required": [
+    "target"
+  ],
+  "title": "AppearanceCopyParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What a copy request answers: the look that went into the clipboard, which is what \`appearance.paste\` then applies. The clipboard is transient session state: nothing is saved with the design and no dialog opens.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` look ` | ` LookReply ` | Yes | The look that was copied. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` LookReply `
+
+` object `
+
+A look, as the appearance commands report it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
+| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque).; format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` pbr ` | ` PbrReply \| null ` | No | Its opaque PBR response, when it has one. |
+
+
+#### ` PbrReply `
+
+` object `
+
+A look's PBR response, as the appearance commands report it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dielectric_ior ` | ` number ` | Yes | format: ` "double" ` |
+| ` metallic ` | ` number ` | Yes | format: ` "double" ` |
+| ` roughness ` | ` number ` | Yes | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "LookReply": {
+      "description": "A look, as the appearance commands report it.",
+      "properties": {
+        "color": {
+          "description": "`\"#rrggbb\"`.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The library appearance's or recipe's name, or the look's label (`Custom` for a plain\ncolour).",
+          "type": "string"
+        },
+        "opacity": {
+          "description": "0 (clear) to 1 (opaque).",
+          "format": "double",
+          "type": "number"
+        },
+        "pbr": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PbrReply"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its opaque PBR response, when it has one."
+        }
+      },
+      "required": [
+        "name",
+        "color",
+        "opacity"
+      ],
+      "type": "object"
+    },
+    "PbrReply": {
+      "description": "A look's PBR response, as the appearance commands report it.",
+      "properties": {
+        "dielectric_ior": {
+          "format": "double",
+          "type": "number"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "metallic": {
+          "format": "double",
+          "type": "number"
+        },
+        "roughness": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "metallic",
+        "roughness",
+        "dielectric_ior"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What a copy request answers: the look that went into the clipboard, which is what\n`appearance.paste` then applies. The clipboard is transient session state: nothing is saved with\nthe design and no dialog opens.",
+  "properties": {
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "look": {
+      "$ref": "#/$defs/LookReply",
+      "description": "The look that was copied."
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "look"
+  ],
+  "title": "AppearanceCopyResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+target: appearance.chain target. Copies its resolved look to a transient session clipboard. No document change or dialogs.
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "copy",
+  "id": "appearance.copy",
+  "label": "Copy Look",
+  "panel": "",
+  "params": "target: appearance.chain target. Copies its resolved look to a transient session clipboard. No document change or dialogs.",
+  "shortcut": "Ctrl+Alt+C",
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.50.0 (current) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/appearance.copy.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/appearance.copy.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/appearance.copy.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/appearance.copy.md) | unchanged | input: introduced, output: introduced |
+| [0.42.0](../../0.42.0/commands/appearance.copy.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

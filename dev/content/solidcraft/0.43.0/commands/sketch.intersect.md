@@ -1,0 +1,461 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "sketch.intersect",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/sketch.intersect.html"
+}
+
+Intersect
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.intersect.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.intersect.json)
+
+## Input JSON Schema
+
+Intersect the sketch plane with model bodies, faces, edges and other sketches' curves, and bring the section curves (or points) into the active sketch as linked reference geometry. One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` construction ` | ` boolean ` | No | Make the created curves construction geometry (dashed, left out of profiles; they stay linked). Default: the "Project references as construction geometry" preference, off. |
+| ` projection_link ` | ` boolean ` | No | Keep the geometry linked to its source (true), or make it normal sketch geometry at once (false: the reply's \`link\` is then null). Default: true. |
+| ` ref ` | ` ProjectRefs ` | No | The same as \`refs\`, used only when \`refs\` is not given. |
+| ` refs ` | ` ProjectRefs ` | No | What to intersect with the sketch plane: one reference or a list (\`\{body\}\`, \`\{face\}\`, \`\{edge\}\` or \`\{sketch, curve\}\` are the forms that make sense here). |
+
+
+### Referenced types
+
+#### ` Point3 `
+
+` array<number> \| object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` ProjectRef `
+
+` string \| object \| object \| object \| object \| object \| object \| object \| object \| object `
+
+a reference: \`\{"edge": \[x, y, z\], "body"?\}\` (the edge through that point), \`\{"face": \[x, y, z\], "body"?\}\` (the edges of the face), \`\{"vertex": \[x, y, z\], "body"?\}\`, \`\{"body": name\}\` (its silhouette or outline), \`\{"sketch": id or name, "curve": id\}\` or \`\{"sketch": id or name, "point": id\}\` (a curve or point of another sketch), \`"origin"\` or \`\{"origin": …\}\`, \`\{"axis": "X"\|"Y"\|"Z"\|a construction axis's name\|a component's origin axis, "o:\<ids\>/origin/X"\}\`, \`\{"plane": "XY"\|"XZ"\|"YZ"\|a plane's name\}\`; text alone is \`origin\`, X, Y, Z (any case) or a body's name
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` object `
+    - ` body ` — ` string `: The body's name. Default: any body. Text only: the handler reads anything else as left out, which the schema does not take.
+    - ` edge ` — ` Point3 ` (required in this object)
+- ` anyOf 3 ` — ` object `
+    - ` body ` — ` string `: The body's name. Default: any body. Text only: the handler reads anything else as left out, which the schema does not take.
+    - ` face ` — ` Point3 ` (required in this object)
+- ` anyOf 4 ` — ` object `
+    - ` body ` — ` string `: The body's name. Default: any body. Text only: the handler reads anything else as left out, which the schema does not take.
+    - ` vertex ` — ` Point3 ` (required in this object)
+- ` anyOf 5 ` — ` object `
+    - ` curve ` — ` string ` (required in this object)
+    - ` sketch ` — ` number \| string ` (required in this object)
+- ` anyOf 6 ` — ` object `
+    - ` point ` — ` string ` (required in this object)
+    - ` sketch ` — ` number \| string ` (required in this object)
+- ` anyOf 7 ` — ` object `
+    - ` body ` — ` string ` (required in this object)
+- ` anyOf 8 ` — ` object `
+    - ` axis ` — ` string ` (required in this object)
+- ` anyOf 9 ` — ` object `
+    - ` plane ` — ` string ` (required in this object)
+- ` anyOf 10 ` — ` object `
+
+#### ` ProjectRefs `
+
+` ProjectRef \| array<ProjectRef> `
+
+One reference or a non-empty list of them (the first 1000 count).
+
+- ` anyOf 1 ` — ` ProjectRef `
+- ` anyOf 2 ` — ` array<ProjectRef> `: minItems: ` 1 `
+    - ` Array item ` — ` ProjectRef `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    },
+    "ProjectRef": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "properties": {
+            "body": {
+              "description": "The body's name. Default: any body. Text only: the handler reads anything else as left out, which the schema does not take.",
+              "type": "string"
+            },
+            "edge": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "required": [
+            "edge"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "body": {
+              "description": "The body's name. Default: any body. Text only: the handler reads anything else as left out, which the schema does not take.",
+              "type": "string"
+            },
+            "face": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "required": [
+            "face"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "body": {
+              "description": "The body's name. Default: any body. Text only: the handler reads anything else as left out, which the schema does not take.",
+              "type": "string"
+            },
+            "vertex": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "required": [
+            "vertex"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "curve": {
+              "type": "string"
+            },
+            "sketch": {
+              "type": [
+                "number",
+                "string"
+              ]
+            }
+          },
+          "required": [
+            "sketch",
+            "curve"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "point": {
+              "type": "string"
+            },
+            "sketch": {
+              "type": [
+                "number",
+                "string"
+              ]
+            }
+          },
+          "required": [
+            "sketch",
+            "point"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "body": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "body"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "axis": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "axis"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "plane": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "plane"
+          ],
+          "type": "object"
+        },
+        {
+          "required": [
+            "origin"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "a reference: `{\"edge\": [x, y, z], \"body\"?}` (the edge through that point), `{\"face\": [x, y, z], \"body\"?}` (the edges of the face), `{\"vertex\": [x, y, z], \"body\"?}`, `{\"body\": name}` (its silhouette or outline), `{\"sketch\": id or name, \"curve\": id}` or `{\"sketch\": id or name, \"point\": id}` (a curve or point of another sketch), `\"origin\"` or `{\"origin\": …}`, `{\"axis\": \"X\"|\"Y\"|\"Z\"|a construction axis's name|a component's origin axis, \"o:<ids>/origin/X\"}`, `{\"plane\": \"XY\"|\"XZ\"|\"YZ\"|a plane's name}`; text alone is `origin`, X, Y, Z (any case) or a body's name"
+    },
+    "ProjectRefs": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProjectRef"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/ProjectRef"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      ],
+      "description": "One reference or a non-empty list of them (the first 1000 count)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "refs"
+      ]
+    },
+    {
+      "required": [
+        "ref"
+      ]
+    }
+  ],
+  "description": "Intersect the sketch plane with model bodies, faces, edges and other sketches' curves, and\nbring the section curves (or points) into the active sketch as linked reference geometry. One\nundo step.",
+  "properties": {
+    "construction": {
+      "description": "Make the created curves construction geometry (dashed, left out of profiles; they stay\nlinked). Default: the \"Project references as construction geometry\" preference, off.",
+      "type": "boolean"
+    },
+    "projection_link": {
+      "description": "Keep the geometry linked to its source (true), or make it normal sketch geometry at once\n(false: the reply's `link` is then null). Default: true.",
+      "type": "boolean"
+    },
+    "ref": {
+      "$ref": "#/$defs/ProjectRefs",
+      "description": "The same as `refs`, used only when `refs` is not given."
+    },
+    "refs": {
+      "$ref": "#/$defs/ProjectRefs",
+      "description": "What to intersect with the sketch plane: one reference or a list (`{body}`, `{face}`,\n`{edge}` or `{sketch, curve}` are the forms that make sense here)."
+    }
+  },
+  "title": "IntersectParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.project\`, \`sketch.intersect\` and \`sketch.include\_3d\` return.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` links ` | ` array<ProjectedLink> ` | Yes | One entry for each reference that added something, in order. |
+| ` already_projected ` | ` array<string> ` | No | What was left out because the sketch shows it already (\`sketch.project\` only). |
+| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` already_projected `
+
+- ` Array item ` — ` string `
+
+### Structure: ` links `
+
+- ` Array item ` — ` ProjectedLink `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` ProjectedLink `
+
+` object `
+
+One link a projection made, and what it brought into the sketch.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` curves ` | ` array<string> ` | Yes | The ids of the curves it made. |
+| ` link ` | ` string \| null ` | Yes | The link's id (\`j1\`); null when \`projection\_link\` was false: the geometry is normal sketch geometry then. |
+| ` points ` | ` array<string> ` | Yes | The ids of the points it made. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "ProjectedLink": {
+      "description": "One link a projection made, and what it brought into the sketch.",
+      "properties": {
+        "curves": {
+          "description": "The ids of the curves it made.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "link": {
+          "description": "The link's id (`j1`); null when `projection_link` was false: the geometry is normal sketch\ngeometry then.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "points": {
+          "description": "The ids of the points it made.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "link",
+        "curves",
+        "points"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.project`, `sketch.intersect` and `sketch.include_3d` return.",
+  "properties": {
+    "already_projected": {
+      "description": "What was left out because the sketch shows it already (`sketch.project` only).",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "created": {
+      "description": "What the command added to the sketch, as every sketch command reports it (the engine adds\nit): `{points, curves, constraints, dimensions}`, and `wires` when there are any."
+    },
+    "links": {
+      "description": "One entry for each reference that added something, in order.",
+      "items": {
+        "$ref": "#/$defs/ProjectedLink"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "links"
+  ],
+  "title": "ProjectResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+refs: [{body}, {face: [x,y,z], body?}, {edge: [x,y,z], body?}, {sketch, curve}]: section curves (or points) with the sketch plane; projection_link?: bool (default true); construction?: bool (default the session's preference, off: the created curves are construction geometry). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "intersect",
+  "id": "sketch.intersect",
+  "label": "Intersect",
+  "panel": "CREATE",
+  "params": "refs: [{body}, {face: [x,y,z], body?}, {edge: [x,y,z], body?}, {sketch, curve}]: section curves (or points) with the sketch plane; projection_link?: bool (default true); construction?: bool (default the session's preference, off: the created curves are construction geometry). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.intersect.md) | metadata changed | input: modified |
+| [0.49.0](../../0.49.0/commands/sketch.intersect.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.intersect.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.intersect.md) | unchanged | unchanged |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.intersect.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

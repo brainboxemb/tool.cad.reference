@@ -1,0 +1,803 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "construct",
+  "referenceKind": "command",
+  "referenceVersion": "0.50.0",
+  "title": "construct.axis",
+  "type": "reference",
+  "url": "/solidcraft/0.50.0/commands/construct.axis.html"
+}
+
+Axis
+
+[Registry JSON](../../../../solidcraft/0.50.0/commands/construct.axis.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/construct.axis.json)
+
+## Input JSON Schema
+
+Add a construction plane, axis or point (\`construct.plane\`, \`construct.axis\`, \`construct.point\`) with the first of the family's methods (\`construct.plane.\*\`…, in the order the commands are listed) that takes the references in its reference parameters, with \`with\`.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` refs ` | ` array<GeoRef> ` | Yes | What to build it from, one to three references in any order.; minItems: ` 1 `; maxItems: ` 3 ` |
+| ` with ` | ` object \| null ` | No | The method's other parameters (\`offset\`, \`angle\`, \`t\`, \`name\`…): only a method that takes them all is used.; default: ` null ` |
+
+
+### Structure: ` refs `
+
+- ` Array item ` — ` GeoRef `
+
+### Referenced types
+
+#### ` GeoRef `
+
+` object \| object \| object \| object \| not specified \| not specified \| object \| object \| object \| object \| string `
+
+Geometry to build from, the first of these forms that fits: a reference as saved (\{"type": …\}, as timeline.inspect gives one back); a point in mm on a face, edge or vertex of a body (\{"face": \[x, y, z\]\}, \{"edge": …\} or \{"vertex": …\}), kept by its persistent name; a sketch's point or curve (\{"sketch": id or name, "point" or "curve": its id\}); a fixed point \{"point": \[x, y, z\]\}; a plane \{"plane": …\}; an axis \{"axis": X, Y, Z or a construction axis's name\}; a construction point \{"construct\_point": name\}; or a plane's name.
+
+- ` anyOf 1 ` — ` object `
+    - ` type ` — ` enum ` (required in this object): enum: ` ["point", "datum", "origin", "vertex", "edge", "face", "plane", "world", "axis", "construct_point", "sketch_point", "sketch_curve", "snap"] `
+- ` anyOf 2 ` — ` object `
+    - ` face ` — ` Point3 ` (required in this object)
+- ` anyOf 3 ` — ` object `
+    - ` edge ` — ` Point3 ` (required in this object)
+- ` anyOf 4 ` — ` object `
+    - ` vertex ` — ` Point3 ` (required in this object)
+- ` anyOf 5 ` — ` not specified \| not specified `
+    - ` sketch ` — ` SketchRef ` (required in this object)
+    - ` anyOf 1 ` — ` not specified `
+        - ` point ` — ` string ` (required in this object)
+    - ` anyOf 2 ` — ` not specified `
+        - ` curve ` — ` string ` (required in this object)
+- ` anyOf 6 ` — ` object `
+    - ` point ` — ` Point3 ` (required in this object)
+- ` anyOf 7 ` — ` object `
+    - ` plane ` — ` Plane ` (required in this object)
+- ` anyOf 8 ` — ` object `
+    - ` axis ` — ` string ` (required in this object)
+- ` anyOf 9 ` — ` object `
+    - ` construct_point ` — ` string ` (required in this object)
+- ` anyOf 10 ` — ` string `
+
+#### ` LengthExpr `
+
+` number \| string `
+
+A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` Plane `
+
+` string \| integer \| not specified \| not specified `
+
+A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's name or feature id, or an explicit plane \{"origin"?, "x\_dir", "y\_dir"\} or \{"origin"?, "normal"\}: directions \[x, y, z\] (two that aren't parallel, or a normal that isn't zero; the two directions win over normal when both are points) and an origin in mm, each coordinate a number or a length expression (default: the origin).
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
+- ` anyOf 3 ` — ` not specified \| not specified `
+    - ` origin ` — ` PointExpr3 `
+    - ` anyOf 1 ` — ` not specified `
+        - ` x_dir ` — ` Point3 ` (required in this object)
+        - ` y_dir ` — ` Point3 ` (required in this object)
+    - ` anyOf 2 ` — ` not specified `
+        - ` normal ` — ` Point3 ` (required in this object)
+
+#### ` Point3 `
+
+` array<number> \| object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` PointExpr3 `
+
+` array<LengthExpr> \| object `
+
+A point: \[x, y, z\] or \{"x", "y", "z"\}, each a number in mm or a length expression.
+
+- ` anyOf 1 ` — ` array<LengthExpr> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` LengthExpr `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` LengthExpr ` (required in this object)
+    - ` y ` — ` LengthExpr ` (required in this object)
+    - ` z ` — ` LengthExpr ` (required in this object)
+
+#### ` SketchRef `
+
+` number \| string `
+
+A sketch's feature id (a number) or its name.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "GeoRef": {
+      "anyOf": [
+        {
+          "properties": {
+            "type": {
+              "enum": [
+                "point",
+                "datum",
+                "origin",
+                "vertex",
+                "edge",
+                "face",
+                "plane",
+                "world",
+                "axis",
+                "construct_point",
+                "sketch_point",
+                "sketch_curve",
+                "snap"
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "not": {
+            "required": [
+              "type"
+            ]
+          },
+          "properties": {
+            "face": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "required": [
+            "face"
+          ],
+          "type": "object"
+        },
+        {
+          "not": {
+            "required": [
+              "type"
+            ]
+          },
+          "properties": {
+            "edge": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "required": [
+            "edge"
+          ],
+          "type": "object"
+        },
+        {
+          "not": {
+            "required": [
+              "type"
+            ]
+          },
+          "properties": {
+            "vertex": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "required": [
+            "vertex"
+          ],
+          "type": "object"
+        },
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "point": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "point"
+              ]
+            },
+            {
+              "properties": {
+                "curve": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "curve"
+              ]
+            }
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "type"
+                ]
+              }
+            ]
+          },
+          "properties": {
+            "sketch": {
+              "$ref": "#/$defs/SketchRef"
+            }
+          },
+          "required": [
+            "sketch"
+          ],
+          "type": "object"
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "required": [
+                  "sketch"
+                ]
+              }
+            ]
+          },
+          "properties": {
+            "point": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "required": [
+            "point"
+          ],
+          "type": "object"
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "required": [
+                  "sketch"
+                ]
+              }
+            ]
+          },
+          "properties": {
+            "plane": {
+              "$ref": "#/$defs/Plane"
+            }
+          },
+          "required": [
+            "plane"
+          ],
+          "type": "object"
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "required": [
+                  "sketch"
+                ]
+              },
+              {
+                "required": [
+                  "plane"
+                ]
+              }
+            ]
+          },
+          "properties": {
+            "axis": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "axis"
+          ],
+          "type": "object"
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "required": [
+                  "sketch"
+                ]
+              },
+              {
+                "required": [
+                  "plane"
+                ]
+              }
+            ]
+          },
+          "properties": {
+            "construct_point": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "construct_point"
+          ],
+          "type": "object"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Geometry to build from, the first of these forms that fits: a reference as saved ({\"type\": …}, as timeline.inspect gives one back); a point in mm on a face, edge or vertex of a body ({\"face\": [x, y, z]}, {\"edge\": …} or {\"vertex\": …}), kept by its persistent name; a sketch's point or curve ({\"sketch\": id or name, \"point\" or \"curve\": its id}); a fixed point {\"point\": [x, y, z]}; a plane {\"plane\": …}; an axis {\"axis\": X, Y, Z or a construction axis's name}; a construction point {\"construct_point\": name}; or a plane's name."
+    },
+    "LengthExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+    },
+    "Plane": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "x_dir": {
+                  "$ref": "#/$defs/Point3"
+                },
+                "y_dir": {
+                  "$ref": "#/$defs/Point3"
+                }
+              },
+              "required": [
+                "x_dir",
+                "y_dir"
+              ]
+            },
+            {
+              "properties": {
+                "normal": {
+                  "$ref": "#/$defs/Point3"
+                }
+              },
+              "required": [
+                "normal"
+              ]
+            }
+          ],
+          "properties": {
+            "origin": {
+              "$ref": "#/$defs/PointExpr3"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "description": "A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's name or feature id, or an explicit plane {\"origin\"?, \"x_dir\", \"y_dir\"} or {\"origin\"?, \"normal\"}: directions [x, y, z] (two that aren't parallel, or a normal that isn't zero; the two directions win over normal when both are points) and an origin in mm, each coordinate a number or a length expression (default: the origin)."
+    },
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    },
+    "PointExpr3": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/LengthExpr"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            "y": {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            "z": {
+              "$ref": "#/$defs/LengthExpr"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point: [x, y, z] or {\"x\", \"y\", \"z\"}, each a number in mm or a length expression."
+    },
+    "SketchRef": {
+      "description": "A sketch's feature id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Add a construction plane, axis or point (`construct.plane`, `construct.axis`,\n`construct.point`) with the first of the family's methods (`construct.plane.*`…, in the order\nthe commands are listed) that takes the references in its reference parameters, with `with`.",
+  "properties": {
+    "refs": {
+      "description": "What to build it from, one to three references in any order.",
+      "items": {
+        "$ref": "#/$defs/GeoRef"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "type": "array"
+    },
+    "with": {
+      "additionalProperties": true,
+      "default": null,
+      "description": "The method's other parameters (`offset`, `angle`, `t`, `name`…): only a method that takes\nthem all is used.",
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "refs"
+  ],
+  "title": "ConstructAutoParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`construct.plane\`, \`construct.axis\` and \`construct.point\` return: the feature, and the method they chose.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` method ` | ` string ` | Yes | The id of the CONSTRUCT command whose method was used (\`construct.plane.midplane\`…). |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |
+| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` changed_bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` created_bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` notice `
+
+- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` removed_bodies `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` FeatureNotice `
+
+` object `
+
+Something a feature's result tells the user without stopping them, with an action to take.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
+| ` message ` | ` string ` | Yes | The text to show. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` NoticeAction `
+
+` object `
+
+A command a notice offers to run.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |
+| ` label ` | ` string ` | Yes | The action's label. |
+| ` params ` | ` not specified ` | Yes | Its parameters. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "FeatureNotice": {
+      "description": "Something a feature's result tells the user without stopping them, with an action to take.",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/NoticeAction",
+          "description": "The command that changes the feature as the notice offers."
+        },
+        "contact": {
+          "description": "How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don't hold).",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "message": {
+          "description": "The text to show.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message",
+        "contact",
+        "action"
+      ],
+      "type": "object"
+    },
+    "NoticeAction": {
+      "description": "A command a notice offers to run.",
+      "properties": {
+        "command": {
+          "description": "The command's id.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "label": {
+          "description": "The action's label.",
+          "type": "string"
+        },
+        "params": {
+          "description": "Its parameters."
+        }
+      },
+      "required": [
+        "label",
+        "command",
+        "params"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `construct.plane`, `construct.axis` and `construct.point` return: the feature, and the\nmethod they chose.",
+  "properties": {
+    "bodies": {
+      "description": "Every body after the feature.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "changed_bodies": {
+      "description": "Bodies that were there before and now have other geometry.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "created_bodies": {
+      "description": "The bodies the feature made.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "feature": {
+      "description": "The new feature's id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "method": {
+      "description": "The id of the CONSTRUCT command whose method was used (`construct.plane.midplane`…).",
+      "type": "string"
+    },
+    "ms": {
+      "description": "How long the feature took to evaluate, in milliseconds.",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "The new feature's name.",
+      "type": "string"
+    },
+    "notice": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FeatureNotice"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body."
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "removed_bodies": {
+      "description": "Bodies that are gone.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "warning": {
+      "description": "A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "method",
+    "feature",
+    "name",
+    "bodies",
+    "created_bodies",
+    "changed_bodies",
+    "removed_bodies",
+    "warning",
+    "ms"
+  ],
+  "title": "ConstructAutoResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+refs: 1-3 refs in any order; with?: {the method's other parameters: offset, angle, t, name…}. Builds with the first of the family's CONSTRUCT commands that takes the refs in its reference parameters (and every key of `with`). Returns method: the command used
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "axis",
+  "id": "construct.axis",
+  "label": "Axis",
+  "panel": "CONSTRUCT",
+  "params": "refs: 1-3 refs in any order; with?: {the method's other parameters: offset, angle, t, name…}. Builds with the first of the family's CONSTRUCT commands that takes the refs in its reference parameters (and every key of `with`). Returns method: the command used",
+  "shortcut": null,
+  "tab": "SOLID"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.50.0 (current) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/construct.axis.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/construct.axis.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/construct.axis.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/construct.axis.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/construct.axis.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

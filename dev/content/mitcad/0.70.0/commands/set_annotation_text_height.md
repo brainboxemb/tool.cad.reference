@@ -1,0 +1,96 @@
+{
+  "referenceBackend": "mitcad",
+  "referenceCategory": "commands",
+  "referenceKind": "command",
+  "referenceVersion": "0.70.0",
+  "title": "set_annotation_text_height",
+  "type": "reference",
+  "url": "/mitcad/0.70.0/commands/set_annotation_text_height.html"
+}
+
+Commands · headless MCP
+
+[Native JSON](../../../../mitcad/0.70.0/commands/set_annotation_text_height.json)
+
+Annotations' look: text height, Auto colour and placement
+
+[Schema-only JSON](../../../../mitcad/0.70.0/schemas/set_annotation_text_height.json)
+
+## Native command JSON Schema
+
+Sets the height of the annotations' texts in the design. Its reference: model\_reference \{"command": "set\_annotation\_text\_height"\}.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` cmd ` | ` "set_annotation_text_height" ` | Yes |  |
+| ` text_height ` | ` number \| null ` | No | mm, or null (left out) for the automatic height by the size of what is annotated; minimum: ` 0.1 `; maximum: ` 1000 ` |
+
+
+### Upstream examples (not replay-verified)
+
+```json
+[
+  {
+    "cmd": "set_annotation_text_height",
+    "text_height": 3.5
+  },
+  {
+    "cmd": "set_annotation_text_height",
+    "text_height": null
+  }
+]
+```
+
+### Exact Native command JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sets the height of the annotations' texts in the design. Its reference: model_reference {\"command\": \"set_annotation_text_height\"}.",
+  "examples": [
+    {
+      "cmd": "set_annotation_text_height",
+      "text_height": 3.5
+    },
+    {
+      "cmd": "set_annotation_text_height",
+      "text_height": null
+    }
+  ],
+  "properties": {
+    "cmd": {
+      "const": "set_annotation_text_height"
+    },
+    "text_height": {
+      "description": "mm, or null (left out) for the automatic height by the size of what is annotated",
+      "maximum": 1000,
+      "minimum": 0.1,
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "cmd"
+  ],
+  "title": "set_annotation_text_height",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Native reference text
+
+Annotations' look: text height, Auto colour and placement
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_annotation_text_height` | `text_height`: mm, 0.1 to 1000, or `null` for the automatic one | undo step `Annotation Text Height` (nothing to recompute), none when nothing changes; out of range refused (`an annotation text height is 0.1 to 1000 mm, got 0`) |

@@ -1,0 +1,128 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "diagnostics",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "diagnostics.crash_reports.clear",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/diagnostics.crash_reports.clear.html"
+}
+
+Delete Crash Reports
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/diagnostics.crash_reports.clear.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/diagnostics.crash_reports.clear.json)
+
+## Input JSON Schema
+
+Delete one crash report, or all of them.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` id ` | ` string \| null ` | No | The report to delete, as \`diagnostics.crash\_reports\` lists it. Default: every report. An id that names no report deletes nothing.; default: ` null ` |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Delete one crash report, or all of them.",
+  "properties": {
+    "id": {
+      "default": null,
+      "description": "The report to delete, as `diagnostics.crash_reports` lists it. Default: every report. An\nid that names no report deletes nothing.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "CrashReportsClearParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`diagnostics.crash\_reports.clear\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` deleted ` | ` integer ` | Yes | How many reports were deleted.; minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `diagnostics.crash_reports.clear` returns.",
+  "properties": {
+    "deleted": {
+      "description": "How many reports were deleted.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "deleted"
+  ],
+  "title": "CrashReportsCleared",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+id?: one report (default: all). Returns {deleted}
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "delete",
+  "id": "diagnostics.crash_reports.clear",
+  "label": "Delete Crash Reports",
+  "panel": "",
+  "params": "id?: one report (default: all). Returns {deleted}",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/diagnostics.crash_reports.clear.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/diagnostics.crash_reports.clear.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/diagnostics.crash_reports.clear.md) | unchanged | output: modified |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/diagnostics.crash_reports.clear.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/diagnostics.crash_reports.clear.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

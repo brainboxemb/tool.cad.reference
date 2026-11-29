@@ -1,0 +1,282 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "render",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "render.compare",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/render.compare.html"
+}
+
+Compare Images
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/render.compare.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.compare.json)
+
+## Input JSON Schema
+
+- ` anyOf 1 ` — ` CompareOff `
+- ` anyOf 2 ` — ` ComparePair `
+
+### Referenced types
+
+#### ` CompareOff `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` off ` | ` boolean ` | Yes | Must be true. Leave comparison without changing retained results. |
+
+
+#### ` ComparePair `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` left ` | ` CompareSide ` | Yes |  |
+| ` right ` | ` CompareSide ` | Yes |  |
+
+
+#### ` CompareSide `
+
+` LiveSide \| integer `
+
+A live product view or a retained result's zero-based index (oldest first).
+
+- ` anyOf 1 ` — ` LiveSide `
+- ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 7 `; format: ` "uint32" `
+
+#### ` LiveSide `
+
+` string `
+
+enum: ` ["live"] `
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "CompareOff": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "description": "Must be true. Leave comparison without changing retained results.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "off"
+      ],
+      "type": "object"
+    },
+    "ComparePair": {
+      "additionalProperties": false,
+      "properties": {
+        "left": {
+          "$ref": "#/$defs/CompareSide"
+        },
+        "right": {
+          "$ref": "#/$defs/CompareSide"
+        }
+      },
+      "required": [
+        "left",
+        "right"
+      ],
+      "type": "object"
+    },
+    "CompareSide": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LiveSide"
+        },
+        {
+          "format": "uint32",
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        }
+      ],
+      "description": "A live product view or a retained result's zero-based index (oldest first)."
+    },
+    "LiveSide": {
+      "enum": [
+        "live"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/CompareOff"
+    },
+    {
+      "$ref": "#/$defs/ComparePair"
+    }
+  ],
+  "title": "CompareParams"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+- ` anyOf 1 ` — ` CompareOff `
+- ` anyOf 2 ` — ` ComparePair `
+
+### Referenced types
+
+#### ` CompareOff `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` off ` | ` boolean ` | Yes | Must be true. Leave comparison without changing retained results. |
+
+
+#### ` ComparePair `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` left ` | ` CompareSide ` | Yes |  |
+| ` right ` | ` CompareSide ` | Yes |  |
+
+
+#### ` CompareSide `
+
+` LiveSide \| integer `
+
+A live product view or a retained result's zero-based index (oldest first).
+
+- ` anyOf 1 ` — ` LiveSide `
+- ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 7 `; format: ` "uint32" `
+
+#### ` LiveSide `
+
+` string `
+
+enum: ` ["live"] `
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "CompareOff": {
+      "additionalProperties": false,
+      "properties": {
+        "off": {
+          "description": "Must be true. Leave comparison without changing retained results.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "off"
+      ],
+      "type": "object"
+    },
+    "ComparePair": {
+      "additionalProperties": false,
+      "properties": {
+        "left": {
+          "$ref": "#/$defs/CompareSide"
+        },
+        "right": {
+          "$ref": "#/$defs/CompareSide"
+        }
+      },
+      "required": [
+        "left",
+        "right"
+      ],
+      "type": "object"
+    },
+    "CompareSide": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LiveSide"
+        },
+        {
+          "format": "uint32",
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        }
+      ],
+      "description": "A live product view or a retained result's zero-based index (oldest first)."
+    },
+    "LiveSide": {
+      "enum": [
+        "live"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/CompareOff"
+    },
+    {
+      "$ref": "#/$defs/ComparePair"
+    }
+  ],
+  "title": "CompareParams"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+left, right: live or retained result index 0..7 (oldest first), distinct and retained; OR off:true. Validated per-document comparison view request; headless echo, no rendering or design/history change.
+```
+
+```json
+{
+  "disabled_reason": "no completed render results are retained",
+  "enabled": false,
+  "icon": "compare",
+  "id": "render.compare",
+  "label": "Compare Images",
+  "panel": "RESULT",
+  "params": "left, right: live or retained result index 0..7 (oldest first), distinct and retained; OR off:true. Validated per-document comparison view request; headless echo, no rendering or design/history change.",
+  "shortcut": null,
+  "tab": "RENDER"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/render.compare.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/render.compare.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/render.compare.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/render.compare.md) | unchanged | unchanged |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/render.compare.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

@@ -1,0 +1,242 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "motion",
+  "referenceKind": "command",
+  "referenceVersion": "0.42.0",
+  "title": "motion.list",
+  "type": "reference",
+  "url": "/solidcraft/0.42.0/commands/motion.list.html"
+}
+
+List Motion Studies
+
+[Registry JSON](../../../../solidcraft/0.42.0/commands/motion.list.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/motion.list.json)
+
+## Input JSON Schema
+
+List the design's motion studies, each with its keys in the units \`motion.study\` takes, and its associative traces. Nothing is changed.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "List the design's motion studies, each with its keys in the units `motion.study` takes, and its\nassociative traces. Nothing is changed.",
+  "title": "MotionListParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`motion.list\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` studies ` | ` array<MotionStudyInfo> ` | Yes |  |
+| ` traces ` | ` array<object> ` | Yes | The design's associative traces, each \`\{sketch, motion, samples, error\}\`: the sketch (by id) the trace draws into, the motion it follows (a joint's range or a study), how many samples it takes (\`null\`: automatic), and why it last failed (\`null\` when it didn't). |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` studies `
+
+- ` Array item ` — ` MotionStudyInfo `
+
+### Structure: ` traces `
+
+- ` Array item ` — ` object `
+
+### Referenced types
+
+#### ` MotionStudyInfo `
+
+` object `
+
+A motion study, in the form \`motion.study\` takes it back unchanged.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| ` keys ` | ` array<MotionStudyKeyInfo> ` | Yes |  |
+| ` name ` | ` string ` | Yes |  |
+| ` steps ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
+
+
+#### ` MotionStudyKeyInfo `
+
+` object `
+
+One key of a study.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` index ` | ` integer ` | Yes | Which of its values.; minimum: ` 0 `; format: ` "uint" ` |
+| ` joint ` | ` integer ` | Yes | The joint's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` joint_name ` | ` string ` | Yes | Its name; its id, as text, when the joint is gone. |
+| ` points ` | ` array<array<number>> ` | Yes | \[step, value\] pairs. |
+| ` unit ` | ` string ` | Yes | \`deg\` for an angle, \`mm\` for a distance: the unit of the points' values. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "MotionStudyInfo": {
+      "description": "A motion study, in the form `motion.study` takes it back unchanged.",
+      "properties": {
+        "id": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "keys": {
+          "items": {
+            "$ref": "#/$defs/MotionStudyKeyInfo"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "steps": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "steps",
+        "keys"
+      ],
+      "type": "object"
+    },
+    "MotionStudyKeyInfo": {
+      "description": "One key of a study.",
+      "properties": {
+        "index": {
+          "description": "Which of its values.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "joint": {
+          "description": "The joint's id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "joint_name": {
+          "description": "Its name; its id, as text, when the joint is gone.",
+          "type": "string"
+        },
+        "points": {
+          "description": "[step, value] pairs.",
+          "items": {
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "unit": {
+          "description": "`deg` for an angle, `mm` for a distance: the unit of the points' values.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "joint",
+        "joint_name",
+        "index",
+        "unit",
+        "points"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `motion.list` returns.",
+  "properties": {
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "studies": {
+      "items": {
+        "$ref": "#/$defs/MotionStudyInfo"
+      },
+      "type": "array"
+    },
+    "traces": {
+      "description": "The design's associative traces, each `{sketch, motion, samples, error}`: the sketch\n(by id) the trace draws into, the motion it follows (a joint's range or a study), how many\nsamples it takes (`null`: automatic), and why it last failed (`null` when it didn't).",
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "studies",
+    "traces"
+  ],
+  "title": "MotionStudies",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "list",
+  "id": "motion.list",
+  "label": "List Motion Studies",
+  "panel": "",
+  "params": "",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/motion.list.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/motion.list.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/motion.list.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/motion.list.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/motion.list.md) | unchanged | unchanged |
+| 0.42.0 (current) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

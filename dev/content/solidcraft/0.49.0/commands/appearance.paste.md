@@ -1,0 +1,491 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "appearance",
+  "referenceKind": "command",
+  "referenceVersion": "0.49.0",
+  "title": "appearance.paste",
+  "type": "reference",
+  "url": "/solidcraft/0.49.0/commands/appearance.paste.html"
+}
+
+Paste Look
+
+[Registry JSON](../../../../solidcraft/0.49.0/commands/appearance.paste.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/appearance.paste.json)
+
+## Input JSON Schema
+
+\`appearance.paste\` takes the targets of \`appearance.assign\` and no look of its own: it applies what \`appearance.copy\` put in the session's look clipboard. Naming a look here (\`appearance\`, \`color\`, \`opacity\`, \`name\` or \`pbr\`) is refused rather than dropped in silence, and the reply is the same object \`appearance.assign\` answers with.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bodies ` | ` StringList \| null ` | No | Bodies, by name (a placed copy's name, \`KB (K:2)\`, means the body it shows). |
+| ` body ` | ` string \| null ` | No | The body the \`faces\` points are on, for points that don't name one. Default: the nearest body with a face there.; default: ` null ` |
+| ` components ` | ` StringList \| null ` | No | Components, by name or id, or a placement's name (\`K:2\`). |
+| ` faces ` | ` FaceSpots \| null ` | No | Faces, by a point on each, at most 10000. |
+
+
+### Structure: ` bodies `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` components `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` faces `
+
+- ` anyOf 1 ` — ` FaceSpots `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` FaceSpots `
+
+` array<Point3 \| object> `
+
+Points in mm, one on each face: \[x, y, z\], or \{"point": \[x, y, z\], "body": name\} to say which body.; maxItems: ` 10000 `
+
+- ` Array item ` — ` Point3 \| object `
+    - ` anyOf 1 ` — ` Point3 `
+    - ` anyOf 2 ` — ` object `
+        - ` body ` — ` string `
+        - ` point ` — ` Point3 ` (required in this object)
+
+#### ` Point3 `
+
+` array<number> \| object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` StringList `
+
+` string \| array<string> `
+
+A name, or a list of names.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "FaceSpots": {
+      "description": "Points in mm, one on each face: [x, y, z], or {\"point\": [x, y, z], \"body\": name} to say which body.",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Point3"
+          },
+          {
+            "properties": {
+              "body": {
+                "type": "string"
+              },
+              "point": {
+                "$ref": "#/$defs/Point3"
+              }
+            },
+            "required": [
+              "point"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "maxItems": 10000,
+      "type": "array"
+    },
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    },
+    "StringList": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      ],
+      "description": "A name, or a list of names."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`appearance.paste` takes the targets of `appearance.assign` and no look of its own: it applies\nwhat `appearance.copy` put in the session's look clipboard. Naming a look here (`appearance`,\n`color`, `opacity`, `name` or `pbr`) is refused rather than dropped in silence, and the reply is\nthe same object `appearance.assign` answers with.",
+  "properties": {
+    "bodies": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Bodies, by name (a placed copy's name, `KB (K:2)`, means the body it shows)."
+    },
+    "body": {
+      "default": null,
+      "description": "The body the `faces` points are on, for points that don't name one. Default: the\nnearest body with a face there.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "components": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Components, by name or id, or a placement's name (`K:2`)."
+    },
+    "faces": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaceSpots"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Faces, by a point on each, at most 10000."
+    }
+  },
+  "title": "AppearancePasteParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`appearance.assign\` returns: the targets, and the look they got (\`null\`: cleared).
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` appearance ` | ` LookReply \| null ` | Yes |  |
+| ` bodies ` | ` array<string> ` | Yes |  |
+| ` components ` | ` array<integer> ` | Yes | The components, by id. |
+| ` faces ` | ` array<FaceSpot> ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` appearance `
+
+- ` anyOf 1 ` — ` LookReply `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` components `
+
+- ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
+
+### Structure: ` faces `
+
+- ` Array item ` — ` FaceSpot `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` FaceSpot `
+
+` object `
+
+A face with a look of its own: its body and the point on it the look was given at.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes |  |
+| ` point ` | ` array<number> ` | Yes | \`\[x, y, z\]\` in mm.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` LookReply `
+
+` object `
+
+A look, as the appearance commands report it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
+| ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque).; format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` pbr ` | ` PbrReply \| null ` | No | Its opaque PBR response, when it has one. |
+
+
+#### ` PbrReply `
+
+` object `
+
+A look's PBR response, as the appearance commands report it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dielectric_ior ` | ` number ` | Yes | format: ` "double" ` |
+| ` metallic ` | ` number ` | Yes | format: ` "double" ` |
+| ` roughness ` | ` number ` | Yes | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "FaceSpot": {
+      "description": "A face with a look of its own: its body and the point on it the look was given at.",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "point": {
+          "description": "`[x, y, z]` in mm.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "body",
+        "point"
+      ],
+      "type": "object"
+    },
+    "LookReply": {
+      "description": "A look, as the appearance commands report it.",
+      "properties": {
+        "color": {
+          "description": "`\"#rrggbb\"`.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The library appearance's or recipe's name, or the look's label (`Custom` for a plain\ncolour).",
+          "type": "string"
+        },
+        "opacity": {
+          "description": "0 (clear) to 1 (opaque).",
+          "format": "double",
+          "type": "number"
+        },
+        "pbr": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PbrReply"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its opaque PBR response, when it has one."
+        }
+      },
+      "required": [
+        "name",
+        "color",
+        "opacity"
+      ],
+      "type": "object"
+    },
+    "PbrReply": {
+      "description": "A look's PBR response, as the appearance commands report it.",
+      "properties": {
+        "dielectric_ior": {
+          "format": "double",
+          "type": "number"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "metallic": {
+          "format": "double",
+          "type": "number"
+        },
+        "roughness": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "metallic",
+        "roughness",
+        "dielectric_ior"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `appearance.assign` returns: the targets, and the look they got (`null`: cleared).",
+  "properties": {
+    "appearance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LookReply"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "bodies": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "components": {
+      "description": "The components, by id.",
+      "items": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "array"
+    },
+    "faces": {
+      "items": {
+        "$ref": "#/$defs/FaceSpot"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "bodies",
+    "faces",
+    "components",
+    "appearance"
+  ],
+  "title": "AppearanceAssignResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+bodies/faces/components: appearance.assign targets, and no look keys: the look is the one appearance.copy put in the clipboard. Applies it atomically in one undo step; no dialogs.
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "paste",
+  "id": "appearance.paste",
+  "label": "Paste Look",
+  "panel": "",
+  "params": "bodies/faces/components: appearance.assign targets, and no look keys: the look is the one appearance.copy put in the clipboard. Applies it atomically in one undo step; no dialogs.",
+  "shortcut": "Ctrl+Alt+V",
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/appearance.paste.md) | unchanged | unchanged |
+| 0.49.0 (current) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/appearance.paste.md) | metadata changed | input: introduced, output: introduced |
+| [0.45.0](../../0.45.0/commands/appearance.paste.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/appearance.paste.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/appearance.paste.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

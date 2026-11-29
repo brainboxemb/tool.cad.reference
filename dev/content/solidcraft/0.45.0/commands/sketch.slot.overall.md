@@ -1,0 +1,383 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "sketch.slot.overall",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/sketch.slot.overall.html"
+}
+
+Overall Slot
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.slot.overall.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.slot.overall.json)
+
+## Input JSON Schema
+
+Draw a slot from the two ends of its whole length and its width.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` p0 ` | ` Point2 ` | Yes | The outer end of one round end, on the slot's axis, as \[x, y\] or \{x, y\} in mm. An expression, a point's id or a snap is not taken. |
+| ` p1 ` | ` Point2 ` | Yes | The outer end of the other round end. The distance from \`p0\` must be more than \`width\`. |
+| ` width ` | ` LengthExpr ` | Yes | The width of the slot, in mm: a number, or an expression over the design's parameters, which makes the width a dimension driven by them. Positive. |
+| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true.; default: ` null ` |
+| ` sketch ` | ` SketchTarget \| null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` LengthExpr `
+
+` number \| string `
+
+A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` Point2 `
+
+` array<number> \| object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "LengthExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+    },
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Draw a slot from the two ends of its whole length and its width.",
+  "properties": {
+    "connect": {
+      "default": null,
+      "description": "Make a new point that lands exactly on an existing point (the origin too) coincident with\nit. Default: true.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "p0": {
+      "$ref": "#/$defs/Point2",
+      "description": "The outer end of one round end, on the slot's axis, as [x, y] or {x, y} in mm. An\nexpression, a point's id or a snap is not taken."
+    },
+    "p1": {
+      "$ref": "#/$defs/Point2",
+      "description": "The outer end of the other round end. The distance from `p0` must be more than `width`."
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch to draw in: its feature id or name. Default: the one being edited."
+    },
+    "width": {
+      "$ref": "#/$defs/LengthExpr",
+      "description": "The width of the slot, in mm: a number, or an expression over the design's parameters,\nwhich makes the width a dimension driven by them. Positive."
+    }
+  },
+  "required": [
+    "p0",
+    "p1",
+    "width"
+  ],
+  "title": "SlotOverallParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What a straight slot returns, including its construction centre and middle point.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` centre_line ` | ` string \| null ` | Yes |  |
+| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |
+| ` curves ` | ` array<string> ` | Yes | The ids of the curves drawn, in order. |
+| ` middle ` | ` string \| null ` | Yes |  |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` constraints `
+
+- ` Array item ` — ` string `
+
+### Structure: ` created `
+
+- ` anyOf 1 ` — ` Created `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` curves `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` Created `
+
+` object `
+
+What a command added to its sketch: the ids that the sketch has now and did not before.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array<string> ` | Yes | Curve ids. |
+| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
+| ` points ` | ` array<string> ` | Yes | Point ids. |
+| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "Created": {
+      "description": "What a command added to its sketch: the ids that the sketch has now and did not before.",
+      "properties": {
+        "constraints": {
+          "description": "Constraint ids, dimensions not among them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "curves": {
+          "description": "Curve ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dimensions": {
+          "description": "Dimension ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "points": {
+          "description": "Point ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "wires": {
+          "description": "The ids of 3D curves, when the command made any.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "points",
+        "curves",
+        "constraints",
+        "dimensions"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What a straight slot returns, including its construction centre and middle point.",
+  "properties": {
+    "centre_line": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "constraints": {
+      "description": "The ids of the constraints added besides the curves' own: a coincident for a point that\nlanded on an existing one, a point on the curve for a point that was given by id, a radius\nfor a size given as an expression, what `infer` added.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "created": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Created"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Everything the call added to the sketch: `{points, curves, constraints, dimensions}`, and\n`wires` when there are any."
+    },
+    "curves": {
+      "description": "The ids of the curves drawn, in order.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "middle": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "curves",
+    "constraints",
+    "sketch",
+    "centre_line",
+    "middle"
+  ],
+  "title": "SlotResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+p0, p1: overall ends, width: number or expression (an expression naming a parameter is a dimension driven by it); returns centre_line (construction, between the arc centres) and middle (the point held at its midpoint); connect?: bool (default true: a new point landing exactly on an existing point, the origin too, is made coincident with it). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "slot_overall",
+  "id": "sketch.slot.overall",
+  "label": "Overall Slot",
+  "panel": "CREATE",
+  "params": "p0, p1: overall ends, width: number or expression (an expression naming a parameter is a dimension driven by it); returns centre_line (construction, between the arc centres) and middle (the point held at its midpoint); connect?: bool (default true: a new point landing exactly on an existing point, the origin too, is made coincident with it). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.slot.overall.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.slot.overall.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.slot.overall.md) | unchanged | output: modified |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/sketch.slot.overall.md) | metadata changed | input: modified |
+| [0.42.0](../../0.42.0/commands/sketch.slot.overall.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.
