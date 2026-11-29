@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad rename_parameter_group</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="rename_parameter_group.json">Native JSON</a></nav><h1>rename_parameter_group</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Commands &gt; Timeline and parameters</p><h2>Native command JSON Schema</h2><p><a href="../schemas/rename_parameter_group.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Renames a group of user parameters: its subgroups and the parameters in them follow. Refused when another group has the new path. Result: group (the new path). Its reference: model_reference {\&quot;command\&quot;: \&quot;rename_parameter_group\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;rename_parameter_group&quot;,
+      &quot;group&quot;: &quot;Cabinet/Doors&quot;,
+      &quot;new_group&quot;: &quot;Cabinet/Fronts&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;rename_parameter_group&quot;
+    },
+    &quot;group&quot;: {
+      &quot;description&quot;: &quot;The group&#x27;s path&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;new_group&quot;: {
+      &quot;description&quot;: &quot;Its whole new path (Cabinet/Fronts)&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;group&quot;,
+    &quot;new_group&quot;
+  ],
+  &quot;title&quot;: &quot;rename_parameter_group&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Commands &gt; Timeline and parameters
+
+| Command | Fields | Result |
+|---|---|---|
+| `rename_parameter_group` | `group`, `new_group` (the whole new path) | `group`: the new path |
+
+## Parameter groups
+
+- **Rename.** `rename_parameter_group` gives a group a whole new path
+  (`{&quot;group&quot;: &quot;Cabinet&quot;, &quot;new_group&quot;: &quot;Table&quot;}`, `Rename Parameter Group
+  Cabinet to Table`): its subgroups and every parameter in them follow
+  (`Cabinet/Doors` becomes `Table/Doors`). A new path may put the group
+  under another one (`Material/Fronts`); the parents it lacks are made.
+  Refused: a group that does not exist, a path another group has, and a
+  path within the group itself. The same path is no undo step.
+</pre></details></body></html>

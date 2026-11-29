@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad delete_print_profile</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="delete_print_profile.json">Native JSON</a></nav><h1>delete_print_profile</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Print profiles</p><h2>Native command JSON Schema</h2><p><a href="../schemas/delete_print_profile.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Deletes the design&#x27;s profile (or, with library, that library&#x27;s item). Result: owners (the components, occurrences and bodies that chose it; with library: path, kept, removed). Its reference: model_reference {\&quot;command\&quot;: \&quot;delete_print_profile\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;delete_print_profile&quot;,
+      &quot;id&quot;: &quot;process1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;delete_print_profile&quot;
+    },
+    &quot;id&quot;: {
+      &quot;description&quot;: &quot;The profile&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;kind&quot;: {
+      &quot;description&quot;: &quot;With library: which, when the library has a printer and a process of the id&quot;,
+      &quot;enum&quot;: [
+        &quot;printer&quot;,
+        &quot;process&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;library&quot;: {
+      &quot;description&quot;: &quot;user or project: that library&#x27;s item is deleted&quot;,
+      &quot;enum&quot;: [
+        &quot;user&quot;,
+        &quot;project&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;project&quot;: {
+      &quot;description&quot;: &quot;The project&#x27;s folder, when the design is in one (the project library&#x27;s place)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;id&quot;
+  ],
+  &quot;title&quot;: &quot;delete_print_profile&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;MCP refuses its library form: library given as a library&#x27;s name (or based_on as an object) reads or writes that library&#x27;s folder; leave them out to work on the design&#x27;s own items.&quot;,
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Print profiles
+
+| Command | Fields | Result |
+|---|---|---|
+| `delete_print_profile` | `id`; with `library` (and `kind` when the library has a printer and a process of the id) see *Items where they live* ([Print profiles](#print-profiles)) | `owners`: the components, occurrences and bodies that chose it, which no longer do; undo step `Delete Profile Bench printer` |
+
+Print profiles
+
+| Command | Fields | Result |
+|---|---|---|
+| `delete_material`, `delete_print_profile` with `library` | `library`, `project`, `id`, `kind` (a profile&#x27;s, when needed) | `path` (removed), `kept` (the design&#x27;s copies that stay, its own unsaved items now), `removed` (unused copies taken out); one undo step with the file |
+
+## Print profiles
+
+- **Deleted from its library.** `delete_material` and
+  `delete_print_profile` with `library` remove the item&#x27;s file. A design
+  copy that bodies or components use (a material) or an owner chose (a
+  profile) stays as the design&#x27;s own unsaved item (its `origin` goes);
+  an unused copy goes. The file and the design are one undo step: undo
+  brings the file back.
+</pre></details></body></html>

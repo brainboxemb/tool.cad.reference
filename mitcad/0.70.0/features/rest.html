@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad rest</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="rest.json">Native JSON</a></nav><h1>rest</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Plastic part features &gt; rest</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;rest&quot;, &quot;body&quot;: &quot;F10.b0&quot;, &quot;face&quot;: &quot;F10:top&quot;, &quot;point&quot;: [430, 30, 3],
+ &quot;along&quot;: [1, 0, 0], &quot;width&quot;: 10, &quot;length&quot;: 20, &quot;height&quot;: 4,
+ &quot;draft_angle&quot;: &quot;2 deg&quot;, &quot;thickness&quot;: 1, &quot;rule&quot;: &quot;F2&quot;}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### rest
+
+```json
+{&quot;type&quot;: &quot;rest&quot;, &quot;body&quot;: &quot;F10.b0&quot;, &quot;face&quot;: &quot;F10:top&quot;, &quot;point&quot;: [430, 30, 3],
+ &quot;along&quot;: [1, 0, 0], &quot;width&quot;: 10, &quot;length&quot;: 20, &quot;height&quot;: 4,
+ &quot;draft_angle&quot;: &quot;2 deg&quot;, &quot;thickness&quot;: 1, &quot;rule&quot;: &quot;F2&quot;}
+```
+
+A pad centred on the point: round (`width` the diameter) or, with
+`length`, a rectangle `length` along `along` (default the direction × X,
+as a boss&#x27;s first rib) and `width` across; `height` high, narrowing
+by its draft (default the rule&#x27;s, else none), solid or with `thickness` a
+wall (thinner than half its width). Faces: its walls `side(c1)` …
+`side(c4)` (round: `side(c1)`), its hollow&#x27;s `side(c5)` … (`side(c2)`),
+its top `end(…)`. Refused: a draft that closes it (or its wall) before its
+top. It can be patterned and mirrored.
+
+Tests: `core/model-tests/parts/src/plastic_tests.rs` (mock kernel),
+`cli.plastic` (`tools/cli/tests/plastic.json`: analytic volumes, round
+rims, the rules&#x27; defaults and warnings, refusals), the `.solidcraft` test
+design `plastic` (`cli.import_solidcraft`) and `tools/ui-plastic-test.sh`.
+</pre></details></body></html>

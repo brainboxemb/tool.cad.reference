@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad print_overhangs</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="print_overhangs.json">Native JSON</a></nav><h1>print_overhangs</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Print analysis</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Print analysis
+
+| Query | Fields | Result |
+|---|---|---|
+| `print_overhangs` | `bodies`, `down` ([x, y, z], any length) or `bed_face` (a face reference; not both; neither: [0, 0, −1]), `angle` (45), `deviation` (mm; the 3MF export&#x27;s 0.03 when left out) | `down` (unit), `angle`, `bodies`: [{`body`, `name`, `area` (mm²), `overhang_area` (mm²), `share` (0 to 1), `triangles`: [[x, y, z, x, y, z, x, y, z], …]}], `overhang_area`, `area` and `share` of all of them |
+
+## Print analysis
+
+- **Cancellation:** run inside a model job (`Document::attach_job`, the
+  job&#x27;s `RecomputeMonitor`, [Progress and
+  cancellation](#progress-and-cancellation)), `print_overhangs` and
+  `print_thickness` check the job between bodies and the rays check it
+  every 256 triangles; a cancelled one is rejected with `the computation
+  was cancelled` and keeps nothing. Without a job (`mitcad-cli`) they run
+  to the end.
+</pre></details></body></html>

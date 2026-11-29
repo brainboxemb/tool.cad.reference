@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad constraint_row</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="constraint_row.json">Native JSON</a></nav><h1>constraint_row</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Assembly constraints</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Assembly constraints
+
+| Query | Fields | Result |
+|---|---|---|
+| `constraint_row` | `a`, `b` (references; `occurrence` from `component`, uids or names), `a2`, `b2`, `type` (optional), `component` (the active one when left out) | `kinds` {`a`, `b`: `point`, `plane`, `axis`, `circle`, `cylinder`, `sphere`}, `types` (those the references fit, the likeliest first: two circles an insert, a circle and a cylinder an axis insert, a cylinder or sphere with a plane, or spheres, a tangent, else an align), `type` (the first), `measures` (in the component at the marker: `offset` a&#x27;s origin above b&#x27;s plane or a points&#x27; distance, `angle` between the z axes, `twist` a&#x27;s x axis about b&#x27;s z); with `type`: `fits` and `error` |
+
+## Assembly constraints
+
+- **Lock rotation.** An insert (either) with `lock_rotation` also holds
+  the turn about the axis: a&#x27;s x axis at `angle` about b&#x27;s z axis from
+  b&#x27;s x axis. The application records the turn where the picks are
+  (the `constraint_row` query&#x27;s `twist`); without `angle` it is 0.
+</pre></details></body></html>

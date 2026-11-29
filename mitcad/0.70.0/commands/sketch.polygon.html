@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.polygon</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.polygon.json">Native JSON</a></nav><h1>sketch.polygon</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.polygon.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;A regular polygon of joined lines on a construction circle. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.polygon\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;center&quot;: [
+        0,
+        0
+      ],
+      &quot;cmd&quot;: &quot;sketch.polygon&quot;,
+      &quot;sides&quot;: 6,
+      &quot;sketch&quot;: &quot;F1&quot;,
+      &quot;vertex&quot;: [
+        10,
+        0
+      ]
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;center&quot;: {
+      &quot;description&quot;: &quot;Its centre: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;number&quot;,
+              &quot;string&quot;
+            ]
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ]
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.polygon&quot;
+    },
+    &quot;construction&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Construction lines&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;inscribed&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;Inscribed (vertex is a corner) or circumscribed&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;sides&quot;: {
+      &quot;description&quot;: &quot;Its number of sides&quot;,
+      &quot;maximum&quot;: 256,
+      &quot;minimum&quot;: 3,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;vertex&quot;: {
+      &quot;description&quot;: &quot;Its first corner (inscribed), or a side&#x27;s middle (circumscribed: a position of numbers): an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;number&quot;,
+              &quot;string&quot;
+            ]
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;center&quot;,
+    &quot;vertex&quot;,
+    &quot;sides&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.polygon&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Sketch commands
+
+| Command | Fields | Notes |
+|---|---|---|
+| `sketch.polygon` | `center`, `vertex` (point inputs, mitcad#1269: an existing point as `center` is the polygon&#x27;s centre point, no new one is made; as the `vertex` of an inscribed polygon it is the first corner; a circumscribed polygon&#x27;s `vertex` is a position [x, y] only), `sides` (3–256), `inscribed` (default true; false: `vertex` is a side&#x27;s middle), `construction` | joined lines that stay a regular polygon (four degrees of freedom: placement, orientation, size; mitcad#303): inscribed, equal sides with the corners on a construction circle; circumscribed, the sides tangent to a construction circle and the corners on a second construction circle around the same centre point (the first circle is the one through `vertex`). Polygons stored earlier keep their constraints |
+
+## Point coordinates as expressions
+
+A coordinate of a new point of a drawing command is a number or a text:
+`sketch.add_point`&#x27;s `at`, and the point inputs of `sketch.add_line`,
+`sketch.rectangle`, `sketch.circle`, `sketch.arc`, `sketch.polygon`,
+`sketch.slot`, `sketch.ellipse` and `sketch.spline`.
+</pre></details></body></html>

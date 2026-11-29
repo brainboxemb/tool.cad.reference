@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad gravity.clear</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="gravity.clear.json">Native JSON</a></nav><h1>gravity.clear</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Gravity &gt; Commands</p><h2>Native command JSON Schema</h2><p><a href="../schemas/gravity.clear.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Takes the design&#x27;s direction of gravity away; an item that hangs is let go (put back as it was). Result: as the gravity query. model_reference {\&quot;section\&quot;: \&quot;Gravity (mitcad#1713)\&quot;}. Its reference: model_reference {\&quot;command\&quot;: \&quot;gravity.clear\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;gravity.clear&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;gravity.clear&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;
+  ],
+  &quot;title&quot;: &quot;gravity.clear&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Gravity &gt; Commands
+
+| Command | Fields | Result |
+|---|---|---|
+| `gravity.clear` | | the same; undo step `Clear Gravity` |
+
+### Gravity &gt; Commands
+
+A Flex item that hangs while the direction changes (the Let It Hang
+panel&#x27;s Direction From) goes on hanging and settles again toward the new
+direction, among the bodies as they are after the change; `gravity.clear`
+leaves no direction, so it is let go (put back as it was). The change is
+an undo step of its own all the same; undoing it, as any other change of
+the design, ends the hanging (*The session* in
+[Hanging cables](#hanging-cables-mitcad1713)).
+
+## Hanging cables
+
+- **The session.** Runtime state of the document, as a preview is: the
+  design does not change until the lock, and any change of it (an edit,
+  an undo, another item let hang) ends the session, but `gravity.set`:
+  with a new direction the item goes on hanging, awake, its gravity the
+  new one and its obstacles the bodies as they are after the change
+  (`Document::hang_follow_gravity`), so that a panel can turn gravity
+  while the item hangs; `gravity.clear` lets it go. No simulation ever
+  runs in a recompute. `flex.hang_step`, `flex.hang_set` and
+  `flex.hang_cancel` change only the session: they run without a design
+  change&#x27;s work (no policy, failures or warnings before and after, no
+  comments&#x27; places, no `recomputed` or `error` in their answers), so that
+  a step can run many times a second.
+</pre></details></body></html>

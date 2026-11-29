@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad print_keys</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="print_keys.json">Native JSON</a></nav><h1>print_keys</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Print settings key map</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Print settings key map
+
+| Query | Fields | Result |
+|---|---|---|
+| `print_keys` | `set` (`printer`, `process` or `filament`; all when left out) | `keys` in display order: `key`, `set`, `name`, `kind` (`boolean`, `integer`, `number`, `percent`, `number_or_percent`, `text`, `color`, `choice`, `points`), `unit`, `category`, `group` (ids), `advanced`, `of` (a percentage&#x27;s basis), `choices` (`{value, name}`), `per_dialect` (the value names a slicer&#x27;s own preset: one per slicer), for a number (`integer`, `number`, `percent`, `number_or_percent`) `min` and `max` (mitcad#746: the widest range the key&#x27;s slicers take, in its unit, a `number_or_percent` key&#x27;s for its numbers; each left out where there is no bound: an angle of a direction or a compensation has neither, a length only `min` 0), `dialects`: `{dialect, key, list}` (`list`: one value per filament or extruder), with that dialect&#x27;s own `min` and `max` where it takes less (Bambu Studio&#x27;s -1 for &quot;automatic&quot; is out of OrcaSlicer&#x27;s range of Tree support walls, `min` 0 and `max` 2), for a `number_or_percent` key also `percent` (mitcad#655: whether that dialect takes a percentage, a form of its own or the same as MitCad&#x27;s; Bambu Studio&#x27;s line widths do not); `layout`: per set asked for, `{set, categories}`, each category `{id, title, groups}` and each group `{id, title}`, in display order |
+
+## Slicer keys in print values
+
+A plate&#x27;s values (`edit_print_plate`&#x27;s `values`), a profile&#x27;s and a
+print setting&#x27;s take Mitcad&#x27;s keys of the print settings (mitcad#1897).
+A slicer&#x27;s own key for the same setting is refused with the key to
+write instead, from the key map&#x27;s dialect keys (`core/print-keys`): with
+`values: {&quot;wall_generator&quot;: &quot;arachne&quot;}` the refusal says that
+`wall_generator` is the Bambu Studio, OrcaSlicer and QIDI Studio key of
+`perimeter_generator` (Wall generator), with the value in Mitcad&#x27;s form
+where it converts (`&quot;arachne&quot;`). A slicer key that means different
+settings in different slicers (`support_angle`: the support pattern&#x27;s
+angle in the Bambu Studio family, the support threshold in UltiMaker Cura)
+names every candidate and picks none. A key of another set names that set.
+A key that is no slicer&#x27;s either is refused as before. Nothing is stored
+under a slicer&#x27;s key and no key is guessed: the value is written again
+with the Mitcad key. The `print_keys` query (`set`: `process`, `filament`
+or `printer`) lists every key with its name, kind, unit, choices, range
+and each slicer&#x27;s key.
+</pre></details></body></html>

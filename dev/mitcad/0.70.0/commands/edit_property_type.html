@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad edit_property_type</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="edit_property_type.json">Native JSON</a></nav><h1>edit_property_type</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Properties</p><h2>Native command JSON Schema</h2><p><a href="../schemas/edit_property_type.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Changes an own property type. Result: name. Its reference: model_reference {\&quot;command\&quot;: \&quot;edit_property_type\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;edit_property_type&quot;,
+      &quot;default&quot;: null,
+      &quot;name&quot;: &quot;Finish&quot;,
+      &quot;values&quot;: [
+        &quot;matt&quot;,
+        &quot;gloss&quot;,
+        &quot;satin&quot;
+      ]
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;base&quot;: {
+      &quot;description&quot;: &quot;Its base type, only while no property uses it&quot;,
+      &quot;enum&quot;: [
+        &quot;text&quot;,
+        &quot;integer&quot;,
+        &quot;number&quot;,
+        &quot;length&quot;,
+        &quot;area&quot;,
+        &quot;volume&quot;,
+        &quot;mass&quot;,
+        &quot;angle&quot;,
+        &quot;boolean&quot;,
+        &quot;date&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;edit_property_type&quot;
+    },
+    &quot;default&quot;: {
+      &quot;description&quot;: &quot;Its default; null removes it&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;,
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;description&quot;: {
+      &quot;description&quot;: &quot;Its description&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The type&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;new_name&quot;: {
+      &quot;description&quot;: &quot;Its new name; its properties follow&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;unit&quot;: {
+      &quot;description&quot;: &quot;Its unit; null removes it&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;values&quot;: {
+      &quot;description&quot;: &quot;The allowed values; each property&#x27;s value must stay allowed&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: [
+          &quot;number&quot;,
+          &quot;string&quot;,
+          &quot;boolean&quot;
+        ]
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;name&quot;
+  ],
+  &quot;title&quot;: &quot;edit_property_type&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Properties
+
+| Command | Fields | Result |
+|---|---|---|
+| `edit_property_type` | `name`, and what changes: `new_name` (its properties follow), `base` (only while no property uses it), `values` (each property&#x27;s value must stay allowed), `unit` and `default` (`null` removes them), `description` | `name` |</pre></details></body></html>

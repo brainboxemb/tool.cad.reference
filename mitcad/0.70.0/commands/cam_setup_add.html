@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad cam_setup_add</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="cam_setup_add.json">Native JSON</a></nav><h1>cam_setup_add</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>CAM: setups, operations and machines</p><h2>Native command JSON Schema</h2><p><a href="../schemas/cam_setup_add.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Adds a CAM setup: one clamping of the stock. Result: setup (its id). Its reference: model_reference {\&quot;command\&quot;: \&quot;cam_setup_add\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;cam_setup_add&quot;,
+      &quot;setup&quot;: {
+        &quot;name&quot;: &quot;Top&quot;,
+        &quot;safe_height&quot;: 10
+      }
+    },
+    {
+      &quot;cmd&quot;: &quot;cam_setup_add&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;cam_setup_add&quot;
+    },
+    &quot;setup&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The setup&#x27;s fields; left out: every default; each field optional, those given are set (model_reference {\&quot;section\&quot;: \&quot;CAM: setups, operations and machines\&quot;})&quot;,
+      &quot;properties&quot;: {
+        &quot;bodies&quot;: {
+          &quot;description&quot;: &quot;The bodies it machines: a body id (\&quot;F2.b0\&quot;) or {\&quot;body\&quot;, \&quot;occurrence\&quot;}; empty: every body but the stock body&quot;,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;dialect&quot;: {
+          &quot;description&quot;: &quot;The post-processor&#x27;s dialect instead of the machine&#x27;s; null clears it&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;machine&quot;: {
+          &quot;description&quot;: &quot;One of the design&#x27;s machines by its id; null clears it; default the design&#x27;s only machine&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;Its name; default Setup &lt;n&gt;&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;placement&quot;: {
+          &quot;description&quot;: &quot;Where the work zero is in machine coordinates [x, y, z] (mm), for the machine check; null clears it&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;post&quot;: {
+          &quot;description&quot;: &quot;The post settings (units: millimetres or inches, canned_cycles, comments, ...)&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;probe_work_zero&quot;: {
+          &quot;description&quot;: &quot;Probe the work zero before cutting&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;safe_height&quot;: {
+          &quot;description&quot;: &quot;The safe height above the stock; default 15 mm: a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (\&quot;0.25 in\&quot;, \&quot;thickness + 1\&quot;)&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;string&quot;
+          ]
+        },
+        &quot;stock&quot;: {
+          &quot;description&quot;: &quot;{\&quot;kind\&quot;: \&quot;around_bodies\&quot;, \&quot;side\&quot;, \&quot;top\&quot;, \&quot;bottom\&quot;} (margins) or {\&quot;kind\&quot;: \&quot;body\&quot;, \&quot;body\&quot;, \&quot;occurrence\&quot;}&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;visible&quot;: {
+          &quot;description&quot;: &quot;Its toolpaths shown (the Browser&#x27;s eye); default true&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;wcs&quot;: {
+          &quot;description&quot;: &quot;The work coordinates: origin ({\&quot;kind\&quot;: \&quot;stock\&quot;, \&quot;corner\&quot;} or {\&quot;kind\&quot;: \&quot;point\&quot;, \&quot;at\&quot;}), z (a face, plane or axis reference), x (an axis reference), z_occurrence, x_occurrence&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;work_offset&quot;: {
+          &quot;description&quot;: &quot;The work offset, 1-6 (G54-G59); default 1&quot;,
+          &quot;maximum&quot;: 6,
+          &quot;minimum&quot;: 1,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;
+  ],
+  &quot;title&quot;: &quot;cam_setup_add&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>CAM: setups, operations and machines
+
+| Command | Fields | Result |
+|---|---|---|
+| `cam_setup_add` | `setup`: `{name, bodies, stock, wcs, work_offset (1-6: G54-G59), safe_height, machine, dialect, post, probe_work_zero, placement, visible}`, each optional (`Setup &lt;n&gt;`, the design&#x27;s only machine, 15 mm above the stock, shown) | `{&quot;setup&quot;: id}`; undo `Add CAM Setup`. Refused: an unknown machine, a body not at the marker, a reference or value that does not resolve, an occurrence that is gone or missing (a component placed twice) |</pre></details></body></html>

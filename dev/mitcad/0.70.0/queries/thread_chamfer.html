@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad thread_chamfer</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="thread_chamfer.json">Native JSON</a></nav><h1>thread_chamfer</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `thread_chamfer` | `designation`, `standard` (`iso_metric` when left out), `internal` (false when left out); for `custom` (mitcad#893) `major` and `pitch` instead of `designation` | the size&#x27;s default end chamfer ([thread](#thread), mitcad#304): `diameter` (mm, from the size table), `angle` (45, degrees to the axis) |
+
+### Feature definitions &gt; thread
+
+- `chamfer_diameter`: the cone&#x27;s diameter at the end. When left out it
+  follows the size (a size change changes it; the `thread_chamfer` query
+  gives it): an external thread&#x27;s minor diameter less P/10, an internal
+  thread&#x27;s major diameter plus P/10 (from the size table), and further in
+  (out) when a modelled thread&#x27;s root lies beyond that (a class&#x27;s minor
+  diameter, a radial clearance), so that no groove reaches the end&#x27;s
+  plane. A diameter that leaves the cone outside the thread (an external
+  one not smaller than the face and the crest, an internal one not larger
+  than the bore and the crest), or chamfers deeper than the thread is
+  long, fail the feature. Only with `chamfer`.
+</pre></details></body></html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad align</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="align.json">Native JSON</a></nav><h1>align</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Feature definitions &gt; move, align, scale</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;align&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;],
+ &quot;from&quot;: {&quot;type&quot;: &quot;plane&quot;, &quot;plane&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:start(…)&quot;}},
+ &quot;to&quot;: {&quot;type&quot;: &quot;plane&quot;, &quot;plane&quot;: &quot;xy&quot;}, &quot;flip&quot;: false, &quot;angle&quot;: 0}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### move, align, scale
+
+```json
+{&quot;type&quot;: &quot;move&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;copy&quot;: false,
+ &quot;transform&quot;: {&quot;type&quot;: &quot;translate_xyz&quot;, &quot;x&quot;: 10, &quot;y&quot;: 5, &quot;z&quot;: 0}}
+```
+
+`transform`: `{&quot;type&quot;: &quot;free&quot;, &quot;matrix&quot;: [[r00, r01, r02, tx], [r10, …],
+[r20, …]]}` (a rotation and a translation), `translate_xyz` (`x`, `y`,
+`z`), `translate_along` (`axis`, `distance`), `rotate` (`axis`, `angle`,
+right-handed), `point_to_point` (`from`, `to`), `point_to_position`
+(`point`, `x`, `y`, `z`). A moved body keeps its id and face names; with
+`copy` the moved copies are new bodies `&lt;move&gt;.b&lt;j&gt;` with faces
+`&lt;move&gt;:inst1(&lt;face&gt;)` (a copy that does not move is a copy and paste).
+A rotation and a translation (a `move` or an `align`) place the body as
+a location on its own shape (mitcad#838, `Kernel::move_shape`): its faces
+keep their geometry and the display meshes they have, so the view meshes
+nothing again; the body before the move is not changed. A mirror or a
+scale makes a transformed copy.
+
+A point or an axis may be geometry of another component, picked where an
+occurrence shows it (mitcad#699): `from_occurrence`, `to_occurrence`,
+`point_occurrence` or `axis_occurrence` beside the reference is that
+occurrence&#x27;s absolute path from the root (`&quot;O1/O4&quot;`; `&quot;&quot;` the root), as
+`pattern_at_points` gives its points&#x27; occurrences. `move`,
+`move_occurrence` and `move_face` take them alike:
+
+```json
+{&quot;type&quot;: &quot;move_occurrence&quot;, &quot;occurrences&quot;: [&quot;O2&quot;],
+ &quot;transform&quot;: {&quot;type&quot;: &quot;point_to_point&quot;,
+   &quot;from&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;vertex&quot;: &quot;V{…}&quot;}, &quot;from_occurrence&quot;: &quot;O2&quot;,
+   &quot;to&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;vertex&quot;: &quot;V{…}&quot;}, &quot;to_occurrence&quot;: &quot;O1&quot;}}
+```
+
+The reference is resolved in the component the path ends in (a vertex
+of its body, a sketch point or construction point of it), placed where
+the occurrence puts it at the feature&#x27;s point of the timeline, and taken
+into the coordinates of the feature&#x27;s component (its first occurrence).
+So two copies of one component are told apart, and the move follows when
+either occurrence moves later. A point on an occurrence the feature
+itself moves is where it was before this motion. Sketches and
+construction geometry must be in the component the path ends in
+(`Sketch1 is in B, not in Root`); a path that leads nowhere fails the
+feature. Without an occurrence a reference is in the feature&#x27;s
+component&#x27;s coordinates, as in earlier versions (and a body of another
+component fails the feature: `body F2.b0 (from Extrude1) belongs to
+Part; …`); definitions are written back without the fields they did not
+have. Moving an occurrence a path runs through to another parent is
+refused. Tests: `core/model-tests/assembly/src/component_tests.rs`
+(`a_move_of_an_occurrence_takes_points_where_their_occurrences_place_them`,
+`a_move_of_an_occurrence_tells_the_copies_of_a_component_apart`,
+`a_move_takes_a_sketch_point_of_another_component_by_its_occurrence`,
+`a_move_without_occurrences_takes_its_points_in_its_component_as_before`).
+
+```json
+{&quot;type&quot;: &quot;align&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;],
+ &quot;from&quot;: {&quot;type&quot;: &quot;plane&quot;, &quot;plane&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:start(…)&quot;}},
+ &quot;to&quot;: {&quot;type&quot;: &quot;plane&quot;, &quot;plane&quot;: &quot;xy&quot;}, &quot;flip&quot;: false, &quot;angle&quot;: 0}
+```
+
+`from` and `to` are `{&quot;type&quot;: &quot;point&quot;, &quot;point&quot;: …}`, `{&quot;type&quot;: &quot;axis&quot;,
+&quot;axis&quot;: …}` or `{&quot;type&quot;: &quot;plane&quot;, &quot;plane&quot;: …}`: a point goes onto a
+point, line or plane; an axis onto an axis (direction and line; circle
+centres meet); a plane onto a plane with the normals opposite (faces
+against each other) and origins together (a face&#x27;s middle). `flip` turns
+the moved geometry over; `angle` turns about the target axis or normal.
+
+```json
+{&quot;type&quot;: &quot;scale&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;point&quot;: &quot;origin&quot;,
+ &quot;scale&quot;: {&quot;type&quot;: &quot;uniform&quot;, &quot;factor&quot;: 2}}
+```
+
+`scale`: `{&quot;type&quot;: &quot;uniform&quot;, &quot;factor&quot;}` or `{&quot;type&quot;: &quot;non_uniform&quot;, &quot;x&quot;,
+&quot;y&quot;, &quot;z&quot;}` along the model axes; factors greater than zero. A non-uniform
+scale turns faces into B-splines (names stay).
+</pre></details></body></html>

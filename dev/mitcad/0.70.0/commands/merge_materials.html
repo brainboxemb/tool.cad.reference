@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad merge_materials</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="merge_materials.json">Native JSON</a></nav><h1>merge_materials</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>A filament&#x27;s variants per printer and nozzle</p><h2>Native command JSON Schema</h2><p><a href="../schemas/merge_materials.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Merges one filament&#x27;s separate materials into one with variants: the first takes the others. Result: id, warnings. Its reference: model_reference {\&quot;command\&quot;: \&quot;merge_materials\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;merge_materials&quot;,
+      &quot;ids&quot;: [
+        &quot;custom1&quot;,
+        &quot;custom2&quot;
+      ]
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;merge_materials&quot;
+    },
+    &quot;ids&quot;: {
+      &quot;description&quot;: &quot;The materials, two or more: the first takes the others&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;library&quot;: {
+      &quot;description&quot;: &quot;user or project: that library&#x27;s items are merged&quot;,
+      &quot;enum&quot;: [
+        &quot;user&quot;,
+        &quot;project&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;project&quot;: {
+      &quot;description&quot;: &quot;The project&#x27;s folder, when the design is in one (the project library&#x27;s place)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;ids&quot;
+  ],
+  &quot;title&quot;: &quot;merge_materials&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;MCP refuses its library form: library given as a library&#x27;s name (or based_on as an object) reads or writes that library&#x27;s folder; leave them out to work on the design&#x27;s own items.&quot;,
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>A filament&#x27;s variants per printer and nozzle
+
+| Command | Fields | Result |
+|---|---|---|
+| `merge_materials` | `ids` (two or more: the first takes the others), `library` (`user` or `project`: that library&#x27;s items), `project` | `id` (the first&#x27;s). In the design the first takes the merged values and the filament&#x27;s name (unless another material shows it), the others go and the bodies and components that named them name it; one undo step `Merge Materials Shop PLA`. In a library the first item&#x27;s file takes them (its next version) and the others&#x27; files go, one undo step; the design&#x27;s copies of those that bodies use stay as the design&#x27;s own. Refused for materials two of which are for any printer. A merged default appearance nothing has is kept (mitcad#1242, *A library&#x27;s material* in [A filament&#x27;s color is its appearance](#a-filaments-colour-is-its-appearance)): a material&#x27;s own color made again, another id named in `warnings` |
+
+## A filament&#x27;s variants per printer and nozzle
+
+- **Materials kept apart.** Designs and libraries from before have one
+  material per preset (&quot;Shop PLA @Bench X&quot; and &quot;Shop PLA @Bench Y&quot;); they
+  load unchanged, without variants. `slicer_presets`&#x27; `merge` lists the
+  target&#x27;s groups of them (two or more plastics of one filament and
+  colour, one of them for a printer, that can be merged: `[{&quot;name&quot;,
+  &quot;items&quot;: [{&quot;id&quot;, &quot;name&quot;}]}]`), `import_slicer_presets` with
+  `merge_separate` merges them first in the same undo step (`merged` in
+  its answer; `presets` may then be empty), and `merge_materials` merges
+  some by id.
+
+## A filament&#x27;s colour is its appearance
+
+- **A library&#x27;s material** (mitcad#1067; `print_library.rs`,
+  `document/print_library.rs`, `document/library_items.rs`) keeps its
+  whole list: its file carries every appearance of the list that is not
+  the library&#x27;s, the default&#x27;s in `appearance` as before and the others
+  in `appearances` (in the list&#x27;s order; left out when there are none, so
+  a material of one appearance is written as before). `save_to_print_library`,
+  `create_material` and `edit_material` with a `library` carry them from
+  the design (or from the item duplicated). Inserting the item into a
+  design (`copy_from_print_library`, a `library` named by
+  `set_body_material` or `set_component_material`,
+  `update_from_print_library`, `create_material` based on it) brings the
+  whole list: a carried appearance the design does not have is added; one
+  the design has of the same id and look is used; one of the same id and
+  another look comes under a free id (`translucent_blue_1`) in its place of
+  the list, and counts as the same when a newer version is compared.
+  Another of the list that is neither the library&#x27;s nor carried nor the
+  design&#x27;s is left out. A *default* that is none of these (mitcad#1242:
+  a slicer import or an older version wrote the item without it) refuses
+  only a change that names it (`appearance`): `edit_material` and
+  `create_material` with a `library` (a rename, a density, print
+  settings, a Duplicate of the item) and `merge_materials` go on. When
+  it is the material&#x27;s own color, `&lt;id&gt;_colour` of its id or of the one
+  it was copied from (`based_on`), its `-` and `/` as `_`
+  (`generic-tpu-bbl-a1m` → `generic_tpu_bbl_a1m_colour`), it is made
+  again as an import makes it (the library&#x27;s white plastic in the
+  material&#x27;s filament color: its own `filament_colour`, else a slicer&#x27;s
+  `default_filament_colour` it keeps, else the neutral gray `#BFBFBF`;
+  named `&lt;name&gt; color`, an FDM plastic&#x27;s look) and the file carries it
+  from then on (a design copy showing it gets it too); another id stays
+  the default, carried by none, and the answer&#x27;s `warnings` names it
+  (`material generic-tpu: there is no appearance lost_look; kept as its
+  default`). `library_items` gives a library material row&#x27;s
+  `carried_appearances` (`id`, `name`, `base_color`, `display_color`), so
+  that its appearances are named and coloured before the design has them.
+</pre></details></body></html>

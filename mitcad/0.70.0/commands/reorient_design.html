@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad reorient_design</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="reorient_design.json">Native JSON</a></nav><h1>reorient_design</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Reorient Design</p><h2>Native command JSON Schema</h2><p><a href="../schemas/reorient_design.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Reorient Design: turns the whole design about an origin axis, or so that an origin plane&#x27;s frame becomes XY&#x27;s. Result: turn, matrix, features, moves, occurrences, views, analyses, lights. Its reference: model_reference {\&quot;command\&quot;: \&quot;reorient_design\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;axis&quot;: &quot;x&quot;,
+      &quot;cmd&quot;: &quot;reorient_design&quot;,
+      &quot;degrees&quot;: 90
+    },
+    {
+      &quot;cmd&quot;: &quot;reorient_design&quot;,
+      &quot;plane&quot;: &quot;xz&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;axis&quot;: {
+      &quot;description&quot;: &quot;The axis, with degrees&quot;,
+      &quot;enum&quot;: [
+        &quot;x&quot;,
+        &quot;y&quot;,
+        &quot;z&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;reorient_design&quot;
+    },
+    &quot;degrees&quot;: {
+      &quot;description&quot;: &quot;Counter-clockwise looking against the axis (-90 is 270)&quot;,
+      &quot;enum&quot;: [
+        90,
+        180,
+        270,
+        -90
+      ],
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;plane&quot;: {
+      &quot;description&quot;: &quot;Instead of an axis: the origin plane whose frame becomes XY&#x27;s&quot;,
+      &quot;enum&quot;: [
+        &quot;xz&quot;,
+        &quot;yz&quot;,
+        &quot;xy&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;
+  ],
+  &quot;title&quot;: &quot;reorient_design&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;axis with degrees, or plane alone.&quot;,
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Reorient Design
+
+The whole design turned by 90, 180 or 270 degrees about the origin&#x27;s X, Y
+or Z axis (mitcad#502), for a design started on the wrong origin plane.
+One undo step, `Reorient Design`:
+
+```json
+{&quot;cmd&quot;: &quot;reorient_design&quot;, &quot;axis&quot;: &quot;x&quot;, &quot;degrees&quot;: 90}
+{&quot;cmd&quot;: &quot;reorient_design&quot;, &quot;plane&quot;: &quot;xz&quot;}
+→ {&quot;turn&quot;: &quot;90 degrees about X&quot;, &quot;matrix&quot;: [[1, 0, 0], [0, 0, -1], [0, 1, 0]],
+   &quot;features&quot;: [&quot;Sketch1&quot;, &quot;Plane1&quot;, &quot;Sketch3&quot;], &quot;moves&quot;: [&quot;Move1&quot;],
+   &quot;occurrences&quot;: [], &quot;views&quot;: 1, &quot;analyses&quot;: 0, &quot;lights&quot;: 0}
+```
+
+- `axis` (`x`, `y`, `z`) with `degrees` (90, 180, 270; -90 is 270),
+  counter-clockwise looking against the axis; or `plane` (`xz`, `yz`):
+  the turn that takes that origin plane&#x27;s frame onto XY&#x27;s (XZ: 90 about
+  X, YZ: 270 about Y). `xy` and other turns of nothing are refused.
+- **A rewrite, not a move.** Every component that is not linked from
+  another file turns in its own coordinates, so that its origin planes
+  are where the turned design wants them:
+  - references to the origin&#x27;s planes and axes become their turned
+    counterparts: the origin datum the turn takes them onto, frame and
+    sense included (XZ turned 90 about X is XY), else the fixed plane or
+    axis there (XY turned 90 about X faces -Y: `{&quot;origin&quot;: [0, 0, 0],
+    &quot;normal&quot;: [0, -1, 0], &quot;x_axis&quot;: [1, 0, 0]}`; the Z axis runs along
+    -Y). Fixed planes, axes, points and paths turn, and so do the
+    positions and directions definitions keep (a hole&#x27;s points, a split&#x27;s
+    direction, picks of surface features, a Move&#x27;s and a Move Face&#x27;s
+    matrix (a Move Face&#x27;s since mitcad#1937), construction geometry given
+    by coordinates, joint frame overrides);
+  - a Move&#x27;s or a Move Component&#x27;s x, y and z go with their axes; a
+    value of an axis the turn reverses is negated (its own dimension
+    parameter; one that other values or features use refuses the
+    command);
+  - an Emboss&#x27;s Along Axis and Around count along its face&#x27;s axis made to
+    point towards +Z of the component (else +Y, else +X): where the turn
+    takes that direction to the other sense (a rod along +Z turned to lie
+    along -Y counts along +Y), both are negated as a Move&#x27;s values are
+    (mitcad#1315);
+  - a sketch on an origin plane goes onto the origin plane the turn takes
+    its plane onto, with its own frame (`frame`) set so that its geometry
+    turns with the design, not mirrored. A sketch on a face or a
+    construction plane keeps its plane; where the plane&#x27;s frame follows
+    the model axes (a face&#x27;s x axis is the model&#x27;s X projected) its own
+    frame is set from the turned design&#x27;s evaluation so that it stays
+    turned with the design. A sketch that only solves in its turned frame
+    (a projected line that a constraint keeps vertical lies horizontal
+    while its plane&#x27;s frame is not yet corrected) gives no frame to correct
+    by; its frame is then read from the turned design up to it with its
+    constraints and dimensions left out (mitcad#1937);
+  - an imported body (a base feature) gets a Move right after it that
+    turns its bodies about the origin, named by their own ids (a body
+    kept after Find Repeated Parts took copies out keeps its number,
+    `F1.b2` in the second place) (a base feature that joins, cuts or
+    intersects is refused; one without bodies, which only removes the
+    bodies it replaces, gets no Move, mitcad#1937); a body the kernel&#x27;s
+    checker finds invalid (an
+    imported shell that is not connected) turns as it is;
+  - the pieces of split faces (`F2:side(c1[c4,c2])#1`) and the edges
+    numbered between the same two faces (`E{…}#1`) are numbered by the
+    kernel in a geometric order, which the turn changes: references to them
+    (also inside other names, `F5:fillet(E{…#1…})`) are renamed after the
+    turned design&#x27;s numbers, each piece to the one where the turn takes it
+    (its box; an edge&#x27;s middle), feature by feature (mitcad#537);
+  - occurrences&#x27; placements turn in both coordinates they join
+    (`R · T · R⁻¹`; an occurrence of a linked component `R · T`), so a
+    component placed at the identity stays there; joints, constraints and
+    links between components follow from them;
+  - named views, section analyses&#x27; planes and the lights placed in the
+    design (not those that follow the camera) turn; what split features
+    remember of their pieces turns with them;
+  - image references&#x27; planes turn as section analyses&#x27; do, and comments&#x27;
+    free points (`at`, in their components&#x27; coordinates) and last known
+    places turn with the design (mitcad#1315); comments on faces, edges
+    and bodies follow their targets by name.
+- Faces, edges and bodies keep their names; nothing else is renamed.
+- **Checked before it is taken:** the command computes the turned design
+  and refuses it, naming them, when a feature that built would fail (a
+  Move it adds too), or a body (its bounding box and centre of mass) or an
+  occurrence would not be where the turn takes it; the document is then as
+  it was. Rules of the model axes that a definition cannot carry (a
+  cylinder&#x27;s axis pointing along its largest component, a joint frame&#x27;s
+  default x axis) can make a design refuse a turn so. The refusal says
+  where (mitcad#537):
+  - a feature with its component and error: `Reorient Design cannot turn
+    the design: Fillet3 (in Part) would fail: …`, an added Move after the
+    base feature it turns: `Move1 (after Base1, in leg) would fail: …`;
+  - a body with its component, the first feature after which it is not
+    its old self turned (a Move added after a base feature counts with it)
+    and how far: `Reorient Design cannot turn the design exactly: Body17 of
+    leg (made by Base1) departs from the turn after Extrude2: its centre is
+    412.000 mm and its box up to 500.000 mm from where the turn takes it`.
+- The application previews it on a command checkpoint (`begin_command`,
+  `restore_command` for each choice, `discard_command` on OK) and logs
+  the bodies&#x27; boxes afterwards (`app/COMMANDS.md`, &quot;Reorient Design&quot;).
+
+Code: `core/model/src/reorient.rs` (the turn and the rewrite of
+definitions), `core/model/src/document/reorient.rs` (the command and its
+checks). Tests: `core/model-tests/files/src/reorient_tests.rs` (mock kernel),
+`cli.reorient_design` (`tools/cli/tests/reorient_design.json`, OCCT),
+`cli.reorient_pieces` (a split face&#x27;s pieces renumbered by turns, also of
+a turned design) and `iam.corpus_reorient`
+([tools/cli/reorient-corpus.cmake](../../../tools/cli/reorient-corpus.cmake):
+the test files&#x27; assemblies c71542a1 and 1dc60c2a under
+`MITCAD_IPT_CORPUS`, skipped without them).
+
+</pre></details></body></html>

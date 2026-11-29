@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad suppress_feature</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="suppress_feature.json">Native JSON</a></nav><h1>suppress_feature</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Commands &gt; Timeline and parameters</p><h2>Native command JSON Schema</h2><p><a href="../schemas/suppress_feature.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Suppresses a feature, takes the suppression away, or makes it follow a condition. Its reference: model_reference {\&quot;command\&quot;: \&quot;suppress_feature\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;suppress_feature&quot;,
+      &quot;uid&quot;: &quot;F3&quot;
+    },
+    {
+      &quot;cmd&quot;: &quot;suppress_feature&quot;,
+      &quot;suppressed&quot;: false,
+      &quot;uid&quot;: &quot;F3&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;suppress_feature&quot;
+    },
+    &quot;expression&quot;: {
+      &quot;description&quot;: &quot;Instead of suppressed: a condition the suppression follows (Holes = &#x27;No&#x27;); \&quot;\&quot; removes it&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;suppressed&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;true suppresses, false takes the suppression away&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;uid&quot;: {
+      &quot;description&quot;: &quot;The feature&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;uid&quot;
+  ],
+  &quot;title&quot;: &quot;suppress_feature&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Commands &gt; Timeline and parameters
+
+| Command | Fields | Result |
+|---|---|---|
+| `suppress_feature` | `uid`, `suppressed` (default true), or `expression` (a condition the suppression follows; [Bindings](#bindings-values-from-expressions)) | |
+
+Bindings: values from expressions
+
+| Command | `expression` | Undo step |
+|---|---|---|
+| `suppress_feature` | a condition: suppressed while it holds (`Holes = &#x27;No&#x27;`) | `Suppress Extrude2 When` |
+
+## Commands
+
+A command that brings a warning to a feature that was there before it
+says so in its result (mitcad#1729): `&quot;warnings&quot;` lists each warning such
+a feature has now and did not have before the command, as
+`&quot;&lt;feature&#x27;s name&gt;: &lt;warning&gt;&quot;` in timeline order, the text the `feature`
+query gives (with the names, for agents), and `&quot;warning_messages&quot;` says
+the same in plain words. So `set_parameter`, `suppress_feature`,
+`set_marker`, `undo` and the others tell, for example, that a driven
+dimension split an extruded profile and the extrude kept its region as
+the pieces (`&quot;Extrude1: region r{…} found as r{…} + r{…} after a change in
+Sketch1&quot;`), without a look at the timeline; a warning that stays as it
+was is not repeated, and one that goes brings nothing. In `add_feature`
+and `edit_feature` they come after the feature&#x27;s own warnings (which are
+without its name; no `&quot;warning_messages&quot;` there); in a sketch command
+after its own, in both lists. A feature the command added is left out
+(`add_feature` gives its own, an import reports its items). A command
+whose `&quot;warnings&quot;` say something else (an export&#x27;s, a count) keeps them
+as they are. In every case each is also a warning among the result&#x27;s
+`&quot;notices&quot;`, with the feature&#x27;s uid as its `target` and its places.
+Tests: `core.model.sketch-refs` (`profile_selection_tests.rs`), `cli.mcp`
+(`mcp-test.py`, with `&quot;timeline&quot;: &quot;none&quot;`).
+
+## Failed features in command results
+
+- `edited`: the command added the feature or edited it: its definition,
+  suppression or component changed, or it is the `uid` of
+  `edit_feature`, `suppress_feature` or `reorder_feature` or the `sketch`
+  of a sketch command (an edit of a dimension&#x27;s value changes no
+  definition);
+
+## Bindings: values from expressions
+
+- **Values follow.** Every command settles the bound values after its
+  edit, in the same undo step: changing `Color` in Change Parameters, a
+  configuration row, a CSV import or undo all switch the look. The value
+  is stored next to the expression, so readers that ignore bindings (the
+  exports, older versions) see the value as if it were set by hand.
+  - A changed suppression recomputes from that feature on, as
+    `suppress_feature` does; the features before it keep their results.
+  - Appearance, material and visibility recompute nothing.
+  - A material that follows an expression gives the body the new
+    material&#x27;s appearance by the rule of [Materials](#materials): unless
+    the body&#x27;s appearance was set by hand or follows an expression of its
+    own.
+</pre></details></body></html>

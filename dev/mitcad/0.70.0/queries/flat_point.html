@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad flat_point</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="flat_point.json">Native JSON</a></nav><h1>flat_point</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Sheet Unfold, Refold and Flat Pattern &gt; Flat Pattern</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Flat Pattern
+
+A Flat Pattern is a derived document item, one per sheet-metal body, saved in
+the design file (`flat_patterns`). It is not a timeline feature and never a
+body: body lists, occurrences and physical properties do not see it, and all
+occurrences of a component share it. It is evaluated on demand at the timeline
+marker from the body&#x27;s current sheet state, so edits made after it was set are
+included.
+
+```json
+{&quot;cmd&quot;:&quot;set_flat_pattern&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;stationary&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},
+ &quot;x_axis&quot;:{&quot;type&quot;:&quot;panel_x&quot;},&quot;reference_side&quot;:&quot;front&quot;}
+{&quot;cmd&quot;:&quot;remove_flat_pattern&quot;,&quot;body&quot;:&quot;F3.b0&quot;}
+```
+
+`set_flat_pattern` creates or changes the item; omitted fields keep their
+previous values, and a new item fixes the body&#x27;s first panel, the panel&#x27;s own x
+axis and the front side. It fails for a body that has no sheet state at the
+marker or a panel the sheet does not have. Setting the same values again is no
+undo step; each change and `remove_flat_pattern` is one undo step that
+recomputes nothing.
+
+Paste New and inserting a copy of a design (mitcad#125) copy the items of the
+copied bodies, split pieces `F&lt;cut&gt;.b&lt;k&gt;` included, with their settings and the
+fixed panel&#x27;s feature mapped to its copy; each copy has its own item. A
+component copied as bodies (made from bodies, or linked) has no sheet state
+and no item.
+
+```json
+{&quot;query&quot;:&quot;flat_pattern&quot;,&quot;body&quot;:&quot;F3.b0&quot;}
+```
+
+Every bend is developed while the fixed panel stays where it is. The drawing
+is in the fixed panel&#x27;s material coordinates (its chart), so it does not move
+with the body and does not depend on which bends the timeline has opened.
+`reference_side: &quot;back&quot;` views the back surface: the drawing is mirrored
+(`x -&gt; -x`). A valid answer has `status: &quot;valid&quot;`, the source `sheet_version`,
+`stationary`, `x_axis`, `reference_side`, `thickness`, the 3D `frame` of the
+drawing on the viewed surface in the body&#x27;s coordinates (`origin`, `x_axis`,
+`y_axis`, `normal`), `regions` (the union of all developed charts: one closed
+material region, exterior loop first, then holes, as exact bounded curves),
+the developed `area`, the developed solid&#x27;s `volume`, 2D `bounds`, `domains`
+(`domain` and `to_flat`, each chart&#x27;s isometry into the drawing) and `bends`.
+Each bend has `bend`, signed `angle`, `radius`, `k_factor`, `allowance`,
+`direction` (`up` when its inside is on the viewed side, otherwise `down`),
+`centerlines` at `u = BA/2` and `tangents` at `u = 0` and `u = BA`, each line
+clipped to the bend&#x27;s remaining material. A sheet without a body or sheet state
+at the marker gives `status: &quot;unavailable&quot;`; an invalid sheet, a stale or
+inconsistent development, a self-overlap or a developed solid that does not
+build gives `invalid`; a later failure that blocks the sheet gives `blocked`.
+They return `diagnostics` and no `regions`, so nothing can be exported from
+them. For an invalid or blocked sheet the one diagnostic says why in words,
+as a sheet feature on that sheet does (mitcad#1636): the feature that took
+the sheet meaning away by its name, its reason and a pointer to Sheet Cut
+(`this body is no longer sheet metal: Extrude3 changed it in a way its sheet
+metal cannot hold (it adds material where it crosses a bend); to cut across
+bends, use Sheet Cut instead`), or the feature that failed on a blocked
+sheet (`this body&#x27;s sheet metal is blocked: Move1 failed on it`), without
+internal ids; the browser&#x27;s Flat Pattern row shows it. The sheet&#x27;s stored
+diagnostics with the features&#x27; ids are its `causes` (`feature`, `message`),
+for agents. Every other diagnostic is in words too (mitcad#1639): the body
+is &quot;this body&quot;, the walls a failed development names are named by their
+features as the timeline names them (`SheetFlange3`, `SheetFlange3 (wall
+2)`, `SheetFlange1 (bend)`), the feature of an overlay by its name; the
+same diagnostics with the ids (`body F3.b0 has no Flat Pattern`, `panel F6
+slot 0 does not develop flat: …`) are its `details`, given only where they
+differ. Omitting `body` lists every item. Repeated queries reuse the evaluation
+while the sheet state, rules, settings and algorithm are unchanged.
+
+```json
+{&quot;query&quot;:&quot;flat_point&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;flat&quot;:[2.8,10]}
+{&quot;query&quot;:&quot;flat_point&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;model&quot;:[3.5,10,-0.5]}
+```
+
+`flat_point` maps a drawing position to the body (`model`, on the front
+surface), or a point of the body (inside its material) to the drawing (`flat`),
+both with the `domain`, its `chart` coordinates and the material `depth` from
+the front surface. A point outside the material fails. Both queries are
+available through MCP&#x27;s read-only query interface. The DXF export and what
+the command UI asks follow (mitcad#210).
+
+</pre></details></body></html>

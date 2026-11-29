@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.add_text</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.add_text.json">Native JSON</a></nav><h1>sketch.add_text</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.add_text.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;A text whose glyphs bound profiles. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.add_text\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;at&quot;: [
+        0,
+        0
+      ],
+      &quot;cmd&quot;: &quot;sketch.add_text&quot;,
+      &quot;height&quot;: 5,
+      &quot;sketch&quot;: &quot;F1&quot;,
+      &quot;text&quot;: &quot;MitCad&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;align&quot;: {
+      &quot;description&quot;: &quot;Horizontal alignment&quot;,
+      &quot;enum&quot;: [
+        &quot;left&quot;,
+        &quot;center&quot;,
+        &quot;right&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;angle&quot;: {
+      &quot;description&quot;: &quot;Its angle, radians&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;at&quot;: {
+      &quot;description&quot;: &quot;Where it starts (a text has no point there): [x, y] in mm, sketch coordinates (numbers only)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;bold&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Bold&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;cap_height&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;height is the capitals&#x27; height&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.add_text&quot;
+    },
+    &quot;flip_x&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Mirrored across&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;flip_y&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Mirrored up and down&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;font&quot;: {
+      &quot;description&quot;: &quot;An installed font&#x27;s family&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;font_file&quot;: {
+      &quot;description&quot;: &quot;A font file&#x27;s path instead of font&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;frame&quot;: {
+      &quot;description&quot;: &quot;Instead of at: three point ids, or {\&quot;corner\&quot;: [x, y], \&quot;diagonal\&quot;: [x, y]}&quot;,
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;object&quot;
+      ]
+    },
+    &quot;glyphs&quot;: {
+      &quot;description&quot;: &quot;Stored outlines (as the sketch definition&#x27;s texts)&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;height&quot;: {
+      &quot;description&quot;: &quot;Its height, mm&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;ink_top&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Top at the ink&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;italic&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Italic&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;line_spacing&quot;: {
+      &quot;description&quot;: &quot;Line spacing&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;no_kerning&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Without kerning&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;Along a curve: {\&quot;curve\&quot;, \&quot;above\&quot;, \&quot;fit\&quot;}&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;pen_align&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Aligned by the pen&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;spacing&quot;: {
+      &quot;description&quot;: &quot;Extra letter spacing&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;text&quot;: {
+      &quot;description&quot;: &quot;The text; may be left out with value&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;valign&quot;: {
+      &quot;description&quot;: &quot;Vertical alignment&quot;,
+      &quot;enum&quot;: [
+        &quot;baseline&quot;,
+        &quot;bottom&quot;,
+        &quot;middle&quot;,
+        &quot;top&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;value&quot;: {
+      &quot;description&quot;: &quot;A text parameter&#x27;s name or a text expression the text follows: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;wrap&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Wrapped in its frame&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;height&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.add_text&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Sketch commands
+
+| Command | Fields | Notes |
+|---|---|---|
+| `sketch.add_text` | `text`, `at` (or `frame`; `at` is a position [x, y] only: a text has no point there), `height`, `angle`, `font`, `bold`, `italic`, `align`, `valign`, `spacing`, `frame` (three point ids, or `{&quot;corner&quot;: [x, y], &quot;diagonal&quot;: [x, y]}`: a new construction rectangle, turned by `angle`), `path`, `flip_x`, `flip_y`, `cap_height`, `wrap`, `line_spacing`, `pen_align`, `ink_top`, `no_kerning`, `glyphs` (stored outlines, see the sketch definition&#x27;s `texts`), `font_file` (a font file&#x27;s path instead of `font`, mitcad#473: the file&#x27;s family becomes `font`, its outlines of the text are stored; a file that cannot be read or is not a font is refused), `value` (a text parameter&#x27;s name or a text expression the text follows, [Text parameters](#text-parameters); `text` may then be left out) | the glyphs bound profiles |
+
+### Feature definitions &gt; sketch
+
+- `texts`: `{&quot;id&quot;: &quot;t9&quot;, &quot;text&quot;: &quot;…&quot;, &quot;at&quot;: [x, y], &quot;height&quot;: h,
+  &quot;angle&quot;: a, &quot;font&quot;: &quot;…&quot;, &quot;bold&quot;: false, &quot;italic&quot;: false}`, optional
+  `align` (`left`, `center`, `right`), `valign` (`baseline`, `bottom`,
+  `middle`, `top`), `spacing` (extra character spacing, % of the height),
+  `frame` (three point ids: a corner and its neighbours along the text&#x27;s
+  x and y, the corners of a construction rectangle the text fills; `at`
+  and `angle` follow it), `path` (`{&quot;curve&quot;: &quot;c4&quot;, &quot;above&quot;: true, &quot;fit&quot;:
+  false}`: the text runs along the curve, fitted to its length when
+  `fit`; `above` puts its baseline on the curve, on the curve&#x27;s left,
+  `false` hangs it on the right from its top, the capitals&#x27; top with
+  `cap_height`, else the ascender, mitcad#1177; `align` places it from the
+  curve&#x27;s start, a circle&#x27;s `start_angle`; on a path the flips act in
+  the curve&#x27;s own frame, mitcad#1946: `flip_y` mirrors the text across
+  the curve, so its baseline, or a hanging text&#x27;s top, stays on the curve
+  and the text moves to the curve&#x27;s other side, `flip_x` mirrors it along
+  the curve about the middle of the text block, and both turn it half
+  round about that middle point, reading from the curve&#x27;s other end,
+  with `fit`, `align` and closed curves alike), `no_kerning` (the characters
+  advance by their own widths, without the font&#x27;s kerning of pairs; the
+  `.f3d` import sets it for a text on a path, mitcad#1177), `flip_x`, `flip_y`, `cap_height` (`height` is the capital letters&#x27; height, measured at the top of an A; a frame aligns the first line&#x27;s capitals to its top and the last baseline to its bottom, a line aligns by its outlines, and lines are one ascender plus descender apart) and `wrap` (a text in a frame breaks its lines at spaces to the frame&#x27;s width); the `.f3d` import sets both. `line_spacing` (mm from one baseline to the next; 0, the default, for the font&#x27;s), `pen_align` (lines align by their pens, from the first pen to the end of the last advance, also with `cap_height`) and `ink_top` (the top of the lines, a frame&#x27;s top or `valign` top or middle, is the first line&#x27;s highest outline point instead of the capitals&#x27; top or the ascender); the `.ipt` import sets all three (mitcad#414). Multi-line text breaks at `\n`. Each glyph
+  contour (`t9.g&lt;k&gt;.c&lt;j&gt;`, from the font&#x27;s outlines through the kernel&#x27;s
+  `font_glyphs`; the bundled Droid Sans when the font is missing) bounds
+  profile regions like a closed curve: a letter is a region with its
+  counters as holes, a counter a region of its own. A contour whose
+  pieces do not join end to end bounds no profile; the sketch warns
+  &quot;an outline of the letter … of a text is not closed, so it bounds no
+  profile&quot;, a box about the letter its place (mitcad#1993).
+  `glyphs` (mitcad#416): the outlines a file stores for the text&#x27;s
+  characters, `{&quot;text&quot;: &quot;…&quot;, &quot;font&quot;: &quot;…&quot;, &quot;bold&quot;: false, &quot;italic&quot;: false,
+  &quot;glyphs&quot;: [{&quot;advance&quot;: a, &quot;contours&quot;: [[piece, …], …]}, …]}`, one per
+  character of `text` (newlines included), each piece the control points
+  of a line or a quadratic or cubic Bézier curve (`[[x, y], …]`, two to
+  four), each piece starting where the one before it ends; lengths in
+  units of the text&#x27;s `height`, from the character&#x27;s pen on the baseline,
+  y up; `advance` to the next character&#x27;s pen. While the text&#x27;s font is
+  not installed and its `text`, `font`, `bold` and `italic` are still
+  those of its `glyphs`, these outlines and advances take the place of
+  the substitute font&#x27;s: the text is laid out from them with all its
+  options (height, frame, alignment, spacing, flips, path), so moving or
+  resizing its frame, a new height or alignment keep the file&#x27;s shapes,
+  and the sketch has no font warning. The vertical metrics a file does
+  not store (the ascender and descender, the font&#x27;s line spacing) stay
+  the substitute font&#x27;s, relative to its capitals with `cap_height`. On a
+  computer with the font the font is used. A new string, font or style
+  (`sketch.edit_text`) drops `glyphs`: the text is laid out in its font,
+  or in Droid Sans with the warning. The `.ipt` import sets it from the
+  glyph contours the file keeps; `.f3d` files keep none.
+  `glyphs` may also hold the font&#x27;s vertical metrics in the same units,
+  `ascender`, `descender` and `line_spacing`; then they are used instead
+  of the substitute font&#x27;s.
+  `font_file` (mitcad#473, `sketch/fonts.rs`): `{&quot;path&quot;: &quot;…/Font.ttf&quot;,
+  &quot;index&quot;: 0, &quot;licence&quot;: &quot;…&quot;}`, the font file the text&#x27;s font comes from
+  instead of an installed font (`.ttf`, `.otf`, a collection `.ttc` with
+  the face `index`, `.woff` or `.woff2`), and what the file&#x27;s name table
+  says of its copyright and licence. `font` is then the file&#x27;s family, and
+  the text&#x27;s `glyphs` (with the metrics) are the file&#x27;s outlines of the
+  text, stored when the file is chosen and whenever the string or the
+  style changes: while they fit the text, the text is laid out from them
+  and the file is not read, so the design is the same on every computer
+  (`stored_outlines` is true). Outlines that do not fit are read from the
+  file again only when the file was chosen in this session (`font_file`
+  of `sketch.add_text` or `sketch.edit_text`); a file that is not there
+  then fails the sketch with &quot;choose the font file again&quot;. A path that
+  came with a design file (opened, or a definition given as JSON) is never
+  read (mitcad#929): without fitting outlines the sketch fails with &quot;the
+  text has no outlines stored for its font file …; choose the font file
+  again&quot;, and a new string or style of `sketch.edit_text` without
+  `font_file` is refused the same way, so a design cannot make the
+  application read a file it names. The model reads the file itself (`skrifa`; `wuff`
+  decodes WOFF and WOFF2), not through the kernel. A font file is one
+  face: `bold` does not change it, `italic` slants an upright face by 0.2
+  of the height.
+  Shaping and both directions (mitcad#473): a text in a font file, and a
+  text in an installed font with characters of right-to-left or joining
+  scripts, combining marks or bidirectional controls (Hebrew, Arabic,
+  Syriac, the Indic scripts, Thai, …; `sketch::fonts::needs_shaping`), is
+  shaped by the model (`harfrust`: joined forms, ligatures, marks,
+  kerning) from the font&#x27;s file (an installed font&#x27;s through the kernel&#x27;s
+  `font_source`), in runs of one direction by the Unicode bidirectional
+  algorithm (`unicode-bidi`), each line on its own. Characters that shape
+  together (a ligature, a letter and its marks) are one glyph `g&lt;k&gt;`, `k`
+  the first character&#x27;s index, with all their contours; the others of
+  the cluster have none. Every line&#x27;s characters are laid out in their
+  visual order (`text::visual_lines`): a right-to-left run reads from
+  right to left, numbers in it from left to right, and alignment,
+  frames, paths and flips work on the visual line. Other installed-font
+  text keeps the kernel&#x27;s glyphs. Glyphs of joined letters overlap a
+  little, as fonts draw them, so a letter&#x27;s contour can cut its
+  neighbour&#x27;s region in two: extrude the whole word.
+  `code` (mitcad#473, `sketch/code.rs`): `{&quot;kind&quot;: &quot;qr&quot;, &quot;ecc&quot;: &quot;M&quot;}`, the
+  text is a QR code of its `text` (the `qrcode` crate; error correction
+  `L`, `M` the default, `Q` or `H`) instead of characters: `height` is a
+  module&#x27;s size (mm), `at` the lower left corner of the modules, turned
+  by `angle`; fonts, alignment, frames and paths do not apply (a frame or
+  a path is refused). The dark modules that share sides are one area,
+  bounded by one contour along their outside and one round each light
+  island in it, glyph contours `t9.g0.c&lt;j&gt;` numbered from the lowest
+  leftmost one up; modules that touch only at a corner are apart there
+  (their contours meet at that point). A region bounded by several such
+  contours (a light island that meets another at a corner) still has
+  the region&#x27;s `text`, and `letter` true when a point inside it lies
+  within an odd number of the text&#x27;s contours (the material).
+
+## Text parameters
+
+- **Sketch text.** A sketch text can follow a text parameter: the sketch
+  definition&#x27;s `text_values`, or `value` in `sketch.add_text` and
+  `sketch.edit_text`: a text parameter&#x27;s name (`&quot;value&quot;: &quot;Label&quot;`), or a
+  text expression (`&quot;value&quot;: &quot;&#x27;Box &#x27; &amp; GridX&quot;`), which becomes the
+  sketch&#x27;s own text parameter of the text (the next free `d&lt;n&gt;`, comment
+  `Sketch1 t9 text`, deleted with the sketch; a new expression changes
+  it). `&quot;&quot;` in `sketch.edit_text` stops the text following one; it keeps
+  its string. A number parameter or a number expression there is refused.
+  The text is laid out with the parameter&#x27;s text, and so is an emboss or
+  an extrusion of it: a change of the parameter (or of what its expression
+  uses) lays the sketch out again and recomputes what uses it, and a
+  change that leaves its text as it was recomputes nothing. The `sketch`
+  query gives such a text its parameter&#x27;s `text` and `value`:
+  `{&quot;parameter&quot;: &quot;Label&quot;, &quot;expression&quot;: &quot;&#x27;6qt&#x27;&quot;, &quot;own&quot;: false}` (`own`:
+  the sketch&#x27;s own parameter).
+</pre></details></body></html>

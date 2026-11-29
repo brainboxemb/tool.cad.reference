@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad import_materials</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="import_materials.json">Native JSON</a></nav><h1>import_materials</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Material properties</p><h2>Native command JSON Schema</h2><p><a href="../schemas/import_materials.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Imports materials from a JSON or CSV file&#x27;s text as one undo step. Result: added, replaced, kept, conflicts, errors. Its reference: model_reference {\&quot;command\&quot;: \&quot;import_materials\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;import_materials&quot;,
+      &quot;format&quot;: &quot;csv&quot;,
+      &quot;text&quot;: &quot;name,density [g/cm3]\nWalnut,0.65\n&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;import_materials&quot;
+    },
+    &quot;conflict&quot;: {
+      &quot;description&quot;: &quot;On a name that is there already: keep (the default), replace, keep_both, or ask (nothing imported, conflicts named)&quot;,
+      &quot;enum&quot;: [
+        &quot;keep&quot;,
+        &quot;replace&quot;,
+        &quot;keep_both&quot;,
+        &quot;ask&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;format&quot;: {
+      &quot;description&quot;: &quot;The file&#x27;s format&quot;,
+      &quot;enum&quot;: [
+        &quot;json&quot;,
+        &quot;csv&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;library&quot;: {
+      &quot;description&quot;: &quot;user or project: into that library; the design when left out&quot;,
+      &quot;enum&quot;: [
+        &quot;user&quot;,
+        &quot;project&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;project&quot;: {
+      &quot;description&quot;: &quot;The project&#x27;s folder, when the design is in one (the project library&#x27;s place)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;text&quot;: {
+      &quot;description&quot;: &quot;The file&#x27;s text (the application reads the file)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;text&quot;,
+    &quot;format&quot;
+  ],
+  &quot;title&quot;: &quot;import_materials&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;MCP refuses its library form: library given as a library&#x27;s name (or based_on as an object) reads or writes that library&#x27;s folder; leave them out to work on the design&#x27;s own items.&quot;,
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Material properties
+
+| Command | Fields | Result |
+|---|---|---|
+| `import_materials` | `text` (the file&#x27;s text: the application reads the file), `format` (`json` or `csv`), `conflict` (on a name that is there already: `keep`, the default, `replace`, `keep_both`, or `ask`), `library` (`user` or `project`: into that library; the design when left out), `project` | `added` and `replaced` (ids), `kept` (names), `conflicts` (with `ask`: the names that are there already, and nothing imported; none: imported as with `keep`), `errors` (`{row, name, message}`: a material of the file that is not valid, its line in a CSV, its place from 1 in a JSON file, imported without it); one undo step `Import Materials`; a file that cannot be read at all is refused |</pre></details></body></html>

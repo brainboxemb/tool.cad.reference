@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.auto_constrain</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.auto_constrain.json">Native JSON</a></nav><h1>sketch.auto_constrain</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Auto Constrain of a sketch</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.auto_constrain.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Auto Constrain: adds the relations the geometry has within the tolerances (joined ends, points on curves, tangents, horizontal and vertical, parallel, perpendicular, equal, concentric, symmetric, the origin and axes), then driving dimensions with the current values for what is left free. Result: the editing commands&#x27; fields, added (by type), relations, joined, dof, summary. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.auto_constrain\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch.auto_constrain&quot;,
+      &quot;sketch&quot;: &quot;F1&quot;
+    },
+    {
+      &quot;cmd&quot;: &quot;sketch.auto_constrain&quot;,
+      &quot;dimensions&quot;: false,
+      &quot;entities&quot;: [
+        &quot;c3&quot;,
+        &quot;c4&quot;
+      ],
+      &quot;length_tolerance&quot;: 0.05,
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;angle_tolerance&quot;: {
+      &quot;description&quot;: &quot;How far from level, square or parallel a direction may be (degrees, less than 45; 0.5 when left out)&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.auto_constrain&quot;
+    },
+    &quot;dimensions&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;Phase 2: dimensions for the degrees of freedom left&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;entities&quot;: {
+      &quot;description&quot;: &quot;The curves and points to constrain (c3, p4); the whole sketch when left out&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;length_tolerance&quot;: {
+      &quot;description&quot;: &quot;How far apart two places may be and still count as one, and how far a point may move (mm; 0.01 when left out)&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;relations&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;Phase 1: the relations the geometry has&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.auto_constrain&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Auto Constrain of a sketch
+
+| Command | Fields | Notes |
+|---|---|---|
+| `sketch.auto_constrain` | `sketch`; `entities` (optional: the curves and points to constrain, `c3`, `p4`; the whole sketch when left out); `relations` (default true), `dimensions` (default true; not both false); `length_tolerance` (mm, default 0.01), `angle_tolerance` (degrees, greater than 0 and less than 45, default 0.5) | the editing commands&#x27; fields, and `added` (how many of each constraint and dimension type, `{&quot;coincident&quot;: 4, &quot;horizontal&quot;: 2, &quot;length&quot;: 2}`), `relations` (constraints added plus ends joined), `joined` (curve ends that became one point), `dof` (the sketch&#x27;s degrees of freedom afterwards) and `summary` (`&quot;8 constraints, 4 dimensions; the sketch is fully constrained&quot;`, or `&quot;…; 4 degrees of freedom left&quot;`) |
+
+## Auto Constrain of a sketch
+
+`sketch.auto_constrain` makes a sketch that exists (an imported DXF, a
+sketch drawn without inference, one whose constraints were deleted) fully
+constrained in one edit: first the relations its geometry already has,
+then driving dimensions for the degrees of freedom still free. One undo
+step, `Auto Constrain &lt;sketch&gt;`.
+
+```json
+{&quot;cmd&quot;: &quot;sketch.auto_constrain&quot;, &quot;sketch&quot;: &quot;F1&quot;}
+{&quot;cmd&quot;: &quot;sketch.auto_constrain&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;entities&quot;: [&quot;c3&quot;, &quot;c4&quot;, &quot;c5&quot;], &quot;dimensions&quot;: false, &quot;length_tolerance&quot;: 0.05}
+```
+
+**Phase 1, relations** (`relations`), in this order, the stronger first:
+</pre></details></body></html>

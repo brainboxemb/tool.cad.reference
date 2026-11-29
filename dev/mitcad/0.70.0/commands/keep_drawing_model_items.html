@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad keep_drawing_model_items</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="keep_drawing_model_items.json">Native JSON</a></nav><h1>keep_drawing_model_items</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>The model&#x27;s items in drawing views</p><h2>Native command JSON Schema</h2><p><a href="../schemas/keep_drawing_model_items.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Keeps the model&#x27;s annotations a view draws as the drawing&#x27;s own annotations of that view, to be moved and edited without changing the model (the design&#x27;s drawings only). One undo step. Its reference: model_reference {\&quot;command\&quot;: \&quot;keep_drawing_model_items\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;keep_drawing_model_items&quot;,
+      &quot;drawing&quot;: &quot;D1&quot;,
+      &quot;view&quot;: 1
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;keep_drawing_model_items&quot;
+    },
+    &quot;drawing&quot;: {
+      &quot;description&quot;: &quot;The drawing: its id (D1) or name&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;names&quot;: {
+      &quot;description&quot;: &quot;The model&#x27;s annotations by the names the drawing query lists; all of the view&#x27;s when left out&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;view&quot;: {
+      &quot;description&quot;: &quot;The view by its id in the drawing (the drawing query lists them)&quot;,
+      &quot;minimum&quot;: 1,
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;drawing&quot;,
+    &quot;view&quot;
+  ],
+  &quot;title&quot;: &quot;keep_drawing_model_items&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>The model&#x27;s items in drawing views
+
+| Command | Fields | Result |
+|---|---|---|
+| `keep_drawing_model_items` | `drawing`, `view`, `names` (the model annotations the view draws; all of them when left out) | `annotations` (the new ids), `kept`; one undo step `Keep Offset1 in Drawing1`, `Keep 3 model annotations in Drawing1` |
+
+## The model&#x27;s items in drawing views
+
+**Kept as the drawing&#x27;s own.** `keep_drawing_model_items` makes each
+model annotation the view draws an annotation of that view, of the type
+that drew it, with its format, tolerance, letter, frame or words, and
+`kept_from` (the model annotation&#x27;s name; a rename in the model follows
+it, in the same undo step), so that it is moved, dragged and edited as
+the drawing&#x27;s own without changing the model. Its picks are the model&#x27;s
+picks as the view picks them: an edge by its name (with the end or middle
+at the measured point where there is one), a round face by its name, a
+planar face at the measured point on it (`on_face`), a vertex as the end
+of an edge there; refused (with why) for construction geometry or a
+whole body, for a view that does not draw it, and for a datum letter the
+drawing has already. A kept note keeps its words as they were. A hole
+callout is kept as the drawing&#x27;s own `hole_callout` on the same pick
+(mitcad#2054), not as a note of its words: it follows the hole and takes
+Text Before, Text After and Replace Value. Files: an annotation&#x27;s
+`kept_from`, left out when none.
+
+## A drawing&#x27;s own hole callouts
+
+A drawing annotation of the type `hole_callout` (`add_drawing_annotation`
+on a view, as the other leaders) writes a hole&#x27;s size information on a
+leader note, picked on the view instead of a hole table:
+
+- `keep_drawing_model_items` keeps a model hole callout as a drawing
+  `hole_callout` on the same pick (*The model&#x27;s items in drawing views*).
+</pre></details></body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad purge_volumes</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="purge_volumes.json">Native JSON</a></nav><h1>purge_volumes</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Purge volumes</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Purge volumes
+
+| Query | Fields | Result |
+|---|---|---|
+| `purge_volumes` | `bodies` (uids of the bodies printed, in order; the design&#x27;s when left out) | `multiplier`; `slots`: `{material, name, color, purge_into, purge_out, bodies}` (the values used: the material&#x27;s own or its colour&#x27;s); `volumes[from][to]`: `{computed, volume, edited}` (`volume` the one used, `edited` set by hand) |
+
+## A filament&#x27;s colour is its appearance
+
+- **What prints.** The appearance a body prints with is its own, else
+  that of the component whose default material it is made of, else the
+  material&#x27;s default; `print_settings`&#x27; `filament` gives it as
+  `appearance`, and its colour is the filament&#x27;s `filament_colour`.
+  The [export](#print-profiles) makes a filament slot per material and
+  appearance in the order of first use: two bodies of one material in two
+  colours are two slots with the same values (the material&#x27;s and its
+  variant&#x27;s) and different colours, as the slicer&#x27;s colour map and an
+  automatic material system take them. The `purge_volumes` query makes
+  the same slots (each with its `appearance`, a material in two slots
+  named `PLA Basic (Black)`); between two colours of one material the
+  volume is their colours&#x27;, never one set by hand (the design&#x27;s volumes
+  are by material). The warning for more filaments than the printer has
+  slots counts these slots.
+</pre></details></body></html>

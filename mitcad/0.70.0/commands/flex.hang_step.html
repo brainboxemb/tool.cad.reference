@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad flex.hang_step</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="flex.hang_step.json">Native JSON</a></nav><h1>flex.hang_step</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Hanging cables</p><h2>Native command JSON Schema</h2><p><a href="../schemas/flex.hang_step.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Simulates the hanging item for a time, optionally with a point of it held by the pointer; changes only the session (no undo step). Result: the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {\&quot;section\&quot;: \&quot;Hanging cables (mitcad#1713)\&quot;}. Its reference: model_reference {\&quot;command\&quot;: \&quot;flex.hang_step\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;flex.hang_step&quot;,
+      &quot;seconds&quot;: 0.5
+    },
+    {
+      &quot;cmd&quot;: &quot;flex.hang_step&quot;,
+      &quot;grab&quot;: {
+        &quot;point&quot;: [
+          40,
+          0,
+          10
+        ],
+        &quot;target&quot;: [
+          40,
+          20,
+          30
+        ]
+      }
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;flex.hang_step&quot;
+    },
+    &quot;grab&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;A point of the chain held by the pointer: where it took the chain and where the pointer is now; left out, it is let go&quot;,
+      &quot;properties&quot;: {
+        &quot;point&quot;: {
+          &quot;description&quot;: &quot;Where the pointer took the chain, [x, y, z] in mm&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;target&quot;: {
+          &quot;description&quot;: &quot;Where the pointer is now, [x, y, z] in mm&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;point&quot;,
+        &quot;target&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;seconds&quot;: {
+      &quot;default&quot;: 0.0333,
+      &quot;description&quot;: &quot;The seconds to simulate (1/30 when left out, at most 10)&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;maximum&quot;: 10,
+      &quot;type&quot;: &quot;number&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;
+  ],
+  &quot;title&quot;: &quot;flex.hang_step&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Hanging cables
+
+| Command | Fields | Result |
+|---|---|---|
+| `flex.hang_step` | `seconds` (default 1/30, at most 10), `grab` (optional: `{&quot;point&quot;: [x, y, z], &quot;target&quot;: [x, y, z]}`, the point of the chain where the pointer took it and where the pointer is now) | the hanging item after the step. With `grab`, the chain&#x27;s point nearest to `point` at the first step that has one is pulled to `target` (no faster than half the resting distance per substep, and not into a body) at this step and every step after that has a `grab`, whatever its `point`; a step without one lets it go. A pinned point that is dragged stays pinned where it is left |
+
+## Hanging cables
+
+- **The session.** Runtime state of the document, as a preview is: the
+  design does not change until the lock, and any change of it (an edit,
+  an undo, another item let hang) ends the session, but `gravity.set`:
+  with a new direction the item goes on hanging, awake, its gravity the
+  new one and its obstacles the bodies as they are after the change
+  (`Document::hang_follow_gravity`), so that a panel can turn gravity
+  while the item hangs; `gravity.clear` lets it go. No simulation ever
+  runs in a recompute. `flex.hang_step`, `flex.hang_set` and
+  `flex.hang_cancel` change only the session: they run without a design
+  change&#x27;s work (no policy, failures or warnings before and after, no
+  comments&#x27; places, no `recomputed` or `error` in their answers), so that
+  a step can run many times a second.
+</pre></details></body></html>

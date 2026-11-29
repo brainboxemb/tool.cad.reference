@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad document</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="document.json">Native JSON</a></nav><h1>document</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `document` | | `features`, `marker`, `bodies` (count), `undo`, `redo` (labels or null), `undo_depth`, `units` {`length`, `angle`}, `warnings` (what loading the file changed, such as renamed parameters), `revision`, `modified` (not the state last marked saved), `display` {`origin`, `isolated`}; with components `components`, `occurrences` (counts), `active_component` |
+
+### Commands &gt; Undo, revisions and the saved state
+
+- One user action is often several commands (a rectangle snapped to the
+  origin is `sketch.add_point`, `sketch.rectangle` and a `coincident`
+  constraint; a drag a `sketch.drag` per mouse move). The caller reads
+  `undo_depth` (`document` query) before the action, runs its commands
+  and merges them, or undoes back to that depth to take the action back.
+
+#### Import and export &gt; .f3d import with the timeline &gt; Components of other documents
+
+`report.designs[0].references`: per document `document` (its URN),
+`name` (the package description&#x27;s or the reference folder&#x27;s, else
+the file&#x27;s name without ` vN`), `version`, `file`, `found` (`chosen`,
+`reference folder`, `package`, `by its GUID`), `status` (`linked`, `missing`, `skipped`, `failed`),
+`note`, `components` (MitCad&#x27;s), `occurrences`, `items` (its own
+import&#x27;s items by outcome) and `references` (its own). A warning names
+the documents not imported; their components stay empty, as before.
+`references.json`:
+
+```json
+{&quot;format&quot;: &quot;…&quot;, &quot;format_version&quot;: 1,
+ &quot;design&quot;: {&quot;name&quot;: &quot;Assembly&quot;, &quot;versionId&quot;: &quot;urn:…?version=1&quot;, &quot;version&quot;: 1,
+            &quot;children&quot;: [{&quot;name&quot;: &quot;Part&quot;, &quot;versionId&quot;: &quot;urn:…?version=2&quot;, &quot;version&quot;: 2,
+                          &quot;file&quot;: &quot;Part v2.f3d&quot;, &quot;children&quot;: []}]},
+ &quot;files&quot;: [&quot;Part v2.f3d&quot;]}
+```
+
+### Files and version history &gt; Design files
+
+A design is one `.mitcad` file. The file format (version 2, a
+single-file design; version 3, a design in a project; the B-rep store,
+the per-user display state) is in
+[docs/architecture.md](../../../docs/architecture.md#design-file).
+What callers see:
+
+- A reference whose data is missing or damaged stays a reference: its
+  base feature fails (`body 0: its B-rep data … is missing from the
+  project store (.mitcad/brep)`) and the `document` query&#x27;s `warnings`
+  say so. Saving a document with an unresolved reference keeps it, so
+  even a single-file design is then version 3.
+
+### Files and version history &gt; Comparison of versions
+
+| Field | Content |
+|---|---|
+| `identical`, `summary` | nothing differs; one line, `d3 20 mm -&gt; 25 mm, +1 feature, 2 features modified` |
+| `document` | field changes: `field`, `from`, `to` (null: not there), `text` |
+| `parameters` | `kind` (`added`, `deleted`, `modified`), `name`, `renamed_from`, `owner`, `owner_name`, `from` and `to` (`expression`, `unit`, `value`, `text`, `comment`, `kind`, `owner`, `favorite`, `group` when the parameter is in one), `fields` (what differs), `text` |
+| `features` | in `to`&#x27;s order, deleted ones where they were: `kind` (also `moved`), `uid`, `name`, `type`, `from_index`, `to_index`, `moved`, `fields` (field changes), `values` (`slot`, `label`, `from_parameter`, `to_parameter`, `from`, `to` in mm or rad, `from_text`, `to_text`, `text`), `sketch` (`entities`, `constraints`, `dimensions`: `from`, `to` counts and `added`, `deleted`, `modified` ids; `moved`), `text` |
+| `components`, `occurrences`, `bodies`, `groups`, `views`, `analyses`, `appearances`, `flat_patterns` | `kind`, `uid` (not for groups, views and analyses; the body&#x27;s for Flat Patterns), `name`, `fields`, `text` |
+| `geometry` | with the geometry: `bodies` (those that differ: `kind`, `uid`, `name`, `volume` and `area` as `from`, `to`, `change`, `relative`, `text`), `volume`, `area` (sums), `errors` |
+
+### Caches &gt; Memory cache and diagnostics
+
+| Command / query | Fields | Result |
+|---|---|---|
+| `clear_cache` | | drops the cached results the document&#x27;s results and preview do not hold: `results`, `bytes`. No undo step, the revision stays |
+| `cache` query | `disk` (default false: also read what the store&#x27;s files hold) | `memory`: `bytes`, `budget` (null for none), `used` (bytes / budget), `results`, `features`, `lookups`, `hits`, `misses`, `restored` (from the store), `evicted`, `evicted_bytes`, `by_feature` (`uid`, `name`, `type`, `results`, `bytes`; the largest first), `by_type` (`type`, `features`, `results`, `bytes`); `store` (null without one): `dir`, `build_id` and what the stores of this process did: `lookups`, `hits`, `misses`, `damaged`, `other_build`, `read_bytes`, `read_ms`, `writes`, `write_bytes`, `write_ms`, `write_errors`, and with `disk` its `disk`: `files`, `bytes`, `other_builds` {`files`, `bytes`}, `damaged`, `by_document` (`document`, `features`, `results`, `bytes`), `by_feature` (`document`, `uid`, `name`, `type`, `results`, `bytes`), `by_type`, the largest first; `last_recompute`: `evaluated`, `restored`, `cached`, `evaluate_ms`, `restore_ms`, `features` in timeline order (`uid`, `name`, `type`, `source`: `evaluated`, `store`, `cache`, `suppressed` or `rolled_back`; `ms`: how long it took now; `evaluated_ms`: how long its evaluation took) |
+
+## Moving features into components
+
+The application asks before it makes a component in a root with
+modelled bodies (`app/framework/HybridAssembly.cpp`): Move into a New
+Component, Continue as Is or Cancel. &quot;Don&#x27;t ask again for this design&quot;
+runs `set_hybrid_assembly` (undo step `Allow Hybrid Assembly`); the
+`document` query has `&quot;hybrid_assembly&quot;: true` then, and the design file keeps
+`&quot;hybrid_assembly&quot;: true`. Tests: `core/model-tests/assembly/src/move_features_tests.rs`,
+`tools/ui-hybrid-test.sh`.
+
+## Parameter limits
+
+**Elsewhere.** The `document` query lists the parameters a limit changed in
+`limited_parameters` (`name`, `limited`, `text`, `unclamped_text`,
+`message`; left out when there are none). The `sketch` query&#x27;s dimensions
+have `limited` and `limit_message` when their parameter&#x27;s value is
+limited. The `evaluate` query with `&quot;parameter&quot;: &quot;Width&quot;` evaluates the
+expression as that parameter&#x27;s new expression, in its unit, and adds
+`limited`, `limited_value` (mm or rad) and `limited_text`; for a strict
+parameter a result outside its limits rejects the query with the reason,
+so a client can say at once that a typed value will be clamped or
+refused.
+
+## Center of Mass
+
+- **Display state**, as the Origin folder is ([Visibility and
+  display](#visibility-and-display)): the commands recompute nothing, a
+  project does not version them, and the design file keeps the marker in
+  its display state, `&quot;display&quot;: {&quot;center_of_mass&quot;: {&quot;visible&quot;: false}}`
+  (left out without a marker). The `document` query&#x27;s `display` has
+  `center_of_mass` (`{&quot;visible&quot;: bool}`) while there is a marker.
+
+## View › Show of the whole design
+
+- The `document` query&#x27;s `display` has `&quot;show&quot;: {&quot;origins&quot;: bool,
+  &quot;construction&quot;: bool, &quot;sketches&quot;: bool}` while a kind is hidden (left
+  out while everything is shown).
+
+## The eyes of a component&#x27;s folders
+
+- The `document` query&#x27;s `display` has `&quot;folders&quot;: {&quot;C0&quot;: {&quot;bodies&quot;:
+  bool, &quot;sketches&quot;: bool, &quot;construction&quot;: bool, &quot;annotations&quot;: bool}}`
+  (true: shown; `annotations` only in the root&#x27;s) for each component with
+  a hidden folder (left out while every folder is shown).
+
+## Show Dimensions of a sketch
+
+- The `document` query&#x27;s `display` has `&quot;sketch_dimensions&quot;: [&quot;F1&quot;]`,
+  the planar sketches in the design that have it on, in uid order (left
+  out while there are none; a deleted sketch is left out, and back with
+  its undo).
+</pre></details></body></html>

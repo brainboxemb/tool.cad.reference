@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad set_units</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="set_units.json">Native JSON</a></nav><h1>set_units</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Commands &gt; Timeline and parameters</p><h2>Native command JSON Schema</h2><p><a href="../schemas/set_units.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Sets the design&#x27;s length unit. Result: changed (the parameters whose values changed). Its reference: model_reference {\&quot;command\&quot;: \&quot;set_units\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;set_units&quot;,
+      &quot;length&quot;: &quot;mm&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;set_units&quot;
+    },
+    &quot;length&quot;: {
+      &quot;description&quot;: &quot;A length unit: mm, cm, m, in, ft&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;length&quot;
+  ],
+  &quot;title&quot;: &quot;set_units&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Commands &gt; Timeline and parameters
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_units` | `length`: the document&#x27;s length unit (`mm`, `cm`, `m`, `in`, `ft`, …) | `changed` |
+
+## Values
+
+- An expression in a length slot reads its bare numbers in the document&#x27;s
+  length unit, as `evaluate` reads them (mitcad#1452): in a design in
+  inches `&quot;0.875&quot;` is 22.225 mm, for a new parameter and for the slot&#x27;s own
+  one alike. A slot&#x27;s own length parameter made in another length unit
+  (before `set_units` changed the document&#x27;s) takes the document&#x27;s unit
+  with a new expression, so `&quot;0.25 * 2&quot;` typed into a dimension made in
+  millimetres is 12.7 mm, not 0.5 mm; a number keeps its unit, and a
+  parameter a slot names by name is never changed. JSON numbers stay
+  millimetres in every design: a client that takes lengths in the
+  design&#x27;s unit converts them, or writes them as texts (`&quot;0.875&quot;`,
+  `&quot;0.875 in&quot;`); positions (`corner`, `center`, `at`) take numbers only.
+  Tests: `inch_entry_tests` (core/model-tests/api).
+
+- New dimension parameters show lengths in the document&#x27;s length unit
+  (`set_units`) and angles in degrees. A slot whose name ends in `angle`
+  (`size.angle`, `extent.angle`, `dimensions[k3].angle`) is an angle,
+  every other slot a length unless it is one of the unitless slots below.
+  A slot refuses a parameter of another kind; a unitless parameter&#x27;s
+  number is used as it is.
+
+### Import and export &gt; The length unit of DXF exports
+
+Every DXF export writes its coordinates in the design&#x27;s length unit
+(`set_units`) unless it names another in `units`: `export_sketch`,
+`export_flat_pattern_dxf`, `export_face_dxf`, `export_cut_sheet` and
+`export_drawing` as DXF. `units` takes the units `set_units` reads (`mm`,
+`cm`, `m`, `in`, `ft`, `um`, `km`, `yd`, `mi`, `mil`); an unknown one is
+refused. The header names the unit: `$INSUNITS` its code (inches 1,
+millimetres 4, centimetres 5, …) and `$MEASUREMENT` 0 for the imperial
+units, 1 for the metric ones. So an inch design&#x27;s files are in inches
+(`$INSUNITS` 1, `$MEASUREMENT` 0) and a millimetre design&#x27;s in millimetres,
+as before. The file holds the same geometry in either unit: its
+coordinates, radii and text heights are the millimetres divided by the
+unit&#x27;s length (25.4 for inches). A drawing&#x27;s DXF is the sheet in that unit
+of paper: an A3 sheet in inches is 16.54 x 11.69, and a 1:1 view measures
+the model in inches; its texts scale with it, and line widths are not
+written (each pen is a layer). `sketch.import_dxf` and `dxf_info` read the
+unit back from `$INSUNITS`, so a MitCad DXF comes back at its size in a
+design of any unit. Each command&#x27;s result names the unit written (`units`;
+`export_drawing`: `file_units`, as its `units` is the unit of the values).
+
+#### Import and export &gt; .f3d import with the timeline &gt; The design&#x27;s length unit and up direction
+
+The design comes in with its length unit (`millimeter`, `centimeter`,
+`meter`, `inch` or `foot` in the file; `set_units`), its parameters with
+their own units. A design modelled with Y up (its Front view looking
+along -Z with +Y up) is turned after the replay so that it stands on Z
+up as MitCad models: Front shows its front and Top looks down on it. The
+turn is Reorient Design&#x27;s ([Reorient Design](#reorient-design): 90
+degrees about X for Y up), part of the import&#x27;s undo step, so the design
+stays parametric, its sketches on the turned origin planes, and its
+coordinates and exports are those of the turned design. The report&#x27;s
+`upright`: `up` (the design&#x27;s up direction, `+Y`), `matrix` (the turn&#x27;s
+rows), `turned`, and `error` with a warning where Reorient Design refused
+the turn; the design then lies as modelled. A design modelled with Z up,
+or one without a Front view along the axes, is not turned; the documents
+a design refers to are never turned (its placements of them are in their
+own coordinates). How the file says it: `core/import/docs/f3d.md`, *Units
+and up direction*.
+
+### Sheet-metal command UI and Flat Pattern DXF &gt; DXF export
+
+All four (five) layers are declared even when empty. Coordinates are the
+pattern&#x27;s frame (the fixed panel&#x27;s material axes on the viewed side; `back`
+mirrors `x`), so the drawing stays put when the body is edited, and are
+written in `units` (the design&#x27;s length unit when left out, mitcad#1408;
+`mm`, `cm`, `m`, `in`, `ft` and the other units `set_units` reads; `unit` is
+its older name) with `$INSUNITS` and `$MEASUREMENT` set
+([DXF units](#the-length-unit-of-dxf-exports-mitcad1408)).
+`version` is `r2000` (default) or `r12`. The answer has `path`, `body`, `unit`
+and `units` (both the unit written), `stationary`, `reference_side`, `entities`, `layers` (`name`, `entities`),
+`bends` (`up`, `down`) and `bounds` (in the unit). `mitcad-cli export-flat`
+runs it; MCP&#x27;s `model_export` takes `format: &quot;dxf&quot;` with `flat_pattern` (the
+body) instead of `sketch`. The `sheet_reference`, `sheet_seam` and
+`sheet_bodies` queries are MCP read-only queries, and the sheet feature types
+and `set_flat_pattern`/`remove_flat_pattern` are MCP model commands.
+
+## Properties
+
+**Values in commands.** A JSON number of a quantity is canonical (mm,
+mm², mm³, kg, radians); text is read in the type&#x27;s unit, else the
+design&#x27;s (`set_units`: a bare `1.2` in a metre design is 1.2 m), unless
+it names its own (`1.2 m`, `2 m^2`, `500 g`, `30 deg`; a decimal comma
+works). `yes`/`no`, `true`/`false`, `1`/`0` for yes/no; integers and
+numbers as text too. A value of another dimension or kind is refused.
+
+## New designs in other units
+
+A design&#x27;s length unit is its own (`set_units`, [Timeline and
+parameters](#timeline-and-parameters)), and a new design starts in
+millimetres. The application&#x27;s Preferences › General › Default units for
+new designs (mitcad#1036) makes new designs start in another unit, as
+their initial state rather than a change: no undo step, and the design
+is not modified, as a new design in millimetres is not. Three ways make
+one:
+
+- `Document::new_design_in(kernel, length)`: as `Document::new_design`
+  (the root and an active `Component1`, [Design policy](#design-policy)),
+  with `length` as the document&#x27;s length unit; bare numbers in its
+  expressions are read in it (`1` is 25.4 mm in inches). The bridge&#x27;s
+  `new_design_document_in(unit)` takes the unit&#x27;s name and refuses a name
+  that is not a length unit.
+
+- A project&#x27;s `new_design` with `units` ([Folders and designs](#folders-and-designs)):
+  the file `mitcad_model::file::empty_design_in(length)` writes, the same
+  as `Document::new_design_in(..).to_json()`; a name that is not a length
+  unit, a value that is not a string, or `units` with `text` is refused
+  and nothing is written; `null` is as left out.
+
+- `mitcad_model::file::parse_length_unit(text)` reads the unit&#x27;s name as
+  `set_units` does (`mm`, `cm`, `m`, `in`, `ft`, …).
+</pre></details></body></html>

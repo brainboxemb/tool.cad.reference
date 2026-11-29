@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad mesh_segment</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="mesh_segment.json">Native JSON</a></nav><h1>mesh_segment</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Mesh tools for reverse engineering &gt; Segment</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;mesh_segment&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;angle&quot;: &quot;20 deg&quot;, &quot;tolerance&quot;: 0.05}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Segment
+
+```json
+{&quot;type&quot;: &quot;mesh_segment&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;angle&quot;: &quot;20 deg&quot;, &quot;tolerance&quot;: 0.05}
+```
+
+The mesh split into regions by curvature, **one new mesh body per region**
+(`&lt;feature&gt;.b0`, `.b1`, …, largest first; faces `&lt;feature&gt;:import(&lt;k&gt;)`):
+
+1. Smooth patches: triangles joined across edges where their normals
+   differ by at most `angle` (radians, more than 0 and at most 90
+   degrees); edges of one or of more than two triangles end a patch.
+2. A patch within `tolerance` (mm) of the plane fitted to it is a plane,
+   else within it of the cylinder fitted to it a cylinder.
+3. A patch that is neither is searched for planes inside it (grown from
+   its largest triangles while each new triangle&#x27;s corners lie within the
+   tolerance of the region&#x27;s plane, kept with at least a twentieth of the
+   patch&#x27;s area); what is left, piece by connected piece, is fitted again,
+   and free-form where nothing fits.
+
+At most 500000 triangles and 1000 regions. Information: `Found 3 regions:
+1 plane, 1 cylinder and 0 free-form regions`. Default name `Segment&lt;n&gt;`.
+</pre></details></body></html>

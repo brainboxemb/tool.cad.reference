@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch3d.release_plane</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch3d.release_plane.json">Native JSON</a></nav><h1>sketch3d.release_plane</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>3D sketches: `spatial_sketch` and `sketch3d`</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch3d.release_plane.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Frees plane-bound arcs&#x27; and circles&#x27; normals. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch3d.release_plane\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch3d.release_plane&quot;,
+      &quot;curves&quot;: [
+        &quot;c4&quot;
+      ],
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch3d.release_plane&quot;
+    },
+    &quot;curves&quot;: {
+      &quot;description&quot;: &quot;The curves (c&lt;n&gt;)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The 3D sketch (its uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;curves&quot;
+  ],
+  &quot;title&quot;: &quot;sketch3d.release_plane&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>3D sketches: `spatial_sketch` and `sketch3d`
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.release_plane` | `curves` (plane-bound arcs and circles, as a converted sketch has them) | `Release Plane`: the normal starts along its axis and is free from then on |
+
+### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Turning a planar sketch into a 3D sketch
+
+| Planar | 3D sketch |
+|---|---|
+| point `(x, y)` | point `(x, y, 0)` |
+| line | line; a centre line becomes a construction line |
+| arc, circle | arc or circle whose normal is bound to +Z (`plane`; `sketch3d.release_plane` frees it) |
+| ellipse, elliptical arc, text | plane-bound ellipse, elliptical arc, text |
+| spline (control-point or fit-point, open or closed) | spline of the same kind, degree, weights and knots |
+| coincidence of two points | 3D coincidence (`coincident`) |
+| a fixed point or curve | in-plane fix (`in_plane_fixed`: its x and y) |
+| every other constraint and dimension | in-plane relation or dimension (`in_plane`), evaluated on the x and y of its points, with its id, value, expression and driving state |
+</pre></details></body></html>

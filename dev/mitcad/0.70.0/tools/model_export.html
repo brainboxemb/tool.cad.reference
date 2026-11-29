@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad model_export</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="model_export.json">Native JSON</a></nav><h1>model_export</h1><p>tools · Mitcad 0.70.0 · headless MCP</p><p>Export geometry to a new file inside the workspace. Defaults are metric.
+Files: an existing file is replaced only with overwrite: true (each file the export writes, checked before any is written).
+Bodies and mesh: optionally select bodies; refinement sets the mesh of STL, OBJ, 3MF and USDZ (low, medium by default, high, or {&quot;deviation&quot;: mm, &quot;angle&quot;: radians}; model_reference {&quot;section&quot;: &quot;Mesh refinement&quot;}).
+DXF: a sketch handle, or a sheet-metal body whose Flat Pattern is written, instead of bodies, unless drawing or cut_sheet is given; cut_sheet writes a cut sheet kept in the design (DXF or SVG at 1:1; model_reference {&quot;section&quot;: &quot;Cut sheets&quot;}).
+Drawings: PDF and SVG (and DXF with drawing) draw the bodies: views with hidden lines removed, overall dimensions, hole diameters, a hole table and a title block; drawing holds the export_drawing options (sheet, orientation, scale, projection, views, section, hidden_lines, ...; model_reference {&quot;section&quot;: &quot;Drawings&quot;}).
+3MF for a slicer: plates writes the design&#x27;s print plates (one_file: every plate in one file, for Bambu Studio, OrcaSlicer, QIDI Studio and PrusaSlicer 2.9+; file_per_plate: a file per plate beside path, for Cura and older PrusaSlicer; model_reference {&quot;section&quot;: &quot;Print plates&quot;}), plate one of them, dialect the slicer whose settings go with the bodies (bambu_studio, orcaslicer, qidi_studio, prusaslicer, cura); on_bed, center, drop, auto_orient, bed_face and spacing lay the pieces on the print bed (also STL and OBJ; model_reference {&quot;section&quot;: &quot;Print bed faces&quot;}), occurrences and whole pick placements.
+USDZ: animation writes a mechanism&#x27;s motion as time-sampled placements (poses per occurrence or body, or a motion study; model_reference {&quot;section&quot;: &quot;Animated USDZ&quot;}).
+Result: the export command&#x27;s (plates with each plate&#x27;s path, origin, bed and warnings, and files).</p><h2>MCP input schema</h2><pre>{
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;animation&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;USDZ: a mechanism&#x27;s motion as time-sampled placements of the occurrences and bodies; the meshes and materials are written once and the design does not change. Either tracks (poses given, one per frame) or study (a saved motion study&#x27;s placements). model_reference {\&quot;section\&quot;: \&quot;Animated USDZ\&quot;}&quot;,
+      &quot;properties&quot;: {
+        &quot;fps&quot;: {
+          &quot;description&quot;: &quot;Frames per second (&gt; 0): the file&#x27;s timeCodesPerSecond&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;frames&quot;: {
+          &quot;description&quot;: &quot;study: the number of frames from from to to (default one per step)&quot;,
+          &quot;maximum&quot;: 100000,
+          &quot;minimum&quot;: 1,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;from&quot;: {
+          &quot;description&quot;: &quot;study: the first frame&#x27;s step (default 0)&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;space&quot;: {
+          &quot;default&quot;: &quot;parent&quot;,
+          &quot;description&quot;: &quot;tracks: parent (an occurrence&#x27;s placement in its parent occurrence, a body&#x27;s motion in its component) or design (where it is in the design)&quot;,
+          &quot;enum&quot;: [
+            &quot;parent&quot;,
+            &quot;design&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;start&quot;: {
+          &quot;description&quot;: &quot;The first frame&#x27;s time code (default 0); the others follow one apart&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;study&quot;: {
+          &quot;description&quot;: &quot;A saved motion study&#x27;s name: its keyed joints solved at each frame&#x27;s step, as play_study solves them&quot;,
+          &quot;maxLength&quot;: 1024,
+          &quot;minLength&quot;: 1,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;times&quot;: {
+          &quot;description&quot;: &quot;Each frame&#x27;s time code, increasing (instead of start)&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 100000,
+          &quot;minItems&quot;: 1,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;to&quot;: {
+          &quot;description&quot;: &quot;study: the last frame&#x27;s step (default the study&#x27;s steps)&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;tracks&quot;: {
+          &quot;description&quot;: &quot;Poses given: each an occurrence or a body and its transforms&quot;,
+          &quot;items&quot;: {
+            &quot;additionalProperties&quot;: false,
+            &quot;properties&quot;: {
+              &quot;body&quot;: {
+                &quot;description&quot;: &quot;A body (uid or name) written by one placement; one written by several is refused: name the occurrence&quot;,
+                &quot;maxLength&quot;: 1024,
+                &quot;minLength&quot;: 1,
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;occurrence&quot;: {
+                &quot;description&quot;: &quot;An occurrence path (\&quot;O1/O4\&quot; or \&quot;Arm:1/Pin:2\&quot;): each placement of a repeated or nested component moves on its own&quot;,
+                &quot;maxLength&quot;: 1024,
+                &quot;minLength&quot;: 1,
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;transforms&quot;: {
+                &quot;description&quot;: &quot;One pose per frame; every track has as many&quot;,
+                &quot;items&quot;: {
+                  &quot;description&quot;: &quot;Rows of the rotation with the translation last, [[r00, r01, r02, tx], [r10, r11, r12, ty], [r20, r21, r22, tz]] (a fourth row [0, 0, 0, 1] optional; p&#x27; = M p), or the same 12 or 16 numbers row by row; a rotation and a translation only&quot;,
+                  &quot;items&quot;: {
+                    &quot;type&quot;: [
+                      &quot;array&quot;,
+                      &quot;number&quot;
+                    ]
+                  },
+                  &quot;maxItems&quot;: 16,
+                  &quot;minItems&quot;: 3,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;maxItems&quot;: 100000,
+                &quot;minItems&quot;: 1,
+                &quot;type&quot;: &quot;array&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;transforms&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;minItems&quot;: 1,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;fps&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;auto_orient&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;On the print bed: a piece without a usable print bed face turned onto the face the automatic orientation finds&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;bed_face&quot;: {
+      &quot;description&quot;: &quot;On the print bed: the print bed face that turns the piece it is in, {\&quot;body\&quot;: \&quot;F2.b0\&quot;, \&quot;occurrence\&quot;: \&quot;Arm:1\&quot;} (occurrence \&quot;\&quot; or left out for the design itself), or a list of them, one per piece&quot;,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;array&quot;
+      ]
+    },
+    &quot;bodies&quot;: {
+      &quot;description&quot;: &quot;Optional body identities, for example F7.b0&quot;,
+      &quot;items&quot;: {
+        &quot;maxLength&quot;: 1024,
+        &quot;minLength&quot;: 1,
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;center&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;On the print bed: each piece&#x27;s middle over the plate&#x27;s centre; a 3MF with a dialect without on_bed: the whole build&#x27;s middle over it (false keeps the design&#x27;s X and Y)&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;construction&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;With sketch: also write its construction curves and center lines, on the layer construction (left out by default)&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;cut_sheet&quot;: {
+      &quot;description&quot;: &quot;A cut sheet kept in the design (its id like D2, or its name) written as DXF or SVG: its parts&#x27; outlines at 1:1 on the layers CUT_OUTER and CUT_INNER&quot;,
+      &quot;maxLength&quot;: 1024,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;dialect&quot;: {
+      &quot;description&quot;: &quot;3MF: the slicer whose print settings go with the bodies (model_reference {\&quot;section\&quot;: \&quot;Print profiles\&quot;})&quot;,
+      &quot;enum&quot;: [
+        &quot;bambu_studio&quot;,
+        &quot;orcaslicer&quot;,
+        &quot;qidi_studio&quot;,
+        &quot;prusaslicer&quot;,
+        &quot;cura&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;document&quot;: {
+      &quot;description&quot;: &quot;Explicit document handle returned by document_create or document_open&quot;,
+      &quot;maxLength&quot;: 256,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;drawing&quot;: {
+      &quot;description&quot;: &quot;Drawing options (export_drawing without cmd, path and bodies), for example {\&quot;sheet\&quot;: \&quot;A3\&quot;, \&quot;views\&quot;: [\&quot;front\&quot;, \&quot;top\&quot;, \&quot;right\&quot;, \&quot;iso\&quot;], \&quot;hidden_lines\&quot;: true}&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;drop&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;On the print bed: each piece&#x27;s lowest point on the bed&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;flat_pattern&quot;: {
+      &quot;description&quot;: &quot;Sheet-metal body identity for a Flat Pattern DXF, for example F3.b0&quot;,
+      &quot;maxLength&quot;: 1024,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;format&quot;: {
+      &quot;enum&quot;: [
+        &quot;step&quot;,
+        &quot;iges&quot;,
+        &quot;brep&quot;,
+        &quot;stl&quot;,
+        &quot;obj&quot;,
+        &quot;3mf&quot;,
+        &quot;usdz&quot;,
+        &quot;dxf&quot;,
+        &quot;pdf&quot;,
+        &quot;svg&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;labels&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;With cut_sheet: each part&#x27;s name as text on the layer LABEL&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;occurrence&quot;: {
+      &quot;description&quot;: &quot;Only the placements by this occurrence (\&quot;O1/O4\&quot; or \&quot;Arm:1/Pin:2\&quot;)&quot;,
+      &quot;maxLength&quot;: 1024,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;occurrences&quot;: {
+      &quot;description&quot;: &quot;3MF: per body (uid or name), the occurrences whose placements are written, e.g. {\&quot;F2.b0\&quot;: [\&quot;Nuts:1\&quot;]} (\&quot;\&quot; the design itself; [] all of them)&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;on_bed&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;3MF, STL, OBJ: the bodies on the print bed by their print bed faces, centred on the plate (implied by plates and plate)&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;overwrite&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Explicitly allow replacement of existing files: path, and the other files the export writes (an OBJ&#x27;s .mtl, a drawing&#x27;s further sheets, file_per_plate&#x27;s plate files)&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;Path within the configured workspace&quot;,
+      &quot;maxLength&quot;: 4096,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;plate&quot;: {
+      &quot;description&quot;: &quot;3MF: one print plate (its id like plate2, or its name) alone, in path, on the print bed&quot;,
+      &quot;maxLength&quot;: 1024,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;plates&quot;: {
+      &quot;description&quot;: &quot;3MF: the design&#x27;s print plates instead of bodies, on the print bed: one_file every plate in path (Bambu Studio, OrcaSlicer, QIDI Studio, PrusaSlicer 2.9+), file_per_plate a file per plate beside path, &#x27;&lt;name&gt; - &lt;plate name&gt;.3mf&#x27; (Cura, older PrusaSlicer); no bodies, occurrence, occurrences, whole or bed_face with it (model_reference {\&quot;section\&quot;: \&quot;Print plates\&quot;})&quot;,
+      &quot;enum&quot;: [
+        &quot;one_file&quot;,
+        &quot;file_per_plate&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;points&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;With sketch: also write its free-standing points (not curve ends or centres) as POINT entities on the layer POINTS, for example hole marks; false leaves them out&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;print_colors&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;USDZ: each placement in the colours of the filaments it prints with by height (the filament changes, set_filament_changes), as model_render&#x27;s print_colors draws it, in place of the appearances; a 3MF for a slicer gets the changes themselves with dialect&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;refinement&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;STL, OBJ, 3MF, USDZ: the mesh&#x27;s tolerances, a preset (low, medium the default, high) or {\&quot;deviation\&quot;: mm, \&quot;angle\&quot;: radians} with optional face_triangles (a face&#x27;s most triangles, 0 none) and max_edge (mm, a triangle&#x27;s longest edge, 0 none); deviation or angle left out is medium&#x27;s (0.03 mm, 15 degrees), e.g. {\&quot;deviation\&quot;: 0.03, \&quot;angle\&quot;: 0.052} for a small printed part&quot;,
+      &quot;maxLength&quot;: 16,
+      &quot;minLength&quot;: 1,
+      &quot;properties&quot;: {
+        &quot;angle&quot;: {
+          &quot;description&quot;: &quot;The largest angle between neighbouring facets&#x27; normals in radians&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;deviation&quot;: {
+          &quot;description&quot;: &quot;The surface&#x27;s largest distance from the mesh in mm&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;face_triangles&quot;: {
+          &quot;description&quot;: &quot;A face&#x27;s most triangles (about); 0, the default: no bound&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;max_edge&quot;: {
+          &quot;description&quot;: &quot;STL, OBJ, 3MF: a triangle&#x27;s longest edge in mm; 0, the default: none&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;object&quot;
+      ]
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;Sketch feature identity for DXF, for example F2&quot;,
+      &quot;maxLength&quot;: 1024,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;spacing&quot;: {
+      &quot;default&quot;: 5,
+      &quot;description&quot;: &quot;On the print bed: mm between neighbouring pieces beyond their brims (model_reference {\&quot;section\&quot;: \&quot;Spacing beyond the brims\&quot;})&quot;,
+      &quot;maximum&quot;: 1000,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;whole&quot;: {
+      &quot;description&quot;: &quot;3MF on the print bed: occurrences sent whole, each one object as assembled&quot;,
+      &quot;items&quot;: {
+        &quot;maxLength&quot;: 1024,
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;document&quot;,
+    &quot;path&quot;,
+    &quot;format&quot;
+  ],
+  &quot;type&quot;: &quot;object&quot;
+}</pre></body></html>

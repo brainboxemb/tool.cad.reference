@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.clean_up_projections</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.clean_up_projections.json">Native JSON</a></nav><h1>sketch.clean_up_projections</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.clean_up_projections.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Removes duplicate and overlapping projected curves. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.clean_up_projections\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch.clean_up_projections&quot;,
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.clean_up_projections&quot;
+    },
+    &quot;merge&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;Also lines on or overlapping a collinear one&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.clean_up_projections&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Sketch commands
+
+| Command | Fields | Notes |
+|---|---|---|
+| `sketch.clean_up_projections` | `merge` (default true: also lines on or overlapping a collinear one) | as other edits, and `cleaned` (`[{&quot;curve&quot;, &quot;kept&quot;, &quot;how&quot;, &quot;link&quot;}]`; `how`: `same`, `on` or `joined`; `link`: the source the removed curve followed when the kept one does not) and `warnings` (what it removed, links lost, regions later features use that change their names); undo step `Clean Up Projections in Sketch1`; see [Clean Up Projections](#clean-up-projections) |
+
+### Sketch commands &gt; Clean Up Projections
+
+`sketch.clean_up_projections` (mitcad#232, `sketch/cleanup.rs`) tidies
+projected (reference) curves; nothing else does it automatically across
+projections, since two projections that coincide now may differ after a
+change (the region finder counts coincident curves once, so they make no
+slivers):
+
+- a curve the same as another (either way round, its own points or
+  shared) goes; the lower id stays, which keeps the regions&#x27; names;
+
+- with `merge`, a line on a longer collinear one goes, and two collinear
+  lines that overlap and follow no source become one (the lower id, from
+  the outer ends);
+
+- constraints, dimensions and other curves that used the removed curve or
+  its points use the kept curve and its points there; constraints that
+  then say nothing (a curve parallel to itself) go; a curve a pattern, an
+  offset or a text uses stays;
+
+- a kept curve follows its own projection&#x27;s source only (`link` in
+  `cleaned`, and a warning): a merged curve is not split again when the
+  sources differ;
+
+- a region whose name changes (names are made of curve ids) and that a
+  later feature uses is a warning; the whole is one undo step, and it is
+  refused when there is nothing to clean up.
+</pre></details></body></html>

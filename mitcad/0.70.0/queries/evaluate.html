@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad evaluate</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="evaluate.json">Native JSON</a></nav><h1>evaluate</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `evaluate` | `expression`, `kind`: `length` (default), `angle` or `unitless`; `parameter` (optional, [Parameter limits](#parameter-limits)) | `value` (mm or rad), `text` (in the document&#x27;s unit, `&quot;40 mm&quot;`), `references` (parameter names used), `expression` (with decimal points: `&quot;d1 * 1,5&quot;` gives `&quot;d1 * 1.5&quot;`); with `parameter` also `limited`, `limited_value`, `limited_text` |
+
+## Values
+
+- An expression in a length slot reads its bare numbers in the document&#x27;s
+  length unit, as `evaluate` reads them (mitcad#1452): in a design in
+  inches `&quot;0.875&quot;` is 22.225 mm, for a new parameter and for the slot&#x27;s own
+  one alike. A slot&#x27;s own length parameter made in another length unit
+  (before `set_units` changed the document&#x27;s) takes the document&#x27;s unit
+  with a new expression, so `&quot;0.25 * 2&quot;` typed into a dimension made in
+  millimetres is 12.7 mm, not 0.5 mm; a number keeps its unit, and a
+  parameter a slot names by name is never changed. JSON numbers stay
+  millimetres in every design: a client that takes lengths in the
+  design&#x27;s unit converts them, or writes them as texts (`&quot;0.875&quot;`,
+  `&quot;0.875 in&quot;`); positions (`corner`, `center`, `at`) take numbers only.
+  Tests: `inch_entry_tests` (core/model-tests/api).
+
+## Queries
+
+- `evaluate` reads the expression as a value slot of that kind does: a
+  bare number takes the document&#x27;s unit of the kind (`&quot;90&quot;` as an angle
+  is 90 degrees); a result of the wrong dimensions, a syntax error or an
+  unknown name rejects the query with the reason.
+
+## Printed fit parameters
+
+`{&quot;query&quot;:&quot;printed_fit_parameters&quot;}` returns the table as an array of
+`name`, `field`, `features`, `value` (millimetres), `unit` and `comment`.
+The panel&#x27;s `evaluate` query can pass `&quot;printed_fits&quot;:true` to evaluate
+not-yet-created fit names against a temporary parameter copy. Without
+that opt-in, unknown names remain errors. Definition-based `gear_values`,
+`pulley_values` and `bearing_values` also understand these prospective
+defaults; none of these queries changes the document.
+
+## Parameter limits
+
+**Elsewhere.** The `document` query lists the parameters a limit changed in
+`limited_parameters` (`name`, `limited`, `text`, `unclamped_text`,
+`message`; left out when there are none). The `sketch` query&#x27;s dimensions
+have `limited` and `limit_message` when their parameter&#x27;s value is
+limited. The `evaluate` query with `&quot;parameter&quot;: &quot;Width&quot;` evaluates the
+expression as that parameter&#x27;s new expression, in its unit, and adds
+`limited`, `limited_value` (mm or rad) and `limited_text`; for a strict
+parameter a result outside its limits rejects the query with the reason,
+so a client can say at once that a typed value will be clamped or
+refused.
+
+Tests: `api::parameter_limits_tests` (clamping at the minimum and the
+maximum, step snapping, limits as expressions of other parameters, cycles
+through limits refused, strict errors, the `evaluate` query, save, load,
+undo and redo, configurations, a feature&#x27;s own limits, a limited sketch
+dimension), `expr::limits::tests` (the clamp and step rule);
+`tools/ui-parameter-limits-test.sh` (the mark and the tooltip in Change
+Parameters, the warning while typing, the strict refusal, the slider, the
+&quot;Only limited&quot; filter).
+
+## Text parameters
+
+- **The `parameters` query** gives a text parameter `&quot;unit&quot;: &quot;Text&quot;`,
+  `&quot;text&quot;` its text and `&quot;value&quot;` 0. The `evaluate` query takes `&quot;kind&quot;:
+  &quot;text&quot;` (or a text parameter&#x27;s name as `parameter`) and answers `text`,
+  `references` and `expression`, no `value`.
+
+## Tables
+
+The other queries:
+
+- `evaluate`: `table_references`, the same for the expression, beside
+  `references`.
+
+## Refused expressions in words
+
+- **While it is typed.** `formula_help`&#x27;s `error` has `message` in the
+  same words (`table_lenght is not a parameter. Did you mean
+  table_length?`), `detail` with the offset and `start` and `end`, the
+  UTF-8 byte range a field marks; a `selection`&#x27;s `error` is in words with
+  its `detail` beside it. Its optional `unit` (`&quot;mm&quot;`, `&quot;deg&quot;`, `&quot;mm^2&quot;`,
+  `&quot;&quot;` for a number, `&quot;Text&quot;`) checks the value in that unit, in place of
+  `kind`&#x27;s: Add User Parameter checks a new parameter&#x27;s expression with it
+  before OK. The `evaluate` query&#x27;s refusal of an expression (a value
+  field&#x27;s check) is in the same form as a command&#x27;s.
+</pre></details></body></html>

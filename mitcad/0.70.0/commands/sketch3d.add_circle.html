@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch3d.add_circle</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch3d.add_circle.json">Native JSON</a></nav><h1>sketch3d.add_circle</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>3D sketches: `spatial_sketch` and `sketch3d`</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch3d.add_circle.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;A circle with a driving radius dimension. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch3d.add_circle\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;center&quot;: [
+        0,
+        0,
+        &quot;h&quot;
+      ],
+      &quot;cmd&quot;: &quot;sketch3d.add_circle&quot;,
+      &quot;normal_axis&quot;: &quot;z&quot;,
+      &quot;radius&quot;: 5,
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;center&quot;: {
+      &quot;description&quot;: &quot;Its centre: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y, z] in the sketch&#x27;s frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;number&quot;,
+              &quot;string&quot;
+            ]
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ]
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch3d.add_circle&quot;
+    },
+    &quot;construction&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;A construction circle&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;diameter&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;The dimension and radius a diameter&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;dimension&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;A driving radius dimension; false: radius is a number that only starts the solve&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;normal&quot;: {
+      &quot;description&quot;: &quot;Its normal: [x, y, z] in the sketch&#x27;s frame (numbers only)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 3,
+      &quot;minItems&quot;: 3,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;normal_axis&quot;: {
+      &quot;description&quot;: &quot;Its normal kept along this frame axis&quot;,
+      &quot;enum&quot;: [
+        &quot;x&quot;,
+        &quot;y&quot;,
+        &quot;z&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;normal_sense&quot;: {
+      &quot;default&quot;: &quot;positive&quot;,
+      &quot;description&quot;: &quot;The normal&#x27;s sense&quot;,
+      &quot;enum&quot;: [
+        &quot;positive&quot;,
+        &quot;negative&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;plane&quot;: {
+      &quot;description&quot;: &quot;The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane {\&quot;x\&quot;: [x, y, z], \&quot;normal\&quot;: [x, y, z]}&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;enum&quot;: [
+            &quot;xy&quot;,
+            &quot;yz&quot;,
+            &quot;zx&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;normal&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;x&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;normal&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;radius&quot;: {
+      &quot;description&quot;: &quot;Its radius (with diameter: its diameter): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The 3D sketch (its uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;through&quot;: {
+      &quot;description&quot;: &quot;Existing points held on it (p&lt;n&gt;)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;center&quot;,
+    &quot;radius&quot;
+  ],
+  &quot;title&quot;: &quot;sketch3d.add_circle&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>3D sketches: `spatial_sketch` and `sketch3d`
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.add_circle` | `center` (point input), `radius` (value), `normal` [x, y, z] or `normal_axis` (with `normal_sense`: kept along that axis), or `plane` (`xy`, `yz` or `zx`: bound to the plane square to that axis, mitcad#1550), `through` (existing points held on it), `dimension` (default true: a driving radius dimension; false: the radius is a plain number and only starts the solve), `diameter` (the dimension and `radius` a diameter), `construction` | `made` the circle |
+
+### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Plane-bound shapes of 3D sketches
+
+`sketch3d.add_circle` with `plane` (and `through`) is the circles&#x27;
+command.
+
+### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Shapes and lines on a rotated plane of 3D sketches
+
+- `sketch3d.add_circle`, `add_ellipse`, `add_rectangle`, `add_polygon`
+  and `add_text` take the frame as their `plane` in place of `xy`, `yz`
+  or `zx`. The shapes are what the frame planes&#x27; are (above) with the
+  frame&#x27;s x and y as the plane&#x27;s first and second axis: a rectangle&#x27;s
+  sides `horizontal` along x and `vertical` along y, its points kept in one
+  plane square to the normal. A circle&#x27;s normal is free, held along the
+  frame&#x27;s normal by a `normal_along` relation; an ellipse stores
+  `frame` beside `normal`; a text stores `frame`, its `at`, angle and
+  frame in the frame&#x27;s x and y and `z` along its normal (the query&#x27;s
+  `plane` says `rotated`).
+
+## Point coordinates as expressions in 3D sketches
+
+A 3D sketch&#x27;s drawing commands take coordinates written as expressions as
+the planar ones do ([Point coordinates as
+expressions](#point-coordinates-as-expressions-mitcad1897)): a new point&#x27;s
+`[x, y, z]` coordinate is a number (millimetres in the sketch&#x27;s frame) or a
+text, an expression of the document&#x27;s parameters read as a dimension&#x27;s
+value is (`[&quot;w&quot;, 0, &quot;h / 2&quot;]`). The fields: `sketch3d.add_point`&#x27;s `at`,
+and the point inputs of `sketch3d.add_line`, `sketch3d.add_arc` (`start`,
+`end`, a centre arc&#x27;s `center`), `sketch3d.add_circle`,
+`sketch3d.add_spline`, `sketch3d.add_ellipse`, `sketch3d.add_rectangle`
+and `sketch3d.add_polygon`.
+</pre></details></body></html>

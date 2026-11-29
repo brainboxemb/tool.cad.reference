@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.set_signed</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.set_signed.json">Native JSON</a></nav><h1>sketch.set_signed</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.set_signed.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Makes a horizontal or vertical distance signed (b - a) or not; the point stays. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.set_signed\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch.set_signed&quot;,
+      &quot;dimension&quot;: &quot;k3&quot;,
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.set_signed&quot;
+    },
+    &quot;dimension&quot;: {
+      &quot;description&quot;: &quot;The dimension (k&lt;n&gt;)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;signed&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;Signed&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;dimension&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.set_signed&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Sketch commands
+
+| Command | Fields | Notes |
+|---|---|---|
+| `sketch.set_signed` | `dimension` (a `horizontal_distance` or `vertical_distance`), `signed` (default true) | the point stays where it is: a driving value is negated where `b` lies on the negative side (see [Signed point dimensions](#signed-point-dimensions)) |
+
+## Signed point dimensions
+
+`sketch.set_signed` switches an existing horizontal or vertical distance
+between signed and unsigned (mitcad#409), one undo step `Change Dimension
+in Sketch1`, keeping the point where it is:
+
+```json
+{&quot;cmd&quot;: &quot;sketch.set_signed&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;dimension&quot;: &quot;k4&quot;, &quot;signed&quot;: true}
+```
+
+- Where `b` lies on the positive side of `a` (or level with it), the
+  value stays as it is. Where it lies on the negative side, a driving
+  value is negated: a value without parameters as a number (30 becomes
+  -30), an expression as `-(…)` (`r * 0.6` becomes `-(r * 0.6)`; one
+  that is `-(…)` already loses it instead, so switching back and forth
+  does not nest), and a dimension that uses another parameter by name
+  gets an expression of its own (`w` becomes `-w`).
+
+- A driven dimension only measures the other way.
+
+- Other dimension types are refused (`dimension k3 is a length, not a
+  horizontal or vertical distance`); switching to what it is already
+  changes nothing.
+</pre></details></body></html>

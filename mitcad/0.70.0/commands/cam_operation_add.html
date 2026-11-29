@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad cam_operation_add</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="cam_operation_add.json">Native JSON</a></nav><h1>cam_operation_add</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>CAM: setups, operations and machines</p><h2>Native command JSON Schema</h2><p><a href="../schemas/cam_operation_add.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Adds an operation to a CAM setup. Result: operation (its id). Its reference: model_reference {\&quot;command\&quot;: \&quot;cam_operation_add\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;cam_operation_add&quot;,
+      &quot;operation&quot;: {
+        &quot;inputs&quot;: [
+          {
+            &quot;kind&quot;: &quot;region&quot;,
+            &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;,
+            &quot;sketch&quot;: &quot;F1&quot;
+          }
+        ],
+        &quot;kind&quot;: {
+          &quot;type&quot;: &quot;pocket&quot;
+        },
+        &quot;stepover&quot;: 2.5,
+        &quot;tool&quot;: 1
+      },
+      &quot;setup&quot;: 1
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;cam_operation_add&quot;
+    },
+    &quot;index&quot;: {
+      &quot;description&quot;: &quot;Its place in the setup&#x27;s order; last when left out&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;operation&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The operation&#x27;s fields: kind and tool needed; the optional values null to clear (model_reference {\&quot;section\&quot;: \&quot;CAM: setups, operations and machines\&quot;})&quot;,
+      &quot;properties&quot;: {
+        &quot;coolant&quot;: {
+          &quot;description&quot;: &quot;The coolant&quot;,
+          &quot;enum&quot;: [
+            &quot;off&quot;,
+            &quot;flood&quot;,
+            &quot;mist&quot;,
+            &quot;air&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;cutting&quot;: {
+          &quot;description&quot;: &quot;{spindle_rpm, feed, plunge_feed}, values; the tool&#x27;s where left out&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;depths&quot;: {
+          &quot;description&quot;: &quot;{top, bottom, step_down}, values&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;direction&quot;: {
+          &quot;description&quot;: &quot;The cutting direction&quot;,
+          &quot;enum&quot;: [
+            &quot;climb&quot;,
+            &quot;conventional&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;entry&quot;: {
+          &quot;description&quot;: &quot;{\&quot;kind\&quot;: \&quot;plunge\&quot;}, {\&quot;kind\&quot;: \&quot;ramp\&quot;, \&quot;angle\&quot;} or {\&quot;kind\&quot;: \&quot;helix\&quot;, \&quot;radius\&quot;, \&quot;angle\&quot;}; null clears it&quot;,
+          &quot;type&quot;: [
+            &quot;object&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;heights&quot;: {
+          &quot;description&quot;: &quot;{clearance, retract}, values&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;inputs&quot;: {
+          &quot;description&quot;: &quot;What it cuts: {\&quot;kind\&quot;: \&quot;stock\&quot;}, {\&quot;kind\&quot;: \&quot;face\&quot;, \&quot;body\&quot;, \&quot;face\&quot;}, {\&quot;kind\&quot;: \&quot;region\&quot;, \&quot;sketch\&quot;, \&quot;region\&quot;}, {\&quot;kind\&quot;: \&quot;edges\&quot;, \&quot;body\&quot;, \&quot;edges\&quot;}, {\&quot;kind\&quot;: \&quot;curves\&quot;, \&quot;sketch\&quot;, \&quot;curves\&quot;} or {\&quot;kind\&quot;: \&quot;point\&quot;, \&quot;at\&quot;}, each but the stock with its occurrence&quot;,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;kind&quot;: {
+          &quot;description&quot;: &quot;{\&quot;type\&quot;: \&quot;facing\&quot;}, {\&quot;type\&quot;: \&quot;contour\&quot;, \&quot;side\&quot;: \&quot;outside\&quot; | \&quot;inside\&quot; | \&quot;on\&quot;}, {\&quot;type\&quot;: \&quot;pocket\&quot;}, {\&quot;type\&quot;: \&quot;drill\&quot;, \&quot;peck\&quot;, \&quot;chip_break\&quot;, \&quot;canned_cycle\&quot;}, {\&quot;type\&quot;: \&quot;adaptive\&quot;} or {\&quot;type\&quot;: \&quot;rest\&quot;, \&quot;from_tool\&quot;}&quot;,
+          &quot;properties&quot;: {
+            &quot;type&quot;: {
+              &quot;enum&quot;: [
+                &quot;facing&quot;,
+                &quot;contour&quot;,
+                &quot;pocket&quot;,
+                &quot;drill&quot;,
+                &quot;adaptive&quot;,
+                &quot;rest&quot;
+              ],
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;type&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;lead&quot;: {
+          &quot;description&quot;: &quot;Arcs into and out of a wall, {radius}; null clears it&quot;,
+          &quot;type&quot;: [
+            &quot;object&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;Its name; default the kind&#x27;s next (Pocket 2)&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;spindle&quot;: {
+          &quot;description&quot;: &quot;The spindle&#x27;s direction&quot;,
+          &quot;enum&quot;: [
+            &quot;cw&quot;,
+            &quot;ccw&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;stepover&quot;: {
+          &quot;description&quot;: &quot;The stepover (null clears it): a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (\&quot;0.25 in\&quot;, \&quot;thickness + 1\&quot;)&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;string&quot;
+          ]
+        },
+        &quot;stock_to_leave&quot;: {
+          &quot;description&quot;: &quot;The stock to leave (null clears it): a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (\&quot;0.25 in\&quot;, \&quot;thickness + 1\&quot;)&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;string&quot;
+          ]
+        },
+        &quot;suppressed&quot;: {
+          &quot;description&quot;: &quot;Suppressed&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;tabs&quot;: {
+          &quot;description&quot;: &quot;Holding tabs of a contour, {count, width, height}; null clears them&quot;,
+          &quot;type&quot;: [
+            &quot;object&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;tool&quot;: {
+          &quot;description&quot;: &quot;The tool&#x27;s number in the setup&#x27;s machine&#x27;s library&quot;,
+          &quot;minimum&quot;: 1,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;setup&quot;: {
+      &quot;description&quot;: &quot;The setup: its id (a number) or its name&quot;,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;string&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;setup&quot;,
+    &quot;operation&quot;
+  ],
+  &quot;title&quot;: &quot;cam_operation_add&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>CAM: setups, operations and machines
+
+| Command | Fields | Result |
+|---|---|---|
+| `cam_operation_add` | `setup`, `operation` (`kind` and `tool` needed; the fields above), `index` (last when left out) | `{&quot;operation&quot;: id}`; named `Pocket 2` and the like unless `name`; undo `Add CAM Operation`. Refused: a tool the setup&#x27;s machine lacks, an input whose body or sketch is not at the marker, tabs on another than a contour, a ramp or helix on facing or drilling |
+
+## CAM: 3-axis operations
+
+mitcad#1013, phase 3 (`core/cam/src/ops/surface.rs`, `raster.rs`,
+`waterline.rs`, `roughing.rs`; `document/cam.rs`; the design in
+[docs/cam.md](../../../docs/cam.md), &quot;3-axis machining&quot;): three operation
+kinds of a setup that machine the bodies&#x27; surfaces from their triangle
+meshes (each body meshed within 0.005 mm, `CAM_SURFACE_DEVIATION`, in the
+setup&#x27;s work coordinates), added and edited with `cam_operation_add` and
+`cam_operation_edit` like the others.
+</pre></details></body></html>

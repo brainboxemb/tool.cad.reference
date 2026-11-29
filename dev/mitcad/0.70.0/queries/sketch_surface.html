@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch_surface</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch_surface.json">Native JSON</a></nav><h1>sketch_surface</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands &gt; Sketches on cylindrical and conical faces</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Sketches on cylindrical and conical faces
+
+A sketch can lie on the side of a cylinder or a cone instead of a plane
+(mitcad#1768; code: `core/model-base/src/developed.rs`, the map;
+`core/model/src/features/developed.rs`, its evaluation and features;
+`Kernel::wrapped_curves`). It is a normal 2D sketch for the solver, its
+tools, constraints and dimensions; its coordinates are the face&#x27;s
+*developed* coordinates:
+
+- **A cylinder:** x is the length around the face at its radius (the arc
+  length), y the distance along its axis. A line along y is a line along
+  the face, a line along x a circle (an arc) around it, a slanted line a
+  helix; lengths and angles on the face are the sketch&#x27;s.
+- **A cone:** its development, the cone unrolled flat about its apex
+  (lengths and angles on the face are the sketch&#x27;s): y runs along the
+  generator under the sketch&#x27;s origin, the apex lies on the sketch&#x27;s y
+  axis, a line through the apex is a generator and an arc about it a
+  circle around the cone.
+
+`plane` in `sketch.create` (and `sketch.redefine_plane`) takes
+`{&quot;face&quot;: &quot;F2:side(c1)&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;developed&quot;: {&quot;angle&quot;: 0.5}}`
+(`body` optional, `angle` radians, default 0) for a cylindrical or conical
+face of the bodies before the sketch:
+
+- **Where the sketch lies** is found again from the face at every
+  evaluation, so it follows the face&#x27;s radius, length, place and angle as
+  a sketch on a planar face follows its face. The sketch&#x27;s y axis runs
+  along the face&#x27;s axis, counted towards the design&#x27;s +Z (else +Y, else
+  +X, as Emboss&#x27;s Along Axis counts); its origin is at the face&#x27;s low end
+  along that direction (a cone&#x27;s at its other end when the low end is
+  the apex), at `angle` about the axis from the reference direction
+  across it (the design&#x27;s X axis across the axis, else its Y axis),
+  turned right-handed about the sketch&#x27;s y axis. Its x axis runs to the
+  right as the face is seen from outside the material (from the axis for
+  a bore&#x27;s wall), so a text reads the right way on the face.
+- `upright` is ignored (the sketch is upright on the face); a `frame`, a
+  `placement` (`offset`, `x`, `y`, `angle`, `flip`) and a plane of
+  another component (`occurrence`) are refused. A face that is neither
+  cylindrical nor conical fails the sketch, its place the face.
+- The `sketch` query has `surface` (null on a plane): `kind`
+  (`cylinder`, `cone`), `axis` (`origin`, `direction`: a cylinder&#x27;s at
+  the sketch&#x27;s y = 0 and along its y axis, a cone&#x27;s at its apex where its
+  radius grows), `radius` (a cone&#x27;s at the sketch&#x27;s origin), `half_angle`
+  and `apex` (a cone), `internal` (the material outside: a bore&#x27;s wall)
+  and `frame`, the *carrier plane*: the sketch&#x27;s frame (the query&#x27;s
+  `frame` too) is a plane parallel to the axis through the sketch&#x27;s
+  origin, the face&#x27;s outward normal its normal; a sketch point is wrapped
+  from it onto the face as Emboss wraps a sketch (the `emboss` section).
+  The `profiles` query&#x27;s regions and the sketch&#x27;s own geometry are in
+  these flat coordinates.
+- **Projections** (`sketch.project`, linked or not) of edges and faces
+  are their developments in the sketch: each point of the curve goes to
+  the sketch point of the face&#x27;s point nearest to it (the angle followed
+  along the curve). A circle around a cylinder&#x27;s axis, a helix on it and
+  a line along it are lines; other curves are B-splines through their
+  points (within 1e-7 of the radius); a point a point.
+
+**`sketch_surface` query** (`{&quot;query&quot;: &quot;sketch_surface&quot;, &quot;sketch&quot;: &quot;F3&quot;,
+…}`): a sketch&#x27;s points on its face and back, for the view and the
+pointer. A sketch on a plane answers the same way on its plane (`kind`
+`plane`).
+
+| Field | Meaning |
+|---|---|
+| `points` | sketch points `[[u, v], …]`: answered `points`, each `{&quot;at&quot;: [x, y, z], &quot;normal&quot;: […]}` (the face&#x27;s outward normal there) |
+| `rays` | `[{&quot;origin&quot;: […], &quot;direction&quot;: […]}, …]`: answered `rays`, each `{&quot;hit&quot;: true, &quot;point&quot;: [u, v], &quot;at&quot;: […], &quot;normal&quot;: […], &quot;distance&quot;: d}` for the nearest place ahead where the ray meets the (unbounded) cylinder or cone (a cone&#x27;s other nappe left out), else `{&quot;hit&quot;: false}`: the pointer&#x27;s place in the sketch |
+| `near` | model points `[[x, y, z], …]`: answered `near`, each the sketch point of the face&#x27;s point nearest to it, null on the axis: snaps to body vertices and edges |
+| `around` | a sketch point `[u, v]` (default the origin): rays and model points are taken on the turn of the face nearest to it, so that a pointer going on past the far side keeps going on in the sketch |
+| `curves` | true: answered `curves`, each of the sketch&#x27;s curves `{&quot;id&quot;: &quot;c3&quot;, &quot;polyline&quot;: [[x, y, z], …], &quot;length&quot;: L}` on the face (pieces at most `segment` mm, default 0.5) with its length on the face; `only` (`[&quot;c3&quot;, …]`) limits them |
+
+Always answered: `surface` (as in the `sketch` query; on a plane
+`{&quot;kind&quot;: &quot;plane&quot;, &quot;frame&quot;: …}`).
+
+**Features of the sketch:**
+
+- **Extrude** raises a developed sketch&#x27;s profiles out of the material by
+  its distance along the face&#x27;s normals, or sinks them into it with
+  `flip` or a negative distance, as Emboss wraps them
+  (`Kernel::wrapped_emboss`; faces named as an emboss&#x27;s: `side(&lt;segment&gt;)`,
+  `start(&lt;region&gt;)` on the face, `end(&lt;region&gt;)`): a distance extent
+  without a taper, from the face, with its operation (`join`, `cut`,
+  `new_body`, ...). Join and Cut work on their bodies as a planar
+  sketch&#x27;s do (mitcad#1908): `participants` (the bodies of its own
+  component; all of them when empty), and a Cut&#x27;s `cut_scope` (the
+  targets it cuts, in other components too, [Assembly scope for
+  Extrude Cut](#assembly-scope-for-extrude-cut)) when it has one; a Join&#x27;s or a New
+  Body&#x27;s dormant `cut_scope` does nothing. Thin walls (`an extrusion of a
+  sketch on a curved face has no thin walls`), `wrap`, `direction`,
+  another start and a taper are refused, each in its own words.
+- **Emboss** without a `face` raises or sinks them on the sketch&#x27;s face
+  (`depth`, `mode`, `taper_angle`, and `along_axis`, `around_angle`,
+  `rotation_angle` moving them on the face, as on a wrap); a `face`,
+  `projection` or `direction` of its own is refused.
+- **Split Face** with the sketch&#x27;s curves (`&quot;tool&quot;: {&quot;sketch&quot;: &quot;F3&quot;,
+  &quot;curves&quot;: [&quot;c5&quot;]}`; every curve but construction curves when the
+  list is empty) splits the face along them: each curve is laid onto the
+  face and ruled a little along its normals both ways
+  (`Kernel::wrapped_curves`, a surface body of bands
+  `&lt;feature&gt;:band(&lt;curve&gt;)`), which cuts the face. A line once around a
+  cylinder is a closed ring; open curves must cross the face. A
+  `direction` is refused. A closed region across the face&#x27;s seam (where
+  its surface closes) is one face (mitcad#1853): the split&#x27;s pieces on
+  either side of the seam are joined again (`geometry::split_faces`, for
+  every tool), unless a cut runs along the seam.
+- **Paths** (Sweep, Pipe, a sweep&#x27;s guide rail, Helix, ...) and curves of
+  the sketch taken into other sketches (`sketch.project` of a sketch&#x27;s
+  curve or point) are the curves on the face: lines along a cylinder&#x27;s
+  axis or a cone&#x27;s generator, circles and arcs around the axis, helices,
+  and B-splines through the points of other curves (within 1e-7 of the
+  radius).
+- Other features that take a sketch&#x27;s profiles (Revolve, Sweep&#x27;s
+  profile, Loft, Patch, Hole, ...) and those that grow from its curves in
+  their plane (ribs, webs, thin walls, surface extrusions) refuse a
+  developed sketch: its profiles and curves lie in no plane.
+
+</pre></details></body></html>

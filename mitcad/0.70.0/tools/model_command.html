@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad model_command</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="model_command.json">Native JSON</a></nav><h1>model_command</h1><p>tools · Mitcad 0.70.0 · headless MCP</p><p>Apply a JSON model command, or an array of them, to a document. Look up its fields and JSON Schema (add_feature: its feature type) with model_reference first.
+Array: runs in order as one undo step. A refused entry stops it and undoes the entries before it (entry names it); an entry whose added or edited feature fails stops it, applied (stopped_at; earlier entries stay). Reuse an earlier result without predicting ids: &quot;as&quot;: &quot;&lt;name&gt;&quot; names it, {&quot;ref&quot;: &quot;&lt;name&gt;.&lt;path&gt;&quot;} reads it (see the Array section of model_reference). Query only for topology no result gives.
+Sketch IDs and points: In a sketch, points, curves and texts share one numbering (p3, c4, t5) and constraints and dimensions another (k6): take ids from results or the sketch query, never predict them. In an array, name an entry (&quot;as&quot;: &quot;l1&quot;) and a later entry takes its result with {&quot;ref&quot;: &quot;l1.end&quot;} (the point at its end as written; l1.made.0: its curve). A point input [x, y] is always a new point, also where a curve ends; a text coordinate (&quot;w/2&quot;) stays a dimension. To join a new curve to an end, give its id or ref, or hold the two ends together afterwards with a coincident constraint.
+Result: the document&#x27;s state and what changed (changes); timeline: full gives the whole timeline and bodies instead, none neither; hints: up to 3 modeling tips (false omits them).
+Errors: isError is true only when a command is refused or a feature it added or edited fails; failed_features lists every failed feature (edited, new). A failed feature stays in the timeline: edit it, or undo or delete_feature. Unexpected result: model_reference {&quot;guide&quot;: &quot;bug-reporting&quot;}.
+Headless: import_print_profile and import_slicer_presets read only workspace sources into the design (into omitted or design; no project); inherited JSON needs a confined slicer folder. Other file imports and external links are refused.</p><h2>MCP input schema</h2><pre>{
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;command&quot;: {
+      &quot;description&quot;: &quot;One JSON command object {\&quot;cmd\&quot;: \&quot;&lt;name&gt;\&quot;, ...its fields}, for example {\&quot;cmd\&quot;: \&quot;add_feature\&quot;, \&quot;def\&quot;: {...}}, or an array of them run in order. JSON numbers are millimeters and radians; write \&quot;90 deg\&quot; for degrees. They are millimeters in a design in any length unit (the document query&#x27;s units.length): convert a length the user gives in the design&#x27;s unit, or write it as text, which is read in that unit (\&quot;0.875\&quot;, \&quot;0.875 in\&quot;). model_reference gives each command&#x27;s fields.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;
+      },
+      &quot;maxItems&quot;: 1000,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;array&quot;
+      ]
+    },
+    &quot;document&quot;: {
+      &quot;description&quot;: &quot;Explicit document handle returned by document_create or document_open&quot;,
+      &quot;maxLength&quot;: 256,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;hints&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;Short modeling guidance for features added or edited by this call; false omits it&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;timeline&quot;: {
+      &quot;default&quot;: &quot;changed&quot;,
+      &quot;description&quot;: &quot;changed: what the command changed (default); full: the whole timeline and bodies; none: only the document&#x27;s state&quot;,
+      &quot;enum&quot;: [
+        &quot;changed&quot;,
+        &quot;full&quot;,
+        &quot;none&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;document&quot;,
+    &quot;command&quot;
+  ],
+  &quot;type&quot;: &quot;object&quot;
+}</pre></body></html>

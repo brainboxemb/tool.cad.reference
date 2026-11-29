@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad joint_origin</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="joint_origin.json">Native JSON</a></nav><h1>joint_origin</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Joints &gt; Feature definitions</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;joint&quot;, &quot;kind&quot;: &quot;revolute&quot;,
+ &quot;a&quot;: {&quot;occurrence&quot;: &quot;O2&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F4.b0&quot;, &quot;face&quot;: &quot;F4:start(r{…})&quot;}},
+ &quot;b&quot;: {&quot;occurrence&quot;: &quot;O1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;}},
+ &quot;offset&quot;: 0, &quot;angle&quot;: 0, &quot;flip&quot;: true,
+ &quot;limits&quot;: {&quot;rz&quot;: {&quot;min&quot;: &quot;-90 deg&quot;, &quot;max&quot;: &quot;90 deg&quot;, &quot;rest&quot;: &quot;30 deg&quot;}},
+ &quot;position&quot;: {&quot;rz&quot;: &quot;45 deg&quot;}}
+{&quot;type&quot;: &quot;joint&quot;, &quot;kind&quot;: &quot;cylindrical&quot;, &quot;a&quot;: {…}, &quot;b&quot;: {…}, &quot;offset&quot;: 300,
+ &quot;start&quot;: {&quot;tz&quot;: 0, &quot;rz&quot;: 0}}
+{&quot;type&quot;: &quot;as_built_joint&quot;, &quot;kind&quot;: &quot;revolute&quot;, &quot;a&quot;: &quot;O2&quot;, &quot;b&quot;: &quot;O1&quot;,
+ &quot;origin&quot;: {&quot;occurrence&quot;: &quot;O2&quot;, &quot;geometry&quot;: &quot;F9&quot;},
+ &quot;relative&quot;: [[1, 0, 0, 100], [0, 1, 0, 0], [0, 0, 1, 0]], &quot;limits&quot;: {}}
+{&quot;type&quot;: &quot;joint_origin&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;},
+ &quot;frame_override&quot;: {&quot;origin&quot;: [5, 5, 10]}, &quot;offset&quot;: 0, &quot;angle&quot;: 0, &quot;flip&quot;: false}
+{&quot;type&quot;: &quot;rigid_group&quot;, &quot;occurrences&quot;: [&quot;O2&quot;, &quot;O3&quot;]}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Feature definitions
+
+```json
+{&quot;type&quot;: &quot;joint&quot;, &quot;kind&quot;: &quot;revolute&quot;,
+ &quot;a&quot;: {&quot;occurrence&quot;: &quot;O2&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F4.b0&quot;, &quot;face&quot;: &quot;F4:start(r{…})&quot;}},
+ &quot;b&quot;: {&quot;occurrence&quot;: &quot;O1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;}},
+ &quot;offset&quot;: 0, &quot;angle&quot;: 0, &quot;flip&quot;: true,
+ &quot;limits&quot;: {&quot;rz&quot;: {&quot;min&quot;: &quot;-90 deg&quot;, &quot;max&quot;: &quot;90 deg&quot;, &quot;rest&quot;: &quot;30 deg&quot;}},
+ &quot;position&quot;: {&quot;rz&quot;: &quot;45 deg&quot;}}
+{&quot;type&quot;: &quot;joint&quot;, &quot;kind&quot;: &quot;cylindrical&quot;, &quot;a&quot;: {…}, &quot;b&quot;: {…}, &quot;offset&quot;: 300,
+ &quot;start&quot;: {&quot;tz&quot;: 0, &quot;rz&quot;: 0}}
+{&quot;type&quot;: &quot;as_built_joint&quot;, &quot;kind&quot;: &quot;revolute&quot;, &quot;a&quot;: &quot;O2&quot;, &quot;b&quot;: &quot;O1&quot;,
+ &quot;origin&quot;: {&quot;occurrence&quot;: &quot;O2&quot;, &quot;geometry&quot;: &quot;F9&quot;},
+ &quot;relative&quot;: [[1, 0, 0, 100], [0, 1, 0, 0], [0, 0, 1, 0]], &quot;limits&quot;: {}}
+{&quot;type&quot;: &quot;joint_origin&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;},
+ &quot;frame_override&quot;: {&quot;origin&quot;: [5, 5, 10]}, &quot;offset&quot;: 0, &quot;angle&quot;: 0, &quot;flip&quot;: false}
+{&quot;type&quot;: &quot;rigid_group&quot;, &quot;occurrences&quot;: [&quot;O2&quot;, &quot;O3&quot;]}
+```
+
+- `joint` (named `Joint&lt;n&gt;`): `kind`, `slide_axis` (sliders only), `a`,
+  `b`, `offset` (along z, a length), `angle` (about z), `flip`, `limits`,
+  `position`, `start`; `offset`, `angle` and `flip` default to 0 and false. The
+  two origins must be on different occurrences, and at most one may be
+  the component&#x27;s own geometry.
+- `limits`: per free motion of the kind, `{&quot;min&quot;, &quot;max&quot;, &quot;rest&quot;}`, each
+  optional and a [value](#values) (parameters and expressions: a turn&#x27;s
+  slots are angles, `limits.rz.min_angle`, a slide&#x27;s lengths,
+  `limits.tz.min`). min ≤ rest ≤ max is checked when the joint is added or
+  edited, and a parameter change that breaks it fails the joint.
+- `position`: per free motion of the kind, the value it is driven to (a
+  [value](#values): `position.rz.position_angle`, `position.tz.position`),
+  within its limits (checked like `rest`). `drive_joint` and
+  `drag_occurrence` set it.
+- A free motion is **driven** (held at a value) by its `position`, else
+  by its `rest` value; without either it is **free**: it moves as the
+  joints need, stays within its limits, and otherwise stays where it is.
+  Driven values say where a motion is, not whether it can move: degrees
+  of freedom leave them out.
+- `start` (mitcad#1745): per free motion of the kind, a number (mm,
+  radians): where the motion is when the joint places its moving side,
+  instead of the value nearest to where that side is. The application&#x27;s
+  Joint command writes 0 for every free motion of a new joint, so that the
+  moving side goes where its origin meets the other at the offset and
+  angle (a cylindrical joint&#x27;s offset then moves it), and `drag_occurrence`
+  writes the values a drag leaves its free motions at. Unused for a driven
+  motion (its `position` or `rest`), for a joint that closes a loop
+  (the solver iterates those from where the occurrences are) and when a
+  later joint&#x27;s solve places the joint again where it holds (it starts at
+  the values it is at there, mitcad#2199); kept within
+  the motion&#x27;s limits. A joint without it (older designs, imports,
+  `add_joint` without it) keeps its free motions nearest to where the
+  moving side is, so that its offset along a free slide only shifts the
+  slide&#x27;s value.
+- `as_built_joint` (`AsBuiltJoint&lt;n&gt;`): two occurrence paths `a` and `b`
+  joined where they are: `relative` is `a`&#x27;s placement in `b`&#x27;s
+  coordinates when it was made (rows of a rotation and a translation;
+  `add_as_built_joint` records it; without it the joint takes the
+  placements as they are at its point of the timeline). `origin` (optional,
+  an origin as above) is the frame of the free motions, `b`&#x27;s coordinates
+  without it; an origin on `a`&#x27;s side is taken where the recorded
+  relation puts it. The joint holds when `a`&#x27;s displacement from where
+  the recorded relation puts it is the kind&#x27;s motions in that frame
+  (values 0 at the recorded relation). Same kinds, limits and position.
+- `joint_origin` (`JointOrigin&lt;n&gt;`): construction geometry of its
+  component, a frame on `geometry` (as an origin&#x27;s) with `frame_override`,
+  then moved by `angle` about and `offset` along its z axis and turned
+  over by `flip`. Its datum is a plane with that frame (the `datums`
+  query; a sketch can be placed on it); joints use it as `&quot;F9&quot;`. It has a
+  light bulb like construction geometry. With `mount` it is a mount frame
+  of the part (mitcad#525, [Mount frames](#mount-frames)).
+- `rigid_group` (`RigidGroup&lt;n&gt;`): two or more occurrences placed in the
+  feature&#x27;s component that move as one from its point of the timeline:
+  the joints after it move them together, and a `move_occurrence` of one
+  member moves the others by the same motion (`capture_position` sets
+  each occurrence it lists). A group with a grounded member stays where
+  it is: a move of another member fails (`Base:1 is grounded`).
+- Joint features recompute nothing of the bodies and are never written
+  to the result store.
+</pre></details></body></html>

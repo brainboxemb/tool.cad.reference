@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad parts_list</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="parts_list.json">Native JSON</a></nav><h1>parts_list</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Component libraries &gt; Library parts</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Component libraries &gt; Library parts
+
+| Query | Result |
+|---|---|
+| `parts_list` | `rows`, one per component other than the root in the order they were made: `component`, `name`, `designation` (a library part&#x27;s, else the name), `quantity` (how many times the design places it, through every occurrence of the components it is in), `linked`, `library`, `version`, `config`, `license`, `authors`, `url` (with `properties`, a list of keys `Key` or `Set/Key`: each row&#x27;s `properties`, the text of each key&#x27;s value or null; [Properties](#properties)) |
+
+Options of inserted components
+
+| Query | Fields | Result |
+|---|---|---|
+| `library_parts`, `parts_list` | | a component with options has `options`: `part`, `source`, `config`, `parameters` (its values as written: the part&#x27;s own expression, or the name of the design&#x27;s parameter), `row`, `designation`, `error` (the rule a bound value breaks, or why the source cannot be made; null) and `options` (as the `configure` query&#x27;s) |
+
+### Component libraries &gt; Standards and suppliers of library rows
+
+- **`parts_list`**: each row adds `supplier_parts` and
+  `supplier_parts_text` (`Würth 0084 6 8 (8.8 zinc-plated); …`, the
+  parts lists&#x27; &quot;Supplier part numbers&quot; column).
+
+### BUILD: profile assemblies &gt; Sources
+
+The parts list (`parts_list`) has `supplier`, `part_number` and
+`supplier_url` in every row: a BUILD part&#x27;s from its source (the row&#x27;s
+own `part_number` first) and its designation with its values; an
+inserted library part&#x27;s as the library gave them when it was inserted
+(a component&#x27;s `library` record keeps them). A configuration row may
+have its own `part_number` and `supplier_url`.
+
+## Printable bearings
+
+- **Parts list:** an airsoft bearing&#x27;s balls are a purchased row of
+  `parts_list` after the components&#x27; rows: `name` and `designation`
+  `Airsoft ball 6 mm` (the bought diameter rounded), `quantity` the balls
+  per bearing times the placements of the component they are in (its
+  row&#x27;s quantity; the root&#x27;s once), `component` that component,
+  `purchased` true, `features` the bearings; rows of the same designation
+  in one component add up.
+
+## Tables on drawing views
+
+| `type` | Picks | What it is |
+|---|---|---|
+| `hole_table` | none, or one point: its origin | the round holes of the bodies the view shows that the view sees end on (`Kernel::round_holes`, with the threads of the `threads` query, as File › Export Drawing finds them), where it shows them (in a detail&#x27;s circle, beside breaks, behind a section&#x27;s plane), tagged in the view beside each hole and listed |
+| `parts_list` | none | the components the view shows, each once with how many of its occurrences the view shows; numbered |
+| `balloon` | one: an edge or a face of a component&#x27;s body | that component&#x27;s number in a parts list, in a circle on a leader to the pick |
+
+`add_drawing_annotation` takes a table&#x27;s place, `at` (its upper left
+corner on the sheet, mm; needed), and `table`, its settings:
+
+- `columns`: the columns shown, in order. A hole table&#x27;s: `tag`, `x`,
+  `y`, `size` (`Ø6.6`, with a counterbore or countersink), `depth`
+  (`THRU` or the depth), `thread` (the designation, `-` without). A
+  parts list&#x27;s own: `item`, `quantity`, `name` (a library part&#x27;s
+  designation, else the component&#x27;s name), `part_number` (the parts
+  list&#x27;s: the component&#x27;s own `Part number`, else its library or BUILD
+  entry&#x27;s, mitcad#2138), `description`
+  (the property `Description`), `material` (the computed `Material`);
+  any other column is a property of the components, `Key` or
+  `Set/Key`, as the `parts_list` query&#x27;s `properties` give them (its
+  header the key in capitals). Left out: all of a hole table&#x27;s; `item`,
+  `quantity`, `name`, `description`, `material` of a parts list&#x27;s.
+
+### Flex &gt; Queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `flex` | `uid`; `preview` (default false: true reads the previewed definition&#x27;s evaluation instead, the uid left out for a previewed `add_feature`); `frames` (default false) | below |
+| `flex_items` | | every Flex item before the timeline marker, in timeline order: `{&quot;uid&quot;, &quot;name&quot;, &quot;item&quot; (its name), &quot;type&quot; (its origin&#x27;s id, when it has one), &quot;body&quot;, &quot;length&quot;, &quot;length_parameter&quot; (the name of the parameter that holds it), &quot;mass&quot; (grams, when the item has a mass per length), &quot;warnings&quot; (how many)}`; the rows of a cut list. The `parts_list` query&#x27;s row of an item&#x27;s body has the item&#x27;s name as its `designation`, and `flex` (the item&#x27;s uid), `length` and `flex_type` (its origin&#x27;s id) beside it; the body&#x27;s computed properties have its `Length` |
+| `end_ports` | `feature` (optional: only that Pipe&#x27;s or Flex item&#x27;s), `body` (optional: only the ports of that body, the one under the pointer; only its faces are looked at), `occurrence` and `context` (optional: where the ports&#x27; component was picked, as a node&#x27;s `on`), `component` (optional, with `occurrence`: the component of the item that will use the ports; the active one when left out) | [End ports](#end-ports) |
+| `flex_types` | `text` (optional: only the types whose name or id holds every word), `project` (optional: the project&#x27;s folder, for the project&#x27;s types) | [Flex types](#flex-types) |
+
+## Bill of Materials kinds and the Sheet Metal list
+
+Kind is usable wherever properties are: a `parts_list` query&#x27;s
+`properties` column (`Kind`), a drawing parts list&#x27;s column (`Kind`,
+sortable as any column), `property_search` (`Kind = Sheet metal`).
+
+**The `parts_list` query** gives each row its `kind` (a row of one body
+of a component of several says that body&#x27;s kind) and takes a filter:
+
+| Field | |
+|---|---|
+| `kind` | kinds (`[&quot;Sheet metal&quot;, &quot;Imported&quot;]`, any case): only rows of these; every kind when empty or left out. A kind that is none is refused (`there is no kind Gadget; the kinds are Sheet metal, ...`) |
+
+```json
+[{&quot;query&quot;: &quot;parts_list&quot;, &quot;properties&quot;: [&quot;Kind&quot;], &quot;kind&quot;: [&quot;Sheet metal&quot;]},
+ {&quot;query&quot;: &quot;sheet_metal_list&quot;},
+ {&quot;cmd&quot;: &quot;add_cut_sheet&quot;, &quot;flat&quot;: true,
+  &quot;bodies&quot;: [{&quot;body&quot;: &quot;F3.b0&quot;, &quot;count&quot;: 1}, {&quot;body&quot;: &quot;F6.b0&quot;, &quot;count&quot;: 2}]}]
+```
+
+The application&#x27;s Bill of Materials window has the filter and a Sheet
+Metal tab ([app/COMMANDS.md](../../../app/COMMANDS.md), *Cut List and Bill
+of Materials kinds*). Tests: `core/model-tests/sheet/src/bom_kind_tests.rs`
+(the kinds of sheet-metal, imported, solid, mixed and subassembly
+components, as the property, the rows and a search; the BOM Structure&#x27;s
+default, an override, a value refused, the filters; the Sheet Metal list of a
+two-part assembly, one part placed twice; a cut sheet with two flat
+patterns, one seen from its back, writing their developed outlines to DXF
+and SVG, a solid refused and parts whose body is gone warned of),
+`core/model-tests/build-frames/src/bom_kind_tests.rs` (a BUILD profile
+Normal and a library cap Purchased, the user&#x27;s choice over the library&#x27;s),
+`tools/ui-bom-kinds-test.sh` and `app.ui-windows-bom-kinds` (the shared
+`tools/ui-scripts/bom-kinds.mitcad-ui`).
+
+## BOM Structure and the Bill of Materials&#x27; views
+
+**The `parts_list` query** gives each row its `bom_structure` and takes:
+
+| Field | |
+|---|---|
+| `bom_structure` | structures (`[&quot;Purchased&quot;]`, any case): only rows of these; every one when empty or left out. A structure that is none is refused (`there is no BOM Structure Ghost; the structures are Normal, ...`) |
+| `view` | `list` (default: every component, as before), `structured` (as the assembly nests them) or `parts` (the parts the design is made of). Another is refused (`there is no view tree; ...`) |
+
+```json
+[{&quot;cmd&quot;: &quot;set_property&quot;, &quot;owner&quot;: &quot;C2&quot;, &quot;set&quot;: &quot;Bill of Materials&quot;, &quot;key&quot;: &quot;BOM Structure&quot;, &quot;value&quot;: &quot;Phantom&quot;},
+ {&quot;query&quot;: &quot;parts_list&quot;, &quot;view&quot;: &quot;structured&quot;, &quot;properties&quot;: [&quot;BOM Structure&quot;]},
+ {&quot;query&quot;: &quot;parts_list&quot;, &quot;view&quot;: &quot;parts&quot;, &quot;bom_structure&quot;: [&quot;Purchased&quot;]}]
+```
+
+The application&#x27;s Bill of Materials window has the view and the filter
+([app/COMMANDS.md](../../../app/COMMANDS.md), *BOM Structure and the Bill
+of Materials&#x27; views*). Tests: `core/model-tests/drawing/src/bom_structure_tests.rs`
+(a small assembly with one component of each structure: the structured
+and parts-only views&#x27; rows, quantities, numbers, masses and totals, a
+structure changed; a drawing&#x27;s parts list at both levels and its
+balloons), `core/model-tests/sheet/src/bom_kind_tests.rs` (the default, an
+override, a value refused, the filter),
+`core/model-tests/build-frames/src/bom_kind_tests.rs` (a BUILD profile
+Normal, a library cap Purchased), `tools/ui-bom-structure-test.sh` and
+`app.ui-windows-bom-structure` (the shared
+`tools/ui-scripts/bom-structure.mitcad-ui`: a subassembly set to
+Inseparable, Phantom and Reference and both views changing).
+</pre></details></body></html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.scale</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.scale.json">Native JSON</a></nav><h1>sketch.scale</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands &gt; Scaling a sketch</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.scale.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Scales the whole sketch, or selected points, curves and texts (Sketch Scale), once by a factor about a point. With entities: the constraints among them stay, what ties them to the rest stays while it holds and is removed otherwise (counted in notes); nothing else moves. Result: made (the copies, with copy). Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.scale\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;center&quot;: &quot;p1&quot;,
+      &quot;cmd&quot;: &quot;sketch.scale&quot;,
+      &quot;factor&quot;: 2,
+      &quot;sketch&quot;: &quot;F1&quot;
+    },
+    {
+      &quot;center&quot;: &quot;p2&quot;,
+      &quot;cmd&quot;: &quot;sketch.scale&quot;,
+      &quot;dimensions&quot;: &quot;keep&quot;,
+      &quot;entities&quot;: [
+        &quot;c3&quot;,
+        &quot;c4&quot;,
+        &quot;t5&quot;
+      ],
+      &quot;factor&quot;: 1.5,
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;center&quot;: {
+      &quot;description&quot;: &quot;The centre; the sketch origin when left out: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] in mm (numbers: it is read once and cannot follow parameters)&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ]
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.scale&quot;
+    },
+    &quot;copy&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Scales copies; the selection stays&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;dimensions&quot;: {
+      &quot;default&quot;: &quot;scale&quot;,
+      &quot;description&quot;: &quot;The driving lengths among them (dimensions, offset distances, pattern spacings): multiplied by the factor, or kept and the scaled geometry solved with them&quot;,
+      &quot;enum&quot;: [
+        &quot;scale&quot;,
+        &quot;keep&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;entities&quot;: {
+      &quot;description&quot;: &quot;The points, curves and texts to scale (p&lt;n&gt;, c&lt;n&gt;, t&lt;n&gt;); the whole sketch when left out&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;factor&quot;: {
+      &quot;description&quot;: &quot;The factor&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;factor&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.scale&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Scaling a sketch
+
+`sketch.scale` (mitcad#860, `sketch/scale.rs`): `sketch`, `factor` (a
+number greater than zero), `center` (a point id or [x, y] of numbers: a
+scale is made once, and a coordinate written as an expression is refused
+in words, mitcad#1912; the sketch origin when left out). It scales the
+whole sketch about `center`, one undo step `Scale &lt;sketch&gt;`:
+
+```json
+{&quot;cmd&quot;: &quot;sketch.scale&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;factor&quot;: 2.5}
+```
+
+- Every point of the sketch&#x27;s own geometry moves away from or towards
+  `center` by the factor; circles&#x27; radii and ellipses&#x27; minor radii, the
+  texts&#x27; places, heights and line spacings (a QR code&#x27;s module size) and
+  the places of the dimensions&#x27; values scale with it. The sketch&#x27;s origin
+  point and axes stay where they are.
+- The values of its driving length dimensions (every kind but `angle`),
+  of its offsets&#x27; distances and of its rectangular patterns&#x27; spacings are
+  multiplied by the factor, so that the sketch keeps its shape and its
+  constraints. Angles stay.
+- Refused for a sketch with projected, intersected or linked geometry
+  (it follows its source), and when one of those length values is
+  another parameter or an expression of one (change that instead).
+
+**Scaling a selection (Sketch Scale, mitcad#2109).** `entities` (points,
+curves and texts of the sketch: `p3`, `c4`, `t5`) scales only them, with
+the points their curves use, about `center`; `dimensions` says what their
+driving lengths do: `scale` (default) or `keep`; `copy` (default false)
+scales their copies instead and leaves them where they are. The
+application&#x27;s **Sketch Scale** sends it; one undo step `Scale &lt;sketch&gt;`:
+
+```json
+{&quot;cmd&quot;: &quot;sketch.scale&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;entities&quot;: [&quot;c3&quot;, &quot;c4&quot;, &quot;t5&quot;], &quot;factor&quot;: 1.5, &quot;center&quot;: &quot;p2&quot;}
+{&quot;cmd&quot;: &quot;sketch.scale&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;entities&quot;: [&quot;c3&quot;], &quot;factor&quot;: 2, &quot;center&quot;: [10, 0], &quot;dimensions&quot;: &quot;keep&quot;, &quot;copy&quot;: true}
+```
+
+- The points move by the factor about `center`; the selected circles&#x27;
+  radii and ellipses&#x27; minor radii, the selected texts&#x27; heights and line
+  spacings scale. A text in a frame takes its frame&#x27;s rectangle with it;
+  a text on a path is refused unless its curve is selected too. The
+  sketch&#x27;s origin point and axes in the selection stay where they are.
+- **Inside the selection** (every curve and point a constraint or a
+  dimension refers to scaled): the constraints are kept. With `scale`,
+  the values of the driving length dimensions (every kind but `angle`),
+  of the offsets&#x27; distances and of the rectangular patterns&#x27; spacings
+  among them are multiplied by the factor; one that is a parameter or an
+  expression is refused in words (&quot;a dimension of the selection takes its
+  value from a parameter&quot;), its id on the refusal&#x27;s `[conflicts: …]` line
+  so that the application paints it. With `keep`, they keep their values
+  and the scaled geometry is solved with them, pulled toward where the
+  scale put it while the geometry its ties to the rest refer to is held
+  where it is; refused
+  in words when they can&#x27;t hold, or when they fix every size of the
+  selection (a rectangle with its width and height kept), their ids on the
+  `[conflicts: …]` line.
+- **Ties to the rest** (a constraint or a dimension between scaled and
+  other geometry, or on a curve with a scaled point): kept when it still
+  holds after the scale (a coincident at `center`, a parallel), removed
+  otherwise; the result&#x27;s `notes` count them (&quot;Constraints that tied the
+  scaled geometry to the rest were removed: 1&quot;) and `removed` lists
+  them. Nothing outside the selection moves.
+- An offset or a pattern the selection takes only in part is refused in
+  words, its id on the `[conflicts: …]` line (what is left out would no
+  longer follow it); a circular pattern&#x27;s center counts as taken when it
+  is `center`. Projected, intersected or linked geometry in the
+  selection is refused (it follows its source); outside it, it does not
+  block the scale.
+- `copy`: the copies are scaled, with the constraints among them (no
+  dimensions, as Move/Copy&#x27;s Create Copy); `made` lists the copies of
+  `entities` in their order, then of the texts.
+- Without `entities` but with `keep` or `copy`, the selection is every
+  point, curve and text of the sketch&#x27;s own.
+- Code: `core/sketch/src/scale.rs`. Tests:
+  `core/model-tests/sketch/src/sketch_scale_selection_2109_tests.rs`.
+
+**The first dimension scales the sketch.** `sketch.add_dimension` with
+`&quot;scale_sketch&quot;: true` (default false; the application sends it while the
+preference *Scale the sketch to its first dimension* is on, its default)
+applies the first-dimension rule to a driving dimension: when the sketch
+was drawn out of proportion, its geometry is first scaled uniformly about
+the sketch origin by the dimension&#x27;s value over what it measures now, as
+`sketch.scale` does, so that the dimension holds; then the dimension is
+added as usual. Both are one undo step, `Add Dimension to &lt;sketch&gt;`.
+
+- Only a length, distance, radius or diameter (every kind but `angle`),
+  and only when the sketch has no other dimension, offset or rectangular
+  pattern, no projected, intersected or linked geometry, and no fixed
+  entity other than its origin point and axes (`sketch.axis`). Otherwise,
+  and for a driven dimension, nothing is scaled, as without the flag.
+- The constraints are kept; text heights scale too. The dimension&#x27;s
+  `text` place, given on the sketch as drawn, scales with it.
+- Result: as other edits, and `scaled` (the factor) when the sketch was
+  scaled. A value equal to what the geometry measures scales nothing; so
+  a drawing tool&#x27;s typed value, which draws its shape at that size,
+  scales the sketch only where the shape was drawn at another size.
+
+
+## Point coordinates as expressions in 3D sketches
+
+**Planar position fields.** A field that is only read once cannot follow
+parameters, and a text in it is refused in words: `sketch.move`&#x27;s `by`
+(`&quot;by&quot; of a move is read once, so it cannot follow parameters: give
+numbers`), `from`, `to` and `rotate`&#x27;s `center` (`… give numbers or an
+existing point`), and `sketch.scale`&#x27;s `center`. A circular pattern&#x27;s
+`center` (`sketch.circular_pattern`, `sketch.edit_pattern`) is a point of
+the sketch: written with an expression, the new centre point is held by
+signed `horizontal_distance` and `vertical_distance` dimensions from the
+origin in both coordinates (a number coordinate as a length of its own,
+`&quot;0 mm&quot;`) instead of being fixed, so that the pattern follows the
+parameters:
+
+```json
+{&quot;cmd&quot;: &quot;sketch.circular_pattern&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;entities&quot;: [&quot;c1&quot;], &quot;center&quot;: [&quot;w/2&quot;, 0], &quot;count&quot;: 6}
+```
+</pre></details></body></html>

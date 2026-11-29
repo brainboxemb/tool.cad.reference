@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad drag_occurrence</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="drag_occurrence.json">Native JSON</a></nav><h1>drag_occurrence</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Joints &gt; Commands and queries</p><h2>Native command JSON Schema</h2><p><a href="../schemas/drag_occurrence.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Drags an occurrence as far as its joints let it. Result: what moved and the joints&#x27; values. Its reference: model_reference {\&quot;command\&quot;: \&quot;drag_occurrence\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;drag_occurrence&quot;,
+      &quot;occurrence&quot;: &quot;Arm:1&quot;,
+      &quot;point&quot;: [
+        50,
+        0,
+        0
+      ],
+      &quot;target&quot;: [
+        40,
+        30,
+        0
+      ]
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;drag_occurrence&quot;
+    },
+    &quot;occurrence&quot;: {
+      &quot;description&quot;: &quot;The occurrence: a path from the root (\&quot;O1/O3\&quot;, \&quot;Hinge:1/Arm:1\&quot;) or a uid or name&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;point&quot;: {
+      &quot;description&quot;: &quot;The point dragged, on the occurrence; its origin when left out: [x, y, z] in mm&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 3,
+      &quot;minItems&quot;: 3,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;target&quot;: {
+      &quot;description&quot;: &quot;Where the point is dragged to: [x, y, z] in mm&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 3,
+      &quot;minItems&quot;: 3,
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;occurrence&quot;,
+    &quot;target&quot;
+  ],
+  &quot;title&quot;: &quot;drag_occurrence&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Joints &gt; Commands and queries
+
+| Command | Fields | Result |
+|---|---|---|
+| `drag_occurrence` | `occurrence` (uid, name or path; a path through a flexible occurrence drags in its parent, [Flexible subassemblies](#flexible-subassemblies-mitcad1793)), `point` (in the parent component&#x27;s coordinates, moving with the occurrence; its origin when left out), `target` | as `joint_drag`; one undo step `Drag Pin:1` |
+
+### Joints &gt; Feature definitions
+
+- `position`: per free motion of the kind, the value it is driven to (a
+  [value](#values): `position.rz.position_angle`, `position.tz.position`),
+  within its limits (checked like `rest`). `drive_joint` and
+  `drag_occurrence` set it.
+
+- `start` (mitcad#1745): per free motion of the kind, a number (mm,
+  radians): where the motion is when the joint places its moving side,
+  instead of the value nearest to where that side is. The application&#x27;s
+  Joint command writes 0 for every free motion of a new joint, so that the
+  moving side goes where its origin meets the other at the offset and
+  angle (a cylindrical joint&#x27;s offset then moves it), and `drag_occurrence`
+  writes the values a drag leaves its free motions at. Unused for a driven
+  motion (its `position` or `rest`), for a joint that closes a loop
+  (the solver iterates those from where the occurrences are) and when a
+  later joint&#x27;s solve places the joint again where it holds (it starts at
+  the values it is at there, mitcad#2199); kept within
+  the motion&#x27;s limits. A joint without it (older designs, imports,
+  `add_joint` without it) keeps its free motions nearest to where the
+  moving side is, so that its offset along a free slide only shifts the
+  slide&#x27;s value.
+
+### Joints &gt; Commands and queries
+
+```json
+{&quot;cmd&quot;: &quot;drive_joint&quot;, &quot;joint&quot;: &quot;Joint1&quot;, &quot;values&quot;: {&quot;rz&quot;: &quot;crank_angle&quot;, &quot;tz&quot;: null}}
+{&quot;cmd&quot;: &quot;drag_occurrence&quot;, &quot;occurrence&quot;: &quot;Rocker:1&quot;, &quot;point&quot;: [130, 0, 0], &quot;target&quot;: [140, -10, 0]}
+```
+
+- `drive_joint` edits the joint&#x27;s `position`: a parameter (`crank_angle`)
+  makes the mechanism follow the parameter. With contact sets,
+  `drive_joint`, `drag_occurrence` and `joint_drag` stop where bodies of
+  a set touch ([Motion studies and contact
+  sets](#motion-studies-and-contact-sets)).
+
+- `drag_occurrence` keeps where `joint_drag` puts the occurrences: their
+  own placements become the dragged ones, every driven motion that moved
+  is driven to its new value (its `position` becomes the number), and a
+  joint whose free motions moved keeps their new values as its `start`
+  (mitcad#1745). The joints before the marker then reproduce the dragged
+  placements. An occurrence a `move_occurrence` or `capture_position`
+  before the marker places keeps its own placement: the drag is kept when
+  the joints, with their start values, put it where the drag left it,
+  else refused (`capture the position instead`).
+  A drag after which a joint, as-built joint, rigid group, constraint set
+  or motion link that held would fail, recomputed in timeline order,
+  moves nothing (mitcad#1666): `Arm:1 was not moved: where the drag would
+  leave it, AsBuiltJoint1 would no longer hold (AsBuiltJoint1:
+  over-constrained: …)`. (An as-built joint whose motion origin is on
+  another occurrence is one such: the drag cannot know that its axis
+  moves with that occurrence.)
+
+| Query | Fields | Result |
+|---|---|---|
+| `joints` | | `joints`: every joint and as-built joint in timeline order: `uid`, `name`, `type`, `kind`, `slide_axis` (sliders), `component`, `a` and `b` {`occurrence` (path name), `path` (uids)}, `motions`, `limits` (per motion `min`, `max`, `rest` as values), `position` (per driven motion its value), `status` and `error` (the feature&#x27;s), `state` (`placed`, `satisfied`, or the status: `failed`, `suppressed`, `rolled_back`), `solved` (it holds at the marker), `message` (why not), `moved` (occurrences placed), `values` (per free motion, at the marker; null when the joint does not hold there), `within_limits`, `beyond_limits`, `frames` {`a`, `b`: `origin`, `x_axis`, `y_axis`, `z_axis` in the joint&#x27;s component, at the marker; an as-built joint&#x27;s motion frame as each side carries it}; `rigid_groups`: `uid`, `name`, `component`, `occurrences`, `names`, `active`, `status`, `error`; `dof`: per component with joint features, `component`, `total`, `overconstrained`, `redundant` and `conflicting` (joint uids), `units` (`occurrences` moving as one, `names`, `grounded`, `dof`, `mobile`, `joints`, `under` inside a flexible occurrence); `flexible` ([Flexible subassemblies](#flexible-subassemblies-mitcad1793)) |
+| `joint_dof` | `occurrence` (uid, name or path) | in its parent component: `occurrence`, `name`, `component`, `grounded`, `group` (the occurrences moving with it), `dof`, `mobile`, `motions` (none when grounded, all six without joints, its joint&#x27;s with one, null with more), `joints` (`uid`, `name`, `kind`, `other`, `motions`) |
+| `joint_drag` | `occurrence`, `point`, `target` (as `drag_occurrence`) | `placements` (the occurrences that would move: `occurrence`, `name`, `transform` rows in the parent component), `values` (per joint uid of the parent component, its motions&#x27; values), `design` (each moved path from the root and its 4 x 4 `transform` in the design), inside a flexible occurrence also `flexed` and `flexible_values`; changes nothing |
+| `joint_frame` | `occurrence` (a path from `component`, uids or names; empty: its own geometry), `geometry`, `frame_override`, `component` (the root when left out) | the frame the origin gives at the marker, placed by the path into `component`&#x27;s coordinates: `origin`, `x_axis`, `y_axis`, `z_axis`; `component` (the one the path ends in) and `local` (the frame in its coordinates); refused for geometry of another component than the path&#x27;s |
+
+- `joint_drag` pulls `point` toward `target` while every joint in effect
+  at the marker in the occurrence&#x27;s parent component holds (driven
+  motions follow like free ones, limits hold), moving the other units as
+  little as possible: as near as the joints let it. A grounded
+  occurrence does not drag (`Crank:1 is grounded`). The joints BUILD
+  placed its parts with keep their driven values, and a part BUILD placed
+  does not drag (`Arm:1 stays where it was placed: move it with
+  Placement`), but a carriage on its rail (*BUILD: drags and travel
+  limits*, mitcad#2088). For a UI&#x27;s drag
+  preview: call it per pointer position, then `drag_occurrence` on
+  release.
+
+### Joints &gt; Flexible subassemblies
+
+```json
+{&quot;cmd&quot;: &quot;set_occurrence_flexible&quot;, &quot;occurrence&quot;: &quot;Hinge:1&quot;}
+{&quot;cmd&quot;: &quot;drive_joint&quot;, &quot;joint&quot;: &quot;Joint1&quot;, &quot;occurrence&quot;: &quot;Hinge:1&quot;, &quot;values&quot;: {&quot;rz&quot;: &quot;90 deg&quot;}}
+{&quot;cmd&quot;: &quot;drag_occurrence&quot;, &quot;occurrence&quot;: &quot;Hinge:1/Arm:1&quot;, &quot;point&quot;: [50, 0, 0], &quot;target&quot;: [0, 50, 0]}
+```
+
+- **Free parts** (mitcad#2016). In a flexible occurrence, an occurrence
+  placed in its component that the component&#x27;s joints, rigid groups and
+  grounding do not place is free in the parent: a unit of its own there
+  too (with what a rigid group of the component ties to it), which the
+  parent&#x27;s joints place alone. So a Gantry with a Carriage and two
+  joiners and no joints of its own, made flexible, takes one rigid joint
+  of the parent from each joiner to a rail carriage: each joiner moves
+  onto its rail carriage, the Carriage stays where the Gantry places it,
+  and a rigid group of the Carriage and a joiner moves the two together.
+  With no joint of the parent on it, a free part stays where the
+  component places it (or where a drag left it). Through the model API
+  (`drag_occurrence`, `joint_drag`) such a part drags freely, for the
+  flexible occurrence alone, as an occurrence with no joints in its parent
+  component does (mitcad#2017); the application refuses both drags with a
+  status message, as components move only through joints there
+  (mitcad#150). The
+  parent&#x27;s `dof` lists the free parts (`names`, `under`, six motions each
+  while nothing holds them), so loose parts show and can be tied by a
+  rigid group or joints. A joint of the parent that works against an
+  inner rigid group fails naming the group among the joints (`… and
+  RigidGroup1 work against each other and cannot all hold`), the group&#x27;s
+  parts its places; one against an inner joint names both joints.
+  The design file keeps it as the occurrence&#x27;s `flexible` `free_parts`
+  (true). A flexible occurrence saved before (0.63.0 and earlier) has
+  none: a joint of the parent on a part its component&#x27;s joints do not
+  place moves the whole occurrence there, as it did, so such designs open
+  with the same positions; made rigid and flexible again it has free
+  parts. A drag (`drag_occurrence`) keeps where it leaves a free part as
+  the flexible occurrence&#x27;s own `placements` (`path` of uids from it
+  through nested flexible occurrences to the part, and its `transform` in
+  the component it is placed in, `linear` rows and `translation`), from which the
+  joints solve as from an occurrence&#x27;s own placement; the component&#x27;s
+  design and its other occurrences do not change. They follow the parts
+  by uid (a part added, a component renamed, a linked design read again);
+  one whose part is gone is left out without an error, and the design file
+  no longer has it. A `move_occurrence` of the component that moves a free
+  part moves it from there too, for the flexible occurrence as for the
+  component&#x27;s own placement of it (mitcad#2025): a kept placement is where
+  the part is before those Moves, so the part follows a Move as it is
+  edited and goes back to its kept placement when the Move is suppressed
+  or deleted. When the joints of the parent that place a free part
+  go with what they are joined to (`delete_occurrence`, `delete_feature`
+  with `dependents`, `build_remove`), the part stays where they left it,
+  kept the same way (mitcad#2017, `Document::held_free_parts`), as an
+  occurrence of the parent keeps its pose then (mitcad#1811, mitcad#1820);
+  undo brings the joints back and drops it. A joint deleted by itself lets
+  the part go back, as it does for an occurrence of the parent: where a
+  drag left it, else where its component places it.
+
+- **Dragging inside it.** `joint_drag` and `drag_occurrence` with a path
+  from the root whose last occurrence is inside a flexible occurrence
+  and moved by its component&#x27;s joints (`Hinge:1/Arm:1`) drag in the
+  flexible occurrence&#x27;s parent, the points still in the dragged
+  occurrence&#x27;s parent&#x27;s coordinates; inside nested ones, in the
+  outermost one&#x27;s parent. The answer has besides `placements`
+  `flexed` (`flexible`, `occurrence`, `name`, `transform` rows in the
+  flexible occurrence&#x27;s component; nested, also `within`, the chain of
+  flexible occurrences, outermost first) and `flexible_values` (per flexible
+  occurrence, per joint uid, the values). Every drag answers `design` too:
+  the occurrences the drag shows elsewhere, each `path` of uids from the
+  root with its `transform` (4 x 4 in the design), as a preview&#x27;s
+  `placements`. `drag_occurrence` keeps a flexible occurrence&#x27;s moved
+  values as its own: a driven motion&#x27;s as its position, a free one&#x27;s as
+  where it starts.
+
+### Joints &gt; Placements kept rigid
+
+(mitcad#1664.) An occurrence&#x27;s own placement is always a rotation and a
+translation, also after many drags:
+
+- The joint solver&#x27;s placements (at each recompute, `joint_drag`) and the
+  placements `drag_occurrence` keeps are made rotations and translations
+  first: one whose orthonormality products (`Mᵀ·M` against the identity)
+  are off by more than rounding (1e-15) is replaced by its nearest
+  rotation (the orthogonal factor of its polar decomposition), the
+  translation kept. (mitcad#1666: each solve that places an occurrence
+  from a frame a little off doubles how far off the result is, so
+  placements kept anywhere up to 1e-9 off crept there drag after drag; a
+  product of two such, as a body is seen from another occurrence, then
+  failed the geometry&#x27;s rigid test, and its circular edges became
+  B-splines that joints could not use.) `drag_occurrence` answers with
+  the placements it kept. A placement with no rotation near it (off by
+  more than 1e-3, a mirror, a scale, not finite) moves nothing: `the
+  joints would place Arm:1 by a transform that is not a rotation and a
+  translation; nothing was moved`.
+
+## Assembly constraints
+
+- **Recompute.** At its point of the timeline the rows are solved with
+  the joints and constraints in effect before it in the same component
+  that share moving units with them, exactly as a joint is ([What
+  recompute does](#what-recompute-does)): constraints place their free
+  side first by the smallest motion that makes each row hold, join
+  nothing, and leave the rest to the iteration; a row whose sides cannot
+  move only holds or fails (`row 1 (align): neither side can move (Pin:1
+  is grounded, and Plate:1 is grounded) and the constraint does not
+  hold`, with the occurrences&#x27; places). Contradictions name
+  rows: `over-constrained: Joint1 and Constraint2 row 1 (align) cannot
+  all hold`, a value at its rest `(at its offset)`. Constraint rows count
+  in the degrees of freedom, `redundant` and `conflicting` (by the set&#x27;s
+  uid; an align of faces with an axis insert repeats the axes&#x27; direction:
+  redundant, it holds) and hold while dragging (`joint_drag`,
+  `drag_occurrence`: a value between limits moves with the drag and goes
+  back to its rest value at the next recompute).
+
+## Motion studies and contact sets
+
+- **Motions that stop at contact:** `drive_joint`, `drag_occurrence` and
+  the `joint_drag` query, `play_study`, and the previews below. A motion
+  is sampled from where it starts (Drive Joint and a study&#x27;s straight
+  path: every 5° of a turn and 1 mm of a slide, at most 64 samples; a
+  drag: every 2 mm of the grabbed point, at most 16; a study&#x27;s playback:
+  every step), each sample the document&#x27;s state with the joints driven
+  there and recomputed (the joints solved as Drive Joint solves them, so
+  constraints and other joints follow), and at the first sample with a
+  contact the step before it is bisected 14 times: the motion stops at the
+  last state without one. Values are held within the joints&#x27; limits.
+  Without contact sets nothing is sampled.
+
+## Mount frames
+
+The part goes into the active component as without `mount`, placed where
+its frame meets the target face to face, and a joint of the frame&#x27;s
+`joint` is made in the active component: `a` the new occurrence&#x27;s frame,
+`b` the target, `flip` true, `angle` and `offset` the values given, its
+free motions driven at 0 (`position`) there. So the part moves with what
+it stands on (a planar joint does not slide when its face moves) and a
+drag still moves it as the joint lets it (`drag_occurrence` drives the
+new values). One undo step, `Insert &lt;name&gt;`.
+
+## BUILD: drags and travel limits
+
+- `joint_drag` and `drag_occurrence` solve those joints with each driven
+  motion held at its value (its limits pinned there for the drag), so a
+  drag of anything else moves no part of the frame, and a drag past a
+  carriage&#x27;s limit does not push its rail along its slot.
+</pre></details></body></html>

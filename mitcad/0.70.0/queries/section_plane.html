@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad section_plane</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="section_plane.json">Native JSON</a></nav><h1>section_plane</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Commands &gt; Analyses</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Analyses
+
+Section analyses (mitcad#41), print analyses (mitcad#620) and draft
+analyses (mitcad#2166) kept in the
+document (`core/model/src/document/analyses.rs`): the browser&#x27;s Analysis
+folder.
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_analysis` | `def`, `name` (the next free `Section&lt;n&gt;`, `Print&lt;n&gt;` for a print analysis or `Draft&lt;n&gt;` for a draft analysis, when left out) | `name`; undo step `Add Section1`. It is shown and the others are hidden |
+| `edit_analysis` | `name`, `def`, `visible` (optional: true shows it and hides the others, false hides it; as it was when left out) | undo step `Edit Section1` unless nothing changes |
+| `set_analysis_visible` | `name`, `visible` | undo step `Show Section1` / `Hide Section1` unless nothing changes; showing hides the others |
+| `rename_analysis` | `name`, `new_name` | undo step `Rename Section1` |
+| `delete_analysis` | `name` | undo step `Delete Section1` |
+
+A `def` is `{&quot;type&quot;: &quot;section&quot;, &quot;plane&quot;: &lt;plane reference&gt;, &quot;offset&quot;: mm,
+&quot;flip&quot;: bool}` (`offset` default 0, `flip` default false): the bodies cut
+at `plane` moved by `offset` along its normal, the side the normal points
+to cut away; `flip` reverses the normal. The plane is a [plane
+reference](#references-to-geometry) (origin plane, construction plane,
+planar face, fixed plane); `add_analysis` and `edit_analysis` refuse one
+that is no plane at the marker, and other fields than these.
+
+An optional `occurrence` is the selected plane&#x27;s UID path from the design
+root, for example `&quot;O1/O3&quot;` (empty for the root). Component-owned faces and
+construction planes are transformed through that path into design
+coordinates before applying the offset. Flip reverses only the normal,
+after offsetting, and leaves the physical plane in place. Without a path,
+older analyses infer a component&#x27;s unique placement; repeated components
+require an explicit path. A path that does not own the referenced face or
+datum is refused. Fixed planes and origin planes without a path remain in
+design coordinates.
+
+`{&quot;query&quot;:&quot;section_plane&quot;,&quot;plane&quot;:&lt;reference&gt;,&quot;occurrence&quot;:&quot;O1/O3&quot;,
+&quot;offset&quot;:-5,&quot;flip&quot;:false}` resolves the same definition without adding an
+analysis. It returns design-space `origin`, `normal`, and the resolved
+`occurrence`; the optional fields have the same defaults as an analysis.
+
+A section can be turned by an angle about an axis (mitcad#823): `angle`
+(radians, default 0, not written when 0), `axis` (a line reference: a
+straight edge, a sketch line, a construction axis or an origin axis) and
+`axis_occurrence` (the axis&#x27; UID path from the design root, as
+`occurrence` is the plane&#x27;s; inferred and checked the same way). The
+picked plane is first turned rigidly by `angle` about the axis,
+right-handed about the axis&#x27; direction, in design coordinates after both
+occurrence paths; then it is moved by `offset` along the turned normal;
+`flip` then reverses only the normal. An axis with angle 0 leaves the
+plane as it is. `add_analysis` and `edit_analysis` refuse a non-zero
+`angle` without an `axis`, and an axis along the plane&#x27;s normal; an
+analysis whose axis cannot be found at the marker gets the `analyses`
+query&#x27;s `error` and cuts nothing, as a plane that cannot be found. The
+`section_plane` query takes the same three fields and then also returns
+`axis` (`{&quot;origin&quot;, &quot;direction&quot;}` in design coordinates) and the resolved
+`axis_occurrence`. Analyses without an angle are written as before; a
+MitCad older than mitcad#823 refuses a design with these fields. Drawing
+section views cut by a Section Analysis follow its angle.
+
+The `analyses` query lists them in the order added: `name`, `type`,
+`visible`, the `def`&#x27;s fields, and `section`: {`origin`, `normal`} (the
+plane in design coordinates at the marker, offset and flip applied; the
+origin is the plane&#x27;s origin, see [References to
+geometry](#references-to-geometry)), or `error` when the plane cannot be
+found there (a face of a body that is gone or rolled back). A face
+reference follows the model by its topological name, as features&#x27; do.
+
+A `def` of `&quot;type&quot;: &quot;print&quot;` is a [print analysis](#print-analysis): its
+bodies, bed face and settings, and in the `analyses` query `down` (the
+print direction at the marker) or `error` (a body or the bed face is
+gone).
+
+A `def` of `&quot;type&quot;: &quot;draft&quot;` is a [draft analysis](#draft-analysis)
+(mitcad#2166, default names `Draft1`, `Draft2`, …): its bodies, pull
+direction, flip and angle, and in the `analyses` query `pull_direction`
+(the unit pull at the marker) or `error` (a body or the pull reference
+is gone).
+
+- At most one analysis is shown at a time: one section cuts the bodies.
+  Showing one hides the others, also in a file read with several shown
+  (the first shown stays).
+- Analyses change no geometry and recompute nothing. They are saved in
+  the design file (`&quot;analyses&quot;: [{&quot;name&quot;, &quot;visible&quot; (only when false),
+  &quot;type&quot;, &quot;plane&quot;, &quot;occurrence&quot; (when supplied), &quot;offset&quot;, &quot;flip&quot;}]`, left out when there are none;
+  files without it have none), and the comparison of versions lists them
+  by name.
+
+#### A section through a pick
+
+`plane` also takes one face or edge that places a plane, stored as the
+reference (with its `occurrence`) so that the section follows the model:
+
+- **a cylindrical face** (also a conical or toroidal one: a hole, a
+  boss, a countersink, a fillet): the plane contains the face&#x27;s axis;
+- **a circular edge or arc**: the plane contains the circle&#x27;s axis
+  (through its center, along its normal);
+- **a straight edge**: the plane passes through the edge&#x27;s midpoint,
+  normal to the edge (its normal runs from the edge&#x27;s start to its end).
+
+For the first two the axis points along its largest component (as an
+[axis reference](#references-to-geometry)) and the plane&#x27;s turn about it
+starts at the first of the origin planes XY, XZ and YZ (of the
+reference&#x27;s component) whose normal is at least 45 degrees from the
+axis: that normal, made square to the axis, is the plane&#x27;s. For an axis
+along a model axis this is the first origin plane that contains it (XZ
+for a hole along Z, XY for one along X or Y); it never depends on the
+view. `angle` then turns the plane about that axis without an `axis`
+field (an `axis`, when given, is used instead); `offset` and `flip` work
+as for any plane. A straight edge&#x27;s plane needs an `axis` for an angle,
+as a plane does. The `section_plane` query returns the picked axis as
+`axis` (without `axis_occurrence`), so that a panel can draw the Angle&#x27;s
+ring about it. A face that is neither planar nor round about an axis, or
+an edge that is neither straight nor circular, is refused; an analysis
+whose face or edge is gone at the marker gets the `analyses` query&#x27;s
+`error`, as a plane that cannot be found. A MitCad older than mitcad#1769
+reads such an analysis but cannot find its plane, and refuses a design
+with one turned without an `axis`.
+
+
+### Queries &gt; Analysis queries
+
+By default, `section` queries and the `section`/`clip` shapes operate in
+component-local coordinates, preserving the original API. With `world:true`,
+the `section` query resolves its plane in design coordinates and measures
+each visible occurrence separately; entries also include `occurrence` (UID
+path) and `component`. Repeated bodies contribute once per visible occurrence.
+Resolve an ambiguous plane reference with `section_plane` first and pass
+its fixed `origin`/`normal` to this query.
+</pre></details></body></html>

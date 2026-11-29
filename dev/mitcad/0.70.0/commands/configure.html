@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad configure</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="configure.json">Native JSON</a></nav><h1>configure</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Configurations: options, rows and rules &gt; Commands and queries</p><h2>Native command JSON Schema</h2><p><a href="../schemas/configure.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Chooses option values, with the rules&#x27; cascade. Result: changed, moves, row (or null), refused (null, or the rule that refused the change: nothing changed). Its reference: model_reference {\&quot;command\&quot;: \&quot;configure\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;configure&quot;,
+      &quot;values&quot;: {
+        &quot;Length&quot;: &quot;800 mm&quot;
+      }
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;configure&quot;
+    },
+    &quot;values&quot;: {
+      &quot;additionalProperties&quot;: {
+        &quot;type&quot;: [
+          &quot;number&quot;,
+          &quot;string&quot;
+        ]
+      },
+      &quot;description&quot;: &quot;Values by option: a number (mm or radians), an expression, or a text parameter&#x27;s text&quot;,
+      &quot;minProperties&quot;: 1,
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;values&quot;
+  ],
+  &quot;title&quot;: &quot;configure&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Configurations: options, rows and rules &gt; Commands and queries
+
+| Command | Fields | Result |
+|---|---|---|
+| `configure` | `values` ({option: value}, any of the options) | `changed`, `moves`, `row` (the combination&#x27;s row or null), `refused` (null, or `{&quot;rule&quot;, &quot;message&quot;, &quot;text&quot;}` when the cascade cannot repair the change: then nothing changed); undo step `Configure Color = Black` (`Configure Color = Black, Length = 800 mm` for more) |
+
+### Component libraries &gt; Configuration tables
+
+A design&#x27;s table of sizes and options (`configurations` in the design
+file, left out when empty) is described in
+[Configurations](#configurations-options-rows-and-rules) (mitcad#797):
+its options, open and closed tables, rows, rules, the cascade, the
+`configure` command and query and `check_rules`. A library&#x27;s design is
+inserted in one of its rows (`config` below). A design written before
+mitcad#798, whose table has `selectors`, opens as a closed table whose
+options are text parameters made from the selectors.
+
+### Configurations: options, rows and rules &gt; The table
+
+`configurations` in the design file and in `set_configurations`:
+
+- **The row of a combination.** The row whose option values the
+  parameters have (all its values in a table without options) is the
+  combination&#x27;s row; it gives the designation, the part
+  number and the supplier URL. Any other combination of an open table
+  takes the library&#x27;s designation pattern with the option values in
+  braces (`ISO 4762 M{Size}x{Length}`: a text option&#x27;s text, a number
+  option&#x27;s number in its unit without the unit, `16`), as BUILD writes
+  `{L}`. A closed table refuses a combination that is no row, and a
+  command that chooses its options (`configure`, `set_parameter` of an
+  option, the cascade) also sets the row&#x27;s other `parameters`, except
+  those the command sets itself.
+
+### Configurations: options, rows and rules &gt; Open options of a closed table
+
+- `library_show` gives `open`, and its `selectors` and `selector_values`
+  (for the pickers that choose by rows) leave the open options out; the
+  pickers offer them beside the rows (app/COMMANDS.md, &quot;Options of
+  library components&quot;). The component `configure` query gives `open`.
+
+### Configurations: options, rows and rules &gt; Rules
+
+**Rule problems:** a rule without a name, two rules of one name, an
+action of no kind or of two (`values` with `require`), an option that is
+not an option of the table, a range action on a text option, a step
+that is not positive, an expression that does not parse or evaluate. An
+empty intersection depends on the values: it is a broken rule (the
+`configure` query&#x27;s `problems`, a refusal), not a problem of the table.
+
+### Configurations: options, rows and rules &gt; The cascade
+
+After every change of parameters (`set_parameter`, `apply_configuration`,
+`configure`, the parameters CSV import, `set_configurations`, and so MCP
+and the CLI, which send those commands), the model goes through the
+options in order:
+
+1. An option keeps its value when it is allowed.
+
+2. Otherwise it **moves**: a number with a range to the nearest allowed
+   value by the step rule of [Parameter limits](#parameter-limits); a list
+   to the nearest listed value (a number), else to the default row&#x27;s value
+   when it is allowed, else to the first allowed value; a single allowed
+   value is chosen by itself.
+
+3. An option the change itself set, an option before the first of those
+   (only the later options move; all may when the change set no option),
+   and a driven option, is never moved.
+
+When every rule then holds, the change and the moves are **one undo
+step**, and the answer lists the moves: `moves`, a list of `option`,
+`from` and `to` (the values as text, `1500 mm`, `Black`),
+`from_expression`, `to_expression` and `rule` (the rule that moved it),
+and `text` (`Length 1500 mm → 1000 mm: Black is short`). When a rule that
+held before the change is broken after it (a `require`, a `forbid`, a
+restriction of an option the change set or of a driven one, a closed
+table&#x27;s combination that is no row), the change is **refused** with the
+rule&#x27;s name and message (`the rule Black is short: does not allow Length
+= 1500 mm`, `the rule No red XL: Red is not made in XL`, `Only these
+rows: Size M6 and Length 99 is no row`), and
+nothing changes. A rule already broken before the change (a file opened
+so, a table just edited) does not refuse it: the `configure` query
+reports it.
+
+### Configurations: options, rows and rules &gt; Commands and queries
+
+A **value** in `configure` and in the `configure` query is a text
+option&#x27;s text (`&quot;Black&quot;`), or for a number option a number in mm or rad
+(as `set_parameter`&#x27;s `value`) or a constant expression (`&quot;800 mm&quot;`);
+`configure` writes the constant (`&#x27;Black&#x27;`, `800 mm`). An expression with
+parameter references, a driven option and a parameter that is no option
+are refused.
+
+| Query | Fields | Result |
+|---|---|---|
+| `configurations` | `rules` (optional: rules to check in place of the table&#x27;s; the answer is the table&#x27;s with them, and nothing changes) | `configurations` (the table or null), `selector_values` ({option: the rows&#x27; values as texts in natural order: `M2.5`, `M3`, `M10`}), `current` (the row the parameters have, or null), `problems`, `rule_problems` (each rule problem with its place, below) |
+| `configure` | `values` (optional: values to try, as `configure`&#x27;s; nothing changes) | `options` (each option in order, after the cascade of `values`: `name`, `kind` (`number` or `text`), `unit`, `value` (mm or rad, or the text), `text`, `expression`, `driven`, `domain`, `allowed`, `restricted_by` (the rules that narrow it now)), `row` (the combination&#x27;s row, or null), `designation_values` ({option: text} as a designation pattern takes them), `moves`, `refused` (as `configure`&#x27;s), `problems` |
+| `check_rules` | `limit` (optional, default 100000) | the report below |
+
+Tests: `core/model-tests/api/src/configurations_tests.rs` (`values` on
+numbers and texts with save, load, undo, renames and the CSV; the
+`configure` query on list, range and driven options; `configure`; open
+and closed tables; an old table opened and written new; the design
+note&#x27;s rules and moves, opposite rules, an empty intersection, refusals
+of `set_parameter`, driven options and the CSV, renames and deletes,
+Check Rules), `expr::limits::tests` (snapping to the allowed values),
+`library::tests` (the designation of a combination that is no row),
+`core/model-tests/links/src/library_tests.rs` (old tables through
+`set_configurations` and library parts).
+
+## Options of inserted components
+
+| Query | Fields | Result |
+|---|---|---|
+| `configure` | `component` (an inserted component or a BUILD part) and optional `parameters` (values to try, by option, as `set_component_parameters` takes them) | the `configure` answer (`options`, `row`, `designation_values`, `moves`, `refused`, `problems`) for that component&#x27;s source with its values, and `designation`; its bound options are `driven` and have `bound` true and `parameter` (the expression). The tried constants may move; nothing changes |
+| `library_parts`, `parts_list` | | a component with options has `options`: `part`, `source`, `config`, `parameters` (its values as written: the part&#x27;s own expression, or the name of the design&#x27;s parameter), `row`, `designation`, `error` (the rule a bound value breaks, or why the source cannot be made; null) and `options` (as the `configure` query&#x27;s) |
+
+**A part&#x27;s rows (mitcad#1812).** The `configure` query with `component`
+also gives the rows a derived part may take, for its edit panel:
+`rows` (the source&#x27;s configuration rows&#x27; names, in the table&#x27;s order;
+empty for a source without rows), `config` (the part&#x27;s own row, null
+when it takes the source&#x27;s default) and `default_row` (that default,
+null without rows). A BUILD part changes its row with `build_edit`&#x27;s
+`config`, another component with `set_component_parameters`&#x27; `config`.
+It also gives `closed` (mitcad#1950): whether the source&#x27;s table is
+closed, so that the edit panel offers an open table&#x27;s options beside its
+rows (a part cut to length&#x27;s L beside its stock rows) and a closed
+table&#x27;s by its rows only, but for its `open` options (mitcad#1950), which
+the answer lists and the panel offers beside the rows.
+
+Library commands (`core/vcs/src/library/api.rs`, [Library
+commands](#library-commands)):
+
+| Command | Fields | Result |
+|---|---|---|
+| `library_show`, `library_build_candidates` | | a component whose design has options also has `options` (as the `configure` query&#x27;s, in its default row): a chooser per option for the pickers |
+| `library_configure` | `url` or `id`, `rev` (default the newest version), `component`, `config` (default the default row), `values` ({option: a text option&#x27;s text, a number in mm or rad, or a constant expression}) | the `configure` answer on the component&#x27;s design with the values tried, and `designation`, `component`, `library`, `rev`: what Insert from Library and the BUILD pickers show before inserting. A value tried is not moved; one that breaks a rule is `refused`, and the later options move |
+
+Tests: `core/model-tests/links/src/component_options_tests.rs` (library
+parts bound and constant, the cascade&#x27;s moves, a bound value that breaks
+a rule, two components of one source, the parts list&#x27;s designation, the
+`configure` query, a linked design with options) and
+`core/model-tests/build-frames/src/options_tests.rs` (a BUILD part&#x27;s cut
+length through `parameters`).
+
+## Configurations and tables
+
+- The domain is the column&#x27;s distinct non-empty cells, in the table&#x27;s
+  order (`values_value`, `values_text` and the `configure` query&#x27;s
+  `domain` list them). A text option takes a text column; a number option
+  a number column of its dimension (an `in` column gives `0.25 in`, the
+  cell kept exact) or a unitless one, whose numbers are in the option&#x27;s
+  unit (`16` in an option in mm is `16 mm`). Another kind is a problem
+  (`Screws.Size is a text column, and option Length is a number`).
+</pre></details></body></html>

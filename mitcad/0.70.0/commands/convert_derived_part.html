@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad convert_derived_part</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="convert_derived_part.json">Native JSON</a></nav><h1>convert_derived_part</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Convert to Features</p><h2>Native command JSON Schema</h2><p><a href="../schemas/convert_derived_part.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Convert to Features: a derived part becomes features of its own. Result: check, component, features (uid, name), history, bodies, rewritten. Its reference: model_reference {\&quot;command\&quot;: \&quot;convert_derived_part\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;convert_derived_part&quot;,
+      &quot;feature&quot;: &quot;F1&quot;
+    },
+    {
+      &quot;check&quot;: true,
+      &quot;cmd&quot;: &quot;convert_derived_part&quot;,
+      &quot;component&quot;: &quot;C1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;check&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Only check: nothing changes, the answer says what it would make (or the refusal why not)&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;convert_derived_part&quot;
+    },
+    &quot;component&quot;: {
+      &quot;description&quot;: &quot;Instead of feature: the part&#x27;s component (C2), its derived part&quot;,
+      &quot;pattern&quot;: &quot;^C[0-9]+$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;feature&quot;: {
+      &quot;description&quot;: &quot;The derived_part feature&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;
+  ],
+  &quot;title&quot;: &quot;convert_derived_part&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Convert to Features
+
+| Command | Fields | Result |
+|---|---|---|
+| `convert_derived_part` | `feature` (the `derived_part`) or `component` (the part&#x27;s component: its derived part); `check` (default false: with true nothing changes, the answer says what it would make, or the refusal why not) | `check`, `component`, `features` (`uid`, `name` of each new feature, in timeline order), `history` (false: the source&#x27;s bodies have no history, the part became a plain body), `bodies` (each body of the part and the body that took its place), `rewritten` (the features whose references were rewritten, by name) |
+
+### BUILD: profile assemblies &gt; derived_part
+
+The first body of a placed part&#x27;s component (named `Part&lt;n&gt;`). To make
+it, the model:
+
+- **Editing.**
+  - The component can be activated and given features like any other
+    component: a sketch on `F7:part(...)` and a hole, a cut.
+  - Paste New copies the derived part with its own `parameters`. Move to
+    Component, of its bodies and of its occurrence (another parent), keeps
+    it.
+  - Convert to Features (`convert_derived_part`, mitcad#1815) replaces it
+    with its source&#x27;s own features, every reference to it rewritten
+    ([Convert to Features](#convert-to-features-mitcad1815)).
+  - Results are cached by the source&#x27;s digest, the row, the parameters&#x27;
+    values and the ends; they are not kept in the result store (the
+    source is evaluated again when the design opens).
+  - `parameters` take lengths (a number is millimetres). A length outside
+    the `build` block&#x27;s limits is a warning of the feature (the commands
+    refuse it).
+
+## Convert to Features
+
+A placed library part (a [`derived_part`](#derived_part), e.g. a BUILD
+timber member or profile) is made of its source evaluated with its
+configuration row and parameters; its section cannot be edited.
+`convert_derived_part` replaces it in its component with the source&#x27;s own
+features, evaluated with the part&#x27;s row and values, so that it can be
+edited like any other part, **with the assembly kept as it is**. One undo
+step, `Convert to Features`.
+
+```json
+{&quot;cmd&quot;: &quot;convert_derived_part&quot;, &quot;component&quot;: &quot;C3&quot;}
+{&quot;cmd&quot;: &quot;convert_derived_part&quot;, &quot;feature&quot;: &quot;F7&quot;, &quot;check&quot;: true}
+→ {&quot;check&quot;: false, &quot;component&quot;: &quot;C3&quot;, &quot;history&quot;: true,
+   &quot;features&quot;: [{&quot;uid&quot;: &quot;F21&quot;, &quot;name&quot;: &quot;Sketch4&quot;}, {&quot;uid&quot;: &quot;F22&quot;, &quot;name&quot;: &quot;Extrude3&quot;},
+                {&quot;uid&quot;: &quot;F23&quot;, &quot;name&quot;: &quot;mount:end_a&quot;}, ...],
+   &quot;bodies&quot;: {&quot;F7.b0&quot;: &quot;F22.b0&quot;}, &quot;rewritten&quot;: [&quot;Joint2&quot;, &quot;Constraint1&quot;, &quot;Sketch5&quot;]}
+```
+</pre></details></body></html>

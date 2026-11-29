@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad press_pull</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="press_pull.json">Native JSON</a></nav><h1>press_pull</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Press Pull continued: `press_pull` and the `face_run` query</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;press_pull&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F2:end(r{c1})&quot;], &quot;continue&quot;: &quot;along&quot;,
+ &quot;distance&quot;: 25}
+{&quot;type&quot;: &quot;press_pull&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;faces&quot;: [&quot;F3:top&quot;], &quot;continue&quot;: &quot;straight&quot;,
+ &quot;distance&quot;: 10, &quot;taper_type&quot;: &quot;scale&quot;, &quot;end_scale&quot;: 1.1}
+{&quot;type&quot;: &quot;press_pull&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;faces&quot;: [&quot;F3:top&quot;], &quot;continue&quot;: &quot;straight&quot;,
+ &quot;distance&quot;: -10, &quot;taper_type&quot;: &quot;draft&quot;, &quot;taper_angle&quot;: &quot;-3 deg&quot;}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Press Pull continued: `press_pull` and the `face_run` query
+
+Press Pull on a face has three ways to continue: **Offset**
+([`offset_face`](#face-features-shell-draft-offset_face-delete_face-replace_face-split_body-split_face):
+the face moves along its normal, its neighbours follow on their own
+surfaces), **Straight** and **Along the walls**, the last two a feature
+of their own:
+
+```json
+{&quot;type&quot;: &quot;press_pull&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F2:end(r{c1})&quot;], &quot;continue&quot;: &quot;along&quot;,
+ &quot;distance&quot;: 25}
+{&quot;type&quot;: &quot;press_pull&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;faces&quot;: [&quot;F3:top&quot;], &quot;continue&quot;: &quot;straight&quot;,
+ &quot;distance&quot;: 10, &quot;taper_type&quot;: &quot;scale&quot;, &quot;end_scale&quot;: 1.1}
+{&quot;type&quot;: &quot;press_pull&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;faces&quot;: [&quot;F3:top&quot;], &quot;continue&quot;: &quot;straight&quot;,
+ &quot;distance&quot;: -10, &quot;taper_type&quot;: &quot;draft&quot;, &quot;taper_angle&quot;: &quot;-3 deg&quot;}
+```
+
+| Field | Value |
+|---|---|
+| `body`, `faces` | planar faces of one body (each name every face it finds); each continues on its own |
+| `continue` | `straight` (default): the face carried along its own normal, unturned, the new walls running straight from its outline (the face extruded as a profile and joined); `along`: the end follows the walls&#x27; course and the face turns with them, so that it stays square to the run (below) |
+| `distance` | a value, mm, not zero: the length of the path of the face&#x27;s area centre, an arc&#x27;s along a turn. Positive out of the material (the new piece joined), negative into it (cut) |
+| `taper_type` | `none` (default), `draft` or `scale` |
+| `taper_angle` | `draft`: a value, between -85 and 85 degrees; each wall of the new piece leans by it from its edge on the face, outward positive, as Extrude&#x27;s Taper Angle leans it (the outline grows, holes shrink; corners as Extrude&#x27;s taper makes them), by `t tan(angle)` at run length `t` |
+| `end_scale` | `scale`: a value, more than 0 (1.1 is 110 %): the face&#x27;s whole outline grows or shrinks about its area centre, every point in proportion, linearly with the run&#x27;s length to this at the end |
+
+**Along the walls.** The faces beside the face (its walls) decide the run:
+
+- all of revolution about one axis (tori, cones, cylinders and surfaces of
+  revolution about it, spheres centred on it, planes square to it), as a
+  Revolve or a bent sweep leaves them: the face is revolved about that
+  axis. There is no limit at the walls&#x27; inner radius: the run can go
+  round the whole bend, up to a closed ring (the end meeting the body&#x27;s
+  other end, both gone). A turn that would run into the body fails, &quot;the
+  turn runs into the body itself; make it shorter&quot;, the body&#x27;s faces it
+  reaches painted; one of a whole turn or more, &quot;the turn comes round to
+  the face itself; make it shorter&quot;;
+- all parallel to one direction not in the face&#x27;s plane (planes
+  containing it, cylinders and extrusions along it): the face is carried
+  along that direction, unturned;
+- otherwise: &quot;the walls do not continue as a turn or a straight run; use
+  Offset or Straight&quot;, the walls that stop it painted.
+
+Along a turn a taper grows linearly with the arc length: the end&#x27;s
+section is the face scaled (Scale) or as Extrude&#x27;s taper leaves it at the
+run&#x27;s length (Draft), the sections between changing linearly along the
+arc. On a round tube the two tapers make the same cone; on a profile with
+corners and slots they differ (Draft narrows a slot as its walls lean,
+Scale keeps its proportions). A face that is not flat fails (&quot;the face is
+not flat: Straight and Along the walls take a flat face; use Offset&quot;), as
+does a draft that closes the face before the end of the run (&quot;the taper
+closes the face to nothing before the end of the run; make the angle or
+the distance smaller&quot;) and a scale of 0 or less.
+
+**Names.** As an extrusion of a face (`extrude` with a face profile): the
+new walls `&lt;feature&gt;:side(&lt;edge&gt;)` by the face&#x27;s edge&#x27;s name in the body,
+the piece&#x27;s cap on the face `&lt;feature&gt;:start(&lt;face&gt;)` (gone in the
+result) and the moved end `&lt;feature&gt;:end(&lt;face&gt;)`, which also keeps the
+face&#x27;s own names, so that what referred to the face finds the moved end.
+New walls on the surface of the walls they continue are joined with them
+into one face holding both names. The body is not modified otherwise:
+the feature changes `body` and keeps its uid
+(`Kernel::press_pull`, `geometry/include/mitcad/geometry/press_pull.hpp`).
+
+**The `face_run` query** tells Press Pull&#x27;s panel how a face&#x27;s walls
+continue (its handle runs along the arc for a turn) and whether the face
+is a feature&#x27;s moving end, whose own edit Press Pull offers instead of a
+new feature (`Kernel::face_run`):
+
+| Fields | Result |
+|---|---|
+| `body`, `face` | `center` (its area center) and `normal` (out of the material) of the face, `reach` (mm, how far its outline reaches from the center at its farthest point: Scale&#x27;s angle there is `atan(reach (end_scale - 1) / distance)`), `along`: `{&quot;kind&quot;: &quot;straight&quot;, &quot;direction&quot;}`, `{&quot;kind&quot;: &quot;turn&quot;, &quot;origin&quot;, &quot;axis&quot;, &quot;radius&quot;}` (the right hand turn about `axis` goes out of the material; `radius` the centre&#x27;s distance from it) or `{&quot;kind&quot;: &quot;none&quot;, &quot;refusal&quot;}` (the error a person reads, with its places); `feature_end`: `{&quot;uid&quot;, &quot;name&quot;, &quot;type&quot;, &quot;input&quot;}` where the face is the moving end of an `extrude` (Distance&#x27;s end, both ends of Symmetric, Two Sides&#x27; start for `distance` and end for `distance2`, the end up to an object), a `revolve` (`angle`, `angle2` alike) or a `sweep` (`fraction`, `fraction2`), the input its panel moves it by (empty: none of its own); or the free end of a cut-to-length BUILD part (`derived_part`, input `length`, `name` the component&#x27;s name, mitcad#2030: not the end it is placed from, none while its length is bound); else null |
+
+A face that is not one face of the body, or not planar, is an error.
+
+Tests: `geometry.suite.press_pull` (OCCT: a bent tube&#x27;s end along the
+bend past the walls&#x27; inner radius, past the bend&#x27;s arc and round to a
+closed ring, square to the run, by Pappus&#x27; volumes; Draft and Scale on a
+T-slot bar&#x27;s end and a round rod&#x27;s, straight and along a bend, outward
+and inward; the refusals), `core.model.features-solid`
+(`press_pull_tests.rs`, mock kernel: fields, edit, undo, names after a
+parameter change, the `face_run` query and its feature end), and the UI
+test `tools/ui-scripts/press-pull-continued.mitcad-ui` on Linux, Windows
+and macOS (`tools/ui-press-pull-continued-test.sh`,
+`app.ui-windows-press-pull-continued`, `app.ui-macos-press-pull-continued`).
+</pre></details></body></html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad nest_cut_sheet</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="nest_cut_sheet.json">Native JSON</a></nav><h1>nest_cut_sheet</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sheet process profiles &gt; Cut sheets: kerf compensation and nesting</p><h2>Native command JSON Schema</h2><p><a href="../schemas/nest_cut_sheet.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Places every part of a cut sheet by simple automatic nesting: each turned so its longer side lies along the sheet&#x27;s width, in rows from the lower left corner, the tallest first (mitcad#1939). Result: drawing, warnings. Its reference: model_reference {\&quot;command\&quot;: \&quot;nest_cut_sheet\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;nest_cut_sheet&quot;,
+      &quot;drawing&quot;: &quot;D1&quot;,
+      &quot;gap&quot;: 5
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;nest_cut_sheet&quot;
+    },
+    &quot;drawing&quot;: {
+      &quot;description&quot;: &quot;The cut sheet: its id (D1) or name&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;gap&quot;: {
+      &quot;description&quot;: &quot;The room between parts and from the edges, mm; 5 when left out&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;drawing&quot;
+  ],
+  &quot;title&quot;: &quot;nest_cut_sheet&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Cut sheets: kerf compensation and nesting
+
+`add_cut_sheet` and `edit_cut_sheet` take `kerf` (mm, 0 to 10; 0 or left
+out: none); the `drawing` query of a cut sheet gives it. `export_cut_sheet`
+moves each loop&#x27;s path half the kerf away from the material, outer loops
+out and holes in (`cut_sheet::kerf_compensated`: each loop flattened, its
+edges moved along their normals, corners mitred, a mitre longer than four
+times the offset bevelled), so the beam leaves each part at its size.
+
+```json
+{&quot;cmd&quot;:&quot;nest_cut_sheet&quot;,&quot;drawing&quot;:&quot;CutSheet1&quot;,&quot;gap&quot;:5}
+```
+
+`nest_cut_sheet` (and `add_cut_sheet` with `&quot;nest&quot;: true`) places every
+part by simple automatic nesting (`cut_sheet::nest`): each turned so that
+its longer side lies along the sheet&#x27;s width when it fits so, then in rows
+from the sheet&#x27;s lower left corner, the tallest first, `gap` (default 5 mm)
+apart and from the edges. Parts that do not fit on the sheet are warned
+about as before. One undo step, &quot;Nest the parts of CutSheet1&quot;.
+
+</pre></details></body></html>

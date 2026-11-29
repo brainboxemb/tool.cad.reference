@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad copy_occurrence</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="copy_occurrence.json">Native JSON</a></nav><h1>copy_occurrence</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Components and occurrences &gt; Component commands and queries</p><h2>Native command JSON Schema</h2><p><a href="../schemas/copy_occurrence.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Another occurrence of the same component (a linked copy). Result: occurrence, name. Its reference: model_reference {\&quot;command\&quot;: \&quot;copy_occurrence\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;copy_occurrence&quot;,
+      &quot;occurrence&quot;: &quot;O1&quot;,
+      &quot;transform&quot;: {
+        &quot;translation&quot;: [
+          40,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;copy_occurrence&quot;
+    },
+    &quot;occurrence&quot;: {
+      &quot;description&quot;: &quot;The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;transform&quot;: {
+      &quot;description&quot;: &quot;Where the copy is placed; default where the original is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {\&quot;translation\&quot;: [x, y, z] (mm, default 0), \&quot;rotation\&quot;: {\&quot;axis\&quot;: [x, y, z], \&quot;angle\&quot;: radians, right-handed}} (the rotation about an axis through the origin, applied first)&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;maxItems&quot;: 4,
+            &quot;minItems&quot;: 4,
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;maxItems&quot;: 4,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;rotation&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;angle&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;axis&quot;: {
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;number&quot;
+                  },
+                  &quot;maxItems&quot;: 3,
+                  &quot;minItems&quot;: 3,
+                  &quot;type&quot;: &quot;array&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;axis&quot;,
+                &quot;angle&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;translation&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;occurrence&quot;
+  ],
+  &quot;title&quot;: &quot;copy_occurrence&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Components and occurrences &gt; Component commands and queries
+
+| Command | Fields | Result |
+|---|---|---|
+| `copy_occurrence` | `occurrence`, `transform` (optional) | `occurrence`, `name` |
+
+## Components and occurrences
+
+- **Copies.** `copy_occurrence` places the same component again (one
+  definition). `paste_new` makes a new component, a copy of the
+  definition with its history: its features (new ids and default names;
+  references among them follow), their own parameters (copied with their
+  expressions; other parameters are shared), the components placed in it
+  and, for a component a new-component operation made, that feature. A
+  component made from bodies, or linked, is copied as its bodies (a base
+  feature), retaining body material, visibility and appearance assignments;
+  face overrides follow the snapshot&#x27;s new face names. Both go into the
+  active component, which must not be in the copied one.
+
+### Joints &gt; Flexible subassemblies
+
+- **Copies keep them** (mitcad#1805). A copy and paste of a flexible
+  occurrence (`copy_occurrence`) is flexible with the same values. A copy
+  of its component with new feature uids (Paste New, an unlinked insert,
+  Save Component as Design) keeps the flexible occurrences placed in it
+  and the one pasted flexible, their values renamed to the copied
+  joints; the values of joints the copy leaves out (after the timeline
+  marker) are left out.
+</pre></details></body></html>

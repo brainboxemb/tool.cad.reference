@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad set_occurrence_transform</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="set_occurrence_transform.json">Native JSON</a></nav><h1>set_occurrence_transform</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Components and occurrences &gt; Component commands and queries</p><h2>Native command JSON Schema</h2><p><a href="../schemas/set_occurrence_transform.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Places an occurrence. Result: feature (the position captured on the timeline, or null). Its reference: model_reference {\&quot;command\&quot;: \&quot;set_occurrence_transform\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;set_occurrence_transform&quot;,
+      &quot;occurrence&quot;: &quot;O1&quot;,
+      &quot;transform&quot;: {
+        &quot;rotation&quot;: {
+          &quot;angle&quot;: 1.5,
+          &quot;axis&quot;: [
+            0,
+            0,
+            1
+          ]
+        },
+        &quot;translation&quot;: [
+          0,
+          0,
+          20
+        ]
+      }
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;capture&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Capture the position as a feature on the timeline&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;set_occurrence_transform&quot;
+    },
+    &quot;occurrence&quot;: {
+      &quot;description&quot;: &quot;The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;transform&quot;: {
+      &quot;description&quot;: &quot;Its placement: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {\&quot;translation\&quot;: [x, y, z] (mm, default 0), \&quot;rotation\&quot;: {\&quot;axis\&quot;: [x, y, z], \&quot;angle\&quot;: radians, right-handed}} (the rotation about an axis through the origin, applied first)&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;maxItems&quot;: 4,
+            &quot;minItems&quot;: 4,
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;maxItems&quot;: 4,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;rotation&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;angle&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;axis&quot;: {
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;number&quot;
+                  },
+                  &quot;maxItems&quot;: 3,
+                  &quot;minItems&quot;: 3,
+                  &quot;type&quot;: &quot;array&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;axis&quot;,
+                &quot;angle&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;translation&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;occurrence&quot;,
+    &quot;transform&quot;
+  ],
+  &quot;title&quot;: &quot;set_occurrence_transform&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Components and occurrences &gt; Component commands and queries
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_occurrence_transform` | `occurrence`, `transform`, `capture` (default false) | `feature`: the capture, or null |
+
+## Components and occurrences
+
+- **Placements.** An occurrence&#x27;s transform is rigid (rows of a rotation
+  and a translation, `[[r00, r01, r02, tx], …]`, in its parent&#x27;s
+  coordinates). Timeline features place occurrences of their own
+  component: `move_occurrence` moves them, `capture_position` puts them
+  at captured placements. `set_occurrence_transform` sets an occurrence&#x27;s
+  own placement while no feature before the marker places it, or with
+  `&quot;capture&quot;: true` adds a `capture_position` feature. A grounded
+  occurrence does not move: the command is refused and a feature that
+  would move it fails (`Plate:2 is grounded`), except a `move_occurrence`
+  that lists it itself (mitcad#1196: the app&#x27;s Move/Copy of a grounded
+  BUILD part): it moves there and stays grounded at the new place, fixed
+  for the joints after it. The occurrences jointed to it before the move
+  stay where those joints put them, as with any `move_occurrence`; a
+  grounded member a rigid group would take along still fails the move.
+
+### Joints &gt; Placements kept rigid
+
+(mitcad#1664.) An occurrence&#x27;s own placement is always a rotation and a
+translation, also after many drags:
+
+- Every other command that stores occurrence placements does the same
+  for the placements it changes, keeping one off by at most 1e-9 as it
+  is (`Arm:1 would be placed by a transform that is not a rotation and a
+  translation` refuses it). Commands that
+  take a transform (`set_occurrence_transform` and the rest) still refuse
+  one that is not a rotation and a translation within 1e-6.
+
+### Import and export &gt; Design files of other formats as components
+
+An `.ipt` part, an `.iam` assembly, an `.f3d`/`.f3z` design or a FreeCAD
+document is imported with its history by the application&#x27;s import
+process into a design of its own (`import_ipt`, `import_f3d`,
+`import_fcstd`, ...). Brought into the open design instead of opening as
+a new one (the app&#x27;s **Where to Import**, `app/COMMANDS.md`), that design
+becomes a component through the commands that already exist, no command
+of its own:
+
+- Several files at once: each after the first moved along X with
+  `set_occurrence_transform` so that its placed bodies&#x27; boxes (the
+  `instances` query&#x27;s `bbox`) start 10 mm past the ones before.
+
+## A whole design linked with its components
+
+`insert_component` linked (the default) of a whole design that has
+components (no `parts`, no `parameters`, not a library part) keeps the
+design&#x27;s structure, read only, so that its occurrence can be made
+Flexible ([Flexible subassemblies](#flexible-subassemblies-mitcad1793))
+and moves as a flexible copy does:
+
+- **Read only.** Every one of these components is refused as the linked
+  component is (&quot;Key is part of Slider, which is linked from
+  slider.mitcad; it changes only with that file&quot;): activating it, adding
+  or editing its features, `drive_joint` of their joints,
+  `set_occurrence_transform`, `set_occurrence_grounded`, deleting an
+  occurrence in it, and making an occurrence in it flexible. A drag moves
+  a part of it only inside a flexible occurrence of the linked component,
+  for that occurrence alone; otherwise it is refused. Shown and
+  see-through stay this design&#x27;s own.
+</pre></details></body></html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad form.symmetry</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="form.symmetry.json">Native JSON</a></nav><h1>form.symmetry</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Form: subdivision surfaces from a control cage: `form` and `form.*`</p><h2>Native command JSON Schema</h2><p><a href="../schemas/form.symmetry.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Makes the cage symmetric about a plane, or takes the symmetry away; refused when a face crosses the plane. Its reference: model_reference {\&quot;command\&quot;: \&quot;form.symmetry\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;form.symmetry&quot;,
+      &quot;form&quot;: &quot;F1&quot;,
+      &quot;plane&quot;: &quot;x&quot;
+    },
+    {
+      &quot;cmd&quot;: &quot;form.symmetry&quot;,
+      &quot;form&quot;: &quot;F1&quot;,
+      &quot;plane&quot;: null
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;center&quot;: {
+      &quot;description&quot;: &quot;Where an axis name puts the plane; left out: the middle of the cage&#x27;s box&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 3,
+      &quot;minItems&quot;: 3,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;form.symmetry&quot;
+    },
+    &quot;form&quot;: {
+      &quot;description&quot;: &quot;The Form (its uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;plane&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;description&quot;: &quot;The plane: \&quot;x\&quot;, \&quot;y\&quot; or \&quot;z\&quot; (the plane square to that axis through center), or {\&quot;origin\&quot;: [x, y, z], \&quot;normal\&quot;: [x, y, z]} (the half on the side the normal points to is kept)&quot;,
+          &quot;oneOf&quot;: [
+            {
+              &quot;enum&quot;: [
+                &quot;x&quot;,
+                &quot;y&quot;,
+                &quot;z&quot;
+              ],
+              &quot;type&quot;: &quot;string&quot;
+            },
+            {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;normal&quot;: {
+                  &quot;description&quot;: &quot;Its normal&quot;,
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;number&quot;
+                  },
+                  &quot;maxItems&quot;: 3,
+                  &quot;minItems&quot;: 3,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;origin&quot;: {
+                  &quot;description&quot;: &quot;A point of the plane&quot;,
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;number&quot;
+                  },
+                  &quot;maxItems&quot;: 3,
+                  &quot;minItems&quot;: 3,
+                  &quot;type&quot;: &quot;array&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;origin&quot;,
+                &quot;normal&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          ]
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The plane; null (or left out): none, the mirrored half becomes the cage&#x27;s own&quot;
+    },
+    &quot;preview&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor&#x27;s drag&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;form&quot;
+  ],
+  &quot;title&quot;: &quot;form.symmetry&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Form: subdivision surfaces from a control cage: `form` and `form.*`
+
+| Command | Fields | Result |
+|---|---|---|
+| `form.symmetry` | `form`, `plane` (null: none, the mirrored half becomes the cage&#x27;s own; `&quot;x&quot;`, `&quot;y&quot;`, `&quot;z&quot;` through `center`, default the middle of the cage&#x27;s box; or `{&quot;origin&quot;, &quot;normal&quot;}`: the half on the side the normal points to is kept, the other becomes its mirror image), `center`, `preview` | refused when a face crosses the plane (`a face of the cage crosses the symmetry plane: insert an edge loop on the plane first`) |</pre></details></body></html>

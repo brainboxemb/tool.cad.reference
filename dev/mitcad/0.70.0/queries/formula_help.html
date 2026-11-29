@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad formula_help</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="formula_help.json">Native JSON</a></nav><h1>formula_help</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Formula assistance</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Formula assistance
+
+`formula_help` is a read-only query for expression fields and larger editors:
+
+```json
+{&quot;query&quot;:&quot;formula_help&quot;,&quot;expression&quot;:&quot;FLOOR(length / pitch)&quot;,&quot;cursor&quot;:6,&quot;selection_end&quot;:20,&quot;kind&quot;:&quot;unitless&quot;}
+```
+
+`cursor` and optional `selection_end` are UTF-8 byte positions. `kind` accepts
+`length` (default), `angle`, `unitless` and `text` (mitcad#664: `result` is then
+`{&quot;text&quot;: …}` and no selection is inspected); optional `parameter` evaluates in
+that existing parameter&#x27;s unit. The response always contains `functions`, the
+supported function catalog with argument labels, descriptions and examples.
+An unfinished call can return `signature` with its current zero-based argument.
+A complete formula returns `result`; `selection` describes the smallest AST
+node containing the cursor or selection, its byte range and evaluated text.
+It retains lexical `LET` bindings and reports actual dimensions rather than
+promoting a selected ratio to the field&#x27;s length unit. Errors include a message
+and source range. The query never changes the formula, parameters or limits.
+
+For the formula editor&#x27;s colors and completion (mitcad#2179) the response
+also has `units`, the unit names a value may take (`mm`, `deg`, `in`, …), and
+`tokens`, the formula&#x27;s pieces in order, `{kind, start, end}` with UTF-8 byte
+ranges (white space is in none), from the parser&#x27;s own tokenizer
+(`expr::assistance::tokens`): `number`, `unit`, `name` (a parameter of the
+design), `unknown` (a name no parameter has, or a table the design has none
+of), `local` (a name a `LET` binds), `table` and `column` (`Screws.dk`),
+`function`, `keyword` (`LET`, `PI`, `E`), `operator` (also the `.` of a
+column), `bracket`, `separator` (`;`, `,`), `text` (quoted, also one not
+closed yet) and `error` (a character the tokenizer refuses, a name after a
+value that is no unit, an unknown function). An unfinished or wrong formula
+keeps its pieces: after a refused character the rest is cut again. With
+`&quot;tokens_only&quot;: true` the response is only `{&quot;tokens&quot;: […]}` (nothing is
+evaluated), for coloring the text on each key.
+
+The editor&#x27;s templates are ordinary expression text. Limits continue to use
+`set_parameter` with `min`, `max`, `step` and `strict`; setting a formula and its
+limits together remains one undoable parameter command.
+
+
+## Tables
+
+The other queries:
+
+- `formula_help`: `tables`, each table&#x27;s `name` and `columns` (`name`,
+  `unit`), for completion.
+
+## Refused expressions in words
+
+- **While it is typed.** `formula_help`&#x27;s `error` has `message` in the
+  same words (`table_lenght is not a parameter. Did you mean
+  table_length?`), `detail` with the offset and `start` and `end`, the
+  UTF-8 byte range a field marks; a `selection`&#x27;s `error` is in words with
+  its `detail` beside it. Its optional `unit` (`&quot;mm&quot;`, `&quot;deg&quot;`, `&quot;mm^2&quot;`,
+  `&quot;&quot;` for a number, `&quot;Text&quot;`) checks the value in that unit, in place of
+  `kind`&#x27;s: Add User Parameter checks a new parameter&#x27;s expression with it
+  before OK. The `evaluate` query&#x27;s refusal of an expression (a value
+  field&#x27;s check) is in the same form as a command&#x27;s.
+</pre></details></body></html>

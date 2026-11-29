@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad play_study</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="play_study.json">Native JSON</a></nav><h1>play_study</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Motion studies and contact sets</p><h2>Native command JSON Schema</h2><p><a href="../schemas/play_study.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Moves the joints to a study&#x27;s values at a step. Result: the joints&#x27; values, study, step; contact when a contact set stopped it. Its reference: model_reference {\&quot;command\&quot;: \&quot;play_study\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;play_study&quot;,
+      &quot;step&quot;: 25,
+      &quot;study&quot;: &quot;Swing&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;play_study&quot;
+    },
+    &quot;step&quot;: {
+      &quot;description&quot;: &quot;The step&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;study&quot;: {
+      &quot;description&quot;: &quot;The motion study by its name&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;study&quot;,
+    &quot;step&quot;
+  ],
+  &quot;title&quot;: &quot;play_study&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Motion studies and contact sets
+
+| Command | Fields | Result |
+|---|---|---|
+| `play_study` | `study`, `step` | `values` (per joint uid, per motion), `fraction`, `contact`; the keyed joints driven from where they are straight to their values at the step, stopping at the first contact, and kept: one undo step `Play Study1` |
+
+### Import and export &gt; Animated USDZ
+
+- **From a motion study** (`study`, [Motion studies and contact sets](#motion-studies-and-contact-sets)):
+  frames from step `from` (default 0) to `to` (default the study&#x27;s
+  `steps`), `frames` of them evenly apart (default one per step, both ends
+  included). At each frame the study&#x27;s keyed joints are driven to their
+  values there and solved as `play_study` solves them; contact sets do not
+  stop it. The occurrences written whose placement differs from the
+  design&#x27;s at some frame are sampled; a study that moves none of them, or
+  whose keyed joint fails at a step, is refused.
+
+## Motion studies and contact sets
+
+- **Motions that stop at contact:** `drive_joint`, `drag_occurrence` and
+  the `joint_drag` query, `play_study`, and the previews below. A motion
+  is sampled from where it starts (Drive Joint and a study&#x27;s straight
+  path: every 5° of a turn and 1 mm of a slide, at most 64 samples; a
+  drag: every 2 mm of the grabbed point, at most 16; a study&#x27;s playback:
+  every step), each sample the document&#x27;s state with the joints driven
+  there and recomputed (the joints solved as Drive Joint solves them, so
+  constraints and other joints follow), and at the first sample with a
+  contact the step before it is bisected 14 times: the motion stops at the
+  last state without one. Values are held within the joints&#x27; limits.
+  Without contact sets nothing is sampled.
+</pre></details></body></html>

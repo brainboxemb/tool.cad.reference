@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch3d.add_arc</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch3d.add_arc.json">Native JSON</a></nav><h1>sketch3d.add_arc</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>3D sketches: `spatial_sketch` and `sketch3d`</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch3d.add_arc.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;An arc, counter-clockwise about its normal. Result: made, center, start, end. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch3d.add_arc\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch3d.add_arc&quot;,
+      &quot;end&quot;: [
+        10,
+        0,
+        0
+      ],
+      &quot;mode&quot;: &quot;three_point&quot;,
+      &quot;sketch&quot;: &quot;F1&quot;,
+      &quot;start&quot;: [
+        0,
+        0,
+        0
+      ],
+      &quot;through&quot;: [
+        5,
+        5,
+        0
+      ]
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;arc_length&quot;: {
+      &quot;description&quot;: &quot;A driving arc length: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;center&quot;: {
+      &quot;description&quot;: &quot;center: its centre: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y, z] in the sketch&#x27;s frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;number&quot;,
+              &quot;string&quot;
+            ]
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ]
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch3d.add_arc&quot;
+    },
+    &quot;construction&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;A construction arc&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;end&quot;: {
+      &quot;description&quot;: &quot;Its end: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y, z] in the sketch&#x27;s frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;number&quot;,
+              &quot;string&quot;
+            ]
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ]
+    },
+    &quot;end_source&quot;: {
+      &quot;description&quot;: &quot;Attaches the end: \&quot;origin\&quot;, or an object that names its kind by its keys ({\&quot;body\&quot;, \&quot;vertex\&quot;}, {\&quot;body\&quot;, \&quot;edge\&quot;, \&quot;at\&quot;}, {\&quot;body\&quot;, \&quot;face\&quot;}, {\&quot;sketch\&quot;, \&quot;point\&quot;}, {\&quot;sketch\&quot;, \&quot;curve\&quot;, \&quot;at\&quot;}, {\&quot;feature\&quot;}), with \&quot;occurrence\&quot; (and \&quot;context\&quot;) for another component&#x27;s geometry&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;object&quot;
+      ]
+    },
+    &quot;from&quot;: {
+      &quot;description&quot;: &quot;tangent: the curve whose end start is (c&lt;n&gt;)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;mode&quot;: {
+      &quot;description&quot;: &quot;three_point (through), center (center, normal or normal_axis) or tangent (from)&quot;,
+      &quot;enum&quot;: [
+        &quot;three_point&quot;,
+        &quot;center&quot;,
+        &quot;tangent&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;normal&quot;: {
+      &quot;description&quot;: &quot;center: its normal: [x, y, z] in the sketch&#x27;s frame (numbers only)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 3,
+      &quot;minItems&quot;: 3,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;normal_axis&quot;: {
+      &quot;description&quot;: &quot;Keep Plane: the normal along this frame axis&quot;,
+      &quot;enum&quot;: [
+        &quot;x&quot;,
+        &quot;y&quot;,
+        &quot;z&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;normal_sense&quot;: {
+      &quot;default&quot;: &quot;positive&quot;,
+      &quot;description&quot;: &quot;The normal&#x27;s sense&quot;,
+      &quot;enum&quot;: [
+        &quot;positive&quot;,
+        &quot;negative&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;radius&quot;: {
+      &quot;description&quot;: &quot;A driving radius: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The 3D sketch (its uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;start&quot;: {
+      &quot;description&quot;: &quot;Its start: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y, z] in the sketch&#x27;s frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;number&quot;,
+              &quot;string&quot;
+            ]
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ]
+    },
+    &quot;start_source&quot;: {
+      &quot;description&quot;: &quot;Attaches the start: \&quot;origin\&quot;, or an object that names its kind by its keys ({\&quot;body\&quot;, \&quot;vertex\&quot;}, {\&quot;body\&quot;, \&quot;edge\&quot;, \&quot;at\&quot;}, {\&quot;body\&quot;, \&quot;face\&quot;}, {\&quot;sketch\&quot;, \&quot;point\&quot;}, {\&quot;sketch\&quot;, \&quot;curve\&quot;, \&quot;at\&quot;}, {\&quot;feature\&quot;}), with \&quot;occurrence\&quot; (and \&quot;context\&quot;) for another component&#x27;s geometry&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;object&quot;
+      ]
+    },
+    &quot;through&quot;: {
+      &quot;description&quot;: &quot;three_point: a place it passes (no point is made there): [x, y, z] in the sketch&#x27;s frame (numbers only)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 3,
+      &quot;minItems&quot;: 3,
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;mode&quot;,
+    &quot;start&quot;,
+    &quot;end&quot;
+  ],
+  &quot;title&quot;: &quot;sketch3d.add_arc&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>3D sketches: `spatial_sketch` and `sketch3d`
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.add_arc` | `mode`: `three_point` (`through` [x, y, z]: a position the arc passes, not stored), `center` (`center` point input, `normal` [x, y, z], or `normal_axis` alone for an axis&#x27;s direction; a new end is placed on the arc&#x27;s circle) or `tangent` (`from`: the line, arc or spline whose end `start` is; the arc continues it tangentially, in the plane of that tangent and `end`, with a `tangent` relation); `start`, `end` (point inputs), `construction`, `normal_axis` and `normal_sense` (`Keep Plane`: the normal along a frame axis), `radius`, `arc_length` (driving), `start_source`, `end_source` | `made` the arc, `center`, `start`, `end`; it runs counter-clockwise about its normal from start to end |
+
+### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Linked references of 3D sketches
+
+`sketch3d.add_point`&#x27;s `source`, `sketch3d.add_line`&#x27;s and
+`sketch3d.add_arc`&#x27;s `start_source` and `end_source`, and an `attach`
+relation of `sketch3d.add_constraint` take every source: a curve source
+puts the point on the curve. `sketch3d.detach` removes a point&#x27;s
+attachment or its relations with reference curves, and a record nothing
+uses any more goes with its last user (also when its last relation is
+removed or its last point deleted). The `sketch3d` query lists the records
+in `references`: [{`id` (`k3` or `c7`), `kind` (`point`, `curve`, or
+`face` for an On Face relation, mitcad#1549),
+`source`, `body`, `occurrence` (the link&#x27;s source path), `mode` (`include`
+or `project`), `users` (the attached point, or the relations with the
+reference curve), `status` (`ok`, `failed` with its `message`, or `unknown`
+when the last evaluation stopped before it)}].
+
+### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Points on faces of 3D sketches
+
+`sketch3d.add_point`&#x27;s `source`, `sketch3d.add_line`&#x27;s and
+`sketch3d.add_arc`&#x27;s `start_source` and `end_source`, and an `on_face`
+relation of `sketch3d.add_constraint` (`{&quot;type&quot;: &quot;on_face&quot;, &quot;point&quot;:
+&quot;p3&quot;, &quot;source&quot;: {...}}`) put a point on a face. `sketch3d.detach` removes
+a point&#x27;s On Face relations with its other links. The `sketch3d` query
+lists each On Face relation in `constraints` and in `references` with
+`kind` `face`, its `body`, `occurrence`, `users` (the point) and `status`.
+
+## Point coordinates as expressions in 3D sketches
+
+A 3D sketch&#x27;s drawing commands take coordinates written as expressions as
+the planar ones do ([Point coordinates as
+expressions](#point-coordinates-as-expressions-mitcad1897)): a new point&#x27;s
+`[x, y, z]` coordinate is a number (millimetres in the sketch&#x27;s frame) or a
+text, an expression of the document&#x27;s parameters read as a dimension&#x27;s
+value is (`[&quot;w&quot;, 0, &quot;h / 2&quot;]`). The fields: `sketch3d.add_point`&#x27;s `at`,
+and the point inputs of `sketch3d.add_line`, `sketch3d.add_arc` (`start`,
+`end`, a centre arc&#x27;s `center`), `sketch3d.add_circle`,
+`sketch3d.add_spline`, `sketch3d.add_ellipse`, `sketch3d.add_rectangle`
+and `sketch3d.add_polygon`.
+</pre></details></body></html>

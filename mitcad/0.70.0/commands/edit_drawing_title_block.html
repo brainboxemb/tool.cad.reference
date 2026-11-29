@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad edit_drawing_title_block</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="edit_drawing_title_block.json">Native JSON</a></nav><h1>edit_drawing_title_block</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Drawing templates of one&#x27;s own: sizes, images and the title block</p><h2>Native command JSON Schema</h2><p><a href="../schemas/edit_drawing_title_block.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Sets a sheet&#x27;s title block as the title block editor leaves it: its size, lines, fields and images, kept in the sheet&#x27;s copy of its template. Its reference: model_reference {\&quot;command\&quot;: \&quot;edit_drawing_title_block\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;edit_drawing_title_block&quot;,
+      &quot;drawing&quot;: &quot;D1&quot;,
+      &quot;title_block&quot;: {
+        &quot;height&quot;: 40,
+        &quot;lines&quot;: [
+          [
+            0,
+            20,
+            180,
+            20
+          ],
+          [
+            90,
+            0,
+            90,
+            20
+          ]
+        ],
+        &quot;width&quot;: 180
+      }
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;edit_drawing_title_block&quot;
+    },
+    &quot;drawing&quot;: {
+      &quot;description&quot;: &quot;The drawing: its id (D1) or name&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;sheet&quot;: {
+      &quot;description&quot;: &quot;The sheet, from 0 (default 0)&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;title_block&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The title block in the frame&#x27;s lower right corner, mm from its lower left corner (model_reference {\&quot;section\&quot;: \&quot;Drawing templates of one&#x27;s own: sizes, images and the title block (mitcad#1625)\&quot;})&quot;,
+      &quot;properties&quot;: {
+        &quot;fields&quot;: {
+          &quot;description&quot;: &quot;Its fields: a label and the value shown&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;height&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;images&quot;: {
+          &quot;description&quot;: &quot;Images such as a logo&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;lines&quot;: {
+          &quot;description&quot;: &quot;Thin lines [x0, y0, x1, y1]&quot;,
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;maxItems&quot;: 4,
+            &quot;minItems&quot;: 4,
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;projection_symbol&quot;: {
+          &quot;description&quot;: &quot;Where the projection symbol starts&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;width&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;width&quot;,
+        &quot;height&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;drawing&quot;,
+    &quot;title_block&quot;
+  ],
+  &quot;title&quot;: &quot;edit_drawing_title_block&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Drawing templates of one&#x27;s own: sizes, images and the title block
+
+| Command | Fields | Result |
+|---|---|---|
+| `edit_drawing_title_block` | `drawing`, `sheet` (0), `title_block`: the whole block as a template has it (`width`, `height`, `lines`, `fields`, `images`, `projection_symbol`) | `drawing`, `sheet`; undo step `Edit title block of Sheet1 of Drawing1`; nothing changed is no undo step |
+
+## Drawing templates of one&#x27;s own: sizes, images and the title block
+
+```json
+{&quot;cmd&quot;: &quot;add_drawing&quot;, &quot;size&quot;: {&quot;width&quot;: 500, &quot;height&quot;: 300}, &quot;template&quot;: &quot;iso&quot;}
+{&quot;cmd&quot;: &quot;edit_drawing_title_block&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;title_block&quot;: {&quot;width&quot;: 180, &quot;height&quot;: 36,
+  &quot;lines&quot;: [[0, 18, 180, 18], [0, 30, 50, 30]],
+  &quot;fields&quot;: [{&quot;label&quot;: &quot;STOCK&quot;, &quot;text&quot;: &quot;{material}&quot;, &quot;at&quot;: [0, 30], &quot;size&quot;: [50, 6], &quot;height&quot;: 2.5}],
+  &quot;images&quot;: [{&quot;at&quot;: [2, 2], &quot;size&quot;: [30, 12], &quot;data&quot;: &quot;iVBORw0KGgo…&quot;}]}}
+```
+
+Classes: `edit_drawing_title_block` is the model&#x27;s. Tests:
+`core/model-tests/drawing/src/title_block_tests.rs` (a custom size kept,
+saved and exported at that size, and refused out of range; a template of
+a custom size with a logo round-tripping through the design file and a
+library and exported to PDF, SVG and DXF; an SVG logo fitted and its
+paths in the PDF, the DXF and the DWG without a warning, mitcad#1627; a
+block edited, undone and refused; the simple block edited into a
+template), the tests in `core/model-drawing/src/template.rs` (sizes&#x27;
+JSON, images&#x27; kinds, proportions and boxes),
+`core/model-drawing/src/pdf_image.rs` (PNG decoding, filters, Adam7,
+JPEG) and `core/model-drawing/src/svg_image.rs` (paths, paints,
+transforms, clips, the box, flattening);
+`tools/ui-drawing-title-block-test.sh`.
+</pre></details></body></html>

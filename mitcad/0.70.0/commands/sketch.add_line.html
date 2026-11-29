@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.add_line</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.add_line.json">Native JSON</a></nav><h1>sketch.add_line</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.add_line.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;A line. Result: made (the line), inputs (the point at each point input). Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.add_line\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch.add_line&quot;,
+      &quot;end&quot;: [
+        &quot;w&quot;,
+        0
+      ],
+      &quot;sketch&quot;: &quot;F1&quot;,
+      &quot;start&quot;: [
+        0,
+        0
+      ]
+    },
+    {
+      &quot;cmd&quot;: &quot;sketch.add_line&quot;,
+      &quot;construction&quot;: true,
+      &quot;end&quot;: [
+        10,
+        20
+      ],
+      &quot;sketch&quot;: &quot;F1&quot;,
+      &quot;start&quot;: &quot;p3&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;center&quot;: {
+      &quot;description&quot;: &quot;Its middle (midpoint): an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;number&quot;,
+              &quot;string&quot;
+            ]
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ]
+    },
+    &quot;centerline&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;A centre line&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.add_line&quot;
+    },
+    &quot;construction&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;A construction line&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;end&quot;: {
+      &quot;description&quot;: &quot;Its end: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;number&quot;,
+              &quot;string&quot;
+            ]
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ]
+    },
+    &quot;mode&quot;: {
+      &quot;description&quot;: &quot;two_point (the default: start, end) or midpoint (center, end: through center to end and as far on the other side)&quot;,
+      &quot;enum&quot;: [
+        &quot;two_point&quot;,
+        &quot;midpoint&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;start&quot;: {
+      &quot;description&quot;: &quot;Its start (two_point): an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;number&quot;,
+              &quot;string&quot;
+            ]
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;end&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.add_line&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Sketch commands
+
+| Command | Fields | Notes |
+|---|---|---|
+| `sketch.add_line` | `start`, `end` (point inputs), `construction`, `centerline`; `mode` (optional): `two_point` (the default: `start`, `end`) or `midpoint` (`center`, `end`: the line runs through `center` to `end` and as far on the other side; mitcad#1393) | `midpoint` makes a point at `center` (or takes the existing point given) and holds it at the line&#x27;s middle with a `midpoint` constraint; `made`: the line |
+
+## Midpoint lines and normal arcs
+
+**Midpoint line.** `sketch.add_line` with `&quot;mode&quot;: &quot;midpoint&quot;` takes the
+line&#x27;s middle `center` and one end `end` (point inputs); the other end is
+as far on the other side of `center`. The middle is a sketch point (a new
+one, or the existing point given as `center`) held at the line&#x27;s middle
+by a `midpoint` constraint, so the line stays symmetric about it when an
+end is dragged or dimensioned:
+
+```json
+{&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;mode&quot;: &quot;midpoint&quot;, &quot;center&quot;: [0, 0], &quot;end&quot;: [10, 5]}
+```
+
+**Normal arc.** `sketch.arc` with `&quot;mode&quot;: &quot;normal&quot;` leaves the end point
+`from` of a line or a circular arc square to it (where `tangent` leaves
+along it), toward the side of the curve that `end` is on. Its centre lies
+on the line (a `coincident` of the centre point on the line, the
+infinite line), or, from an arc, on that arc&#x27;s tangent at `from` (a
+construction line from the arc&#x27;s centre to `from`, and a `tangent` of the
+new arc to it). The end may not lie straight across from `from` (the arc
+would be a line); from a spline or an ellipse the mode is refused.
+
+## References between the entries of a command array
+
+A plate w × h (60 × 40) with its bottom left corner at the origin, a top
+side that sags 10 mm inwards (a clockwise arc of radius 50), fully
+constrained, extruded by t, in one array; changing w or h afterwards
+moves the corners they drive ([Point coordinates as
+expressions](#point-coordinates-as-expressions-mitcad1897)):
+
+```json
+[{&quot;cmd&quot;: &quot;add_parameter&quot;, &quot;name&quot;: &quot;w&quot;, &quot;value&quot;: 60},
+ {&quot;cmd&quot;: &quot;add_parameter&quot;, &quot;name&quot;: &quot;h&quot;, &quot;value&quot;: 40},
+ {&quot;cmd&quot;: &quot;add_parameter&quot;, &quot;name&quot;: &quot;t&quot;, &quot;value&quot;: 5},
+ {&quot;cmd&quot;: &quot;sketch.create&quot;, &quot;as&quot;: &quot;sk&quot;},
+ {&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;l1&quot;,
+  &quot;start&quot;: [&quot;0&quot;, &quot;0&quot;], &quot;end&quot;: [&quot;w&quot;, 0]},
+ {&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;l2&quot;,
+  &quot;start&quot;: {&quot;ref&quot;: &quot;l1.end&quot;}, &quot;end&quot;: [&quot;w&quot;, &quot;h&quot;]},
+ {&quot;cmd&quot;: &quot;sketch.arc&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;a1&quot;, &quot;mode&quot;: &quot;three_point&quot;,
+  &quot;start&quot;: {&quot;ref&quot;: &quot;l2.end&quot;}, &quot;through&quot;: [30, 30], &quot;end&quot;: [0, &quot;h&quot;]},
+ {&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;l3&quot;,
+  &quot;start&quot;: {&quot;ref&quot;: &quot;a1.end&quot;}, &quot;end&quot;: {&quot;ref&quot;: &quot;l1.start&quot;}},
+ {&quot;cmd&quot;: &quot;sketch.add_constraint&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;},
+  &quot;constraint&quot;: {&quot;type&quot;: &quot;horizontal&quot;, &quot;line&quot;: {&quot;ref&quot;: &quot;l1.made.0&quot;}}},
+ {&quot;cmd&quot;: &quot;sketch.add_constraint&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;},
+  &quot;constraint&quot;: {&quot;type&quot;: &quot;vertical&quot;, &quot;line&quot;: {&quot;ref&quot;: &quot;l3.made.0&quot;}}},
+ {&quot;cmd&quot;: &quot;sketch.add_dimension&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;},
+  &quot;dimension&quot;: {&quot;type&quot;: &quot;radius&quot;, &quot;curve&quot;: {&quot;ref&quot;: &quot;a1.made.0&quot;}}},
+ {&quot;cmd&quot;: &quot;add_feature&quot;, &quot;as&quot;: &quot;body&quot;,
+  &quot;def&quot;: {&quot;type&quot;: &quot;extrude&quot;, &quot;profiles&quot;: [{&quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;point&quot;: [30, 10]}],
+          &quot;extent&quot;: {&quot;type&quot;: &quot;distance&quot;, &quot;distance&quot;: &quot;t&quot;}, &quot;operation&quot;: &quot;new_body&quot;}}]
+```
+
+The arc&#x27;s `end` is written before `l3` exists, so `l3` starts at
+`{&quot;ref&quot;: &quot;a1.end&quot;}`, the point at (0, h), although the arc is stored from
+there to (w, h); `l3` closes the outline on `{&quot;ref&quot;: &quot;l1.start&quot;}`. The
+dimension&#x27;s result has `&quot;status&quot;: {&quot;dof&quot;: 0, …}`.
+
+## Point coordinates as expressions
+
+A coordinate of a new point of a drawing command is a number or a text:
+`sketch.add_point`&#x27;s `at`, and the point inputs of `sketch.add_line`,
+`sketch.rectangle`, `sketch.circle`, `sketch.arc`, `sketch.polygon`,
+`sketch.slot`, `sketch.ellipse` and `sketch.spline`.
+
+```json
+{&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;start&quot;: [0, 0], &quot;end&quot;: [&quot;w&quot;, 5]}
+```
+
+in an empty sketch gives `&quot;made&quot;: [&quot;c1&quot;]`, `&quot;inputs&quot;: {&quot;start&quot;: &quot;p2&quot;,
+&quot;end&quot;: &quot;p3&quot;}` and `&quot;coordinates&quot;: [{&quot;point&quot;: &quot;p3&quot;, &quot;axis&quot;: &quot;x&quot;,
+&quot;dimension&quot;: &quot;k1&quot;, &quot;expression&quot;: &quot;w&quot;, &quot;parameter&quot;: &quot;w&quot;}]` (the origin
+point made for the dimension is `p4`); after `set_parameter w` 80 the end
+is at (80, 5).
+</pre></details></body></html>

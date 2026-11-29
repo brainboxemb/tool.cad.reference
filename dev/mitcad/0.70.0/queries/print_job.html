@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad print_job</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="print_job.json">Native JSON</a></nav><h1>print_job</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Print jobs: geometry only or a print project</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Print jobs: geometry only or a print project
+
+| query | fields | answer |
+|---|---|---|
+| `print_job` | `bodies` (uid or name, in the list&#x27;s order), `dialect` (the slicer), optional `materials` (the job&#x27;s choices so far per body: a material id or `null`; bodies not listed take the design&#x27;s material, their own or their component&#x27;s, else `null`; unless every body is listed, a mixed list is made sendable: the bodies without a material take the first body&#x27;s, so that the list shows what is sent), optional `choose` (`{&quot;body&quot;, &quot;material&quot;}`: a choice in the list; without `body` it is Set to all) | `delivery`, `status`, `bodies`, `common`, `printer`, `process`, `notes`, `left_out`, `capabilities`, and `refused` for a refused choice (below) |
+
+## Print jobs: geometry only or a print project
+
+The **`print_job`** query answers what a job sends, before Send:
+
+| query | fields | answer |
+|---|---|---|
+| `print_job` | `bodies` (uid or name, in the list&#x27;s order), `dialect` (the slicer), optional `materials` (the job&#x27;s choices so far per body: a material id or `null`; bodies not listed take the design&#x27;s material, their own or their component&#x27;s, else `null`; unless every body is listed, a mixed list is made sendable: the bodies without a material take the first body&#x27;s, so that the list shows what is sent), optional `choose` (`{&quot;body&quot;, &quot;material&quot;}`: a choice in the list; without `body` it is Set to all) | `delivery`, `status`, `bodies`, `common`, `printer`, `process`, `notes`, `left_out`, `capabilities`, and `refused` for a refused choice (below) |
+
+```json
+[{&quot;query&quot;: &quot;print_job&quot;, &quot;bodies&quot;: [&quot;Body1&quot;, &quot;Body2&quot;], &quot;dialect&quot;: &quot;bambu_studio&quot;},
+ {&quot;query&quot;: &quot;print_job&quot;, &quot;bodies&quot;: [&quot;Body1&quot;, &quot;Body2&quot;], &quot;dialect&quot;: &quot;bambu_studio&quot;,
+  &quot;choose&quot;: {&quot;body&quot;: &quot;Body1&quot;, &quot;material&quot;: &quot;pla&quot;}}]
+```
+
+The export then takes the list as `&quot;print_materials&quot;: {&quot;Body1&quot;: &quot;pla&quot;,
+&quot;Body2&quot;: &quot;pla&quot;}`.
+
+Tests: `core/model/src/print_files/delivery.rs` (the list&#x27;s rules, the
+status, Cura&#x27;s capabilities), `core/model-tests/print/src/print_send_tests.rs`
+(geometry only for every slicer, a job&#x27;s material making a project with
+the stand-in printer&#x27;s warning, the mixed job refused, the `print_job`
+query&#x27;s rules, Cura&#x27;s subset, a plate sent as geometry).
+</pre></details></body></html>

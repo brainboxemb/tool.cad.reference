@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad reset_render_settings</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="reset_render_settings.json">Native JSON</a></nav><h1>reset_render_settings</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Commands &gt; Render settings</p><h2>Native command JSON Schema</h2><p><a href="../schemas/reset_render_settings.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Gives the render settings their defaults. Result: changed. Its reference: model_reference {\&quot;command\&quot;: \&quot;reset_render_settings\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;reset_render_settings&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;reset_render_settings&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;
+  ],
+  &quot;title&quot;: &quot;reset_render_settings&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Commands &gt; Render settings
+
+| Command | Fields | Result |
+|---|---|---|
+| `reset_render_settings` | | `changed`; the defaults, undo step `Reset Render Settings` unless they are already |
+
+### Commands &gt; Render lights
+
+- At most 64 lights; ids are unique. Values out of range, unknown fields
+  or kinds and unknown ids are refused with the light&#x27;s place
+  (``lights.light1.power must be between 0 and 1000000, got -1``);
+  nothing changes then. `set_render_settings` has no `lights`;
+  `reset_render_settings` removes them with the other settings.
+
+### Commands &gt; Render shots
+
+- At most 256 shots; ids and names are unique. Values out of range,
+  unknown fields, a camera that looks nowhere and unknown ids are refused
+  with the shot&#x27;s place (``shots.shot1: up must not be along the line of
+  sight``); nothing changes then. `set_render_settings` has no `shots`,
+  and `reset_render_settings` keeps them: they are cameras, not settings.
+</pre></details></body></html>

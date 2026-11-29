@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch3d.fillet</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch3d.fillet.json">Native JSON</a></nav><h1>sketch3d.fillet</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>3D sketches: `spatial_sketch` and `sketch3d` &gt; Fillet of 3D sketches</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch3d.fillet.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Rounds corners between lines. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch3d.fillet\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch3d.fillet&quot;,
+      &quot;points&quot;: [
+        &quot;p2&quot;
+      ],
+      &quot;radius&quot;: 5,
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;a&quot;: {
+      &quot;description&quot;: &quot;A line of the corner (c&lt;n&gt;)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;b&quot;: {
+      &quot;description&quot;: &quot;The other line&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch3d.fillet&quot;
+    },
+    &quot;points&quot;: {
+      &quot;description&quot;: &quot;Corners: points where two ordinary lines end&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;radius&quot;: {
+      &quot;description&quot;: &quot;The radius: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The 3D sketch (its uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;radius&quot;
+  ],
+  &quot;title&quot;: &quot;sketch3d.fillet&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>3D sketches: `spatial_sketch` and `sketch3d` &gt; Fillet of 3D sketches
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.fillet` | `sketch`; `a`, `b` (two lines that share an end: their corner) and/or `points` (corners: points where exactly two ordinary lines end; construction lines are rounded by naming them); `radius` (value: a number, a parameter&#x27;s name or an expression) | one undo step `Fillet in 3DSketch1` for all the corners; `made` the arcs, `fillets` [{`corner`, `lines` [first, second], `arc`, `center`, `tangent_points` [on the first line, on the second], `corner_lines` (the two construction lines to the corner), `full_lines` (construction lines that took the lines&#x27; segment relations)}], `dimension` (the radius dimension), and the edit&#x27;s `entities`, `points`, `curves`, `constraints`, `dimensions`, `parameters` and `status` |
+
+### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Fillet of 3D sketches
+
+`sketch3d.fillet` rounds the corner between two lines of a 3D sketch that
+share an end with a tangent arc of a radius, the bend of a tube route:
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.fillet` | `sketch`; `a`, `b` (two lines that share an end: their corner) and/or `points` (corners: points where exactly two ordinary lines end; construction lines are rounded by naming them); `radius` (value: a number, a parameter&#x27;s name or an expression) | one undo step `Fillet in 3DSketch1` for all the corners; `made` the arcs, `fillets` [{`corner`, `lines` [first, second], `arc`, `center`, `tangent_points` [on the first line, on the second], `corner_lines` (the two construction lines to the corner), `full_lines` (construction lines that took the lines&#x27; segment relations)}], `dimension` (the radius dimension), and the edit&#x27;s `entities`, `points`, `curves`, `constraints`, `dimensions`, `parameters` and `status` |
+
+The application&#x27;s Fillet in a 3D sketch (app/COMMANDS.md &quot;3D sketch
+Fillet&quot;) sends one `sketch3d.fillet` with `points` or `a` and `b` per
+corner picked.
+</pre></details></body></html>

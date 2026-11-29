@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad edit_drawing_view</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="edit_drawing_view.json">Native JSON</a></nav><h1>edit_drawing_view</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Drawings in the design</p><h2>Native command JSON Schema</h2><p><a href="../schemas/edit_drawing_view.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation). Its reference: model_reference {\&quot;command\&quot;: \&quot;edit_drawing_view\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;edit_drawing_view&quot;,
+      &quot;drawing&quot;: &quot;D1&quot;,
+      &quot;scale&quot;: &quot;1:1&quot;,
+      &quot;style&quot;: {
+        &quot;hidden_lines&quot;: true
+      },
+      &quot;view&quot;: 2
+    },
+    {
+      &quot;cmd&quot;: &quot;edit_drawing_view&quot;,
+      &quot;drawing&quot;: &quot;D1&quot;,
+      &quot;move&quot;: [
+        10,
+        0
+      ],
+      &quot;view&quot;: 1
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;add_break&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;A break: two sheet points whose coordinates along direction bound the band taken out&quot;,
+      &quot;properties&quot;: {
+        &quot;direction&quot;: {
+          &quot;enum&quot;: [
+            &quot;horizontal&quot;,
+            &quot;vertical&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;from&quot;: {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;gap&quot;: {
+          &quot;description&quot;: &quot;Paper left between the sides, mm (6)&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;to&quot;: {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;direction&quot;,
+        &quot;from&quot;,
+        &quot;to&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;aligned&quot;: {
+      &quot;description&quot;: &quot;Kept in line with its parent&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;breaks&quot;: {
+      &quot;description&quot;: &quot;The breaks, all of them (an empty list removes them)&quot;,
+      &quot;items&quot;: {
+        &quot;additionalProperties&quot;: false,
+        &quot;description&quot;: &quot;A break: two sheet points whose coordinates along direction bound the band taken out&quot;,
+        &quot;properties&quot;: {
+          &quot;direction&quot;: {
+            &quot;enum&quot;: [
+              &quot;horizontal&quot;,
+              &quot;vertical&quot;
+            ],
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;from&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;maxItems&quot;: 2,
+            &quot;minItems&quot;: 2,
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;gap&quot;: {
+            &quot;description&quot;: &quot;Paper left between the sides, mm (6)&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;to&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;maxItems&quot;: 2,
+            &quot;minItems&quot;: 2,
+            &quot;type&quot;: &quot;array&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;direction&quot;,
+          &quot;from&quot;,
+          &quot;to&quot;
+        ],
+        &quot;type&quot;: &quot;object&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;center&quot;: {
+      &quot;description&quot;: &quot;A detail&#x27;s circle: its centre: [x, y] in sheet mm&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;center_marks&quot;: {
+      &quot;description&quot;: &quot;Centre marks and centre lines worked out from the model&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;edit_drawing_view&quot;
+    },
+    &quot;direction&quot;: {
+      &quot;description&quot;: &quot;A base view&#x27;s direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {\&quot;toward_eye\&quot;: [x, y, z], \&quot;x_axis\&quot;: [x, y, z]} or {\&quot;toward_eye\&quot;, \&quot;up\&quot;} (a camera&#x27;s); the front when left out&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;object&quot;
+      ]
+    },
+    &quot;drawing&quot;: {
+      &quot;description&quot;: &quot;The drawing: its id (D1) or name&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;flip&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;A section seen the other way&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;hatch&quot;: {
+      &quot;description&quot;: &quot;A section&#x27;s cut faces hatched&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;label&quot;: {
+      &quot;description&quot;: &quot;Its label; \&quot;\&quot; for the default&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;label_move&quot;: {
+      &quot;description&quot;: &quot;Its label moved by this on the sheet (a drag): [x, y] in sheet mm&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;label_offset&quot;: {
+      &quot;description&quot;: &quot;Where its label goes from under the middle of its box, sheet mm; [0, 0] puts it back: [x, y] in sheet mm&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;letter&quot;: {
+      &quot;description&quot;: &quot;A section&#x27;s or a detail&#x27;s letter&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;model_annotations&quot;: {
+      &quot;description&quot;: &quot;The model&#x27;s annotations it sees square on&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;move&quot;: {
+      &quot;description&quot;: &quot;Moved by this (a drag): [x, y] in sheet mm&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;place&quot;: {
+      &quot;description&quot;: &quot;Its anchor&#x27;s new place: [x, y] in sheet mm&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;radius&quot;: {
+      &quot;description&quot;: &quot;A detail&#x27;s circle: its radius on the sheet, mm&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;retrieved_dimensions&quot;: {
+      &quot;description&quot;: &quot;The sketch dimensions it sees square on&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;rotation&quot;: {
+      &quot;description&quot;: &quot;How far it is turned on the sheet, degrees counter-clockwise&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;scale&quot;: {
+      &quot;description&quot;: &quot;\&quot;1:2\&quot;, \&quot;2:1\&quot; or a positive number; \&quot;parent\&quot; for its parent&#x27;s; \&quot;fit\&quot; for one that fits the sheet (a base view&#x27;s)&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;number&quot;
+      ]
+    },
+    &quot;side&quot;: {
+      &quot;description&quot;: &quot;A projected view&#x27;s side of its parent&quot;,
+      &quot;enum&quot;: [
+        &quot;right&quot;,
+        &quot;left&quot;,
+        &quot;above&quot;,
+        &quot;below&quot;,
+        &quot;above_right&quot;,
+        &quot;above_left&quot;,
+        &quot;below_right&quot;,
+        &quot;below_left&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;style&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;How the view is drawn&quot;,
+      &quot;properties&quot;: {
+        &quot;hidden_lines&quot;: {
+          &quot;default&quot;: false,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;polygonal&quot;: {
+          &quot;default&quot;: false,
+          &quot;description&quot;: &quot;Projected from a triangulation (quicker on large bodies)&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;shaded&quot;: {
+          &quot;default&quot;: false,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;tangent_edges&quot;: {
+          &quot;default&quot;: false,
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;subject&quot;: {
+      &quot;description&quot;: &quot;What a base view shows: {\&quot;type\&quot;: \&quot;design\&quot;} (the bodies shown now), {\&quot;type\&quot;: \&quot;occurrence\&quot;, \&quot;occurrence\&quot;: \&quot;O1/O4\&quot;} or {\&quot;type\&quot;: \&quot;bodies\&quot;, \&quot;bodies\&quot;: [{\&quot;body\&quot;: \&quot;F2.b0\&quot;, \&quot;occurrence\&quot;: \&quot;O1\&quot;}]}&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;enum&quot;: [
+            &quot;design&quot;,
+            &quot;occurrence&quot;,
+            &quot;bodies&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;view&quot;: {
+      &quot;description&quot;: &quot;The view by its id in the drawing (the drawing query lists them)&quot;,
+      &quot;minimum&quot;: 1,
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;drawing&quot;,
+    &quot;view&quot;
+  ],
+  &quot;title&quot;: &quot;edit_drawing_view&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Drawings in the design
+
+| Command | Fields | Result |
+|---|---|---|
+| `edit_drawing_view` | `drawing`, `view`, and what changes (below) | undo step `Move view 3 of Drawing1` (a move alone) or `Edit view 3 of Drawing1` |
+
+## Drawings in the design
+
+**Projected once, inside the command** (mitcad#1997). A view added or
+edited is projected at the scale it keeps inside its command:
+`add_drawing_view`, `edit_drawing_view` (all but a move or a label&#x27;s
+move) and `edit_drawing_sheet` (when its projection method turns views)
+work their sheet out before they keep it, so the `drawing` query after
+them takes every view from the cache, and the work is the command&#x27;s job
+in the application (its progress after 400 ms, its Cancel). A base view&#x27;s
+scale that fits the sheet (`&quot;fit&quot;`, left out, or `&quot;parent&quot;` on a base
+view) comes from the boxes of its bodies seen along it, not from a
+projection: the view is projected once, at that scale (only a kernel
+without bodies&#x27; boxes projects it first to measure it). In a job the
+kernel&#x27;s projection is given up on a Cancel (OCCT&#x27;s hidden-line removal
+looks at no progress, `core/ffi/src/kernel/abandon.rs`) and the command
+is refused (`the computation was canceled`), the drawing as it was; the
+kernel&#x27;s time limit (300 s, `MITCAD_KERNEL_TIME_LIMIT`) gives a
+projection up too, and the view is then not drawn (its `error`). For
+tests the job&#x27;s delay (`RecomputeMonitor::set_test_delay`; the
+application&#x27;s `MITCAD_TEST_RECOMPUTE_DELAY_MS=add_drawing_view=3000`)
+holds each projection that long, ending early on a cancel.
+
+**A drawing keeps what was put into it** (mitcad#1293, GitHub #144).
+Visibility in the 3D view decides nothing a view draws: a view placed
+with the whole component (`design`, the default) records the bodies
+shown at that moment, each with its occurrence (none for the
+component&#x27;s own bodies), so that hiding or showing in the 3D view later
+does not change it and a component added later does not appear in it;
+more comes in only by editing the view (`edit_drawing_view` with
+`subject`: the application&#x27;s Shows list). `edit_drawing_view` with
+`&quot;subject&quot;: {&quot;type&quot;: &quot;design&quot;}` records what the 3D view shows then
+(the application&#x27;s Update from Model; undo step `Update view 1 of
+Drawing1` when nothing else changes); with nothing of the component
+shown it is refused (`nothing of the design is shown in the 3D view: …`)
+and the view keeps its subject. Its projected, section and detail views
+follow, as they show their parent&#x27;s subject. A recorded body or
+occurrence that is deleted from the design leaves the view drawing the
+rest with a warning naming it (`warnings` of the view, `the occurrence
+O3 is gone`, `the body F9.b0 is gone`, and the sheet&#x27;s `view 1: …`);
+only a view with nothing of its subject left is not drawn (`error`).
+A design file written before mitcad#1293 has no `subject` on such views
+(the whole component, as the 3D view showed it): the first recompute
+after it is read pins each of them to the bodies shown then, no undo
+step and no change to save (a save writes the list), and the `recompute`
+command&#x27;s answer has one `info` notice per drawing pinned (`Drawing1 now
+keeps what its views showed when the design was opened (2 bodies):
+hiding, showing or adding components no longer changes them`;
+`Document::take_drawing_notes`). The title block&#x27;s material and mass are
+those of the bodies the drawing&#x27;s views show (its component&#x27;s shown
+bodies while it has no view). File › Export Drawing&#x27;s layout records
+its bodies where the 3D view shows them (wherever the design places
+them when nowhere).
+
+`edit_drawing_view` takes `place` (the anchor&#x27;s new place) or `move`
+(`[dx, dy]`, a drag), `scale` (`&quot;parent&quot;`: the parent&#x27;s again; a base view, which has no
+parent, takes the one that fits the sheet, as `&quot;fit&quot;` does), `style`,
+`label` (`&quot;&quot;`: the default), a base view&#x27;s `direction` and `subject`, a
+projected view&#x27;s `side`, a section&#x27;s `letter`, `hatch` and `flip`, a
+detail&#x27;s `center` and `radius` (on the sheet) and `letter`, `breaks` (all
+of them, `[]` none) or `add_break`, and `aligned`. A view that moves
+takes the views that come from it along. A projected or section view is
+kept in line with its parent (`aligned`, true): one beside its parent
+keeps its parent&#x27;s y, one above or below its x (a section the axis its
+view shares with the parent&#x27;s; a view of a detail lines up with the
+detail&#x27;s centre); `&quot;aligned&quot;: false` lets it go. A break:
+`{&quot;direction&quot;: &quot;horizontal&quot; | &quot;vertical&quot;, &quot;from&quot;: [x, y], &quot;to&quot;: [x, y],
+&quot;gap&quot;: 6}`, two sheet points whose coordinates along the view&#x27;s x
+(horizontal) or y (vertical) bound the band taken out; the two sides
+close up to `gap` millimetres of paper with a break line at each. A
+break is its own view&#x27;s: the views in line with it keep their length.
+
+## Annotations on drawing views
+
+**Views.** `add_drawing_view` and `edit_drawing_view` take
+`center_marks` (on when a view is added: a centre mark on each circle
+the view sees end on that turns half way round at least, a half hole&#x27;s
+too, concentric ones once, and a centreline on each round face it sees
+from the side whose ends do; inside a detail&#x27;s circle, outside breaks
+and behind a section&#x27;s plane only; a view without hidden lines marks only
+the circles and round faces it draws, not the holes the part hides, such
+as a cross hole seen from the side through a bar, mitcad#1286) and
+`retrieved_dimensions` (off: the
+dimensions of the sketches that shape the bodies the view shows (those
+of the features that made or name them, and of their components&#x27;
+features that neither make nor name a body), seen square on, where the
+view shows them (behind a section&#x27;s plane, in a detail&#x27;s circle, beside
+breaks), written by #702&#x27;s engine; the root&#x27;s drawings; not on pictorial
+views). A component&#x27;s sketch dimensions are drawn where its occurrences
+put them: once for each placement of its bodies the view shows, through
+that occurrence&#x27;s transform (mitcad#744; a sketch of the drawing&#x27;s own
+component that made a body of another component where it is), and the
+square-on test and the section, detail and break filters take them
+there; the sheet&#x27;s `sketch_dimensions` place them the same way. A sketch
+dimension a view retrieves is not drawn again by the sheet&#x27;s
+`sketch_dimensions`. A view&#x27;s deletion takes its annotations along.
+
+## Drawing defaults, sketches, patterns and turned views
+
+**A view turned on the sheet.** `edit_drawing_view` takes `rotation`:
+how far the view is turned on the sheet, degrees counter-clockwise
+(normalised to -180 to 180), about the middle of its box, which stays
+where it is (refused for a detail, which turns with its parent: `a
+detail turns with its parent`). Its x axis turns the other way about
+its direction to the eye (`DrawingSheet::axes`); a view from it takes
+its parent&#x27;s axes as turned, so a projected view looks from its side of
+the turned view, and a projected view turned on its own no longer keeps
+in line with its parent. An isometric view stays pictorial however it
+is turned. The `drawing` query gives each view&#x27;s `rotation`; files its
+`rotation` (left out when 0). The view&#x27;s group keeps its direction&#x27;s id
+(`view-front`).
+
+## Cut sheets
+
+The generic drawing commands work on a cut sheet&#x27;s parts as on views:
+`edit_drawing_view` with `place`, `move` or `rotation` (any other field
+is refused), `delete_drawing_view`, `edit_drawing` (its name),
+`delete_drawing`; `add_drawing_view` is refused. `export_drawing` with
+the cut sheet as `drawing` writes it as `export_cut_sheet` does, without
+labels.
+
+## The model&#x27;s items in drawing views
+
+**A view&#x27;s `model_annotations`** (`add_drawing_view`, `edit_drawing_view`;
+off when left out; the `drawing` query&#x27;s views and the file list it,
+left out when off): the model&#x27;s shown annotations whose plane the view
+sees square on, each laid out by the drawing&#x27;s engine (the same as the
+drawing&#x27;s own annotations: its paper text height, its defaults, the
+drawing&#x27;s decimals where the annotation has none) with the model&#x27;s value,
+format, tolerance, letter, frame and words, worked out whenever the sheet
+is drawn, so they follow the model:
+
+- a length (`distance`, `offset`, `axis_distance`, `center_distance`) a
+  linear dimension between its measured ends, horizontal or vertical
+  where they lie level or plumb in the view, else aligned; a radius and a
+  diameter of their circle (end on, or from the side for a diameter on a
+  leader); an angle between its rays;
+
+- a note, a material or process note and a hole callout a note on a
+  leader to the arrow&#x27;s point with the model&#x27;s lines; a datum label a
+  datum label of its letter; a feature control frame a frame (one that
+  stands under a dimension on a leader to that dimension&#x27;s first point);
+
+- a hole callout (and a frame under it) where the view sees its hole end
+  on, whatever its own plane.
+
+## Curved outlines and extreme points on drawing views; labels moved
+
+**A view&#x27;s label moved.** A section&#x27;s label (`SECTION A-A`), a detail&#x27;s
+(`DETAIL B (2:1)`) and any view&#x27;s own `label` is drawn under the middle of
+the view&#x27;s box, moved by the view&#x27;s `label_offset` (sheet mm), which
+`edit_drawing_view` sets: `label_move` (a drag: added to it) or
+`label_offset` (where it goes; `[0, 0]` puts it back under the view; undo
+step `Move the label of view 2 of Drawing1` when nothing else changes).
+The offset is from the label&#x27;s own place, so it moves with the view. The
+`drawing` query lists each view&#x27;s `label_offset` (null when it was not
+moved) and, on the sheet asked for, its `label_box` (on the sheet, where
+the application starts a drag). Files: a view&#x27;s `label_offset`, left out
+when none.
+</pre></details></body></html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad set_purge_volumes</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="set_purge_volumes.json">Native JSON</a></nav><h1>set_purge_volumes</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Purge volumes</p><h2>Native command JSON Schema</h2><p><a href="../schemas/set_purge_volumes.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Sets the purge volumes of pairs of materials by hand, or resets pairs to their computed volumes. Its reference: model_reference {\&quot;command\&quot;: \&quot;set_purge_volumes\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;set_purge_volumes&quot;,
+      &quot;volumes&quot;: [
+        {
+          &quot;from&quot;: &quot;pla&quot;,
+          &quot;to&quot;: &quot;abs&quot;,
+          &quot;volume&quot;: 120
+        },
+        {
+          &quot;from&quot;: &quot;abs&quot;,
+          &quot;to&quot;: &quot;pla&quot;
+        }
+      ]
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;set_purge_volumes&quot;
+    },
+    &quot;volumes&quot;: {
+      &quot;description&quot;: &quot;One entry per pair&quot;,
+      &quot;items&quot;: {
+        &quot;additionalProperties&quot;: false,
+        &quot;properties&quot;: {
+          &quot;from&quot;: {
+            &quot;description&quot;: &quot;The material printed before (a built-in or design material&#x27;s id)&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;to&quot;: {
+            &quot;description&quot;: &quot;The material printed after&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;volume&quot;: {
+            &quot;description&quot;: &quot;The volume, mm³; null or left out resets the pair to its computed volume&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: [
+              &quot;number&quot;,
+              &quot;null&quot;
+            ]
+          }
+        },
+        &quot;required&quot;: [
+          &quot;from&quot;,
+          &quot;to&quot;
+        ],
+        &quot;type&quot;: &quot;object&quot;
+      },
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;volumes&quot;
+  ],
+  &quot;title&quot;: &quot;set_purge_volumes&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Purge volumes
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_purge_volumes` | `volumes`: `[{from, to, volume}]`, material ids (built-in or the design&#x27;s) and mm³ (zero or more); a `volume` of null or left out resets the pair | undo step `Set Purge Volume PLA Plastic to ABS Plastic`, `Reset Purge Volume …`, or for several `Set Purge Volumes` (`Reset Purge Volumes` when all reset), which recomputes nothing; none when nothing changes. Refused: an unknown material, a material to itself, a negative volume, no pairs |</pre></details></body></html>

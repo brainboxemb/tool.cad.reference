@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.rectangle</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.rectangle.json">Native JSON</a></nav><h1>sketch.rectangle</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.rectangle.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Four joined lines, counter-clockwise; with radius four arcs too. Result: made (the lines, then the arcs). Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.rectangle\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;a&quot;: [
+        0,
+        0
+      ],
+      &quot;b&quot;: [
+        &quot;w&quot;,
+        &quot;h&quot;
+      ],
+      &quot;cmd&quot;: &quot;sketch.rectangle&quot;,
+      &quot;mode&quot;: &quot;two_point&quot;,
+      &quot;sketch&quot;: &quot;F1&quot;
+    },
+    {
+      &quot;center&quot;: &quot;p1&quot;,
+      &quot;cmd&quot;: &quot;sketch.rectangle&quot;,
+      &quot;corner&quot;: [
+        20,
+        10
+      ],
+      &quot;mode&quot;: &quot;center&quot;,
+      &quot;radius&quot;: 2,
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;a&quot;: {
+      &quot;description&quot;: &quot;A corner: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;number&quot;,
+              &quot;string&quot;
+            ]
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ]
+    },
+    &quot;b&quot;: {
+      &quot;description&quot;: &quot;A corner: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;number&quot;,
+              &quot;string&quot;
+            ]
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ]
+    },
+    &quot;c&quot;: {
+      &quot;description&quot;: &quot;three_point: a place on the opposite side: [x, y] in mm, sketch coordinates (numbers only)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;center&quot;: {
+      &quot;description&quot;: &quot;center: the centre: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;number&quot;,
+              &quot;string&quot;
+            ]
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ]
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.rectangle&quot;
+    },
+    &quot;construction&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Construction lines&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;corner&quot;: {
+      &quot;description&quot;: &quot;center: a corner: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;number&quot;,
+              &quot;string&quot;
+            ]
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ]
+    },
+    &quot;mode&quot;: {
+      &quot;description&quot;: &quot;two_point (a, b: opposite corners), three_point (side a-b, c on the opposite side) or center (center, corner)&quot;,
+      &quot;enum&quot;: [
+        &quot;two_point&quot;,
+        &quot;three_point&quot;,
+        &quot;center&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;radius&quot;: {
+      &quot;description&quot;: &quot;Rounded corners of this radius: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;mode&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.rectangle&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Sketch commands
+
+| Command | Fields | Notes |
+|---|---|---|
+| `sketch.rectangle` | `mode`: `two_point` (`a`, `b` corners), `three_point` (side `a`–`b`, `c` on the opposite side: a position [x, y] only), `center` (`center`, `corner`); `a`, `b`, `center` and `corner` are point inputs (an existing point is that corner, or the centre point held at the diagonal&#x27;s middle, mitcad#1269); `construction`; `radius` (value, optional: rounded corners, [Rounded rectangles and fillets of several corners](#rounded-rectangles-and-fillets-of-several-corners)) | four joined lines (counter-clockwise), horizontal and vertical (perpendicular for `three_point`), a construction diagonal with the centre at its midpoint for `center`; with `radius` also four arcs (`made`: the lines, then the arcs) |
+
+### Commands &gt; Undo, revisions and the saved state
+
+- One user action is often several commands (a rectangle snapped to the
+  origin is `sketch.add_point`, `sketch.rectangle` and a `coincident`
+  constraint; a drag a `sketch.drag` per mouse move). The caller reads
+  `undo_depth` (`document` query) before the action, runs its commands
+  and merges them, or undoes back to that depth to take the action back.
+
+## Rounded rectangles and fillets of several corners
+
+(mitcad#867) `sketch.rectangle` with `radius` (a value: a number or an
+expression) makes the rectangle of its `mode` and rounds its four
+corners: four tangent arcs (`made`: the four lines, then the four arcs),
+the first with a radius dimension (comment `fillet radius`) and the
+other three Equal to it, so the one parameter drives all four. A radius
+of half the shorter side or more is refused (`the corner radius 10 mm
+must be less than half the shorter side (10 mm)`), and nothing is added.
+
+```json
+{&quot;cmd&quot;: &quot;sketch.rectangle&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;mode&quot;: &quot;two_point&quot;,
+ &quot;a&quot;: [0, 0], &quot;b&quot;: [40, 20], &quot;radius&quot;: 5}
+{&quot;cmd&quot;: &quot;sketch.fillet&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c2&quot;, &quot;c3&quot;, &quot;c4&quot;], &quot;radius&quot;: 5}
+{&quot;cmd&quot;: &quot;sketch.fillet&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;points&quot;: [&quot;p5&quot;, &quot;p7&quot;], &quot;radius&quot;: &quot;r1&quot;}
+```
+
+The application&#x27;s 2-Point and Center Rounded Rectangle and Sketch
+Fillet&#x27;s Curves or Corners send these (`app/COMMANDS.md`). Tests:
+`core/model-tests/sketch/src/sketch_rounded_rectangle_867_tests.rs` (a
+40 × 20 rounded rectangle of r 5 fully constrained by width, height,
+radius and position, all four arcs following the radius parameter; the
+centre variant; Sketch Fillet on a whole rectangle with length
+dimensions giving the same, undone in one step; a Center Rectangle with
+its diagonal; two corners by their points; the refusals).
+
+## Point coordinates as expressions
+
+A coordinate of a new point of a drawing command is a number or a text:
+`sketch.add_point`&#x27;s `at`, and the point inputs of `sketch.add_line`,
+`sketch.rectangle`, `sketch.circle`, `sketch.arc`, `sketch.polygon`,
+`sketch.slot`, `sketch.ellipse` and `sketch.spline`.
+</pre></details></body></html>

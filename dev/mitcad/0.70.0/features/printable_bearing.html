@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad printable_bearing</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="printable_bearing.json">Native JSON</a></nav><h1>printable_bearing</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Printable bearings</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;printable_bearing&quot;, &quot;element&quot;: &quot;dumbbell&quot;, &quot;size&quot;: &quot;608&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;center&quot;: [0, 0],
+ &quot;radial_clearance&quot;: 0.4, &quot;axial_clearance&quot;: 0.4, &quot;element_gap&quot;: 0.6, &quot;chamfer&quot;: 0.4, &quot;min_wall&quot;: 1.2,
+ &quot;operation&quot;: &quot;new_component&quot;}
+{&quot;type&quot;: &quot;printable_bearing&quot;, &quot;element&quot;: &quot;airsoft&quot;, &quot;bore&quot;: 15, &quot;outside_diameter&quot;: 35, &quot;width&quot;: 11,
+ &quot;flange&quot;: {&quot;diameter&quot;: 39, &quot;thickness&quot;: 1.5}, &quot;plane&quot;: &quot;xy&quot;, &quot;operation&quot;: &quot;new_body&quot;}
+{&quot;type&quot;: &quot;printable_bearing&quot;, &quot;size&quot;: &quot;608&quot;, &quot;groove&quot;: {&quot;body&quot;: &quot;F6.b0&quot;, &quot;face&quot;: &quot;F8:side(c1)&quot;},
+ &quot;offset&quot;: 2, &quot;operation&quot;: &quot;new_body&quot;}
+{&quot;type&quot;: &quot;printable_bearing&quot;, &quot;seat&quot;: {&quot;shaft&quot;: {&quot;body&quot;: &quot;F11.b0&quot;, &quot;edge&quot;: &quot;E{F11:end(r{c1})|F11:side(c1)}&quot;},
+ &quot;offset&quot;: 5}, &quot;fit_clearance&quot;: 0.5}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Printable bearings
+
+A `printable_bearing` feature (mitcad#577;
+`core/model/src/features/printable_bearing.rs` the definition, its
+section, placement and checks, `bearing_sizes.rs` the standard sizes,
+`api/bearings.rs` the queries and the parts list&#x27;s purchased rows) makes
+a deep groove bearing that a 3D printer prints in one piece: an inner
+race, an outer race and the rolling elements, each a body of its own,
+with clearances between them so that nothing touches; or a variant that
+takes bought 6 mm airsoft balls in a snap-in cage. It is a bearing to
+print, not a bought one (bought bearings are library parts). The
+application&#x27;s Bearing panel makes them
+([app/COMMANDS.md](../../../app/COMMANDS.md#notes-on-particular-commands)).
+Tests: `features::printable_bearing_tests`, `tools/cli/tests/bearings.json`
+(`cli.bearings`, and `cli.bearings_3mf`: the 608&#x27;s bodies as the parts of
+one 3MF object).
+
+```json
+{&quot;type&quot;: &quot;printable_bearing&quot;, &quot;element&quot;: &quot;dumbbell&quot;, &quot;size&quot;: &quot;608&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;center&quot;: [0, 0],
+ &quot;radial_clearance&quot;: 0.4, &quot;axial_clearance&quot;: 0.4, &quot;element_gap&quot;: 0.6, &quot;chamfer&quot;: 0.4, &quot;min_wall&quot;: 1.2,
+ &quot;operation&quot;: &quot;new_component&quot;}
+{&quot;type&quot;: &quot;printable_bearing&quot;, &quot;element&quot;: &quot;airsoft&quot;, &quot;bore&quot;: 15, &quot;outside_diameter&quot;: 35, &quot;width&quot;: 11,
+ &quot;flange&quot;: {&quot;diameter&quot;: 39, &quot;thickness&quot;: 1.5}, &quot;plane&quot;: &quot;xy&quot;, &quot;operation&quot;: &quot;new_body&quot;}
+{&quot;type&quot;: &quot;printable_bearing&quot;, &quot;size&quot;: &quot;608&quot;, &quot;groove&quot;: {&quot;body&quot;: &quot;F6.b0&quot;, &quot;face&quot;: &quot;F8:side(c1)&quot;},
+ &quot;offset&quot;: 2, &quot;operation&quot;: &quot;new_body&quot;}
+{&quot;type&quot;: &quot;printable_bearing&quot;, &quot;seat&quot;: {&quot;shaft&quot;: {&quot;body&quot;: &quot;F11.b0&quot;, &quot;edge&quot;: &quot;E{F11:end(r{c1})|F11:side(c1)}&quot;},
+ &quot;offset&quot;: 5}, &quot;fit_clearance&quot;: 0.5}
+```
+
+| Field | Value |
+|---|---|
+| `element` | `dumbbell` (the default): a waisted roller touching each raceway on two flanks, centring itself; `roller`: a cylinder with chamfered ends, line contact; `ball`: a printed ball (with conical caps, see below); `airsoft`: bought airsoft balls in a printed snap-in cage |
+| `size` | a standard size: `60x`/`60xx`, `62x`/`62xx`, `63x`/`63xx`, `68x`/`68xx`, `69x`/`69xx`, `160xx`, `MR..` (miniature), `R..` (inch), `F..` and `MF..` (flanged; their flange comes with them). Case and spaces do not matter. Not with `bore`, `outside_diameter` and `width` |
+| `bore`, `outside_diameter`, `width` | custom dimensions (mm), without `size` |
+| `flange` | `diameter`, `thickness`: a flange on the outer race at the face on the plane (an F size&#x27;s own without it) |
+| `element_diameter` | the elements&#x27; largest diameter (an airsoft ball&#x27;s, 5.95 mm without it); without it the largest that leaves the races made walls of `min_wall`, or of a sixth of the section (a quarter of the room with `groove`) when that is more |
+| `element_count` | how many elements, at least 3; the most that fit without it |
+| `radial_clearance` | the gap across the cylindrical faces between elements and races (0.4 mm) |
+| `axial_clearance` | the gap along the axis at the flanks (0.4 mm); a flank&#x27;s normal gap is `ca sin(a)`, 0.2828 mm at 45 degrees |
+| `element_gap` | the least gap between neighbouring elements (0.6 mm; airsoft balls `2 radial_clearance + min_wall`, room for the cage&#x27;s fingers) |
+| `chamfer` | the races&#x27; 45-degree chamfers at the bore and the outside (0.4 mm) |
+| `min_wall` | the thinnest wall a race, an element&#x27;s waist or ends and a cage may have (1.2 mm) |
+| `flank_angle` | the flanks&#x27; angle from the axis, 10 to 80 degrees (45 degrees): their overhang printed with the axis vertical |
+| `plane`, `center`, `angle` | where the axis meets its plane (the plane&#x27;s normal), in the plane&#x27;s coordinates, the bearing running along the normal from the plane; `angle` turns the elements (element 1 on the plane&#x27;s x axis without it). Not with `groove` |
+| `groove`, `offset` | a cylindrical face of a body (`{&quot;body&quot;: ..., &quot;face&quot;: ...}`): the raceway is cut into it, the body becoming one race (a bore&#x27;s body the outer race, a shaft&#x27;s the inner race), `offset` from the face&#x27;s low end along its axis (the middle of the face without it); `new_body` only: the bodies stay in the body&#x27;s component. The groove runs `axial_clearance` past the bearing&#x27;s faces (at the raceway&#x27;s radius there), so the elements&#x27; ends keep that gap from its end walls where the body goes on past them. With a bore the inner race&#x27;s `bore` (or a size&#x27;s) is used, with a shaft the outer race&#x27;s `outside_diameter` |
+| `seat`, `fit_clearance` | on a shaft or in a hole (below): `{&quot;shaft&quot;: {&quot;body&quot;: ..., &quot;edge&quot;: ...}, &quot;offset&quot;: 5, &quot;flip&quot;: false, &quot;near&quot;: [x, y, z], &quot;link&quot;: {...}}` as [Seats on shafts](#seats-on-shafts) takes it; `fit_clearance` (0.5 mm) for the size that fits. Not with `plane` or `groove` |
+| `operation` | `new_component` (the default: the component named after the size, `Bearing 608 (8x22x7)`, or its dimensions, `Bearing 10x30x9`) or `new_body` |
+
+Values are parameters: numbers in mm (radians for angles; `element_count`
+unitless) or names and expressions. `element_diameter`, `element_count`
+and `element_gap` are automatic only when left out (mitcad#656): a 0 is
+refused with the reason (`must be greater than zero`, `at least 3`, `below
+the 0.2 mm that a printer keeps open`), never taken as automatic; a
+design could never store one.
+
+- **The section.** `R` the distance from the axis, `z` along it from the
+  face on the plane (the print bed: the bearing prints with its axis
+  vertical) to the far face at the width `W`. The elements turn about
+  axes parallel to the bearing&#x27;s on the pitch circle (radius `Rp`); each
+  race is bounded by one function `race(z)` of the distance from the
+  pitch circle, the inner race at `Rp - race(z)`, the outer at
+  `Rp + race(z)`, so the two mirror each other. With `t` the flanks&#x27;
+  slope (`tan(flank_angle)`), `D` and `r` the elements&#x27; largest diameter
+  and radius, `cr` and `ca` the clearances:
+  - `dumbbell`: from face to face, a V waist `h = min(D/4, 0.8 t W/2)`
+    deep in the middle; the races&#x27; V ridge reaches into the waist,
+    `race(z) = min(r + cr, r - h + t ca + t |z - W/2|)`;
+  - `roller`: from face to face, its ends chamfered by `k = min(D/4,
+    t W/4)` at the flank angle; the races&#x27; lips over the chamfers,
+    `race(z) = min(r + cr, r - k + t ca + t z, r - k + t ca + t (W - z))`;
+  - `ball`: a sphere centred at `W/2` with conical caps tangent to it at
+    the flank angle&#x27;s latitude, cut by the faces: it stands on the bed and
+    overhangs by the flank angle at most; `race(z) = max(cr, min(r + cr,
+    r / cos(a) + t ca - t |z - W/2|))`: a flat `cr` from the equator and
+    flanks along the caps;
+  - `airsoft`: spheres (bought) in the same grooves, the lands `0.55 r`
+    from the pitch circle instead of `cr`; the cage a ring above the
+    balls to the far face with fingers between them down past their
+    equators, its pockets spheres `r + cr` round the balls whose openings
+    at the fingers&#x27; tips are 0.2 mm narrower than a ball (they snap in).
+    The races print in place without balls: the balls go in by hand
+    through the crescent with the inner race pushed against the outer
+    one, then they are spread out and the cage, printed on its ring,
+    snaps in from the far face.
+
+  The races&#x27; edges at the bore and the outside have 45-degree chamfers;
+  a flange lies on the outer race at the face on the plane.
+- **Count.** The most elements that fit round the pitch circle with
+  `element_gap` between the widest parts of neighbours; airsoft balls at
+  most those that go into the crescent: where the groove bottoms&#x27; gap
+  `2 (r + cr) - 2 land cos(phi)` holds a ball, an arc of
+  `2 (pi - acos(cr / land))`, touching (one more than the arc over the
+  angle between touching balls).
+- **Checks** (an error, nothing resized): too many elements for the pitch
+  circle (or fewer than 3), a wall of a race, an element or the cage
+  below `min_wall`, a clearance or gap below 0.2 mm, an element not held
+  (it must reach 0.2 mm past the ridge, the lips or the lands), an
+  overhang steeper than 45 degrees printed with the axis vertical (a
+  flank angle above 45 degrees), a printed ball below 3 mm (it sticks or
+  rattles) or one that does not reach the bed (`D &gt;= W sin(a)`), airsoft
+  balls that do not fit the section (the walls, the cage&#x27;s ring above
+  them, its width, its fingers), a chamfer not smaller than the walls,
+  a flange not larger than the outside or as thick as the width.
+- **Faces:** the inner race&#x27;s `side(c1…)` (its section&#x27;s lines from the
+  bore&#x27;s lower chamfer round), the outer race&#x27;s `side(c101…)`, the first
+  element&#x27;s `side(c201…)` and the others&#x27; `inst&lt;k&gt;(…)` (copies turned
+  about the axis), an airsoft ball&#x27;s `side0`, the cage&#x27;s `side(c301…)`,
+  the raceway cut into a body `side(c401…)`.
+- **Bodies,** in order: the inner race (not with a groove in a shaft),
+  the outer race (not with a groove in a bore), the elements from
+  element 1 counter-clockwise, the cage.
+- **Mount frames:** `bore` (on the axis at the face on the plane, z the
+  axis), `face_a` (that face, z out of the bearing), `face_b` (the far
+  face, z out of it), taken as `{&quot;mount&quot;: &quot;F3:mount(bore)&quot;}` as a
+  pulley&#x27;s ([Mount frames](#mount-frames)).
+- **Printing:** the 3MF export writes the bodies as the parts of one
+  object in their places, so a slicer prints the bearing in one piece;
+  an STL file holds one body. The airsoft balls are bodies too, to see
+  and check the bearing; leave them out of the print.
+- **Parts list:** an airsoft bearing&#x27;s balls are a purchased row of
+  `parts_list` after the components&#x27; rows: `name` and `designation`
+  `Airsoft ball 6 mm` (the bought diameter rounded), `quantity` the balls
+  per bearing times the placements of the component they are in (its
+  row&#x27;s quantity; the root&#x27;s once), `component` that component,
+  `purchased` true, `features` the bearings; rows of the same designation
+  in one component add up.
+- **On a shaft or in a hole** (`seat`, mitcad#578, [Seats on
+  shafts](#seats-on-shafts)): a shaft&#x27;s circular end edge or side face,
+  or a hole&#x27;s rim or wall, followed through its topological name. The
+  bearing lies on the plane through the seat&#x27;s origin normal to its axis
+  and runs along the axis into the shaft or the hole: on a shaft
+  `seat.offset` is how far from the shaft&#x27;s end, in a hole how deep (0:
+  flush with the face); `seat.flip` measures from the other end. Without
+  `size` or custom dimensions the bearing takes the standard size whose
+  bore fits the shaft (in a hole: whose outside diameter fits the hole)
+  within `fit_clearance` (0.5 mm), the nearest, the table&#x27;s order among
+  sizes as near; none within it is an error (`no standard bearing&#x27;s bore
+  is within 0.5 mm of the 11 mm shaft: choose a size or give custom
+  dimensions`). A size given is used as it is. Not with `plane`, `center`,
+  `groove` or `offset`. A new component without a size is named `Bearing`
+  (the panel gives the size it fitted, so its component is named after
+  it).
+
+| Query | Fields | Result |
+|---|---|---|
+| `bearing_values` | `uid` (a bearing feature) or `def` (a definition as `add_feature` takes it, without `type`) | `element`, `designation`, `bore`, `outside_diameter`, `width`, `flange`, `element_diameter`, `element_count`, `max_elements`, `pitch_diameter`, `radial_clearance`, `axial_clearance`, `element_gap`, `chamfer`, `min_wall`, `flank_angle`, `min_gap` (the least normal gap between an element and a race), `inner_wall`, `outer_wall` (null for a body&#x27;s own race), `element_wall` (an element&#x27;s thinnest), `hold` (how far an element reaches past its ridge, lips or lands), `max_overhang`, `raceway_depth`; a dumbbell&#x27;s `waist_diameter`; airsoft `cage` (`ring`, `width`, `pocket_diameter`) and `purchased` (`designation`, `quantity`); with `groove` `groove` (`diameter`, `race`: `outer` or `inner`); with `seat` `seat` (as the `seat_frame` query gives it), `shaft_diameter` (the shaft&#x27;s or the hole&#x27;s) and `fits` (the designations within `fit_clearance`, the nearest first); `component_name` with `new_component`; `error` when the values make no printable bearing (then only `element` beside it) |
+| `bearing_sizes` | `fit` (`bore` for a shaft, `outside` for a hole) with `diameter` and `clearance` (0.5 mm), or neither; `series` (optional) | `sizes`: `designation`, `series`, `bore`, `outside_diameter`, `width`, `flange` (`diameter`, `thickness`, or null); with `fit` those within `clearance` of `diameter`, the nearest first |
+
+The sizes are our own compilation of the standards&#x27; boundary dimensions:
+ISO 15 for the metric series (the dimension series 18, 19, 00, 10, 02
+and 03 of the deep groove type, and the miniature sizes under their
+common MR designations), ISO 8443 for the flanges of the F and MF sizes,
+ANSI/ABMA 12.2 for the inch R series (converted at 25.4 mm to the inch);
+the widths are the open bearings&#x27;.
+</pre></details></body></html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad merge_undo</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="merge_undo.json">Native JSON</a></nav><h1>merge_undo</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Commands &gt; Undo, revisions and the saved state</p><h2>Native command JSON Schema</h2><p><a href="../schemas/merge_undo.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Merges the undo steps made since an undo depth into one step with this label. Result: undo_depth. Its reference: model_reference {\&quot;command\&quot;: \&quot;merge_undo\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;merge_undo&quot;,
+      &quot;depth&quot;: 2,
+      &quot;label&quot;: &quot;Draw the outline&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;merge_undo&quot;
+    },
+    &quot;depth&quot;: {
+      &quot;description&quot;: &quot;The undo depth before the steps (at most the current depth)&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;label&quot;: {
+      &quot;description&quot;: &quot;The merged step&#x27;s label&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;depth&quot;,
+    &quot;label&quot;
+  ],
+  &quot;title&quot;: &quot;merge_undo&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;The live server makes each model_command call one undo step already.&quot;,
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Commands &gt; Undo, revisions and the saved state
+
+| Command | Fields | Result |
+|---|---|---|
+| `merge_undo` | `depth`: the undo depth before the action, `label` | merges the undo steps after `depth` into one step named `label` (clears redo), and the sketch work steps they recorded into one per sketch ([The work steps of a sketch](#the-work-steps-of-a-sketch)); `undo_depth`. Refuses a `depth` past the last step |
+
+### Commands &gt; Undo, revisions and the saved state
+
+- Every accepted command gives the state a new revision, also one that
+  recomputes nothing (a rename, a named view); a rejected command, a
+  command that changes nothing, a recompute and a preview keep it. Undo
+  and redo take back the revision of the state they restore, so undoing
+  to the saved state is unmodified again; `merge_undo` keeps the current
+  revision. A new command after undo gets a new revision even when it
+  makes the same definition. `update_links` gives a new revision when it
+  takes new bodies (no undo step).
+
+### Import and export &gt; Design files of other formats as components
+
+An `.ipt` part, an `.iam` assembly, an `.f3d`/`.f3z` design or a FreeCAD
+document is imported with its history by the application&#x27;s import
+process into a design of its own (`import_ipt`, `import_f3d`,
+`import_fcstd`, ...). Brought into the open design instead of opening as
+a new one (the app&#x27;s **Where to Import**, `app/COMMANDS.md`), that design
+becomes a component through the commands that already exist, no command
+of its own:
+
+- `merge_undo` from the depth before the first file makes the whole
+  import one undo step, `Import part.ipt` (one file) or `Import 3 files`;
+  one undo takes every component out again.
+
+## The sketch&#x27;s axes and origin as entities
+
+Constraints and dimensions refer to the sketch&#x27;s own x and y axes and its
+origin through entities that stand for them (mitcad#500), made on demand
+the first time something refers to them:
+
+- **One of each.** An entity that is there is returned with `&quot;new&quot;:
+  false`, and nothing changes: no undo step. A new one is one undo step
+  `Axis in Sketch1`, and the result has the editing commands&#x27; fields
+  (`entities`, `status`, …) besides `entity` and `&quot;new&quot;: true`. The app
+  runs it inside the action that needs it and merges the steps
+  (`merge_undo`), so undo takes the axis back with the constraint or
+  dimension.
+
+### Placement by picked geometry &gt; Gear Pair
+
+The same pair can be made with two `add_feature`s and `merge_undo`
+([Undo, revisions and the saved state](#undo-revisions-and-the-saved-state)):
+read `undo_depth`, add the first gear, add the second with `mesh_with`
+naming the first, merge back to the depth.
+
+## Comments
+
+Several commands in one array are each their own step, as any array&#x27;s;
+MCP&#x27;s `model_command` merges an array&#x27;s steps into one (`merge_undo`), so
+an agent&#x27;s model change and its `address_comment` in one array undo and
+redo together.
+
+## 3D sketches: `spatial_sketch` and `sketch3d`
+
+**The drawing tools** of the application (mitcad#1525, app/COMMANDS.md
+&quot;3D sketch drawing tools&quot;) send these commands as an API client would:
+a Line&#x27;s typed Offsets as `offsets` (a field not typed `null`, a typed 0
+kept as a driving 0), Axis and Length as `axis`, `sense` and `length`,
+Keep Axis as `axis` and `sense`, Keep Plane as `normal_axis` and
+`normal_sense`, a snap&#x27;s source as `start_source`, `end_source` or
+`source`; what a curve&#x27;s command does not take follows it in the same
+undo step, merged with `merge_undo` (`Add Line in 3DSketch1`): an
+attachment of a spline point or an arc&#x27;s centre (`sketch3d.attach`), a
+relation of a new point with the sketch&#x27;s own curve (`point_on`,
+`midpoint`), an offset typed for an arc&#x27;s or a spline&#x27;s point
+(`sketch3d.add_dimension` of type `offset` from the point before it).
+No command is only the tools&#x27;. Tests: `core/model-tests/api/src/sketch3d_tests.rs`
+(`the_drawing_tools_commands_make_one_step_each`: offsets with an
+explicit zero, Axis and Length, a free end&#x27;s two degrees of freedom, a
+merged Point on Curve undone as one step, a spline point&#x27;s offset, a
+Center Point Arc with Keep Plane, radius and arc length) and CLI
+`sketch3d_tools` (the same on the geometry kernel with a Midpoint snap of
+a box edge that follows the box).
+
+## The work steps of a sketch
+
+- **One go.** `merge_undo` makes the steps recorded after its `depth` one
+  step per sketch, as it makes their undo steps one: what sketch mode&#x27;s
+  tools and command panels run as several commands (a projected edge
+  chain, a line and the constraints its snaps add, an axis or a body edge
+  made for a pick, a trim dragged across several curves) is one step. It
+  keeps the first one&#x27;s id; its kind is the first that is not `project`,
+  `axis` or `add_point` (what a tool makes for its inputs), else the
+  first one&#x27;s.
+</pre></details></body></html>

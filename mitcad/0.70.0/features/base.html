@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad base</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="base.json">Native JSON</a></nav><h1>base</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Feature definitions &gt; base</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;base&quot;, &quot;source&quot;: &quot;bracket.step&quot;,
+ &quot;bodies&quot;: [{&quot;name&quot;: &quot;Bracket&quot;, &quot;color&quot;: [0.8, 0.8, 0.8],
+             &quot;brep&quot;: {&quot;format&quot;: &quot;occt&quot;, &quot;compression&quot;: &quot;zlib&quot;, &quot;size&quot;: 6146, &quot;data&quot;: &quot;eJy1V...&quot;}},
+            {&quot;name&quot;: &quot;Scan&quot;, &quot;mesh&quot;: true, &quot;brep&quot;: {…}}],
+ &quot;operation&quot;: &quot;new_body&quot;, &quot;participants&quot;: []}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### base
+
+```json
+{&quot;type&quot;: &quot;base&quot;, &quot;source&quot;: &quot;bracket.step&quot;,
+ &quot;bodies&quot;: [{&quot;name&quot;: &quot;Bracket&quot;, &quot;color&quot;: [0.8, 0.8, 0.8],
+             &quot;brep&quot;: {&quot;format&quot;: &quot;occt&quot;, &quot;compression&quot;: &quot;zlib&quot;, &quot;size&quot;: 6146, &quot;data&quot;: &quot;eJy1V...&quot;}},
+            {&quot;name&quot;: &quot;Scan&quot;, &quot;mesh&quot;: true, &quot;brep&quot;: {…}}],
+ &quot;operation&quot;: &quot;new_body&quot;, &quot;participants&quot;: []}
+```
+
+Bodies without history: imported files, the bodies of .f3d files and the
+.f3d importer&#x27;s fallback (`features/base.rs`). Normally created with
+`import_file` or the [shape API](#base-features-from-shapes), not written
+by hand.
+
+- `bodies`: B-rep data (OCCT&#x27;s binary format, zlib-compressed, base64;
+  `compression` may be `&quot;none&quot;`) with an optional `name` and `color`
+  (sRGB, 0..1); `mesh` marks a mesh body (triangles only, from STL or
+  OBJ). In a project the data is a reference into the project&#x27;s store
+  (`sha256` instead of `data`, see [Design files](#design-files)). A
+  linked design&#x27;s body records the `material` and `appearance` (ids in
+  this design) its source design gives it ([Materials of inserted
+  components](#materials-of-inserted-components-mitcad1921)); they do not
+  change the body.
+- `operation`: `new_body` (default; body i is `&lt;feature&gt;.b&lt;i&gt;`, named
+  after its `name`, made unique with ` (2)`, …), or `join`, `cut`,
+  `intersect` with `participants` (all bodies when empty), with the same
+  results as an extrusion&#x27;s. Mesh bodies can only be new bodies; placed
+  by a moved or turned occurrence they are measured and reported where
+  the design shows them, like other bodies.
+- `replaces`: `[&quot;F2.b0&quot;, …]` (new bodies only): body i takes the id and
+  display name of the i-th listed body, so later features that use that
+  body continue on the new one; listed bodies beyond the new ones are
+  removed. The importers&#x27; fallbacks use it.
+- Faces are `&lt;feature&gt;:import(&lt;j&gt;)`, j counting the faces of all bodies in
+  order (body 0&#x27;s first) in the kernel&#x27;s face order, so the names stay as
+  long as the data does. Edges and vertices follow:
+  `E{F4:import(0)|F4:import(3)}`.
+- `cage` (optional, per body): the control cage an imported Form body was
+  made from, kept as data ([*Control cages of imported Form
+  bodies*](#control-cages-of-imported-form-bodies-mitcad1365)).
+</pre></details></body></html>

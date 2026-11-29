@@ -1,5 +1,9 @@
 # CAD backend reference
 
+## mitcad
+
+- 0.70.0: [native reference index](mitcad/0.70.0/index.json), [source](mitcad/0.70.0/SOURCE.json), [original reference](mitcad/0.70.0/reference.md)
+
 ## solidcraft
 
 - 0.42.0: [command index](solidcraft/0.42.0/index.json), [source](solidcraft/0.42.0/SOURCE.md), [catalog](solidcraft/0.42.0/commands.md)

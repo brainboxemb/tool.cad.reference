@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad set_isolation</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="set_isolation.json">Native JSON</a></nav><h1>set_isolation</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Commands &gt; Visibility and display</p><h2>Native command JSON Schema</h2><p><a href="../schemas/set_isolation.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Isolates the view to bodies and occurrences; none (an empty list) shows everything again. Its reference: model_reference {\&quot;command\&quot;: \&quot;set_isolation\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;set_isolation&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;body&quot;: &quot;F2.b0&quot;
+        },
+        {
+          &quot;occurrence&quot;: &quot;O1&quot;
+        }
+      ]
+    },
+    {
+      &quot;cmd&quot;: &quot;set_isolation&quot;,
+      &quot;items&quot;: []
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;set_isolation&quot;
+    },
+    &quot;items&quot;: {
+      &quot;default&quot;: [],
+      &quot;description&quot;: &quot;What stays shown&quot;,
+      &quot;items&quot;: {
+        &quot;additionalProperties&quot;: false,
+        &quot;properties&quot;: {
+          &quot;body&quot;: {
+            &quot;description&quot;: &quot;A body (its uid, F2.b0)&quot;,
+            &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;occurrence&quot;: {
+            &quot;description&quot;: &quot;The occurrence that places the body (\&quot;\&quot; for the root&#x27;s), or without body an occurrence by its path from the root (O1/O4)&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;
+  ],
+  &quot;title&quot;: &quot;set_isolation&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Commands &gt; Visibility and display
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_isolation` | `items`: `{&quot;body&quot;: &quot;F3.b0&quot;, &quot;occurrence&quot;: &quot;O1&quot;}` (a body, in the occurrence that places it, none for the root&#x27;s) or `{&quot;occurrence&quot;: &quot;O1/O4&quot;}` (an occurrence by its path); none: unisolate | undo step `Isolate 2 item(s)` / `Unisolate`; an occurrence that is not there is refused |
+
+### Body geometry in a sketch&#x27;s plane &gt; Out of the plane
+
+The visible bodies are those the view shows: a body hidden by its light
+bulb or by one of an occurrence above it is left out, and so is one that
+Isolate (`set_isolation`) leaves out of the view (mitcad#1702, GitHub
+#254: the Dimension tool hovered and picked edges of components Isolate
+hid), the sketch&#x27;s own component&#x27;s included when the isolation leaves
+it out. Isolate and Unisolate change the bodies looked at, so the
+[key](#the-key-of-a-sketchs-body-geometry-mitcad1646) too.
+</pre></details></body></html>

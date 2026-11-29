@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad mesh_repair</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="mesh_repair.json">Native JSON</a></nav><h1>mesh_repair</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Mesh tools for reverse engineering &gt; Repair</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;mesh_repair&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;tolerance&quot;: 0.01, &quot;max_hole&quot;: 10}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Repair
+
+```json
+{&quot;type&quot;: &quot;mesh_repair&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;tolerance&quot;: 0.01, &quot;max_hole&quot;: 10}
+```
+
+A new mesh body repaired, in this order:
+
+1. **Weld:** vertices within `tolerance` (mm, 0 to 1; 0 welds none) of a
+   vertex kept before them are that vertex (the nearest).
+2. Triangles left with two corners the same go (without area), and of
+   triangles on the same three vertices all but the first (lying on
+   another).
+3. **Manifold:** at an edge of more than two triangles the two largest
+   stay; a vertex where separate fans of triangles touch becomes one
+   vertex per fan.
+4. **Orient:** the triangles are turned to agree with their neighbours
+   across every edge, a closed shell outwards, an open surface the way
+   most of its area already faced; a piece that cannot be oriented (a
+   one-sided surface) is left as it was, with a warning.
+5. **Holes** up to `max_hole` across (mm; the diagonal of the box of the
+   hole&#x27;s rim) are filled: ears clipped in the rim&#x27;s plane, or a fan to
+   its centre where no ear is free (at most 4096 edges round). Without
+   `max_hole` no hole is filled.
+
+Information, in words: `Welded 478 vertices, removed 1 triangle lying on
+another, turned 1 triangle to face the same way as their neighbors,
+filled 1 hole; 1 hole larger than the size to fill left open`, or `the
+mesh needed no repair`. Default name `Repair&lt;n&gt;`.
+</pre></details></body></html>

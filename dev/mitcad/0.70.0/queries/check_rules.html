@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad check_rules</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="check_rules.json">Native JSON</a></nav><h1>check_rules</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Configurations: options, rows and rules &gt; Commands and queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Configurations: options, rows and rules &gt; Commands and queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `check_rules` | `limit` (optional, default 100000) | the report below |
+
+### Component libraries &gt; Configuration tables
+
+A design&#x27;s table of sizes and options (`configurations` in the design
+file, left out when empty) is described in
+[Configurations](#configurations-options-rows-and-rules) (mitcad#797):
+its options, open and closed tables, rows, rules, the cascade, the
+`configure` command and query and `check_rules`. A library&#x27;s design is
+inserted in one of its rows (`config` below). A design written before
+mitcad#798, whose table has `selectors`, opens as a closed table whose
+options are text parameters made from the selectors.
+
+### Configurations: options, rows and rules &gt; Commands and queries
+
+**Check Rules** (`check_rules`) goes through every combination of the
+options&#x27; finite domains (lists, and ranges with a step, a minimum and a
+maximum) up to `limit` combinations; above it, it samples `limit` of them
+evenly and says so. The report: `combinations` (how many there are, or
+null when a domain is not finite), `checked`, `sampled`, `never_allowed`
+([{`option`, `text`}]: values the cascade never keeps), `never_applies`
+(rules whose `when` never holds), `empty` ([{`option`, `rules`,
+`values`}]: combinations of earlier options that leave an option no
+value), `rows` ([{`row`, `rule`, `message`}]: rows that break a rule),
+`unrepairable` ([{`values`, `rule`, `message`}], at most 20: combinations
+the cascade cannot repair), `problems` and `lines` (the report in words).
+</pre></details></body></html>

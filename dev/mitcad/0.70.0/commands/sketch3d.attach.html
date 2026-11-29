@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch3d.attach</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch3d.attach.json">Native JSON</a></nav><h1>sketch3d.attach</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>3D sketches: `spatial_sketch` and `sketch3d` &gt; Linked references of 3D sketches</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch3d.attach.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Attaches a point to a source point, or puts it on a source curve or face. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch3d.attach\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch3d.attach&quot;,
+      &quot;point&quot;: &quot;p1&quot;,
+      &quot;sketch&quot;: &quot;F1&quot;,
+      &quot;source&quot;: &quot;origin&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch3d.attach&quot;
+    },
+    &quot;point&quot;: {
+      &quot;description&quot;: &quot;The point (p&lt;n&gt;)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;projected&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;The source projected onto the sketch&#x27;s plane instead of in true 3D&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The 3D sketch (its uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;source&quot;: {
+      &quot;description&quot;: &quot;The source: \&quot;origin\&quot;, or an object that names its kind by its keys ({\&quot;body\&quot;, \&quot;vertex\&quot;}, {\&quot;body\&quot;, \&quot;edge\&quot;, \&quot;at\&quot;}, {\&quot;body\&quot;, \&quot;face\&quot;}, {\&quot;sketch\&quot;, \&quot;point\&quot;}, {\&quot;sketch\&quot;, \&quot;curve\&quot;, \&quot;at\&quot;}, {\&quot;feature\&quot;}), with \&quot;occurrence\&quot; (and \&quot;context\&quot;) for another component&#x27;s geometry&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;object&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;point&quot;,
+    &quot;source&quot;
+  ],
+  &quot;title&quot;: &quot;sketch3d.attach&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>3D sketches: `spatial_sketch` and `sketch3d` &gt; Linked references of 3D sketches
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.attach` | `point`, `source`, `projected` (default false) | a source point: an attachment; a source curve: a Point on Curve relation on its reference curve, made or reused (`reference`); `made` the relation. A point attached already is refused (Detach first) |
+
+3D sketches: `spatial_sketch` and `sketch3d` &gt; Points on faces of 3D sketches
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.attach` | `point`, `source` a face | an On Face relation; `made` the relation. The same face twice is refused, `projected` is refused for a face; a point may lie on several faces (on two it slides along where they meet). A point attached to a source point is refused (Detach first) |
+
+## 3D sketches: `spatial_sketch` and `sketch3d`
+
+**The drawing tools** of the application (mitcad#1525, app/COMMANDS.md
+&quot;3D sketch drawing tools&quot;) send these commands as an API client would:
+a Line&#x27;s typed Offsets as `offsets` (a field not typed `null`, a typed 0
+kept as a driving 0), Axis and Length as `axis`, `sense` and `length`,
+Keep Axis as `axis` and `sense`, Keep Plane as `normal_axis` and
+`normal_sense`, a snap&#x27;s source as `start_source`, `end_source` or
+`source`; what a curve&#x27;s command does not take follows it in the same
+undo step, merged with `merge_undo` (`Add Line in 3DSketch1`): an
+attachment of a spline point or an arc&#x27;s centre (`sketch3d.attach`), a
+relation of a new point with the sketch&#x27;s own curve (`point_on`,
+`midpoint`), an offset typed for an arc&#x27;s or a spline&#x27;s point
+(`sketch3d.add_dimension` of type `offset` from the point before it).
+No command is only the tools&#x27;. Tests: `core/model-tests/api/src/sketch3d_tests.rs`
+(`the_drawing_tools_commands_make_one_step_each`: offsets with an
+explicit zero, Axis and Length, a free end&#x27;s two degrees of freedom, a
+merged Point on Curve undone as one step, a spline point&#x27;s offset, a
+Center Point Arc with Keep Plane, radius and arc length) and CLI
+`sketch3d_tools` (the same on the geometry kernel with a Midpoint snap of
+a box edge that follows the box).
+
+**Editing** in the application (mitcad#1526, app/COMMANDS.md &quot;3D sketch
+editing&quot;) sends these commands as an API client would: a relation or a
+dimension added from the selection (`sketch3d.add_constraint`,
+`sketch3d.add_dimension` without `value`: at what it measures; several
+alignments merged into one step), `sketch3d.set_dimension` and
+`sketch3d.set_driven` from the list, `sketch3d.remove` of a relation, a
+dimension or the selection (`dependents` once the user takes them),
+`sketch3d.fix`, `sketch3d.detach`, `sketch3d.attach` and
+`sketch3d.replace_reference` with a source picked in the view, and
+`sketch3d.drag` with `preview` while a point, a curve (its points by one
+offset) or a tangent handle is dragged, without it on release. Tests:
+`core/model-tests/api/src/sketch3d_tests.rs`
+(`tangent_handles_curves_and_dimensions_are_edited`),
+`core/model/src/spatial_sketch_tests.rs` (`a_dragged_tangent_handle_stays`)
+and CLI `sketch3d_edit` (W2, W3 and W17 through the commands).
+</pre></details></body></html>

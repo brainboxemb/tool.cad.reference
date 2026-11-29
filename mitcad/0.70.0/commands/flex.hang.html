@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad flex.hang</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="flex.hang.json">Native JSON</a></nav><h1>flex.hang</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Hanging cables</p><h2>Native command JSON Schema</h2><p><a href="../schemas/flex.hang.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Lets a Flex item hang toward the design&#x27;s direction of gravity: a session that changes nothing in the design until flex.hang_lock. Refused without a direction of gravity, or for an item without a route. Result: the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {\&quot;section\&quot;: \&quot;Hanging cables (mitcad#1713)\&quot;}. Its reference: model_reference {\&quot;command\&quot;: \&quot;flex.hang\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;flex.hang&quot;,
+      &quot;flex&quot;: &quot;F7&quot;
+    },
+    {
+      &quot;cmd&quot;: &quot;flex.hang&quot;,
+      &quot;damping&quot;: 0.6,
+      &quot;flex&quot;: &quot;F7&quot;,
+      &quot;pins&quot;: [
+        &quot;n1&quot;,
+        &quot;n4&quot;
+      ]
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;flex.hang&quot;
+    },
+    &quot;damping&quot;: {
+      &quot;description&quot;: &quot;How strongly the air holds it back, 0 to 1 (0.5 when left out)&quot;,
+      &quot;maximum&quot;: 1,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;flex&quot;: {
+      &quot;description&quot;: &quot;The Flex item (the feature&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;pins&quot;: {
+      &quot;description&quot;: &quot;The nodes that stay where they are; left out: both ends and every node attached to a face, an edge, a point or a port&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;flex&quot;
+  ],
+  &quot;title&quot;: &quot;flex.hang&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Hanging cables
+
+| Command | Fields | Result |
+|---|---|---|
+| `flex.hang` | `flex` (the item&#x27;s uid), `pins` (optional: the ids of the nodes that stay where they are; when left out, both ends and every node attached to a face, an edge, a point or a port: *Pins* above), `damping` (optional: 0 to 1, 0.5 when left out; *Damping* above) | the hanging item (below); refused without a direction of gravity (`set the direction of gravity first`), for a feature that is not a Flex item, or an item without a route |
+
+## Hanging cables
+
+- **Pins.** Each node is a point of the chain (its ends the chain&#x27;s
+  ends). By default (`flex.hang` without `pins`) both ends are pinned,
+  and so is every node attached to a face, an edge, a point or a port (a
+  clip: it stays attached to what it is attached to; one whose
+  attachment is lost stays where it was); only the nodes placed freely
+  in space are let go. Given `pins` replace the default; any node can be
+  pinned or let go (an end hangs free) with `flex.hang_set`. An end
+  pinned on a port also holds the next point, so the item leaves along
+  the port. Every other point is free.
+
+- **Damping.** It settles as a real hose does, with a slight swing: the
+  air holds every point back, as strongly as the session&#x27;s `damping` says
+  (0 to 1, 0.5 by default; given with `flex.hang`, changed with
+  `flex.hang_set`, for a panel to set): its velocity falls by
+  e^-(damping × 12) each second while it swings, and by up to
+  e^-(damping × 48) as the whole chain slows below 30 times its rest speed
+  (below), so that its last small swings die out (the default: 6 per
+  second, a slight overshoot; it rests within about two seconds). 0 is no
+  air at all: it swings on. Besides, whatever the damping, the item&#x27;s own
+  material damps its short wiggles (the rate of each joint&#x27;s change of
+  bend, by e^-60 a second; nothing of the chain&#x27;s swing as a whole), and a
+  push off an obstacle gives it no speed away from it (it does not
+  bounce). The bending&#x27;s constraint is the joint&#x27;s vector x0 + x2 - 2 x1
+  with a vector of multipliers, so that a nearly straight joint puts no
+  energy into the chain.
+</pre></details></body></html>

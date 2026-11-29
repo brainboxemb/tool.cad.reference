@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad groove</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="groove.json">Native JSON</a></nav><h1>groove</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Plastic part features &gt; lip, groove</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;lip&quot;, &quot;body&quot;: &quot;F17.b0&quot;, &quot;face&quot;: &quot;F18:offset_cap(F17:top)&quot;, &quot;width&quot;: 1, &quot;height&quot;: 2}
+{&quot;type&quot;: &quot;groove&quot;, &quot;body&quot;: &quot;F20.b0&quot;, &quot;face&quot;: &quot;F21:offset_cap(F20:top)&quot;, &quot;width&quot;: 1,
+ &quot;depth&quot;: 2, &quot;gap&quot;: 0.1, &quot;outside&quot;: true, &quot;rule&quot;: &quot;F2&quot;}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### lip, groove
+
+```json
+{&quot;type&quot;: &quot;lip&quot;, &quot;body&quot;: &quot;F17.b0&quot;, &quot;face&quot;: &quot;F18:offset_cap(F17:top)&quot;, &quot;width&quot;: 1, &quot;height&quot;: 2}
+{&quot;type&quot;: &quot;groove&quot;, &quot;body&quot;: &quot;F20.b0&quot;, &quot;face&quot;: &quot;F21:offset_cap(F20:top)&quot;, &quot;width&quot;: 1,
+ &quot;depth&quot;: 2, &quot;gap&quot;: 0.1, &quot;outside&quot;: true, &quot;rule&quot;: &quot;F2&quot;}
+```
+
+A band along a planar rim face: along its largest opening (an inner loop
+with no material over the face just inside it: the open end of a shelled
+body), or along its outer edge with `outside`. A lip raises the band
+`width` into the face and `height` up. A groove cuts it `width + gap` into
+the face and `depth + gap` down, `gap` defaulting to the rule&#x27;s clearance
+(else 0), the cutter reaching as far past the edge so that none of its
+walls lies on the body&#x27;s. Corners stay sharp; lines and arcs stay lines
+and arcs. Faces (`Kernel::rim_band`): `band_side(&lt;edge&gt;)` along the
+offset into the face and `band_edge(&lt;edge&gt;)` along the face&#x27;s edge they
+follow, `band_top` and `band_bottom`. Refused: a face that is not planar,
+one with no inner loop, one whose inner loops are the feet of features
+standing on it (&quot;not an opening&quot;), one with two openings alike in size
+(the second more than half the first&#x27;s area), a band that does not fit.
+</pre></details></body></html>

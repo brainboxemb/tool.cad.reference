@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad gravity</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="gravity.json">Native JSON</a></nav><h1>gravity</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Gravity &gt; Commands</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Gravity &gt; Commands
+
+| Query | Fields | Result |
+|---|---|---|
+| `gravity` | | `direction` (null without one), `source`, `source_direction` (what the source gives at the marker now), `hanging` (the uid of the Flex item that hangs, null when none does) |
+
+### Gravity &gt; The direction of gravity
+
+Stored in the design file (`gravity`, left out without one) and undone
+as any change: a unit vector in the design&#x27;s coordinates and what it was
+taken from.
+
+- Recompute reads the vector only: what it was taken from may change
+  later without the design changing; the `gravity` query says what that
+  gives now (`source_direction`), and `gravity.set` with it again takes
+  it.
+
+### Gravity &gt; Commands
+
+| Command | Fields | Result |
+|---|---|---|
+| `gravity.set` | `direction` [x, y, z] (any length), or `geometry` (a [reference](#references-to-geometry)) with `occurrence` (optional, the path it was picked at) and `reverse` (default false) | the `gravity` query&#x27;s answer; undo step `Set Gravity` |
+| `gravity.clear` | | the same; undo step `Clear Gravity` |
+</pre></details></body></html>

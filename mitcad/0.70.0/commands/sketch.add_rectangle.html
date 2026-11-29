@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.add_rectangle</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.add_rectangle.json">Native JSON</a></nav><h1>sketch.add_rectangle</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.add_rectangle.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;A dimensioned rectangle: a fixed first corner, horizontal and vertical sides, width and height dimensions. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.add_rectangle\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch.add_rectangle&quot;,
+      &quot;corner&quot;: [
+        0,
+        0
+      ],
+      &quot;height&quot;: 20,
+      &quot;sketch&quot;: &quot;F1&quot;,
+      &quot;width&quot;: &quot;w&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.add_rectangle&quot;
+    },
+    &quot;corner&quot;: {
+      &quot;description&quot;: &quot;The first corner, a new fixed point: [x, y] in mm, sketch coordinates (numbers only)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;height&quot;: {
+      &quot;description&quot;: &quot;The height: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;width&quot;: {
+      &quot;description&quot;: &quot;The width: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;corner&quot;,
+    &quot;width&quot;,
+    &quot;height&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.add_rectangle&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Sketch commands
+
+| Command | Fields | Notes |
+|---|---|---|
+| `sketch.add_rectangle` | `corner` [x, y] (a position only: the corner is a new fixed point; `sketch.rectangle` takes point ids), `width`, `height` (values) | a dimensioned rectangle: fixed first corner, horizontal and vertical constraints, `width` and `height` dimensions; result also `curves`, `region` |
+
+## Identities and names
+
+| What | Form | Notes |
+|---|---|---|
+| feature | `&quot;F7&quot;` | assigned when created and saved in the design file; its timeline position is separate |
+| body | `&quot;F7.b0&quot;` | the creating feature and a number; its display name (`Body1`) is separate and can be renamed |
+| component, occurrence | `&quot;C2&quot;`, `&quot;O3&quot;` | `C0` is the root component; names `Plate` and `Plate:2` are separate (see [Components and occurrences](#components-and-occurrences)) |
+| sketch point, curve | `&quot;p4&quot;`, `&quot;c3&quot;` | one id space per sketch; `sketch.add_rectangle` makes lines `c&lt;k&gt;`..`c&lt;k+3&gt;` (line i from corner i to i + 1, corners counter-clockwise from the anchor) and then their corner points, a circle a curve and its centre |
+| sketch constraint, dimension | `&quot;k2&quot;` | one id space per sketch |
+| sketch text | `&quot;t5&quot;` | numbered with the points and curves |
+| glyph contour of a text | `&quot;t5.g2.c1&quot;` | contour 1 of character 2 (spaces and line breaks counted) of text t5; usable wherever a curve id can stand in a name (`r{t5.g2.c0}`, `F3:side(t5.g2.c0)#1`, `#k` numbering the contour&#x27;s pieces) |
+| profile region | `&quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;` | the sorted segments of its outer boundary; a circle alone is `&quot;r{c5}&quot;`; an end where several curves meet is `c2+c5`, a free end `-` |
+| face | `&quot;F3:side(c1[c4,c2])&quot;`, `&quot;F3:end(r{…})#1&quot;` | named by the feature that made it; each feature type lists its face names below; `#k` numbers the pieces of a split face |
+| edge | `&quot;E{&lt;face&gt;\|&lt;face&gt;}&quot;` | the two faces that meet there, sorted by text; `#k` when several edges lie between the same faces |
+| vertex | `&quot;V{&lt;face&gt;\|&lt;face&gt;\|…}&quot;` | the faces that meet there, sorted |
+</pre></details></body></html>

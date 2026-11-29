@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad joint_holder</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="joint_holder.json">Native JSON</a></nav><h1>joint_holder</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Joints &gt; The component that holds the picks</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Joints &gt; The component that holds the picks
+
+| Query | Fields | Result |
+|---|---|---|
+| `joint_holder` | `occurrences` (two or more: each pick&#x27;s occurrence path from the root, uids or names; `&quot;&quot;` for the root&#x27;s own geometry), `component` (the one compared with it; the active one when left out) | `component` (the holder&#x27;s uid) and `name`, `path` (the occurrence path from the root that places it, uids; `&quot;&quot;` for the root), `active` and `active_name` (the component compared), `relation`, `picks` (per pick, in order: `path` from the holder, `top` the holder&#x27;s top-level occurrence it lies in, null for the holder&#x27;s own geometry, `occurrence` its name, `name` its component&#x27;s name, the holder&#x27;s for its own geometry), with `inside` also `whole` (a component name) and `whole_occurrence`; `error` when no joint joins the picks even there |
+
+### Joints &gt; The component that holds the picks
+
+A joint, an as-built joint, a rigid group or a constraint set moves,
+joins or holds only the units of its own component. Made in a
+sub-assembly, it cannot place that sub-assembly in its parent; made in
+the parent (`add_feature`&#x27;s or `add_joint`&#x27;s `component`), the same joint
+moves the sub-assembly&#x27;s occurrence whole, its own joints and rigid
+groups kept. The `joint_holder` query finds the lowest component that
+holds every pick, so that the application can offer it (app/COMMANDS.md,
+&quot;The component that holds the picks&quot;):
+
+| Query | Fields | Result |
+|---|---|---|
+| `joint_holder` | `occurrences` (two or more: each pick&#x27;s occurrence path from the root, uids or names; `&quot;&quot;` for the root&#x27;s own geometry), `component` (the one compared with it; the active one when left out) | `component` (the holder&#x27;s uid) and `name`, `path` (the occurrence path from the root that places it, uids; `&quot;&quot;` for the root), `active` and `active_name` (the component compared), `relation`, `picks` (per pick, in order: `path` from the holder, `top` the holder&#x27;s top-level occurrence it lies in, null for the holder&#x27;s own geometry, `occurrence` its name, `name` its component&#x27;s name, the holder&#x27;s for its own geometry), with `inside` also `whole` (a component name) and `whole_occurrence`; `error` when no joint joins the picks even there |
+
+- `relation`: `same` (the compared component is the holder), `inside`
+  (it is placed under the pick of `whole_occurrence`: a joint made in it
+  moves only its own parts, one made in the holder moves `whole` as a
+  whole), `above` (it holds the holder: every pick lies in one of its
+  top-level occurrences, which a joint made in it moves only whole) or
+  `apart`.
+
+- `error`, in words: every pick on one occurrence (`both picks are on
+  Pin:1: a joint joins two different components`). A rigid group that
+  joins both sides in the holder is not found here: the joint&#x27;s recompute
+  says so (`both sides move as one (a rigid group joins …)`).
+
+- Refused: fewer than two picks, a path that does not lead from the root
+  (`no occurrence Frame:1/X`).
+
+```json
+{&quot;query&quot;: &quot;joint_holder&quot;, &quot;occurrences&quot;: [&quot;Roller:1/Shaft:1&quot;, &quot;Frame:1&quot;]}
+{&quot;component&quot;: &quot;C0&quot;, &quot;name&quot;: &quot;Root&quot;, &quot;path&quot;: &quot;&quot;, &quot;active&quot;: &quot;C1&quot;, &quot;active_name&quot;: &quot;Roller&quot;,
+ &quot;relation&quot;: &quot;inside&quot;, &quot;whole&quot;: &quot;Roller&quot;, &quot;whole_occurrence&quot;: &quot;O1&quot;,
+ &quot;picks&quot;: [{&quot;path&quot;: &quot;O1/O2&quot;, &quot;top&quot;: &quot;O1&quot;, &quot;occurrence&quot;: &quot;Roller:1&quot;, &quot;name&quot;: &quot;Roller&quot;},
+           {&quot;path&quot;: &quot;O5&quot;, &quot;top&quot;: &quot;O5&quot;, &quot;occurrence&quot;: &quot;Frame:1&quot;, &quot;name&quot;: &quot;Frame&quot;}]}
+```
+
+Model test: `joint_holder_tests.rs` (`joint_holder` in
+`core/model/src/joints.rs`).
+</pre></details></body></html>

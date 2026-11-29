@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad selection_sets</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="selection_sets.json">Native JSON</a></nav><h1>selection_sets</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Selection sets</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Selection sets
+
+| Query | Fields | Result |
+|---|---|---|
+| `selection_sets` | | every set in the order added: `name`, `members`: each with `kind` (`body`, `component`, `feature`), its reference (`body` or `feature`), `occurrence` (the path, `&quot;&quot;` in the root), `path_name` (`Arm:1/Pin:2`, when placed by an occurrence), `component` (the component it is in), `name` (its current name: the body&#x27;s, the feature&#x27;s, the occurrence&#x27;s), `type` (a feature&#x27;s type: `sketch`, `extrude`, `joint`, …), `exists` (its item is in the design) and `active` (false for a feature suppressed or after the timeline marker, and a body that is not at the marker) |
+
+## Selection sets
+
+- **The design file** keeps the sets in `selection_sets` (`name`,
+  `members` as above, with uids), left out when there are none; a member
+  whose item the file does not have is left out when the design is read,
+  a name listed twice is refused.
+</pre></details></body></html>

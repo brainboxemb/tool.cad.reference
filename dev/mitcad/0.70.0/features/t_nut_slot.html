@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad t_nut_slot</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="t_nut_slot.json">Native JSON</a></nav><h1>t_nut_slot</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Sheet process profiles &gt; T-Nut Slot</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;cmd&quot;:&quot;add_feature&quot;,&quot;def&quot;:{&quot;type&quot;:&quot;t_nut_slot&quot;,&quot;body&quot;:&quot;F7.b0&quot;,&quot;face&quot;:&quot;F7:side1&quot;,
+ &quot;mating_body&quot;:&quot;F8.b0&quot;,&quot;screw_diameter&quot;:3,&quot;slot_length&quot;:12,&quot;nut_width&quot;:5.5,
+ &quot;nut_thickness&quot;:2.4,&quot;nut_distance&quot;:6}}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### T-Nut Slot
+
+```json
+{&quot;cmd&quot;:&quot;add_feature&quot;,&quot;def&quot;:{&quot;type&quot;:&quot;t_nut_slot&quot;,&quot;body&quot;:&quot;F7.b0&quot;,&quot;face&quot;:&quot;F7:side1&quot;,
+ &quot;mating_body&quot;:&quot;F8.b0&quot;,&quot;screw_diameter&quot;:3,&quot;slot_length&quot;:12,&quot;nut_width&quot;:5.5,
+ &quot;nut_thickness&quot;:2.4,&quot;nut_distance&quot;:6}}
+```
+
+The screw-and-nut joint of laser sheet, beside Mortise and Tenon&#x27;s tab and
+slot (`features/t_nut_slot.rs`): a slot `screw_diameter` plus the
+`clearance` (default 0.1 mm) on each side wide and `slot_length` deep from
+the planar end face, a pocket `nut_width` plus the clearance on each side
+across it and `nut_thickness` plus the clearance on each side deep, its
+near side `nut_distance` from the face, both through the plate&#x27;s thickness;
+in `mating_body` (optional) the screw&#x27;s hole, a cylinder of the slot&#x27;s
+width along the face&#x27;s normal through that plate. The face&#x27;s axes are
+Mortise and Tenon&#x27;s (x along its longest straight edge). `count` slots
+(default 1) lie in the middles of equal shares of the face&#x27;s length.
+Refused in words: a face that is not planar, &quot;the nut must be wider than
+the screw&quot;, &quot;the nut&#x27;s pocket reaches past the slot&#x27;s end: make the slot
+longer&quot;, slots that do not fit along the face.
+</pre></details></body></html>

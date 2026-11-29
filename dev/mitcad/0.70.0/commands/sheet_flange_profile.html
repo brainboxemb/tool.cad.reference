@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sheet_flange_profile</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sheet_flange_profile.json">Native JSON</a></nav><h1>sheet_flange_profile</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Folded sheet features &gt; A flange&#x27;s profile sketch</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sheet_flange_profile.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Makes a flange&#x27;s profile sketch on the wall where the flange puts it (a flange_wall construction plane and a sketch on it, at the marker, one undo step), or moves the plane of the profile the definition names onto the wall. Result: sketch, plane, added. Its reference: model_reference {\&quot;command\&quot;: \&quot;sheet_flange_profile\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sheet_flange_profile&quot;,
+      &quot;def&quot;: {
+        &quot;angle&quot;: 1.5,
+        &quot;body&quot;: &quot;F3.b0&quot;,
+        &quot;boundary&quot;: {
+          &quot;curve&quot;: {
+            &quot;segment&quot;: &quot;c2[c1,c3]&quot;,
+            &quot;sketch&quot;: &quot;F2&quot;,
+            &quot;type&quot;: &quot;sketch&quot;
+          },
+          &quot;panel&quot;: {
+            &quot;feature&quot;: &quot;F3&quot;,
+            &quot;slot&quot;: 0
+          }
+        },
+        &quot;length&quot;: {
+          &quot;mode&quot;: &quot;tangent&quot;,
+          &quot;value&quot;: 15
+        },
+        &quot;position&quot;: &quot;inside&quot;,
+        &quot;type&quot;: &quot;sheet_flange&quot;
+      }
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sheet_flange_profile&quot;
+    },
+    &quot;def&quot;: {
+      &quot;description&quot;: &quot;A feature definition: its type and that type&#x27;s fields. model_reference {\&quot;feature\&quot;: \&quot;&lt;type&gt;\&quot;} gives a type&#x27;s fields and an example definition.&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;description&quot;: &quot;The feature type&quot;,
+          &quot;enum&quot;: [
+            &quot;sketch&quot;,
+            &quot;extrude&quot;,
+            &quot;fillet&quot;,
+            &quot;chamfer&quot;,
+            &quot;shell&quot;,
+            &quot;draft&quot;,
+            &quot;offset_face&quot;,
+            &quot;delete_face&quot;,
+            &quot;replace_face&quot;,
+            &quot;split_body&quot;,
+            &quot;split_face&quot;,
+            &quot;construction_plane&quot;,
+            &quot;construction_axis&quot;,
+            &quot;construction_point&quot;,
+            &quot;base&quot;,
+            &quot;revolve&quot;,
+            &quot;hole&quot;,
+            &quot;thread&quot;,
+            &quot;rectangular_pattern&quot;,
+            &quot;circular_pattern&quot;,
+            &quot;path_pattern&quot;,
+            &quot;mirror&quot;,
+            &quot;combine&quot;,
+            &quot;move&quot;,
+            &quot;align&quot;,
+            &quot;scale&quot;,
+            &quot;box&quot;,
+            &quot;cylinder&quot;,
+            &quot;sphere&quot;,
+            &quot;torus&quot;,
+            &quot;sweep&quot;,
+            &quot;loft&quot;,
+            &quot;pipe&quot;,
+            &quot;coil&quot;,
+            &quot;rib&quot;,
+            &quot;web&quot;,
+            &quot;component_from_bodies&quot;,
+            &quot;move_occurrence&quot;,
+            &quot;capture_position&quot;,
+            &quot;helix&quot;,
+            &quot;joint&quot;,
+            &quot;as_built_joint&quot;,
+            &quot;joint_origin&quot;,
+            &quot;rigid_group&quot;,
+            &quot;constraint_set&quot;,
+            &quot;placeholder&quot;,
+            &quot;pattern_at_points&quot;,
+            &quot;sheet_rules&quot;,
+            &quot;sheet_face&quot;,
+            &quot;sheet_flange&quot;,
+            &quot;sheet_bend&quot;,
+            &quot;sheet_fold&quot;,
+            &quot;sheet_corner_round&quot;,
+            &quot;sheet_corner_chamfer&quot;,
+            &quot;sheet_unfold&quot;,
+            &quot;sheet_refold&quot;,
+            &quot;sheet_cut&quot;,
+            &quot;remove_body&quot;,
+            &quot;sheet_corner_relief&quot;,
+            &quot;derive&quot;,
+            &quot;derived_part&quot;,
+            &quot;bound_length&quot;,
+            &quot;sheet_contour&quot;,
+            &quot;sheet_perforate&quot;,
+            &quot;sheet_convert&quot;,
+            &quot;motion_link&quot;,
+            &quot;emboss&quot;,
+            &quot;bounding_solid&quot;,
+            &quot;boundary_fill&quot;,
+            &quot;mesh_convert&quot;,
+            &quot;patch&quot;,
+            &quot;stitch&quot;,
+            &quot;thicken&quot;,
+            &quot;offset_surface&quot;,
+            &quot;ruled_surface&quot;,
+            &quot;extend_surface&quot;,
+            &quot;trim_surface&quot;,
+            &quot;untrim_surface&quot;,
+            &quot;unstitch&quot;,
+            &quot;reverse_normal&quot;,
+            &quot;blend_surface&quot;,
+            &quot;boundary_surface&quot;,
+            &quot;match_surface&quot;,
+            &quot;fair_surface&quot;,
+            &quot;plastic_rule&quot;,
+            &quot;boss&quot;,
+            &quot;lip&quot;,
+            &quot;groove&quot;,
+            &quot;snap_fit&quot;,
+            &quot;rest&quot;,
+            &quot;body_transfer&quot;,
+            &quot;gear&quot;,
+            &quot;move_face&quot;,
+            &quot;scale_pattern&quot;,
+            &quot;pulley&quot;,
+            &quot;printable_bearing&quot;,
+            &quot;dogbone&quot;,
+            &quot;mortise_tenon&quot;,
+            &quot;envelope&quot;,
+            &quot;intersection_curve&quot;,
+            &quot;spatial_sketch&quot;,
+            &quot;flex&quot;,
+            &quot;coordinate_system&quot;,
+            &quot;helix_curve&quot;,
+            &quot;form&quot;,
+            &quot;edge_frame&quot;,
+            &quot;fill_cavity&quot;,
+            &quot;press_pull&quot;,
+            &quot;finger_joint&quot;,
+            &quot;t_nut_slot&quot;,
+            &quot;flat_pack&quot;,
+            &quot;panelize&quot;,
+            &quot;mesh_decimate&quot;,
+            &quot;mesh_repair&quot;,
+            &quot;mesh_remove&quot;,
+            &quot;mesh_segment&quot;,
+            &quot;mesh_fit_surface&quot;,
+            &quot;cone&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;x-mitcad-reference&quot;: &quot;model_reference {\&quot;feature\&quot;: \&quot;&lt;type&gt;\&quot;}&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;def&quot;
+  ],
+  &quot;title&quot;: &quot;sheet_flange_profile&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;def is a sheet_flange definition (model_reference {\&quot;feature\&quot;: \&quot;sheet_flange\&quot;}).&quot;,
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### A flange&#x27;s profile sketch
+
+A `sheet_flange` may take `profile`, a sketch before it whose closed
+region on the bend line is the wall&#x27;s outline instead of the rectangle of
+`length`, `offsets` and `width` (GitHub mitcad/Mitcad#237). The sketch is
+read in the wall&#x27;s own sketch frame: its origin on the wall&#x27;s root line
+(the bend&#x27;s moving tangent line) at the middle of the selected boundary,
+`x` along that line (against the boundary&#x27;s canonical axial direction
+`e`) and `y` along the wall away from the bend, on the wall&#x27;s front
+surface. Its `x` axis is the bend line:
+
+- the wall is the one region of the sketch with a straight side on the
+  bend line and its material above it (holes in it stay holes; regions
+  away from the line are not used). That side, drawn by one line or by
+  several in a row, is the bend&#x27;s span: it lies within the boundary
+  (from `-L/2` to `L/2` for a boundary `L` long), and the flange&#x27;s
+  `offsets` are where it leaves the boundary free, with the reliefs a
+  flange with offsets gets;
+- the rest of the outline may slant, taper, curve (lines, arcs, circles,
+  ellipses and splines) or pass the boundary&#x27;s ends beside the bend (an
+  overhang, as a width from the middle makes one; it starts at the bend&#x27;s
+  moving tangent line);
+- the outline&#x27;s curves name the wall&#x27;s edges (`{&quot;type&quot;:&quot;sketch&quot;,
+  &quot;sketch&quot;:&quot;F5&quot;,&quot;segment&quot;:…}`), its side on the bend line is the flange&#x27;s
+  generated curve 53, as the rectangular wall&#x27;s root.
+
+The flange keeps one bend: a `profile` takes no `offsets`, `width`, `hem`
+or `corner` (refused in words), and its `length` is not used. A region
+across the bend line, none or more than one with a side on it, a side on
+the line in more than one place, or one past the boundary&#x27;s ends is
+refused in words without ids, as `The flange&#x27;s profile crosses the bend
+line; the wall&#x27;s outline must stay on the wall&#x27;s side of it.` Editing the
+sketch updates the flange, Unfold and the Flat Pattern; the profile&#x27;s 2D
+outline is used wherever the sketch lies.
+
+The profile sketch&#x27;s plane follows the wall (mitcad#1776, GitHub
+mitcad/Mitcad#310): `sheet_flange_profile` puts it on a construction
+plane of the type `flange_wall`, which is the wall&#x27;s sketch frame above,
+worked out again at every recompute from the sheet before the plane and
+the boundary, angle, radius and position of the flange whose `profile`
+is a sketch on it (the first such flange in the timeline). After the
+sheet&#x27;s edge moves (a base sketch&#x27;s dimension changed) or the flange&#x27;s
+angle, radius or position changes, the sketch lies on the wall when it is
+opened and shown; its curves stay where they are in the wall&#x27;s frame.
+Until a flange names the sketch (while a new flange&#x27;s profile is drawn)
+the plane is the frame stored with it. A design from an earlier version
+whose profile sketch lies on a fixed construction plane of its own (one
+no other feature refers to) gets the `flange_wall` plane when it is
+opened, with the same frame, so nothing moves in the wall&#x27;s frame. A
+flange whose sketch the user put on another plane, and that no longer
+lies on its wall, warns `The flange&#x27;s profile sketch no longer lies on
+its wall; Edit Profile in the Flange panel puts it back there.`
+
+```json
+{&quot;cmd&quot;:&quot;sheet_flange_profile&quot;,
+ &quot;def&quot;:{&quot;type&quot;:&quot;sheet_flange&quot;,&quot;body&quot;:&quot;F3.b0&quot;,
+        &quot;boundary&quot;:{&quot;panel&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},
+                    &quot;curve&quot;:{&quot;type&quot;:&quot;sketch&quot;,&quot;sketch&quot;:&quot;F2&quot;,&quot;segment&quot;:&quot;c2[c1,c3]&quot;}},
+        &quot;angle&quot;:1.5707963267948966,&quot;length&quot;:{&quot;mode&quot;:&quot;tangent&quot;,&quot;value&quot;:15},
+        &quot;position&quot;:&quot;inside&quot;}}
+```
+
+`sheet_flange_profile` makes a flange&#x27;s profile sketch from its
+definition `def` (as `add_feature` takes it; its values may be
+expressions), read against the sheet at the timeline marker (while a
+Flange is edited the marker stands just before it): a hidden
+`flange_wall` construction plane on the wall and a sketch on it
+(`Plane1`, `Sketch2`),
+both at the marker, before the flange, in one undo step `Add Sketch2 as a
+flange&#x27;s profile`. The sketch holds the wall the flange&#x27;s length and width
+give now: a rectangle over the part of the boundary the bend covers (an
+overhang past the boundary&#x27;s ends is left to the sketch), its two corners
+on the bend line fixed there, its sides vertical, its far side horizontal
+and its length along the wall a dimension (a flange without a wall starts
+with 10 mm). For a `def` that has a `profile` already, the command makes
+that profile&#x27;s plane a `flange_wall` plane (a fixed plane of an earlier
+design) with its stored frame where the definition&#x27;s angle, radius and
+position put the wall (`Move Plane1 onto the flange&#x27;s wall`; nothing
+when it is such a plane there already; a sketch that is not on a fixed or
+`flange_wall` plane of its own is refused). Once the flange is in the
+timeline, the plane follows the flange as it is there. It answers `{&quot;sketch&quot;:&quot;F5&quot;,&quot;plane&quot;:&quot;F4&quot;,&quot;added&quot;:2}` (`added`:
+the features it put before the flange, 0 when it moved the plane). The
+flange then names the sketch: `&quot;profile&quot;:&quot;F5&quot;`.
+
+
+### Sheet process profiles &gt; Standard boxes
+
+`add_glue_flap` makes the flange&#x27;s profile sketch on its wall
+(`sheet_flange_profile`), turns its rectangle into a trapezoid (its root
+along the edge `inset`, default 0, in from each end, its sides slanting in
+by `taper` degrees, default 15, 0 to 60) and adds the flange with that
+`profile`, one undo step &quot;Glue Flap&quot;; the answer has the flange&#x27;s `uid` and
+its `profile`. A taper and inset that leave no flap are refused in words.
+OCCT: `cli.sheet_glue_flap`; a **reverse crease** is a fold whose inside is on the
+sheet&#x27;s back: its crease row is matched as `inner`/`outer` by its side, and
+the die line writes it on `CREASE_REVERSE`.
+</pre></details></body></html>

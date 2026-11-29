@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad set_filament_changes</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="set_filament_changes.json">Native JSON</a></nav><h1>set_filament_changes</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Filament changes at print heights</p><h2>Native command JSON Schema</h2><p><a href="../schemas/set_filament_changes.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Sets the whole schedule of filament changes and pauses of the design or of a print plate. Result: changes (the schedule as kept, sorted upwards). Its reference: model_reference {\&quot;command\&quot;: \&quot;set_filament_changes\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;changes&quot;: [
+        {
+          &quot;height&quot;: 4,
+          &quot;kind&quot;: &quot;pause&quot;,
+          &quot;message&quot;: &quot;Insert the magnets&quot;
+        }
+      ],
+      &quot;cmd&quot;: &quot;set_filament_changes&quot;
+    },
+    {
+      &quot;changes&quot;: [],
+      &quot;cmd&quot;: &quot;set_filament_changes&quot;,
+      &quot;plate&quot;: &quot;Vase&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;changes&quot;: {
+      &quot;description&quot;: &quot;The whole schedule; [] takes it away&quot;,
+      &quot;items&quot;: {
+        &quot;additionalProperties&quot;: false,
+        &quot;properties&quot;: {
+          &quot;appearance&quot;: {
+            &quot;description&quot;: &quot;change: its appearance (else the material&#x27;s default)&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;at&quot;: {
+            &quot;description&quot;: &quot;Instead of height: a plane, a construction plane (\&quot;F5\&quot;), an origin plane (xy, xz, yz) or a planar face {\&quot;body\&quot;, \&quot;face\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Filament changes at planes and faces\&quot;})&quot;,
+            &quot;type&quot;: [
+              &quot;string&quot;,
+              &quot;object&quot;
+            ]
+          },
+          &quot;body&quot;: {
+            &quot;description&quot;: &quot;With at a plane: the body (F2.b0) the height is measured from&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;height&quot;: {
+            &quot;description&quot;: &quot;Where: mm above the print bed&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;kind&quot;: {
+            &quot;description&quot;: &quot;A change to another filament (the default) or a pause&quot;,
+            &quot;enum&quot;: [
+              &quot;change&quot;,
+              &quot;pause&quot;
+            ],
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;material&quot;: {
+            &quot;description&quot;: &quot;change: the material printed from there&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;message&quot;: {
+            &quot;description&quot;: &quot;pause: the message shown&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;set_filament_changes&quot;
+    },
+    &quot;plate&quot;: {
+      &quot;description&quot;: &quot;A print plate by id or name; the design&#x27;s own schedule when left out&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;changes&quot;
+  ],
+  &quot;title&quot;: &quot;set_filament_changes&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Filament changes at print heights
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_filament_changes` | `plate` (a print plate&#x27;s id or name; the design&#x27;s own schedule when left out); `changes`: the whole schedule, `[{height, kind, material, appearance, message}]` (or `at` and `body` in place of `height`: [at planes and faces](#filament-changes-at-planes-and-faces)) (`kind` `change`, the default, or `pause`); `[]` takes it away (a plate then prints with the design&#x27;s) | `{&quot;changes&quot;}`, the schedule as kept (sorted upwards); undo step `Set Filament Changes`, `Set Filament Changes of Short`, or `Clear Filament Changes…`, which recomputes nothing; none when nothing changes. Refused: an unknown plate, material or appearance, a height out of range, two events at one height, a change without a material, a pause with one, a message on a change |
+
+## Filament changes at print heights
+
+```json
+{&quot;cmd&quot;: &quot;set_filament_changes&quot;, &quot;changes&quot;: [
+  {&quot;height&quot;: 10, &quot;material&quot;: &quot;pla_two&quot;, &quot;appearance&quot;: &quot;blue_pla&quot;},
+  {&quot;height&quot;: 4, &quot;kind&quot;: &quot;pause&quot;, &quot;message&quot;: &quot;Insert the magnets&quot;}]}
+{&quot;query&quot;: &quot;filament_changes&quot;}
+→ {&quot;plate&quot;: null, &quot;inherited&quot;: false, &quot;layer_height&quot;: 0.2, &quot;first_layer_height&quot;: 0.2,
+   &quot;changes&quot;: [{&quot;height&quot;: 4.0, &quot;kind&quot;: &quot;pause&quot;, &quot;message&quot;: &quot;Insert the magnets&quot;,
+                &quot;boundary&quot;: 4.0, &quot;print_z&quot;: 4.2, &quot;layer&quot;: 21, ...},
+               {&quot;height&quot;: 10.0, &quot;kind&quot;: &quot;change&quot;, &quot;material&quot;: &quot;pla_two&quot;,
+                &quot;appearance&quot;: &quot;blue_pla&quot;, &quot;material_name&quot;: &quot;PLA Two&quot;, &quot;color&quot;: &quot;#0000FF&quot;,
+                &quot;boundary&quot;: 10.0, &quot;print_z&quot;: 10.2, &quot;layer&quot;: 51, ...}], ...}
+```
+
+Tests: `print_changes` (validation, layer rounding, the events placed,
+the triangles cut into bands), `core/model-tests/print/src/filament_change_tests.rs`
+(mock kernel: the two-colour box edited, undone, redone, saved and
+reopened; each slicer&#x27;s file read back; a rotated print bed; two bodies
+sharing a plate and a conflict; a plate&#x27;s own schedule; `model_render`&#x27;s
+and USDZ&#x27;s print colours).
+
+### Filament changes at print heights &gt; Filament changes at planes and faces
+
+| Field | In | Meaning |
+|---|---|---|
+| `at` | `set_filament_changes` events, the file | The plane or face (a reference) instead of `height` |
+| `body` | the same | The body an event at a plane is measured from (none: the plate&#x27;s first) |
+| `height` | `filament_changes` rows | The height used: given, or worked out (null when left out) |
+| `source` | `filament_changes` rows, the export&#x27;s `filament_changes` | `height`, `plane` or `face` |
+| `place` | `filament_changes` rows | Where it is, in words (`10 mm`, `Plane3`, `a face of Body1`) |
+| `at`, `body`, `places` | `filament_changes` rows; `at`, `body` in the export&#x27;s events | The reference, the body measured from, a face&#x27;s place |
+| `left_out`, `warning` | `filament_changes` rows | Left out, and why in words |
+| `found_as` | `filament_changes` rows | A face an edit renamed, by the name it is found as (Auto Fix writes it) |
+| `event` | `filament_changes` rows | The event as the schedule keeps it (to edit and set again) |
+| `start`, `choices` | the `filament_changes` result | The filament the plate starts with (its first body&#x27;s `{material, appearance, name}`) and what a change can change to: each of the design&#x27;s own materials in each appearance it offers, `{material, appearance, name, color}` (Send to Slicer&#x27;s rows) |
+
+```json
+{&quot;cmd&quot;: &quot;set_filament_changes&quot;, &quot;changes&quot;: [
+  {&quot;at&quot;: &quot;F5&quot;, &quot;material&quot;: &quot;pla_two&quot;, &quot;appearance&quot;: &quot;blue_pla&quot;},
+  {&quot;at&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]})&quot;},
+   &quot;kind&quot;: &quot;pause&quot;, &quot;message&quot;: &quot;Insert the nuts&quot;}]}
+{&quot;query&quot;: &quot;filament_changes&quot;}
+→ {&quot;changes&quot;: [{&quot;height&quot;: 12.0, &quot;source&quot;: &quot;plane&quot;, &quot;at&quot;: &quot;F5&quot;, &quot;body&quot;: &quot;F2.b0&quot;,
+                &quot;place&quot;: &quot;Plane1&quot;, &quot;boundary&quot;: 12.0, &quot;print_z&quot;: 12.2, &quot;layer&quot;: 61, ...},
+               {&quot;height&quot;: 40.0, &quot;source&quot;: &quot;face&quot;, &quot;place&quot;: &quot;a face of Body1&quot;,
+                &quot;places&quot;: [{&quot;kind&quot;: &quot;face&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;name&quot;: &quot;F2:end(…)&quot;}],
+                &quot;left_out&quot;: true, ...}], ...}
+```
+
+Tests: `core/model-tests/print/src/filament_change_tests.rs` (mock kernel:
+a change at a construction plane follows its offset, one at a face follows
+the body&#x27;s growth, a plane not level in the print orientation is left out
+with its warning, two bodies at different levels warn once, save and
+reopen keep the references; the Bambu-family and PrusaSlicer events carry
+the plane&#x27;s height and move with it); `print_changes` (the references&#x27;
+validation, the ring&#x27;s segments).
+
+### Filament changes at print heights &gt; A trial event
+
+The `filament_changes` query also takes `trial`, one event as
+`set_filament_changes` takes it, which is not in the schedule (Filament
+Change&#x27;s plane or face picked, before its OK): the result&#x27;s `trial` is
+`{height, place, body, warning}`, where it would be on the plate (`plate`;
+the design&#x27;s schedule when left out), measured as the schedule&#x27;s own events
+are: `height` above the print bed (null when it would be left out, then
+with its `warning` in words), `place` in words and, at a plane or face,
+the `body` it is measured from. Nothing changes. Test:
+`a_trial_event_gives_its_height_without_changing_the_schedule`.
+</pre></details></body></html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch3d.add_constraint</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch3d.add_constraint.json">Native JSON</a></nav><h1>sketch3d.add_constraint</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>3D sketches: `spatial_sketch` and `sketch3d`</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch3d.add_constraint.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Adds a relation. Result: made. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch3d.add_constraint\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch3d.add_constraint&quot;,
+      &quot;constraint&quot;: {
+        &quot;a&quot;: &quot;p1&quot;,
+        &quot;b&quot;: &quot;p4&quot;,
+        &quot;type&quot;: &quot;coincident&quot;
+      },
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch3d.add_constraint&quot;
+    },
+    &quot;constraint&quot;: {
+      &quot;description&quot;: &quot;A relation as in the definition, without id: coincident, fix, attach, align, point_on, midpoint, tangent, equal, normal_align, on_sketch_plane, parallel, perpendicular, symmetric, concentric, curvature, on_plane; model_reference {\&quot;command\&quot;: \&quot;sketch3d.add_constraint\&quot;} gives their fields&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The 3D sketch (its uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;constraint&quot;
+  ],
+  &quot;title&quot;: &quot;sketch3d.add_constraint&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>3D sketches: `spatial_sketch` and `sketch3d`
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.add_constraint` | `constraint`: as in the definition without `id`: `coincident` (`a`, `b`: points), `fix` (`point`; `at` left out: where it is now), `attach` (`point`, `source`), `align` (`line`, `axis`, `sense`), `point_on` (`point`, `curve`: a line between its ends, an arc&#x27;s full circle, a spline within its range), `midpoint` (`point`, `curve`: a line or an arc), `tangent` (`a`, `b`: curves, `at`: their shared point; `sense` left out: taken from the geometry and then kept), `equal` (two lines&#x27; lengths or two arcs&#x27; or circles&#x27; radii), `normal_align` (`curve`, `axis`, `sense`: an arc&#x27;s or circle&#x27;s free normal), `on_sketch_plane` (`points`: their elevation groups join the sketch&#x27;s one On Sketch Plane relation), and `parallel`, `perpendicular`, `symmetric`, `concentric`, `curvature` and `on_plane` (see &quot;3D relations and dimensions&quot; below, mitcad#1661) | `made` the relation (the On Sketch Plane relation it joined); in-plane relations are a converted sketch&#x27;s only and refused |
+
+## 3D sketches: `spatial_sketch` and `sketch3d`
+
+Curves: `line` (`start`, `end`), `arc` (`center`, `start`, `end`, `normal`,
+`plane` {`axis`, `sense`} for a plane-bound one), `circle` (`center`,
+`radius`, `normal`, `plane`), `spline` (`degree`, `control`, `weights`,
+`knots`), `fitted_spline` (`points`, `closed`, `ends`, `tangents`: the
+end tangents C&#x27;(t) [start, end] the last solve left at a free or tangent
+end, null at another; the next solve starts from them, so a dragged
+handle stays, mitcad#1526), and a converted
+sketch&#x27;s `ellipse`, `elliptical_arc` and `reference`; each with
+`construction` when it is one. Relations as `sketch3d.add_constraint` takes
+them, with `id` (and a Fix&#x27;s `at`, a tangency&#x27;s `sense`); a converted
+sketch&#x27;s `in_plane` and `in_plane_fixed`. Dimensions as
+`sketch3d.add_dimension` takes them, with `id` and, when driving, `value`
+(the parameter&#x27;s name); a driven one with `reference` (its reference
+parameter&#x27;s name, mitcad#1661).
+
+**Editing** in the application (mitcad#1526, app/COMMANDS.md &quot;3D sketch
+editing&quot;) sends these commands as an API client would: a relation or a
+dimension added from the selection (`sketch3d.add_constraint`,
+`sketch3d.add_dimension` without `value`: at what it measures; several
+alignments merged into one step), `sketch3d.set_dimension` and
+`sketch3d.set_driven` from the list, `sketch3d.remove` of a relation, a
+dimension or the selection (`dependents` once the user takes them),
+`sketch3d.fix`, `sketch3d.detach`, `sketch3d.attach` and
+`sketch3d.replace_reference` with a source picked in the view, and
+`sketch3d.drag` with `preview` while a point, a curve (its points by one
+offset) or a tangent handle is dragged, without it on release. Tests:
+`core/model-tests/api/src/sketch3d_tests.rs`
+(`tangent_handles_curves_and_dimensions_are_edited`),
+`core/model/src/spatial_sketch_tests.rs` (`a_dragged_tangent_handle_stays`)
+and CLI `sketch3d_edit` (W2, W3 and W17 through the commands).
+
+### 3D sketches: `spatial_sketch` and `sketch3d` &gt; 3D relations and dimensions
+
+`sketch3d.add_constraint` takes, besides the relations above:
+
+| Relation | Fields | Rows and freedom |
+|---|---|---|
+| `parallel` | `a`, `b`: each a line (its direction from start to end) or an arc or circle (its normal) | parallel either way, with no intersection implied: two rows |
+| `perpendicular` | `a`, `b` as `parallel` | at right angles, no intersection implied: one row |
+| `symmetric` | `a`, `b` (points), `plane` | the points mirrored across the plane: their middle on it and the line between them along its normal (three rows) |
+| `concentric` | `a`, `b` (arcs or circles), `normal` (default true) | one centre (three rows; none when they share the centre point) and, with `normal`, parallel planes (two rows); `&quot;normal&quot;: false` keeps the centre only |
+| `curvature` | `a`, `b` (a spline and a line, an arc or a spline), `at` (the point where the spline ends and they join), `sense` (as a tangency&#x27;s) | curvature continuity (G2): the tangency&#x27;s rows and equal curvature vectors across the tangent (two rows); the spline&#x27;s end then is held as by a tangency (its tangent handle drags, a natural end&#x27;s curvature rows go); a cubic through fit points takes the rest from its next fit points |
+| `on_plane` | `points`, `plane` | each point on the plane (one row each; it slides on it) |
+
+### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Linked references of 3D sketches
+
+`sketch3d.add_point`&#x27;s `source`, `sketch3d.add_line`&#x27;s and
+`sketch3d.add_arc`&#x27;s `start_source` and `end_source`, and an `attach`
+relation of `sketch3d.add_constraint` take every source: a curve source
+puts the point on the curve. `sketch3d.detach` removes a point&#x27;s
+attachment or its relations with reference curves, and a record nothing
+uses any more goes with its last user (also when its last relation is
+removed or its last point deleted). The `sketch3d` query lists the records
+in `references`: [{`id` (`k3` or `c7`), `kind` (`point`, `curve`, or
+`face` for an On Face relation, mitcad#1549),
+`source`, `body`, `occurrence` (the link&#x27;s source path), `mode` (`include`
+or `project`), `users` (the attached point, or the relations with the
+reference curve), `status` (`ok`, `failed` with its `message`, or `unknown`
+when the last evaluation stopped before it)}].
+
+### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Points on faces of 3D sketches
+
+`sketch3d.add_point`&#x27;s `source`, `sketch3d.add_line`&#x27;s and
+`sketch3d.add_arc`&#x27;s `start_source` and `end_source`, and an `on_face`
+relation of `sketch3d.add_constraint` (`{&quot;type&quot;: &quot;on_face&quot;, &quot;point&quot;:
+&quot;p3&quot;, &quot;source&quot;: {...}}`) put a point on a face. `sketch3d.detach` removes
+a point&#x27;s On Face relations with its other links. The `sketch3d` query
+lists each On Face relation in `constraints` and in `references` with
+`kind` `face`, its `body`, `occurrence`, `users` (the point) and `status`.
+
+### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Shapes and lines on a rotated plane of 3D sketches
+
+`in_frame` relations come with the shapes only (`sketch3d.add_constraint`
+refuses them, as `in_plane`); the others can be added to any sketch. A
+sketch with them turns back into 2D only where its geometry lies in the
+sketch plane: they go with it as another frame plane&#x27;s do, a tilted
+ellipse, a text on a rotated plane and a circle&#x27;s normal held across the
+sketch&#x27;s normal are named. Tests:
+`core/model-tests/api/src/sketch3d_tests.rs`
+(`shapes_on_a_rotated_plane_are_solved_saved_and_read_again`: a circle, a
+rectangle, an ellipse, a polygon, a text and lines along the frame&#x27;s axes
+solved, saved and read again).
+</pre></details></body></html>

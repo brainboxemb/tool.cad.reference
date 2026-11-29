@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad reply_comment</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="reply_comment.json">Native JSON</a></nav><h1>reply_comment</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Comments</p><h2>Native command JSON Schema</h2><p><a href="../schemas/reply_comment.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Replies to a comment; its status stays. Result: reply (its number from 1), and attachments (the images&#x27; ids) when it has images. Its reference: model_reference {\&quot;command\&quot;: \&quot;reply_comment\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;reply_comment&quot;,
+      &quot;id&quot;: &quot;C1&quot;,
+      &quot;text&quot;: &quot;Done in Extrude2&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;attachments&quot;: {
+      &quot;description&quot;: &quot;Images to attach: a picture of the place or of the result; comment_attachment gives one back&quot;,
+      &quot;items&quot;: {
+        &quot;additionalProperties&quot;: false,
+        &quot;properties&quot;: {
+          &quot;data&quot;: {
+            &quot;description&quot;: &quot;The PNG or JPEG file&#x27;s bytes in base64, at most 4 MB of file&quot;,
+            &quot;minLength&quot;: 1,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;name&quot;: {
+            &quot;description&quot;: &quot;The file&#x27;s name, shown with the image (capture.png)&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;data&quot;
+        ],
+        &quot;type&quot;: &quot;object&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;author&quot;: {
+      &quot;description&quot;: &quot;Set by MCP to the client&#x27;s name; a value given is replaced&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;reply_comment&quot;
+    },
+    &quot;id&quot;: {
+      &quot;description&quot;: &quot;The comment (C3)&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;text&quot;: {
+      &quot;description&quot;: &quot;The reply&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;id&quot;,
+    &quot;text&quot;
+  ],
+  &quot;title&quot;: &quot;reply_comment&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Comments
+
+| Command | Fields | Result |
+|---|---|---|
+| `reply_comment` | `id`, `text`, `author`, optional `attachments` | `reply` (its number from 1), and `attachments` when it has images; undo step `Reply to C1`; the status stays |
+
+## Comments
+
+**Images** (mitcad#2011, GitHub mitcad/Mitcad#402). A comment and each
+reply may carry images: a picture of the place, marked up, or of the
+result (an agent&#x27;s too). `add_comment` and `reply_comment` take
+`attachments`, `[{&quot;data&quot;: &quot;&lt;base64&gt;&quot;, &quot;name&quot;: &quot;capture.png&quot;}]`: each a
+PNG or JPEG file of at most 4 MB (`the image is 5.2 MB, more than the 4
+MB a comment&#x27;s image may be`; `only PNG and JPEG images can be attached,
+and this one is BMP`; `image 2: …` for the second of several), its
+`name` cut to the file&#x27;s name (`image.png` when none). The images come
+with their comment or reply in its one undo step. Each is listed as:
+
+| Field | Meaning |
+|---|---|
+| `id` | `A1`, `A2`, …: one sequence for the design&#x27;s images, one past the largest ever used, so an id is not given again within the design and stays the image&#x27;s while it is there. |
+| `media_type` | `image/png` or `image/jpeg`. |
+| `width`, `height` | in pixels, from the file&#x27;s header. |
+| `bytes` | the file&#x27;s size. |
+| `sha256` | the file&#x27;s SHA-256, hex. |
+| `name` | the file&#x27;s name, no folders. |
+</pre></details></body></html>

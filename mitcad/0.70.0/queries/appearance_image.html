@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad appearance_image</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="appearance_image.json">Native JSON</a></nav><h1>appearance_image</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `appearance_image` | `id`, `map` (`base_color` default, `normal`, `roughness`, `metalness`, `occlusion`) | an embedded image of an appearance&#x27;s texture set: `data` (base64), `format`, `sha256` ([Textures](#textures), [Texture map sets](#texture-map-sets)) |
+
+### Commands &gt; Textures
+
+- The `appearance_image` query (`id`) gives an embedded image: `data`
+  (base64), `format` (`png`, `jpeg`) and `sha256`.
+
+### Commands &gt; Texture map sets
+
+- **`appearance_image`** takes `map` (`base_color`, the default, or a map
+  above) and gives that image.
+
+### Commands &gt; Built-in wood and panel textures
+
+- **Listed as embedded images:** the `appearances` query lists each image
+  as `&quot;embedded&quot;: true` with its `image_sha256`, as a design&#x27;s embedded
+  ones, `path` `&lt;id&gt;-color.jpg`, `&lt;id&gt;-normal.jpg`, `&lt;id&gt;-roughness.jpg`,
+  and `source` `{&quot;id&quot;: &quot;mitcad&quot;, &quot;asset&quot;: &quot;&lt;id&gt;&quot;, &quot;resolution&quot;: &quot;1k&quot;,
+  &quot;license&quot;: &quot;MIT&quot;}`; `appearance_image` gives the bytes. The query lists
+  no image data for any appearance (the images are megabytes, and the
+  application asks often).
+</pre></details></body></html>

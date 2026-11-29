@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad set_face_appearance</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="set_face_appearance.json">Native JSON</a></nav><h1>set_face_appearance</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Commands &gt; Appearances of faces</p><h2>Native command JSON Schema</h2><p><a href="../schemas/set_face_appearance.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Sets the appearance of faces of a body. Its reference: model_reference {\&quot;command\&quot;: \&quot;set_face_appearance\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;appearance&quot;: &quot;paint_red&quot;,
+      &quot;cmd&quot;: &quot;set_face_appearance&quot;,
+      &quot;faces&quot;: [
+        &quot;F2:top&quot;
+      ],
+      &quot;uid&quot;: &quot;F2.b0&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;appearance&quot;: {
+      &quot;description&quot;: &quot;An appearance&#x27;s id; null or left out: the faces show the body&#x27;s again&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;set_face_appearance&quot;
+    },
+    &quot;expression&quot;: {
+      &quot;description&quot;: &quot;Instead of appearance: an expression whose text names it, which it then follows (model_reference {\&quot;section\&quot;: \&quot;Bindings: values from expressions\&quot;}); \&quot;\&quot; removes it&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;faces&quot;: {
+      &quot;description&quot;: &quot;The faces&#x27; topological names at the marker (F2:side(c1[c4,c2]))&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;uid&quot;: {
+      &quot;description&quot;: &quot;The body&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;uid&quot;,
+    &quot;faces&quot;
+  ],
+  &quot;title&quot;: &quot;set_face_appearance&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Commands &gt; Appearances of faces
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_face_appearance` | `uid` (body), `faces` (topological names of faces of the body at the marker, `F2:side(c1[c4,c2])`), `appearance` (an id, or null: the faces show the body&#x27;s again), or `expression` ([Bindings](#bindings-values-from-expressions)) | undo step `Set Appearance of Face of Body1` / `Set Appearance of 2 Faces of Body1` / `Clear Appearance of Face of Body1` unless nothing changes; faces that are not there and names that are no face names are refused |
+
+Bindings: values from expressions
+
+| Command | `expression` | Undo step |
+|---|---|---|
+| `set_face_appearance` | as above, for the faces given | `Set Appearance of Face of Body1` |
+
+#### Import and export &gt; .f3d import with the timeline &gt; Appearances and materials of the file
+
+The import gives the replayed bodies the file&#x27;s appearances and
+materials, after the replay (part of its undo step):
+
+- A body gets its file body&#x27;s appearance (`set_body_appearance`): the
+  stored body the final comparison matched it with. Faces with
+  appearances of their own get theirs (`set_face_appearance`): the faces
+  of the replayed body through the stored face&#x27;s point (every piece of a
+  face the replay splits).
+
+### Import and export &gt; FreeCAD import (.FCStd)
+
+What the document gets:
+
+- Colours (mitcad#793), of stored bodies and of those the history makes
+  alike: each colour of FreeCAD&#x27;s view (0.21 `ShapeColor`, `Transparency`
+  and `DiffuseColor` per face; 1.0 `ShapeAppearance`, one material or one
+  per face) is one document appearance, `FreeCAD colour &lt;r&gt; &lt;g&gt; &lt;b&gt;` (with
+  its opacity when not opaque), made once however many bodies and faces
+  have it (`appearances` in the report). A body gets its object&#x27;s colour
+  (with colours per face the one most faces have), FreeCAD&#x27;s default grey
+  none; a face of another colour gets that colour&#x27;s appearance
+  (`set_face_appearance`): on a stored body the face at FreeCAD&#x27;s index,
+  on a rebuilt one (also one ending in a fallback) the face of the same
+  geometry, found as references are; faces not found (merged by FreeCAD&#x27;s
+  `Refine`) are counted in a warning. The report&#x27;s bodies give
+  `appearance` and `face_appearances`. No physical materials.
+
+### BUILD: timber construction &gt; Library metadata the model reads
+
+A part is **timber** when its merged block&#x27;s `kind` is `timber`; a design
+**has timber** when one of its BUILD parts is. A placed part whose block
+names a `material` (timber, sheets, their brackets and screws) takes its
+source&#x27;s body appearance and material, when the source&#x27;s bodies that set
+one set the same (a document appearance of the source is copied in); slot
+profiles keep their look. A cut-to-length part whose source gives the caps
+of its extrusion (`&lt;F&gt;:start(...)`, `&lt;F&gt;:end(...)`, its faces at z = 0 and
+L) one face appearance (`set_face_appearance`; the timber&#x27;s end grain,
+mitcad#484) shows it on its end faces, `&lt;F&gt;:end_a` and `&lt;F&gt;:end_b`, square
+or cut at an angle.
+</pre></details></body></html>

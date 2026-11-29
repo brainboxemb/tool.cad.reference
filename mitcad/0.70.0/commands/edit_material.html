@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad edit_material</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="edit_material.json">Native JSON</a></nav><h1>edit_material</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Materials</p><h2>Native command JSON Schema</h2><p><a href="../schemas/edit_material.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Changes the given fields of the design&#x27;s material (or, with library, that library&#x27;s item). Result: {} (with library: version, path, warnings). Its reference: model_reference {\&quot;command\&quot;: \&quot;edit_material\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;appearance&quot;: null,
+      &quot;cmd&quot;: &quot;edit_material&quot;,
+      &quot;density&quot;: 1.24,
+      &quot;id&quot;: &quot;custom1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;appearance&quot;: {
+      &quot;description&quot;: &quot;Its default appearance&#x27;s id (null: none)&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;appearances&quot;: {
+      &quot;description&quot;: &quot;Every appearance it offers, in order, in the place of its list&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;based_on&quot;: {
+      &quot;description&quot;: &quot;create_material only: the material whose fields it starts from: an id of the design&#x27;s (or a built-in one), or a library&#x27;s item {\&quot;library\&quot;: \&quot;base\&quot; | \&quot;user\&quot; | \&quot;project\&quot;, \&quot;id\&quot;} (Duplicate)&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;id&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;library&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;library&quot;,
+            &quot;id&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;class&quot;: {
+      &quot;description&quot;: &quot;Its class&quot;,
+      &quot;enum&quot;: [
+        &quot;metal&quot;,
+        &quot;plastic&quot;,
+        &quot;fdm_plastic&quot;,
+        &quot;resin&quot;,
+        &quot;wood&quot;,
+        &quot;other&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;edit_material&quot;
+    },
+    &quot;dataset&quot;: {
+      &quot;description&quot;: &quot;create_material only: the bundled material dataset&#x27;s entry it starts from (aluminum/6061/t6)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;density&quot;: {
+      &quot;description&quot;: &quot;Density, g/cm³&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;filament&quot;: {
+      &quot;description&quot;: &quot;Print Filament values by key in the key map&#x27;s JSON form (model_reference {\&quot;query\&quot;: \&quot;print_keys\&quot;}); in edit_material a key&#x27;s null removes it&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;id&quot;: {
+      &quot;description&quot;: &quot;create: its id (the next free custom&lt;n&gt; when left out); edit: the material changed (needed: the API refuses an edit without it)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;library&quot;: {
+      &quot;description&quot;: &quot;user or project: the command works on that library&#x27;s item instead of the design&#x27;s material (base is read-only)&quot;,
+      &quot;enum&quot;: [
+        &quot;user&quot;,
+        &quot;project&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;Its name (Material &lt;n&gt; when left out on create)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;origin&quot;: {
+      &quot;description&quot;: &quot;The library item it was copied from, {library, id, version, declined} (null: none)&quot;,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;project&quot;: {
+      &quot;description&quot;: &quot;The project&#x27;s folder, when the design is in one (the project library&#x27;s place)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;properties&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;Mechanical and thermal properties given (a null takes one away; model_reference {\&quot;section\&quot;: \&quot;Material properties\&quot;})&quot;,
+      &quot;properties&quot;: {
+        &quot;max_service_temperature&quot;: {
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;poissons_ratio&quot;: {
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;thermal_expansion&quot;: {
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;yield_strength&quot;: {
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;youngs_modulus&quot;: {
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;reference&quot;: {
+      &quot;description&quot;: &quot;Where its values came from (null takes it away)&quot;,
+      &quot;properties&quot;: {
+        &quot;grade&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;material&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;revision&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;source&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;source&quot;
+      ],
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;sheet_process&quot;: {
+      &quot;description&quot;: &quot;The sheet process its sheet parts default to (mitcad#1939); null: its class&#x27;s&quot;,
+      &quot;enum&quot;: [
+        &quot;metal&quot;,
+        &quot;board&quot;,
+        &quot;laser_sheet&quot;,
+        null
+      ],
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;slicer&quot;: {
+      &quot;description&quot;: &quot;A slicer&#x27;s own keys by slicer id ({\&quot;&lt;slicer&gt;\&quot;: {\&quot;&lt;key&gt;\&quot;: value}}); a key&#x27;s null removes it&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;variant&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;One variant set (made when missing; a filament key&#x27;s null removed) or removed (remove: true), after variants&quot;,
+      &quot;properties&quot;: {
+        &quot;filament&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;nozzle&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;printer&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;remove&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;printer&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;variants&quot;: {
+      &quot;description&quot;: &quot;Every variant (values for one printer and nozzle), in the place of those it has&quot;,
+      &quot;items&quot;: {
+        &quot;additionalProperties&quot;: false,
+        &quot;properties&quot;: {
+          &quot;filament&quot;: {
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;nozzle&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;printer&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;slicer&quot;: {
+            &quot;type&quot;: &quot;object&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;printer&quot;
+        ],
+        &quot;type&quot;: &quot;object&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;version&quot;: {
+      &quot;description&quot;: &quot;The library version it was copied at (null: none)&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;
+  ],
+  &quot;title&quot;: &quot;edit_material&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;id is needed; dataset and based_on are refused.&quot;,
+    &quot;MCP refuses its library form: library given as a library&#x27;s name (or based_on as an object) reads or writes that library&#x27;s folder; leave them out to work on the design&#x27;s own items.&quot;,
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Materials
+
+| Command | Fields | Result |
+|---|---|---|
+| `edit_material` | `id`, and the fields that change: `name`, `density`, `appearance` (null: none), `filament` (its keys are set, a key with null removed), `class`, `version`, `origin`, `properties`, `reference` ([Material properties](#material-properties)); with `library` see *Items where they live* ([Print profiles](#print-profiles)) | undo step `Edit Material Acme PETG` unless nothing changes; a built-in one is refused (`create_material` with `based_on`, or with its id, makes one the design can change) |
+
+Print profiles
+
+| Command | Fields | Result |
+|---|---|---|
+| `edit_material`, `edit_print_profile` with `library` | `library`, `project`, `id` (the library&#x27;s), the fields that change (a profile&#x27;s `kind` when the library has a printer and a process of the id) | `version` (the library&#x27;s new one; the old one when nothing changed), `path`; one undo step for the file and the design&#x27;s copies |
+
+A filament&#x27;s variants per printer and nozzle
+
+| Command | Fields | Result |
+|---|---|---|
+| `edit_material` | as in [Materials](#materials), and `variants` (every variant, in the place of those it has), `variant` (one: `{&quot;printer&quot;, &quot;nozzle&quot;, &quot;filament&quot;}` sets its values, a key with null removed, and makes it when the material has none of that printer and nozzle; `{&quot;printer&quot;, &quot;nozzle&quot;, &quot;remove&quot;: true}` removes it), `slicer` (a slicer&#x27;s own keys by slicer id, a key with null removed); also with `library` | as `edit_material` |
+
+A filament&#x27;s colour is its appearance
+
+| Command | Fields | Result |
+|---|---|---|
+| `create_material`, `edit_material` | as in [Materials](#materials), and `appearances` (every appearance it offers, in order) | as there |
+
+## Print profiles
+
+**The `Print` property sets.** On a component (`C0` the root: the
+design&#x27;s), an occurrence or a body ([Properties](#properties)):
+
+- `Print Filament` is the material&#x27;s (`edit_material`): `set_property`
+  refuses it.
+
+- **Edited in its library.** `edit_material` and `edit_print_profile`
+  with `library` read that library&#x27;s item, apply the change key by key
+  on top of its newest version (so an older copy never overwrites newer
+  keys) and write it as the next version. The design&#x27;s copies of it take
+  the same change; a copy that had the library&#x27;s version is then at the
+  new one, an older copy stays older. The file and the copies are one
+  undo step (`Edit Material Acme PETG`, `Edit Process Draft`): undo and
+  redo write the file back too, unless another design saved it since
+  (then it stays as it is). An edit to the values the library&#x27;s newest
+  version has already (another design made them, this one kept its own)
+  writes no file and keeps the version; the design&#x27;s copies that differ
+  still take it, as an undo step of its own (mitcad#758). `version` and
+  `origin` are the library&#x27;s own and refused.
+
+**An installed slicer&#x27;s presets** (mitcad#830,
+`print_files/installed.rs`, `document/slicer_presets.rs`). The user
+presets of the Bambu-family slicers installed (Bambu Studio, OrcaSlicer,
+QIDI Studio), read straight from their data folders, never changed:
+`%APPDATA%\&lt;key&gt;` on Windows, `~/Library/Application Support/&lt;key&gt;` on
+macOS, `$XDG_CONFIG_HOME/&lt;key&gt;` (else `~/.config/&lt;key&gt;`) on Linux and a
+Flatpak&#x27;s `~/.var/app/&lt;id&gt;/config/&lt;key&gt;`, `&lt;key&gt;` `BambuStudio`,
+`OrcaSlicer` or `QIDIStudio`; a slicer is installed when its folder has
+`user/`, or `system/` and an app config (below) whose `models` enables a
+printer (mitcad#871). Its presets are
+`user/&lt;account&gt;/{machine,process,filament}/*.json`
+(`default` without an account). After them come the slicer&#x27;s own
+presets the user enabled there (mitcad#871, `system`), read from
+`system/&lt;vendor&gt;/{machine,process,filament}/` as the slicer&#x27;s app config
+`&lt;key&gt;.conf` says: the printers whose model and nozzle are in its
+`models` (`{vendor, model, nozzle_diameter}`), the processes for one of
+them (`compatible_printers`), and the filaments named in its `filaments`
+(with a printer model&#x27;s `default_materials` when none listed suits one
+of its printers) that suit one of them, each kind by name in any case;
+only presets meant to be chosen
+(`instantiation` not `false`), never the bases, and none without an app
+config. A preset&#x27;s `inherits` is filled in from
+the user&#x27;s own presets of its account and the slicer&#x27;s `system/` presets
+(those of its vendor folder first), up the chain, the nearer value
+winning; a base that is missing stays
+named and the report says so (as for a preset file). The templates a
+preset includes (`include`, mitcad#2008: a two-extruder printer&#x27;s
+machine G-code, a filament&#x27;s values per nozzle variant) are filled in
+too, found by name as the bases are, each preset of the chain with its
+templates under its own values and over its base&#x27;s, a later template&#x27;s
+over an earlier one&#x27;s, a template&#x27;s own templates and base under its
+values; templates not found are reported as left out (&quot;the values …
+takes from its templates …&quot;), never as a complete import, and templates
+that include each other in a loop or nest deeper than 8 are the import&#x27;s
+error. Every key comes
+through the chain, the filament&#x27;s colour and temperatures as much as
+the rest (mitcad#1053). A ticked preset
+whose kind and name the target has (`same`) either overrides that item
+(`same_name: override`: into a library its next version, as
+`edit_print_profile` / `edit_material` with `library`; into the design
+the design&#x27;s item of that name; a filament&#x27;s appearance with it) or comes in as a copy under the next
+free name (`copy`, the default: `Fine 2`, `Fine 3`, ...); two of one name
+in one import make the second a copy. New items get ids no library has
+for their kind, version 1. Into the design the whole import is one undo
+step `Import Presets of Bambu Studio`, the overrides with it; it chooses
+nothing.
+
+## A filament&#x27;s colour is its appearance
+
+- **A material&#x27;s appearances.** A [material](#materials) keeps its
+  default `appearance` and `appearances`: the others it offers, in their
+  order (PLA Basic: Bright Green, then Black, White, Translucent Blue).
+  The `materials` query gives each material&#x27;s `appearances`: every one it
+  offers, its default first (the default alone without a list, none
+  without an appearance). `create_material` and `edit_material` take
+  `appearances`, every appearance it offers in order, in the place of its
+  list: the default stays when it is among them, else the first is the
+  default (none for an empty list); each must exist. `appearance` alone
+  makes one of the list the default (the old default staying in the
+  list), or replaces the default with another one as before; with
+  `appearances` too, it is the default and the list keeps the others.
+  `library_items` gives a material row&#x27;s `appearances` too.
+
+- **No colour of its own.** A material keeps no `filament_colour`: the
+  export writes the colour of the appearance a body prints with, and a
+  colour the material sets is never written. One from before becomes an
+  appearance of its list: when a design file loads, when a library&#x27;s item
+  or an import comes into the design, and when `create_material` or
+  `edit_material` sets it. An appearance of its list of that colour is
+  used, else a new plastic appearance of the design (`&lt;name&gt; color`, as an
+  import&#x27;s). Set by `create_material` or `edit_material` without an
+  `appearance`, it becomes the default (the colour is what is to print;
+  the old default stays in the list); with an `appearance` in the same
+  command, and from a file, a library&#x27;s item or an import, it is the
+  default only when the material has none, so that a design keeps the
+  look it showed. The key is then gone. A slicer import makes every filament&#x27;s appearance itself
+  (mitcad#1053).
+
+- **A library&#x27;s material** (mitcad#1067; `print_library.rs`,
+  `document/print_library.rs`, `document/library_items.rs`) keeps its
+  whole list: its file carries every appearance of the list that is not
+  the library&#x27;s, the default&#x27;s in `appearance` as before and the others
+  in `appearances` (in the list&#x27;s order; left out when there are none, so
+  a material of one appearance is written as before). `save_to_print_library`,
+  `create_material` and `edit_material` with a `library` carry them from
+  the design (or from the item duplicated). Inserting the item into a
+  design (`copy_from_print_library`, a `library` named by
+  `set_body_material` or `set_component_material`,
+  `update_from_print_library`, `create_material` based on it) brings the
+  whole list: a carried appearance the design does not have is added; one
+  the design has of the same id and look is used; one of the same id and
+  another look comes under a free id (`translucent_blue_1`) in its place of
+  the list, and counts as the same when a newer version is compared.
+  Another of the list that is neither the library&#x27;s nor carried nor the
+  design&#x27;s is left out. A *default* that is none of these (mitcad#1242:
+  a slicer import or an older version wrote the item without it) refuses
+  only a change that names it (`appearance`): `edit_material` and
+  `create_material` with a `library` (a rename, a density, print
+  settings, a Duplicate of the item) and `merge_materials` go on. When
+  it is the material&#x27;s own color, `&lt;id&gt;_colour` of its id or of the one
+  it was copied from (`based_on`), its `-` and `/` as `_`
+  (`generic-tpu-bbl-a1m` → `generic_tpu_bbl_a1m_colour`), it is made
+  again as an import makes it (the library&#x27;s white plastic in the
+  material&#x27;s filament color: its own `filament_colour`, else a slicer&#x27;s
+  `default_filament_colour` it keeps, else the neutral gray `#BFBFBF`;
+  named `&lt;name&gt; color`, an FDM plastic&#x27;s look) and the file carries it
+  from then on (a design copy showing it gets it too); another id stays
+  the default, carried by none, and the answer&#x27;s `warnings` names it
+  (`material generic-tpu: there is no appearance lost_look; kept as its
+  default`). `library_items` gives a library material row&#x27;s
+  `carried_appearances` (`id`, `name`, `base_color`, `display_color`), so
+  that its appearances are named and coloured before the design has them.
+
+## Material properties
+
+- **Properties:** a material&#x27;s `properties` holds the values given, in
+  the model&#x27;s units: `youngs_modulus` (MPa, above 0), `poissons_ratio`
+  (above -1, at most 0.5), `yield_strength` (MPa, above 0),
+  `max_service_temperature` (°C, above absolute zero) and
+  `thermal_expansion` (the coefficient, µm/(m·°C)); Mechanical the first
+  three, Thermal the last two. A value not given is left out, never 0;
+  designs and library files from before have none and read as before.
+  `create_material` and `edit_material` take `properties` with the values
+  that change (`null` takes one away; an unknown key is refused). The
+  **printing** values are the print settings&#x27; own (no second set): the
+  extruder temperature is the filament&#x27;s `temperature`, the bed
+  temperature its `bed_temperature`.
+
+- **The dataset** is the bundled material dataset (Apache-2.0,
+  `third_party/material-properties`): typical values of 112 metals and 7
+  printing materials, offline; and beside it MitCad&#x27;s own woods and
+  wood-based panels (mitcad#1552, MIT, `core/model/data/wood_materials.json`):
+  10 woods (`wood/birch`, `wood/cedar`, `wood/cherry`,
+  `wood/douglas_fir`, `wood/eucalyptus`, `wood/maple`, `wood/oak`,
+  `wood/pine`, `wood/teak`, `wood/walnut`) with their density and
+  Young&#x27;s modulus at 12 % moisture, and 7 panels (`panel/chipboard`,
+  `panel/mdf_raw`, `panel/osb3`, `panel/plywood_birch`,
+  `panel/plywood_eucalyptus`, `panel/plywood_pine`,
+  `panel/plywood_spruce`) with their density, all of the class `wood`,
+  each with a look of its own from the appearance library (`wood_oak`,
+  `plywood_birch`, `panel_osb`, …) and its `reference` naming the public
+  source its values were checked against
+  ([material-files.md](../../../docs/material-files.md), &quot;The woods and
+  panels&quot;); a value the source does not give is not given. Both are
+  searched and listed as one, the third-party materials first.
+  `create_material` with `dataset` (an
+  entry&#x27;s id, `aluminum/6061/t6`) makes a material of the entry&#x27;s values,
+  converted from the dataset&#x27;s units, its class, an appearance of its
+  kind and the entry as its `reference` (the dataset, material, grade and
+  the data&#x27;s revision); it is named as the entry (`Aluminum 6061, T6`,
+  numbered when the name is taken) and is the user&#x27;s own: a newer dataset
+  never changes it. With `library` it is made there. `dataset` and
+  `based_on` together are refused; `edit_material` refuses `dataset`.
+  `create_dataset_materials` (mitcad#1706, below) makes several at once,
+  skipping a name that is there already. Five common woods and panels
+  are built in with the dataset&#x27;s values (`wood_oak`, ..., see
+  [Materials](#materials)).
+
+## Sheet process profiles
+
+`process` is `metal`, `board` or `laser_sheet`; left out, the rules&#x27;
+component&#x27;s material gives it: the material&#x27;s own `sheet_process`
+(`create_material` and `edit_material` take it, null takes it away), else
+its class&#x27;s (metal for Metal, laser sheet for Wood and General Plastic),
+else metal. Board is never guessed from a class: a board material says so
+by its `sheet_process`.
+`kerf` (mm, at least 0, default 0) is the width the cutting beam takes
+away: Cut sheets compensate for it, and a kerf bend&#x27;s slits take it as
+their width. `flute` names the board&#x27;s flute for the crease table.
+
+### Sheet process profiles &gt; Marks, profile layers and Flat Pack editing
+
+A cut sheet&#x27;s part takes `marks` (`add_cut_sheet_parts` with the parts,
+`edit_cut_sheet_part` in place of the part&#x27;s): `[{&quot;sketch&quot;:&quot;F9&quot;,&quot;kind&quot;:&quot;engrave&quot;}]`,
+`kind` `engrave` or `score`. Each sketch&#x27;s curves and text outlines
+(construction curves left out) are laid on the part along the face it is
+seen along (on a Flat Pattern part, in its fixed panel&#x27;s plane, mirrored
+for a back view) and placed with it; `export_cut_sheet` writes them on the
+part&#x27;s profile&#x27;s engrave and score layers (`ENGRAVE`, `SCORE` for laser
+sheet and metal; `PRINT`, `SCORE` for board) and as SVG layers. A Flat
+Pattern part&#x27;s bend lines take its profile&#x27;s bend layers (`BEND_UP` and
+`BEND_DOWN` for metal, `CREASE` and `CREASE_REVERSE` for board, `SCORE` for
+laser sheet), and a kerf bend&#x27;s slits are cut on `CUT_INNER` in place of its
+line. A part&#x27;s profile is its body&#x27;s sheet rules&#x27;, else its component&#x27;s
+material&#x27;s, else metal. The Materials window&#x27;s **Sheet Process** (By Class,
+naming the class&#x27;s, or Metal, Board, Laser Sheet) sets a material&#x27;s
+`sheet_process` (`edit_material`). `export_die_line` takes `marks` too, laid on the
+Flat Pattern&#x27;s fixed panel.
+</pre></details></body></html>

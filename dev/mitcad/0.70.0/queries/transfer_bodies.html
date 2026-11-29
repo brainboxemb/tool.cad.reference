@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad transfer_bodies</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="transfer_bodies.json">Native JSON</a></nav><h1>transfer_bodies</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Body transfers</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Body transfers
+
+| Query | Fields | Result |
+|---|---|---|
+| `transfer_bodies` | `bodies`, `source_occurrence` | `component`, `name` (the bodies&#x27; component), `source_occurrence`, `bodies` (`uid`, `name`), `destinations`: every placed component by occurrence path, the root first, as `move_to_component`&#x27;s rows (`component`, `name`, `occurrence`, `path`, `parent_occurrence`, `eligible`, `reason`) |
+
+## Body transfers
+
+A `body_transfer` feature (mitcad#465, `features/body_transfer.rs`) moves
+bodies of another component into its own component, an existing one, at
+its point of the timeline. [Moving features into
+components](#moving-features-into-components) moves the features that made
+the bodies, as if they had been made in the destination; Create Components
+from Bodies makes a new component of each body. A body transfer moves only
+the bodies, from where it is on the timeline:
+
+| Command | Fields | Result |
+|---|---|---|
+| `transfer_bodies` | `bodies`, `source_occurrence` (optional: where they are seen, the first path to their component by default), `destination`: `{&quot;component&quot;: &quot;C2&quot; or a name, &quot;occurrence&quot;: &quot;O2/O4&quot;}` (the occurrence path optional, as `source_occurrence`), `name` (optional) | `uid`, `name`, `component`, `component_name`, `bodies` |
+
+`transfer_bodies` adds the feature at the marker in the destination, one
+undo step `Move Body1 into Bracket` (`Move 2 bodies into Bracket`).
+Refused, changing nothing, when the bodies are not of one component at
+the marker, the destination is their component, a linked component or a
+library part, the policy refuses it, or the transfer (or a feature that
+worked before) would fail. Features after the marker are not computed:
+one of the source that works on a moved body later fails when the marker
+passes it, with the reason above.
+</pre></details></body></html>

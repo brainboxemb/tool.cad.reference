@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad form.create</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="form.create.json">Native JSON</a></nav><h1>form.create</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Form: subdivision surfaces from a control cage: `form` and `form.*`</p><h2>Native command JSON Schema</h2><p><a href="../schemas/form.create.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Adds a Form at the timeline marker: a body whose surface is the Catmull-Clark limit surface of a control cage made from a primitive (a solid when the cage is closed, a surface body when open). Result: uid, name, vertices, faces (the stored half&#x27;s counts), closed, error when the Form failed. Its reference: model_reference {\&quot;command\&quot;: \&quot;form.create\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;form.create&quot;,
+      &quot;primitive&quot;: {
+        &quot;segments&quot;: [
+          2,
+          2,
+          1
+        ],
+        &quot;size&quot;: [
+          40,
+          30,
+          20
+        ],
+        &quot;type&quot;: &quot;box&quot;
+      }
+    },
+    {
+      &quot;cmd&quot;: &quot;form.create&quot;,
+      &quot;name&quot;: &quot;Handle&quot;,
+      &quot;primitive&quot;: {
+        &quot;diameter&quot;: 30,
+        &quot;height&quot;: 50,
+        &quot;type&quot;: &quot;cylinder&quot;
+      },
+      &quot;symmetry&quot;: &quot;x&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;center&quot;: {
+      &quot;default&quot;: [
+        0,
+        0,
+        0
+      ],
+      &quot;description&quot;: &quot;Where a box, cylinder, sphere or plane is centred, mm (a face&#x27;s outline stays where it is)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 3,
+      &quot;minItems&quot;: 3,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;form.create&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;Its name; default the next Form&lt;n&gt;&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;operation&quot;: {
+      &quot;default&quot;: &quot;new_body&quot;,
+      &quot;description&quot;: &quot;What it does with the bodies (an open cage: new_body only)&quot;,
+      &quot;enum&quot;: [
+        &quot;new_body&quot;,
+        &quot;join&quot;,
+        &quot;cut&quot;,
+        &quot;intersect&quot;,
+        &quot;new_component&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;participants&quot;: {
+      &quot;description&quot;: &quot;The bodies (F2.b0) a join, cut or intersect acts on&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;primitive&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The cage it starts from, by its type: box {size [x, y, z], segments [nx, ny, nz] (default 1 each)}, cylinder about z {diameter, height, segments (round, default 8), rows (default 1)}, sphere {diameter, segments (default 2)}, plane facing +z {size [x, y], segments [nx, ny]}, face {body, face, thickness} (a planar face&#x27;s outline; with thickness a slab), cage {cage} (a cage given whole), kept_cage {body} (the cage kept with an imported body); sizes in mm&quot;,
+      &quot;properties&quot;: {
+        &quot;body&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;cage&quot;: {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;The cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {\&quot;feature\&quot;: \&quot;form\&quot;})&quot;,
+          &quot;properties&quot;: {
+            &quot;corners&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;creases&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;object&quot;
+              },
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;faces&quot;: {
+              &quot;items&quot;: {
+                &quot;additionalProperties&quot;: false,
+                &quot;properties&quot;: {
+                  &quot;id&quot;: {
+                    &quot;minimum&quot;: 1,
+                    &quot;type&quot;: &quot;integer&quot;
+                  },
+                  &quot;vertices&quot;: {
+                    &quot;items&quot;: {
+                      &quot;type&quot;: &quot;integer&quot;
+                    },
+                    &quot;minItems&quot;: 3,
+                    &quot;type&quot;: &quot;array&quot;
+                  }
+                },
+                &quot;required&quot;: [
+                  &quot;id&quot;,
+                  &quot;vertices&quot;
+                ],
+                &quot;type&quot;: &quot;object&quot;
+              },
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;next_face&quot;: {
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;next_vertex&quot;: {
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;symmetry&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;normal&quot;: {
+                  &quot;description&quot;: &quot;Towards the stored half&quot;,
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;number&quot;
+                  },
+                  &quot;maxItems&quot;: 3,
+                  &quot;minItems&quot;: 3,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;origin&quot;: {
+                  &quot;description&quot;: &quot;A point of the plane&quot;,
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;number&quot;
+                  },
+                  &quot;maxItems&quot;: 3,
+                  &quot;minItems&quot;: 3,
+                  &quot;type&quot;: &quot;array&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;origin&quot;,
+                &quot;normal&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;vertices&quot;: {
+              &quot;items&quot;: {
+                &quot;additionalProperties&quot;: false,
+                &quot;properties&quot;: {
+                  &quot;at&quot;: {
+                    &quot;description&quot;: &quot;mm&quot;,
+                    &quot;items&quot;: {
+                      &quot;type&quot;: &quot;number&quot;
+                    },
+                    &quot;maxItems&quot;: 3,
+                    &quot;minItems&quot;: 3,
+                    &quot;type&quot;: &quot;array&quot;
+                  },
+                  &quot;id&quot;: {
+                    &quot;minimum&quot;: 1,
+                    &quot;type&quot;: &quot;integer&quot;
+                  }
+                },
+                &quot;required&quot;: [
+                  &quot;id&quot;,
+                  &quot;at&quot;
+                ],
+                &quot;type&quot;: &quot;object&quot;
+              },
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;vertices&quot;,
+            &quot;faces&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;diameter&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;face&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;height&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;rows&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;segments&quot;: {
+          &quot;type&quot;: [
+            &quot;integer&quot;,
+            &quot;array&quot;
+          ]
+        },
+        &quot;size&quot;: {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;thickness&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;type&quot;: {
+          &quot;enum&quot;: [
+            &quot;box&quot;,
+            &quot;cylinder&quot;,
+            &quot;sphere&quot;,
+            &quot;plane&quot;,
+            &quot;face&quot;,
+            &quot;cage&quot;,
+            &quot;kept_cage&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;symmetry&quot;: {
+      &quot;description&quot;: &quot;A symmetry plane; with an axis name the primitive&#x27;s segments along it are made even so that vertices lie on it: \&quot;x\&quot;, \&quot;y\&quot; or \&quot;z\&quot; (the plane square to that axis through center), or {\&quot;origin\&quot;: [x, y, z], \&quot;normal\&quot;: [x, y, z]} (the half on the side the normal points to is kept)&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;enum&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;normal&quot;: {
+              &quot;description&quot;: &quot;Its normal&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;origin&quot;: {
+              &quot;description&quot;: &quot;A point of the plane&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;origin&quot;,
+            &quot;normal&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;primitive&quot;
+  ],
+  &quot;title&quot;: &quot;form.create&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Form: subdivision surfaces from a control cage: `form` and `form.*`
+
+| Command | Fields | Result |
+|---|---|---|
+| `form.create` | `primitive` (one of: `{&quot;type&quot;: &quot;box&quot;, &quot;size&quot;: [x, y, z], &quot;segments&quot;: [nx, ny, nz]}` (default 1 each), `{&quot;type&quot;: &quot;cylinder&quot;, &quot;diameter&quot;, &quot;height&quot;, &quot;segments&quot;` (round, default 8), `&quot;rows&quot;` (default 1)`}` about z with a cap at each end, `{&quot;type&quot;: &quot;sphere&quot;, &quot;diameter&quot;, &quot;segments&quot;}` (a box cage of that many a side on the sphere, default 2), `{&quot;type&quot;: &quot;plane&quot;, &quot;size&quot;: [x, y], &quot;segments&quot;: [nx, ny]}` (facing +z: a surface body), `{&quot;type&quot;: &quot;face&quot;, &quot;body&quot;, &quot;face&quot;, &quot;thickness&quot;}` (a planar face&#x27;s outline: one face, a surface body; with `thickness`, a slab standing on the face), `{&quot;type&quot;: &quot;cage&quot;, &quot;cage&quot;}` (a cage as the definition has it)); `center` [x, y, z] (default the origin; a face&#x27;s outline stays where it is); `symmetry` (optional: `&quot;x&quot;`, `&quot;y&quot;` or `&quot;z&quot;`, the plane through `center` square to that axis, the primitive&#x27;s segments along it made even (a cylinder&#x27;s round ones a multiple of four) so that vertices lie on it; or `{&quot;origin&quot;, &quot;normal&quot;}`); `operation` (default `new_body`), `participants`, `name` | `uid`, `name` (`Form1`), `vertices`, `faces` (the stored half&#x27;s counts), `closed`, `error` when the Form failed |
+
+## Forms from imported cages
+
+A control cage another program made becomes a [Form](#form-subdivision-surfaces-from-a-control-cage-form-and-form-mitcad1757)&#x27;s
+cage where it maps onto one:
+
+- **`.f3d` Form bodies** come in as the faces the file stores, their
+  cages kept beside them ([Control cages of imported Form
+  bodies](#control-cages-of-imported-form-bodies-mitcad1365)). A kept cage
+  maps onto a Form&#x27;s when it is uniform: a surface of degree 3 whose
+  control points are its vertices&#x27; own (no secondary points), each of
+  weight 1, and whose edges all have the same knot interval. Its vertices
+  and faces get the ids 1, 2, … in order, its faces are turned to run
+  counter-clockwise seen from outside, its creased edges between two
+  faces are creases sharp for good and its corner vertices corners.
+  `form.create` with `&quot;primitive&quot;: {&quot;type&quot;: &quot;kept_cage&quot;, &quot;body&quot;: &quot;F4.b0&quot;}`
+  makes an editable Form of it, where it is (`center` is not used), in
+  the active component (activate the body&#x27;s component first); the
+  imported body stays as it is: the Form&#x27;s surface is the Catmull-Clark
+  limit surface of the cage, the same as the stored faces on the cage&#x27;s
+  regular quads but not exactly near extraordinary vertices and
+  T-junctions, so the import does not replace the body (hide or delete it
+  once the Form is as wanted). A cage that does not map is refused in
+  words (`a control point of the kept cage has a weight other than 1 (a
+  rational surface), which a Form&#x27;s cage does not have`, `the kept cage
+  has control points beside its vertices&#x27; own, …`, `the edges of the kept
+  cage have knot intervals that are not all the same, …`, `the body has
+  no control cage kept with it`). The `.f3d` import report&#x27;s `form_cages`
+  says of each kept cage (`cage`, the file&#x27;s entry; `body`) whether it
+  maps (`form`) and, if not, why in words (`why`); its text, `control cage
+  of &lt;body&gt;: opens as an editable Form` or `… does not open as a Form, the
+  body stays as stored: &lt;why&gt;`.
+
+## Form: subdivision surfaces from a control cage: `form` and `form.*`
+
+Every edit but `form.create` names its Form (`&quot;form&quot;: &quot;F3&quot;`) and the
+vertices, edges and faces by their ids in the whole cage. On a symmetric
+cage an edit keeps the halves equal: a mirrored vertex moves its stored
+one by the mirror image of the motion, a vertex on the plane moves along
+the plane only, and extrusions and edge loops are made on the whole cage
+with their mirror images and the stored half cut from the result. An edit
+is one undo step (`Extrude in Form1`, `Insert Edge Loop in Form1`, ...);
+one that is refused (an id the cage does not have, a cage the edit would
+leave invalid) or whose Form would then fail to evaluate leaves the
+document as it was. With `preview` nothing changes: the answer has
+`preview`, the edited `cage` (as `form_cage` gives it) and its `limit`
+mesh (as `form_limit` gives it, 3 steps), for an editor&#x27;s drag.
+</pre></details></body></html>

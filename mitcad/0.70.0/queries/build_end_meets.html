@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad build_end_meets</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="build_end_meets.json">Native JSON</a></nav><h1>build_end_meets</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>BUILD: profile assemblies &gt; Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>BUILD: profile assemblies &gt; Queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `build_end_meets` | `component` (optional: the ends it meets of this part only), `meets` (false: where the ends are only, none met; default true) | `ends`: each end of a profile cut to length: `component`, `occurrence`, `end` (`a`, `b`), `point` (where its axis ends), `out` (its axis out of the part), `leans` (`x`, `-x`, `y`, `-y`: where each tilt leans the cut&#x27;s outward normal), `meets` (null, or the end it meets in a corner: `component`, `occurrence`, `end`, `angle` (each end&#x27;s cut, half the corner), `lengthen` and `other_lengthen` (how far each end moves out for the outer corners to meet, negative in), `tilt` and `other_tilt` (the shared miter&#x27;s, each leaning towards the other part), `away`, `across` (this end&#x27;s other tilts: away from the other part, across the corner one way and the other), `problem` (why `shared_mitre` would be refused, in words, else null)), `why` (why it meets none, in words), `joint` (null, or the joint it is in, mitcad#2200: `kind` (`L` or `T`), `component` (the other profile), `end` (an L&#x27;s other end, a T&#x27;s null), `condition` (`mitre`, `butt`, `square`, `near_side`, `far_side`), `through` (a butt&#x27;s profile that runs through, else null), `problem` (why the condition cannot be kept and changed, in words, else null); *Joint conditions*); `near` (the gap still taken, mm). *Ends that meet* (mitcad#1940) |
+
+### BUILD: profile assemblies &gt; Commands
+
+**Ends that meet** (mitcad#1940). Two profiles placed apart (one on the
+other&#x27;s side near its end, a square corner on an end face, two parts
+placed on planes) meet in a corner when an end of each touches,
+overlaps or comes within 5 mm (`near`) of the other&#x27;s section, their
+axes at an angle and less than 0.5 mm apart across the corner&#x27;s plane
+(`build_end_meets`). `build_edit`&#x27;s `shared_mitre` (`a` or `b`) makes
+there the shared miter a corner placement makes: both ends cut on the
+bisector, each by half the angle between the axes and leaning towards the
+other part, and each end moved to the outer corner, its length the long
+point:
+
+- a part&#x27;s free end moves by its length;
+
+- the end it is placed by moves by its joint&#x27;s frame on the other side
+  (`frame_override.shift`, along that frame&#x27;s axes) and its length, so
+  that its other end stays: a part on a side runs through to the other
+  part&#x27;s outer side;
+
+- a grounded part&#x27;s end A moves its occurrence and its length;
+
+- a member along an edge or a sketch line (*Members along an edge*,
+  *Along sketch lines*, mitcad#1965) moves its end by its edge frame&#x27;s
+  `start` (end A) or `end` (end B) offset, so that it still follows the
+  edge or the line (`changed` lists `along`); two members along sketch
+  lines of one component get the condition `mitre` kept with their joint
+  instead (*Joint conditions*, mitcad#2200), their ends following the
+  lines.
+
+### BUILD: profile assemblies &gt; Joint conditions
+
+How profiles along sketch lines meet (mitcad#2200; code
+`core/model-build/src/conditions.rs`), kept with each joint and changed
+afterwards in one undo step for both members:
+
+- `build_end_meets` reports each end&#x27;s `joint`: its kind, the other
+  member, the condition (`mitre` for an end cut before the conditions
+  were kept, `square` for none) and the member that runs through.
+</pre></details></body></html>

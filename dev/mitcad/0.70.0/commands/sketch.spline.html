@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.spline</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.spline.json">Native JSON</a></nav><h1>sketch.spline</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.spline.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;A spline through its points, or with degree by its control points. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.spline\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch.spline&quot;,
+      &quot;points&quot;: [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          &quot;w&quot;,
+          0
+        ]
+      ],
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;closed&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Fit points only: closed and smooth through the first point&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.spline&quot;
+    },
+    &quot;construction&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;A construction spline&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;degree&quot;: {
+      &quot;description&quot;: &quot;A B-spline by these control points; left out: a cubic through them&quot;,
+      &quot;minimum&quot;: 1,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;points&quot;: {
+      &quot;description&quot;: &quot;Its points in order&quot;,
+      &quot;items&quot;: {
+        &quot;description&quot;: &quot;A point: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+        &quot;oneOf&quot;: [
+          {
+            &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          {
+            &quot;items&quot;: {
+              &quot;type&quot;: [
+                &quot;number&quot;,
+                &quot;string&quot;
+              ]
+            },
+            &quot;maxItems&quot;: 2,
+            &quot;minItems&quot;: 2,
+            &quot;type&quot;: &quot;array&quot;
+          }
+        ]
+      },
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;points&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.spline&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Sketch commands
+
+| Command | Fields | Notes |
+|---|---|---|
+| `sketch.spline` | `points` (point inputs), `degree` (optional), `closed` (optional, mitcad#783), `construction` | without `degree` a cubic through the points; with it, a B-spline with these control points; `closed` (fit points only, at least three): the cubic runs on from the last point back to the first and is smooth through it |
+
+## Point coordinates as expressions
+
+A coordinate of a new point of a drawing command is a number or a text:
+`sketch.add_point`&#x27;s `at`, and the point inputs of `sketch.add_line`,
+`sketch.rectangle`, `sketch.circle`, `sketch.arc`, `sketch.polygon`,
+`sketch.slot`, `sketch.ellipse` and `sketch.spline`.
+</pre></details></body></html>

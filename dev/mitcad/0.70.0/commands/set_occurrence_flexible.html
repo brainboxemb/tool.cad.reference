@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad set_occurrence_flexible</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="set_occurrence_flexible.json">Native JSON</a></nav><h1>set_occurrence_flexible</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Components and occurrences &gt; Component commands and queries</p><h2>Native command JSON Schema</h2><p><a href="../schemas/set_occurrence_flexible.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Makes an occurrence flexible (its component&#x27;s joints move in its parent for it alone) or rigid. Result: flexible. Its reference: model_reference {\&quot;command\&quot;: \&quot;set_occurrence_flexible\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;set_occurrence_flexible&quot;,
+      &quot;occurrence&quot;: &quot;Hinge:1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;set_occurrence_flexible&quot;
+    },
+    &quot;flexible&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;true flexible, false rigid&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;occurrence&quot;: {
+      &quot;description&quot;: &quot;The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;occurrence&quot;
+  ],
+  &quot;title&quot;: &quot;set_occurrence_flexible&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Components and occurrences &gt; Component commands and queries
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_occurrence_flexible` | `occurrence`, `flexible` (default true) | `flexible`; its component&#x27;s joints move in its parent for it alone, and its free parts are placed there by the parent&#x27;s joints alone ([Flexible subassemblies](#flexible-subassemblies-mitcad1793)) |
+
+Joints &gt; Flexible subassemblies
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_occurrence_flexible` | `occurrence` (uid, name or path), `flexible` (default true) | `flexible`; one undo step `Make Hinge:1 Flexible` (`… Rigid`), none when nothing changes |
+
+### Joints &gt; Flexible subassemblies
+
+```json
+{&quot;cmd&quot;: &quot;set_occurrence_flexible&quot;, &quot;occurrence&quot;: &quot;Hinge:1&quot;}
+{&quot;cmd&quot;: &quot;drive_joint&quot;, &quot;joint&quot;: &quot;Joint1&quot;, &quot;occurrence&quot;: &quot;Hinge:1&quot;, &quot;values&quot;: {&quot;rz&quot;: &quot;90 deg&quot;}}
+{&quot;cmd&quot;: &quot;drag_occurrence&quot;, &quot;occurrence&quot;: &quot;Hinge:1/Arm:1&quot;, &quot;point&quot;: [50, 0, 0], &quot;target&quot;: [0, 50, 0]}
+```
+
+## A whole design linked with its components
+
+`insert_component` linked (the default) of a whole design that has
+components (no `parts`, no `parameters`, not a library part) keeps the
+design&#x27;s structure, read only, so that its occurrence can be made
+Flexible ([Flexible subassemblies](#flexible-subassemblies-mitcad1793))
+and moves as a flexible copy does:
+
+- **Flexible.** The linked component has components in it, so its
+  occurrence can be made flexible (`set_occurrence_flexible`): the
+  design&#x27;s joints then move in the parent for it alone (`drive_joint` with
+  `occurrence`, drags, Animate), and the parent&#x27;s joints may join the
+  design&#x27;s parts (`&quot;occurrence&quot;: &quot;O1/O3&quot;`).
+</pre></details></body></html>

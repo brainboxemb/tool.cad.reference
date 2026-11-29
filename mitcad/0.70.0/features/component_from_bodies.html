@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad component_from_bodies</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="component_from_bodies.json">Native JSON</a></nav><h1>component_from_bodies</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Feature definitions &gt; Component features</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;component_from_bodies&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;]}
+{&quot;type&quot;: &quot;move_occurrence&quot;, &quot;occurrences&quot;: [&quot;O2&quot;],
+ &quot;transform&quot;: {&quot;type&quot;: &quot;translate_xyz&quot;, &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;z&quot;: 30}}
+{&quot;type&quot;: &quot;capture_position&quot;, &quot;positions&quot;: [{&quot;occurrence&quot;: &quot;O2&quot;,
+ &quot;transform&quot;: [[1, 0, 0, 0], [0, 1, 0, -50], [0, 0, 1, 0]]}]}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Component features
+
+```json
+{&quot;type&quot;: &quot;component_from_bodies&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;]}
+{&quot;type&quot;: &quot;move_occurrence&quot;, &quot;occurrences&quot;: [&quot;O2&quot;],
+ &quot;transform&quot;: {&quot;type&quot;: &quot;translate_xyz&quot;, &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;z&quot;: 30}}
+{&quot;type&quot;: &quot;capture_position&quot;, &quot;positions&quot;: [{&quot;occurrence&quot;: &quot;O2&quot;,
+ &quot;transform&quot;: [[1, 0, 0, 0], [0, 1, 0, -50], [0, 0, 1, 0]]}]}
+```
+
+`move_occurrence` takes the motions of `move` (rigid ones only) and is
+named `Move&lt;n&gt;` like moves of bodies; its points and axes may be on
+other components with the occurrence they were picked in
+(`from_occurrence` …, [move, align, scale](#move-align-scale),
+mitcad#699), a point on a moved occurrence where it was before the
+move; `capture_position` is
+`Position&lt;n&gt;`. See [Components and occurrences](#components-and-occurrences).
+</pre></details></body></html>

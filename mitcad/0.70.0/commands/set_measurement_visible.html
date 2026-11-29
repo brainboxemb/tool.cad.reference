@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad set_measurement_visible</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="set_measurement_visible.json">Native JSON</a></nav><h1>set_measurement_visible</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Measurement objects</p><h2>Native command JSON Schema</h2><p><a href="../schemas/set_measurement_visible.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Shows or hides a measurement (its light bulb). Its reference: model_reference {\&quot;command\&quot;: \&quot;set_measurement_visible\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;set_measurement_visible&quot;,
+      &quot;name&quot;: &quot;Distance1&quot;,
+      &quot;visible&quot;: false
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;set_measurement_visible&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The annotation (measurement) by its name (Distance1)&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;visible&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;name&quot;,
+    &quot;visible&quot;
+  ],
+  &quot;title&quot;: &quot;set_measurement_visible&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Measurement objects
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_measurement_visible` | `name`, `visible` | undo step `Show Distance1` / `Hide Distance1` unless nothing changes |
+
+## The eyes of a component&#x27;s folders
+
+- `annotations` (mitcad#2041): the root&#x27;s Annotations folder in the
+  Browser, which holds all the design&#x27;s annotations (the `annotations`
+  query&#x27;s). Hidden, the application draws none of them in the view and
+  none can be picked there; each one&#x27;s own light bulb
+  (`set_measurement_visible`, `edit_annotation`&#x27;s `visible`) stays as it
+  is and can still be changed, and the `annotations` query lists them
+  with their own `visible` as before. A drawing brings in the annotations
+  by their own light bulbs (`drawing_model_items`), as a hidden Bodies
+  folder leaves a drawing&#x27;s bodies as they are. Kept in the file as
+  `&quot;display&quot;: {&quot;folders&quot;: {&quot;C0&quot;: {&quot;annotations&quot;: true}}}`.
+</pre></details></body></html>

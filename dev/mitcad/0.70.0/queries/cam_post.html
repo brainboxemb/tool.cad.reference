@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad cam_post</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="cam_post.json">Native JSON</a></nav><h1>cam_post</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>CAM: setups, operations and machines</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>CAM: setups, operations and machines
+
+| Query | Fields | Result |
+|---|---|---|
+| `cam_post` | `setup`, `dialect`, `units` (`millimetres`, `inches`) | `{text, extension, dialect, label, units}`: the setup&#x27;s G-code, starting (after a tape mark) with four comment lines saying that MitCad CAM is highly experimental and the code is to be checked in a simulator and run with care before cutting, written even when comments are off. Refused while an operation fails or the setup has no machine |
+
+## CAM: turning on a lathe
+
+- **`cam_post`:** the program in the lathe&#x27;s dialect (Fanuc: `%`, the
+  program number, X as a diameter, G99 feeds per revolution, G50/G96/G97,
+  G71/G70 and the two-block G76 when `post.canned_cycles`, else G1, G2,
+  G3 and G32), read back by the program check before it is given, with
+  its `cycles` (`[[&quot;G71&quot;, line], ...]`). A program the check refuses is
+  refused in words (&quot;The written program does not read back as meant:
+  ...&quot;).
+</pre></details></body></html>

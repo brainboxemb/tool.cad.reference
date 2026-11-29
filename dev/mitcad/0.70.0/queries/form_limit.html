@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad form_limit</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="form_limit.json">Native JSON</a></nav><h1>form_limit</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Form: subdivision surfaces from a control cage: `form` and `form.*`</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Form: subdivision surfaces from a control cage: `form` and `form.*`
+
+| Query | Fields | Result |
+|---|---|---|
+| `form_limit` | `uid` (a Form) or `cage` (a cage as the definition has it), `levels` (1 to 5, default 3) | a triangle mesh of the limit surface without the kernel: `positions` and `normals` (flat x, y, z), `triangles` (flat, three indices each, counter-clockwise seen from outside), `faces` (each triangle&#x27;s cage face id), `closed` |
+
+## Form: subdivision surfaces from a control cage: `form` and `form.*`
+
+Every edit but `form.create` names its Form (`&quot;form&quot;: &quot;F3&quot;`) and the
+vertices, edges and faces by their ids in the whole cage. On a symmetric
+cage an edit keeps the halves equal: a mirrored vertex moves its stored
+one by the mirror image of the motion, a vertex on the plane moves along
+the plane only, and extrusions and edge loops are made on the whole cage
+with their mirror images and the stored half cut from the result. An edit
+is one undo step (`Extrude in Form1`, `Insert Edge Loop in Form1`, ...);
+one that is refused (an id the cage does not have, a cage the edit would
+leave invalid) or whose Form would then fail to evaluate leaves the
+document as it was. With `preview` nothing changes: the answer has
+`preview`, the edited `cage` (as `form_cage` gives it) and its `limit`
+mesh (as `form_limit` gives it, 3 steps), for an editor&#x27;s drag.
+</pre></details></body></html>

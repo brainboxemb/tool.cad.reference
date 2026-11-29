@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch3d.paste</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch3d.paste.json">Native JSON</a></nav><h1>sketch3d.paste</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Copy and paste of 3D sketch geometry</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch3d.paste.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Pastes copied sketch geometry (a sketch_fragment answer&#x27;s fragment, of a 3D or a planar sketch). Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch3d.paste\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;at&quot;: [
+        0,
+        0,
+        10
+      ],
+      &quot;cmd&quot;: &quot;sketch3d.paste&quot;,
+      &quot;fragment&quot;: {
+        &quot;base&quot;: [
+          0,
+          0
+        ],
+        &quot;entities&quot;: [],
+        &quot;version&quot;: 1
+      },
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;at&quot;: {
+      &quot;description&quot;: &quot;Where the copy&#x27;s base point goes: [x, y, z] in the sketch&#x27;s frame (numbers only)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 3,
+      &quot;minItems&quot;: 3,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch3d.paste&quot;
+    },
+    &quot;fragment&quot;: {
+      &quot;description&quot;: &quot;The fragment&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;plane&quot;: {
+      &quot;description&quot;: &quot;The frame plane a planar copy lies on, through at&quot;,
+      &quot;enum&quot;: [
+        &quot;xy&quot;,
+        &quot;yz&quot;,
+        &quot;zx&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The 3D sketch (its uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;fragment&quot;
+  ],
+  &quot;title&quot;: &quot;sketch3d.paste&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Copy and paste of 3D sketch geometry
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.paste` | `sketch`; `fragment` (a `sketch_fragment` answer&#x27;s, of a 3D or a planar sketch); `at` [x, y, z] (where the base point goes: where it was for a 3D sketch&#x27;s copy, the origin for a planar one); `plane` (`xy`, `yz` or `zx`: a planar copy&#x27;s plane through `at`, `xy` by default) | one undo step `Paste in 3DSketch2`; `made` (new points, curves and texts in the fragment&#x27;s order), `kept`, `left_out`, `dropped` (linked references left out), `values`, `warnings` (in words), and the edit&#x27;s `entities`, `points`, `curves`, `constraints`, `dimensions`, `parameters` and `status` |
+
+## Copy and paste of sketch geometry
+
+- **3D sketches** (mitcad#1661): the query copies a 3D sketch&#x27;s geometry
+  too (`kind` `3d`), which `sketch3d.paste` takes, as does a planar copy;
+  `sketch.paste` refuses a 3D sketch&#x27;s copy. See &quot;Copy and paste of 3D
+  sketch geometry&quot;.
+
+## 3D sketches: `spatial_sketch` and `sketch3d`
+
+3D sketch geometry is copied with `sketch_fragment` and pasted into a 3D
+sketch with `sketch3d.paste`, which also takes a planar sketch&#x27;s copy
+([below](#copy-and-paste-of-3d-sketch-geometry-mitcad1661));
+`sketch.paste` refuses a 3D sketch&#x27;s copy. Pipe and
+Sweep take 3D sketch curves as paths
+([below](#pipe-and-sweep-along-3d-sketch-curves-mitcad1523)); a planar
+sketch turns into a 3D one in place with `sketch3d.convert`
+([below](#turning-a-planar-sketch-into-a-3d-sketch-mitcad1544)).
+
+## Copy and paste of 3D sketch geometry
+
+The `sketch_fragment` query (&quot;Copy and paste of sketch geometry&quot;) copies a
+3D sketch&#x27;s points and curves too, and `sketch3d.paste` adds a copy to a
+3D sketch: another 3D sketch&#x27;s (its z, relations, dimensions and linked
+references kept) or a planar sketch&#x27;s (onto a frame plane at a place). Cut
+is the copy and then `sketch3d.remove` of the same items.
+
+```json
+{&quot;query&quot;: &quot;sketch_fragment&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;items&quot;: [&quot;c3&quot;, &quot;c5&quot;]}
+→ {&quot;sketch&quot;: &quot;F1&quot;, &quot;sketch_name&quot;: &quot;3DSketch1&quot;, &quot;kind&quot;: &quot;3d&quot;, &quot;base&quot;: [0, 0, 0],
+   &quot;entities&quot;: 5, &quot;texts&quot;: 0, &quot;kept&quot;: 5, &quot;left_out&quot;: 0, &quot;references&quot;: 1,
+   &quot;fragment&quot;: {&quot;version&quot;: 1, &quot;sketch&quot;: &quot;F1&quot;, &quot;base&quot;: [0, 0, 0],
+                &quot;points&quot;: [...], &quot;curves&quot;: [...], &quot;constraints&quot;: [...],
+                &quot;dimensions&quot;: [...], &quot;left_out&quot;: 0}}
+{&quot;cmd&quot;: &quot;sketch3d.paste&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;fragment&quot;: {...}}
+{&quot;cmd&quot;: &quot;sketch3d.paste&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;fragment&quot;: {...}, &quot;at&quot;: [100, 10, 5]}
+{&quot;cmd&quot;: &quot;sketch3d.paste&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;fragment&quot;: {&lt;a planar sketch&#x27;s&gt;},
+ &quot;plane&quot;: &quot;yz&quot;, &quot;at&quot;: [0, 5, 7]}
+→ {&quot;made&quot;: [&quot;p1&quot;, &quot;p2&quot;, &quot;p3&quot;, &quot;c4&quot;, &quot;c5&quot;], &quot;kept&quot;: 5, &quot;left_out&quot;: 0, &quot;dropped&quot;: 0,
+   &quot;entities&quot;: [...], &quot;constraints&quot;: [...], &quot;dimensions&quot;: [...], &quot;status&quot;: {...},
+   &quot;warnings&quot;: [...]}
+```
+
+- **`sketch3d.paste`** adds the copy with new ids (`made`: points, curves
+  and texts in the fragment&#x27;s order), as one undo step `Paste in
+  3DSketch2`. A 3D sketch&#x27;s copy is moved by `at - base` (without `at` it
+  goes where it was: the same local coordinates and z); it takes no
+  `plane`. A Fix is fixed where the point goes; the copy&#x27;s On Sketch Plane
+  points join the sketch&#x27;s own relation. A planar sketch&#x27;s copy (its
+  `held` does not apply) goes onto the frame plane `plane` (`xy`, the
+  default, `yz` or `zx`) through `at` (the origin by default), its base
+  point at `at`: its points on that plane, its arcs and circles bound to it
+  (their normal its axis), its ellipses, elliptical arcs and texts on it, a
+  coincidence of two points a 3D coincidence, its other constraints and
+  dimensions in-plane ones of that plane (`in_plane` with `normal`), a
+  fixed point a Fix where it goes, all its points kept in the plane by one
+  Plane-Bound relation; a centre line becomes a construction line.
+  Constraints and dimensions on the planar sketch&#x27;s origin and axes,
+  inactive ones and common spacings are left out and counted.
+
+Classes: `sketch3d.paste` is the model&#x27;s. Code:
+`core/sketch/src/spatial_clipboard.rs`,
+`core/model-api/src/sketch_clipboard.rs` (the query),
+`core/model-api/src/sketch3d.rs` (the command). Tests:
+`core/model-tests/api/src/sketch3d_clipboard_tests.rs` (a route between 3D
+sketches keeping z, relations, dimensions and the origin attachment as one
+undo step; a copy moved to a place with what it left out; a cut&#x27;s copy
+pasted; a reference left out in words or kept; planar geometry onto the YZ
+plane; a 3D copy refused by a 2D sketch),
+`tools/ui-sketch3d-keys-clipboard-test.sh` and
+`tools/ui-windows-sketch3d-keys-clipboard-test.ps1`.
+</pre></details></body></html>

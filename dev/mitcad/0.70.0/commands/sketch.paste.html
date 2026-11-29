@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.paste</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.paste.json">Native JSON</a></nav><h1>sketch.paste</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Copy and paste of sketch geometry</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.paste.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Pastes copied sketch geometry (a sketch_fragment answer&#x27;s fragment). Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.paste\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;at&quot;: [
+        20,
+        0
+      ],
+      &quot;cmd&quot;: &quot;sketch.paste&quot;,
+      &quot;fragment&quot;: {
+        &quot;base&quot;: [
+          0,
+          0
+        ],
+        &quot;entities&quot;: [],
+        &quot;version&quot;: 1
+      },
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;at&quot;: {
+      &quot;description&quot;: &quot;Where its base point goes; where it was when left out: [x, y] in mm, sketch coordinates (numbers only)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.paste&quot;
+    },
+    &quot;fragment&quot;: {
+      &quot;description&quot;: &quot;The fragment&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;fragment&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.paste&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Copy and paste of sketch geometry
+
+Copy, Cut and Paste of sketch geometry (mitcad#788): a query copies
+selected points, curves and texts of a sketch as a fragment, and
+`sketch.paste` adds a fragment to a sketch, of this design or of another
+(the fragment is plain JSON). Cut is a copy and then `sketch.remove` of
+the same items.
+
+```json
+{&quot;query&quot;: &quot;sketch_fragment&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;items&quot;: [&quot;c2&quot;, &quot;t5&quot;]}
+→ {&quot;sketch&quot;: &quot;F1&quot;, &quot;sketch_name&quot;: &quot;Sketch1&quot;, &quot;base&quot;: [10, 10],
+   &quot;outline&quot;: [[[10, 10], [40, 10]], ...], &quot;points&quot;: [],
+   &quot;entities&quot;: 3, &quot;texts&quot;: 1, &quot;kept&quot;: 3, &quot;left_out&quot;: 1, &quot;held&quot;: [false, true],
+   &quot;fragment&quot;: {&quot;version&quot;: 1, &quot;base&quot;: [10, 10], &quot;entities&quot;: [...], &quot;texts&quot;: [...],
+                &quot;constraints&quot;: [...], &quot;dimensions&quot;: [...],
+                &quot;references&quot;: [{&quot;id&quot;: &quot;p1&quot;, &quot;is&quot;: &quot;origin&quot;}], &quot;left_out&quot;: 1}}
+{&quot;cmd&quot;: &quot;sketch.paste&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;fragment&quot;: {...}, &quot;at&quot;: [30, 10]}
+→ {&quot;made&quot;: [&quot;p2&quot;, &quot;p3&quot;, &quot;c4&quot;], &quot;kept&quot;: 3, &quot;left_out&quot;: 1,
+   &quot;entities&quot;: [...], &quot;constraints&quot;: [...], &quot;dimensions&quot;: [...], &quot;status&quot;: {...}}
+```
+
+- **What is copied.** The selected points, curves and texts (`p3`, `c4`,
+  `t5`; constraints and dimensions listed are ignored: they come with
+  their geometry), the points the curves use, and for a text the points of
+  its frame and the curve it runs along. Projected and intersected
+  geometry becomes ordinary geometry: free, not reference geometry and
+  following nothing. Patterns and offsets come as the geometry they made.
+  Construction and centre lines, splines of both kinds, arcs, conics,
+  points and texts (with their fonts and stored outlines) keep what they
+  are.
+- **Constraints and dimensions** are kept when every entity they
+  reference is copied or is the sketch&#x27;s origin or one of its axes
+  (mitcad#500); an equal spacing&#x27;s common spacing goes with its equal
+  spacing. Those that reference copied geometry and something else are
+  left out and counted (`left_out`); the others are not about the copy.
+  Inactive ones stay inactive (mitcad#721).
+- **The origin and the axes** are not copied: the fragment&#x27;s `references`
+  name the ids that stood for them (`origin`, `x`, `y`, and `x_end`,
+  `y_end` for an axis&#x27;s far end), and a paste uses the target sketch&#x27;s
+  own, made when it has none (as `sketch.axis` makes them). A curve that
+  starts at the origin point starts at the target&#x27;s.
+- **Values.** A driving dimension keeps its value (`value`, mm or
+  radians) and, when its parameter uses other parameters (or it uses a
+  parameter of the design as it is), its `expression` and the
+  `parameters` it uses. A paste takes the expression where every one of
+  those parameters exists in the target design, else the value, and lists
+  the dimension in the answer&#x27;s `values` with a warning. A text that
+  follows a text parameter (mitcad#664) keeps it the same way, else its
+  text.
+- **The base point** (`base`) is the first selected item&#x27;s first point
+  (a line&#x27;s or an arc&#x27;s start, a circle&#x27;s centre, a spline&#x27;s first point,
+  a text&#x27;s anchor). `sketch.paste` moves the fragment by `at - base`;
+  without `at` it goes where it was. The coordinates are the sketch&#x27;s own,
+  so a paste into a sketch on another plane keeps the 2D coordinates.
+- **Held directions.** Constraints and dimensions kept to the origin and
+  the axes hold the fragment where it was in the directions they fix, and
+  the solve puts it back there whatever `at` says. The query&#x27;s `held`
+  (`[x, y]`) gives those directions: a point at the origin (or an axis&#x27;s
+  end) holds both; a point or line on the x axis, a vertical distance
+  from the origin or a level alignment with it (`horizontal_points`)
+  hold y (the y axis, a horizontal distance or `vertical_points`: x); a
+  distance from the origin holds both; parallels,
+  perpendiculars, angles and sizes hold none, nor inactive ones. The
+  application places a paste only in the free directions.
+- **Warnings** of a paste: the constraints and dimensions it dropped
+  itself (of a fragment that names entities it lacks; what the copy left
+  out is said at the copy, and `left_out` counts both), and dimensions
+  that took their values.
+- **One undo step** `Paste into Sketch2`; the new entities and texts get
+  new ids, in `made` in the fragment&#x27;s order. Refused: a fragment of a
+  newer version (`version`), one whose curves use points it lacks, an
+  empty one, a place that is not finite.
+- `outline` (the curves and the texts&#x27; glyph contours as polylines) and
+  `points` (lone points) are for a preview, in the source sketch&#x27;s
+  coordinates; `sketch.paste` takes only the `fragment`.
+- **3D sketches** (mitcad#1661): the query copies a 3D sketch&#x27;s geometry
+  too (`kind` `3d`), which `sketch3d.paste` takes, as does a planar copy;
+  `sketch.paste` refuses a 3D sketch&#x27;s copy. See &quot;Copy and paste of 3D
+  sketch geometry&quot;.
+
+The application keeps the query&#x27;s answer on the clipboard under the type
+`application/x-mitcad-sketch-fragment+json` (`app/COMMANDS.md`, Sketch
+mode, &quot;Copy, Cut and Paste&quot;).
+
+Classes: the model&#x27;s. Code: `core/sketch/src/clipboard.rs`,
+`core/model-api/src/sketch_clipboard.rs`. Tests:
+`core/model-tests/sketch/src/sketch_clipboard_tests.rs`,
+`tools/ui-sketch-clipboard-test.sh` and
+`tools/ui-windows-sketch-clipboard-test.ps1`.
+
+
+## 3D sketches: `spatial_sketch` and `sketch3d`
+
+3D sketch geometry is copied with `sketch_fragment` and pasted into a 3D
+sketch with `sketch3d.paste`, which also takes a planar sketch&#x27;s copy
+([below](#copy-and-paste-of-3d-sketch-geometry-mitcad1661));
+`sketch.paste` refuses a 3D sketch&#x27;s copy. Pipe and
+Sweep take 3D sketch curves as paths
+([below](#pipe-and-sweep-along-3d-sketch-curves-mitcad1523)); a planar
+sketch turns into a 3D one in place with `sketch3d.convert`
+([below](#turning-a-planar-sketch-into-a-3d-sketch-mitcad1544)).
+
+## Copy and paste of 3D sketch geometry
+
+- **Refused**: a fragment of a newer version, one whose curves use points
+  it lacks or that names an id twice, an empty one, a place that is not
+  finite, `plane` with a 3D sketch&#x27;s copy, and a paste that does not solve
+  (nothing changes). `sketch.paste` refuses a 3D sketch&#x27;s copy: `3D sketch
+  geometry cannot be pasted into a 2D sketch: paste it into a 3D sketch`.
+</pre></details></body></html>

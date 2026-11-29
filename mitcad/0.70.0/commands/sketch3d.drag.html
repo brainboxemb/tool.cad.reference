@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch3d.drag</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch3d.drag.json">Native JSON</a></nav><h1>sketch3d.drag</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>3D sketches: `spatial_sketch` and `sketch3d`</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch3d.drag.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Pulls points and spline end tangents toward targets as far as the relations allow. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch3d.drag\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch3d.drag&quot;,
+      &quot;points&quot;: [
+        {
+          &quot;point&quot;: &quot;p2&quot;,
+          &quot;to&quot;: [
+            12,
+            0,
+            3
+          ]
+        }
+      ],
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch3d.drag&quot;
+    },
+    &quot;points&quot;: {
+      &quot;description&quot;: &quot;Points and their targets&quot;,
+      &quot;items&quot;: {
+        &quot;additionalProperties&quot;: false,
+        &quot;properties&quot;: {
+          &quot;point&quot;: {
+            &quot;description&quot;: &quot;p&lt;n&gt;&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;to&quot;: {
+            &quot;description&quot;: &quot;Its target: [x, y, z] in the sketch&#x27;s frame (numbers only)&quot;,
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;maxItems&quot;: 3,
+            &quot;minItems&quot;: 3,
+            &quot;type&quot;: &quot;array&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;point&quot;,
+          &quot;to&quot;
+        ],
+        &quot;type&quot;: &quot;object&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;preview&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Only say where they would go&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The 3D sketch (its uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;tangents&quot;: {
+      &quot;description&quot;: &quot;End tangents and their targets&quot;,
+      &quot;items&quot;: {
+        &quot;additionalProperties&quot;: false,
+        &quot;properties&quot;: {
+          &quot;curve&quot;: {
+            &quot;description&quot;: &quot;An open fit-point spline (c&lt;n&gt;)&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;end&quot;: {
+            &quot;description&quot;: &quot;Which end&quot;,
+            &quot;enum&quot;: [
+              &quot;start&quot;,
+              &quot;end&quot;
+            ],
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;to&quot;: {
+            &quot;description&quot;: &quot;The wanted end tangent: [x, y, z] in the sketch&#x27;s frame (numbers only)&quot;,
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;maxItems&quot;: 3,
+            &quot;minItems&quot;: 3,
+            &quot;type&quot;: &quot;array&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;curve&quot;,
+          &quot;end&quot;,
+          &quot;to&quot;
+        ],
+        &quot;type&quot;: &quot;object&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;
+  ],
+  &quot;title&quot;: &quot;sketch3d.drag&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>3D sketches: `spatial_sketch` and `sketch3d`
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.drag` | `points` [{`point`, `to` [x, y, z]}], `tangents` [{`curve` (an open fit-point spline), `end` (`start` or `end`), `to` [x, y, z]: the wanted end tangent C&#x27;(t), the spline&#x27;s parameter running from 0 to 1}] (mitcad#1526: a tangent handle&#x27;s drag, at an end that is free or held by a tangency; a natural end is refused), at least one of the two; `preview` (default false) | pulls the points and the end tangents toward the targets as far as the relations allow (soft goals: no relation is stored; a tangent reached is kept with the spline as its `tangents`), one undo step `Drag in 3DSketch1`; `preview`: only `points` (every point where it would go), `curves` (each curve&#x27;s `geometry` as the query gives it, where the drag would take it) and `status`, nothing changes |
+
+## 3D sketches: `spatial_sketch` and `sketch3d`
+
+**Editing** in the application (mitcad#1526, app/COMMANDS.md &quot;3D sketch
+editing&quot;) sends these commands as an API client would: a relation or a
+dimension added from the selection (`sketch3d.add_constraint`,
+`sketch3d.add_dimension` without `value`: at what it measures; several
+alignments merged into one step), `sketch3d.set_dimension` and
+`sketch3d.set_driven` from the list, `sketch3d.remove` of a relation, a
+dimension or the selection (`dependents` once the user takes them),
+`sketch3d.fix`, `sketch3d.detach`, `sketch3d.attach` and
+`sketch3d.replace_reference` with a source picked in the view, and
+`sketch3d.drag` with `preview` while a point, a curve (its points by one
+offset) or a tangent handle is dragged, without it on release. Tests:
+`core/model-tests/api/src/sketch3d_tests.rs`
+(`tangent_handles_curves_and_dimensions_are_edited`),
+`core/model/src/spatial_sketch_tests.rs` (`a_dragged_tangent_handle_stays`)
+and CLI `sketch3d_edit` (W2, W3 and W17 through the commands).
+</pre></details></body></html>

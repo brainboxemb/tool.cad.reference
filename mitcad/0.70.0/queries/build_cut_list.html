@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad build_cut_list</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="build_cut_list.json">Native JSON</a></nav><h1>build_cut_list</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>BUILD: profile assemblies &gt; Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>BUILD: profile assemblies &gt; Queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `build_cut_list` | `kerf` (optional, default 3 mm) | `rows`, one per group of identical results (source, row, length, ends, machining and own features the same): `source`, `designation`, `supplier`, `part_number`, `config`, `length` (the part&#x27;s length, its long point: the body&#x27;s length on the long side of its angled ends, mitcad#443), `ends` (`a`, `b`: `{angle, tilt}` or null), `machining` (`{at, diameter, depth, thread, connector}`: holes from connectors, and the part&#x27;s own, `connector` null), `features` (how many own features the part has: holes, cuts), `quantity`, `mass` (each, kg; a section of a typed size, mitcad#1328: the value of its build block&#x27;s `area_parameter`, the source&#x27;s parameter of its area in the part&#x27;s combination, times the density and the length), `components`, and for a section of a typed size `size` (its options&#x27; values but the length, `B 76.2, T 4.8`: its rows and stock apart from its source&#x27;s other sizes). `stock`: per source and row (and typed size, whose `designation` is the source&#x27;s name with its `size` in parentheses), cut from its longest stock length, `{&quot;source&quot;, &quot;designation&quot;, &quot;stock_length&quot;, &quot;pieces&quot;: [lengths in cutting order], &quot;bars&quot; (where each stock piece&#x27;s cuts end in `pieces`), &quot;needed&quot;, &quot;offcut&quot;, &quot;too_long&quot;}`, longest pieces first into the first stock piece they fit (a kerf after each). `kerf`. `other`: the parts list&#x27;s rows for everything else |
+
+### BUILD: profile assemblies &gt; Commands
+
+- Every cut (`new`, `existing`, `shared`, the Ends command&#x27;s and
+  `build_edit`&#x27;s `ends`) keeps the part&#x27;s length as its long point
+  (*Ends* of the derived part): a mitred part never reaches past its
+  length, and `build_cut_list`&#x27;s `length` is the length the body has on
+  its long side. Designs made before simply rebuild with this rule.
+
+### BUILD: timber construction &gt; Lists
+
+`build_cut_list` (a design without timber answers exactly as before):
+
+- With timber the answer adds `timber: true` and `totals`
+  (`{running_metres, volume, mass}` over the timber rows), and every row
+  adds `kind` (`timber` or null), `material` (`{species, finish, grade,
+  density}`, the grade the part&#x27;s own), `nominal` and `section`
+  (`{width, height}`, mm), `availability`, `running_metres` (length ×
+  quantity / 1000) and `volume` (m³, the section&#x27;s area × length ×
+  quantity; the area W × T, a profiled board&#x27;s `board.area`). A timber
+  row&#x27;s `mass` (each) is the density × the area × length.
+
+- With profiled boards (*Profiled boards* below) the answer adds
+  `profiled: true` and `totals.area`, and every row `profile`, `cover`
+  and `area` (null for other rows).
+
+- Rows are grouped by the grade too, and `machining` lists the joinery
+  cuts after the holes: `{at: null, kind, size, with, diameter: null}`.
+
+- `stock` is per source and configuration row (`config` in the entry when
+  the source has rows). A timber entry adds `stock_lengths`: each stock
+  piece&#x27;s length, the shortest of the source&#x27;s stock lengths that holds
+  its cuts (first fit of the longest pieces into the longest stock, then
+  each piece shortened).
+
+- `build_parts` adds to each part `kind` (`timber` or null), `grade`,
+  `set` (the lead&#x27;s component or null), `spacing` (the lead&#x27;s: the
+  definition and `count`), `cuts` (`{kind, with, junction, size}`), and
+  `board` (a profiled board&#x27;s `{profile, cover, joined}`, else null).
+
+- `build_junctions` adds `wood` to a junction whose members are both
+  timber: `{through, into, thickness, max_diameter, sections}` (the member a
+  fastener goes through and the one it goes into, the thickness gone
+  through, the largest diameter by the sizing rule, and `sections`
+  `{&quot;a&quot;: [W, T], &quot;b&quot;: [W, T]}` for the pickers).
+
+- `build_place`, `build_edit` take `grade` (text; null clears): the
+  part&#x27;s own grade, else its row&#x27;s `material.grade`.
+</pre></details></body></html>

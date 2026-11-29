@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad print_service_check</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="print_service_check.json">Native JSON</a></nav><h1>print_service_check</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Print service check</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Print service check
+
+| Query | Result |
+|---|---|
+| `print_service_check` | Optional `bodies` (uids) and `components` (uids or names, or `{&quot;component&quot;, &quot;occurrence&quot;}`, as the `properties` query takes them: a component&#x27;s bodies with its sub-components&#x27;); every body of the design when both are left out. Answers `printable` and `not_printable` (body uids), `bodies` (one per body: `body`, `name`, `component` and `component_name` (none for the root&#x27;s), `printable`, and `places`, one per occurrence path that places it: `path` (`O1/O4`, none for the root&#x27;s), `path_name`, `printable`, and for a place that is not printable `component`, `component_name` and `library` of the part that forbids it and its `message`), `parts` (each non-printable part&#x27;s placement once: `component`, `component_name`, `occurrence` (its path by names), `library`, `designation`, `license`, `message`), `components` (those asked for) and `message` |
+
+## Print service check
+
+- **It stops only print services.** The user&#x27;s own export and Send to
+  Slicer are not affected. A future cloud print upload must ask
+  `print_service_check` and send only the printable bodies: the
+  non-printable parts&#x27; bodies are left out (the upload is refused when
+  only such bodies were chosen), and the user is told in words which
+  parts were left out (the answer&#x27;s `message`).
+</pre></details></body></html>

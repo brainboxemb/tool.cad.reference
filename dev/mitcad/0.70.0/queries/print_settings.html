@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad print_settings</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="print_settings.json">Native JSON</a></nav><h1>print_settings</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Print profiles</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Print profiles
+
+| Query | Fields | Result |
+|---|---|---|
+| `print_settings` | `body` (uid or name) with `occurrence` (the path that places it), or `occurrence` (a path), or `component`; the root&#x27;s when none is given | `levels` (`owner`, `level`, `name`: nearest first), `printer` and `process`: `profile` (`id`, `name`, `owner`, `level`, `owner_name`: the nearest chosen) and `values`, `filament`: `material` (`id`, `name`) and `values`; each value `key`, `name`, `value`, `text`, `unit`, `from` (`property`: `owner`, `level`, `owner_name`; `profile`: `profile`, `profile_name`, `owner`, `level`, `owner_name`; `material`: `material`, `material_name`); `slicer`: each slicer key&#x27;s `slicer`, `key`, `value` and where it comes from |
+
+A filament&#x27;s variants per printer and nozzle
+
+| Query | Fields | Result |
+|---|---|---|
+| `print_settings` | as in [Print profiles](#print-profiles) | `filament` also gives `variant` (`{&quot;printer&quot;, &quot;nozzle&quot;, &quot;label&quot;, &quot;match&quot;}`, `label` &quot;Bench X, 0.4 mm nozzle&quot;, `match` `exact` or `printer`; null: the base) and `variants` (how many the material has); a value the variant gives is marked with its `variant` (its label) |
+
+## Print profiles
+
+**Export.** `export` of a 3MF with `dialect` (`bambu_studio`,
+`orcaslicer`, `qidi_studio`, `prusaslicer`, `cura`; [3MF](#3mf)) writes
+each body&#x27;s effective settings (`print_settings` of its placements
+written, a part per group that prints alike: below): the printer and
+process values every part shares as the project&#x27;s, the others per part,
+a filament slot per distinct material in the order of first use (more
+materials than the printer&#x27;s filament slots is a warning). The result
+adds `dialect`, `filaments` (each part&#x27;s slot from 1) and `warnings` (values a slicer does not take). A value out of
+the range a dialect takes (Bambu Studio&#x27;s -1 for &quot;automatic&quot; in
+`raft_first_layer_expansion`, `tree_support_wall_count`, which OrcaSlicer
+refuses; the key map&#x27;s `range` of the dialect key) is left out of that
+dialect&#x27;s file, and the slicer keeps its default, with a warning.
+
+## A filament&#x27;s variants per printer and nozzle
+
+- **Resolution.** What a body prints with ([Print profiles](#print-profiles),
+  `print_settings`, the export) takes the material&#x27;s values with the
+  variant its printer picks over them: the variant of the printer and its
+  nozzle (`match` `exact`), else one of the printer for any nozzle, else
+  the printer&#x27;s of the nearest nozzle (`printer`), else none (the base).
+  The printer profile&#x27;s names (its printer model, its name and its
+  slicers&#x27; preset names, each also without the nozzle) and its
+  `nozzle_diameter` (else the nozzle its name says) are what is matched,
+  in any case and spacing.
+
+## Material and process notes
+
+Its `label` is `{&quot;text&quot;: …, &quot;lines&quot;: […]}`, worked out whenever the
+annotations are asked for, so that it follows the design:
+
+- A process note: `Printer: &lt;profile&gt;` and `Process: &lt;profile&gt;`, the
+  printer and process profiles the body prints with (the nearest level&#x27;s
+  choice, `Slicer default` when none chose one), then each printer or
+  process value set on the body, its occurrences or its components
+  rather than taken from a profile, as `print_settings` gives it, in the
+  key map&#x27;s order: `[&quot;Printer: Bench&quot;, &quot;Process: Standard&quot;, &quot;Walls: 5&quot;]`.
+
+## A filament&#x27;s colour is its appearance
+
+- **What prints.** The appearance a body prints with is its own, else
+  that of the component whose default material it is made of, else the
+  material&#x27;s default; `print_settings`&#x27; `filament` gives it as
+  `appearance`, and its colour is the filament&#x27;s `filament_colour`.
+  The [export](#print-profiles) makes a filament slot per material and
+  appearance in the order of first use: two bodies of one material in two
+  colours are two slots with the same values (the material&#x27;s and its
+  variant&#x27;s) and different colours, as the slicer&#x27;s colour map and an
+  automatic material system take them. The `purge_volumes` query makes
+  the same slots (each with its `appearance`, a material in two slots
+  named `PLA Basic (Black)`); between two colours of one material the
+  volume is their colours&#x27;, never one set by hand (the design&#x27;s volumes
+  are by material). The warning for more filaments than the printer has
+  slots counts these slots.
+
+## A body&#x27;s own print values from the Make tab
+
+- **Add Print Value…** sets the chosen printer or process key on the
+  body at the value the body prints with now: `set_property` with the
+  body&#x27;s uid as `owner`, `set` `Print Process` (or `Print Printer`), the
+  key and the `value` that `print_settings` gives for the body (its
+  `values[].value`, as the profile or the nearer level holds it). One
+  undo step, `Set perimeters`. A value typed on the card afterwards is
+  another `set_property` (`Set perimeters` again).
+
+- These are the body-level properties of [The `Print` property
+  sets](#print-profiles): `print_settings` gives them `from: property`,
+  `level: body`, `make_differences` lists their plain names, and the 3MF
+  exports write them as the body&#x27;s own (PrusaSlicer&#x27;s object `perimeters`,
+  Bambu Studio&#x27;s part `wall_loops`, Cura&#x27;s `wall_line_count`).
+
+## Print plates
+
+- **Plate settings:** process values of the key map (the `Print Process`
+  set, not the keys kept per slicer), in its JSON form, as a profile keeps
+  them. The plate is a level of the settings order: profile &lt; plate &lt;
+  component &lt; occurrence &lt; body. Its values come after the design&#x27;s own
+  (the root&#x27;s values and its profiles) and before every component&#x27;s,
+  occurrence&#x27;s and body&#x27;s, so a body&#x27;s own value still wins. A body prints
+  on the plate of its own item, else of the outermost occurrence item of
+  its placement, else the first plate (none without plates);
+  `print_settings` gives a value from the plate as `{&quot;from&quot;: &quot;plate&quot;,
+  &quot;plate&quot;: &quot;plate2&quot;, &quot;level&quot;: &quot;plate&quot;, &quot;owner_name&quot;: &quot;Vase&quot;}` and names the
+  plate (`&quot;plate&quot;: {&quot;id&quot;, &quot;name&quot;}`, null without one).
+
+Queries:
+
+- `{&quot;query&quot;: &quot;print_plates&quot;}` → `{&quot;plates&quot;: [{&quot;id&quot;, &quot;name&quot;, &quot;index&quot;,
+  &quot;items&quot;: [{&quot;body&quot; | &quot;occurrence&quot;, &quot;name&quot;, &quot;count&quot;, &quot;missing&quot;: true when
+  gone}], &quot;values&quot;: [{&quot;key&quot;, &quot;name&quot;, &quot;value&quot;, &quot;text&quot;}], &quot;pieces&quot;,
+  &quot;bodies&quot;: [{&quot;body&quot;, &quot;name&quot;, &quot;occurrence&quot;, &quot;occurrence_name&quot;}]}],
+  &quot;unplaced&quot;: [{&quot;body&quot;, &quot;name&quot;, &quot;occurrence&quot;, &quot;occurrence_name&quot;}]}`:
+  `pieces` the objects the plate prints (the first plate&#x27;s with the
+  placements on no plate), `bodies` each placement it prints once, as
+  the export makes them (a body item&#x27;s first shown placement, an
+  occurrence item&#x27;s bodies by their paths, `occurrence` empty for a body
+  not placed; mitcad#1807: `print_settings` of each gives the settings
+  the export gives it), `unplaced` the placements on no plate.
+
+- `print_settings` takes `&quot;plate&quot;` (id or name): the settings on that
+  plate; left out, a body&#x27;s or an occurrence&#x27;s own plate.
+</pre></details></body></html>

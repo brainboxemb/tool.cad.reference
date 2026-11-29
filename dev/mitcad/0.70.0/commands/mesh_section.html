@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad mesh_section</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="mesh_section.json">Native JSON</a></nav><h1>mesh_section</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Mesh tools for reverse engineering &gt; Mesh sections into sketches</p><h2>Native command JSON Schema</h2><p><a href="../schemas/mesh_section.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;A mesh body&#x27;s section by a sketch&#x27;s plane as the sketch&#x27;s lines, arcs and circles; with count, a series of parallel sections, a new sketch each (mitcad#1871). Result: sketches, names, curves, lines, arcs, circles, missed. Its reference: model_reference {\&quot;command\&quot;: \&quot;mesh_section\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;body&quot;: &quot;F2.b0&quot;,
+      &quot;cmd&quot;: &quot;mesh_section&quot;,
+      &quot;count&quot;: 3,
+      &quot;plane&quot;: &quot;F4&quot;,
+      &quot;spacing&quot;: 2
+    },
+    {
+      &quot;body&quot;: &quot;F2.b0&quot;,
+      &quot;cmd&quot;: &quot;mesh_section&quot;,
+      &quot;sketch&quot;: &quot;F5&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;body&quot;: {
+      &quot;description&quot;: &quot;The mesh body (F2.b0)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;mesh_section&quot;
+    },
+    &quot;count&quot;: {
+      &quot;description&quot;: &quot;Sections in all (default 1)&quot;,
+      &quot;maximum&quot;: 200,
+      &quot;minimum&quot;: 1,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;plane&quot;: {
+      &quot;description&quot;: &quot;Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane \&quot;F4\&quot; or a planar face {\&quot;face\&quot;, \&quot;body\&quot;}&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;object&quot;
+      ]
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;Into this sketch; or plane&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;spacing&quot;: {
+      &quot;description&quot;: &quot;mm between neighbouring sections along the first sketch&#x27;s normal (not 0 with count above 1)&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;tolerance&quot;: {
+      &quot;description&quot;: &quot;How far a curve may lie from the section&#x27;s points, mm (more than 0, at most 10; default 0.05)&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;body&quot;
+  ],
+  &quot;title&quot;: &quot;mesh_section&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;sketch or plane, one of the two.&quot;,
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Mesh sections into sketches
+
+`mesh_section` (`core/model/src/document/mesh_sections.rs`) cuts a mesh
+body by a sketch&#x27;s plane and puts the section into the sketch as its own
+lines, arcs and circles; with `count` it makes a series of parallel
+sections, a sketch each:
+
+```json
+{&quot;cmd&quot;: &quot;mesh_section&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;plane&quot;: &quot;F4&quot;, &quot;tolerance&quot;: 0.05, &quot;count&quot;: 3, &quot;spacing&quot;: 2}
+{&quot;cmd&quot;: &quot;mesh_section&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;sketch&quot;: &quot;F5&quot;}
+```
+
+- `sketch`: the first section goes into it (its plane, in its frame); or
+  `plane` (as `sketch.create` names one: `xy`, a construction plane
+  `&quot;F4&quot;`, `{&quot;face&quot;: …, &quot;body&quot;: …}`): a new sketch on it in the active
+  component. One of the two.
+- `tolerance` (mm, more than 0 and at most 10; 0.05 by default): how far a
+  curve may lie from the section&#x27;s points. `count` (1 to 200; 1 by
+  default) sections in all; `spacing` (mm, not 0) between neighbours along
+  the first sketch&#x27;s normal. The further sketches lie on XY of the first
+  one&#x27;s component in a frame of their own moved along the normal (they do
+  not follow the first one&#x27;s plane); a plane of the series that misses the
+  mesh makes no sketch (`missed`).
+- The cut: each triangle the plane crosses gives a segment between the two
+  edges it crosses; segments that share an edge join into polylines,
+  closed ones counter-clockwise. A vertex lying in the plane counts as
+  just above it.
+- The fit: a closed polyline of 8 or more points within the tolerance of
+  one circle is that circle. Otherwise it is cut into runs from its
+  sharpest corner on, each as long as a straight line between its ends or
+  an arc through its ends (its centre on their bisector, fitted to the
+  points between) stays within the tolerance of every point; an arc is
+  taken where it runs half as far again as the line and bulges at least
+  half the tolerance from its chord. A closed polyline&#x27;s last and first
+  curves are one where they are the same line or arc.
+- The curves are the sketch&#x27;s own (not linked to the mesh; they stay when
+  it changes, as an inserted drawing&#x27;s do), neighbouring curves sharing
+  their end points. One undo step for all (`Mesh Section`, `Mesh
+  Sections`); a failure takes back what was made. Refused: a body that is
+  no mesh body (`Mesh Section cuts mesh bodies …`; a sketch&#x27;s Intersect
+  cuts solids and surfaces), a mesh body after the sketch or in another
+  component, a first plane that does not cut the mesh.
+- Result: `sketches` (uids, the first first), `names`, `curves`, `lines`,
+  `arcs`, `circles`, `missed`.
+
+
+### Feature definitions &gt; Mesh bodies in surface operations
+
+The geometry facade refuses faces without surfaces too
+(`detail::require_surfaces`: booleans, unions, fillets, chamfers, face
+operations, splits, removed material and joins of near copies, for every
+other caller such as the importers): `join: a mesh body (faces without
+surfaces) cannot be used; the operation works on solid and surface
+bodies`. A tool&#x27;s contacts take a mesh body as apart, a mesh face&#x27;s
+`face_geometry` is `mesh` (not planar), and a sketch&#x27;s section of a mesh
+face is an error (`mesh_section` cuts a mesh body into sketches instead:
+[Mesh tools for reverse engineering](#mesh-tools-for-reverse-engineering)).
+</pre></details></body></html>

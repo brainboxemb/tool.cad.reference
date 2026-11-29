@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sheet_corner_edges</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sheet_corner_edges.json">Native JSON</a></nav><h1>sheet_corner_edges</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Sheet-metal command UI and Flat Pattern DXF &gt; The edges of stored corners</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### The edges of stored corners
+
+```json
+{&quot;query&quot;:&quot;sheet_corner_edges&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;corners&quot;:[{&quot;panel&quot;:{&quot;feature&quot;:&quot;F6&quot;,&quot;slot&quot;:0},
+ &quot;incoming&quot;:{&quot;type&quot;:&quot;generated&quot;,&quot;feature&quot;:&quot;F6&quot;,&quot;slot&quot;:53},
+ &quot;outgoing&quot;:{&quot;type&quot;:&quot;sketch&quot;,&quot;sketch&quot;:&quot;F5&quot;,&quot;segment&quot;:&quot;c2[c1,c3]&quot;}}]}
+```
+
+`sheet_corner_edges` gives the thickness edge each corner of a
+`sheet_corner_round` or `sheet_corner_chamfer` (the form `sheet_reference`
+answers, pieces included) lies on in the body at the marker, in the
+corners&#x27; order: `{&quot;body&quot;: &quot;F3.b0&quot;, &quot;edges&quot;:
+[&quot;E{F6:sheet_bend_side0(F6:sheet_curve(40))|F6:sheet_side0(F5:sheet_curve(c2[c1,c3]))}&quot;]}`.
+It is the body&#x27;s edge between a wall along one of the corner&#x27;s curves and
+another wall, of the same panel for a corner between two walls or the
+side of a bend for a corner beside a bend (mitcad#1765, whose tangent line
+to the bend has no wall), that `sheet_reference` names as that corner
+(the edge&#x27;s middle choosing among pieces). A corner the body has no edge
+for is `null`: one the feature&#x27;s own round or bevel took away (asked
+after it), or curves that no longer meet. Where the kernel lists no edge
+between two walls of the body, a corner between two walls is the edge
+named after the walls of its curves. A body that is no sheet at the marker
+fails, as for `sheet_reference`. The command UI asks it when it edits a
+Corner Round or Corner Chamfer, once the timeline is rolled back to the
+feature, so the view highlights the corners where the feature finds them
+([app/COMMANDS.md](../../../app/COMMANDS.md#sheet-metal)). It is an MCP
+read-only query.
+
+</pre></details></body></html>

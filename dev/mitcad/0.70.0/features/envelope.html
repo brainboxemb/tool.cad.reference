@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad envelope</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="envelope.json">Native JSON</a></nav><h1>envelope</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Envelope</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;envelope&quot;, &quot;occurrence&quot;: &quot;O1&quot;, &quot;detail&quot;: 20}
+{&quot;type&quot;: &quot;envelope&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;]}
+{&quot;type&quot;: &quot;envelope&quot;}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Envelope
+
+An `envelope` feature (mitcad#1271; `features/envelope.rs`,
+`features/envelope/wrap.rs`) makes a new body, a light outer skin of
+bodies, with `add_feature` and `edit_feature`, preview, Undo and
+persistence:
+
+```json
+{&quot;type&quot;: &quot;envelope&quot;, &quot;occurrence&quot;: &quot;O1&quot;, &quot;detail&quot;: 20}
+{&quot;type&quot;: &quot;envelope&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;]}
+{&quot;type&quot;: &quot;envelope&quot;}
+```
+
+- **Source.** `occurrence` (an occurrence path from the feature&#x27;s
+  component, `&quot;O1/O4&quot;`; left out: the feature&#x27;s own component) names the
+  component whose bodies it wraps, with the bodies of the occurrences
+  placed in it (and in those), each where its occurrences put it, at the
+  feature&#x27;s point of the timeline; a linked component&#x27;s too. `bodies`
+  (of that component) wraps only those. Hidden bodies and occurrences
+  count: the source is what the timeline holds.
+- **`detail`** (mm, more than 0; left out: 1 % of the diagonal of the
+  source&#x27;s box, at least 5 mm): gaps, holes and features narrower than
+  it are closed over; openings wider than it stay open; enclosed cavities
+  fill.
+- **How.** The bodies are tessellated by the kernel within a quarter of
+  the detail size (`Kernel::triangle_mesh`) and wrapped in plain Rust on
+  a grid of cells half the detail size: the cells the triangles pass
+  through are marked (a face on a cell boundary marks the cells inside
+  it), grown by one cell, the outside flood-filled from the grid&#x27;s
+  border, the rest made solid and shrunk back by one cell (a
+  morphological closing), then made well-composed (cells that touch only
+  at an edge or a corner joined), and the cells&#x27; surface is taken in runs
+  of flat faces. Convert Mesh&#x27;s faceted solid (`faceted_solid`) merges it
+  into planar faces, and the kernel builds them as a solid
+  (`Kernel::boundary_body`): faces `&lt;feature&gt;:import(&lt;n&gt;)`, square to the
+  component&#x27;s axes, outside the source by at most about one cell. No
+  kernel method of its own. The body is `&lt;feature&gt;.b0`, a solid of each
+  piece further apart than the detail size.
+- **The new body** is named after the feature (`Envelope1`) unless that
+  name is taken, takes the appearance of the first source body that has
+  one when the feature is added (the listed bodies in order, else the
+  component&#x27;s own bodies before its occurrences&#x27;), and is marked
+  `&quot;envelope&quot;: true` in the `bodies` query. The feature&#x27;s information
+  (`infos`) tells the detail size, the faces and the grid
+  (`detail size 20 mm: 10 faces wrapped on 27 × 27 × 27 cells of 10 mm`).
+- **Follows its source**: built again on every recompute from the
+  bodies and placements it read; the bodies are only read.
+- **Refused:** a body listed twice, a detail size of 0 or less. **Fails:**
+  no bodies to wrap (`there are no bodies to wrap`), an occurrence path
+  that does not exist, a detail size so small for the source that the
+  grid would have more than 16 777 216 cells (the message names the
+  smallest size that fits) or the surface more than 500 000 triangles.
+</pre></details></body></html>

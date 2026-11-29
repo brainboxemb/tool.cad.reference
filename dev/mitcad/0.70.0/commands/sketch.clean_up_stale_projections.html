@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.clean_up_stale_projections</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.clean_up_stale_projections.json">Native JSON</a></nav><h1>sketch.clean_up_stale_projections</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.clean_up_stale_projections.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Removes or trims projected curves that no longer match their source. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.clean_up_stale_projections\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch.clean_up_stale_projections&quot;,
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.clean_up_stale_projections&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.clean_up_stale_projections&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Sketch commands
+
+| Command | Fields | Notes |
+|---|---|---|
+| `sketch.clean_up_stale_projections` | none | as other edits, and `stale` (`{&quot;removed&quot;: [curves], &quot;trimmed&quot;: [lines], &quot;unlinked&quot;: [sources], &quot;kept&quot;: [{&quot;curve&quot;, &quot;why&quot;}], &quot;preview&quot;: {&quot;removed&quot;: [{&quot;curve&quot;, &quot;type&quot;, &quot;geometry&quot;}], &quot;cut&quot;: [{&quot;line&quot;, &quot;start&quot;, &quot;end&quot;}]}}`; `why`: `region`, `user_curve`, `constrained` or `used`; `preview`: the removed curves as they were, geometry as the `sketch` query gives it, and the pieces trimmed off lines, from the old end to the new one, for a preview to draw) and `warnings` (the same in words, and regions later features use that change their names); undo step `Clean Up Stale Projections in Sketch1`; see [Clean Up Stale Projections](#clean-up-stale-projections) |
+
+### Sketch commands &gt; Clean Up Stale Projections
+
+`sketch.clean_up_stale_projections` (mitcad#252, `sketch/stale.rs`) tidies
+a sketch whose linked projections stopped following their sources (the
+source changed shape since: an imported projection, a face edited
+upstream). It works on the curves the last evaluation found stale (the
+`sketch` query&#x27;s `stale` of each projection), so the sketch must have
+evaluated:
+
+- a stale curve goes when it matters to nothing: it bounds no region a
+  later feature uses (the profiles later features sweep, as they find
+  them, and the regions their definitions name) and names no segment of
+  one (a curve at a segment&#x27;s end), no pattern, offset or text uses it, no
+  constraint or dimension ties it, or a point that goes with it, to
+  geometry that stays, and no curve of the user&#x27;s ends on it; the others
+  stay, listed in `kept` with why;
+
+- a stale line that stays because it bounds a used region, and runs past
+  the region, is trimmed to where the region&#x27;s last segment on it ends
+  (the user&#x27;s line that closes the profile, the new outline&#x27;s corner);
+  only an end that nothing else holds moves (an old corner that only other
+  stale lines share gets a point of its own), only when the points
+  constrained onto the line stay on what is left and no dimension measures
+  it, and only when every used region keeps its name and area;
+
+- a projection that would still not follow (kept, lost, or with stale or
+  unfollowed entities left) is unlinked: its entities stay as fixed
+  references and the sketch stops warning; one whose entities all go goes
+  with them. A projection is never linked again by geometry
+  (`by_geometry`): following by geometry moves its entities to the
+  nearest curves of the source, which can change the profiles and faces
+  later features and other sketches see;
+
+- a region whose name changes and that a later feature uses is a warning;
+  the whole is one undo step, and it is refused when there is nothing to
+  clean up.
+
+### Sketch commands &gt; The face&#x27;s outline in a sketch on a face
+
+A sketch on a planar face of a body can start with the face&#x27;s outline,
+and a profile can be converted whole (mitcad#2051):
+
+- `sketch.create` with `&quot;project_face&quot;: true` on a planar face
+  (`{&quot;face&quot;: …, &quot;body&quot;: …}`, also another component&#x27;s with `occurrence`)
+  projects the face&#x27;s outline into the new sketch as `sketch.project`
+  with the face as `source` and `&quot;linked&quot;: true` does, in the undo step
+  that adds the sketch (`Add Sketch2`). The result lists the outline&#x27;s
+  entities in `projected`; a projection that fails leaves the sketch
+  empty, with the reason in `warnings`. Origin planes, construction
+  planes and curved faces get nothing, and so does every call without
+  the field (scripts, imports). Create Sketch in the application sets it
+  from its Sketch preference. The outline is a linked projection of the
+  face marked `&quot;automatic&quot;: true` in the sketch&#x27;s `projections` (saved
+  with the design, mitcad#2197): like the face&#x27;s own edges, its curves do
+  not split an area the sketch&#x27;s own curves close (see
+  [Profile selections](#profile-selections)); a face outline the user
+  projects with `sketch.project` has no mark and splits as any
+  projection does. Project Again keeps the mark, Convert to Sketch
+  Geometry (which takes the projection away) drops it, and the converted
+  curves are the user&#x27;s from then on. `sketch.redefine_plane` keeps the
+  projection (it stays a projection of the old face, which
+  `sketch.clean_up_stale_projections` handles once that face is gone).
+</pre></details></body></html>

@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad edit_annotation</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="edit_annotation.json">Native JSON</a></nav><h1>edit_annotation</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Annotations</p><h2>Native command JSON Schema</h2><p><a href="../schemas/edit_annotation.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Changes one annotation (name) or several (names); null sets a field back to its default. Result: changed. Its reference: model_reference {\&quot;command\&quot;: \&quot;edit_annotation\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;edit_annotation&quot;,
+      &quot;name&quot;: &quot;Distance1&quot;,
+      &quot;new_name&quot;: &quot;Gap&quot;,
+      &quot;tolerance&quot;: null
+    },
+    {
+      &quot;cmd&quot;: &quot;edit_annotation&quot;,
+      &quot;group&quot;: &quot;Manufacturing&quot;,
+      &quot;names&quot;: [
+        &quot;Distance1&quot;,
+        &quot;Angle1&quot;
+      ]
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;a&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The first pick: a body (\&quot;F2.b0\&quot;) with an optional face, edge or vertex by its name, or a datum (\&quot;F5\&quot;, \&quot;xy\&quot;), with the occurrence that places it (\&quot;O1/O4\&quot;; left out in the root)&quot;,
+      &quot;properties&quot;: {
+        &quot;body&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;datum&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;edge&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;face&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;occurrence&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;vertex&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;at&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;description&quot;: &quot;The point&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A note&#x27;s point; null: the default&quot;
+    },
+    &quot;b&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;The second pick: a body (\&quot;F2.b0\&quot;) with an optional face, edge or vertex by its name, or a datum (\&quot;F5\&quot;, \&quot;xy\&quot;), with the occurrence that places it (\&quot;O1/O4\&quot;; left out in the root)&quot;,
+          &quot;properties&quot;: {
+            &quot;body&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;datum&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;edge&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;face&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;occurrence&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;vertex&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The second pick; null: none&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;edit_annotation&quot;
+    },
+    &quot;color&quot;: {
+      &quot;description&quot;: &quot;#rrggbb, or auto (the automatic colour)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;format&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;A dimension&#x27;s format; only the fields given change, null sets one back&quot;,
+      &quot;properties&quot;: {
+        &quot;after&quot;: {
+          &quot;description&quot;: &quot;Own text after the value (THRU)&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;before&quot;: {
+          &quot;description&quot;: &quot;Own text before the value (4 x)&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;decimals&quot;: {
+          &quot;description&quot;: &quot;Decimals shown; left out: up to three without trailing zeros&quot;,
+          &quot;maximum&quot;: 6,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: [
+            &quot;integer&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;prefix&quot;: {
+          &quot;description&quot;: &quot;In place of the kind&#x27;s (Ø, R); \&quot;\&quot; for none&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;replace&quot;: {
+          &quot;description&quot;: &quot;A text in place of the value and its tolerance&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;frame&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;A feature control frame&#x27;s geometric tolerance (ISO 1101)&quot;,
+      &quot;properties&quot;: {
+        &quot;characteristic&quot;: {
+          &quot;enum&quot;: [
+            &quot;straightness&quot;,
+            &quot;flatness&quot;,
+            &quot;circularity&quot;,
+            &quot;cylindricity&quot;,
+            &quot;line_profile&quot;,
+            &quot;surface_profile&quot;,
+            &quot;parallelism&quot;,
+            &quot;perpendicularity&quot;,
+            &quot;angularity&quot;,
+            &quot;position&quot;,
+            &quot;concentricity&quot;,
+            &quot;symmetry&quot;,
+            &quot;circular_runout&quot;,
+            &quot;total_runout&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;datums&quot;: {
+          &quot;description&quot;: &quot;The datums&#x27; letters, in order of precedence&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;diameter&quot;: {
+          &quot;default&quot;: false,
+          &quot;description&quot;: &quot;A cylindrical zone (Ø)&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;modifier&quot;: {
+          &quot;description&quot;: &quot;A material condition (ISO 2692)&quot;,
+          &quot;enum&quot;: [
+            &quot;M&quot;,
+            &quot;L&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;value&quot;: {
+          &quot;description&quot;: &quot;The zone&#x27;s width, mm&quot;,
+          &quot;exclusiveMinimum&quot;: 0,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;characteristic&quot;,
+        &quot;value&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;group&quot;: {
+      &quot;description&quot;: &quot;A group&#x27;s name; null: none&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;kind&quot;: {
+      &quot;description&quot;: &quot;What it is&quot;,
+      &quot;enum&quot;: [
+        &quot;distance&quot;,
+        &quot;angle&quot;,
+        &quot;offset&quot;,
+        &quot;axis_distance&quot;,
+        &quot;center_distance&quot;,
+        &quot;radius&quot;,
+        &quot;diameter&quot;,
+        &quot;note&quot;,
+        &quot;datum&quot;,
+        &quot;frame&quot;,
+        &quot;hole_callout&quot;,
+        &quot;material&quot;,
+        &quot;process_note&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;letter&quot;: {
+      &quot;description&quot;: &quot;A datum label&#x27;s letter&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;line_offset&quot;: {
+      &quot;description&quot;: &quot;The dimension line&#x27;s offset or an angle&#x27;s arc radius, mm; null: automatic&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The annotation (measurement) by its name (Distance1)&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;names&quot;: {
+      &quot;description&quot;: &quot;Several annotations by their names&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;new_name&quot;: {
+      &quot;description&quot;: &quot;Its new name&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;on&quot;: {
+      &quot;description&quot;: &quot;A frame&#x27;s dimension it stands under; null: a leader again&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;plane&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;The plane it lies in: {\&quot;normal\&quot;: [x, y, z]} (with \&quot;x\&quot;, the direction a note&#x27;s or a diameter&#x27;s text runs along), directions in the first pick&#x27;s own coordinates; or {\&quot;pick\&quot;: &lt;pick&gt;}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks&quot;,
+          &quot;properties&quot;: {
+            &quot;normal&quot;: {
+              &quot;description&quot;: &quot;A direction its plane is square to&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;pick&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;description&quot;: &quot;A planar face or a datum plane: a body (\&quot;F2.b0\&quot;) with an optional face, edge or vertex by its name, or a datum (\&quot;F5\&quot;, \&quot;xy\&quot;), with the occurrence that places it (\&quot;O1/O4\&quot;; left out in the root)&quot;,
+              &quot;properties&quot;: {
+                &quot;body&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;datum&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;edge&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;face&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;occurrence&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;vertex&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;x&quot;: {
+              &quot;description&quot;: &quot;The direction its text runs along&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Its plane; null: chosen from the picks&quot;
+    },
+    &quot;text&quot;: {
+      &quot;description&quot;: &quot;A note&#x27;s text&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;text_offset&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;description&quot;: &quot;[along, across], mm in its plane: the text from its default place (a note&#x27;s from its arrow&#x27;s point)&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;[along, across], mm; null: the default place&quot;
+    },
+    &quot;tolerance&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;A dimension&#x27;s tolerance, mm for lengths and degrees for angles: {\&quot;type\&quot;: \&quot;symmetric\&quot;, \&quot;value\&quot;}, {\&quot;type\&quot;: \&quot;deviations\&quot; or \&quot;limits\&quot;, \&quot;upper\&quot;, \&quot;lower\&quot;}, or {\&quot;type\&quot;: \&quot;fit\&quot;, \&quot;code\&quot; (ISO 286, H7, g6), \&quot;deviations\&quot;}&quot;,
+          &quot;properties&quot;: {
+            &quot;code&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;deviations&quot;: {
+              &quot;default&quot;: false,
+              &quot;type&quot;: &quot;boolean&quot;
+            },
+            &quot;lower&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;type&quot;: {
+              &quot;enum&quot;: [
+                &quot;symmetric&quot;,
+                &quot;deviations&quot;,
+                &quot;limits&quot;,
+                &quot;fit&quot;
+              ],
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;upper&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;value&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;type&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Its tolerance; null: none&quot;
+    },
+    &quot;visible&quot;: {
+      &quot;description&quot;: &quot;Shown&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;
+  ],
+  &quot;title&quot;: &quot;edit_annotation&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Annotations
+
+| Command | Fields | Result |
+|---|---|---|
+| `edit_annotation` | `name`, or `names` of several; any of `new_name`, `kind`, `color`, `group`, `visible`, `a`, `b`, `plane`, `line_offset`, `text_offset`, `format` (only the format&#x27;s fields given change), `tolerance`, `text`, `at`; `null` sets a field back to its default | `changed`; one undo step `Edit Distance1` / `Edit 3 annotations`, none when nothing changes |
+
+### Annotations &gt; Datums and feature control frames
+
+`add_annotation` makes a datum of a `letter` (or `kind: &quot;datum&quot;`), a
+frame of a `frame`; `edit_annotation` changes `letter`, `frame` (whole)
+and `on` (`null` for a leader again). A datum still named by its letter
+(`DatumA`) is renamed with a new letter (`DatumD`); frames referring to a
+datum whose letter changes refer to the new letter (the same step; refused
+when a frame would then refer to a letter twice: `Frame1: datum C is
+referred to twice`); the letters a frame refers to and its `on` are
+stored trimmed. A datum or a frame on a leader stands on a face, an
+edge, an axis or a plane: a vertex or a datum point is refused (`a
+datum label stands on a face, an edge, an axis or a plane, not on a
+point`). Common datums (`A-B`, one datum from two features) are not
+supported yet: a frame&#x27;s datum is one label&#x27;s letter. A datum, a frame
+and a note keep their kind (`a frame stays a frame, a dimension a
+dimension`); a letter in use is refused (`datum A exists`). Files keep
+them as `annotations`; a file with one letter on two labels is refused
+on load as an edit would refuse it (`annotations[1]: datum A is
+lettered on DatumA and on DatumB`, mitcad#713). A frame under a
+dimension whose pick is a vertex, a datum point or a whole body goes
+onto a leader with another pick in the same edit (`&quot;on&quot;: null, &quot;a&quot;: …,
+&quot;at&quot;: …`): the check takes the new pick.
+
+## Annotations on drawing views
+
+**Datum letters** are one set for the model and its drawings: a datum
+label of a drawing takes the first letter that neither the model&#x27;s nor
+any drawing&#x27;s datum labels have and no frame refers to (the model&#x27;s
+`next_datum_letter`, which counts the drawings&#x27; too), and a letter in use
+anywhere is refused (`datum A exists: DatumA`, `datum B exists: a datum
+label of Drawing1`), in the model as on a drawing. An edit that keeps an
+annotation&#x27;s letter is no new claim (a file where two drawings share a
+letter edits as before). A copy of a component (Paste New, Insert
+Component as a copy) gives its drawings&#x27; datum labels the next free
+letters where theirs are in use in the design, and their frames refer
+to the new letters (mitcad#718). A datum&#x27;s new letter reaches every frame
+that refers to its old one, in the same undo step (mitcad#745): a model
+datum&#x27;s (`edit_annotation` with `letter`) the model&#x27;s frames and every
+drawing&#x27;s, a drawing datum&#x27;s (`edit_drawing_annotation` with `letter`)
+its own drawing&#x27;s frames, the other drawings&#x27; and the model&#x27;s. A frame,
+of the model or of a drawing, warns of a datum no label has only when
+neither the model nor any drawing has that label.
+
+## The eyes of a component&#x27;s folders
+
+- `annotations` (mitcad#2041): the root&#x27;s Annotations folder in the
+  Browser, which holds all the design&#x27;s annotations (the `annotations`
+  query&#x27;s). Hidden, the application draws none of them in the view and
+  none can be picked there; each one&#x27;s own light bulb
+  (`set_measurement_visible`, `edit_annotation`&#x27;s `visible`) stays as it
+  is and can still be changed, and the `annotations` query lists them
+  with their own `visible` as before. A drawing brings in the annotations
+  by their own light bulbs (`drawing_model_items`), as a hidden Bodies
+  folder leaves a drawing&#x27;s bodies as they are. Kept in the file as
+  `&quot;display&quot;: {&quot;folders&quot;: {&quot;C0&quot;: {&quot;annotations&quot;: true}}}`.
+</pre></details></body></html>

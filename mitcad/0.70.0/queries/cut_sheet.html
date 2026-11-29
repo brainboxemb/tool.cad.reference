@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad cut_sheet</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="cut_sheet.json">Native JSON</a></nav><h1>cut_sheet</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Cut sheets</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Cut sheets
+
+A cut sheet (mitcad#853; `core/model/src/drawing/cut_sheet_def.rs`,
+`core/model-drawing/src/cut_sheet.rs`, `api/cut_sheets.rs`) is a drawing
+of its own kind in a Drawings folder: it collects flat parts at 1:1 on a
+sheet of material and writes their outlines as DXF or SVG for cutting
+(a laser, a water jet, a plasma cutter). It has no title block, frame,
+scale, dimensions, hole table, hidden or tangent lines: only the edges
+to cut. It is kept with the design&#x27;s drawings (`drawings` lists it with
+`&quot;kind&quot;: &quot;cut_sheet&quot;`, the others `&quot;drawing&quot;`), is copied and deleted
+with its component as they are, and follows the model: its outlines are
+worked out whenever they are asked for.
+
+A **part** is a body seen along the normal of one of its planar faces,
+from outside the body: its largest planar face unless one is chosen (of
+faces as large, the one facing up most: +Z, then +Y, then +X). Its
+outline is the body&#x27;s silhouette along that normal: the outer boundary
+of its whole extent and the holes and cut-outs that go through it, so a
+through hole is one inner loop however many faces its wall has, and a
+blind hole or a pocket is none. Each part has an id (from 1, unique on
+the cut sheet), a `place`, where the middle of its outline&#x27;s box lies on
+the sheet (millimetres from the sheet&#x27;s lower left corner), and a
+`rotation` about that middle (degrees counter-clockwise), so a part that
+grows or shrinks stays where it was put. A count adds that many parts
+(2 × Rib 3: two parts of the same body). Parts are moved and turned by
+hand; nothing nests them. A part whose body (or the occurrence placing
+it) is gone stays on the sheet, marked as missing; one whose face is
+gone or no longer planar says why.
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_cut_sheet` | `component` (uid or name; the root when left out), `name` (the next free `CutSheet&lt;n&gt;`), `width`, `height` (the material, mm; 600 × 300), `bodies` (parts to start with, below), `count` (1) | `drawing`, `name`, `component`, `parts` (their ids), `warnings`; undo step `Add CutSheet1` |
+| `edit_cut_sheet` | `drawing`, `name`, `width`, `height` | undo step `Rename CutSheet1` or `Edit CutSheet1` |
+| `add_cut_sheet_parts` | `drawing`, `bodies`, `face` (a planar face of the one body given; its largest when left out), `count` (1 to 1000), `at` (where the first one&#x27;s middle goes; each in a free place of the sheet when left out, in rows from the top left 5 mm apart, beside the sheet when none is left) | `parts`, `warnings`; undo step `Add part 3 to CutSheet1` or `Add 4 parts to CutSheet1` |
+| `edit_cut_sheet_part` | `drawing`, `part`, `place` or `move` (`[dx, dy]`), `rotation` (degrees) or `turn` (degrees more: 90 a quarter turn left, -90 right), `face` (null: the largest) | undo step `Move part 3 of CutSheet1`, `Turn part 3 of CutSheet1` or `Edit part 3 of CutSheet1` |
+| `delete_cut_sheet_parts` | `drawing`, `parts` (ids) | `deleted`; undo step `Delete part 3 of CutSheet1` or `Delete 2 parts of CutSheet1` |
+| `export_cut_sheet` | `drawing`, `path`, `format` (`dxf` or `svg`; from the extension when left out), `labels` (false), `units` (a DXF file&#x27;s length unit; the design&#x27;s when left out, [DXF units](#the-length-unit-of-dxf-exports-mitcad1408)) | `path`, `format`, `parts` (written), `outer`, `inner` (loops written), `labels`, `width`, `height`, `units` (a DXF file&#x27;s unit; null for SVG), `warnings` |
+
+A body in `bodies` is its uid or name (`&quot;F2.b0&quot;`, `&quot;Rib 3&quot;`), or
+`{&quot;body&quot;, &quot;occurrence&quot;}` with the occurrence that places it (a path from
+the cut sheet&#x27;s component, `&quot;O2/O5&quot;`); left out, wherever it is shown.
+Refused: a body without a planar face (`Body1 has no planar face to lie
+on`), a face that is not a planar face of its body, a body that shows
+nothing along the face&#x27;s normal, a face with several bodies, a count of
+0 or over 1000, a material of no size or over 100 m, and a cut sheet&#x27;s
+views, sheets, notes, templates or revisions (`CutSheet1 is a cut sheet:
+it holds parts only, on one sheet`).
+
+The generic drawing commands work on a cut sheet&#x27;s parts as on views:
+`edit_drawing_view` with `place`, `move` or `rotation` (any other field
+is refused), `delete_drawing_view`, `edit_drawing` (its name),
+`delete_drawing`; `add_drawing_view` is refused. `export_drawing` with
+the cut sheet as `drawing` writes it as `export_cut_sheet` does, without
+labels.
+
+**Warnings** (the query&#x27;s and the commands&#x27; `warnings`): `part 2 (Rib 3)
+overlaps part 3 (Rib 3)` (their material overlaps; touching is no
+overlap, nor a part inside another&#x27;s hole), `part 4 (Rib 5) leaves the
+sheet`, `part 5 (F9.b0) is missing: the body F9.b0 is gone`, and `part 6
+(Body2): …` for a part that cannot be worked out.
+
+The `cut_sheet` query (`drawing`, `geometry` (true)) gives `drawing`,
+`name`, `component`, `component_name`, `kind`, `width`, `height`,
+`warnings`, `counts` (each body, occurrence and face once: `body`, `name`,
+`face`, `occurrence`, `count`, `parts`) and `parts`: `id`, `body`,
+`body_name`, `occurrence`, `face` (the face it is seen along), `own_face`
+(chosen rather than the largest), `faces` (the body&#x27;s planar faces with
+their `area`, mm²), `place`, `rotation`, `size` (its outline&#x27;s box
+before it is turned), `box` (on the sheet; a 30 mm box about its place
+when it is not worked out), `outer` and `inner` (its loops), `missing`,
+`error`, `off_sheet`, `overlaps` (the parts it overlaps), and with
+`geometry` its `loops` on the sheet: `{&quot;outer&quot;, &quot;pieces&quot;}`, the pieces
+end to end with the material on their left (outer boundaries
+counter-clockwise, inner loops clockwise): `{&quot;line&quot;: [a, b]}`, `{&quot;arc&quot;:
+{&quot;center&quot;, &quot;radius&quot;, &quot;start&quot;, &quot;sweep&quot;}}` (radians; a positive sweep
+counter-clockwise, a whole circle ±2 pi), `{&quot;polyline&quot;: points}`,
+`{&quot;spline&quot;: {&quot;degree&quot;, &quot;knots&quot;, &quot;poles&quot;, &quot;weights&quot;}}` (from the piece&#x27;s
+start to its end; `weights` empty when not rational). A part also
+gives `splines`: the B-splines of its outline on the sheet, as the
+pieces&#x27; `spline`.
+
+The `drawing` query of a cut sheet draws it for the application: its
+`kind` (`cut_sheet`), one sheet of the material&#x27;s `width` and `height`
+whose `views` are the parts (`type` `part`, `id`, `place`, `rotation`,
+`label` (the body&#x27;s name), `box`, `broken` and `error` when it is not
+worked out, and the query&#x27;s fields of a part), its `warnings`, and with
+`geometry` its `groups`: a `view` group `part-&lt;id&gt;` of each part&#x27;s
+outline (pen `thick`) and a `view-label` group of its name.
+
+**B-splines.** The kernel&#x27;s projection gives a B-spline or Bézier edge
+as its B-spline (its degree, full knot vector, poles and weights, cut to
+the edge&#x27;s range), and another curve that is no line or circle (an
+ellipse, an offset curve, ...) as a B-spline within 1e-6 mm, each with
+a polyline of it within the view&#x27;s deflection (`ViewCurve::Spline`;
+drawings draw, cut and pick that polyline). A cut sheet keeps such a
+curve as the curve it is: split where other lines meet it and joined
+again (the crossings and ends found on the curve itself), turned and
+moved by its poles, and cut to a part of its range by knot insertion
+(`mitcad_model_drawing::bspline`). Lines and arcs of a polyline stay a
+polyline.
+
+**The files.** DXF (R2000, 1:1, in the design&#x27;s length unit unless
+`units` names another, mitcad#1408): outer boundaries on the
+layer `CUT_OUTER`, inner loops on `CUT_INNER` (the Flat Pattern&#x27;s
+names, *DXF export* of Sheet-metal), lines as `LINE`, arcs as `ARC`,
+whole circles as `CIRCLE`, B-splines as `SPLINE`s with their own
+degree, knots, control points and weights (weights only when they
+differ), a polyline (from the polygonal projection) as a `SPLINE` of
+degree 1 through its points; with `labels` each part&#x27;s name as `TEXT`
+on `LABEL` at the middle of its box (5 mm high, smaller on small
+parts). SVG (the material&#x27;s size in millimetres, `viewBox` in
+millimetres, y down from the top): a layer (`&lt;g id=&quot;CUT_OUTER&quot;&gt;`,
+`inkscape:label`) of the outer boundaries (red) and one of the inner
+loops (`CUT_INNER`, blue), each loop one closed `&lt;path&gt;` (`data-part`
+its part&#x27;s id) of lines (`L`), arcs (`A`) and, for a non-rational
+B-spline of degree 3 or less, its Bézier pieces as cubic Béziers (`C`,
+exactly; a quadratic raised to a cubic, degree 1 as lines); a rational
+B-spline or one of a higher degree as lines within 0.0001 mm
+(`cut_sheet::SVG_DEFLECTION`); with `labels` a layer `LABEL` of the
+names as `&lt;text&gt;`. A
+part that cannot be worked out is left out (a warning says why); a cut
+sheet with no part to write is refused.
+
+How a part is worked out: its body where its occurrence places it in
+the cut sheet&#x27;s component; the face&#x27;s plane (`Kernel::faces`,
+`Kernel::face_plane`); the kernel&#x27;s projection along the face&#x27;s normal
+with hidden lines removed, sharp, tangent and silhouette edges
+(`Kernel::project_view`); then, in Rust
+(`mitcad_model_drawing::cut_sheet::silhouette`), the lines seen are split
+where they cross or end on each other, the regions they bound are asked
+once each whether the body lies behind them (a line of sight across the
+body, `Kernel::segments_crossings`), and the lines with material on one
+side only are followed into loops, pieces of one line or circle joined
+again. The result is kept in the document&#x27;s drawing cache by the body&#x27;s
+shape version, its placement and the face chosen. Overlaps and parts
+off the sheet are found on the loops flattened (arcs in steps of 2°).
+
+Example:
+
+```json
+[{&quot;cmd&quot;: &quot;add_cut_sheet&quot;, &quot;width&quot;: 600, &quot;height&quot;: 300,
+  &quot;bodies&quot;: [&quot;Rib 3&quot;, &quot;Spar&quot;], &quot;count&quot;: 2},
+ {&quot;cmd&quot;: &quot;edit_cut_sheet_part&quot;, &quot;drawing&quot;: &quot;CutSheet1&quot;, &quot;part&quot;: 2, &quot;turn&quot;: 90},
+ {&quot;cmd&quot;: &quot;export_cut_sheet&quot;, &quot;drawing&quot;: &quot;CutSheet1&quot;, &quot;path&quot;: &quot;ribs.dxf&quot;, &quot;labels&quot;: true}]
+```
+
+Classes: the commands and the query are the model&#x27;s, `export_cut_sheet`
+writes a file (`classes.rs`); MCP&#x27;s `model_export` takes `cut_sheet` (and
+`labels`) to write one as DXF or SVG. Tests:
+`core/model-drawing/src/cut_sheet_tests.rs` (a plate with two holes and
+a slot seen with its edges twice and a seam: one outer loop and three
+inner within 1e-6 mm; a blind hole; placing and turning; overlaps,
+touching and nesting; the DXF and SVG read back with their layers and
+sizes; a polyline as a spline; B-splines cut, turned and as Béziers; a
+plate whose top is a cubic B-spline split by a seam: one spline again
+with its degree, knots and control points within 1e-6 mm, read back from
+the DXF as a `SPLINE` and written in the SVG as a cubic Bézier; the
+spline turned with its part), `core/model-tests/drawing/src/cut_sheet_tests.rs`
+(the commands and queries on the mock kernel: a part added with a count,
+a parameter change, a deleted body marked missing, overlaps and parts
+off the sheet, the generic drawing commands, undo, the design file, the
+files written and read back), `tools/cli/tests/cut_sheet.json`
+(`cli.cut_sheet`: a plate with two holes and a slot through OCCT, and a
+plate whose top is a B-spline of degree 2, its control points on the
+sheet),
+`tools/ui-drawings-test.sh` (New Drawing › Cut Sheet, two bodies added,
+DXF written).
+
+
+## Bill of Materials kinds and the Sheet Metal list
+
+**Flat Pattern parts on cut sheets.** `add_cut_sheet` and
+`add_cut_sheet_parts` take `&quot;flat&quot;: true`: each body&#x27;s part is then its
+Flat Pattern instead of a face&#x27;s silhouette, a new kind of part (`flat` in
+the file&#x27;s part and in the queries): its developed blank from the body&#x27;s
+own Flat Pattern settings and side, its outline (each region&#x27;s exterior
+and holes, pieces of one line or circle joined again) as cut edges on
+`CUT_OUTER` and `CUT_INNER`, and its bends&#x27; centre lines on `BEND_UP` and
+`BEND_DOWN` as the Flat Pattern&#x27;s DXF has them (in the SVG, layers of open
+paths). A body in `bodies` may give its own `count`
+(`{&quot;body&quot;: &quot;F6.b0&quot;, &quot;count&quot;: 2}`). A flat part takes no `face` (refused in
+`add_cut_sheet_parts` and `edit_cut_sheet_part`). Adding a body whose
+pattern cannot be developed is refused with the reason; a flat part whose
+body is gone or whose pattern can no longer be developed stays on the
+sheet with a warning (`part 2 (Body1): ...`), as a missing part does. The
+`cut_sheet` query&#x27;s parts add `flat` and `bends` (their count), with
+`geometry` `bend_lines` (`[{&quot;line&quot;: [a, b], &quot;up&quot;}]` on the sheet);
+`export_cut_sheet` answers `bends` too.
+</pre></details></body></html>

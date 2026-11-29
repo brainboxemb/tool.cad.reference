@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad cam_toolpaths</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="cam_toolpaths.json">Native JSON</a></nav><h1>cam_toolpaths</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>CAM: setups, operations and machines</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>CAM: setups, operations and machines
+
+| Query | Fields | Result |
+|---|---|---|
+| `cam_toolpaths` | `setup`, `operations` (ids; all when left out) | `{setup, work, operations: [{id, name, state, toolpath: {moves: [{kind: rapid \| line \| arc, to, feed, center, ccw}]}, tool, spindle_rpm, cut_length, duration, bounds, error}], findings}`: computed now, in work coordinates (`work` places them in the model); `findings` the machine check&#x27;s (`{message, operation, at}`) when the setup has `placement` and every operation computed |
+
+## CAM: turning on a lathe
+
+- **`cam_generate`, `cam_toolpaths`:** as for milling, `&quot;turning&quot;: true`;
+  a toolpath&#x27;s `toolpath.moves` lie in the section&#x27;s plane in work
+  coordinates (`[x, 0, z]`, x a radius, arcs as short lines, feeds per
+  revolution) for the view, `turn_path` the moves as computed (`[x, z]`,
+  arcs about `center` with `cw`, threading moves with their `lead`, and
+  the `cycle` a post may write). The lathe check (`findings`, when the
+  setup has its `placement`: its Z is the work zero&#x27;s machine Z) finds
+  the station not on the turret, a spindle speed or limit beyond the
+  spindle, a feed (per revolution times the speed) beyond `max_feed`, the
+  travel, the zones and the chuck.
+</pre></details></body></html>

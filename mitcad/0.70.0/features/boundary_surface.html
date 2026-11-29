@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad boundary_surface</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="boundary_surface.json">Native JSON</a></nav><h1>boundary_surface</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Surface modelling &gt; boundary_surface</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;boundary_surface&quot;, &quot;boundary&quot;: [
+   {&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c2&quot;], &quot;continuity&quot;: &quot;g1&quot;},
+   {&quot;body&quot;: &quot;F3.b0&quot;, &quot;openings&quot;: [{&quot;opening&quot;: {&quot;faces&quot;: [&quot;F3:side(c1)&quot;]}}], &quot;continuity&quot;: &quot;g1&quot;}]}
+{&quot;type&quot;: &quot;boundary_surface&quot;, &quot;u&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;]}, {&quot;point&quot;: [5, 5, 10]}]}
+{&quot;type&quot;: &quot;boundary_surface&quot;, &quot;u&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;]}, {&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c3&quot;]}],
+ &quot;v&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c2&quot;]}, {&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c4&quot;]}]}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### boundary_surface
+
+```json
+{&quot;type&quot;: &quot;boundary_surface&quot;, &quot;boundary&quot;: [
+   {&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c2&quot;], &quot;continuity&quot;: &quot;g1&quot;},
+   {&quot;body&quot;: &quot;F3.b0&quot;, &quot;openings&quot;: [{&quot;opening&quot;: {&quot;faces&quot;: [&quot;F3:side(c1)&quot;]}}], &quot;continuity&quot;: &quot;g1&quot;}]}
+{&quot;type&quot;: &quot;boundary_surface&quot;, &quot;u&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;]}, {&quot;point&quot;: [5, 5, 10]}]}
+{&quot;type&quot;: &quot;boundary_surface&quot;, &quot;u&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;]}, {&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c3&quot;]}],
+ &quot;v&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c2&quot;]}, {&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c4&quot;]}]}
+```
+
+A new surface body of one face `&lt;feature&gt;:boundary`. Each curve is a
+chain of sketch curves (`sketch`, `curves`, `chain`), a chain of edges
+([Chains of edges](#chains-of-edges)) or a `point`, one of them.
+
+- `boundary`: a closed loop of curves in order (one closed chain, or
+  chains end to end), filled (`BRepOffsetAPI_MakeFilling`). Each meets
+  the face beside its edges, or along sketch curves the sketch&#x27;s plane,
+  with its `continuity` (`g0`, the default, `g1`, `g2`). No points.
+  See [A loop through several sketches](#a-loop-through-several-sketches-mitcad2198).
+- `u` (two or more) and `v` (none, or two or more): a network. Without
+  `v` the surface is lofted through `u` in order, the first or the last
+  of which may be a point (a cone-like patch); with `v` it runs through
+  every curve each way (`GeomFill_Gordon`: a Coons patch of two each
+  way), every `u` crossing every `v`. No continuity, no points.
+- Refused: both forms, a curve of none or several kinds, a point in a
+  loop or among crossing curves, one crossing curve.
+</pre></details></body></html>

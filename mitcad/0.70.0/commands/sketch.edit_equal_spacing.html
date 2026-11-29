@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.edit_equal_spacing</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.edit_equal_spacing.json">Native JSON</a></nav><h1>sketch.edit_equal_spacing</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Equal spacing in sketches</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.edit_equal_spacing.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Changes an equal spacing. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.edit_equal_spacing\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch.edit_equal_spacing&quot;,
+      &quot;constraint&quot;: &quot;k7&quot;,
+      &quot;mode&quot;: &quot;vertical&quot;,
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;anchors&quot;: {
+      &quot;description&quot;: &quot;Its anchors&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.edit_equal_spacing&quot;
+    },
+    &quot;constraint&quot;: {
+      &quot;description&quot;: &quot;The equal spacing (k&lt;n&gt;)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;direction&quot;: {
+      &quot;description&quot;: &quot;along: the line (c&lt;n&gt;)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;keep_order&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Keep the anchors&#x27; order&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;mode&quot;: {
+      &quot;description&quot;: &quot;What the intervals measure&quot;,
+      &quot;enum&quot;: [
+        &quot;horizontal&quot;,
+        &quot;vertical&quot;,
+        &quot;along&quot;,
+        &quot;point_to_point&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;constraint&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.edit_equal_spacing&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Equal spacing in sketches
+
+| Command | Fields | Notes |
+|---|---|---|
+| `sketch.edit_equal_spacing` | `constraint` (`k4`), and any of `anchors`, `mode`, `direction`, `keep_order` | the members, their order, the mode or the direction; what is not given stays, a directional spacing is sorted again unless `keep_order`; its dimension stays and keeps driving; undo step `Edit Equal Spacing in Sketch1` |</pre></details></body></html>

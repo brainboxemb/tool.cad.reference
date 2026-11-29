@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch3d.create</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch3d.create.json">Native JSON</a></nav><h1>sketch3d.create</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>3D sketches: `spatial_sketch` and `sketch3d`</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch3d.create.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Adds a 3D sketch at the timeline marker. Result: uid, name. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch3d.create\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch3d.create&quot;
+    },
+    {
+      &quot;cmd&quot;: &quot;sketch3d.create&quot;,
+      &quot;name&quot;: &quot;Route&quot;,
+      &quot;support&quot;: &quot;xz&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch3d.create&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;Its name; default the next 3DSketch&lt;n&gt;&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;support&quot;: {
+      &quot;description&quot;: &quot;What its frame follows: xy (the default), xz, yz, a construction plane \&quot;F5\&quot; or a planar face {\&quot;face\&quot;, \&quot;body\&quot;}&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;object&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;
+  ],
+  &quot;title&quot;: &quot;sketch3d.create&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>3D sketches: `spatial_sketch` and `sketch3d`
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.create` | `support` (default `xy`; `xz`, `yz`, a construction plane `&quot;F5&quot;` or a planar face `{&quot;face&quot;, &quot;body&quot;}`), `name` (optional) | `uid`, `name` (`3DSketch1`) |
+
+## 3D sketches: `spatial_sketch` and `sketch3d`
+
+**One edit, one undo step.** Every `sketch3d.*` command but
+`sketch3d.create` names its sketch (`&quot;sketch&quot;: &quot;F2&quot;`) and is one edit of
+the model: a segment or arc with its new points, attachments, axis or
+normal alignment, tangency and dimensions is solved with the support and
+the sources where they are now and taken whole, as one undo step (`Add Line
+in 3DSketch1`); one that does not solve, or whose input is invalid, is
+refused with nothing changed (definition, parameters, ids, history). The
+refusal says why in plain words for a person and, in its detail for
+agents, names the relations involved (mitcad#1644, `docs/ui-conventions.md`
+&quot;What a message says&quot;: shown `3DSketch1: relations of the sketch
+contradict each other`, detail `3DSketch1: the relations k2, k7 contradict
+each other`, carried as the refusal&#x27;s `[placed: ...]` tail); the
+`sketch3d` query&#x27;s `failure` gives a failed evaluation&#x27;s `kind`
+(`definition`, `support`, `reference`, `value`, `conflict`,
+`not_converged`, `invalid_geometry`), `message` (plain words), `detail`
+(the same with the ids, names and points, when it says more), `places` (a
+source&#x27;s vertex, edge or face, when it has one), `constraints` and
+`entities` (the sketch&#x27;s own places, by id). Refused input: a coordinate that is not
+finite, a segment, radius or spacing of an arc&#x27;s ends or of a spline&#x27;s
+successive points at most 1e-6 mm, three Three-Point points on one line, a
+sense without an axis, a field of another mode, a driving spline length.
+Consistent redundant relations are kept with one warning (`a relation is
+redundant: ...`, its detail `k7 is redundant: ...`) and take no freedom;
+the query marks them `redundant`.
+</pre></details></body></html>

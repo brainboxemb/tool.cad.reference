@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad add_drawing_sheet</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="add_drawing_sheet.json">Native JSON</a></nav><h1>add_drawing_sheet</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Drawings in the design</p><h2>Native command JSON Schema</h2><p><a href="../schemas/add_drawing_sheet.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Adds a sheet with the last sheet&#x27;s setup, without its views and notes. Result: drawing, sheet (its index). Its reference: model_reference {\&quot;command\&quot;: \&quot;add_drawing_sheet\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;add_drawing_sheet&quot;,
+      &quot;drawing&quot;: &quot;D1&quot;,
+      &quot;size&quot;: &quot;A2&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;annotations&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;What the sheet works out by itself&quot;,
+      &quot;properties&quot;: {
+        &quot;dimensions&quot;: {
+          &quot;default&quot;: false,
+          &quot;description&quot;: &quot;Overall sizes and hole diameters&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;hole_table&quot;: {
+          &quot;default&quot;: false,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;sketch_dimensions&quot;: {
+          &quot;default&quot;: false,
+          &quot;description&quot;: &quot;Sketch dimensions seen square on&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;add_drawing_sheet&quot;
+    },
+    &quot;drawing&quot;: {
+      &quot;description&quot;: &quot;The drawing: its id (D1) or name&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;Its name; default the next Sheet&lt;n&gt;&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;description&quot;: &quot;The sheet&#x27;s orientation&quot;,
+      &quot;enum&quot;: [
+        &quot;landscape&quot;,
+        &quot;portrait&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;projection&quot;: {
+      &quot;description&quot;: &quot;The projection method (ISO 5456-2)&quot;,
+      &quot;enum&quot;: [
+        &quot;third_angle&quot;,
+        &quot;first_angle&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;sheet&quot;: {
+      &quot;description&quot;: &quot;Where it goes, from 0; the end when left out&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;size&quot;: {
+      &quot;description&quot;: &quot;The sheet size: a named one, or {\&quot;width\&quot;, \&quot;height\&quot;} in mm of the user&#x27;s own (10 to 10 000 each way)&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;enum&quot;: [
+            &quot;A4&quot;,
+            &quot;A3&quot;,
+            &quot;A2&quot;,
+            &quot;A1&quot;,
+            &quot;A0&quot;,
+            &quot;ANSI_A&quot;,
+            &quot;ANSI_B&quot;,
+            &quot;ANSI_C&quot;,
+            &quot;ANSI_D&quot;,
+            &quot;ANSI_E&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;height&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;width&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;width&quot;,
+            &quot;height&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;template&quot;: {
+      &quot;description&quot;: &quot;The sheet&#x27;s template: a built-in one&#x27;s id (iso, ansi), a template&#x27;s data as the drawing_templates query lists it, or \&quot;\&quot; or null for the simple title block&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;title_block&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The title block&#x27;s fields: left out, a field stays; \&quot;\&quot; clears it&quot;,
+      &quot;properties&quot;: {
+        &quot;author&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;date&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;number&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;title&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;units&quot;: {
+      &quot;description&quot;: &quot;The sheet&#x27;s length unit by its symbol (mm, in); \&quot;\&quot; for the design&#x27;s&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;drawing&quot;
+  ],
+  &quot;title&quot;: &quot;add_drawing_sheet&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Drawings in the design
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_drawing_sheet` | `drawing`, `sheet` (where it goes; the end), `name` (`Sheet&lt;n&gt;`), and the sheet&#x27;s fields; the others are the last sheet&#x27;s (not its views and text notes, mitcad#742) | `sheet`; undo step `Add Sheet2 to Drawing1` |
+
+Drawing templates and revisions
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_drawing`, `add_drawing_sheet`, `edit_drawing_sheet` | `template`: a built-in one&#x27;s id (`iso`, `ansi`), a template&#x27;s data as `drawing_templates` lists it (a user&#x27;s or a project&#x27;s), or `&quot;&quot;`/null for the simple title block; `add_drawing` takes the template&#x27;s `size` and `projection` unless they are given (not a `layout`&#x27;s projection: its views are placed by it; mitcad#725); a new sheet takes the last sheet&#x27;s template | as before |
+
+## Drawing templates of one&#x27;s own: sizes, images and the title block
+
+**Custom sheet sizes.** Wherever a sheet size is given (a sheet&#x27;s `size`
+in `add_drawing`, `add_drawing_sheet`, `edit_drawing_sheet`, a template&#x27;s
+`size`, `export_drawing`&#x27;s `sheet`, the design file) it is a name (`A4`
+… `A0`, `ANSI_A` … `ANSI_E`) or `{&quot;width&quot;: 500, &quot;height&quot;: 300}` in mm,
+each side 10 to 10 000 mm. Such a sheet lies as given: its `orientation`
+turns nothing. A template of such a size brings it to a new drawing as a
+named one does, and `save_drawing_template` keeps it. The `drawing`
+query&#x27;s sheet `size` is the name, or `custom` with the sheet&#x27;s `width`
+and `height`; the `drawings` query, the title block&#x27;s `{size}` and the
+simple block&#x27;s SHEET cell name it `500 x 300 mm`. Exports are written at
+that size (the PDF&#x27;s page, the SVG&#x27;s `width` and `height`, the DWG&#x27;s
+paper). Refused: a side out of range (`a sheet of its own size is 10 to
+10000 mm each way`), an object with other fields than `width` and
+`height`, an unknown name.
+</pre></details></body></html>

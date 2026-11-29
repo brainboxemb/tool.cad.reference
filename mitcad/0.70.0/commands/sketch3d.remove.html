@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch3d.remove</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch3d.remove.json">Native JSON</a></nav><h1>sketch3d.remove</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>3D sketches: `spatial_sketch` and `sketch3d`</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch3d.remove.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Removes relations, dimensions, curves and points. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch3d.remove\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch3d.remove&quot;,
+      &quot;items&quot;: [
+        &quot;c3&quot;
+      ],
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch3d.remove&quot;
+    },
+    &quot;dependents&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Also what uses a listed point&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;items&quot;: {
+      &quot;description&quot;: &quot;p&lt;n&gt;, c&lt;n&gt;, k&lt;n&gt;&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The 3D sketch (its uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;items&quot;
+  ],
+  &quot;title&quot;: &quot;sketch3d.remove&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>3D sketches: `spatial_sketch` and `sketch3d`
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.remove` | `items` (`p3`, `c4`, `k5`), `dependents` (default false) | relations and dimensions, then curves (with their own relations; their points stay where another curve or relation uses them), then points; a point that a curve or relation not listed uses is refused naming them, unless `dependents`; a relation that only lists a point in a plane (`on_sketch_plane`, `on_plane`, a plane-bound shape&#x27;s) is no use of it: the point leaves its list and the others stay (mitcad#1834) |
+
+## 3D sketches: `spatial_sketch` and `sketch3d`
+
+**Editing** in the application (mitcad#1526, app/COMMANDS.md &quot;3D sketch
+editing&quot;) sends these commands as an API client would: a relation or a
+dimension added from the selection (`sketch3d.add_constraint`,
+`sketch3d.add_dimension` without `value`: at what it measures; several
+alignments merged into one step), `sketch3d.set_dimension` and
+`sketch3d.set_driven` from the list, `sketch3d.remove` of a relation, a
+dimension or the selection (`dependents` once the user takes them),
+`sketch3d.fix`, `sketch3d.detach`, `sketch3d.attach` and
+`sketch3d.replace_reference` with a source picked in the view, and
+`sketch3d.drag` with `preview` while a point, a curve (its points by one
+offset) or a tangent handle is dragged, without it on release. Tests:
+`core/model-tests/api/src/sketch3d_tests.rs`
+(`tangent_handles_curves_and_dimensions_are_edited`),
+`core/model/src/spatial_sketch_tests.rs` (`a_dragged_tangent_handle_stays`)
+and CLI `sketch3d_edit` (W2, W3 and W17 through the commands).
+
+### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Plane-bound shapes of 3D sketches
+
+What they store, as the planar tools make them, in the shape&#x27;s plane:
+
+- A text is the planar text in its plane at `z` along its `normal`, its
+  `at` and frame in that plane&#x27;s coordinates; a framed text&#x27;s frame is a
+  construction rectangle of the plane whose corner, x corner and y corner
+  it follows. The query lists each text with `id`, `plane` (`XY`, `YZ`,
+  `ZX`) and its `outline` (polylines of local points, laid out with the
+  kernel&#x27;s fonts), or `outline_error`. `sketch3d.remove` deletes a text by
+  its id (`t5`); its frame stays.
+
+## Copy and paste of 3D sketch geometry
+
+The `sketch_fragment` query (&quot;Copy and paste of sketch geometry&quot;) copies a
+3D sketch&#x27;s points and curves too, and `sketch3d.paste` adds a copy to a
+3D sketch: another 3D sketch&#x27;s (its z, relations, dimensions and linked
+references kept) or a planar sketch&#x27;s (onto a frame plane at a place). Cut
+is the copy and then `sketch3d.remove` of the same items.
+</pre></details></body></html>

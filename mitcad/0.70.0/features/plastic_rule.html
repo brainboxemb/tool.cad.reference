@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad plastic_rule</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="plastic_rule.json">Native JSON</a></nav><h1>plastic_rule</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Plastic part features &gt; plastic_rule</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;plastic_rule&quot;, &quot;rule_name&quot;: &quot;ABS (1.5mm)&quot;, &quot;material&quot;: &quot;ABS Plastic&quot;,
+ &quot;thickness&quot;: 1.5, &quot;draft_angle&quot;: &quot;2 deg&quot;, &quot;clearance&quot;: 0.1, &quot;min_thickness&quot;: 1.2,
+ &quot;max_thickness&quot;: 3.5}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### plastic_rule
+
+```json
+{&quot;type&quot;: &quot;plastic_rule&quot;, &quot;rule_name&quot;: &quot;ABS (1.5mm)&quot;, &quot;material&quot;: &quot;ABS Plastic&quot;,
+ &quot;thickness&quot;: 1.5, &quot;draft_angle&quot;: &quot;2 deg&quot;, &quot;clearance&quot;: 0.1, &quot;min_thickness&quot;: 1.2,
+ &quot;max_thickness&quot;: 3.5}
+```
+
+A molded part&#x27;s design values; it changes no body. `thickness` is the
+nominal wall; `nominal_radius` (default half the thickness), `clearance`
+(0.1 mm), `knife_edge` (1 mm), `reveal_height` (0.5 mm),
+`thickness_variation` (0.15 times the thickness), `draft_angle` (2
+degrees), `min_draft_angle` (0.5 degrees), `min_thickness` and
+`max_thickness` (no limit without). A boss, rest or groove names one by
+its uid in `rule`: a left-out `draft_angle` of a boss or rest and a
+left-out `gap` of a groove are the rule&#x27;s draft and clearance, and the
+feature warns when its draft is below the rule&#x27;s `min_draft_angle`, or a
+wall (a boss&#x27;s around its hole, a hollow rest&#x27;s) is outside the rule&#x27;s
+thicknesses. A suppressed rule is not used (a warning says so); a failed
+one fails the features that name it. Refused: a thickness not above 0,
+negative values, drafts of 85 degrees or more, a smallest thickness above
+the largest.
+</pre></details></body></html>

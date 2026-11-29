@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad joint_frame</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="joint_frame.json">Native JSON</a></nav><h1>joint_frame</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Joints &gt; Commands and queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Joints &gt; Commands and queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `joint_frame` | `occurrence` (a path from `component`, uids or names; empty: its own geometry), `geometry`, `frame_override`, `component` (the root when left out) | the frame the origin gives at the marker, placed by the path into `component`&#x27;s coordinates: `origin`, `x_axis`, `y_axis`, `z_axis`; `component` (the one the path ends in) and `local` (the frame in its coordinates); refused for geometry of another component than the path&#x27;s |
+
+### Joints &gt; Flexible subassemblies
+
+- **Where the occurrences inside it are.** Each placement inside a
+  flexible occurrence is kept for that occurrence alone, in its
+  component&#x27;s coordinates; the occurrence&#x27;s own placement (what the other
+  occurrences show) stays. The instances (`instances` query, display,
+  exports), path placements (`joint_frame`, joint origins, contact sets&#x27;
+  bodies) and the `components` query&#x27;s `transform` and `world` use them;
+  its tree entry of a flexible occurrence has `flexible` and
+  `joint_values` (per joint uid, the motions&#x27; values for it).
+</pre></details></body></html>

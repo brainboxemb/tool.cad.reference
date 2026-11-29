@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad build_parts</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="build_parts.json">Native JSON</a></nav><h1>build_parts</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>BUILD: profile assemblies &gt; Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>BUILD: profile assemblies &gt; Queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `build_parts` | | `parts`: for each BUILD component, `component`, `name`, `role`, `source`, `part`, `joint`, `designation`, `supplier`, `part_number`, `config`, `length`, `ends`, `bound` (`{feature, parameter, to: {occurrence, geometry}, mode, add}`, `add` the value in mm, a length to a face&#x27;s offset, mitcad#1630; or null), `flip`, `rotate`, `tilt` (radians, 0 square, mitcad#444), `machining` (its own, as `build_edit` takes it), `added_by`, `adds`, `junction`, `from` (a part on a side or a rail: `a`, `b`, `middle` or `gap`, else null), `gap` (from `gap`, mitcad#1401: the two profiles it is centred between, `[a, b]`, null for an end; else null), `offset` (a part on a side or a rail: its offset from `from` in mm, as `build_edit`&#x27;s `at.offset` takes it, mitcad#1885; a part on a plane or a face: its offset along the normal, mitcad#2046; else null), `ground` (true for a part on a plane or a face, mitcad#2046), `slides` (true for a part that slides on another by its joint, a carriage on its rail, mitcad#2088), `limits` (such a part on a part cut to length: `{min, max, default_min, default_max}` in mm from the target&#x27;s end A to the part&#x27;s frame, `min` and `max` the joint&#x27;s, null in a design saved without them; else null) |
+
+### BUILD: profile assemblies &gt; Commands
+
+**Middle of Gap (mitcad#1401).** The profiles standing on a side&#x27;s slot
+(BUILD profiles whose slider joint is on that slot frame of that target)
+split it into free stretches, each from the far face of the profile
+towards end A (or end A) to the near face of the one towards end B (or
+end B). A part on the side can be centred in one and stay centred there:
+
+- `build_preview`&#x27;s `snaps` have a `gap` at the middle of each free
+  stretch a profile bounds and the part fits in (where no end or middle
+  snap is); its `side` has `gap`: `{start, end, a, b}`, the free stretch
+  the part stands in (from end A; null on a profile), whatever its
+  reference, so that a change of From to Middle of Gap can keep it in
+  place. `build_parts` gives `gap` (the record&#x27;s, else null).
+
+- `build_preview`&#x27;s `side.across` says how the part stands: `middle`
+  (on the side&#x27;s middle), `slot` (on a slot of a side that has a middle),
+  null on a side with one slot. `build_parts` and the queries that list a
+  part&#x27;s frames do not list the middles; a placed part&#x27;s joint names one.
+
+### BUILD: profile assemblies &gt; Length to a face
+
+- `build_edit` takes the same `length` (an offset left out is 0); the
+  `build_parts` query names the mode `to_face` with the offset as `add`,
+  and `build_preview`&#x27;s `length.target` is the face given.
+
+### BUILD: profile assemblies &gt; Along sketch lines
+
+- `build_parts` gives a member along a sketch line `along.line`:
+  `{&quot;align&quot;, &quot;rotate&quot;, &quot;flip&quot;}`. `build_edit` takes `along.align`,
+  `rotate` and `flip` for it (with `along`&#x27;s offsets and `config`), the
+  joint&#x27;s turn and shift worked out again; `lie` is refused for it. The
+  joints it is in keep its section anew in the same undo step.
+
+### BUILD: timber construction &gt; Members along an edge
+
+`build_place` takes `along`: a member laid along a straight edge, lying
+on a face beside it (a batten along a plate&#x27;s edge, flush with it):
+
+- `build_parts` gives such a member `along`: `{&quot;feature&quot;, &quot;joint&quot;,
+  &quot;lie&quot;}`, its edge frame (whose definition has the edge, the face and the
+  offsets), its joint and how it lies (`flat` or `edge`); null for other
+  parts.
+
+### BUILD: timber construction &gt; Spacing sets
+
+`spacing` is `{&quot;mode&quot;, &quot;distance&quot;, &quot;count&quot;, &quot;from&quot;, &quot;to&quot;, &quot;along&quot;,
+&quot;length&quot;, &quot;fit&quot;}`:
+
+- The lead&#x27;s record keeps the set (`spacing`: the definition and the base
+  placement, the part as `{&quot;source&quot;, &quot;config&quot;}`); every member&#x27;s record
+  has `set`, the lead&#x27;s component. `build_parts` gives both.
+
+### BUILD: timber construction &gt; Lists
+
+`build_cut_list` (a design without timber answers exactly as before):
+
+- `build_parts` adds to each part `kind` (`timber` or null), `grade`,
+  `set` (the lead&#x27;s component or null), `spacing` (the lead&#x27;s: the
+  definition and `count`), `cuts` (`{kind, with, junction, size}`), and
+  `board` (a profiled board&#x27;s `{profile, cover, joined}`, else null).
+
+### BUILD: timber construction &gt; Profiled boards
+
+Tongue and groove boards, shiplap and feather-edge cladding and deck boards
+(mitcad#477; `build/profiled.rs`, tests `build/profiled_tests.rs`) are
+timber members with a `board` block (docs/libraries.md, *Timber parts*):
+
+- **Lists.** A profiled board&#x27;s `mass` and `volume` come from its
+  `board.area`. With profiled boards the cut list adds `profiled: true`,
+  each row `profile`, `cover` (mm) and `area` (m², the area covered: the
+  cover width × length × quantity; a ripped board covers what is left of
+  it up to its cover width), and `totals.area`. `build_parts` gives each
+  part&#x27;s `board`.
+
+## BUILD: timber frames
+
+**A frame is a component of its own** (mitcad#522). `build_frame` makes
+a component named after the frame (`Wall 1`, `Floor 1`, `Roof 1`; `Wall 1
+(1)` when a component has that name) in the BUILD host, placed at the
+host&#x27;s origin, and makes the frame&#x27;s members, their fasteners and the
+fasteners&#x27; joints inside it: the host gets one component per frame, not
+its members, and a frame&#x27;s Joints are only its own. Joints between frames
+(a fastener connected by hand at a junction of two frames&#x27; members) stay
+in the host, the common parent. Everything that works on a frame takes
+its component as well as any member: `build_edit` with `frame` (laid out
+again inside the same component, renamed with the frame), `build_preview`
+with `frame` and `component`, `build_remove` with `set` (the members,
+their fasteners and the component when nothing else is left in it; the
+answer&#x27;s `components` lists the parts as before, not the component),
+`joins` and a roof&#x27;s `walls`. The definition&#x27;s points (`start`, `end`,
+`outline`, `direction`) are in the component&#x27;s coordinates, the host&#x27;s
+until the component is moved: a frame moved as one (its occurrence
+moved) is laid out again where it is, and the frames around it read it
+there; a frame edit&#x27;s points are in the component&#x27;s coordinates too.
+`build_parts` gives each member `frame_component`; the lead&#x27;s record keeps
+it with the definition (`framing.component`). **Frames saved before**
+keep their members flat in their host and load and edit unchanged: laid
+out again (MODIFY Timber Frame, or as a frame another one depends on)
+they stay in the host, their fasteners there too; nothing is re-parented,
+so paths other parts&#x27; joints and bound lengths name stay valid. Only a
+new frame is made as a component. **The cut list** goes by frame: a
+frame&#x27;s members are grouped only with members of the same frame, each row
+names its frame (`frame`, null for parts in no frame), the rows of parts
+in no frame first, then each frame&#x27;s by name; the stock is worked out
+over all of them as before. Tests: `core/model-tests/build-frames/src/frame_component_tests.rs`.
+
+**What is kept.** The lead (a wall&#x27;s top plate, a floor&#x27;s first rim, a
+gable roof&#x27;s ridge board, a mono-pitch roof&#x27;s first rafter) keeps the
+frame&#x27;s definition in its record (`framing`: `{frame, count}`, its parts
+as `{source, config}`, `joins` and `walls` as the frames&#x27; leads); every
+member&#x27;s record has `frame` (the lead) and `member`, its place in the
+frame: `plate.top.0`, `plate.bottom.0` (`.0`, `.1`, ... when a door cuts
+it or it is spliced; a spliced top plate&#x27;s further pieces `plate.top.0.1`,
+..., mitcad#536), `stud.start`, `stud.end`, `stud.&lt;k&gt;`, `stud.splice.&lt;n&gt;`
+(a backing stud under a plate&#x27;s joint), `junction.&lt;wall&gt;.&lt;end&gt;`,
+`opening.&lt;n&gt;.king.a`, `.trimmer.b`, `.header.&lt;ply&gt;`, `.sill`,
+`.cripple.top.&lt;k&gt;`, `.cripple.bottom.&lt;k&gt;`; `rim.&lt;side&gt;`, `joist.&lt;k&gt;`,
+`joist.&lt;k&gt;.tail.a`, `opening.&lt;n&gt;.trimmer.a.&lt;i&gt;`, `.header.b.&lt;i&gt;`,
+`block.&lt;row&gt;.&lt;k&gt;`; `ridge`, `rafter.a.&lt;k&gt;`, `rafter.b.&lt;k&gt;`,
+`rafter.&lt;k&gt;`. `build_parts` adds `frame`, `member` and the lead&#x27;s
+`framing` (`{definition, count}`).
+
+## BUILD: drags and travel limits
+
+`build_parts` gives such a part `slides` and `limits` (`min`, `max` and
+the defaults, in mm); BUILD&#x27;s Placement shows them as Min and Max (empty
+while a limit is its default), and Linear Component offers them for a
+carriage.
+
+## BUILD: profiles in parallel
+
+Code: `core/model-build/src/parallel.rs` (`plan_parallel`,
+`contact_override`, `parallel_of`, `ParallelCrateOps::edit_parallel`),
+`place.rs` (`PlaceKind::Parallel`, `LengthInput::Match`), the record&#x27;s
+`parallel` in `core/model/src/build/mod.rs`, `core/model-api/src/build.rs`
+(the preview&#x27;s `parallel`, `build_parts`&#x27; `parallel`). Tests:
+`core/model-tests/build-frames/src/parallel_tests.rs` (a 20 x 40 on a
+400 mm 20 x 20 crossmember: matched and typed lengths, the three
+references, above, below and beside, Rotate, a side with two slots
+centred and on a slot, the target moved, turned and longer, a reopened
+file, `build_edit`, refusals, side and end placements as before). The
+application: app/COMMANDS.md, BUILD, *Parallel*.
+</pre></details></body></html>

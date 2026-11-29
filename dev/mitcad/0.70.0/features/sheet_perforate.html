@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sheet_perforate</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sheet_perforate.json">Native JSON</a></nav><h1>sheet_perforate</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Contour Flange, Convert to Sheet Metal and Perforate &gt; Perforate</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;:&quot;sheet_perforate&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;diameter&quot;:5,&quot;pitch&quot;:10,&quot;margin&quot;:5,
+ &quot;pattern&quot;:&quot;square&quot;,&quot;stationary&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},
+ &quot;outline&quot;:{&quot;profiles&quot;:[{&quot;sketch&quot;:&quot;F4&quot;,&quot;region&quot;:&quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}]}}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Perforate
+
+```json
+{&quot;type&quot;:&quot;sheet_perforate&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;diameter&quot;:5,&quot;pitch&quot;:10,&quot;margin&quot;:5,
+ &quot;pattern&quot;:&quot;square&quot;,&quot;stationary&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},
+ &quot;outline&quot;:{&quot;profiles&quot;:[{&quot;sketch&quot;:&quot;F4&quot;,&quot;region&quot;:&quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}]}}
+```
+
+Round holes of `diameter`, `pitch` apart on a `staggered` (default) or
+`square` grid, cut through the sheet as a developed cut with every bend
+open. The grid lies in the chart of `stationary` (default: the sheet&#x27;s
+lowest panel) developed with all bends, from the developed material&#x27;s lower
+left corner; a hole is kept where it lies on a panel, on no bend, and
+`margin` (default: the diameter) or more from every edge, cut-out and bend.
+Optional `outline.profiles` selects closed regions of one sketch on a
+flat face of the sheet. The sketch profiles are clipped to the panels they
+lie on and follow those panels into the development. The grid starts at
+the clipped outline&#x27;s lower left, with the same margin from its outer and
+inner loops. An open profile or outline outside the sheet&#x27;s flat faces is
+refused. Without an outline the field covers the whole sheet.
+
+The holes are generated curves `g&lt;k&gt;` of the feature. The operation also
+refuses a pitch at most the diameter, a negative margin, a sheet with
+overlays that block development and more than 100000 holes.
+
+Tests: `core/model-tests/sheet/src/sheet_more_tests.rs`,
+`core/model/src/sheet/folded/perforate.rs` (the grid), the CLI fixtures
+`sheet_contour`, `sheet_convert`, `sheet_perforate` with their reopen passes,
+`sheet_perforate_outline` with a DXF check,
+`sheet_convert_tray` (mitcad#1949), and the `.solidcraft` test designs `sheet-contour-perforate` and
+`sheet-convert` (`cli.import_solidcraft`).
+</pre></details></body></html>

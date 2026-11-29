@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.add_constraint</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.add_constraint.json">Native JSON</a></nav><h1>sketch.add_constraint</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.add_constraint.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Adds a constraint; a coincident between two curves&#x27; end points merges them into one point. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.add_constraint\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch.add_constraint&quot;,
+      &quot;constraint&quot;: {
+        &quot;line&quot;: &quot;c3&quot;,
+        &quot;type&quot;: &quot;horizontal&quot;
+      },
+      &quot;sketch&quot;: &quot;F1&quot;
+    },
+    {
+      &quot;cmd&quot;: &quot;sketch.add_constraint&quot;,
+      &quot;constraint&quot;: {
+        &quot;entity&quot;: &quot;p5&quot;,
+        &quot;point&quot;: &quot;p2&quot;,
+        &quot;type&quot;: &quot;coincident&quot;
+      },
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;auto&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Only when safe: refused when the others imply it, it conflicts or the solve moves anything&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;check&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Nothing changes: answers {\&quot;check\&quot;: true} when the constraint would be added, else refused as it would be&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.add_constraint&quot;
+    },
+    &quot;constraint&quot;: {
+      &quot;description&quot;: &quot;A constraint as in the sketch definition, without id; model_reference {\&quot;feature\&quot;: \&quot;sketch\&quot;} gives each type&#x27;s fields&quot;,
+      &quot;properties&quot;: {
+        &quot;type&quot;: {
+          &quot;enum&quot;: [
+            &quot;coincident&quot;,
+            &quot;horizontal&quot;,
+            &quot;vertical&quot;,
+            &quot;horizontal_points&quot;,
+            &quot;vertical_points&quot;,
+            &quot;parallel&quot;,
+            &quot;perpendicular&quot;,
+            &quot;collinear&quot;,
+            &quot;tangent&quot;,
+            &quot;smooth&quot;,
+            &quot;equal&quot;,
+            &quot;concentric&quot;,
+            &quot;midpoint&quot;,
+            &quot;symmetric&quot;,
+            &quot;equal_spacing&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;constraint&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.add_constraint&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Sketch commands
+
+| Command | Fields | Notes |
+|---|---|---|
+| `sketch.add_constraint` | `constraint`: as in the definition, without `id` | a `coincident` between the end points of two curves merges them into one point (see [Points that become one](#points-that-become-one)): the result has no new constraint, `removed` lists the removed point (and what the merge dropped), and `merged` is `{&quot;kept&quot;: &quot;p3&quot;, &quot;removed&quot;: &quot;p7&quot;}`; a constraint that older geometric constraints imply in part replaces them: `removed` lists them and `implied_removed` is `[{&quot;constraint&quot;: &quot;k1&quot;, &quot;type&quot;: &quot;horizontal&quot;}]` (see [A constraint that replaces one it makes redundant](#a-constraint-that-replaces-one-it-makes-redundant)); `auto` (default false): only when safe, nothing else changes (see [Constraints a drawing tool adds automatically](#constraints-a-drawing-tool-adds-automatically)); `check` (default false): nothing changes, the answer `{&quot;check&quot;: true}` says it would be added, else it is refused as it would be (see [A constraint only checked](#a-constraint-only-checked)) |
+
+### Feature definitions &gt; sketch
+
+- `constraints` (`k&lt;n&gt;`, shared with dimensions): `coincident` (`point`,
+  `entity`: a point or a curve; `sketch.add_constraint` merges two curve
+  ends instead, see [Points that become one](#points-that-become-one)),
+  `horizontal`/`vertical` (`line`),
+  `horizontal_points`/`vertical_points` (`a`, `b` points), `parallel`,
+  `perpendicular`, `collinear`, `tangent`, `smooth` (G2), `equal` (lines; circles and arcs;
+  ellipses by their minor radius); `tangent` and `smooth` take an optional
+  `at` (a point, mitcad#783): the end of each curve at that point (joined
+  to it, else the nearer end), so that a curve can be tangent at both ends,
+  to different curves or to the same one; with `a` and `b` the same open
+  spline whose ends are both `at`, the spline is smooth where it closes;
+  an elliptical arc takes a `tangent` or `smooth` only with a spline that
+  ends at one of its ends (mitcad#2107).
+  Without `at` (older designs), at the point the curves share or their
+  nearest ends,
+  `concentric` (`a`, `b` curves), `midpoint` (`point`, `curve`),
+  `symmetric` (`a`, `b`: points or curves, `axis`: a line; `radii`, two
+  circles or arcs only, default true: their radii are made equal too,
+  see [Symmetry of circles with fixed radii](#symmetry-of-circles-with-fixed-radii)),
+  `equal_spacing` (`anchors`, `mode`, `direction`; see [Equal spacing in
+  sketches](#equal-spacing-in-sketches)).
+  `perpendicular` (`a`, `b`, mitcad#2114) takes two lines, a line and a
+  circle or arc in either order, or two circles or arcs. With a line, the
+  center of the circle or arc lies on the infinite line: the line need not
+  reach the arc, only its extension passes through the center, as with two
+  perpendicular lines. Two circles or arcs: the circles they lie on cross
+  at right angles, `|c1 c2|^2 = r1^2 + r2^2` (one degree of freedom, as
+  for two lines); for arcs the crossing may lie on an arc&#x27;s extension.
+  Circles with a common center (coincident centers or a `concentric`)
+  conflict with it; ellipses, splines and points are refused.
+
+### Sketch commands &gt; Points that become one
+
+Curves are joined only through a shared point (Offset&#x27;s chains, the
+chain selection, the free-end markers); two ends held together by a
+point-to-point `coincident` are two ends. So (mitcad#259, mitcad#260,
+mitcad#1191, `sketch/points.rs`):
+
+- `sketch.add_constraint` with a `coincident` between two points that are
+  both ends of curves (lines, arcs, elliptical arcs, spline ends) merges
+  them: one is kept (a fixed point over a free one, else the one more
+  constraints and dimensions name, else the lower id) and everything that
+  named the other (curve ends, constraints, dimensions, text frames) names
+  the kept one. Constraints and dimensions that then say nothing go (a
+  distance between the two points, a point-on-curve on a curve the point
+  now ends, the same constraint twice); a point symmetric to itself about
+  a line becomes a point on the line. The sketch is solved with the
+  coincidence first, where it solves, so the kept point is where the solve
+  puts it; a merged sketch that does not solve, or that the merge
+  over-constrains, is refused, and nothing changes. It stays a constraint
+  when either point is no curve end (a lone point, a centre, a spline&#x27;s
+  inner point), one curve has both points, both are fixed, or either is
+  projected, computed by a derived offset or a pattern&#x27;s. Existing
+  constraints are not migrated.
+
+### Sketch commands &gt; A constraint that replaces one it makes redundant
+
+A new constraint the others already imply is refused (&quot;the new constraint
+would over-constrain the sketch: …&quot;; a new driving dimension &quot;the new
+dimension …&quot;, without ids since mitcad#1566). When it is implied only in part, it
+replaces the older constraint it makes redundant, as the user&#x27;s last
+intent (mitcad#287, `SketchEdit::drop_implied` in `sketch/edit.rs`): a
+rectangle standing on a projected line, its bottom `horizontal` and its
+left corner `coincident` with the line&#x27;s left end; a `coincident` of its
+right corner with the line&#x27;s right end fixes the corner&#x27;s x, which
+nothing else does, and its height, which the left corner and the
+`horizontal` already fix. The `horizontal` goes and the `coincident` is
+added:
+
+- `sketch.add_constraint` removes older geometric constraints from the
+  redundant sets the new constraint makes (the solver&#x27;s diagnosis), one
+  at a time, each only when it lowers the redundant count, until the
+  count is back where it was before the command; the new constraint must
+  still take at least one degree of freedom away.
+
+### Sketch commands &gt; A constraint only checked
+
+`sketch.add_constraint` with `&quot;check&quot;: true` (mitcad#2184) runs the same
+edit on a copy of the design and drops it: nothing changes, not the
+sketch, its solution, the undo history or the evaluated design
+(`Document::check_sketch_edit` in `core/model/src/document.rs`). When
+the constraint would be added the answer is `{&quot;check&quot;: true}`, with the
+`merged` and `implied_removed` the command would give; otherwise the
+command is refused with the words the plain command would give (implied
+by the others, a conflict, a kind of curve it does not take). With
+`auto` it checks the automatic addition.
+
+### Sketch commands &gt; Symmetry of circles with fixed radii
+
+A `symmetric` constraint of two circles or two arcs mirrors their
+centres and makes their radii equal (an arc: its ends mirrored, start to
+end). When the others already make the radii equal (both dimensioned,
+or an `equal`), `sketch.add_constraint` leaves the radius equality out
+(mitcad#865, `SketchEdit::fit_symmetric` in `sketch/edit.rs`) and stores
+the constraint with `&quot;radii&quot;: false`: it then mirrors the positions only
+(the centres, and an arc&#x27;s end directions from its centre), so that it
+takes what is not fixed yet instead of over-constraining the sketch:
+
+- Implied in part, it replaces the older geometric constraints it makes
+  redundant, as in [A constraint that replaces one it makes
+  redundant](#a-constraint-that-replaces-one-it-makes-redundant), never a
+  dimension: four Ø10 circles in a dimensioned square, the bottom left
+  one free along a construction diagonal (1 degree of freedom), and a
+  Symmetry of the two left circles about the x axis: the radii are left
+  to the dimensions, the bottom left centre&#x27;s `coincident` with the
+  diagonal goes, and the sketch is fully constrained.
+
+- Implied in full, it is refused as before (`the new constraint would
+  over-constrain the sketch: …`).
+
+- Without `radii` (all designs before), or with two radii free, the
+  radii are made equal as before.
+
+### Sketch commands &gt; Rounded corners of offsets and partly implied constraints
+
+- **A constraint implied only in part is kept.** `sketch.add_constraint`
+  (and `sketch.add_dimension`, `sketch.set_driven`, `sketch.set_active`
+  and the holds of Move/Copy) refuse what the others imply in full: it
+  raises the solve&#x27;s redundant count and takes no degree of freedom away
+  (`SketchEdit::require_needed` with `edit::Freedom`; &quot;the new constraint
+  would over-constrain the sketch: it takes no freedom away, the others
+  already fix all it constrains (a dimension can be added as driven)&quot;). A
+  constraint that contradicts the others is refused by what blocks it
+  (&quot;… can&#x27;t hold with the new constraint&quot;, [Conflicting
+  constraints](#conflicting-constraints)). One that raises the count but
+  takes at least one degree of freedom away is added: the centre of an arc
+  tangent to two parallel offset lines slides along the corner&#x27;s bisector
+  (its radius is free); a `coincident` of the centre with the corner is two
+  equations of which one (the centre on the bisector) follows from the
+  tangents, and it fixes the radius. Before, it was refused as if the
+  others fixed all it constrains. Where removing older geometric
+  constraints brings the count back, they still go in its favour first
+  ([A constraint that replaces one it makes
+  redundant](#a-constraint-that-replaces-one-it-makes-redundant)); else
+  its redundant part is listed in `redundant` like any other, and undo,
+  the constraint list and the sketch&#x27;s status show it as any constraint.
+
+### Sketch commands &gt; Holding moved geometry where it was dropped
+
+`sketch.move` takes `hold` (mitcad#1645, GitHub mitcad/Mitcad#245):
+constraints, as `sketch.add_constraint` takes them, that hold the moved
+geometry where the user dropped it on a point or a curve (the
+application&#x27;s Move/Copy: its Target Point, its handle). They are added
+after the move, in its undo step:
+
+```json
+{&quot;cmd&quot;: &quot;sketch.move&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;entities&quot;: [&quot;c4&quot;], &quot;from&quot;: &quot;p3&quot;, &quot;to&quot;: &quot;p7&quot;, &quot;copy&quot;: true,
+ &quot;hold&quot;: [{&quot;type&quot;: &quot;coincident&quot;, &quot;point&quot;: &quot;p3&quot;, &quot;entity&quot;: &quot;p7&quot;}]}
+```
+
+- With `copy`, a moved entity a hold names stands for its copy: above,
+  the copy&#x27;s centre is held on `p7`, the original stays free.
+
+- Two curve ends held together stay two points (unlike
+  `sketch.add_constraint`, which makes them one, &quot;Points that become
+  one&quot;), so the copy&#x27;s `made` ids stay what they are.
+
+- A hold the sketch refuses (it conflicts with the others, or they imply
+  it) is left out and the sketch is as it was without it; the move is
+  kept, and the result&#x27;s `warnings` say so (`not held where it was
+  dropped: …`, the constraint for agents in the detail).
+
+- Code: `SketchEdit::hold_moved` (`core/sketch/src/modify.rs`). Tests:
+  `core/model-tests/sketch/src/sketch_move_hold_1645_tests.rs`.
+
+## Inactive constraints and dimensions
+
+In the definition, an inactive constraint or dimension has
+`&quot;active&quot;: false` and an optional `inactive_reason`, both written only
+for an inactive one:
+
+- `sketch.set_active` sets the flag: `{&quot;cmd&quot;: &quot;sketch.set_active&quot;,
+  &quot;sketch&quot;: &quot;F1&quot;, &quot;items&quot;: [&quot;k7&quot;, &quot;k9&quot;], &quot;active&quot;: true}`; `active` false
+  with an optional `reason`. Activating is refused, the sketch left as it
+  was, when the sketch then does not solve (`cannot be activated: the
+  Vertical on a line can&#x27;t hold with the activated constraints`, then
+  `[conflicts: k3]` on its last line; see [Conflicting
+  constraints](#conflicting-constraints)) or when an
+  activated one is implied by the others (over-constraining, as
+  `sketch.add_constraint` refuses it). One undo step, `Activate in Sketch1`
+  or `Deactivate in Sketch1`. An equal spacing takes its spacing
+  dimension with it either way, and activating the spacing dimension
+  activates its equal spacing, since it applies only with it; deactivating
+  the dimension alone leaves the equal spacing (mitcad#723). A copy
+  (`sketch.move` with `copy`) of an inactive constraint is inactive too.
+
+## Constraints a drawing tool adds automatically
+
+The sketch tools add the constraints the geometry they have just drawn
+already satisfies (mitcad#1024; `app/COMMANDS.md`): an end at a
+circle&#x27;s quadrant is held on the circle and level or plumb with its
+centre, a line drawn level gets `horizontal`, a line ending where it
+touches a circle gets `tangent`. They add them with
+`sketch.add_constraint` and `&quot;auto&quot;: true`, which adds the constraint
+only when that is safe (`SketchEdit::add_constraint_if_safe`,
+`core/sketch/src/auto.rs`):
+
+- the others do not imply it, in full or in part: the redundant count
+  does not rise. Unlike a plain `sketch.add_constraint`, no older
+  constraint is removed in its favour ([A constraint that replaces one it
+  makes redundant](#a-constraint-that-replaces-one-it-makes-redundant)),
+  no Symmetry is fitted, and a `coincident` of two curve ends is refused
+  instead of joining them into one point;
+
+- the sketch still solves with it (no conflict);
+
+- the solve moves no point and changes no radius by more than 1e-9 mm
+  (`AUTO_CONSTRAINT_TOLERANCE`): the geometry stays as drawn.
+
+Otherwise the command is refused and nothing changes; the message says
+why after `auto constraint k&lt;n&gt;: `: `redundant`, `conflict: &lt;the
+solver&#x27;s reason&gt;` or `moves p3 by 1.000e-2 mm` (the point or curve that
+moved most). The tools skip such a constraint without a hint and log
+the reason. Accepted, the result is that of any `sketch.add_constraint`
+(`constraints`: the new id). Order matters for a tangent: a line end
+first held on a circle (`coincident`) is then tangent there, at the
+shared point; the tools add the end holds first.
+
+Example: a circle of radius 10 about the origin and a line from
+(-20, 10) to (0, 10). `coincident` of the line&#x27;s end with the circle,
+`vertical_points` of that end and the centre, and `tangent` of the
+circle and the line are added; a `horizontal` of the line is then
+refused as `redundant` (the end above the centre on the circle and the
+tangent make the line level), and so is the same tangent again. A
+`horizontal` of a line 0.01 mm off level is refused as `moves p… by
+5.000e-3 mm`, where a plain `sketch.add_constraint` would level it.
+
+## References between the entries of a command array
+
+A plate w × h (60 × 40) with its bottom left corner at the origin, a top
+side that sags 10 mm inwards (a clockwise arc of radius 50), fully
+constrained, extruded by t, in one array; changing w or h afterwards
+moves the corners they drive ([Point coordinates as
+expressions](#point-coordinates-as-expressions-mitcad1897)):
+
+```json
+[{&quot;cmd&quot;: &quot;add_parameter&quot;, &quot;name&quot;: &quot;w&quot;, &quot;value&quot;: 60},
+ {&quot;cmd&quot;: &quot;add_parameter&quot;, &quot;name&quot;: &quot;h&quot;, &quot;value&quot;: 40},
+ {&quot;cmd&quot;: &quot;add_parameter&quot;, &quot;name&quot;: &quot;t&quot;, &quot;value&quot;: 5},
+ {&quot;cmd&quot;: &quot;sketch.create&quot;, &quot;as&quot;: &quot;sk&quot;},
+ {&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;l1&quot;,
+  &quot;start&quot;: [&quot;0&quot;, &quot;0&quot;], &quot;end&quot;: [&quot;w&quot;, 0]},
+ {&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;l2&quot;,
+  &quot;start&quot;: {&quot;ref&quot;: &quot;l1.end&quot;}, &quot;end&quot;: [&quot;w&quot;, &quot;h&quot;]},
+ {&quot;cmd&quot;: &quot;sketch.arc&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;a1&quot;, &quot;mode&quot;: &quot;three_point&quot;,
+  &quot;start&quot;: {&quot;ref&quot;: &quot;l2.end&quot;}, &quot;through&quot;: [30, 30], &quot;end&quot;: [0, &quot;h&quot;]},
+ {&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;l3&quot;,
+  &quot;start&quot;: {&quot;ref&quot;: &quot;a1.end&quot;}, &quot;end&quot;: {&quot;ref&quot;: &quot;l1.start&quot;}},
+ {&quot;cmd&quot;: &quot;sketch.add_constraint&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;},
+  &quot;constraint&quot;: {&quot;type&quot;: &quot;horizontal&quot;, &quot;line&quot;: {&quot;ref&quot;: &quot;l1.made.0&quot;}}},
+ {&quot;cmd&quot;: &quot;sketch.add_constraint&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;},
+  &quot;constraint&quot;: {&quot;type&quot;: &quot;vertical&quot;, &quot;line&quot;: {&quot;ref&quot;: &quot;l3.made.0&quot;}}},
+ {&quot;cmd&quot;: &quot;sketch.add_dimension&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;},
+  &quot;dimension&quot;: {&quot;type&quot;: &quot;radius&quot;, &quot;curve&quot;: {&quot;ref&quot;: &quot;a1.made.0&quot;}}},
+ {&quot;cmd&quot;: &quot;add_feature&quot;, &quot;as&quot;: &quot;body&quot;,
+  &quot;def&quot;: {&quot;type&quot;: &quot;extrude&quot;, &quot;profiles&quot;: [{&quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;point&quot;: [30, 10]}],
+          &quot;extent&quot;: {&quot;type&quot;: &quot;distance&quot;, &quot;distance&quot;: &quot;t&quot;}, &quot;operation&quot;: &quot;new_body&quot;}}]
+```
+
+The arc&#x27;s `end` is written before `l3` exists, so `l3` starts at
+`{&quot;ref&quot;: &quot;a1.end&quot;}`, the point at (0, h), although the arc is stored from
+there to (w, h); `l3` closes the outline on `{&quot;ref&quot;: &quot;l1.start&quot;}`. The
+dimension&#x27;s result has `&quot;status&quot;: {&quot;dof&quot;: 0, …}`.
+
+## Auto Constrain of a sketch
+
+**Phase 1, relations** (`relations`), in this order, the stronger first:
+
+1. Curve ends (and lone points, a centre with an end) within the length
+   tolerance of each other: two curve ends become one point, as
+   `sketch.add_constraint` joins them (mitcad#260); the others get a
+   point-to-point `coincident`.
+</pre></details></body></html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad coordinate_system</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="coordinate_system.json">Native JSON</a></nav><h1>coordinate_system</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Coordinate System</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;coordinate_system&quot;,
+ &quot;origin&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;vertex&quot;: &quot;V{F2:end(r{…})|F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&quot;},
+ &quot;z_axis&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{F2:end(r{…})|F2:side(c1[c4,c2])}&quot;},
+ &quot;x_axis&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&quot;},
+ &quot;flip_z&quot;: false, &quot;flip_x&quot;: false, &quot;offset&quot;: &quot;0 mm&quot;, &quot;angle&quot;: &quot;0 deg&quot;}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Coordinate System
+
+**The feature.** `coordinate_system` is construction geometry: a frame
+with its origin at a point and its axes along edges, axes or faces, for
+sketches, joints, Align and exports (GitHub mitcad/Mitcad#280). It is
+named `CoordinateSystem1`, `CoordinateSystem2`, ...
+
+```json
+{&quot;type&quot;: &quot;coordinate_system&quot;,
+ &quot;origin&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;vertex&quot;: &quot;V{F2:end(r{…})|F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&quot;},
+ &quot;z_axis&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{F2:end(r{…})|F2:side(c1[c4,c2])}&quot;},
+ &quot;x_axis&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{F2:side(c1[c4,c2])|F2:side(c2[c1,c3])}&quot;},
+ &quot;flip_z&quot;: false, &quot;flip_x&quot;: false, &quot;offset&quot;: &quot;0 mm&quot;, &quot;angle&quot;: &quot;0 deg&quot;}
+```
+
+| Field | Takes | Default |
+|---|---|---|
+| `origin` | a point ([geometric references](#construction_plane-construction_axis-construction_point)): a vertex, a construction point, the origin point, a sketch point, a circular edge (its center) or a straight one (its middle) | required |
+| `z_axis` | a direction: an edge (straight, or a circle&#x27;s axis), an origin or construction axis, a sketch line, a plane&#x27;s normal (an origin or construction plane, a planar face, another coordinate system: its Z), a cylinder&#x27;s, cone&#x27;s or torus&#x27;s axis | the component&#x27;s Z |
+| `x_axis` | a direction as `z_axis`, turned square to Z (projected onto the plane normal to it) | the component&#x27;s X so turned (its Y when X is along Z) |
+| `flip_z`, `flip_x` | turn that axis round; Y follows (the frame stays right-handed) | false |
+| `offset` | along Z, mm (a value or expression) | 0 |
+| `angle` | about Z (turns X and Y), after the flips | 0 |
+
+- **Directions.** A straight edge points away from the origin: from its
+  end nearer the origin to the other one, so that edges picked at a
+  corner run into the body. Any other reference keeps its own direction
+  (a face&#x27;s outward normal, an axis&#x27;s direction, a circle&#x27;s axis).
+- **Its datum** is a plane with the frame (as a joint origin&#x27;s): the
+  `datum` and `datums` queries give `type` `plane`, `origin`, `x_axis`,
+  `y_axis` and `normal` (Z). So everything that takes a plane with its
+  frame takes it: a sketch on it (`sketch.create` with `&quot;plane&quot;: &quot;F5&quot;`:
+  the sketch&#x27;s x and y along the frame&#x27;s X and Y), a joint&#x27;s or joint
+  origin&#x27;s geometry (the frame itself), Align&#x27;s plane, and another
+  coordinate system&#x27;s `z_axis` (its Z).
+- It follows its references through the timeline (topological names as
+  elsewhere): an edit or a parameter that moves the corner or turns the
+  edges moves the frame. The references are geometry of the feature&#x27;s own
+  component, in its coordinates.
+- It makes no body; it has a light bulb as construction geometry has
+  (`set_feature_visible`; View › Show&#x27;s construction hides it with the
+  rest), and its datum is not kept in the result store.
+- **Refusals**: a point, a vertex or a body for an axis (`origin is a
+  point, which gives no direction for an axis`; `… is not an axis, an
+  edge or a face with an axis`); something not a point for the origin;
+  the same reference for both axes (`… is selected twice`). Evaluation
+  fails for an X axis along Z (`the X axis is along the Z axis: pick an X
+  axis across it`) and for a face neither planar nor round about an axis.
+
+**Exports in a frame.** `export`&#x27;s `coordinates` takes `{&quot;frame&quot;:
+&lt;coordinate system&gt;}` (its uid or name, [Feature names are not
+unique](#feature-names-are-not-unique-mitcad1107)): the bodies are
+written where the design shows them, taken into the frame: a point at
+the frame&#x27;s origin is written at (0, 0, 0), one along its X at (d, 0, 0).
+
+```json
+{&quot;cmd&quot;: &quot;export&quot;, &quot;path&quot;: &quot;for-cam.step&quot;, &quot;coordinates&quot;: {&quot;frame&quot;: &quot;CoordinateSystem1&quot;}}
+```
+
+- STEP, IGES, BRep and OBJ: each placement the kernel writes
+  (`ExportBody::placements`, [Coordinates and placements of
+  exports](#coordinates-and-placements-of-exports)) is the design&#x27;s
+  placement followed by the move into the frame, so a body of the root is
+  a placed instance of its part in a STEP file, as a moved component&#x27;s
+  body is; the geometry itself is not changed. STL and 3MF place their
+  meshes the same way.
+- A coordinate system of a component is taken where the component&#x27;s
+  first occurrence places it (where the view shows it).
+- Refused: a feature that is no coordinate system (`Sketch1 is not a
+  coordinate system`), a name no feature has (`there is no coordinate
+  system Nowhere`), one without a frame at the marker (rolled back,
+  suppressed or failed: `CoordinateSystem1 has no frame at the timeline
+  marker`), a USDZ file (`a USDZ file keeps the design&#x27;s coordinates`),
+  and the bodies on the print bed (`on_bed`, `plates`, `plan`: `bodies
+  are put on the print bed from the design&#x27;s coordinates, not in a
+  coordinate system`).
+- `mitcad-cli export … --coordinates &lt;coordinate system&gt;` sends it.
+
+Tests: `core.model.features-solid` (`coordinate_system_tests.rs`: the
+frame at a corner with its axes along edges, flips, offset and angle, a
+face&#x27;s and an origin plane&#x27;s normal, the component&#x27;s axes, following a
+parameter, a sketch on it, the refusals; STL, STEP, IGES, OBJ and BRep
+exports in it with the mock kernel), `cli.export_coordinate_system`
+(`tools/cli/tests/coordinate_system.json`: the block written to STEP,
+IGES and STL in a frame at its corner and read back with the corner at
+the origin and its edges along X and Z within 1e-6 mm), the UI test
+`tools/ui-coordinate-system-test.sh`.
+</pre></details></body></html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad delete_selection_set</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="delete_selection_set.json">Native JSON</a></nav><h1>delete_selection_set</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Selection sets</p><h2>Native command JSON Schema</h2><p><a href="../schemas/delete_selection_set.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Deletes a selection set; its items stay. Its reference: model_reference {\&quot;command\&quot;: \&quot;delete_selection_set\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;delete_selection_set&quot;,
+      &quot;name&quot;: &quot;Favourites&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;delete_selection_set&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The set&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;name&quot;
+  ],
+  &quot;title&quot;: &quot;delete_selection_set&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Selection sets
+
+| Command | Fields | Effect |
+|---|---|---|
+| `delete_selection_set` | `name` | the set alone, never its items; undo step `Delete Selection Set Favourites` |
+
+## Selection sets
+
+In the application: the Browser&#x27;s Selection Sets folder, Create Selection
+Set in the row and view menus (app/COMMANDS.md &quot;Selection Sets&quot;). Code:
+`core/model/src/document/selection_sets.rs` (`SelectionSet`,
+`SetMember`, `Document::add_selection_set`, `set_selection_set_members`,
+`rename_selection_set`, `delete_selection_set`,
+`DocState::prune_selection_sets`, called after every edit),
+`core/model-api/src/selection_sets.rs`. Tests: `core.model.assembly`
+(`core/model-tests/assembly/src/selection_set_tests.rs`), `app.unit`
+(`browser_selection_sets.cpp`), the UI tests
+`tools/ui-selection-sets-test.sh`, `app.ui-windows-selection-sets` and
+`app.ui-macos-selection-sets`.
+</pre></details></body></html>

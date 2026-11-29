@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad fill_cavity</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="fill_cavity.json">Native JSON</a></nav><h1>fill_cavity</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Fill Cavity</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;fill_cavity&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;cap&quot;: &quot;F6&quot;}
+{&quot;type&quot;: &quot;fill_cavity&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;cap&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:top&quot;},
+ &quot;seed&quot;: &quot;F4:side(c6[c5,c4])&quot;, &quot;offset&quot;: &quot;-2 mm&quot;, &quot;flip&quot;: true}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Fill Cavity
+
+```json
+{&quot;type&quot;: &quot;fill_cavity&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;cap&quot;: &quot;F6&quot;}
+{&quot;type&quot;: &quot;fill_cavity&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;cap&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:top&quot;},
+ &quot;seed&quot;: &quot;F4:side(c6[c5,c4])&quot;, &quot;offset&quot;: &quot;-2 mm&quot;, &quot;flip&quot;: true}
+```
+
+Fills a closed pocket or slit of a body with material up to a plane, the
+cap (mitcad#1818): where walls continue past the level (Replace Face then
+says `the target splits the body`), or where a sketch and an extrusion
+would be fiddly and could poke out of a thin wall. The body keeps its id.
+
+- `cap`: an origin or construction plane, a planar face (of this body or
+  another) or a fixed plane ([References to
+  geometry](#references-to-geometry)). The pocket is filled on the side
+  against the cap&#x27;s normal: below a planar face of the body (on its
+  material&#x27;s side), below an XY plane; `flip` fills on the other side.
+- `offset` (value slot `offset`): moves the cap along its normal.
+- `seed` (optional): a face of the body inside the cavity. Only the
+  empty spaces it bounds are filled; without it, every empty space the cap
+  closes.
+
+How it computes, two booleans and no flood
+(`core/model/src/features/fill_cavity.rs`, `Kernel::cavity_pieces`,
+`geometry/src/fill_cavity.cpp`):
+
+1. A box below the cap: the body&#x27;s extent in the cap&#x27;s frame, grown by
+   1 mm (or 1 % of the body&#x27;s size) on the sides and below, its top on
+   the cap. With a seed, first only the seed&#x27;s neighbourhood (the seed
+   face&#x27;s extent grown by its own size), so that heavy faces elsewhere,
+   threads, are not cut.
+2. The box less the body: the empty spaces below the cap, one solid each.
+   Their faces tell what they touch: the box&#x27;s top (the cap), its sides
+   `&lt;feature&gt;:fill_side(k)` and bottom `&lt;feature&gt;:fill_bottom`, and the
+   body&#x27;s faces by their names.
+3. With a seed the spaces that touch the seed face; without one every
+   space that touches the cap and no side or bottom of the box (a space
+   that does reaches out of the body: it is not a cavity). A seed&#x27;s space
+   that leaves the seed&#x27;s neighbourhood is computed again in the whole
+   box, which decides.
+4. The chosen spaces are joined to the body.
+
+The filled top is `&lt;feature&gt;:fill(&lt;cap face&gt;)` when the cap is a face,
+`&lt;feature&gt;:fill` otherwise (pieces `#k`); the pocket&#x27;s walls are inside
+the body after the join and keep no faces (a wall in the plane of an outer
+face beside it stays only as another name of that face, as a join merges
+coplanar faces and keeps their names; so does a filled top in the plane of
+the body&#x27;s top). The preview&#x27;s tool is the
+filled spaces. A change of the body or the cap recomputes it; one undo
+step as any feature.
+
+Failures, in words (`docs/ui-conventions.md`, &quot;What a message says&quot;),
+the body left as it was:
+
+| Message | When | Places |
+|---|---|---|
+| `the cavity opens out of the body below the cap` | the seed&#x27;s space reaches a side or the bottom of the whole box | the seed face, and the boxes of the faces where its space left the seed&#x27;s neighbourhood (the opening) |
+| `the seed face does not bound an empty space below the cap` | no space touches the seed face | the seed face |
+| `the seed face lies above the cap` | the seed face lies wholly on the cap&#x27;s other side | the seed face |
+| `found no closed cavity below the cap to fill` | without a seed, every space opens out or misses the cap | none |
+| `the body lies wholly above the cap: there is nothing below it to fill` | the cap lies under the whole body | none |
+
+The names, the cap&#x27;s point and normal are in the error&#x27;s detail for agents
+(the MCP results, the log). A mesh body is refused as in the other surface
+operations.
+
+The application&#x27;s command is Fill Cavity in SOLID &gt; MODIFY, beside Replace
+Face ([app/COMMANDS.md](../../../app/COMMANDS.md#fill-cavity)).
+
+Tests: `core/model-tests/features-solid/src/fill_cavity_tests.rs` (mock
+kernel: the box that reaches the kernel, pockets chosen with and without a
+seed, the failures, a moved and an offset cap), `geometry.fill_cavity`
+(`geometry/tests/test_fill_cavity.cpp`, OCCT: a blind V slit beside a
+wall, its 50 mm3 and names), `cli.fill_cavity`
+(`tools/cli/tests/fill_cavity.json`, OCCT: a V slit and a pocket filled up
+to a construction plane with analytic volumes, seeds, the cap moved and
+offset, a tunnel open below the cap refused), and the UI tests
+`tools/ui-fill-cavity-test.sh`, `app.ui-windows-fill-cavity` and
+`app.ui-macos-fill-cavity` (app/COMMANDS.md).
+</pre></details></body></html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad library_source</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="library_source.json">Native JSON</a></nav><h1>library_source</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Options of inserted components</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Options of inserted components
+
+A library part, a linked design and a BUILD part have options of their
+own (mitcad#801; [docs/configurations.md](../../../docs/configurations.md),
+&quot;Inserted components&quot;, decisions 8 and 11): `parameters`, values of the
+source&#x27;s options (and other user parameters), each an expression of
+**this** design&#x27;s parameters. The model is
+`core/model/src/part_options.rs` (the source&#x27;s rules, the combination,
+the choosers&#x27; JSON) and `core/model/src/document/component_options.rs`
+(the commands).
+
+```json
+{&quot;cmd&quot;: &quot;insert_component&quot;,
+ &quot;library&quot;: {&quot;id&quot;: &quot;shelves&quot;, &quot;url&quot;: &quot;...&quot;, &quot;rev&quot;: &quot;v1.0.0&quot;, &quot;component&quot;: &quot;shelf-board&quot;, &quot;config&quot;: &quot;Standard&quot;},
+ &quot;parameters&quot;: {&quot;Length&quot;: &quot;Shelf_W - 2 * Wall&quot;, &quot;Color&quot;: &quot;Color&quot;}}
+```
+
+- **How it is made.** A component inserted with `parameters` (with
+  `library` or with `path`, linked; a copy has the design&#x27;s own
+  parameters and is refused) is made by a `derived_part` feature, the
+  feature BUILD&#x27;s parts have: the design keeps the source&#x27;s design in
+  `library_sources` (a linked file&#x27;s as a source with an empty `library`
+  and its `path`), and the part evaluates it in the row `config` (else the
+  default row) with the `parameters` at recompute. A change of a parameter
+  the values use recomputes that part only; the design needs no library to
+  open. The component is linked (read only, `link.feature` is the derived
+  part) and has the source&#x27;s mount frames as joint origins on the part&#x27;s
+  frames (`F7:mount(name)`), so that they follow its options;
+  `insert_component` with `parameters: {}` gives a component that can take
+  options later. `derived_part.parameters` is the same field: a value may
+  be a number (mm or rad), a text (a text option&#x27;s, `&#x27;Black&#x27;`) or any
+  expression, in the source&#x27;s parameter&#x27;s unit.
+- **Options belong to the component.** All of its occurrences share them;
+  a second configuration is a second component (both use one source).
+- **The source&#x27;s rules hold.** A **bound** value (its expression names
+  this design&#x27;s parameters, or it is one) is never moved; a **constant**
+  is. The cascade runs when the options are set (insert,
+  `set_component_parameters`, `update_library_parts`, `update_links`):
+  the constants it moves are written into the part and listed in `moves`
+  (`option`, `from`, `to`, `from_expression`, `to_expression`, `rule`,
+  `text`: `Length 1500 mm → 1000 mm: Black is short`). When a bound value
+  breaks a rule, the part fails with the rule (`the rule Black is short:
+  …`): the component has the error status of a failed feature, the answers
+  give it as `refused` (`rule`, `message`, `text`), and the design&#x27;s own
+  change (`set_parameter` of the bound parameter) goes through. A constant
+  that a later change of a bound value no longer allows is moved in the
+  evaluation, with a warning on the part.
+- **Parts list and designation.** A library part&#x27;s record (`library`:
+  `config`, `designation`, `part_number`, `supplier_url`) follows its
+  combination: the row whose option values it has (the row it starts from
+  first) gives its own designation, part number and page; any other
+  combination takes the library&#x27;s pattern with the option values in
+  braces (`Board {Color} {Length}` → `Board Black 800`), else the name and
+  standard followed by the option values. A component whose name was its
+  designation is renamed with it. A BUILD part&#x27;s designation is BUILD&#x27;s,
+  with its options and `{L}`.
+
+| Command | Fields | Result |
+|---|---|---|
+| `insert_component` | `parameters` ({option: expression or number}) beside `path` or `library` | as without, plus `moves` and `refused` |
+| `set_component_parameters` | `component`, `parameters` ({option: expression or number; null removes the component&#x27;s own value, so the row&#x27;s holds}), `config` (another row to start from; not for a BUILD part, whose row is `build_edit`&#x27;s) | `component`, `name`, `part`, `moves`, `refused` and the component&#x27;s options as `library_parts` gives them; undo step `Change Options of Shelf board` |
+| `update_library_parts` | a part with options: its `rev` and `config` as for other parts (parts with and without options are changed apart) | `changes` |
+| `build_place` | `part.parameters` ({option: expression}) beside `part.config`; the command&#x27;s own `parameters` win for a name in both, and the cut length is `length`&#x27;s | as without |
+
+| Query | Fields | Result |
+|---|---|---|
+| `configure` | `component` (an inserted component or a BUILD part) and optional `parameters` (values to try, by option, as `set_component_parameters` takes them) | the `configure` answer (`options`, `row`, `designation_values`, `moves`, `refused`, `problems`) for that component&#x27;s source with its values, and `designation`; its bound options are `driven` and have `bound` true and `parameter` (the expression). The tried constants may move; nothing changes |
+| `library_parts`, `parts_list` | | a component with options has `options`: `part`, `source`, `config`, `parameters` (its values as written: the part&#x27;s own expression, or the name of the design&#x27;s parameter), `row`, `designation`, `error` (the rule a bound value breaks, or why the source cannot be made; null) and `options` (as the `configure` query&#x27;s) |
+
+**A part&#x27;s rows (mitcad#1812).** The `configure` query with `component`
+also gives the rows a derived part may take, for its edit panel:
+`rows` (the source&#x27;s configuration rows&#x27; names, in the table&#x27;s order;
+empty for a source without rows), `config` (the part&#x27;s own row, null
+when it takes the source&#x27;s default) and `default_row` (that default,
+null without rows). A BUILD part changes its row with `build_edit`&#x27;s
+`config`, another component with `set_component_parameters`&#x27; `config`.
+It also gives `closed` (mitcad#1950): whether the source&#x27;s table is
+closed, so that the edit panel offers an open table&#x27;s options beside its
+rows (a part cut to length&#x27;s L beside its stock rows) and a closed
+table&#x27;s by its rows only, but for its `open` options (mitcad#1950), which
+the answer lists and the panel offers beside the rows.
+
+**A library source&#x27;s design (mitcad#1812).** The query `library_source`
+with `source` (`S1`, a derived part&#x27;s `source`) answers `source`, `name`,
+`library` (its id), `version` (`v1.0.0 (3f9a2c1)`), `sha256` and `text`:
+the source&#x27;s design file as the design keeps it, at the version its parts
+are pinned to (null while it is a reference into the project&#x27;s store not
+read yet); an unknown source is refused. Class `model`. The application&#x27;s
+Open Source Design writes the text to a file of its cache and opens that
+read-only.
+
+Library commands (`core/vcs/src/library/api.rs`, [Library
+commands](#library-commands)):
+
+| Command | Fields | Result |
+|---|---|---|
+| `library_show`, `library_build_candidates` | | a component whose design has options also has `options` (as the `configure` query&#x27;s, in its default row): a chooser per option for the pickers |
+| `library_configure` | `url` or `id`, `rev` (default the newest version), `component`, `config` (default the default row), `values` ({option: a text option&#x27;s text, a number in mm or rad, or a constant expression}) | the `configure` answer on the component&#x27;s design with the values tried, and `designation`, `component`, `library`, `rev`: what Insert from Library and the BUILD pickers show before inserting. A value tried is not moved; one that breaks a rule is `refused`, and the later options move |
+
+Rust: `mitcad_model::part_options::{PartValue, OptionMove, BrokenRule,
+ConfiguredSource, Naming, Combination, configure, configure_state,
+combination, options_json, configure_json, command_value, is_bound,
+part_values}`; `Document::{set_component_parameters, component_options,
+component_configure_json}` with `OptionsChange`, `OptionsChanged` and
+`ComponentOptions`; `InsertOptions::parameters`.
+
+Tests: `core/model-tests/links/src/component_options_tests.rs` (library
+parts bound and constant, the cascade&#x27;s moves, a bound value that breaks
+a rule, two components of one source, the parts list&#x27;s designation, the
+`configure` query, a linked design with options) and
+`core/model-tests/build-frames/src/options_tests.rs` (a BUILD part&#x27;s cut
+length through `parameters`).
+</pre></details></body></html>

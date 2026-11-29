@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad parameter_groups</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="parameter_groups.json">Native JSON</a></nav><h1>parameter_groups</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `parameter_groups` | | `groups`: every group of user parameters, a parent before its subgroups, in the order they were made: `path`, `name` (its own), `parent` (`&quot;&quot;` at the top), `parameters` (the names in it, not in its subgroups) ([Parameter groups](#parameter-groups-mitcad2180)) |
+
+## Parameter groups
+
+- **Queries.** The `parameters` query gives a grouped parameter&#x27;s `group`
+  (none for an ungrouped one); the `parameter_groups` query lists every group with
+  its `path`, its own `name`, its `parent` and the `parameters` in it, a
+  parent before its subgroups, in the order the groups were made.
+
+- **The design file.** A grouped user parameter is saved with
+  `&quot;group&quot;: &quot;Cabinet/Doors&quot;`, and the top-level `parameter_groups` lists
+  every group&#x27;s path (also of a group that holds no parameter) in order. A
+  design saved before groups has neither and opens with every parameter
+  ungrouped. Comparing two designs reports a parameter whose group
+  changed (`group`).
+</pre></details></body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad render_settings</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="render_settings.json">Native JSON</a></nav><h1>render_settings</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `render_settings` | | the document&#x27;s render settings, every section and field ([Render settings](#render-settings)) |
+
+### Commands &gt; Render settings
+
+- The `render_settings` query gives every section with every field (`image`
+  and `height` only when set), and `lights`.
+
+### Commands &gt; Render lights
+
+Lights of the user&#x27;s own (mitcad#54), besides the environment&#x27;s: the
+render settings&#x27; `lights`, a list in the `render_settings` query (`[]`
+without any), saved with the other sections (files without it have no
+lights) and changed by commands of their own. Lengths in mm, angles in
+radians, Z up. Every light keeps every field; those of other kinds are
+ignored.
+
+### Commands &gt; Render shots
+
+The cameras of the Render workspace&#x27;s Frame stage (mitcad#2013,
+`core/model-base/src/render_settings.rs`): each shot a named camera that
+an image is rendered through, as a named view keeps one. The render
+settings&#x27; `shots`, a list in the `render_settings` query (`[]` without
+any), changed by commands of their own. Lengths in mm, Z up.
+</pre></details></body></html>

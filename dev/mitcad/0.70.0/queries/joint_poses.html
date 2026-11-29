@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad joint_poses</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="joint_poses.json">Native JSON</a></nav><h1>joint_poses</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Joints &gt; Animate Joint&#x27;s frames</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Joints &gt; Animate Joint&#x27;s frames
+
+| Query | Fields | Result |
+|---|---|---|
+| `joint_poses` | `joint` (uid or name), `motion` (one of its free motions), `values` (numbers: mm for a slide, radians for a turn), `occurrence` (optional: a flexible occurrence the joint moves inside, [Flexible subassemblies](#flexible-subassemblies-mitcad1793)) | `frames`, one per value: `placements` (the occurrences placed elsewhere in the design than the document places them: `path` of uids from the root, `transform` 4 x 4 in the design, as a preview&#x27;s `placements`), `values` (per joint uid of the joint&#x27;s component, its motions&#x27; values; with `occurrence`, the occurrence&#x27;s joints&#x27; values there); changes nothing |
+
+Joints &gt; Flexible subassemblies
+
+| Query | Fields | Result |
+|---|---|---|
+| `joint_poses` | also `occurrence` (mitcad#1805): a flexible occurrence the joint moves inside | Animate Joint&#x27;s frames of the joint inside that occurrence, for it alone ([Animate Joint&#x27;s frames](#animate-joints-frames-mitcad1701)) |
+
+### Joints &gt; Animate Joint&#x27;s frames
+
+```json
+{&quot;query&quot;: &quot;joint_poses&quot;, &quot;joint&quot;: &quot;Joint1&quot;, &quot;motion&quot;: &quot;rz&quot;, &quot;values&quot;: [0.1745, 0.3491, 0.5236]}
+```
+
+### Joints &gt; Flexible subassemblies
+
+- **Animate Joint inside it** (mitcad#1805). `joint_poses` with
+  `occurrence` animates a joint of the occurrence&#x27;s component (or one
+  moving inside it through nested flexible occurrences) as the
+  occurrence moves it: the joint solver&#x27;s frames in the occurrence&#x27;s
+  parent, the occurrence held, its own values the start; each frame&#x27;s
+  `values` are the occurrence&#x27;s joints&#x27;. Refused for an occurrence that is
+  not flexible (`Frame:2 is not flexible: make it Flexible to animate
+  Joint1 in it alone`) and a joint that does not move inside it, and
+  like the joint&#x27;s own frames while contact sets apply.
+
+## Motion studies and contact sets
+
+Previews (`preview`, changing nothing but the preview; the report has the
+preview&#x27;s `placements` and `values`, `fraction`, `contact`):
+
+- `{&quot;cmd&quot;: &quot;drive_joint&quot;, &quot;joint&quot;, &quot;values&quot;: {&quot;tx&quot;: 12}, &quot;from&quot;: {&quot;tx&quot;:
+  8}}`: the joint driven to the values from `from` (Animate Joint&#x27;s
+  frames while a contact set applies; without one they come from the
+  `joint_poses` query, [Animate Joint&#x27;s frames](#animate-joints-frames-mitcad1701)),
+  else from where it is.
+</pre></details></body></html>

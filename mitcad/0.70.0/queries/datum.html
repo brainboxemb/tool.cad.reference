@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad datum</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="datum.json">Native JSON</a></nav><h1>datum</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries &gt; Analysis queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Queries &gt; Analysis queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `datum` | `uid` (`F3` or `xy`) | `type` `plane`: `origin`, `normal`, `x_axis`, `y_axis`; `axis`: `origin`, `direction`; `point`: `point`; `display_size` and `drawn` as `datums` gives them |
+
+### Feature definitions &gt; construction_plane, construction_axis, construction_point
+
+Fractions and lengths beyond a path&#x27;s ends continue straight along the
+end tangent. A plane&#x27;s frame (`x_axis`, `y_axis`) is what a sketch on it
+uses: offsets and angles move the reference frame; other planes take the
+model X axis projected onto them (Y when X is along the normal). Inputs
+that do not fit (parallel lines, collinear points, lines that pass each
+other) fail the feature with a message. The `preview` of a construction
+feature adds its `datum`.
+
+#### Commands &gt; Visibility and display &gt; Display size of construction planes and axes
+
+- The `datums` and `datum` queries list `&quot;display_size&quot;` for a datum that
+  has one (left out otherwise); the design file keeps it on the feature
+  (`&quot;display_size&quot;: 40`, left out when not set), a design comparison lists
+  it as a `display_size` change. Deleting the feature forgets it; a file
+  with a size on another feature reads without it, a size that is not a
+  positive number is refused. Code: `document/browser.rs`. Tests:
+  `core/model-tests/api/src/datum_display_size_tests.rs`.
+
+- **Where it is drawn (mitcad#1827, GitHub mitcad/Mitcad#321):** without a
+  `display_size` a construction plane or axis is drawn at the size and
+  shape of what it is made from, worked out with the feature
+  (`features/construction/drawn.rs`), so it follows the model. The
+  `datums` and `datum` queries (and a construction feature&#x27;s preview,
+  under `datum`) give it as `drawn`:
+
+### Queries &gt; Analysis queries
+
+`analysis_shape(request)` returns a shape handle for display, null when
+there is none:
+
+| `shape` | Fields | Shape |
+|---|---|---|
+| `datum` | `uid` (`F3`, `xy`), `size` (default 100) | a square face, an edge or a vertex |
+| `section` | `plane`, `body`, `occurrence` (optional), `curves` (default false) | the section faces, or curves |
+| `clip` | `plane`, `body`, `occurrence` (optional) | the body without the half-space on the plane&#x27;s normal side; what is left of its faces, edges and vertices keeps the body&#x27;s names (picks on the clipped view refer to the body), faces on the plane stay whole, and the caps have no names. A body the plane does not reach is not cut (mitcad#438): one behind the plane (touching it at most) is the body&#x27;s own shape, one wholly on the normal side an empty compound |
+| `interference` | `a`, `b` (bodies) | their overlap |
+
+## Preview
+
+`preview` takes an `add_feature` or `edit_feature` command and evaluates
+it on a copy of the document without committing it. An `add_feature`&#x27;s
+`component` (mitcad#1856) evaluates it in that component, as
+`add_feature` would add it there; the active one when left out. The
+result:
+
+- A pattern adds `elements`: every element&#x27;s transform as 3 rows of 4 by
+  element number, suppressed ones too. A construction feature adds its
+  `datum`. A sweep adds `sweep_path`, where its profile lies on its path
+  ([sweep](#sweep), mitcad#795); a pipe too, with the number of its
+  path&#x27;s sharp corners ([pipe](#pipe), mitcad#1448).
+
+## Selections by names and as entities
+
+The `measure` query&#x27;s selections (*Analysis queries*, *Measure in the
+design*) also take what an agent has at hand without looking up ids
+first, and every refusal names the values that would be taken
+(mitcad#985; `api::analysis` `resolve_selection`, `occurrence_path`,
+`selection_transform`):
+
+- **Origin datums by name.** `datum` (and a text selection) takes the
+  origin datums by id or name in any case: `&quot;xy&quot;`, `&quot;XY&quot;`, `&quot;xz&quot;`,
+  `&quot;yz&quot;`, `&quot;x&quot;`, `&quot;y&quot;`, `&quot;z&quot;`, `&quot;origin&quot;`; with `occurrence` it is that
+  occurrence&#x27;s own origin datum. Anything else that is no construction
+  feature is refused as `invalid datum top: a construction feature
+  (&quot;F5&quot;) or an origin datum (&quot;xy&quot;, &quot;xz&quot;, &quot;yz&quot;, &quot;x&quot;, &quot;y&quot;, &quot;z&quot;, &quot;origin&quot;)`.
+  The `datum` query takes them the same way.
+
+- **The entity form.** A selection can be an entity as `ui_state` lists
+  the selection and `ui_select` takes it: `kind`, `owner`, `name`,
+  `occurrence` (its `geometry`, `reference` and `text` are taken and not
+  used, so an entity can be passed on unchanged). `face`, `edge` and
+  `vertex` are `{&quot;body&quot;: owner, kind: name}`, `body` is `{&quot;body&quot;:
+  owner}`, `plane`, `axis` and `point` are `{&quot;datum&quot;: owner}` (`name`
+  empty), each with the entity&#x27;s `occurrence`; so `{&quot;kind&quot;: &quot;point&quot;,
+  &quot;owner&quot;: &quot;origin&quot;, &quot;name&quot;: &quot;&quot;, &quot;occurrence&quot;: &quot;O1/O3&quot;}` is that
+  occurrence&#x27;s origin point. Other kinds (sketch curves, profiles,
+  components, sketches, features) are refused (`a sketch entity cannot be
+  measured: …`), as is an entity that also gives `body`, `face`, `edge`,
+  `vertex` or `datum`.
+
+### Annotations &gt; Datums and feature control frames
+
+- **`datum`**, a datum label (ISO 5459) on a planar face, an edge, a
+  round face (its axis) or a datum plane or axis: its `letter`, one or two
+  capitals but I, O and Q, each letter once in the design; left out, the
+  first free one (A, B, C, … Z, then AA, AB, …). Its default name is `Datum&lt;letter&gt;`
+  (`DatumA`). Its leader ends on the feature in a filled triangle: the
+  drawing&#x27;s `terminator` is `datum`. The label is `{&quot;text&quot;: &quot;A&quot;, &quot;datum&quot;:
+  &quot;A&quot;}`.
+
+## Annotations on drawing views
+
+| `type` | Picks | Shows |
+|---|---|---|
+| `linear` | two | the distance of the picks along the view&#x27;s x (`&quot;along&quot;: &quot;horizontal&quot;`), its y (`&quot;vertical&quot;`; from the picks when left out: the axis they lie further apart along) or `&quot;aligned&quot;` (square to a straight edge picked, else along the line between them); a straight edge stands for its middle, its extension line starts at its end nearer the dimension line |
+| `angle` | two straight edges or centre lines (mitcad#1693, below) | the angle between them as seen, an arc about their corner (refused for parallel ones) with an arrow at each end, each along the chord from its tip to the arc&#x27;s point an arrow length back so that its base&#x27;s middle lies on the arc; the value outside the arc&#x27;s middle, across its bisector, its near edge 1 mm clear of the arc whatever the text&#x27;s height (mitcad#1433) |
+| `radius`, `diameter` | a circle or a round face, or a centre pattern&#x27;s circle (mitcad#1693, below) | its true radius or diameter: end on, a line from the centre (across for a diameter) to the rim, run on to the text on a shoulder; from the side, a linear dimension across it |
+| `ordinate` | an origin and a point | the point&#x27;s coordinate from the origin along the view&#x27;s x or y (`along`), on a leader to the origin&#x27;s level |
+| `center_mark` | a circle seen end on, or a round face from the side | crossed centre lines beyond the rim, or the face&#x27;s centreline |
+| `centerline` | a round face, two circles or points, or two parallel edges | the axis; the line through the centres; the line halfway between the edges, over both |
+| `note` | one | `text` (lines split at `\n`) on a shoulder, a leader to the pick&#x27;s point nearest where it was clicked |
+| `datum` | one | the letter (`letter`; the first one neither the drawing&#x27;s datum labels nor the model&#x27;s have) in a square on a leader ending in a filled triangle (ISO 5459, mitcad#1294; a filled dot on a face picked face on, `terminator`, mitcad#1296): the triangle&#x27;s base along the pick at the tip (an edge&#x27;s direction, a circle&#x27;s tangent, a round face&#x27;s outline; square to the leader on a point), on the square&#x27;s side of it; the leader from the triangle&#x27;s apex to the middle of the square&#x27;s side that faces it (bottom, top, left or right), never through the square or its letter |
+| `frame` | one | `frame`&#x27;s cells (the characteristic&#x27;s symbol drawn as lines, the zone, the datums) on a leader from the end of the frame its arrow lies beyond, else from the middle of its lower or upper side, never through the frame (mitcad#1294) |
+| `finish` | one | ISO 1302&#x27;s symbol on the surface: `finish` `{&quot;process&quot;: &quot;any&quot; \| &quot;removal&quot; \| &quot;no_removal&quot;, &quot;text&quot;: &quot;Ra 1.6&quot;}` |
+| `hole_callout` | a hole&#x27;s circle seen end on, or its round face from the side (mitcad#2054, below) | the lines the model&#x27;s hole callout writes for that hole (count, `Ø` or thread, `THRU` or `↧` depth, counterbore or countersink), on a shoulder with a leader to the pick, worked out whenever the sheet is drawn; `format`&#x27;s `before`, `after` and `replace` |
+
+**Datum labels on an extension line and on a face** (mitcad#1296, ISO
+5459):
+
+- A Datum Label click inside a planar face&#x27;s outline, where the view
+  sees the face face on and no edge, point or round face is within reach
+  (the `drawing_pick` query&#x27;s `type` `datum`, or its `want` `datum`;
+  `seen` `face`), picks the face with the point: `{&quot;body&quot;, &quot;face&quot;,
+  &quot;on_face&quot;: [u, v]}`, the point in the face&#x27;s own coordinates
+  (millimetres from its plane&#x27;s origin along axes chosen from the
+  plane&#x27;s normal, in its body&#x27;s coordinates), so it keeps its place on
+  the face when the model or the view changes. The face nearest the eye
+  wins. The tip is that point; `slide` moves it over the face&#x27;s plane.
+  `on_face` is refused with an edge or a point.
+
+The `drawing` query&#x27;s sheet asked for has `annotations`: each view
+annotation in its file form with `view`, `broken`, `label` (its words on
+one line: `40 ±0.1`, `Ø10 H7`, a note&#x27;s lines joined by ` / `, a datum&#x27;s
+letter, a frame&#x27;s cells joined by ` | `), `value` (a dimension&#x27;s, mm or
+radians), `measured` (a dimension&#x27;s value as the sheet writes it without
+its own texts: its prefix, value and tolerance, `40 ±0.1`, what a
+`format.replace` stands in place of; mitcad#1292), `warning` (a fit code out of range, a datum referred to that no
+label has), `box` (on the sheet), or `error`; then the text notes
+(`&quot;type&quot;: &quot;text&quot;`, `text`, `at`, `box`). Views list `center_marks`,
+`retrieved_dimensions` and their annotations&#x27; ids. Groups: `dimension`
+(`id` `A3`), `center-mark`, `note`, `datum`, `feature-control-frame`,
+`surface-finish`, `retrieved-dimension`. The export draws them and counts
+the dimensions in its `dimensions`.
+
+## A drawn line&#x27;s own edge, the hovered body and the preview&#x27;s value
+
+**A line the view draws is its straight edge&#x27;s.** A click for anything
+(`drawing_pick`&#x27;s `want` `any`, `dimension` or `datum`, the Dimension
+tool&#x27;s Auto, a linear dimension, a note) that finds a round face seen from the side
+(`&quot;seen&quot;: &quot;axis&quot;`) on its outline, nearer the outline than half its
+radius from its axis, picks instead the straight edge drawn along that
+outline within 3 mm of paper, parallel to the axis: the edge where a
+rounded tube&#x27;s corner meets its flat side lies on the tube&#x27;s long line,
+which is also the round face&#x27;s outline. Alone that edge is the tube&#x27;s
+length. A click on the face&#x27;s axis keeps the face, and the `radius`,
+`diameter` and centre mark types (`want` `circle`) pick the face on its
+outline too.
+
+## Coordinate System
+
+- **Its datum** is a plane with the frame (as a joint origin&#x27;s): the
+  `datum` and `datums` queries give `type` `plane`, `origin`, `x_axis`,
+  `y_axis` and `normal` (Z). So everything that takes a plane with its
+  frame takes it: a sketch on it (`sketch.create` with `&quot;plane&quot;: &quot;F5&quot;`:
+  the sketch&#x27;s x and y along the frame&#x27;s X and Y), a joint&#x27;s or joint
+  origin&#x27;s geometry (the frame itself), Align&#x27;s plane, and another
+  coordinate system&#x27;s `z_axis` (its Z).
+</pre></details></body></html>

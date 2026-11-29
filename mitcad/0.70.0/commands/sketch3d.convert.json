@@ -1,0 +1,44 @@
+[
+  {
+    "brief": false,
+    "command": "sketch3d.convert",
+    "path": "3D sketches: `spatial_sketch` and `sketch3d` > Turning a planar sketch into a 3D sketch",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Turns a planar sketch into a 3D sketch in place. Its reference: model_reference {\"command\": \"sketch3d.convert\"}.",
+      "examples": [
+        {
+          "cmd": "sketch3d.convert",
+          "sketch": "F1"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch3d.convert"
+        },
+        "sketch": {
+          "description": "The planar sketch",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch"
+      ],
+      "title": "sketch3d.convert",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Turning a planar sketch into a 3D sketch",
+    "sections": [],
+    "text": "3D sketches: `spatial_sketch` and `sketch3d` > Turning a planar sketch into a 3D sketch\n\n| Command | Fields | Result |\n|---|---|---|\n| `sketch3d.convert` | `sketch` (a planar sketch) | the same feature as a 3D sketch with its ids kept: `kept`, `in_plane`, `coincident`, `fixes`, `on_sketch_plane`, `attachments`, `references`, `dropped`, `rewritten` and `status` (below); refused as a whole, naming the features in the way |\n\n## 3D sketches: `spatial_sketch` and `sketch3d`\n\n3D sketch geometry is copied with `sketch_fragment` and pasted into a 3D\nsketch with `sketch3d.paste`, which also takes a planar sketch's copy\n([below](#copy-and-paste-of-3d-sketch-geometry-mitcad1661));\n`sketch.paste` refuses a 3D sketch's copy. Pipe and\nSweep take 3D sketch curves as paths\n([below](#pipe-and-sweep-along-3d-sketch-curves-mitcad1523)); a planar\nsketch turns into a 3D one in place with `sketch3d.convert`\n([below](#turning-a-planar-sketch-into-a-3d-sketch-mitcad1544)).\n\n### 3D sketches: `spatial_sketch` and `sketch3d` > Turning a planar sketch into a 3D sketch\n\n```json\n{\"cmd\": \"sketch3d.convert\", \"sketch\": \"F1\"}\n```\n\n→ `{\"uid\": \"F1\", \"name\": \"Sketch1\", \"type\": \"spatial_sketch\", \"kept\":\n{\"points\": [\"p5\", \"p6\", \"p7\", \"p8\"], \"curves\": [\"c1\", \"c2\", \"c3\", \"c4\"],\n\"texts\": [], \"constraints\": [\"k1\", \"k2\", \"k3\", \"k4\"], \"dimensions\": [\"k5\",\n\"k6\"]}, \"in_plane\": [\"k1\", \"k2\", \"k3\", \"k4\", \"k5\", \"k6\"], \"coincident\": [],\n\"fixes\": [\"k7\"], \"on_sketch_plane\": {\"relation\": \"k8\", \"points\": [\"p5\",\n\"p6\", \"p7\", \"p8\"]}, \"attachments\": [], \"references\": [], \"dropped\": [],\n\"rewritten\": [], \"status\": {\"dof\": 0, \"fully_constrained\": true, ...}}`\n\nThe app's Sketch Palette has a `3D Sketch` box for the open sketch, and the\nBrowser's and timeline's menus of a planar sketch `Convert to 3D Sketch`\n(`app/COMMANDS.md`); an agent's `sketch3d.convert` of the sketch it has\nopen switches the editor the same way.\n\n### 3D sketches: `spatial_sketch` and `sketch3d` > Curves of 3D sketches that grow walls and surfaces\n\n**Refused.** Before the evaluation, as a path's selection is: an id the\nsketch does not have, one listed twice, a reference curve (draw a curve on\nit). At the evaluation, a curve out of the sketch plane fails the feature,\nnaming the sketch and the curves (`3DSketch1's c7 does not lie in its\nsketch plane: walls and surfaces grow from a 3D sketch's curves in its\nsketch plane`); no other plane is taken in its stead. A planar sketch\nwhose curves a rib, a web, thin walls or a surface sweep use turns into a\n3D sketch and back with them (`sketch3d.convert`, `sketch3d.convert_to_2d`).\n",
+    "truncated": false
+  }
+]

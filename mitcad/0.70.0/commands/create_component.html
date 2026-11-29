@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad create_component</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="create_component.json">Native JSON</a></nav><h1>create_component</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Components and occurrences &gt; Component commands and queries</p><h2>Native command JSON Schema</h2><p><a href="../schemas/create_component.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Makes a new empty component with one occurrence in the active component. Result: component, occurrence, name; placed_in, instead_of and placement_warning when it went beside an active component that takes no components. Its reference: model_reference {\&quot;command\&quot;: \&quot;create_component\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;create_component&quot;,
+      &quot;name&quot;: &quot;Bracket&quot;
+    },
+    {
+      &quot;activate&quot;: false,
+      &quot;cmd&quot;: &quot;create_component&quot;,
+      &quot;name&quot;: &quot;Arm&quot;,
+      &quot;policy&quot;: &quot;part&quot;,
+      &quot;transform&quot;: {
+        &quot;translation&quot;: [
+          50,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;activate&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;Activate the new component&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;create_component&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;Its name; default the next Component&lt;n&gt;&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;policy&quot;: {
+      &quot;description&quot;: &quot;Its design policy: a preset (hybrid, part or assembly) or an object of settings (true or false) over the general defaults: sketches, features, components, attach_to_others, attachments_from_others, first_sketch_attaches, first_sketch_attachments_from_others, reference_others, references_from_others; the general defaults when left out&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;object&quot;
+      ]
+    },
+    &quot;transform&quot;: {
+      &quot;description&quot;: &quot;Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {\&quot;translation\&quot;: [x, y, z] (mm, default 0), \&quot;rotation\&quot;: {\&quot;axis\&quot;: [x, y, z], \&quot;angle\&quot;: radians, right-handed}} (the rotation about an axis through the origin, applied first)&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;maxItems&quot;: 4,
+            &quot;minItems&quot;: 4,
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;maxItems&quot;: 4,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;rotation&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;angle&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;axis&quot;: {
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;number&quot;
+                  },
+                  &quot;maxItems&quot;: 3,
+                  &quot;minItems&quot;: 3,
+                  &quot;type&quot;: &quot;array&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;axis&quot;,
+                &quot;angle&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;translation&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;
+  ],
+  &quot;title&quot;: &quot;create_component&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Components and occurrences &gt; Component commands and queries
+
+| Command | Fields | Result |
+|---|---|---|
+| `create_component` | `name` (optional), `transform` (optional), `activate` (default true), `policy` (optional: a preset name or settings, [Design policy](#design-policy)) | `component`, `occurrence`, `name`; `placed_in`, `instead_of`, `placement_warning` when it went beside an active component that takes no components ([Design policy](#design-policy)) |
+
+## Components and occurrences
+
+- **New components.** `create_component` makes an empty one placed in the
+  active component. The operation `new_component` of extrude, revolve,
+  the primitives and base features, and combine&#x27;s `new_component`, make a
+  component placed in the feature&#x27;s component (identity; beside it when
+  its design policy takes no components, [Design policy](#design-policy)), named
+  `Component&lt;n&gt;`, holding the bodies the feature creates (a combine: its
+  target); editing the operation away removes it (refused while something
+  was added to it), and deleting the feature deletes it unless something
+  else is in it. `components_from_bodies` adds, per body, a
+  `component_from_bodies` feature in the body&#x27;s component: the body moves
+  into a new component named after it, where it is, keeping its id and
+  name; later features on it belong to that component. The features
+  that made a body can move into a component with it instead
+  ([Moving features into components](#moving-features-into-components)).
+
+## Design policy
+
+**New designs** (`Document::new_design`, the bridge&#x27;s
+`new_design_document`, File &gt; New, MCP&#x27;s `document_create` and the live
+`document_new`, a project&#x27;s `new_design`) start with the root and an empty component `Component1`,
+active, both with the general defaults (mitcad#421): the first sketch or
+feature goes into Component1, Component1 takes components, and a
+component&#x27;s sketches may lie on Component1&#x27;s faces. Component1 is named
+as any new component is (`Component1`, `Component2`, …; mitcad#711):
+designs made before keep their `Part1`, as the name is stored in the
+file. Neither policy is stored, as they are the defaults. They are in
+millimetres unless made in another unit (`Document::new_design_in`,
+[New designs in other units](#new-designs-in-other-units)). `Document::new`
+(and so the importers and `mitcad-cli`) has the
+general defaults everywhere. Components get the general defaults when
+made (`create_component` takes `policy`, a preset name or settings; the
+application&#x27;s New Component, the command and the browser&#x27;s, gives none);
+copies (Paste New, Make Unique, an unlinked insert) keep their source&#x27;s
+policy and an inserted design brings its root&#x27;s; a new component that Move Features
+into a Component makes keeps the link settings of the owner the features
+came from, with containment allowed.
+
+**A new component beside a part** (mitcad#292). A new component that would
+go under an owner whose policy has `components` false, from
+`create_component` (New Component, also the browser&#x27;s on a part) or from a
+feature&#x27;s new-component operation (`add_feature`, and `edit_feature` when
+the edit makes the component), is placed instead in the nearest owner
+above it that takes components: along the owner&#x27;s first occurrence path
+from the root, its parent, then that one&#x27;s parent, up to the root. The
+new occurrence&#x27;s transform composes the owner&#x27;s placement in that owner
+(at the marker) with the one asked for, so nothing moves; a feature
+itself stays in its own component, with the same geometry, and only its
+component&#x27;s parent changes. The reply names where it went: `placed_in`
+(that owner), `instead_of` (the refusing owner) and `placement_warning`,
+the text the application shows as a hint (`Bracket does not take
+components (its policy): New Component made in Assembly instead`, or
+`…: Extrude3&#x27;s new component made in …`). It is one undo step, and the
+active component follows the usual rule (the new component when
+`create_component` activates it). When no owner above takes components,
+the command is refused as before, with that reason. Commands run without
+policy checks (importers) place it where asked. Under the general
+defaults every owner takes components, so this happens only below an
+owner set to `part` or with `components` turned off (mitcad#421).
+
+## New content under hidden parents is shown
+
+A component that only hidden occurrences place cannot be seen, whatever
+its own light bulb and its occurrence&#x27;s say. A command that adds content
+to such a component, `add_feature` (a new body), `create_component`,
+`insert_component` (Insert Component, Insert from Library),
+`import_file` and `paste_new`, shows those occurrences again as part of
+its own undo step, so that what it added can be seen (GitHub
+mitcad/Mitcad#430: a part inserted from the web into a component under
+a hidden parent stayed invisible with no word why).
+</pre></details></body></html>

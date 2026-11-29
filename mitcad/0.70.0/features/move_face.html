@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad move_face</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="move_face.json">Native JSON</a></nav><h1>move_face</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Move face</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;move_face&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F2:side(c1)&quot;],
+ &quot;transform&quot;: {&quot;type&quot;: &quot;translate_xyz&quot;, &quot;x&quot;: -1.856, &quot;y&quot;: 0, &quot;z&quot;: -0.361}}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Move face
+
+```json
+{&quot;type&quot;: &quot;move_face&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F2:side(c1)&quot;],
+ &quot;transform&quot;: {&quot;type&quot;: &quot;translate_xyz&quot;, &quot;x&quot;: -1.856, &quot;y&quot;: 0, &quot;z&quot;: -0.361}}
+```
+
+Moves faces of one body by a rigid motion (mitcad#343; the `.f3d`
+import&#x27;s moved faces). `transform` is a move&#x27;s
+([move, align, scale](#move-align-scale): `free`, `translate_xyz`,
+`translate_along`, `rotate`, `point_to_point`, `point_to_position`); it
+must be a rotation and a translation and must move something. Each face
+keeps its surface, moved; the neighbouring faces stay on their surfaces
+and extend or shorten up to the moved ones: an edge between a moved face
+and one that stays becomes their surfaces&#x27; intersection next to where it
+was, and the vertices follow. A rod&#x27;s side moved square to its axis, its
+ends planes square to it, moves the whole rod. Every face keeps its
+names, and the body keeps its faces, edges and vertices: a motion that
+would make a face vanish or split, or leave an edge&#x27;s faces apart near
+it, fails (&quot;the neighbouring faces cannot follow the moved faces&quot;).
+Its preview reports what a `rotate`, `point_to_point` or
+`point_to_position` motion was worked out from as `motion`, as a move&#x27;s
+does ([preview](#preview), mitcad#854): a circular edge&#x27;s axis in its
+canonical direction, which the app&#x27;s Rotate ring turns about.
+
+Code: `core/model/src/features/move_face.rs`,
+`geometry/src/move_faces.cpp` (`move_faces_rigidly`: OCCT&#x27;s
+`BRepTools_Modifier` with the moved surfaces, the new edges and the
+vertices where they meet). Tests: `move_face_moves_faces_by_a_rigid_motion`
+(`core/model/src/features/f2_tests.rs`, mock kernel), `geometry`
+(`geometry/tests/test_move_faces.cpp`, OCCT).
+</pre></details></body></html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad remove_property</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="remove_property.json">Native JSON</a></nav><h1>remove_property</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Properties</p><h2>Native command JSON Schema</h2><p><a href="../schemas/remove_property.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Removes a stored property; an occurrence&#x27;s component value shows again. Its reference: model_reference {\&quot;command\&quot;: \&quot;remove_property\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;remove_property&quot;,
+      &quot;key&quot;: &quot;Mark&quot;,
+      &quot;owner&quot;: &quot;C0&quot;,
+      &quot;set&quot;: &quot;Identity&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;remove_property&quot;
+    },
+    &quot;key&quot;: {
+      &quot;description&quot;: &quot;The key&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;owner&quot;: {
+      &quot;description&quot;: &quot;The owner by id or name: a component (C2, C0 the root), an occurrence (O3, Wall:2, O1/O4) or a body (F7.b0)&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;set&quot;: {
+      &quot;description&quot;: &quot;The property set&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;owner&quot;,
+    &quot;set&quot;,
+    &quot;key&quot;
+  ],
+  &quot;title&quot;: &quot;remove_property&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Properties
+
+| Command | Fields | Result |
+|---|---|---|
+| `remove_property` | `owner`, `set`, `key` | `{}`; an occurrence&#x27;s component value shows again. Refused when there is none |
+
+## A body&#x27;s own print values from the Make tab
+
+- **Remove** is `remove_property` with the same `owner`, `set` and `key`:
+  one undo step, `Remove perimeters`; the body prints with the value it
+  inherits again (an occurrence&#x27;s, a component&#x27;s or the profile&#x27;s).
+</pre></details></body></html>

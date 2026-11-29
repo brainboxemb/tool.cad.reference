@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad recompute</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="recompute.json">Native JSON</a></nav><h1>recompute</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Commands &gt; Timeline and parameters</p><h2>Native command JSON Schema</h2><p><a href="../schemas/recompute.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Recomputes the design. Result: notices (when an older design&#x27;s drawings were pinned to what they show); with all, changed (whether it made the undo step Recompute All). Its reference: model_reference {\&quot;command\&quot;: \&quot;recompute\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;recompute&quot;
+    },
+    {
+      &quot;all&quot;: true,
+      &quot;cmd&quot;: &quot;recompute&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;all&quot;: {
+      &quot;description&quot;: &quot;Every feature evaluated again from the start, without cached or stored results&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;recompute&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;
+  ],
+  &quot;title&quot;: &quot;recompute&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Commands &gt; Timeline and parameters
+
+| Command | Fields | Result |
+|---|---|---|
+| `recompute` | `all` (default false): every feature evaluated again from the start, without cached or stored results ([Recompute All](#recompute-all-mitcad1982)) | `notices`: one information for each drawing of a design file written before mitcad#1293 whose views were pinned to the bodies shown (*Drawings in the design*), when there are any; with `all`, `changed` |
+
+## Drawings in the design
+
+**A drawing keeps what was put into it** (mitcad#1293, GitHub #144).
+Visibility in the 3D view decides nothing a view draws: a view placed
+with the whole component (`design`, the default) records the bodies
+shown at that moment, each with its occurrence (none for the
+component&#x27;s own bodies), so that hiding or showing in the 3D view later
+does not change it and a component added later does not appear in it;
+more comes in only by editing the view (`edit_drawing_view` with
+`subject`: the application&#x27;s Shows list). `edit_drawing_view` with
+`&quot;subject&quot;: {&quot;type&quot;: &quot;design&quot;}` records what the 3D view shows then
+(the application&#x27;s Update from Model; undo step `Update view 1 of
+Drawing1` when nothing else changes); with nothing of the component
+shown it is refused (`nothing of the design is shown in the 3D view: …`)
+and the view keeps its subject. Its projected, section and detail views
+follow, as they show their parent&#x27;s subject. A recorded body or
+occurrence that is deleted from the design leaves the view drawing the
+rest with a warning naming it (`warnings` of the view, `the occurrence
+O3 is gone`, `the body F9.b0 is gone`, and the sheet&#x27;s `view 1: …`);
+only a view with nothing of its subject left is not drawn (`error`).
+A design file written before mitcad#1293 has no `subject` on such views
+(the whole component, as the 3D view showed it): the first recompute
+after it is read pins each of them to the bodies shown then, no undo
+step and no change to save (a save writes the list), and the `recompute`
+command&#x27;s answer has one `info` notice per drawing pinned (`Drawing1 now
+keeps what its views showed when the design was opened (2 bodies):
+hiding, showing or adding components no longer changes them`;
+`Document::take_drawing_notes`). The title block&#x27;s material and mass are
+those of the bodies the drawing&#x27;s views show (its component&#x27;s shown
+bodies while it has no view). File › Export Drawing&#x27;s layout records
+its bodies where the 3D view shows them (wherever the design places
+them when nowhere).
+</pre></details></body></html>

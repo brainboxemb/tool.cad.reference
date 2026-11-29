@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sheet_seam</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sheet_seam.json">Native JSON</a></nav><h1>sheet_seam</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Sheet-metal command UI and Flat Pattern DXF &gt; Picks as semantic references</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Picks as semantic references
+
+```json
+{&quot;query&quot;:&quot;sheet_reference&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;face&quot;:&quot;F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))&quot;}
+{&quot;query&quot;:&quot;sheet_reference&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;edge&quot;:&quot;E{F3:sheet_front(0)|F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))}&quot;,&quot;at&quot;:[5,10,0]}
+{&quot;query&quot;:&quot;sheet_seam&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;stationary&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},&quot;moving&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:1}}
+```
+
+`sheet_reference` names what a face or edge of a sheet body picked in the view
+stands for. Sheet faces are named by their domains: `sheet_front(&lt;slot&gt;)` and
+`sheet_back` for a panel, `sheet_bend_front`/`sheet_bend_back` for a bend, and
+`sheet_side&lt;slot&gt;(&lt;curve&gt;)` (`sheet_bend_side` on a bend) for the wall along a
+boundary curve, whose key is `&lt;S&gt;:sheet_curve(&lt;segment&gt;)` for a sketch curve or
+`&lt;G&gt;:sheet_curve(&lt;slot&gt;)` for a generated one. The answer has `body` and
+`domain` (`{kind, id}`); a wall, or the edge between a wall and its own
+panel&#x27;s surface, adds `boundary` (the Flange/Bend form `{panel, curve,
+piece?}`), `pieces` (how many pieces of the curve the panel has) and
+`straight`; the edge between two walls of one panel adds `corner` (the
+Corner Round/Chamfer form, incoming and outgoing in the contour&#x27;s direction,
+with pieces when the curves have several) and `straight`. When a curve has
+several pieces, `at` (a point of the pick in the body&#x27;s coordinates) chooses
+the nearest; without it `piece` is left out and the feature reports the
+ambiguity. The kernel joins the coplanar caps of panels that meet at a seam
+into one face named after one of them: on a panel&#x27;s surface, an `at` outside
+the named panel&#x27;s material that lies on another panel&#x27;s surface picks that
+panel. A face of another kind, a domain the sheet does not have or a body
+that is no sheet at the marker fail. `sheet_seam` gives the two boundaries of
+the registered seam two panels share (a coplanar seam a Bend can fold),
+stationary first; none or several fail.
+
+
+### Sheet-metal command UI and Flat Pattern DXF &gt; DXF export
+
+All four (five) layers are declared even when empty. Coordinates are the
+pattern&#x27;s frame (the fixed panel&#x27;s material axes on the viewed side; `back`
+mirrors `x`), so the drawing stays put when the body is edited, and are
+written in `units` (the design&#x27;s length unit when left out, mitcad#1408;
+`mm`, `cm`, `m`, `in`, `ft` and the other units `set_units` reads; `unit` is
+its older name) with `$INSUNITS` and `$MEASUREMENT` set
+([DXF units](#the-length-unit-of-dxf-exports-mitcad1408)).
+`version` is `r2000` (default) or `r12`. The answer has `path`, `body`, `unit`
+and `units` (both the unit written), `stationary`, `reference_side`, `entities`, `layers` (`name`, `entities`),
+`bends` (`up`, `down`) and `bounds` (in the unit). `mitcad-cli export-flat`
+runs it; MCP&#x27;s `model_export` takes `format: &quot;dxf&quot;` with `flat_pattern` (the
+body) instead of `sketch`. The `sheet_reference`, `sheet_seam` and
+`sheet_bodies` queries are MCP read-only queries, and the sheet feature types
+and `set_flat_pattern`/`remove_flat_pattern` are MCP model commands.
+</pre></details></body></html>

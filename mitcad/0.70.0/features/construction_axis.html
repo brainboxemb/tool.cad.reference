@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad construction_axis</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="construction_axis.json">Native JSON</a></nav><h1>construction_axis</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Feature definitions &gt; construction_plane, construction_axis, construction_point</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### construction_plane, construction_axis, construction_point
+
+```json
+{&quot;type&quot;: &quot;construction_plane&quot;, &quot;definition&quot;: {&quot;type&quot;: &quot;offset&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;distance&quot;: 10}}
+```
+
+Named `Plane1`, `Axis1`, `Point1`; they make no bodies. Their result is a
+datum, which follows parameter edits and is cached like a body.
+
+A construction plane may take the faces, edges and vertices its
+definition names from bodies of other components (mitcad#196): `&quot;links&quot;:
+{&quot;F2.b0&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;&quot;}}` (an `OccurrenceLink` per body,
+as an extrusion&#x27;s `object_links`, [Geometry of other
+components](#geometry-of-other-components)) reads the body in its
+component and moves it into the plane&#x27;s coordinates by the occurrences&#x27;
+placements at the plane&#x27;s point of the timeline, so that a midplane
+between faces of two components lies where the design places them and
+follows when they move. Without a link another component&#x27;s body is
+out of reach and the plane fails.
+
+Construction axes and points take the same `links` (mitcad#1029): an
+axis through an edge of another component, a point at its vertex, an
+axis or point on its face are read in that component and moved into the
+axis&#x27;s or point&#x27;s coordinates by the placements, so that they lie where
+the design shows the geometry and follow when its occurrence moves. The
+application&#x27;s Construct commands send a link for each face, edge or
+vertex picked in an occurrence of another component than the one the
+datum is made in (the active one, or an edited datum&#x27;s own), with
+`target` the occurrence the view shows that component at, so the other
+component does not have to be activated.
+
+A construction plane, axis or point of another component is made in
+that component&#x27;s coordinates, so without a link a construction feature
+that names one in its definition (`&quot;plane&quot;: &quot;F5&quot;`) is refused, as any
+feature using another component&#x27;s sketch or construction geometry (F6:
+&quot;Plane1 is in Motor; a feature of Frame cannot use it&quot;). `&quot;datum_links&quot;:
+{&quot;F5&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}` (an `OccurrenceLink` per datum
+feature, mitcad#1035) lets it through and moves the datum into the
+plane&#x27;s, axis&#x27;s or point&#x27;s coordinates by the placements, as `links`
+moves a body, so that an offset plane from another component&#x27;s plane or
+an axis through its axis lies where the design shows it and follows when
+its occurrence moves. A link whose source occurrence shows another
+component than the datum&#x27;s is refused (&quot;Plane1 is in Motor, not in
+Frame, where the link O2 leads&quot;; at recompute, after later edits, the
+feature fails). The application&#x27;s Construct commands send a link for
+each construction datum of another component than the one the new datum
+is made in. The links follow reparenting, copies and moves as `links` do
+and count as references for the design policy.
+
+A sketch of another component named in the definition (a sketch line,
+point or path, `{&quot;sketch&quot;: &quot;F3&quot;, &quot;curve&quot;: &quot;c1&quot;}`) is likewise made in
+its own component&#x27;s coordinates and refused without a link (F6).
+`datum_links` takes a link keyed by the sketch too (`&quot;datum_links&quot;:
+{&quot;F3&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}`, mitcad#1039): it lets the
+sketch through, and the sketch&#x27;s frame is moved by the placements, its
+curves and points with it, so an axis along another component&#x27;s sketch
+line, a point at its sketch point or a plane along its sketch curve lies
+where the design shows that sketch. A link whose source shows another
+component than the sketch&#x27;s is refused as for a datum. The Construct
+commands send a link for each sketch of another component.
+
+| Feature | `definition.type` | Fields | Result |
+|---|---|---|---|
+| plane | `offset` | `plane`, `distance` | the plane moved along its normal |
+| plane | `angle` | `line`, `angle`, `plane` | through the line, the plane turned about the line (right-handed) |
+| plane | `tangent` | `face` (cylinder or cone), `angle`, `plane`, `offset` (optional) | touching the face where the plane&#x27;s normal, turned about the axis, leaves it; `offset` (mm, slot `definition.offset`; missing is 0) moves it along its normal: positive away from the face, negative into it (mitcad#1779) |
+| plane | `midplane` | `plane1`, `plane2` | halfway (parallel: the first&#x27;s normal) or the bisector with normal n1 - n2 |
+| plane | `two_edges` | `line1`, `line2` | lines in one plane; normal d1 × d2 |
+| plane | `three_points` | `point1`, `point2`, `point3` | normal (p2 - p1) × (p3 - p1), x along p2 - p1 |
+| plane | `edge_and_point` | `line`, `point` | normal d × (p - o) |
+| plane | `tangent_at_point` | `face`, `point`, `offset` (optional) | tangent where the face is nearest to the point; `offset` as for `tangent`, along the face&#x27;s outward normal |
+| plane | `along_path` | `path`, `distance`, `physical` | normal to the path at a fraction (slot `definition.fraction`, unitless) or with `physical` at a length in mm (slot `definition.distance`); a path is edges, a sketch curve, a fixed line or `{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c2&quot;]}`, two or more lines and arcs of a sketch joined end to end, running from the free end of the first listed curve (the first curve&#x27;s own direction round a closed chain); a corner takes the tangent of the curve before it |
+| plane | `normal_at_point` | `path`, `point` | normal to the path where it is nearest to the point |
+| plane | `fixed` | `origin`, `x_axis`, `y_axis` (numbers) | a non-parametric plane (`setByPlane` in .f3d designs, the importer&#x27;s fallback) |
+| plane | `offset_through_point` | `plane`, `point` | parallel to the plane through the point (the plane&#x27;s frame moved along its normal) |
+| plane | `flange_wall` | `origin`, `x_axis`, `y_axis` (numbers) | the wall of the sheet-metal flange whose profile sketch lies on it, worked out again at every recompute (mitcad#1776, &quot;A flange&#x27;s profile sketch&quot;); the numbers until a flange names such a sketch |
+| plane | `perpendicular_at_point` | `face`, `point`, `angle` (optional), `reference` (optional) | square to the face where it is nearest to the point (mitcad#2111): through that face point, containing the face&#x27;s outward normal there (its `y_axis`), its `x_axis` along the reference direction projected onto the face&#x27;s tangent plane at the point and turned about the normal by `angle` (radians, right-handed; slot `definition.angle`, missing is 0); the normal is x × y. `reference` is an axis, a straight or circular edge, a sketch line or a face of revolution (its line&#x27;s direction) or a plane or planar face (its normal); without one, the first of the origin axes X, Y, Z that is not along the normal. A reference along the normal is refused. Planar, cylindrical, conical, spherical, toroidal and free-form faces |
+| axis | `circular_face` | `face` (cylinder, cone, torus) | its axis (along its largest component) |
+| axis | `perpendicular_at_point` | `face`, `point` | the face normal at the face point nearest to the point |
+| axis | `normal_to_face_at_point` | `face` (a face, or a plane: an origin plane, a construction plane or a fixed plane, which stands for a planar face), `point` | through the point, along that normal |
+| axis | `two_planes` | `plane1`, `plane2` | their intersection, along n1 × n2 |
+| axis | `two_points` | `point1`, `point2` | from the first to the second |
+| axis | `edge` | `edge` (a line) | along the edge |
+| axis | `fixed` | `origin`, `direction` | a non-parametric axis |
+| point | `point` | `point` | a vertex or another point |
+| point | `two_edges` | `line1`, `line2` | where the lines (extended) meet |
+| point | `three_planes` | `plane1`, `plane2`, `plane3` | their common point |
+| point | `center` | `entity` (circle edge, sphere or torus face) | its centre |
+| point | `edge_and_plane` | `line`, `plane` | where the line meets the plane |
+| point | `along_path` | `path`, `distance`, `physical` | as the plane along a path |
+| point | `fixed` | `point` | a non-parametric point |
+
+An edge is a line where it runs straight, whatever curve the kernel
+stores it as (mitcad#1537): a B-spline or Bezier edge whose poles lie
+within 1e-6 mm of the segment between its ends is a line to `line`,
+`line1`, `line2` and `edge` (the kernel&#x27;s `edge_geometry`), as a planar
+spline face is a plane to `plane`. The straight edges and planar walls of
+a sheet body with a bend (a Fold, a Convert to Sheet Metal with bends) are
+such splines, so datums on them work as on a solid&#x27;s and follow the sheet
+when it changes (`tools/cli/tests/sheet_datums.json`: each datum on a
+converted plate, a converted channel and a folded sheet, within 1e-6 mm,
+after the plate&#x27;s length and the fold&#x27;s angle change too).
+
+Every reference that takes a plane reads a flat face alike, whatever
+surface the kernel stores (mitcad#1554): a face within 1e-6 mm of a plane
+is that plane (its normal out of the material) as Mirror&#x27;s `plane`, a
+construction feature&#x27;s plane, a sketch plane (with the face&#x27;s edges as the
+sketch&#x27;s references), Split Body&#x27;s and Split Face&#x27;s `tool` (extended along
+its plane), Draft&#x27;s fixed plane, Align&#x27;s `plane`, an
+extrusion&#x27;s `start` or `to_object` face, a hole&#x27;s end face and the faces
+whose middle `Kernel::face_plane` gives (holes and joints on a face)
+(`face_geometry`, and `detail::reference_plane` in
+`geometry/src/face_select.cpp`). A face that
+is not flat (a bend&#x27;s surfaces, the side of a bend whose boundary is not
+square to the bend line) stays refused: `face … is not planar (bspline)`.
+`tools/cli/tests/sheet_face_planes.json` mirrors a block about the flat
+faces of a converted plate, a converted channel and a folded sheet (its
+B-spline walls among them), splits, aligns, sketches and extrudes on a wall,
+and checks that the images follow the sheets when the channel&#x27;s height and
+the fold&#x27;s angle change, within 1e-6 mm.
+
+A face is round where it is round, whatever surface the kernel stores it
+as (mitcad#1855): a face whose stored surface (an extrusion of a circle, a
+revolution, a B-spline or Bezier surface) lies within 1e-6 mm of a
+cylinder, cone, sphere or torus all over the face is that one to every
+reference that reads a face&#x27;s surface through `Kernel::face_geometry`
+(Axis Through Cylinder/Cone/Torus&#x27; `face`, a point&#x27;s `center` on a sphere
+or torus, joint and mount frames, section picks, helix and coordinate
+system references) and to `Kernel::face_cylinder` (Bearing, thread fits,
+hole callouts); an edge within 1e-6 mm of a circle is that circle to
+`Kernel::edge_geometry` (a point&#x27;s `center`, joint frames on a circular
+edge). The walls of holes in a sheet body with a bend are such B-spline
+cylinders and their rims B-spline circles once a sheet feature (a Hole, a
+Flange) has rebuilt the body, also where the hole was cut by Sketch +
+Extrude Cut. The recognition is OCCT&#x27;s (`GeomConvert_SurfToAnaSurf`,
+`GeomConvert_CurveToAnaCurve`), checked again over the face or edge
+(`geometry::analytic_surface` and `geometry::is_circular` in
+`geometry/src/datum.cpp`). The `faces` and `edges` queries read such
+items the same way since mitcad#1863 ([Faces and edges with
+geometry](#faces-and-edges-with-geometry)); `Kernel::face_geometries` and
+`Kernel::edge_geometries`, which the imports and sheet features read large
+bodies with in one pass, still give them their stored type.
+`tools/cli/tests/round_faces_recognised.json` takes the walls of a cut
+and a Hole in a plate and in a sheet&#x27;s flange as axes, the flange wall&#x27;s
+rim as a centre point, and a cut wall in each as a Cylindrical joint&#x27;s
+origin.
+
+Fractions and lengths beyond a path&#x27;s ends continue straight along the
+end tangent. A plane&#x27;s frame (`x_axis`, `y_axis`) is what a sketch on it
+uses: offsets and angles move the reference frame; other planes take the
+model X axis projected onto them (Y when X is along the normal). Inputs
+that do not fit (parallel lines, collinear points, lines that pass each
+other) fail the feature with a message. The `preview` of a construction
+feature adds its `datum`.
+</pre></details></body></html>

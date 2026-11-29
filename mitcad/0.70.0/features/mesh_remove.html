@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad mesh_remove</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="mesh_remove.json">Native JSON</a></nav><h1>mesh_remove</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Mesh tools for reverse engineering &gt; Remove Region</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;mesh_remove&quot;, &quot;body&quot;: &quot;F2.b0&quot;,
+ &quot;lassos&quot;: [{&quot;normal&quot;: [0, 0, 1], &quot;points&quot;: [[0, 0, 20], [30, 0, 20], [30, 30, 20]]}],
+ &quot;brush&quot;: [[5, 5, 12]], &quot;radius&quot;: &quot;2 mm&quot;, &quot;triangles&quot;: [17, 18], &quot;through&quot;: false, &quot;fill&quot;: true}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Remove Region
+
+```json
+{&quot;type&quot;: &quot;mesh_remove&quot;, &quot;body&quot;: &quot;F2.b0&quot;,
+ &quot;lassos&quot;: [{&quot;normal&quot;: [0, 0, 1], &quot;points&quot;: [[0, 0, 20], [30, 0, 20], [30, 30, 20]]}],
+ &quot;brush&quot;: [[5, 5, 12]], &quot;radius&quot;: &quot;2 mm&quot;, &quot;triangles&quot;: [17, 18], &quot;through&quot;: false, &quot;fill&quot;: true}
+```
+
+The triangles picked are removed; at least one of these picks them:
+
+- `lassos`: polygons of at least 3 points drawn on a plane square to the
+  view (in the component&#x27;s coordinates), `normal` towards the viewer: the
+  triangles whose centre, seen along the normal, lies inside (even-odd
+  rule), of those facing the viewer (their normals within 85 degrees of
+  `normal`), or all of them with `through`.
+- `brush` with `radius` (mm): the triangles whose centre lies within the
+  radius of a point.
+- `triangles`: numbers in the mesh after its corners are joined (the
+  stored order, triangles without three corners left out).
+
+With `fill` the holes the removed triangles leave are filled (any size; a
+hole the mesh had before stays). Refused: nothing picked (`the region
+picks no triangle of the mesh`), everything picked (`… nothing would be
+left`), a brush without radius, a lasso of fewer than 3 points.
+Information: `Removed 48 triangles; filled 1 hole`. Default name
+`RemoveRegion&lt;n&gt;`.
+</pre></details></body></html>

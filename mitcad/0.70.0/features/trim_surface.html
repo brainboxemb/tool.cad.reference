@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad trim_surface</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="trim_surface.json">Native JSON</a></nav><h1>trim_surface</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Surface modelling &gt; trim_surface</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;trim_surface&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;tool&quot;: &quot;F4&quot;, &quot;offset&quot;: 2, &quot;extend&quot;: true,
+ &quot;keep&quot;: [[50, -1, 4]]}
+{&quot;type&quot;: &quot;trim_surface&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;tool&quot;: {&quot;sketch&quot;: &quot;F5&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c4&quot;]},
+ &quot;direction&quot;: [0, 0, 1], &quot;keep&quot;: [[10, 5, 0]]}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### trim_surface
+
+```json
+{&quot;type&quot;: &quot;trim_surface&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;tool&quot;: &quot;F4&quot;, &quot;offset&quot;: 2, &quot;extend&quot;: true,
+ &quot;keep&quot;: [[50, -1, 4]]}
+{&quot;type&quot;: &quot;trim_surface&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;tool&quot;: {&quot;sketch&quot;: &quot;F5&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c4&quot;]},
+ &quot;direction&quot;: [0, 0, 1], &quot;keep&quot;: [[10, 5, 0]]}
+```
+
+A surface body cut by `tool` and only the pieces kept that the `keep`
+points (mm, the component&#x27;s coordinates; at least one) pick, the piece
+nearest each. The tool is `split_face`&#x27;s
+([Face features](#face-features-shell-draft-offset_face-delete_face-replace_face-split_body-split_face)):
+a plane (moved `offset` along its normal), a face of any body (continued along its
+surface with `extend`, the default), a body, or sketch curves, open or
+closed, swept both ways along `direction` (the sketch&#x27;s normal when left
+out). Pieces are the faces cut apart and joined again where their edges
+meet away from the tool. The body keeps its id and its faces their names
+(`#k` for the pieces of one face). Refused: a solid (`Split Body divides
+solids`), the body as its own tool, no keep point; the kernel fails a
+tool that does not cut the surface apart.
+</pre></details></body></html>

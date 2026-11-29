@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad document_save</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="document_save.json">Native JSON</a></nav><h1>document_save</h1><p>tools · Mitcad 0.70.0 · headless MCP</p><p>Save a document as a MitCad project inside the workspace. An existing file requires overwrite:true.</p><h2>MCP input schema</h2><pre>{
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;document&quot;: {
+      &quot;description&quot;: &quot;Explicit document handle returned by document_create or document_open&quot;,
+      &quot;maxLength&quot;: 256,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;overwrite&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Explicitly allow replacement of an existing file&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;Path within the configured workspace&quot;,
+      &quot;maxLength&quot;: 4096,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;document&quot;,
+    &quot;path&quot;
+  ],
+  &quot;type&quot;: &quot;object&quot;
+}</pre></body></html>

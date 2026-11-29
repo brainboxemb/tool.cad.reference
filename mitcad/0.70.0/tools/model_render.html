@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad model_render</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="model_render.json">Native JSON</a></nav><h1>model_render</h1><p>tools · Mitcad 0.70.0 · headless MCP</p><p>A picture of the document&#x27;s bodies, shaded and edged as the 3D view shows them, as an MCP image (PNG) after the text: drawn without a GPU or a display, the same arguments giving the same bytes.
+View: view: home (default), iso, front, back, left, right, top, bottom, a named view, {azimuth, elevation} in degrees, or a camera {eye, target, up}; the result&#x27;s camera passed back as view gives the same picture, to turn or zoom from. fit frames all bodies drawn, some by id (F2.b0, C1, O1/O4, a body&#x27;s name) or a box {min, max}; bodies and hidden choose what is drawn. max_bytes counts the PNG (default 5 MiB): a larger picture is drawn smaller, downscaled_for_bytes says so.
+Inspection: colors {id: &quot;#rrggbb&quot;} recolors bodies; highlight draws ids, faces (F2:side(...), Body1/F2:end(...)) and edges (E{...}) in the selection blue; section {origin, normal} cuts away the normal&#x27;s side, solids capped; explode spreads components apart by a factor; views (up to 8) answers an image per view, each with its camera in structuredContent.views, sharing max_bytes. Unknown references are warnings.
+Lines: format svg answers line art instead (edges and silhouettes as paths, orthographic, hidden lines removed; hidden_edges: dashed); colors, highlight and explode apply.
+Files: path also writes it at full size to a new .png (.svg) file in the workspace. Read-only: allowed with --read-only (without path).
+Overlay: overlay draws what Print Analysis&#x27; functions find over the bodies, with a summary per body in the result&#x27;s overlay: overhang (angle, up), thickness (walls under minimum), draft (angle, pull) or failed (the bodies failed features read); a name or {type, ...}; fast quality only.
+Quality: quality raytrace ray traces the picture with the Cycles render worker as mitcad-cli render does (the design&#x27;s render settings; samples, time_limit_s, denoise), with the fast mode&#x27;s camera; slower, refused with error_code render_worker_missing or render_worker_failed (suggesting quality fast) when the worker is not installed or fails.</p><h2>MCP input schema</h2><pre>{
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;background&quot;: {
+      &quot;default&quot;: &quot;theme&quot;,
+      &quot;description&quot;: &quot;theme (the view&#x27;s light gradient), transparent (a PNG with alpha), white, black or #rrggbb&quot;,
+      &quot;maxLength&quot;: 16,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;bodies&quot;: {
+      &quot;description&quot;: &quot;\&quot;visible\&quot; (default: what the design shows), \&quot;all\&quot; (hidden bodies too), or a list of ids as for fit: only these&quot;,
+      &quot;items&quot;: {
+        &quot;maxLength&quot;: 1024,
+        &quot;minLength&quot;: 1,
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;maxItems&quot;: 10000,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;array&quot;
+      ]
+    },
+    &quot;colors&quot;: {
+      &quot;description&quot;: &quot;Per-body colors: {\&quot;F2.b0\&quot;: \&quot;#a52a2a\&quot;, \&quot;C1\&quot;: \&quot;#3060c0\&quot;}, ids as for bodies; a body several name takes the most specific&#x27;s. An id naming no body drawn is a warning&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;denoise&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;raytrace: denoise the picture&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;document&quot;: {
+      &quot;description&quot;: &quot;Explicit document handle returned by document_create or document_open&quot;,
+      &quot;maxLength&quot;: 256,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;edges&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;Face boundaries and silhouettes&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;explode&quot;: {
+      &quot;default&quot;: 0,
+      &quot;description&quot;: &quot;Moves top-level components (in a design of one, its bodies) apart from the drawn bodies&#x27; centre: each by this factor times its centre&#x27;s distance from it; 0 draws them where they are&quot;,
+      &quot;maximum&quot;: 10,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;fit&quot;: {
+      &quot;description&quot;: &quot;\&quot;all\&quot;: the bodies drawn (the default for a view name or angles; a camera stays as given unless fit is given); a list of body, feature, component or occurrence ids or body names; or a box {\&quot;min\&quot;: [x,y,z], \&quot;max\&quot;: [x,y,z]} in mm&quot;,
+      &quot;items&quot;: {
+        &quot;maxLength&quot;: 1024,
+        &quot;minLength&quot;: 1,
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;maxItems&quot;: 10000,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;array&quot;,
+        &quot;object&quot;
+      ]
+    },
+    &quot;format&quot;: {
+      &quot;default&quot;: &quot;png&quot;,
+      &quot;description&quot;: &quot;png: the shaded picture as an image block; svg: line art, the SVG text in structuredContent.svg (each view&#x27;s in its entry of views) and paths counting its visible, hidden and highlight paths: black lines in &lt;g id=\&quot;visible\&quot;&gt;, dashed ones in &lt;g id=\&quot;hidden\&quot;&gt;, the selection blue&#x27;s in &lt;g id=\&quot;highlight\&quot;&gt;, in the picture&#x27;s pixels (size). Always orthographic (projection perspective is refused); section, overlay, print_colors and edges false are the PNG&#x27;s. max_bytes counts the SVG&#x27;s text (default and at most 3 MiB); a larger SVG is refused unless path writes it&quot;,
+      &quot;enum&quot;: [
+        &quot;png&quot;,
+        &quot;svg&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;hidden&quot;: {
+      &quot;items&quot;: {
+        &quot;maxLength&quot;: 1024,
+        &quot;minLength&quot;: 1,
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;maxItems&quot;: 10000,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;hidden_edges&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;format svg: also the hidden edges, dashed&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;highlight&quot;: {
+      &quot;description&quot;: &quot;References drawn in the selection blue: body, feature, component or occurrence ids or body names (the whole body), face names (F2:side(c1[c4,c2])), edge names (E{...|...}, a line over everything), body/face text (Body1/F2:end(...)), {\&quot;body\&quot;, \&quot;face\&quot; or \&quot;edge\&quot;, \&quot;occurrence\&quot;} or an entity as ui_state lists it {\&quot;kind\&quot;, \&quot;owner\&quot;, \&quot;name\&quot;}. One naming nothing drawn is a warning&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: [
+          &quot;string&quot;,
+          &quot;object&quot;
+        ]
+      },
+      &quot;maxItems&quot;: 1000,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;max_bytes&quot;: {
+      &quot;description&quot;: &quot;The returned PNG&#x27;s largest size in bytes (not its base64): the picture is drawn smaller until it fits. Default 5 MiB. format svg: the SVG text&#x27;s, default and at most 3 MiB&quot;,
+      &quot;maximum&quot;: 5242880,
+      &quot;minimum&quot;: 4096,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;overlay&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;overhang, thickness, draft or failed, or {\&quot;type\&quot;: one of them, with its settings and color \&quot;#rrggbb\&quot;}&quot;,
+      &quot;maxLength&quot;: 16,
+      &quot;minLength&quot;: 1,
+      &quot;properties&quot;: {
+        &quot;angle&quot;: {
+          &quot;description&quot;: &quot;overhang: degrees from the vertical (default 45); draft: the least draft in degrees (default 1)&quot;,
+          &quot;maximum&quot;: 90,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;color&quot;: {
+          &quot;description&quot;: &quot;#rrggbb&quot;,
+          &quot;maxLength&quot;: 7,
+          &quot;minLength&quot;: 7,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;minimum&quot;: {
+          &quot;description&quot;: &quot;thickness: the thinnest wall in mm (default 0.8)&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;pull&quot;: {
+          &quot;description&quot;: &quot;draft: the mold&#x27;s pull direction (default +Z)&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;type&quot;: {
+          &quot;enum&quot;: [
+            &quot;overhang&quot;,
+            &quot;thickness&quot;,
+            &quot;draft&quot;,
+            &quot;failed&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;up&quot;: {
+          &quot;description&quot;: &quot;overhang: printed with this direction up (default: the body&#x27;s print bed face, else +Z)&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;
+      ],
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;object&quot;
+      ]
+    },
+    &quot;overwrite&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Explicitly allow replacement of an existing file at path&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;Also write the PNG at full size to this .png file (format svg: the SVG to an .svg file) in the workspace (refused when the server is read-only)&quot;,
+      &quot;maxLength&quot;: 4096,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;print_colors&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Each body in the colours of the filaments it prints with by height, as the filament changes of the plate it prints on say (set_filament_changes; model_reference {\&quot;section\&quot;: \&quot;Filament changes at print heights\&quot;}), in place of its appearances: its triangles cut at the layer boundaries, measured up from its lowest point away from its print bed face; the design is not changed&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;projection&quot;: {
+      &quot;description&quot;: &quot;Default: the view&#x27;s own, else perspective&quot;,
+      &quot;enum&quot;: [
+        &quot;perspective&quot;,
+        &quot;orthographic&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;quality&quot;: {
+      &quot;default&quot;: &quot;fast&quot;,
+      &quot;description&quot;: &quot;fast: shaded and edged as the 3D view shows it; raytrace: the Cycles render worker as mitcad-cli render runs it, with the same camera&quot;,
+      &quot;enum&quot;: [
+        &quot;fast&quot;,
+        &quot;raytrace&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;samples&quot;: {
+      &quot;default&quot;: 64,
+      &quot;description&quot;: &quot;raytrace: samples per pixel&quot;,
+      &quot;maximum&quot;: 4096,
+      &quot;minimum&quot;: 1,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;section&quot;: {
+      &quot;description&quot;: &quot;A clip plane {\&quot;origin\&quot;: [x,y,z], \&quot;normal\&quot;: [x,y,z]} in mm: the side the normal points to is cut away, solid bodies capped (their color, hatched), to look inside fits and cavities&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;size&quot;: {
+      &quot;default&quot;: [
+        1024,
+        768
+      ],
+      &quot;description&quot;: &quot;[width, height] in pixels&quot;,
+      &quot;items&quot;: {
+        &quot;maximum&quot;: 4096,
+        &quot;minimum&quot;: 16,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;time_limit_s&quot;: {
+      &quot;default&quot;: 30,
+      &quot;description&quot;: &quot;raytrace: the most seconds the render may take; it stops with the samples it has&quot;,
+      &quot;maximum&quot;: 600,
+      &quot;minimum&quot;: 1,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;view&quot;: {
+      &quot;description&quot;: &quot;A view name (home, iso, front, back, left, right, top, bottom, or a named view of the design), {\&quot;azimuth\&quot;: deg, \&quot;elevation\&quot;: deg} (azimuth about Z from the front, 90 from the right), or a camera {\&quot;eye\&quot;: [x,y,z], \&quot;target\&quot;: [x,y,z], \&quot;up\&quot;: [x,y,z]} in mm with optional height, fov and projection, as the result&#x27;s camera gives it. Default home&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;object&quot;
+      ]
+    },
+    &quot;views&quot;: {
+      &quot;description&quot;: &quot;Several pictures in one call: each a view (as view takes it) or {\&quot;view\&quot;, \&quot;projection\&quot;, \&quot;fit\&quot;, \&quot;size\&quot;, \&quot;section\&quot;} over this call&#x27;s arguments; structuredContent.views holds each one&#x27;s camera and size in order, and an image block follows the text for each. Each picture gets max_bytes / count bytes. Not with path&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: [
+          &quot;string&quot;,
+          &quot;object&quot;
+        ]
+      },
+      &quot;maxItems&quot;: 8,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;document&quot;
+  ],
+  &quot;type&quot;: &quot;object&quot;
+}</pre></body></html>

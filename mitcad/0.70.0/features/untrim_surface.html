@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad untrim_surface</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="untrim_surface.json">Native JSON</a></nav><h1>untrim_surface</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Surface modelling &gt; untrim_surface</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;untrim_surface&quot;, &quot;body&quot;: &quot;F8.b0&quot;, &quot;face&quot;: &quot;F8:end(r{…})&quot;, &quot;holes&quot;: true,
+ &quot;outer&quot;: false, &quot;in_place&quot;: false}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### untrim_surface
+
+```json
+{&quot;type&quot;: &quot;untrim_surface&quot;, &quot;body&quot;: &quot;F8.b0&quot;, &quot;face&quot;: &quot;F8:end(r{…})&quot;, &quot;holes&quot;: true,
+ &quot;outer&quot;: false, &quot;in_place&quot;: false}
+```
+
+A face restored towards its surface: `holes` (the default) takes its
+holes away, `outer` puts its outer boundary back at the surface&#x27;s own
+bounds (a surface without bounds, such as a plane or a cylinder, at the
+face&#x27;s span); at least one of them. The face may be of a solid or a
+surface body; the result is a new surface body of one face,
+`&lt;feature&gt;:untrim(&lt;face&gt;)`. With `in_place` the face of a surface body is
+untrimmed where it is: the body and the face keep their names (a solid is
+refused).
+</pre></details></body></html>

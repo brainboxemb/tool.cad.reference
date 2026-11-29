@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch3d.add_spline</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch3d.add_spline.json">Native JSON</a></nav><h1>sketch3d.add_spline</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>3D sketches: `spatial_sketch` and `sketch3d`</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch3d.add_spline.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;A spline through its points, or with degree by its control points. Result: made, spline_points. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch3d.add_spline\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch3d.add_spline&quot;,
+      &quot;points&quot;: [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          5,
+          2
+        ],
+        [
+          20,
+          0,
+          &quot;h&quot;
+        ]
+      ],
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;closed&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Fit points only: periodic through the first point&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch3d.add_spline&quot;
+    },
+    &quot;construction&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;A construction spline&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;degree&quot;: {
+      &quot;description&quot;: &quot;A B-spline by these control points; left out: a cubic through them&quot;,
+      &quot;minimum&quot;: 1,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;ends&quot;: {
+      &quot;description&quot;: &quot;An open fit-point spline&#x27;s end conditions [start, end]&quot;,
+      &quot;items&quot;: {
+        &quot;enum&quot;: [
+          &quot;natural&quot;,
+          &quot;free&quot;
+        ],
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;points&quot;: {
+      &quot;description&quot;: &quot;Its points in order&quot;,
+      &quot;items&quot;: {
+        &quot;description&quot;: &quot;A point: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y, z] in the sketch&#x27;s frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+        &quot;oneOf&quot;: [
+          {
+            &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          {
+            &quot;items&quot;: {
+              &quot;type&quot;: [
+                &quot;number&quot;,
+                &quot;string&quot;
+              ]
+            },
+            &quot;maxItems&quot;: 3,
+            &quot;minItems&quot;: 3,
+            &quot;type&quot;: &quot;array&quot;
+          }
+        ]
+      },
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The 3D sketch (its uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;points&quot;
+  ],
+  &quot;title&quot;: &quot;sketch3d.add_spline&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>3D sketches: `spatial_sketch` and `sketch3d`
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.add_spline` | `points` (point inputs), `degree` (left out: a cubic through the points, chord-length parameters; given: a B-spline by these control points, clamped uniform knots, weights 1), `closed` (fit points only: periodic through the first point), `ends` ([start, end] of an open fit-point spline: `natural`, the default, or `free`), `construction` | `made` the spline, `spline_points` its points in order; a fit-point spline&#x27;s hidden control points are the solver&#x27;s, not addressable |
+
+## Point coordinates as expressions in 3D sketches
+
+A 3D sketch&#x27;s drawing commands take coordinates written as expressions as
+the planar ones do ([Point coordinates as
+expressions](#point-coordinates-as-expressions-mitcad1897)): a new point&#x27;s
+`[x, y, z]` coordinate is a number (millimetres in the sketch&#x27;s frame) or a
+text, an expression of the document&#x27;s parameters read as a dimension&#x27;s
+value is (`[&quot;w&quot;, 0, &quot;h / 2&quot;]`). The fields: `sketch3d.add_point`&#x27;s `at`,
+and the point inputs of `sketch3d.add_line`, `sketch3d.add_arc` (`start`,
+`end`, a centre arc&#x27;s `center`), `sketch3d.add_circle`,
+`sketch3d.add_spline`, `sketch3d.add_ellipse`, `sketch3d.add_rectangle`
+and `sketch3d.add_polygon`.
+</pre></details></body></html>

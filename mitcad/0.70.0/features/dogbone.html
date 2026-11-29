@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad dogbone</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="dogbone.json">Native JSON</a></nav><h1>dogbone</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Dogbone</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;dogbone&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;edges&quot;: [&quot;E{F2:side0|F2:side1}&quot;],
+ &quot;faces&quot;: [&quot;F2:bottom&quot;], &quot;diameter&quot;: &quot;6.35 mm&quot;, &quot;extra&quot;: &quot;0.1 mm&quot;,
+ &quot;dogbone_type&quot;: &quot;along_side&quot;, &quot;axis&quot;: [0, 0, 1]}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Dogbone
+
+```json
+{&quot;type&quot;: &quot;dogbone&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;edges&quot;: [&quot;E{F2:side0|F2:side1}&quot;],
+ &quot;faces&quot;: [&quot;F2:bottom&quot;], &quot;diameter&quot;: &quot;6.35 mm&quot;, &quot;extra&quot;: &quot;0.1 mm&quot;,
+ &quot;dogbone_type&quot;: &quot;along_side&quot;, &quot;axis&quot;: [0, 0, 1]}
+```
+
+Relief cuts at a body&#x27;s inside corners, so that a router bit of the
+tool&#x27;s diameter clears the sharp corner a square part fits into
+(mitcad#1011). For each inside (concave) corner edge it takes, a cylinder
+of the tool&#x27;s diameter runs along the whole edge, parallel to it, placed
+so that its circle passes `extra` beyond the sharp corner, and is cut from
+the body; the body keeps its id, and its faces keep their names.
+
+- `edges`: inside corner edges, taken whatever their direction. Each must
+  be straight and an inside corner: an edge that is not fails the feature
+  with the reason (`edge E{F1:side0|F1:side1} is not an inside (concave)
+  corner`, `edge E{F4:side0|F4:top} is not straight`).
+- `faces`: of each face, its edges that are straight inside corners
+  parallel to the tool axis (a pocket&#x27;s wall: its two corners); of a
+  planar face across the axis (a pocket&#x27;s floor, a top face), every such
+  edge of the body that ends on the face.
+- Neither `edges` nor `faces`: every straight inside corner edge of the
+  body parallel to the tool axis. Picks that give no corner fail (`the
+  body has no inside corner along the tool axis`).
+- `diameter` (&gt; 0, default 6.35 mm) and `extra` (&gt;= 0, default 0.1 mm):
+  value slots `diameter` and `extra`; without them the defaults.
+- `dogbone_type`: `diagonal` (the default) puts the cylinder&#x27;s centre on
+  the corner&#x27;s bisector, `diameter / 2 - extra` from the corner;
+  `along_side` (a T-bone) keeps it `diameter / 2` off one face of the
+  corner and moves it `extra` beyond the corner along that face, so that
+  it notches only the other face: the picked face (in `faces`) the edge
+  came from, otherwise the longer of the corner&#x27;s two faces (the one that
+  reaches farther from the edge).
+- `axis`: the router bit&#x27;s axis in the component&#x27;s coordinates (any
+  length, not zero), `[0, 0, 1]` by default; it chooses the corners of
+  `faces` and of the body.
+
+The reliefs&#x27; faces are named `&lt;feature&gt;:dogbone(&lt;edge&gt;)` along each
+cylinder and `dogbone_start(&lt;edge&gt;)`, `dogbone_end(&lt;edge&gt;)` at its ends,
+`&lt;edge&gt;` the corner&#x27;s edge name (`Kernel::dogbone_tool`). The preview&#x27;s
+tool is the cylinders; the timeline shows the picked edges and faces
+([Feature inputs](#feature-inputs)). A mesh body is refused as in the
+other surface operations.
+
+Code: `core/model/src/features/dogbone.rs`, `geometry/src/dogbone.cpp`
+(the corners: each edge&#x27;s faces&#x27; outward normals across it, an inside
+corner told by a point beside the edge inside the material). Tests:
+`core/model-tests/features-solid/src/dogbone_tests.rs` (mock kernel),
+`tools/cli/tests/dogbone.json` (ctest `cli.dogbone`, OCCT: a pocket&#x27;s
+four corners in a block, analytic volumes of both types), the UI tests
+`tools/ui-dogbone-test.sh` and `app.ui-windows-dogbone`.
+</pre></details></body></html>

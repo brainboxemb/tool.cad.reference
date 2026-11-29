@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad form.scale</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="form.scale.json">Native JSON</a></nav><h1>form.scale</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Form: subdivision surfaces from a control cage: `form` and `form.*`</p><h2>Native command JSON Schema</h2><p><a href="../schemas/form.scale.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Scales cage vertices, edges and faces about a centre. Result: moved. Its reference: model_reference {\&quot;command\&quot;: \&quot;form.scale\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;form.scale&quot;,
+      &quot;faces&quot;: [
+        3
+      ],
+      &quot;factor&quot;: 1.5,
+      &quot;form&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;center&quot;: {
+      &quot;description&quot;: &quot;The centre; left out: the selection&#x27;s centre&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 3,
+      &quot;minItems&quot;: 3,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;form.scale&quot;
+    },
+    &quot;edges&quot;: {
+      &quot;description&quot;: &quot;Edges&quot;,
+      &quot;items&quot;: {
+        &quot;description&quot;: &quot;An edge: [a, b], its two vertices&#x27; ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form_cage lists them)&quot;,
+        &quot;items&quot;: {
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;maxItems&quot;: 2,
+        &quot;minItems&quot;: 2,
+        &quot;type&quot;: &quot;array&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;faces&quot;: {
+      &quot;description&quot;: &quot;Faces: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form_cage lists them)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;factor&quot;: {
+      &quot;description&quot;: &quot;One factor for every axis (not zero)&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;factors&quot;: {
+      &quot;description&quot;: &quot;Instead of factor: factors along x, y and z (not zero)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 3,
+      &quot;minItems&quot;: 3,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;form&quot;: {
+      &quot;description&quot;: &quot;The Form (its uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;preview&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor&#x27;s drag&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;vertices&quot;: {
+      &quot;description&quot;: &quot;Vertices: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form_cage lists them)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;form&quot;
+  ],
+  &quot;title&quot;: &quot;form.scale&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Form: subdivision surfaces from a control cage: `form` and `form.*`
+
+| Command | Fields | Result |
+|---|---|---|
+| `form.scale` | `form`, `vertices`, `edges`, `faces`, `factor` (every axis) or `factors` [x, y, z] (not zero), `center` (default: the selection&#x27;s centre), `preview` | `moved` |</pre></details></body></html>

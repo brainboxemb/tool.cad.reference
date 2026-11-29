@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad set_table</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="set_table.json">Native JSON</a></nav><h1>set_table</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Tables</p><h2>Native command JSON Schema</h2><p><a href="../schemas/set_table.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Creates or replaces a table that expressions look values up in (Table.Column, XLOOKUP). Result: changed (the parameters whose values changed), moves. Its reference: model_reference {\&quot;command\&quot;: \&quot;set_table\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;set_table&quot;,
+      &quot;name&quot;: &quot;Screws&quot;,
+      &quot;table&quot;: {
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;Size&quot;,
+            &quot;unit&quot;: &quot;Text&quot;
+          },
+          {
+            &quot;name&quot;: &quot;dk&quot;,
+            &quot;unit&quot;: &quot;mm&quot;
+          }
+        ],
+        &quot;rows&quot;: [
+          [
+            &quot;M5&quot;,
+            8.5
+          ],
+          [
+            &quot;M6&quot;,
+            10
+          ]
+        ]
+      }
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;set_table&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The table&#x27;s name, by the parameter name rules&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;table&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;Its content&quot;,
+      &quot;properties&quot;: {
+        &quot;columns&quot;: {
+          &quot;items&quot;: {
+            &quot;additionalProperties&quot;: false,
+            &quot;properties&quot;: {
+              &quot;name&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;unit&quot;: {
+                &quot;description&quot;: &quot;Any unit a parameter takes (mm, in, deg, mm^2), \&quot;\&quot; for unitless, or Text&quot;,
+                &quot;type&quot;: &quot;string&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;name&quot;,
+              &quot;unit&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;comment&quot;: {
+          &quot;default&quot;: &quot;&quot;,
+          &quot;description&quot;: &quot;A comment&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;rows&quot;: {
+          &quot;description&quot;: &quot;A cell per column: a number in the column&#x27;s unit, a text, or null&quot;,
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: [
+                &quot;number&quot;,
+                &quot;string&quot;,
+                &quot;null&quot;
+              ]
+            },
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;name&quot;,
+    &quot;table&quot;
+  ],
+  &quot;title&quot;: &quot;set_table&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Tables
+
+| | Fields | Result |
+|---|---|---|
+| command `set_table` | `name`, `table`: `comment`, `columns` [{`name`, `unit`}], `rows` (arrays of cells: numbers in the column&#x27;s unit, texts, null) | `changed`: the parameters whose values changed; `moves`: the configuration options it moved ([Configurations and tables](#configurations-and-tables), mitcad#806); creates the table or replaces it; one undo step `Edit Table &lt;name&gt;`, none for the same table |
+
+## Configurations and tables
+
+- **A table edit** (`set_table`, a CSV import) that takes an option&#x27;s
+  value out of its column moves the option before the parameters are
+  evaluated with the new table: to the nearest value for a number (the
+  lower of two as near), else to the default row&#x27;s value when the column
+  still has it, else to the column&#x27;s first value. The cascade then runs as
+  after any change, and `set_table`&#x27;s answer lists every move in `moves`
+  (`Size M7 → M6: its possible values Screws.Size`), and so does
+  `import_table_csv`&#x27;s (mitcad#849; Rust:
+  `Document::configuration_moves`). A driven
+  option is not moved: the edit is refused when its value would fail, as
+  for any parameter. The edit and the moves are one undo step.
+
+## Tables
+
+A design keeps named tables of data (screw sizes, standard dimensions)
+that parameter expressions look values up in with `Table.Column` and the
+lookup functions `XLOOKUP`, `MATCH` and `INDEX` (mitcad#667; the design is
+[docs/table-lookups.md](../../../docs/table-lookups.md); `tables.rs`,
+`document/tables.rs`, `api/tables.rs`):
+
+- **Edits re-evaluate.** `set_table` re-evaluates every parameter that
+  uses the table, and the parameters that depend on them, in one step.
+  When one of them would fail (a key no longer found, a column of another
+  kind) the command is refused with that parameter and its error, and
+  nothing changes; a column a parameter uses cannot be left out
+  (`column Screws.dk is used by HeadDia`). The features then recompute by
+  the usual rule: only those whose parameters changed value, so an edit
+  that changes no used value recomputes nothing.
+
+## Tables as CSV
+
+| | Fields | Result |
+|---|---|---|
+| query `table_csv` | `name` | `csv`: the table as CSV, `rows`: its number of rows |
+| query `table_csv_preview` | `name`, `csv` | what `import_table_csv` would do; nothing changes |
+| command `import_table_csv` | `name`, `csv` | what it did, as the preview, and `moves`: the configuration options it moved, as `set_table`&#x27;s ([Configurations and tables](#configurations-and-tables), mitcad#849; empty when the table is already as the file has it); one undo step `Import Table &lt;name&gt;`, none when the table is already as the file has it |
+
+The preview and the import answer:
+
+| Field | |
+|---|---|
+| `name` | the table&#x27;s |
+| `created` | the import makes the table (else it replaces the one of its name) |
+| `unchanged` | the table is already as the file has it |
+| `columns` | in the file&#x27;s order: `name` (the file&#x27;s), `renamed` (the table&#x27;s, when the file&#x27;s cannot be used; left out otherwise), `unit` (`mm`, `&quot;&quot;`, `Text`), `inferred` (the header had no unit) |
+| `rows` | the cells as the table keeps them: numbers in their column&#x27;s unit, texts, null for an empty or refused cell |
+| `refused` | cells: `line` (the header is line 1), `column` (the table&#x27;s name; empty for a cell beyond the last column), `text`, `reason` |
+| `changed` | parameters whose values change: `name`, `from`, `to` (`8.5 mm`, a text as it is) |
+| `failing` | parameters that would fail: `name`, `error` |
+| `summary` | `new table Screws: 5 columns, 3 rows, 1 renamed, 2 inferred, 1 cell refused, 2 parameters change, 1 parameter fails` (the nought counts after the rows left out); `Screws replaced: …`, `Screws unchanged: …` |
+| `moves` | the import only: the configuration options it moved (`option`, `from`, `to`, `from_expression`, `to_expression`, `rule`, `text`), as `set_table`&#x27;s; the preview does not move anything and has no `moves` |
+</pre></details></body></html>

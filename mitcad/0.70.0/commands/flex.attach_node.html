@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad flex.attach_node</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="flex.attach_node.json">Native JSON</a></nav><h1>flex.attach_node</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Flex &gt; Commands</p><h2>Native command JSON Schema</h2><p><a href="../schemas/flex.attach_node.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Attaches a node to a face, an edge, a point or a port instead, or makes it free in space where it is; give one of on, port and free. Result: flex, node (the node made or changed), nodes (the ids in order), length, warnings. model_reference {\&quot;section\&quot;: \&quot;Flex (mitcad#1713)\&quot;}. Its reference: model_reference {\&quot;command\&quot;: \&quot;flex.attach_node\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;flex.attach_node&quot;,
+      &quot;flex&quot;: &quot;F7&quot;,
+      &quot;free&quot;: true,
+      &quot;node&quot;: &quot;n2&quot;
+    },
+    {
+      &quot;cmd&quot;: &quot;flex.attach_node&quot;,
+      &quot;flex&quot;: &quot;F7&quot;,
+      &quot;node&quot;: &quot;n3&quot;,
+      &quot;on&quot;: {
+        &quot;body&quot;: &quot;F3.b0&quot;,
+        &quot;face&quot;: &quot;F3:side1&quot;
+      }
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;at&quot;: {
+      &quot;description&quot;: &quot;Where on the new face or edge; left out: where the node is now, [x, y, z] in mm&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 3,
+      &quot;minItems&quot;: 3,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;flex.attach_node&quot;
+    },
+    &quot;flex&quot;: {
+      &quot;description&quot;: &quot;The Flex item (the feature&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;free&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;true: the node is free in space where it is&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;node&quot;: {
+      &quot;description&quot;: &quot;The node (n&lt;k&gt;)&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;on&quot;: {
+      &quot;description&quot;: &quot;What the node is attached to, a reference: a face ({\&quot;body\&quot;, \&quot;face\&quot;}), an edge, a vertex, a sketch point, a construction point or the origin; with occurrence and context for geometry of another component&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;port&quot;: {
+      &quot;description&quot;: &quot;The cap face of a Pipe or another Flex item ({\&quot;body\&quot;, \&quot;face\&quot;} with a face &lt;F&gt;:start or &lt;F&gt;:end; the end_ports query lists them), at the first or the last node only; with occurrence and context for geometry of another component&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;flex&quot;,
+    &quot;node&quot;
+  ],
+  &quot;title&quot;: &quot;flex.attach_node&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Flex &gt; Commands
+
+| Command | Fields | Result |
+|---|---|---|
+| `flex.attach_node` | `flex`, `node`, one of `on` (a reference), `port` (a cap face) or `&quot;free&quot;: true`; `at` (optional: where on the new face or edge; left out, where the node is now) | the node attached to that instead, or free in space where it is |
+
+### Flex &gt; Warnings, not failures
+
+A lost node keeps its last place (`at`) as a free node until it is
+attached again (`flex.attach_node`). The `flex` query&#x27;s `problems` give
+agents the detail the messages leave out: each problem&#x27;s `kind`, the
+stretch of the route (`from` and `to`, millimetres along it), the node
+(`node`) and what it was attached to (`was`) for a lost one, the body it
+passes through (`body`), and its `places`.
+</pre></details></body></html>

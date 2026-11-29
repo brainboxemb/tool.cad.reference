@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad add_as_built_joint</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="add_as_built_joint.json">Native JSON</a></nav><h1>add_as_built_joint</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Joints &gt; Commands and queries</p><h2>Native command JSON Schema</h2><p><a href="../schemas/add_as_built_joint.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Joins two occurrences where they are; an origin sets the frame of the free motions. Result: uid, name, parameters, state, solved. Its reference: model_reference {\&quot;command\&quot;: \&quot;add_as_built_joint\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;a&quot;: &quot;Arm:1&quot;,
+      &quot;b&quot;: &quot;Base:1&quot;,
+      &quot;cmd&quot;: &quot;add_as_built_joint&quot;,
+      &quot;kind&quot;: &quot;revolute&quot;,
+      &quot;origin&quot;: {
+        &quot;geometry&quot;: &quot;z&quot;,
+        &quot;occurrence&quot;: &quot;Arm:1&quot;
+      }
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;a&quot;: {
+      &quot;description&quot;: &quot;The first occurrence: a path from the joint&#x27;s component, uids or names&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;b&quot;: {
+      &quot;description&quot;: &quot;The second occurrence&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;add_as_built_joint&quot;
+    },
+    &quot;component&quot;: {
+      &quot;description&quot;: &quot;The component (uid or name) it goes into; the active component when left out&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;kind&quot;: {
+      &quot;description&quot;: &quot;The joint&#x27;s kind: its free motions&quot;,
+      &quot;enum&quot;: [
+        &quot;rigid&quot;,
+        &quot;revolute&quot;,
+        &quot;slider&quot;,
+        &quot;cylindrical&quot;,
+        &quot;pin_slot&quot;,
+        &quot;planar&quot;,
+        &quot;ball&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;limits&quot;: {
+      &quot;description&quot;: &quot;The free motions&#x27; limits, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (\&quot;30 deg\&quot;): {\&quot;min\&quot;, \&quot;max\&quot;, \&quot;rest\&quot;} each, all optional&quot;,
+      &quot;propertyNames&quot;: {
+        &quot;enum&quot;: [
+          &quot;tx&quot;,
+          &quot;ty&quot;,
+          &quot;tz&quot;,
+          &quot;rx&quot;,
+          &quot;ry&quot;,
+          &quot;rz&quot;
+        ]
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;Its name&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;origin&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The frame of the free motions&quot;,
+      &quot;properties&quot;: {
+        &quot;frame_override&quot;: {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;The frame moved or turned: origin, z_axis, x_axis, shift ([x, y, z] each, all optional)&quot;,
+          &quot;properties&quot;: {
+            &quot;origin&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;shift&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;x_axis&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;z_axis&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;geometry&quot;: {
+          &quot;description&quot;: &quot;The geometry the frame is on: an origin plane, axis or point (\&quot;xy\&quot;, \&quot;z\&quot;, \&quot;origin\&quot;), a construction feature (\&quot;F5\&quot;), or an object naming a face, edge or vertex of a body ({\&quot;body\&quot;, \&quot;face\&quot;}), a sketch&#x27;s curve or point ({\&quot;sketch\&quot;, \&quot;curve\&quot;}, {\&quot;sketch\&quot;, \&quot;point\&quot;}); model_reference {\&quot;section\&quot;: \&quot;Joints\&quot;}&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;object&quot;
+          ]
+        },
+        &quot;occurrence&quot;: {
+          &quot;default&quot;: &quot;&quot;,
+          &quot;description&quot;: &quot;The occurrence by a path from the joint&#x27;s component, uids or names (\&quot;O1/O4\&quot;, \&quot;Arm:1\&quot;); \&quot;\&quot; or left out: the component&#x27;s own geometry&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;geometry&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;position&quot;: {
+      &quot;description&quot;: &quot;The values the free motions are driven to, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (\&quot;30 deg\&quot;)&quot;,
+      &quot;propertyNames&quot;: {
+        &quot;enum&quot;: [
+          &quot;tx&quot;,
+          &quot;ty&quot;,
+          &quot;tz&quot;,
+          &quot;rx&quot;,
+          &quot;ry&quot;,
+          &quot;rz&quot;
+        ]
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;slide_axis&quot;: {
+      &quot;default&quot;: &quot;z&quot;,
+      &quot;description&quot;: &quot;A slider&#x27;s axis in the joint&#x27;s frame&quot;,
+      &quot;enum&quot;: [
+        &quot;x&quot;,
+        &quot;y&quot;,
+        &quot;z&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;kind&quot;,
+    &quot;a&quot;,
+    &quot;b&quot;
+  ],
+  &quot;title&quot;: &quot;add_as_built_joint&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Joints &gt; Commands and queries
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_as_built_joint` | `kind`, `slide_axis`, `a`, `b` (occurrence paths), `origin`, `limits`, `position`, `name`, `component` | the same; `relative` recorded from the placements at the marker |
+
+### Joints &gt; Feature definitions
+
+- `as_built_joint` (`AsBuiltJoint&lt;n&gt;`): two occurrence paths `a` and `b`
+  joined where they are: `relative` is `a`&#x27;s placement in `b`&#x27;s
+  coordinates when it was made (rows of a rotation and a translation;
+  `add_as_built_joint` records it; without it the joint takes the
+  placements as they are at its point of the timeline). `origin` (optional,
+  an origin as above) is the frame of the free motions, `b`&#x27;s coordinates
+  without it; an origin on `a`&#x27;s side is taken where the recorded
+  relation puts it. The joint holds when `a`&#x27;s displacement from where
+  the recorded relation puts it is the kind&#x27;s motions in that frame
+  (values 0 at the recorded relation). Same kinds, limits and position.
+</pre></details></body></html>

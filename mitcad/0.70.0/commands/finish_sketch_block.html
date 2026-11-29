@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad finish_sketch_block</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="finish_sketch_block.json">Native JSON</a></nav><h1>finish_sketch_block</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch blocks</p><h2>Native command JSON Schema</h2><p><a href="../schemas/finish_sketch_block.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Finish Block: the open block&#x27;s geometry becomes the block and every instance follows (constraints on removed geometry are reported in warnings), or with cancel the block stays as it was. A sketch made for the edit goes. Its reference: model_reference {\&quot;command\&quot;: \&quot;finish_sketch_block\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;finish_sketch_block&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cancel&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Leave the block as it was&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;finish_sketch_block&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;
+  ],
+  &quot;title&quot;: &quot;finish_sketch_block&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Sketch blocks
+
+| Command | Fields | Notes |
+|---|---|---|
+| `finish_sketch_block` | `cancel` (default false) | Finish Block: the open block taken (every instance follows; `warnings` count lost constraints) or left as it was |
+
+## Sketch blocks
+
+- **Edit Block** opens the block: in place (`sketch` and `instance`), its
+  geometry free, the block&#x27;s constraints and dimensions in the sketch (a
+  turned instance has the block&#x27;s horizontals and verticals parallel and
+  perpendicular to its direction line; its horizontal and vertical
+  alignments and distances are left out, said in a warning), or, without
+  them, in a sketch made for the edit (&quot;Block Slot&quot;, on XY, the base point
+  at the origin). Everything drawn while it is open joins the block;
+  `finish_sketch_block` takes the open geometry, with the constraints and
+  dimensions between it, as the block (instances of other blocks among it
+  nest), and every instance follows; `cancel` leaves the block as it was.
+  A sketch made for the edit goes when it ends. One block is open at a
+  time.
+</pre></details></body></html>

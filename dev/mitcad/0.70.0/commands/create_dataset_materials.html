@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad create_dataset_materials</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="create_dataset_materials.json">Native JSON</a></nav><h1>create_dataset_materials</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Material properties</p><h2>Native command JSON Schema</h2><p><a href="../schemas/create_dataset_materials.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Adds a material of each of several entries of the bundled material dataset, one undo step; a name there already is skipped. Result: added, skipped. Its reference: model_reference {\&quot;command\&quot;: \&quot;create_dataset_materials\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;create_dataset_materials&quot;,
+      &quot;entries&quot;: [
+        &quot;wood/walnut&quot;
+      ]
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;create_dataset_materials&quot;
+    },
+    &quot;entries&quot;: {
+      &quot;description&quot;: &quot;The entries&#x27; ids (wood/walnut, panel/plywood_pine)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;library&quot;: {
+      &quot;description&quot;: &quot;user or project: into that library; the design when left out&quot;,
+      &quot;enum&quot;: [
+        &quot;user&quot;,
+        &quot;project&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;project&quot;: {
+      &quot;description&quot;: &quot;The project&#x27;s folder, when the design is in one (the project library&#x27;s place)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;entries&quot;
+  ],
+  &quot;title&quot;: &quot;create_dataset_materials&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;MCP refuses its library form: library given as a library&#x27;s name (or based_on as an object) reads or writes that library&#x27;s folder; leave them out to work on the design&#x27;s own items.&quot;,
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Material properties
+
+| Command | Fields | Result |
+|---|---|---|
+| `create_dataset_materials` | `entries` (the dataset entries&#x27; ids, `wood/walnut`, `panel/plywood_pine`: one or more), `library` (`user` or `project`: into that library; the design when left out), `project` (mitcad#1706) | `added` (the ids of the materials made, in the entries&#x27; order: each as `create_material` with that `dataset` makes it, its values, class, look and `reference`), `skipped` (the names of the entries not made because a material of that name, any case, is there already: the design&#x27;s own or a built-in one it shows, or in a library its items or a built-in one; a second entry of the same name too); one undo step `Create Materials` (one made: `Create Material &lt;name&gt;`; none: no step), the library&#x27;s files written in it; an entry the dataset lacks, or none, is refused and nothing is made |
+
+## Material properties
+
+- **The dataset** is the bundled material dataset (Apache-2.0,
+  `third_party/material-properties`): typical values of 112 metals and 7
+  printing materials, offline; and beside it MitCad&#x27;s own woods and
+  wood-based panels (mitcad#1552, MIT, `core/model/data/wood_materials.json`):
+  10 woods (`wood/birch`, `wood/cedar`, `wood/cherry`,
+  `wood/douglas_fir`, `wood/eucalyptus`, `wood/maple`, `wood/oak`,
+  `wood/pine`, `wood/teak`, `wood/walnut`) with their density and
+  Young&#x27;s modulus at 12 % moisture, and 7 panels (`panel/chipboard`,
+  `panel/mdf_raw`, `panel/osb3`, `panel/plywood_birch`,
+  `panel/plywood_eucalyptus`, `panel/plywood_pine`,
+  `panel/plywood_spruce`) with their density, all of the class `wood`,
+  each with a look of its own from the appearance library (`wood_oak`,
+  `plywood_birch`, `panel_osb`, …) and its `reference` naming the public
+  source its values were checked against
+  ([material-files.md](../../../docs/material-files.md), &quot;The woods and
+  panels&quot;); a value the source does not give is not given. Both are
+  searched and listed as one, the third-party materials first.
+  `create_material` with `dataset` (an
+  entry&#x27;s id, `aluminum/6061/t6`) makes a material of the entry&#x27;s values,
+  converted from the dataset&#x27;s units, its class, an appearance of its
+  kind and the entry as its `reference` (the dataset, material, grade and
+  the data&#x27;s revision); it is named as the entry (`Aluminum 6061, T6`,
+  numbered when the name is taken) and is the user&#x27;s own: a newer dataset
+  never changes it. With `library` it is made there. `dataset` and
+  `based_on` together are refused; `edit_material` refuses `dataset`.
+  `create_dataset_materials` (mitcad#1706, below) makes several at once,
+  skipping a name that is there already. Five common woods and panels
+  are built in with the dataset&#x27;s values (`wood_oak`, ..., see
+  [Materials](#materials)).
+</pre></details></body></html>

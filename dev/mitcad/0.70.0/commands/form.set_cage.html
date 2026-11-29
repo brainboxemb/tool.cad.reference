@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad form.set_cage</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="form.set_cage.json">Native JSON</a></nav><h1>form.set_cage</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Form: subdivision surfaces from a control cage: `form` and `form.*`</p><h2>Native command JSON Schema</h2><p><a href="../schemas/form.set_cage.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Replaces the cage whole (an editor&#x27;s own edit, an import), keeping the earlier cage&#x27;s next ids; undo step Edit Cage in &lt;Form&gt;. Its reference: model_reference {\&quot;command\&quot;: \&quot;form.set_cage\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cage&quot;: {
+        &quot;faces&quot;: [
+          {
+            &quot;id&quot;: 1,
+            &quot;vertices&quot;: [
+              1,
+              3,
+              2
+            ]
+          },
+          {
+            &quot;id&quot;: 2,
+            &quot;vertices&quot;: [
+              1,
+              2,
+              4
+            ]
+          },
+          {
+            &quot;id&quot;: 3,
+            &quot;vertices&quot;: [
+              1,
+              4,
+              3
+            ]
+          },
+          {
+            &quot;id&quot;: 4,
+            &quot;vertices&quot;: [
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        &quot;vertices&quot;: [
+          {
+            &quot;at&quot;: [
+              0,
+              0,
+              0
+            ],
+            &quot;id&quot;: 1
+          },
+          {
+            &quot;at&quot;: [
+              10,
+              0,
+              0
+            ],
+            &quot;id&quot;: 2
+          },
+          {
+            &quot;at&quot;: [
+              0,
+              10,
+              0
+            ],
+            &quot;id&quot;: 3
+          },
+          {
+            &quot;at&quot;: [
+              0,
+              0,
+              10
+            ],
+            &quot;id&quot;: 4
+          }
+        ]
+      },
+      &quot;cmd&quot;: &quot;form.set_cage&quot;,
+      &quot;form&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cage&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The new cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {\&quot;feature\&quot;: \&quot;form\&quot;})&quot;,
+      &quot;properties&quot;: {
+        &quot;corners&quot;: {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;creases&quot;: {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;faces&quot;: {
+          &quot;items&quot;: {
+            &quot;additionalProperties&quot;: false,
+            &quot;properties&quot;: {
+              &quot;id&quot;: {
+                &quot;minimum&quot;: 1,
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;vertices&quot;: {
+                &quot;items&quot;: {
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;minItems&quot;: 3,
+                &quot;type&quot;: &quot;array&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;id&quot;,
+              &quot;vertices&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;next_face&quot;: {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;next_vertex&quot;: {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;symmetry&quot;: {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;normal&quot;: {
+              &quot;description&quot;: &quot;Towards the stored half&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;origin&quot;: {
+              &quot;description&quot;: &quot;A point of the plane&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;origin&quot;,
+            &quot;normal&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;vertices&quot;: {
+          &quot;items&quot;: {
+            &quot;additionalProperties&quot;: false,
+            &quot;properties&quot;: {
+              &quot;at&quot;: {
+                &quot;description&quot;: &quot;mm&quot;,
+                &quot;items&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;maxItems&quot;: 3,
+                &quot;minItems&quot;: 3,
+                &quot;type&quot;: &quot;array&quot;
+              },
+              &quot;id&quot;: {
+                &quot;minimum&quot;: 1,
+                &quot;type&quot;: &quot;integer&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;id&quot;,
+              &quot;at&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;vertices&quot;,
+        &quot;faces&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;form.set_cage&quot;
+    },
+    &quot;form&quot;: {
+      &quot;description&quot;: &quot;The Form (its uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;preview&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor&#x27;s drag&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;form&quot;,
+    &quot;cage&quot;
+  ],
+  &quot;title&quot;: &quot;form.set_cage&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Form: subdivision surfaces from a control cage: `form` and `form.*`
+
+| Command | Fields | Result |
+|---|---|---|
+| `form.set_cage` | `form`, `cage` (as the definition has it), `preview` | the cage replaced whole (an editor&#x27;s own edit, an import), undo step `Edit Cage in Form1` |
+
+## Form: subdivision surfaces from a control cage: `form` and `form.*`
+
+**The definition** (`add_feature`, `edit_feature`, the design file):
+
+- `next_vertex`, `next_face` (in the cage, written once an edit gave or
+  took out an id): the ids the next new vertex and face get at least, so
+  that an id that went is never given again and a later feature&#x27;s
+  reference to a face that is gone finds no new one. `form.set_cage`
+  keeps the earlier cage&#x27;s.
+</pre></details></body></html>

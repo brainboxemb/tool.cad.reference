@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sheet_bodies</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sheet_bodies.json">Native JSON</a></nav><h1>sheet_bodies</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Sheet-metal command UI and Flat Pattern DXF &gt; DXF export</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### DXF export
+
+```json
+{&quot;cmd&quot;:&quot;export_flat_pattern_dxf&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;path&quot;:&quot;flat.dxf&quot;,
+ &quot;units&quot;:&quot;mm&quot;,&quot;version&quot;:&quot;r2000&quot;,&quot;tangents&quot;:false,&quot;reference_side&quot;:&quot;front&quot;}
+```
+
+Writes the body&#x27;s (uid or name) Flat Pattern to a `.dxf` file: the item&#x27;s
+settings, or those a new item would get when the body has none (its lowest
+panel, the panel&#x27;s x axis, the front); `reference_side` views the other side
+for this file only. Only a valid pattern is written; an invalid, blocked or
+unavailable one fails with its reasons and writes nothing. The refusal a
+person reads names the body as the browser does, or says &quot;this body&quot; or
+&quot;this sheet&quot; when it has no name at the marker, never by its uid
+(mitcad#1639, the rule of mitcad#1327): `the Flat Pattern of Bracket is
+invalid: this body is no longer sheet metal: Scale1 changed it …`; its
+detail for agents (the text after the error&#x27;s `[placed: …]` line) has the
+body&#x27;s uid, the reasons with their ids and each cause as `[F5: …]`. The
+Flat Pattern&#x27;s own refusals (`set_flat_pattern`, `remove_flat_pattern`) do
+the same (`Bracket has no Flat Pattern`, `the chosen fixed panel is not a
+panel of Bracket`). The drawing is made
+from the evaluated outline and bend lines, never from the solid: each cut
+contour once (no front/back duplicates), with consecutive pieces of one line or
+circle that chart seams split joined again (a straight edge across a bend is
+one `LINE`, a hole one `CIRCLE`); exact arcs, ellipses and splines are kept.
+
+| Layer | Entities | Colour |
+|---|---|---|
+| `CUT_OUTER` | the exterior contour | 7 |
+| `CUT_INNER` | holes and other inner contours | 6 |
+| `BEND_UP` | centre lines (`u = BA/2`) of bends whose inside is on the viewed side | 3 |
+| `BEND_DOWN` | centre lines of the other bends | 1 |
+| `BEND_TANGENT` | with `tangents`: lines at `u = 0` and `u = BA` | 8 |
+
+All four (five) layers are declared even when empty. Coordinates are the
+pattern&#x27;s frame (the fixed panel&#x27;s material axes on the viewed side; `back`
+mirrors `x`), so the drawing stays put when the body is edited, and are
+written in `units` (the design&#x27;s length unit when left out, mitcad#1408;
+`mm`, `cm`, `m`, `in`, `ft` and the other units `set_units` reads; `unit` is
+its older name) with `$INSUNITS` and `$MEASUREMENT` set
+([DXF units](#the-length-unit-of-dxf-exports-mitcad1408)).
+`version` is `r2000` (default) or `r12`. The answer has `path`, `body`, `unit`
+and `units` (both the unit written), `stationary`, `reference_side`, `entities`, `layers` (`name`, `entities`),
+`bends` (`up`, `down`) and `bounds` (in the unit). `mitcad-cli export-flat`
+runs it; MCP&#x27;s `model_export` takes `format: &quot;dxf&quot;` with `flat_pattern` (the
+body) instead of `sketch`. The `sheet_reference`, `sheet_seam` and
+`sheet_bodies` queries are MCP read-only queries, and the sheet feature types
+and `set_flat_pattern`/`remove_flat_pattern` are MCP model commands.
+
+
+### Sheet process profiles &gt; Commands by profile
+
+`sheet_bodies` adds `allowance` (the method&#x27;s type), `process` and `kerf`
+to each body; `k_factor` is null for another method than a K-factor.
+</pre></details></body></html>

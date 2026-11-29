@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad constraint_set</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="constraint_set.json">Native JSON</a></nav><h1>constraint_set</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Assembly constraints</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;constraint_set&quot;, &quot;rows&quot;: [
+  {&quot;type&quot;: &quot;insert&quot;, &quot;offset&quot;: -10,
+   &quot;a&quot;: {&quot;occurrence&quot;: &quot;O2&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F4.b0&quot;, &quot;edge&quot;: &quot;E{F4:bottom|F4:side0}&quot;}},
+   &quot;b&quot;: {&quot;occurrence&quot;: &quot;O1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{F2:end(r{…})|F3:side0}&quot;}}},
+  {&quot;type&quot;: &quot;align&quot;, &quot;limits&quot;: {&quot;min&quot;: 0, &quot;max&quot;: &quot;10 mm&quot;, &quot;rest&quot;: 2},
+   &quot;a&quot;: {&quot;occurrence&quot;: &quot;O3&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F6.b0&quot;, &quot;face&quot;: &quot;F6:start(r{…})&quot;}},
+   &quot;b&quot;: {&quot;occurrence&quot;: &quot;O1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;}}}]}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Assembly constraints
+
+Assembly constraints (mitcad#148) hold geometry of one occurrence against
+geometry of another, each taking away only some motions, and are solved
+together with the joints. A `constraint_set` feature holds rows, each one
+constraint; one row is a constraint, several are solved together. Code:
+`core/model/src/constraints.rs` (what each type holds, references),
+`features/constraint_set.rs` (the definition), recompute in `joints.rs`
+(`apply`, `solve_new`), the solver&#x27;s partial equations
+`core/solver/src/rigid.rs` ([README](../../solver/README.md#assembly-constraints));
+tests `constraint_tests.rs`, `core/solver/tests/rigid_constraints.rs`,
+`tools/cli/tests/constraints.json`, `tools/ui-constraint-test.sh`.
+
+```json
+{&quot;type&quot;: &quot;constraint_set&quot;, &quot;rows&quot;: [
+  {&quot;type&quot;: &quot;insert&quot;, &quot;offset&quot;: -10,
+   &quot;a&quot;: {&quot;occurrence&quot;: &quot;O2&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F4.b0&quot;, &quot;edge&quot;: &quot;E{F4:bottom|F4:side0}&quot;}},
+   &quot;b&quot;: {&quot;occurrence&quot;: &quot;O1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{F2:end(r{…})|F3:side0}&quot;}}},
+  {&quot;type&quot;: &quot;align&quot;, &quot;limits&quot;: {&quot;min&quot;: 0, &quot;max&quot;: &quot;10 mm&quot;, &quot;rest&quot;: 2},
+   &quot;a&quot;: {&quot;occurrence&quot;: &quot;O3&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F6.b0&quot;, &quot;face&quot;: &quot;F6:start(r{…})&quot;}},
+   &quot;b&quot;: {&quot;occurrence&quot;: &quot;O1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;}}}]}
+```
+
+- `constraint_set` (named `Constraint&lt;n&gt;`): `rows`, one or more. A row has
+  `type`, `a` and `b` (references as [joint origins](#kinds-and-frames):
+  an occurrence path from the feature&#x27;s component and geometry of the
+  component it ends in, a `frame_override` allowed), and per type
+  `offset` (a length), `angle`, `flip`, `limits` (`min`, `max`, `rest`),
+  `lock_rotation`, and for a center `a2` and `b2` (on a&#x27;s and b&#x27;s
+  occurrence). `a` and `b` must be on different occurrences, at most one
+  the component&#x27;s own geometry. Fields a type does not take are refused
+  (`row 1 (align): lock_rotation is for insert rows`).
+- **References.** Each resolves to a frame as a joint origin does, and a
+  kind: a point (a vertex, sketch or construction point, a sphere&#x27;s
+  centre for an align), a plane (a planar face, a plane; z its outward
+  normal), an axis (a straight edge, an axis, a cone or torus), a circle
+  (a circular edge, a sketch circle or arc; z the outward normal of a
+  planar face the edge bounds, else the axis), a cylinder (its axis and
+  radius) or a sphere (centre and radius).
+
+| Type | References | Holds |
+|---|---|---|
+| `align` | plane (or circle) and plane | a&#x27;s plane `offset` above b&#x27;s along b&#x27;s normal, normals facing; `flip`: the same way |
+| `align` | two points | coincident; at a distance with an `offset` |
+| `align` | two axes, cylinders or circles | concentric (axes along each other, either way); `offset` apart |
+| `align` | a point and a plane, a point and an axis, an axis and a plane | the point on the plane or the axis (`offset` off it), the axis in the plane (`offset` above it) |
+| `angle` | planes or axes | the angle between the normals or axes, 0 to 180°; 0 and 180° are parallel; `flip` measures from a&#x27;s reversed normal |
+| `center` | a (and a2); b, or b and b2 | a&#x27;s point (the middle of a&#x27;s and a2&#x27;s) on the plane midway between b and b2 (parallel planar faces); with b alone on b&#x27;s normal through its middle (a cylinder: on its axis) |
+| `tangent` | planes, cylinders, spheres | touching from outside: a plane on a plane facing, a cylinder lying on a plane, cylinders side by side (axes the sum of the radii apart), spheres; `flip`: inside (the other side of the plane, the difference of the radii) |
+| `insert` | circle, circle | the centres together, a&#x27;s plane `offset` along b&#x27;s normal, the planes facing (a pin&#x27;s bottom rim into a hole&#x27;s top rim); `flip`: the same way |
+| `insert_axis` | circle, a cylinder (a hole) or circle | a&#x27;s centre on b&#x27;s axis, the axes along each other, the depth free |
+
+- **Values.** An align&#x27;s offset and an angle&#x27;s angle are values
+  (parameters and expressions; `rows.0.offset`, `rows.0.angle`). With
+  `limits` (min or max given; an angle row&#x27;s are angles,
+  `rows.0.limits.min_angle`) the value is free between them, held at
+  `rest` when given, instead of fixed (offset and angle are then
+  refused). Angles are between 0 and 180°; min ≤ rest ≤ max.
+- **Lock rotation.** An insert (either) with `lock_rotation` also holds
+  the turn about the axis: a&#x27;s x axis at `angle` about b&#x27;s z axis from
+  b&#x27;s x axis. The application records the turn where the picks are
+  (the `constraint_row` query&#x27;s `twist`); without `angle` it is 0.
+- **Recompute.** At its point of the timeline the rows are solved with
+  the joints and constraints in effect before it in the same component
+  that share moving units with them, exactly as a joint is ([What
+  recompute does](#what-recompute-does)): constraints place their free
+  side first by the smallest motion that makes each row hold, join
+  nothing, and leave the rest to the iteration; a row whose sides cannot
+  move only holds or fails (`row 1 (align): neither side can move (Pin:1
+  is grounded, and Plate:1 is grounded) and the constraint does not
+  hold`, with the occurrences&#x27; places). Contradictions name
+  rows: `over-constrained: Joint1 and Constraint2 row 1 (align) cannot
+  all hold`, a value at its rest `(at its offset)`. Constraint rows count
+  in the degrees of freedom, `redundant` and `conflicting` (by the set&#x27;s
+  uid; an align of faces with an axis insert repeats the axes&#x27; direction:
+  redundant, it holds) and hold while dragging (`joint_drag`,
+  `drag_occurrence`: a value between limits moves with the drag and goes
+  back to its rest value at the next recompute).
+- Like joints, sets are never written to the result store, are deleted
+  with an occurrence they name (`delete_occurrence`), follow copies of
+  components and are saved as features.
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_constraint_set` | `rows` (as above; occurrences also by names from the component, `Pin:1`), `name`, `component` (the active one when left out) | `uid`, `name`, `parameters`, `state`, `solved` |
+
+| Query | Fields | Result |
+|---|---|---|
+| `joints` | | also `constraints`: every constraint set in timeline order: `uid`, `name`, `type`, `component`, `rows` (`row` from 1, `type`, `a` and `b` {`occurrence`, `path`}, `holds` at the marker, `value` of a row with limits), `status`, `error`, `state` (`placed`, `satisfied`, or the status), `moved`, `solved` (every row holds) |
+| `constraint_row` | `a`, `b` (references; `occurrence` from `component`, uids or names), `a2`, `b2`, `type` (optional), `component` (the active one when left out) | `kinds` {`a`, `b`: `point`, `plane`, `axis`, `circle`, `cylinder`, `sphere`}, `types` (those the references fit, the likeliest first: two circles an insert, a circle and a cylinder an axis insert, a cylinder or sphere with a plane, or spheres, a tangent, else an align), `type` (the first), `measures` (in the component at the marker: `offset` a&#x27;s origin above b&#x27;s plane or a points&#x27; distance, `angle` between the z axes, `twist` a&#x27;s x axis about b&#x27;s z); with `type`: `fits` and `error` |
+
+The `.f3d` import brings the file&#x27;s assembly relationships in as
+constraint sets (mitcad#155, *Assembly relationships* in the [import
+notes](../../import/docs/f3d-components.md#assembly-relationships)).
+
+Not yet: a tangent&#x27;s contact passing to the second body&#x27;s other faces
+(&quot;all faces&quot;), cones and tori in tangents, symmetry and motion
+constraints.
+</pre></details></body></html>

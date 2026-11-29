@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad cylinder</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="cylinder.json">Native JSON</a></nav><h1>cylinder</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Feature definitions &gt; box, cylinder, cone, sphere, torus</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;box&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;corner&quot;: [0, 0],
+ &quot;length&quot;: 30, &quot;width&quot;: 20, &quot;height&quot;: 10, &quot;symmetric&quot;: false, &quot;operation&quot;: &quot;new_body&quot;, &quot;participants&quot;: []}
+{&quot;type&quot;: &quot;cylinder&quot;, &quot;plane&quot;: …, &quot;center&quot;: [u, v], &quot;diameter&quot;: 20, &quot;height&quot;: 30, &quot;symmetric&quot;: false, &quot;operation&quot;: …}
+{&quot;type&quot;: &quot;cone&quot;, &quot;plane&quot;: …, &quot;center&quot;: [u, v], &quot;radius&quot;: 10, &quot;top_radius&quot;: 4, &quot;height&quot;: 30, &quot;symmetric&quot;: false, &quot;operation&quot;: …}
+{&quot;type&quot;: &quot;sphere&quot;, &quot;plane&quot;: …, &quot;center&quot;: [u, v], &quot;diameter&quot;: 30, &quot;operation&quot;: …}
+{&quot;type&quot;: &quot;torus&quot;, &quot;plane&quot;: …, &quot;center&quot;: [u, v], &quot;diameter&quot;: 40, &quot;section_diameter&quot;: 10,
+ &quot;position&quot;: &quot;on_center&quot; | &quot;inside&quot; | &quot;outside&quot;, &quot;operation&quot;: …}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### box, cylinder, cone, sphere, torus
+
+```json
+{&quot;type&quot;: &quot;box&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;corner&quot;: [0, 0],
+ &quot;length&quot;: 30, &quot;width&quot;: 20, &quot;height&quot;: 10, &quot;symmetric&quot;: false, &quot;operation&quot;: &quot;new_body&quot;, &quot;participants&quot;: []}
+{&quot;type&quot;: &quot;cylinder&quot;, &quot;plane&quot;: …, &quot;center&quot;: [u, v], &quot;diameter&quot;: 20, &quot;height&quot;: 30, &quot;symmetric&quot;: false, &quot;operation&quot;: …}
+{&quot;type&quot;: &quot;cone&quot;, &quot;plane&quot;: …, &quot;center&quot;: [u, v], &quot;radius&quot;: 10, &quot;top_radius&quot;: 4, &quot;height&quot;: 30, &quot;symmetric&quot;: false, &quot;operation&quot;: …}
+{&quot;type&quot;: &quot;sphere&quot;, &quot;plane&quot;: …, &quot;center&quot;: [u, v], &quot;diameter&quot;: 30, &quot;operation&quot;: …}
+{&quot;type&quot;: &quot;torus&quot;, &quot;plane&quot;: …, &quot;center&quot;: [u, v], &quot;diameter&quot;: 40, &quot;section_diameter&quot;: 10,
+ &quot;position&quot;: &quot;on_center&quot; | &quot;inside&quot; | &quot;outside&quot;, &quot;operation&quot;: …}
+```
+
+Placed on the plane at plane coordinates (the frame a sketch on the plane
+has), height or axis along the plane&#x27;s normal (negative height: against
+it). Each coordinate of `corner` and `center` is a number or, like the
+sizes, a value (mitcad#689): an expression or a parameter, such as
+`&quot;corner&quot;: [&quot;-L/2&quot;, &quot;-W/2&quot;]`, which becomes a dimension of the feature
+(slots `corner.x`, `corner.y`, `center.x`, `center.y`) and moves the
+primitive when the parameters it uses change. A plain number stays a
+number, without a parameter, as documents and imports have always
+written it, so stored documents load unchanged; the `feature` query
+gives a value&#x27;s parameter name. `operation` and `participants` as for
+extrude. Faces:
+`&lt;feature&gt;:bottom`, `top`, `side0`..`side3` for a box (side0 at the
+corner&#x27;s y, side1 at x + length, counter-clockwise) and `side0` for
+curved faces.
+
+**Cone** (mitcad#2239): a cone or a frustum, placed as a cylinder
+(`plane` and `center`, or `at`). `radius` is the base&#x27;s, on the plane;
+`top_radius` the radius at the height, left out or 0 for a full cone
+ending in an apex. A negative `height` goes against the plane&#x27;s normal
+with the base still on the plane (the cone turned over, not moved);
+`symmetric` puts the base half the height below the plane (above it for
+a negative height). Its faces keep their names when the values change, so
+a fillet on the base edge `E{&lt;feature&gt;:bottom|&lt;feature&gt;:side0}` follows
+a new radius: `bottom` the base disc (none when `radius` is 0), `top`
+the top disc (a frustum only) and `side0` the conical face. Refused in
+words: a negative radius, both radii 0, a zero height, and equal radii
+(*that is a cylinder, use Cylinder*); a parameter changed into one of
+them fails the feature with the same words. The kernel builds it with
+`Kernel::primitive` (`PrimitiveShape::Cone`; OCCT&#x27;s
+`BRepPrimAPI_MakeCone`; `test_primitives_name_their_faces` of the geometry
+suite, `geometry/tests/test_transform.cpp`). Tests: `core.model.features-solid` (`cone_tests`)
+and `core.model` (`features::primitive`), both with the mock
+kernel, `cli.primitive_cone` (OCCT: the volumes `pi r^2 h / 3` and `pi
+h (R^2 + R r + r^2) / 3`, a fillet on the base edge through a radius
+change, a cone cut from a box), the `.solidcraft` import&#x27;s
+`format-50-cone` test design and the UI test `primitive-cone`.
+</pre></details></body></html>

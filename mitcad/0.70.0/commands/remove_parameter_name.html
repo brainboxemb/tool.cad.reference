@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad remove_parameter_name</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="remove_parameter_name.json">Native JSON</a></nav><h1>remove_parameter_name</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Commands &gt; Timeline and parameters</p><h2>Native command JSON Schema</h2><p><a href="../schemas/remove_parameter_name.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Gives a named parameter its automatic name back, writing its value into the expressions that used the name. Result: name (the automatic name), rewritten. Its reference: model_reference {\&quot;command\&quot;: \&quot;remove_parameter_name\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;remove_parameter_name&quot;,
+      &quot;name&quot;: &quot;width&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;remove_parameter_name&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The parameter by its name&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;name&quot;
+  ],
+  &quot;title&quot;: &quot;remove_parameter_name&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Commands &gt; Timeline and parameters
+
+| Command | Fields | Result |
+|---|---|---|
+| `remove_parameter_name` | `name`: a dimension&#x27;s or a feature&#x27;s parameter (or a driven dimension&#x27;s reference) | `name`: its automatic name now (the next free `d&lt;n&gt;`), `rewritten`: the parameters whose expressions were rewritten ([Values](#values), mitcad#1577) |
+
+## Values
+
+- **Removing a name** (mitcad#1577): `remove_parameter_name` gives a
+  parameter a dimension or a feature owns (or a driven dimension&#x27;s
+  reference) its automatic name back, the next free `d&lt;n&gt;` as a new
+  dimension parameter would get (`d1` again when nothing took it
+  meanwhile). It is a rename: the expressions and limits that use the
+  name are rewritten (the result&#x27;s `rewritten` lists them),
+  configurations, bindings and comments follow, features keep the
+  parameter (they refer to it by id), all in one undo step (`Remove Name
+  width`), and it is refused for what a rename refuses. A name that is
+  automatic already (`d3`) stays, with no undo step; a user parameter
+  has no automatic name and is refused (`gap is a user parameter: …`).
+  The sketch&#x27;s dimension editor runs it when the `name = ` before the
+  value is deleted (`app/COMMANDS.md`). Tests: `remove_name_tests`
+  (core/model-tests/sketch-refs).
+</pre></details></body></html>

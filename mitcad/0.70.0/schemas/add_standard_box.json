@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Makes a board box of a standard style from its options: board rules, its blank and creases as sketches, a Face and a Fold at every crease, and its Flat Pattern, in one undo step (mitcad#1939). Result: rules, outline, creases, face, body, folds, component. Its reference: model_reference {\"command\": \"add_standard_box\"}.",
+  "examples": [
+    {
+      "board": "c_flute",
+      "cmd": "add_standard_box",
+      "height": 150,
+      "length": 300,
+      "style": "fefco_0201",
+      "width": 200
+    }
+  ],
+  "properties": {
+    "board": {
+      "description": "A board of the board profile (the sheet_process query's boards): its thickness, flute and crease deduction",
+      "type": "string"
+    },
+    "cmd": {
+      "const": "add_standard_box"
+    },
+    "component": {
+      "default": false,
+      "description": "In a new component of its own, activated: a part to save into a library",
+      "type": "boolean"
+    },
+    "deduction": {
+      "description": "The measured deduction of a 90 degree crease, mm",
+      "type": "number"
+    },
+    "flute": {
+      "description": "The board's flute",
+      "type": "string"
+    },
+    "folded": {
+      "default": true,
+      "description": "Folded; false: the flat blank with its creases",
+      "type": "boolean"
+    },
+    "glue_flap": {
+      "description": "The glue flap's width, mm; 30 when left out",
+      "type": "number"
+    },
+    "height": {
+      "description": "Inside height, mm",
+      "type": "number"
+    },
+    "length": {
+      "description": "Inside length, mm",
+      "type": "number"
+    },
+    "radius": {
+      "description": "The creases' inside radius, mm; an eighth of the thickness when left out",
+      "type": "number"
+    },
+    "style": {
+      "description": "fefco_0201 (a slotted box) or ecma_a20 (a reverse tuck end carton)",
+      "enum": [
+        "fefco_0201",
+        "ecma_a20"
+      ],
+      "type": "string"
+    },
+    "thickness": {
+      "description": "The board's thickness, mm (needed without a board)",
+      "type": "number"
+    },
+    "tuck": {
+      "description": "A tuck end's tuck depth, mm",
+      "type": "number"
+    },
+    "width": {
+      "description": "Inside width, mm",
+      "type": "number"
+    }
+  },
+  "required": [
+    "cmd",
+    "style",
+    "length",
+    "width",
+    "height"
+  ],
+  "title": "add_standard_box",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}

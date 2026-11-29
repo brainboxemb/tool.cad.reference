@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad parameters</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="parameters.json">Native JSON</a></nav><h1>parameters</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `parameters` | | `name`, `expression`, `unit` (`&quot;&quot;` for unitless), `value` (mm or rad), `text` (the value in its unit, `&quot;12.5 mm&quot;`), `comment`, `kind` (`user`, `model`, `reference`: a driven dimension&#x27;s, read-only), `owner` (the feature of a model or reference parameter), `dependencies` (names its expression and its limits use), `favorite`, `group` (a user parameter&#x27;s group, only when it is in one; [Parameter groups](#parameter-groups-mitcad2180)); for a user parameter something uses `used_by` (what keeps `delete_parameter` from deleting it, in words: features, bindings, CAM setups and operations, `the rule &lt;name&gt;`, `the configurations`, and the parameters whose expressions use it, a feature&#x27;s as `d1 of the feature Extrude1`; mitcad#2202); with limits also `limits`, `unclamped`, `unclamped_text`, `limited`, `limit_message`, `limit_references`, and `intrinsic` for a feature&#x27;s own limits ([Parameter limits](#parameter-limits)) |
+
+## Values
+
+- Decimal point or comma: `&quot;1,5 mm&quot;` is `&quot;1.5 mm&quot;`. A comma directly
+  between two digits is a decimal comma (also `,5` and `5,`); any other
+  comma separates function arguments (`max(a, b)`, `max(1, 5)`), and `;`
+  always does. `max(1,5)` is therefore `max(1.5)`, and its error says to
+  write `max(1; 5)`. No thousands separators: `1,000` is 1 and `1 000` an
+  error. Parameters keep their expressions with decimal points, in the
+  design file and in the `parameters` query.
+
+- A driven sketch dimension has a read-only **reference parameter**
+  (mitcad#231): the next free `d&lt;n&gt;`, commented `Sketch1 length (driven)`,
+  kind `reference` in the `parameters` query, owned by the sketch. Its
+  value is what the dimension measures, set each time the sketch solves;
+  its expression is that value as a number. It can be renamed and used in
+  expressions; `set_parameter` with a value, an expression or a unit is
+  refused. `sketch.set_dimension` on the dimension makes it driving, and
+  the reference becomes its model parameter under the same name;
+  `sketch.set_driven` makes a driving dimension&#x27;s own parameter its
+  reference, keeping the name.
+
+### Commands &gt; Timeline and parameters
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_feature` | `def`, `name` (optional), `component` (optional: a component&#x27;s uid or name; the active component when left out), `after` or `index` (optional: where in the timeline, see [Adding a feature in the middle of the timeline](#adding-a-feature-in-the-middle-of-the-timeline)); `fit_faces` and `shared` (a thread, at the marker: its faces fitted to it in the same undo step, [Fitting the face to the thread](#fitting-the-face-to-the-thread-mitcad1632)) | `uid`, `name`, `parameters` (created); with `fit_faces` `fitted` and `fit_left`; for a new-component operation placed beside a component that takes no components `placed_in`, `instead_of`, `placement_warning` ([Design policy](#design-policy)) |
+| `edit_feature` | `uid`, `def` (same type) | `parameters` (created); `user_parameters` and `notes` when a value that uses its slot&#x27;s own parameter kept that parameter as a user parameter ([Values](#values), mitcad#1536); when the edit makes a new component placed beside a component that takes no components `placed_in`, `instead_of`, `placement_warning` ([Design policy](#design-policy)) |
+| `delete_feature` | `uid`, `dependents` (default false) | `deleted`: uids in timeline order; `notices` for the cut-scope exclusions it dropped ([Assembly scope for Extrude Cut](#assembly-scope-for-extrude-cut)). What a joint that goes as a dependent placed stays where it is (mitcad#1820) |
+| `suppress_feature` | `uid`, `suppressed` (default true), or `expression` (a condition the suppression follows; [Bindings](#bindings-values-from-expressions)) | |
+| `reorder_feature` | `uid`, `index` (new timeline index) | |
+| `rename_feature` | `uid`, `name` | |
+| `rename_body` | `uid` (body), `name` | |
+| `set_marker` | `position`: the number of features before the marker; `temporary` (default false) | |
+| `add_parameter` | `name`, `value` (number in mm, or an expression) or `expression`, `unit` (optional), `comment`, `min`, `max`, `step`, `strict` ([Parameter limits](#parameter-limits)), `group` (a path nested with `/`, made when it does not exist; [Parameter groups](#parameter-groups-mitcad2180)) | |
+| `set_parameter` | `name`, and any of: `value` (number in mm or rad, written in the parameter&#x27;s unit, or an expression) or `expression`, `unit`, `comment`, `favorite`, `min`, `max`, `step`, `strict` ([Parameter limits](#parameter-limits)), `group` (a user parameter&#x27;s; `&quot;&quot;` takes it out of its group, [Parameter groups](#parameter-groups-mitcad2180)) | `changed`: parameters whose values changed, the text parameters whose texts changed among them, whether `value` or `expression` was given |
+| `rename_parameter` | `name`, `new_name` | |
+| `remove_parameter_name` | `name`: a dimension&#x27;s or a feature&#x27;s parameter (or a driven dimension&#x27;s reference) | `name`: its automatic name now (the next free `d&lt;n&gt;`), `rewritten`: the parameters whose expressions were rewritten ([Values](#values), mitcad#1577) |
+| `delete_parameter` | `name` (only when no feature and no other parameter uses it) | |
+| `add_parameter_group` | `group`: a path nested with `/` (`Cabinet/Doors`); the parent groups it lacks are made too ([Parameter groups](#parameter-groups-mitcad2180)) | `group`: its path |
+| `rename_parameter_group` | `group`, `new_group` (the whole new path) | `group`: the new path |
+| `delete_parameter_group` | `group`: its parameters move to its parent group, its subgroups up a level | `moved`: the parameters that were in it |
+| `set_parameter_group` | `names` (user parameters), `group` (`&quot;&quot;`: out of their groups) | `group` |
+| `set_units` | `length`: the document&#x27;s length unit (`mm`, `cm`, `m`, `in`, `ft`, …) | `changed` |
+| `group_features` | `features` (uids of a run of features next to each other in the timeline, in any order, none in a group yet), `name` (default the next free `Group&lt;n&gt;`) | `name` |
+| `ungroup` | `name` | the features stay |
+| `rename_group` | `name`, `new_name` | |
+| `recompute` | `all` (default false): every feature evaluated again from the start, without cached or stored results ([Recompute All](#recompute-all-mitcad1982)) | `notices`: one information for each drawing of a design file written before mitcad#1293 whose views were pinned to the bodies shown (*Drawings in the design*), when there are any; with `all`, `changed` |
+| `sketch.*` | see [Sketch commands](#sketch-commands) | |
+
+- Parameters copied from another document retain that document&#x27;s default
+  units for implicit units inside expressions. The `parameters` query and
+  saved parameter record expose them as `expression_units` (`length`,
+  `angle`). Editing the expression or applying a configuration keeps these
+  defaults; the parameter&#x27;s own `unit` still takes precedence for its
+  dimensions. Changing the destination document&#x27;s units does not reinterpret
+  these copied expressions. Their parameter references remain editable.
+
+## Sketch commands
+
+Results of editing commands: `entities` (new points and curves),
+`constraints`, `dimensions` (new ids), `parameters` (created), `texts`,
+`removed` (when anything was removed), `made` (the main curves the tool
+made, in order) and `status` (as the `sketch` query: `dof`,
+`fully_constrained`, `redundant`, `conflicts`). A drawing command&#x27;s
+result also has `inputs` (mitcad#1897): each point input field with the
+point at it as written (`{&quot;start&quot;: &quot;p3&quot;, &quot;through&quot;: null, &quot;end&quot;: &quot;p4&quot;}`;
+`null` where the command makes no point of its own; a spline&#x27;s `points`
+as a list), and with expression coordinates `coordinates`, see [Point
+coordinates as expressions](#point-coordinates-as-expressions-mitcad1897).
+
+### Components and occurrences &gt; Component commands and queries
+
+| Command | Fields | Result |
+|---|---|---|
+| `create_component` | `name` (optional), `transform` (optional), `activate` (default true), `policy` (optional: a preset name or settings, [Design policy](#design-policy)) | `component`, `occurrence`, `name`; `placed_in`, `instead_of`, `placement_warning` when it went beside an active component that takes no components ([Design policy](#design-policy)) |
+| `components_from_bodies` | `bodies` | `components`: `feature`, `component`, `name` |
+| `activate_component` | `component` (uid or name; `C0` the root), `opening` (default false: one undo step; true: as the document opens, mitcad#426, with no undo step and no new revision, so the document stays as modified as it was and nothing is recomputed; the application activates again the component a design read from a file stores as active, mitcad#1678, which checks it can still be active, and the root of an import) | `component`; with `opening` also `previous`, the component that was active |
+| `rename_component` | `component`, `name` (unique) | `renamed_body`: `uid`, `name` of the body renamed with it, or null |
+| `ground_occurrence` | `occurrence`, `grounded` (default true) | |
+| `set_occurrence_flexible` | `occurrence`, `flexible` (default true) | `flexible`; its component&#x27;s joints move in its parent for it alone, and its free parts are placed there by the parent&#x27;s joints alone ([Flexible subassemblies](#flexible-subassemblies-mitcad1793)) |
+| `set_occurrence_visible` | `occurrence`, `visible`, or `expression` (a condition; [Bindings](#bindings-values-from-expressions)) | |
+| `set_occurrence_transform` | `occurrence`, `transform`, `capture` (default false) | `feature`: the capture, or null |
+| `copy_occurrence` | `occurrence`, `transform` (optional) | `occurrence`, `name` |
+| `paste_new` | `occurrence`, `transform` (optional) | `component`, `occurrence`, `name` |
+| `delete_occurrence` | `occurrence` | `deleted`: features; `notices` for the cut-scope exclusions it dropped. What a joint that goes with it placed stays where it is (mitcad#1811), a move of it on the timeline taken into account |
+| `insert_component` | `path` or `library` ([Component libraries](#library-parts)), `link` (default true), `transform`, `name`, `base` (directory of relative paths), `mount` (placed by a mount frame instead of `transform`, [Mount frames](#mount-frames)), `parameters` (linked with options, [Options of inserted components](#options-of-inserted-components)), `copy_into_project` (default false: a linked file outside the project copied into it first, [Linked designs from outside the project](#linked-designs-from-outside-the-project-mitcad1719)) | `component`, `occurrence`, `name`, `bodies` (the new component&#x27;s), `frames` (its mount frames: `name`, `kind`, `joint`, `pitch`, `cells`, `footprint`, `feature` (the joint origin), `occurrence`), `joint` and `joint_name` (a mount placement&#x27;s, else null), `mount` (what the placement did, as `mount_preview` answers); with `parameters` also `moves` and `refused`; with `copy_into_project` also `copied` |
+| `update_links` | `base` (optional) | `messages` |
+| `reparent_occurrence` | `occurrence` (path from the root), `parent` (path; empty: the root), `with` (more paths of the same parent that go along, mitcad#1847) | see [Moving an occurrence to another parent](#moving-an-occurrence-to-another-parent) |
+
+### Joints &gt; Commands and queries
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_joint` | `kind`, `slide_axis`, `a`, `b` (origins; `occurrence` by uids or names from the component), `offset`, `angle`, `flip`, `limits`, `position`, `start` (where the free motions start, as the definition&#x27;s; `{&quot;tz&quot;: 0, &quot;rz&quot;: 0}` puts a cylindrical joint&#x27;s origins together as the Joint command does), `name`, `component` (the active one when left out) | `uid`, `name`, `parameters` (created), `state`, `solved` |
+| `add_as_built_joint` | `kind`, `slide_axis`, `a`, `b` (occurrence paths), `origin`, `limits`, `position`, `name`, `component` | the same; `relative` recorded from the placements at the marker |
+| `add_rigid_group` | `occurrences` (two or more, placed in the component), `name`, `component` | `uid`, `name` |
+| `drive_joint` | `joint` (uid or name; of a shared name the only joint, [Feature names are not unique](#feature-names-are-not-unique-mitcad1107)), `values` (per motion a [value](#values), or null to take the position away) | `uid`, `parameters` (created), `state`, `values`; one undo step `Drive Joint1` |
+| `drag_occurrence` | `occurrence` (uid, name or path; a path through a flexible occurrence drags in its parent, [Flexible subassemblies](#flexible-subassemblies-mitcad1793)), `point` (in the parent component&#x27;s coordinates, moving with the occurrence; its origin when left out), `target` | as `joint_drag`; one undo step `Drag Pin:1` |
+
+## Assembly constraints
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_constraint_set` | `rows` (as above; occurrences also by names from the component, `Pin:1`), `name`, `component` (the active one when left out) | `uid`, `name`, `parameters`, `state`, `solved` |
+
+### Import and export &gt; .f3d import with the timeline
+
+The result: `file`, `design`, `items` (timeline items), `counts` (items
+per outcome: `parametric`, `partial`, `fallback`, `skipped`) and
+`report`: per design `parameters` (imported, as values, renamed,
+skipped, mismatched), `items` (`index`, `name`, `type`, `outcome`,
+`features`, `verified`, `note` (the agents&#x27; text, with the sketch&#x27;s ids)
+and `note_message` (the same in plain words, which the import report
+shows; mitcad#1741), `component` when not the root,
+`geometric_deviation`: the largest distance in mm beyond 0.001 mm at
+which a lookup of its decoded inputs took the replay&#x27;s geometry for the
+file&#x27;s, when one did; `exact_retry` when it was tried again on the
+file&#x27;s stored state before it: `state`, `bodies` (`keep` or `replace`),
+the replayed bodies `kept` and `replaced` and whether it `matched`
+there, mitcad#283), `retry_question` (`item`, `answer`: where the
+import asked about those bodies, and the answer), `geometric_tolerance`
+(the option used),
+`history` (`states`, `built`, `matched`, `reached_end`), `bodies` (each
+of the file&#x27;s stored solids with `file_volume`, the replayed body it
+matched, `volume_difference`, `max_deviation`, `relative_difference`;
+the last is missing when the boolean differences did not finish in
+time, were left out because every sample lay within 0.01 mm, or gave
+more than the deviations allow; `file_faces` and `mitcad_faces`, the
+faces of both, mitcad#1175),
+`extra_bodies`, `warnings` (among them one that names the final bodies
+that are not those stored in the file: a stored body the replay has none
+for, a volume more than 1e-6 relative or a number of faces other than
+the file&#x27;s, a replayed body the file does not store, mitcad#1175),
+`components` (`components` made,
+`occurrences` placed, `external` occurrences of other documents placed
+as occurrences of empty components, `linked` those of them filled from their
+documents&#x27; files, `placed_inside` the captured positions inside them
+that placed copied occurrences, `items` per component), `joints`
+(`joints` that came in as joints, their `fixed_sides` and
+`inserted_sides` (on components of other documents), joints
+`kept_as_built`, `as_built` joints, joint `origins`, `grounded`
+occurrences, captured `positions`, `skipped` items), `references` (the
+documents the design refers to, below), `appearances` (below), `stopped`
+when the import was stopped, `low_memory` when it ran low on memory, and
+`upright` for a design modelled with another up direction (below).
+
+### Import and export &gt; FreeCAD import (.FCStd)
+
+The result: `file`, `design` (the document&#x27;s label), `items` (objects),
+`bodies`, `counts` (objects per outcome: `body`, `component`,
+`occurrence`, `parametric`, `partial`, `fallback`, `included`,
+`skipped`) and `report`:
+
+- `parameters`: per parameter `name`, `source`, `object` and its `cell`,
+  `property` or `constraint`, `describe`, FreeCAD&#x27;s expression
+  `freecad`, MitCad&#x27;s `expression`, `value`, `freecad_value`, `outcome`
+  (`parameter`, `value`, `mismatched`, `skipped`) and `note`;
+
+### Import and export &gt; .ipt import
+
+`{&quot;cmd&quot;: &quot;import_ipt&quot;, &quot;path&quot;: &quot;part.ipt&quot;, …}` (C++ `Document::command`,
+or `Document::import_ipt(path, json)` for the report alone) imports an
+`.ipt` part file (mitcad#60; `core/ffi/src/ipt_import.rs`, the reader is
+[core/ipt](../../ipt/README.md)):
+
+- **With its history** (the default when the file&#x27;s definitions segment
+  has features or parameters; stages 2 and 3): the part&#x27;s parameters with
+  their expressions, its sketches, work planes and features, decoded into
+  the import&#x27;s dump IR (`mitcad_ipt::design`) and replayed by the same
+  importer as the `.f3d` import ([.f3d import with the
+  timeline](#f3d-import-with-the-timeline)): each feature is checked
+  against the state of the ASM history stored in the B-rep record that its
+  operation made, and comes in as the bodies of that state where it
+  cannot be replayed (`fallback`); the final bodies are compared with the
+  stored ones. The report adds `history` (true), `parameters` (the
+  definitions segment&#x27;s parameter records: `records`, `model`, `user`,
+  `outside` (not the part&#x27;s: annotations, reference dimensions, features&#x27;
+  own tables), `internal` (`RDxVar&lt;n&gt;`), `unread`), `expressions`
+  (`translated`, `agree`: evaluated to the stored value, `differ`,
+  `not_translated`, `computed` (parameters whose value the model computes,
+  not their expression: the stored value comes in), each `name: why`),
+  `features` (items with a history
+  state), `features_with_states` (of them, those whose state the history
+  has), `counts` (items per outcome), `design` (the importer&#x27;s report:
+  `items`, `parameters`, `history`, `bodies`, `warnings`, as for
+  `import_f3d`), `design_text` (its text), `replayed` (false when the
+  hang watchdog gave up on the replay outside its items, so that the stored
+  bodies came in without the timeline; mitcad#507) and `seconds` {`read`,
+  `import`}; `imported` lists the document&#x27;s bodies after the replay
+  (`feature` is the feature that made the body, `feature_name` its name
+  for a person, mitcad#1741). Sheet-metal faces,
+  flanges on one edge and cuts through the sheet replay as `sheet_rules`
+  (named `Sheet rules &lt;style&gt;`, before the first face), `sheet_face`,
+  `sheet_flange` and `sheet_cut` (mitcad#211; the `.f3d` import&#x27;s base and
+  edge flanges likewise, its open and flat hems as `sheet_flange`s of 180
+  degrees, mitcad#1364, its rolled hems as flanges past 180 degrees with no
+  wall and its teardrop, rope and double hems as flanges with that `hem`
+  form, mitcad#1378; `core/import/docs/f3d-sheet-metal.md`, *Sheet metal*).
+
+### Import and export &gt; .iam import
+
+The command&#x27;s result: `file`, `occurrences` (placed) and `report`:
+`format` (`iam`), `release`, `units`, `unit_code`; `occurrences` (counts:
+`placed`, `suppressed`, `hidden`, `of_missing_files`, `not_placed`,
+`without_file`, `without_placement`, `copied`, `not_rigid`: a placement
+that is not finite or flattens space, placed at the origin); `parts` (part files:
+`files`, `imported`, `missing`, `failed`, `identity_confirmed`,
+`identity_differs`, `replayed`, `as_bodies`; `without_geometry`: parts whose files
+hold no bodies, `without_geometry_reported`: of them those an assembly&#x27;s
+translation report says something of, `bodies_not_found`: parts whose
+result lists bodies not found, mitcad#1913); `history` (the option);
+`assemblies` (sub-assembly files); `resolution`
+(files per way they were found); `files` (each: `saved`, `path`, `found`,
+`kind`, `status`, `identity`, `occurrences`, `component`, `translation` (what
+the translation report of an assembly converted from another format says
+of a part without geometry, mitcad#1913), and for parts
+`part`: the part import&#x27;s `bodies`, `solids`, `valid`, `not_built`,
+`history` (the part&#x27;s design was read), `outcome` (`replayed`: its
+design replayed and copied into the component; `bodies`: its stored
+bodies), `reason` (why `bodies`: `the stored bodies chosen` without
+`history`, `the part has no design history`, `the replay failed: &lt;error&gt;`,
+`the replay hung: &lt;notes&gt;`; null when replayed), `items` (the replay&#x27;s
+timeline items), `verified` (of them, those checked against the part&#x27;s
+history), `parameters` (made), `counts` (items per outcome), `features`,
+`hangs` (the watchdog&#x27;s notes), `warnings` (how many), `units`,
+`material`, `geometry` (as `import_ipt`&#x27;s), `seconds`);
+`display`, `boxes`, `centers` (each `compared`, `agree`, `worst` in mm,
+`failures`); `pass` (every display and range box check agrees);
+`occurrence_list` (each placed or suppressed occurrence with its path
+name, `file` index, `occurrence` uid, `grounded`, `hidden`, `copied`,
+`checks`);
+`warnings`; `seconds`.
+
+### Files and version history &gt; Comparison of versions
+
+| Field | Content |
+|---|---|
+| `identical`, `summary` | nothing differs; one line, `d3 20 mm -&gt; 25 mm, +1 feature, 2 features modified` |
+| `document` | field changes: `field`, `from`, `to` (null: not there), `text` |
+| `parameters` | `kind` (`added`, `deleted`, `modified`), `name`, `renamed_from`, `owner`, `owner_name`, `from` and `to` (`expression`, `unit`, `value`, `text`, `comment`, `kind`, `owner`, `favorite`, `group` when the parameter is in one), `fields` (what differs), `text` |
+| `features` | in `to`&#x27;s order, deleted ones where they were: `kind` (also `moved`), `uid`, `name`, `type`, `from_index`, `to_index`, `moved`, `fields` (field changes), `values` (`slot`, `label`, `from_parameter`, `to_parameter`, `from`, `to` in mm or rad, `from_text`, `to_text`, `text`), `sketch` (`entities`, `constraints`, `dimensions`: `from`, `to` counts and `added`, `deleted`, `modified` ids; `moved`), `text` |
+| `components`, `occurrences`, `bodies`, `groups`, `views`, `analyses`, `appearances`, `flat_patterns` | `kind`, `uid` (not for groups, views and analyses; the body&#x27;s for Flat Patterns), `name`, `fields`, `text` |
+| `geometry` | with the geometry: `bodies` (those that differ: `kind`, `uid`, `name`, `volume` and `area` as `from`, `to`, `change`, `relative`, `text`), `volume`, `area` (sums), `errors` |
+
+### Component libraries &gt; Materials of inserted components
+
+A component inserted with `insert_component`, from a library (`library`)
+or a file (`path`), linked or as a copy, has the materials and
+appearances its source design gives its bodies, so that its masses,
+parts list and looks are those of the source:
+
+- **Linked with options** (`parameters`, [Options of inserted
+  components](#options-of-inserted-components), mitcad#1923): the derived
+  part&#x27;s bodies take what the source design, in the part&#x27;s row and
+  values, gives them, by the same rules: when it is inserted, when its
+  source is read again (`update_library_parts` with another version or
+  row, `update_links` and `update_link` for a linked file that changed)
+  and when `set_component_parameters` changes its row. To know which
+  bodies the source shows, its design is evaluated once more then, unless
+  it gives no body a material or an appearance. What it gave each body is
+  recorded on the component&#x27;s link (`given`); a body whose material or
+  appearance was set by hand, or by a binding, keeps it. Changed values
+  of its options alone do not read the materials again. A copy has the
+  design&#x27;s own parameters and takes no options (`&quot;link&quot;: false` with
+  `parameters` is refused); it brings its materials as every copy does.
+
+### Component libraries &gt; Standards and suppliers of library rows
+
+A part with options (inserted with `parameters`) is named by its
+component&#x27;s `standard` as before.
+
+### Configurations: options, rows and rules &gt; The table
+
+`configurations` in the design file and in `set_configurations`:
+
+| Field | |
+|---|---|
+| `options` | names of user parameters, in choice order: the order in which the cascade repairs them and the choosers show them |
+| `closed` | default false. An **open** table allows every combination the rules allow; a **closed** table allows only its rows&#x27; combinations |
+| `parameters` | other parameters the rows set (a closed table only, as tables did before mitcad#798) |
+| `default` | a row&#x27;s name; the first row when left out |
+| `rows` | presets: `name` (unique; what `apply_configuration`, `library.config`, BUILD&#x27;s `build.rows` and `derived_part.config` name), `values` ({parameter: expression}: the options&#x27; constants and a closed table&#x27;s `parameters`), and optional `designation`, `part_number`, `supplier_url` |
+| `rules` | see [Rules](#rules) (mitcad#799) |
+
+- **The row of a combination.** The row whose option values the
+  parameters have (all its values in a table without options) is the
+  combination&#x27;s row; it gives the designation, the part
+  number and the supplier URL. Any other combination of an open table
+  takes the library&#x27;s designation pattern with the option values in
+  braces (`ISO 4762 M{Size}x{Length}`: a text option&#x27;s text, a number
+  option&#x27;s number in its unit without the unit, `16`), as BUILD writes
+  `{L}`. A closed table refuses a combination that is no row, and a
+  command that chooses its options (`configure`, `set_parameter` of an
+  option, the cascade) also sets the row&#x27;s other `parameters`, except
+  those the command sets itself.
+
+- **Problems** (`problems` of the queries; `set_configurations` and
+  opening a file refuse the table with the first): an option or parameter
+  that does not exist, is not a user parameter, or is listed twice; a
+  parameter that is both; an option of an open table among `parameters`
+  of rows (an open table&#x27;s rows set options only); a row without a name,
+  two rows with the same name, a value for a parameter not in the table, a
+  row option value that is not a constant, a closed table&#x27;s row without a
+  value for an option (`A: no value for Size`), two rows of a closed table
+  with the same combination (`B: another row has the same Size and
+  Length`), a value its parameter refuses (unit, cycle, syntax, a strict
+  limit: `A: d = 1 deg: …`), a default that is no row, and the rules&#x27;
+  problems ([Rules](#rules)).
+
+- **Old tables.** A table with `selectors` (before mitcad#798) opens as a
+  closed table: each selector becomes a text parameter of its name (the
+  next free name, `Size2`, when a parameter already has it, with a
+  warning), each row&#x27;s `select` becomes its values of those options (as
+  texts: `&quot;Size&quot;: &quot;&#x27;M5&#x27;&quot;`), and the new options take the values of the
+  row the parameters have (else of the default row). Row names, the
+  default, `parameters` and their values stay. An old table without
+  selectors (its rows chosen by name) is closed too: a table with
+  `parameters` and no `options` is always read as closed. The file is written in the
+  new form from then on; `set_configurations` reads the old form the same
+  way (the new parameters and the table are one undo step).
+
+### Configurations: options, rows and rules &gt; Allowed values
+
+- `add_parameter` and `set_parameter` take `values` as a list of
+  expression texts or numbers (in the parameter&#x27;s unit); `null` or `[]`
+  removes it in `set_parameter`. The `parameters` query&#x27;s `limits` has
+  `values` (as written, or null), `values_value` (evaluated: mm or rad for
+  a number, the texts for a text) and `values_text` (`[&quot;300 mm&quot;, …]`).
+  The design file stores `values` with the parameter; undo, copies and
+  renames treat it as the other limits; the parameters CSV has a `values`
+  column (the list as a JSON array of expression texts, `[&quot;300
+  mm&quot;,&quot;500 mm&quot;]`; empty for none).
+
+### Configurations: options, rows and rules &gt; Rules
+
+- **Renames and deletes.** Renaming a parameter rewrites the rules&#x27;
+  conditions and action expressions and `option` names; a parameter that
+  a rule uses cannot be deleted (`parameter Wall is used by the rule
+  Thick walls`), nor an option or a row&#x27;s parameter (`configurations:
+  option Color of the table does not exist`, as before mitcad#799). The
+  rules are checked first: an option that a rule uses is refused with the
+  rule&#x27;s name. The
+  `parameters` query gives each parameter `option` (true for an option of
+  the table) and `rules` (the names of the rules that use it).
+
+## Options of inserted components
+
+A library part, a linked design and a BUILD part have options of their
+own (mitcad#801; [docs/configurations.md](../../../docs/configurations.md),
+&quot;Inserted components&quot;, decisions 8 and 11): `parameters`, values of the
+source&#x27;s options (and other user parameters), each an expression of
+**this** design&#x27;s parameters. The model is
+`core/model/src/part_options.rs` (the source&#x27;s rules, the combination,
+the choosers&#x27; JSON) and `core/model/src/document/component_options.rs`
+(the commands).
+
+- **How it is made.** A component inserted with `parameters` (with
+  `library` or with `path`, linked; a copy has the design&#x27;s own
+  parameters and is refused) is made by a `derived_part` feature, the
+  feature BUILD&#x27;s parts have: the design keeps the source&#x27;s design in
+  `library_sources` (a linked file&#x27;s as a source with an empty `library`
+  and its `path`), and the part evaluates it in the row `config` (else the
+  default row) with the `parameters` at recompute. A change of a parameter
+  the values use recomputes that part only; the design needs no library to
+  open. The component is linked (read only, `link.feature` is the derived
+  part) and has the source&#x27;s mount frames as joint origins on the part&#x27;s
+  frames (`F7:mount(name)`), so that they follow its options;
+  `insert_component` with `parameters: {}` gives a component that can take
+  options later. `derived_part.parameters` is the same field: a value may
+  be a number (mm or rad), a text (a text option&#x27;s, `&#x27;Black&#x27;`) or any
+  expression, in the source&#x27;s parameter&#x27;s unit.
+
+| Command | Fields | Result |
+|---|---|---|
+| `insert_component` | `parameters` ({option: expression or number}) beside `path` or `library` | as without, plus `moves` and `refused` |
+| `set_component_parameters` | `component`, `parameters` ({option: expression or number; null removes the component&#x27;s own value, so the row&#x27;s holds}), `config` (another row to start from; not for a BUILD part, whose row is `build_edit`&#x27;s) | `component`, `name`, `part`, `moves`, `refused` and the component&#x27;s options as `library_parts` gives them; undo step `Change Options of Shelf board` |
+| `update_library_parts` | a part with options: its `rev` and `config` as for other parts (parts with and without options are changed apart) | `changes` |
+| `build_place` | `part.parameters` ({option: expression}) beside `part.config`; the command&#x27;s own `parameters` win for a name in both, and the cut length is `length`&#x27;s | as without |
+
+| Query | Fields | Result |
+|---|---|---|
+| `configure` | `component` (an inserted component or a BUILD part) and optional `parameters` (values to try, by option, as `set_component_parameters` takes them) | the `configure` answer (`options`, `row`, `designation_values`, `moves`, `refused`, `problems`) for that component&#x27;s source with its values, and `designation`; its bound options are `driven` and have `bound` true and `parameter` (the expression). The tried constants may move; nothing changes |
+| `library_parts`, `parts_list` | | a component with options has `options`: `part`, `source`, `config`, `parameters` (its values as written: the part&#x27;s own expression, or the name of the design&#x27;s parameter), `row`, `designation`, `error` (the rule a bound value breaks, or why the source cannot be made; null) and `options` (as the `configure` query&#x27;s) |
+
+Tests: `core/model-tests/links/src/component_options_tests.rs` (library
+parts bound and constant, the cascade&#x27;s moves, a bound value that breaks
+a rule, two components of one source, the parts list&#x27;s designation, the
+`configure` query, a linked design with options) and
+`core/model-tests/build-frames/src/options_tests.rs` (a BUILD part&#x27;s cut
+length through `parameters`).
+
+## Configurations and tables
+
+**Option values from a column.** A parameter&#x27;s `values` limit
+([Allowed values](#allowed-values)) can be a table column instead of a
+list: `&quot;values&quot;: &quot;Screws.Size&quot;` in `add_parameter`, `set_parameter`, the
+`parameters` query and the design file (which also reads the list of that
+one entry, `[&quot;Screws.Size&quot;]`; a column is a whole list, never mixed with
+listed values).
+
+**Combinations in a table.** The rule action `in_table` requires the
+values of some options to be a row of a table:
+
+- Renaming an option renames its key; renaming the table or a column
+  rewrites the action. `rules` of the `parameters` query names the rule
+  for each mapped option.
+
+### BUILD: profile assemblies &gt; derived_part
+
+The first body of a placed part&#x27;s component (named `Part&lt;n&gt;`). To make
+it, the model:
+
+1. evaluates the source&#x27;s design with the configuration row `config`
+   (the source&#x27;s default when left out) and `parameters` set ({the
+   source&#x27;s user parameter: a [value](#values)}; a cut-to-length part
+   always lists its length parameter);
+
+- **Editing.**
+  - The component can be activated and given features like any other
+    component: a sketch on `F7:part(...)` and a hole, a cut.
+  - Paste New copies the derived part with its own `parameters`. Move to
+    Component, of its bodies and of its occurrence (another parent), keeps
+    it.
+  - Convert to Features (`convert_derived_part`, mitcad#1815) replaces it
+    with its source&#x27;s own features, every reference to it rewritten
+    ([Convert to Features](#convert-to-features-mitcad1815)).
+  - Results are cached by the source&#x27;s digest, the row, the parameters&#x27;
+    values and the ends; they are not kept in the result store (the
+    source is evaluated again when the design opens).
+  - `parameters` take lengths (a number is millimetres). A length outside
+    the `build` block&#x27;s limits is a warning of the feature (the commands
+    refuse it).
+
+### BUILD: profile assemblies &gt; Commands
+
+| Command | Fields | Result |
+|---|---|---|
+| `build_place` | `part` (`{&quot;library&quot;, &quot;url&quot;, &quot;rev&quot;, &quot;component&quot;, &quot;config&quot;}`, or `{&quot;source&quot;: &quot;S1&quot;, &quot;config&quot;}` to reuse a source), `at` (below), `rotate` (an angle: 0, 90, 180 or 270 deg on a part&#x27;s side or end, any angle on a plane or a face, mitcad#2046; a number is radians), `flip` (true: the other end first), `length` (a value, or `{&quot;bind&quot;: {&quot;occurrence&quot;, &quot;geometry&quot;}, &quot;mode&quot;: &quot;face&quot;/&quot;centre&quot;/&quot;through&quot;, &quot;add&quot;}`, or to a picked face `{&quot;mode&quot;: &quot;to_face&quot;, &quot;face&quot;: {&quot;occurrence&quot;, &quot;geometry&quot;}, &quot;offset&quot;}`, *Length to a face*; left out: the source&#x27;s default), `mitre` (`{&quot;angle&quot;, &quot;cut&quot;: &quot;new&quot;/&quot;existing&quot;/&quot;shared&quot;/&quot;none&quot;}`; left out: none, also on a square corner; `shared` on a corner at another angle at offset 0, mitcad#427; every cut keeps the lengths as long points and a shared one makes the outer corners meet, mitcad#443), `tilt` (on a side, mitcad#444: an angle from -80 to 80 deg, positive towards the target&#x27;s end B; *Tilt*), `parameters` (other source parameters), `name`, `limits` (a part that slides on another, a carriage on its rail, mitcad#2088: `{&quot;min&quot;, &quot;max&quot;}`, lengths from the target&#x27;s end A to the part&#x27;s frame, each left out or null for its default; refused for another part; *BUILD: drags and travel limits*) | `component`, `occurrence`, `name`, `features` (everything it added), `joint`, `bound`, `adds`, `warnings`, `place` (`side`, `end`, `frame`, `geometry` or `grounded`); undo step `Place &lt;designation&gt;` |
+| `build_edit` | `component`, and any of `at.offset`, `at.from` (on a side or a rail, mitcad#417: `a`, `b` or `middle`, on a side `gap`, mitcad#1401; an offset alone is from the part&#x27;s reference, a `from` alone keeps the part where it is and recomputes its offset; on a plane or a face, mitcad#2046: `at.offset` is off it along its normal as `build_place` takes it, a bound length&#x27;s ray moving with it, and a `from` is refused), `rotate` (quarter turns on a side or an end, any angle on a plane or a face), `flip` (true or false: which end meets), `length` (a value detaches, a `bind` binds), `ends` (`{&quot;a&quot;: {&quot;angle&quot;, &quot;tilt&quot;}, &quot;b&quot;: ...}`; null squares an end; the length stays the long point, mitcad#443), `tilt` (a part on a side, mitcad#444: its tilt again, its ends recut; 0 squares it), `config`, `parameters`, `machining` (`[{&quot;end&quot;: &quot;a&quot;/&quot;b&quot;, &quot;hole&quot;: {&quot;diameter&quot;, &quot;depth&quot;, &quot;thread&quot;}}]`: the part&#x27;s own end machining, not a connector&#x27;s; it replaces the whole list, an empty list takes it away), `shared_mitre` (`a` or `b`, on its own: the shared miter with the end this end meets, mitcad#1940, *Ends that meet*), `limits` (a part that slides on another, mitcad#2088: its travel limits again, as `build_place` takes them, each left out or null for its default; an offset outside the limits is refused), `joint` (`{&quot;end&quot;, &quot;condition&quot;, &quot;through&quot;}`, on its own: the condition of the joint an end of a profile along a sketch line is in, mitcad#2200, *Joint conditions*) | `changed` (`offset`, `from`, `rotate`, `flip`, `detached`, `length`, `bound`, `tilt`, `ends`, `config`, `parameters`, `machining`, `limits`; a shared miter: `ends`, `length`, `moved`; a joint&#x27;s condition: `joint`, `along`, `ends`); undo step `Edit &lt;name&gt;`, a shared miter&#x27;s `Shared miter of &lt;name&gt; and &lt;name&gt;`, a joint&#x27;s `Joint of &lt;name&gt; and &lt;name&gt;: &lt;condition&gt;`; a part&#x27;s automatic name follows its new designation in the same step (mitcad#2030, *BUILD: a part&#x27;s automatic name*) |
+| `build_connect` | `junction` (an id from `build_junctions`), `part` (as `build_place`&#x27;s), `fasteners` (default true), `machining` (default true), `name` | `component`, `occurrence`, `adds`, `warnings` (a fastener that cannot be read is left out with a warning); undo step `Connect &lt;designation&gt;` |
+| `build_panel` | `at` (`{&quot;occurrence&quot;, &quot;geometry&quot;, &quot;point&quot;}`: a face or a slot frame of one of the frame&#x27;s profiles), `part`, `thickness` (for a part whose thickness is a parameter), `parameters`, `name` | `component`, `occurrence`, `bound`, `fits` (false, with `reason`, when a fixed-width sheet is too narrow or too wide), `adds` (the clamps of a surface panel); undo step `Place &lt;designation&gt;` |
+| `build_remove` | `component` | `removed`: `components` (it and what it `adds`), `features` (its bound lengths, its holes in other parts, and what depends on them), `detached` (the bound lengths of other parts that end on it or start from it, detached first, so those parts keep their lengths) and `freed` (mitcad#1811: the parts placed on it, not grounded, that stay where they are, freed of it: their joint to it goes, they keep their pose as a part placed without a joint, their bound lengths to it become typed lengths as `detached` says); the joints of what goes, also those of a part joined to it from outside (a shaft through its hole), go, and what they placed stays where it is, a move of it on the timeline taken into account; `notices`: one information per freed part in words (&quot;&lt;part&gt; stays where it was, no longer placed on &lt;removed&gt;.&quot;, its occurrence its place) and the cut-scope exclusions it dropped (mitcad#1236); undo step `Remove &lt;name&gt;`, which brings all back |
+| `build_upgrade` | | `upgraded` (the connectors and fasteners placed again) and `count`: the slot connectors and their fasteners that the first placing rule placed, placed by the current one (*Where a connector goes*, mitcad#1115), and the fasteners of the current rule held by a mount frame the wrong way round, set right (mitcad#2001); undo step `Place connectors by the current rule`, none when nothing changes. The application and `mitcad-cli` run it when they open a design; a refusal leaves the design as loaded, with a warning (mitcad#1151) |
+
+### BUILD: timber construction &gt; Members along an edge
+
+`build_place` takes `along`: a member laid along a straight edge, lying
+on a face beside it (a batten along a plate&#x27;s edge, flush with it):
+
+- **Editing** (`build_edit`): `along` (`{&quot;occurrence&quot;, &quot;edge&quot;, &quot;face&quot;,
+  &quot;inset&quot;, &quot;start&quot;, &quot;end&quot;, &quot;lift&quot;}`, each left out kept) changes the edge
+  frame; `lie` turns the member; `config` changes its row. With any of
+  them the joint&#x27;s turn and the shift that keeps the member flush and on
+  the face are worked out again for the lie and the row&#x27;s section, and
+  `parameters` and `ends` may come along; one undo step (`Edit &lt;name&gt;`),
+  `changed` lists `along`, `lie`, `config`, `parameters`, `ends`. The
+  edge, the face and the offsets are checked as when placing. `length`,
+  `rotate`, `flip`, `at`, `tilt`, `machining`, `cuts`, `to` and `grade`
+  are refused with them (edit them apart); `along` on a member not placed
+  along an edge is refused.
+
+## Motion links
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_motion_link` | `a`, `b` (`joint` by uid or name, `motion`), `coupling` (occurrences of picked geometry by uids or names), `reverse`, `offset`, `as_built` (default: true but for a cam), `name`, `component` | `uid`, `name`, `parameters`, `state`, `solved`; without `offset` and with `as_built`, the offset that keeps the joints where they are at the marker (b&#x27;s value less what the relation gives for a&#x27;s); undo step `Add MotionLink1` |
+
+## Parameter limits
+
+**The `parameters` query.** A parameter with limits also has:
+
+- `limits`: `min`, `max`, `step` (the expressions as written, or null),
+  `strict`, and for each of `min`, `max`, `step`: `&lt;limit&gt;_value`
+  (evaluated, mm or rad, or null), `&lt;limit&gt;_text` (in the parameter&#x27;s unit,
+  `&quot;300 mm&quot;`) and `&lt;limit&gt;_number` (the number in the parameter&#x27;s unit);
+
+- `unclamped` (the expression&#x27;s result before the limits, mm or rad) and
+  `unclamped_text`; `value` and `text` are the limited value;
+
+- `limited`: `min`, `max`, `step` or null;
+
+- `limit_message`: what the limit did, in words (`Width is limited to its
+  maximum 300 mm (its expression gives 372 mm)`, `Width is rounded to its
+  step of 1 mm: 33 mm (its expression gives 33.3 mm)`), or null;
+
+- `limit_references`: the parameters its limits use.
+
+## Parameters as CSV
+
+| | Fields | Result |
+|---|---|---|
+| query `parameters_csv` | | `csv`: MitCad&#x27;s table of all parameters, `parameters`: their number |
+| query `parameters_csv_preview` | `csv` | what `import_parameters_csv` would do; nothing changes |
+| command `import_parameters_csv` | `csv` | what it did, as the preview; one undo step `Import Parameters`, none when nothing changes |
+
+- **MitCad&#x27;s table**, header
+  `name,kind,unit,expression,value,comment,favorite,min,max,step,strict`:
+  one row per parameter in creation order, its kind (`user`, `model`,
+  `reference`), its unit as the `parameters` query gives it (`&quot;&quot;` for
+  unitless, `Text` for a [text parameter](#text-parameters), whose value
+  column is its text as it is), its expression, its value as a number in its unit (the
+  shortest decimal that gives the value back: `12.5`, `90` for
+  `90 deg`; the limited value), its comment, `true` or `false` for a
+  favourite, and its [limits](#parameter-limits): `min`, `max` and `step`
+  as written (`10`, `count * 20 mm`, `0.5 mm`; empty when not set) and
+  `true` or `false` for `strict`.
+
+## Text parameters
+
+- **The `parameters` query** gives a text parameter `&quot;unit&quot;: &quot;Text&quot;`,
+  `&quot;text&quot;` its text and `&quot;value&quot;` 0. The `evaluate` query takes `&quot;kind&quot;:
+  &quot;text&quot;` (or a text parameter&#x27;s name as `parameter`) and answers `text`,
+  `references` and `expression`, no `value`.
+
+## Copy and paste of sketch geometry
+
+- **Values.** A driving dimension keeps its value (`value`, mm or
+  radians) and, when its parameter uses other parameters (or it uses a
+  parameter of the design as it is), its `expression` and the
+  `parameters` it uses. A paste takes the expression where every one of
+  those parameters exists in the target design, else the value, and lists
+  the dimension in the answer&#x27;s `values` with a warning. A text that
+  follows a text parameter (mitcad#664) keeps it the same way, else its
+  text.
+
+## Redefine Sketch Plane
+
+- The result: `uid`, `name`, `plane`, `plane_link`, `placement` (the
+  parameters by name, null without one), `plane_changed`, `label`,
+  `parameters` (those made), `warnings` (the sketch&#x27;s) and `frame` (the
+  sketch&#x27;s frame now, when it evaluated); `failed_features` names the
+  later features the move breaks.
+
+## Tables
+
+The other queries:
+
+- `parameters`: each parameter&#x27;s `table_dependencies`, the columns it
+  looks values up in (`[&quot;Screws.Size&quot;, &quot;Screws.dk&quot;]`).
+
+## Filling a closed table
+
+**Generated rows with columns.** `generate_configuration_rows` takes
+`columns`, other columns of the table ([Configurations and
+tables](#configurations-and-tables)):
+
+- Each column sets the parameter of its name in every row, from the first
+  row of the table with the row&#x27;s key (a column of the option&#x27;s kind and
+  dimension, or a unitless one read in the parameter&#x27;s unit, as for the
+  key). A parameter that is an option of the table takes it as the
+  option&#x27;s value; any other becomes a parameter column of the table
+  (`parameters`), and the table becomes closed. An empty cell takes the
+  row&#x27;s value of that parameter out.
+
+## 3D sketches: `spatial_sketch` and `sketch3d`
+
+**Ids.** Points, curves and texts share one numbering (`p1`, `c3`, `t5`),
+relations and dimensions another (`k2`), as in a planar sketch. A command&#x27;s
+result gives the ids it made: `entities` (new points and curves in the
+order they were made), `points`, `curves`, `constraints`, `dimensions`,
+`parameters` (created for new driving dimensions), `removed` (when anything
+was removed), `made` (the main item: the line, arc, circle, spline, point,
+relation or dimension) and `status`; take ids from there or from the
+query. A point input is `[x, y, z]` (a new point, fixed by nothing: its
+coordinates only start the solve) or `&quot;p3&quot;` (an existing point, which joins
+the new curve to it); `[x, y]` is refused, as is a curve&#x27;s id where a point
+is wanted.
+
+### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Fillet of 3D sketches
+
+`sketch3d.fillet` rounds the corner between two lines of a 3D sketch that
+share an end with a tangent arc of a radius, the bend of a tube route:
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.fillet` | `sketch`; `a`, `b` (two lines that share an end: their corner) and/or `points` (corners: points where exactly two ordinary lines end; construction lines are rounded by naming them); `radius` (value: a number, a parameter&#x27;s name or an expression) | one undo step `Fillet in 3DSketch1` for all the corners; `made` the arcs, `fillets` [{`corner`, `lines` [first, second], `arc`, `center`, `tangent_points` [on the first line, on the second], `corner_lines` (the two construction lines to the corner), `full_lines` (construction lines that took the lines&#x27; segment relations)}], `dimension` (the radius dimension), and the edit&#x27;s `entities`, `points`, `curves`, `constraints`, `dimensions`, `parameters` and `status` |
+
+## Copy and paste of 3D sketch geometry
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.paste` | `sketch`; `fragment` (a `sketch_fragment` answer&#x27;s, of a 3D or a planar sketch); `at` [x, y, z] (where the base point goes: where it was for a 3D sketch&#x27;s copy, the origin for a planar one); `plane` (`xy`, `yz` or `zx`: a planar copy&#x27;s plane through `at`, `xy` by default) | one undo step `Paste in 3DSketch2`; `made` (new points, curves and texts in the fragment&#x27;s order), `kept`, `left_out`, `dropped` (linked references left out), `values`, `warnings` (in words), and the edit&#x27;s `entities`, `points`, `curves`, `constraints`, `dimensions`, `parameters` and `status` |
+
+## Convert to Features
+
+**What it makes**, at the part&#x27;s place in the timeline:
+
+- The source&#x27;s features copied as Paste New copies them (new uids,
+  default names; the sketches keep their curve ids), evaluated with the
+  part&#x27;s row: the section sketch and its extrusion. The part&#x27;s
+  `parameters` stand for the source&#x27;s parameters of the same names: the
+  extrusion&#x27;s distance is the very parameter the part&#x27;s length was (a
+  parameter a [`bound_length`](#bound_length) drives keeps driving it).
+  A copied feature&#x27;s own parameter whose expression only names one of
+  the part&#x27;s own parameters gives its slot to that parameter; the part&#x27;s
+  other own parameters go to the first new feature that uses them. The
+  row&#x27;s other parameters come along as user parameters, as Paste New
+  brings a design&#x27;s.
+
+## Point coordinates as expressions
+
+- **Result:** as other edits (the new dimensions in `dimensions`, new
+  parameters in `parameters`, the origin point among `entities` when it
+  was made), and `coordinates`, each coordinate&#x27;s dimension and the
+  parameter it uses: `[{&quot;point&quot;: &quot;p5&quot;, &quot;axis&quot;: &quot;x&quot;, &quot;dimension&quot;: &quot;k7&quot;,
+  &quot;expression&quot;: &quot;w&quot;, &quot;parameter&quot;: &quot;w&quot;}]`.
+
+## Point coordinates as expressions in 3D sketches
+
+- **Result:** as other edits (the dimensions in `dimensions`, new
+  parameters in `parameters`, the origin point among `entities` when it
+  was made), and, when a coordinate was written as an expression,
+  `inputs` (the point at each point input; `null` where none, a spline&#x27;s
+  `points` as a list) and `coordinates` (`[{&quot;point&quot;: &quot;p2&quot;, &quot;axis&quot;: &quot;x&quot;,
+  &quot;dimension&quot;: &quot;k3&quot;, &quot;expression&quot;: &quot;w&quot;, &quot;parameter&quot;: &quot;w&quot;}]`). A command
+  with numbers only answers as before.
+
+## BUILD: a part&#x27;s automatic name
+
+A placed BUILD part is named after its designation (`Profile 30x30 B8
+L=1000`, the library&#x27;s pattern with the part&#x27;s values; a second part of
+the same designation `… L=1000 (1)`, as a free component name). The name
+follows the designation while it is automatic:
+
+- **When:** every command whose step changes what a part&#x27;s designation is
+  made of: a typed length (`build_edit`&#x27;s `length`, Derived Component&#x27;s
+  Length, Press Pull&#x27;s Edit Instead on its free end), a bound length that
+  follows its face (the face&#x27;s part edited), an along-edge member&#x27;s edge or
+  offsets (or the face it lies on moving), a length formula&#x27;s parameters
+  (`set_parameter`), a row or the options (`build_edit`&#x27;s `config`,
+  `parameters`). The part takes the new designation, made unique among the
+  components (when two parts trade designations in one step, each takes
+  the plain name the other leaves).
+
+## Parameter groups
+
+- **Queries.** The `parameters` query gives a grouped parameter&#x27;s `group`
+  (none for an ungrouped one); the `parameter_groups` query lists every group with
+  its `path`, its own `name`, its `parent` and the `parameters` in it, a
+  parent before its subgroups, in the order the groups were made.
+
+## A whole design linked with its components
+
+`insert_component` linked (the default) of a whole design that has
+components (no `parts`, no `parameters`, not a library part) keeps the
+design&#x27;s structure, read only, so that its occurrence can be made
+Flexible ([Flexible subassemblies](#flexible-subassemblies-mitcad1793))
+and moves as a flexible copy does:
+
+- **The linked component** holds the bodies of the design&#x27;s root as its
+  base feature (the link&#x27;s `feature`; it may hold none, as the root of an
+  assembly often has no bodies of its own: the base feature&#x27;s
+  `linked_tree` is then true), and the design&#x27;s mount frames as before.
+
+- **Each component of the design** becomes a component of its own, named
+  as in the design (made unique), holding the component&#x27;s own visible
+  bodies as a base feature (`linked_tree`, in its own coordinates), with
+  the materials and appearances the design gives them. Each occurrence of
+  the design is placed where the design places it at its marker (in the
+  linked component, or in another of these components), grounded,
+  shown and see-through as there; a flexible one keeps its values.
+
+- **The design&#x27;s joints, as-built joints and rigid groups** come along as
+  features of the components they belong to (a joint of the design&#x27;s root
+  is one of the linked component), named as in the design where the name
+  is free. A joint&#x27;s origins are fixed planes at the frames the design
+  gives them (`{&quot;origin&quot;, &quot;normal&quot;, &quot;x_axis&quot;}` on the same occurrence
+  path), its offset, angle, limits and position numbers: nothing of it
+  depends on the design&#x27;s history. Joints that do not hold in the design,
+  suppressed or rolled-back ones, constraint sets and motion links do not
+  come along.
+
+- **Read only.** Every one of these components is refused as the linked
+  component is (&quot;Key is part of Slider, which is linked from
+  slider.mitcad; it changes only with that file&quot;): activating it, adding
+  or editing its features, `drive_joint` of their joints,
+  `set_occurrence_transform`, `set_occurrence_grounded`, deleting an
+  occurrence in it, and making an occurrence in it flexible. A drag moves
+  a part of it only inside a flexible occurrence of the linked component,
+  for that occurrence alone; otherwise it is refused. Shown and
+  see-through stay this design&#x27;s own.
+
+- **Flexible.** The linked component has components in it, so its
+  occurrence can be made flexible (`set_occurrence_flexible`): the
+  design&#x27;s joints then move in the parent for it alone (`drive_joint` with
+  `occurrence`, drags, Animate), and the parent&#x27;s joints may join the
+  design&#x27;s parts (`&quot;occurrence&quot;: &quot;O1/O3&quot;`).
+
+- **Read again** (`update_link`, `update_links`, opening the design):
+  everything is updated in place: the bodies, the occurrences&#x27;
+  placements and grounding, the joints (whose uids stay, so that a
+  flexible occurrence keeps its own values of them, within their new
+  limits), and a component renamed in the design is renamed. New
+  components, occurrences and joints come in. Those the design no longer
+  has go, with the features that depend on them, but a part that a
+  feature of this design uses (a joint of the parent on it) stays where
+  it was with its saved bodies and the line &quot;Key:1 is no longer in
+  slider.mitcad; it stays where it was, as this design uses it&quot;. A
+  flexible occurrence&#x27;s own values of a joint gone are dropped with the
+  line &quot;Slider:1: its own value of Joint1 is dropped, as slider.mitcad no
+  longer has the joint&quot;. The lines are `update_link`&#x27;s `messages` (load
+  warnings for `update_links`).
+
+- **The flat form stays.** A design without components, chosen parts
+  ([Linked parts of a design](#linked-parts-of-a-design-mitcad2130)),
+  designs linked with options, library parts and every link saved before
+  keep the design&#x27;s bodies as one base feature, also when they are read
+  again; chosen parts made whole again by `set_link_parts` with `null`
+  stay flat too.
+
+- **Not with these.** `set_link_parts` is refused (&quot;Slider keeps the
+  components of its design; to link chosen parts of it, insert the
+  design again with Choose parts&quot;), and so is `set_link_envelope` showing
+  it by its envelope (&quot;Slider:1 keeps the components of its design, so it
+  is not shown by its envelope&quot;): a parent&#x27;s joints may join its parts,
+  which neither would keep. Carrying the design&#x27;s joints into those forms
+  is a follow-up.
+
+## BUILD: profiles in parallel
+
+**Editing.** `build_edit` of such a part takes `at.offset`, `at.from` (a
+new From alone keeps it where it is), `at.across` (`middle`, `slot`),
+`rotate` (quarter turns), `length` (a value, or `{&quot;match&quot;: &quot;target&quot;}`),
+`config` and `parameters`: the part is placed anew on the same side with
+what changed (its joint and its derived part edited), in one undo step
+(`Edit &lt;name&gt;`; `changed` lists `offset`, `from`, `across`, `rotate`,
+`length`, `config`, `parameters`). `flip`, `tilt`, `to`, `lie`,
+`at.point` and a bound length are refused; `ends`, `machining`, `cuts`,
+`grade` and `limits` go in a `build_edit` of their own (as for any part).
+`at.across` and `{&quot;match&quot;: &quot;target&quot;}` on a part that is not placed in
+parallel are refused.
+</pre></details></body></html>

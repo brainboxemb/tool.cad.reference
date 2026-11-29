@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad belt_drive</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="belt_drive.json">Native JSON</a></nav><h1>belt_drive</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Placement by picked geometry &gt; Belt Drive</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Placement by picked geometry &gt; Belt Drive
+
+| Query | Fields | Result |
+|---|---|---|
+| `belt_drive` | `first`, `second` (`at` placements, or seats with their link as `gear_pair`&#x27;s), `ratio` (z2 / z1), `profile` (`gt2_2mm`, `gt2_3mm`, `htd_3m`, `htd_5m`, `t5`, `xl`); optional `belt_lengths` (catalogue pitch lengths, mm), `whole_teeth` (false), `min_teeth` (the table above), `max_teeth` (150; at most 1000, mitcad#748: a larger one, meant as &quot;no limit&quot;, is refused with `max_teeth must be at most 1000 teeth, got …`; the search stops anyway at the first tooth count whose pulleys no longer fit between the axes), `min_teeth_in_mesh` (6), `ratio_tolerance` (0.02), `belts` (the nearest belts per candidate, 3), `limit` (20) | `center_distance` (`C`), `axial_offset`, `warning` (as `gear_pair`&#x27;s: the axes pointing opposite ways, else `… put the pulleys in one plane so that they run in one belt&#x27;s plane`), `catalogue` (`given`, `library` or `whole_teeth`), `candidates`: `teeth` (`[z1, z2]`), `ratio`, `ratio_deviation`, `pitch_diameters`, `belt_length` (the pitch length at `C`), `teeth_in_mesh` (on the smaller pulley), `belts` (`length`, `teeth`, `center_distance`, `travel`, `fit`, and for a library belt `library`, `name`, `width`; the smallest travel first), `travel` and `fit` (the first belt&#x27;s), `first` and `second` (`kind`: `toothed`, `profile`, `teeth`); an error when the axes are not parallel |
+
+### Placement by picked geometry &gt; Belt Drive
+
+The `belt_drive` query takes two placements (the pulleys&#x27; axes), a ratio
+and a belt profile and lists the tooth counts that fit, each with the
+catalogue belts that go round them and the tension travel each needs:
+the change of the centre distance from the axes&#x27; distance `C` to the
+distance at which that belt fits (positive: the axes must move apart).
+The belt&#x27;s pitch length at a centre distance is the open belt&#x27;s of
+[Pulleys](#pulleys); the distance for a belt length is found from it.
+The catalogue (`catalogue` in the answer):
+
+- `given`: the pitch lengths of `belt_lengths`;
+
+- `library` (without `belt_lengths`): the closed belts of the parts
+  library (`tools/libraries/profiles/linear-belts.json`, each with its
+  supplier&#x27;s page there; the answer&#x27;s belts name their part as
+  `library`, with its `name` and the belt&#x27;s `width` in mm): GT2 2 mm 200, 280, 400 and 852 mm; HTD 3M 225, 255 and
+  351 mm; HTD 5M 255, 355 and 575 mm. No other belt data is assumed;
+
+- `whole_teeth` (the profiles the library has no closed belts of, GT2
+  3 mm, T5 and XL, or with `whole_teeth`): every whole number of belt
+  teeth, lengths `n * pitch`. The nearest is then at most one pitch of
+  travel away (a pitch of belt length is about half a pitch of centre
+  distance), so the travel says little: the size of the pulleys decides.
+</pre></details></body></html>

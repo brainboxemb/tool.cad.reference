@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad generate_configuration_rows</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="generate_configuration_rows.json">Native JSON</a></nav><h1>generate_configuration_rows</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Configurations and tables</p><h2>Native command JSON Schema</h2><p><a href="../schemas/generate_configuration_rows.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;One configuration row per key of a table&#x27;s column, setting an option to it. Result: rows, added, updated, created, moves. Its reference: model_reference {\&quot;command\&quot;: \&quot;generate_configuration_rows\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;generate_configuration_rows&quot;,
+      &quot;column&quot;: &quot;Size&quot;,
+      &quot;option&quot;: &quot;Size&quot;,
+      &quot;table&quot;: &quot;Screws&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;generate_configuration_rows&quot;
+    },
+    &quot;column&quot;: {
+      &quot;description&quot;: &quot;Its column of keys&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;columns&quot;: {
+      &quot;description&quot;: &quot;Other columns of the table as the closed table&#x27;s parameter columns&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;option&quot;: {
+      &quot;description&quot;: &quot;The option (a user parameter) the rows set&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;table&quot;: {
+      &quot;description&quot;: &quot;The table&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;table&quot;,
+    &quot;column&quot;,
+    &quot;option&quot;
+  ],
+  &quot;title&quot;: &quot;generate_configuration_rows&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Configurations and tables
+
+| Command | Fields | Result |
+|---|---|---|
+| `generate_configuration_rows` | `table`, `column`, `option` (a user parameter), `columns` (optional: other columns of the table as parameter columns, [Filling a closed table](#filling-a-closed-table)) | `rows` (the rows of the column&#x27;s keys, in the table&#x27;s order), `added`, `updated` (row names), `created` (the parameters the columns made), `moves`; undo step `Generate Rows from Screws`, nothing recomputed |
+
+## Filling a closed table
+
+**Generated rows with columns.** `generate_configuration_rows` takes
+`columns`, other columns of the table ([Configurations and
+tables](#configurations-and-tables)):
+
+```json
+{&quot;cmd&quot;: &quot;generate_configuration_rows&quot;, &quot;table&quot;: &quot;Screws&quot;, &quot;column&quot;: &quot;Size&quot;,
+ &quot;option&quot;: &quot;Size&quot;, &quot;columns&quot;: [&quot;d&quot;, &quot;k&quot;]}
+```
+
+- Each column sets the parameter of its name in every row, from the first
+  row of the table with the row&#x27;s key (a column of the option&#x27;s kind and
+  dimension, or a unitless one read in the parameter&#x27;s unit, as for the
+  key). A parameter that is an option of the table takes it as the
+  option&#x27;s value; any other becomes a parameter column of the table
+  (`parameters`), and the table becomes closed. An empty cell takes the
+  row&#x27;s value of that parameter out.
+
+- A parameter the design lacks is made with the column&#x27;s unit (`Text` for
+  a text column, none for a unitless one), its expression the value of the
+  row the options choose now, else of the first row; `created` lists them.
+  A column whose name no parameter can have (`in`, `m`) is refused.
+
+- A row of the same name is updated (listed in `updated` when a value
+  changed), the others added. In a closed table, a row without a value of
+  an option takes the option&#x27;s current value (its constant expression).
+
+- The parameters, the rows and the table are one undo step (`Generate
+  Rows from Screws`); undo takes the parameters made back too.
+
+| | Fields | Result |
+|---|---|---|
+| query `configuration_rows_csv` | none | `csv`: the rows as CSV, `rows`: their number |
+| query `configuration_rows_csv_preview` | `csv` | what `import_configuration_rows_csv` would do; nothing changes |
+| command `import_configuration_rows_csv` | `csv` | what it did, as the preview, and `moves` (the cascade&#x27;s, as `generate_configuration_rows`&#x27;s; empty when nothing changed); one undo step `Import Configuration Rows`, none when the table is already as the file has it; nothing recomputed |
+</pre></details></body></html>

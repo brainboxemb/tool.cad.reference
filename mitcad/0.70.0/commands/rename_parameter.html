@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad rename_parameter</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="rename_parameter.json">Native JSON</a></nav><h1>rename_parameter</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Commands &gt; Timeline and parameters</p><h2>Native command JSON Schema</h2><p><a href="../schemas/rename_parameter.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Renames a parameter; the expressions that use it follow. Its reference: model_reference {\&quot;command\&quot;: \&quot;rename_parameter\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;rename_parameter&quot;,
+      &quot;name&quot;: &quot;w&quot;,
+      &quot;new_name&quot;: &quot;width&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;rename_parameter&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The parameter by its name&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;new_name&quot;: {
+      &quot;description&quot;: &quot;Its new name: not a unit, function or constant&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;name&quot;,
+    &quot;new_name&quot;
+  ],
+  &quot;title&quot;: &quot;rename_parameter&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Commands &gt; Timeline and parameters
+
+| Command | Fields | Result |
+|---|---|---|
+| `rename_parameter` | `name`, `new_name` | |
+
+### Values &gt; Formulas in the style of spreadsheets
+
+- Function names and `PI` are case-insensitive (`FLOOR`, `Floor`,
+  `floor`; `pi`); parameter names, units and `E` are not. A parameter
+  name that is a function or `PI` in any case (`Max`, `pi`, `Sum`) is
+  reserved: `add_parameter` and `rename_parameter` refuse it, and a design
+  file or an import with such a parameter renames it (`Max_1`, a load
+  warning or an import report row) and rewrites the expressions,
+  configuration rows and features that use it.
+
+## Comments
+
+**Targets** take the field names of the `measure` query&#x27;s picks:
+
+| `target` | Pinned to | `label` | `place` |
+|---|---|---|---|
+| `{&quot;feature&quot;: &quot;F7&quot;}` | a timeline feature, while it is in the timeline (also rolled back or suppressed) | its name, `Hole1` | its first body&#x27;s (`F7.b0`) box centre; null without one |
+| `{&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O1/O4&quot;}` | a body | its name, `Body1` | its box centre |
+| `{&quot;body&quot;: …, &quot;face&quot;: &quot;F2:side(…)&quot;, &quot;occurrence&quot;: …}` | a face by topological name, or its pieces after splits | `Body1 › Extrude1 side face` (the feature that made the face and its role) | a planar face&#x27;s middle on its plane (as `measure` gives it), else its box&#x27;s middle |
+| `{&quot;body&quot;: …, &quot;edge&quot;: &quot;E{…}&quot;, &quot;occurrence&quot;: …}` | an edge | `Body1 › edge` | its middle, else a straight edge&#x27;s ends&#x27; middle or a circle&#x27;s centre |
+| `{&quot;body&quot;: …, &quot;vertex&quot;: &quot;V{…}&quot;, &quot;occurrence&quot;: …}` | a vertex | `Body1 › vertex` | its point |
+| `{&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c4&quot;}`, `&quot;point&quot;: &quot;p3&quot;`, `&quot;constraint&quot;: &quot;k2&quot;`, `&quot;dimension&quot;: &quot;k5&quot;` | a sketch&#x27;s curve, point, constraint or dimension (constraints and dimensions share the `k` numbers) | `Sketch1 › line c4`, `Sketch1 › point p3`, `Sketch1 › horizontal k2`, `Sketch1 › dimension k5` | the middle of the points it uses as the sketch last solved |
+| `{&quot;parameter&quot;: &quot;width&quot;}` | a parameter, by its name: a rename (`rename_parameter`, or a value slot&#x27;s `name = expression`) rewrites the target in its own undo step, so the comment follows it and is not orphaned (mitcad#1305) | its name | null |
+| `{&quot;at&quot;: [x, y, z], &quot;component&quot;: &quot;C3&quot;, &quot;occurrence&quot;: &quot;O1/O4&quot;}` | a free point in its component&#x27;s coordinates (`component` empty or left out: the root), following the occurrence as an annotation&#x27;s `at` does | `Point` | the point placed |
+| `{&quot;design&quot;: true}` | the whole design (mitcad#2010): a request about the design as a whole, also in an empty design before any geometry; alone (no other field, no `occurrence`); always found, so never orphaned; `false` is no target | `Design` | null |
+
+## CAM: setups, operations and machines
+
+- **Values** (depths, heights, stepovers, feeds, margins, tool sizes) are
+  JSON numbers in millimetres, mm/min, rpm or degrees, whatever the
+  design&#x27;s units, or **expressions with units** that the design&#x27;s
+  parameters evaluate: `&quot;0.25 in&quot;`, `&quot;thickness + 1&quot;`; a bare number in
+  an expression is in the design&#x27;s length (or angle) unit. A feed&#x27;s
+  expression is a length per minute (`&quot;40 in&quot;` is 40 inches per minute).
+  The program is written in millimetres or inches by the setup&#x27;s
+  `post.units` (`millimetres`, `inches`). An expression follows a
+  `rename_parameter` of a parameter it names, in the rename&#x27;s undo step
+  (the toolpath stays up to date), and `delete_parameter` refuses a
+  parameter a setup&#x27;s or an operation&#x27;s value uses, naming them (`the CAM
+  setup Setup 1`, `the CAM operation Pocket 1 of Setup 1`); a feature&#x27;s
+  parameter a value uses stays as a user parameter when the feature is
+  deleted (mitcad#1830).
+</pre></details></body></html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch3d.add_ellipse</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch3d.add_ellipse.json">Native JSON</a></nav><h1>sketch3d.add_ellipse</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>3D sketches: `spatial_sketch` and `sketch3d` &gt; Plane-bound shapes of 3D sketches</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch3d.add_ellipse.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;A plane-bound ellipse. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch3d.add_ellipse\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;center&quot;: [
+        0,
+        0,
+        0
+      ],
+      &quot;cmd&quot;: &quot;sketch3d.add_ellipse&quot;,
+      &quot;major&quot;: [
+        20,
+        0,
+        0
+      ],
+      &quot;minor_radius&quot;: 10,
+      &quot;plane&quot;: &quot;xy&quot;,
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;center&quot;: {
+      &quot;description&quot;: &quot;Its centre: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y, z] in the sketch&#x27;s frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;number&quot;,
+              &quot;string&quot;
+            ]
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ]
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch3d.add_ellipse&quot;
+    },
+    &quot;construction&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;A construction ellipse&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;major&quot;: {
+      &quot;description&quot;: &quot;The end of its major axis: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y, z] in the sketch&#x27;s frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;number&quot;,
+              &quot;string&quot;
+            ]
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ]
+    },
+    &quot;major_value&quot;: {
+      &quot;description&quot;: &quot;A driving major radius: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;minor_radius&quot;: {
+      &quot;description&quot;: &quot;Where the solve starts the minor radius, mm&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;minor_value&quot;: {
+      &quot;description&quot;: &quot;A driving minor radius: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;plane&quot;: {
+      &quot;description&quot;: &quot;The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane {\&quot;x\&quot;: [x, y, z], \&quot;normal\&quot;: [x, y, z]}&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;enum&quot;: [
+            &quot;xy&quot;,
+            &quot;yz&quot;,
+            &quot;zx&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;normal&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;x&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;normal&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The 3D sketch (its uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;center&quot;,
+    &quot;major&quot;,
+    &quot;minor_radius&quot;,
+    &quot;plane&quot;
+  ],
+  &quot;title&quot;: &quot;sketch3d.add_ellipse&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>3D sketches: `spatial_sketch` and `sketch3d` &gt; Plane-bound shapes of 3D sketches
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.add_ellipse` | `center`, `major` (point inputs: the end of the major axis, a new one put in the plane through the centre), `minor_radius` (mm, where the solve starts), `plane`, `major_value`, `minor_value` (driving major and minor radius dimensions), `construction` | `made` the ellipse |
+
+## Point coordinates as expressions in 3D sketches
+
+A 3D sketch&#x27;s drawing commands take coordinates written as expressions as
+the planar ones do ([Point coordinates as
+expressions](#point-coordinates-as-expressions-mitcad1897)): a new point&#x27;s
+`[x, y, z]` coordinate is a number (millimetres in the sketch&#x27;s frame) or a
+text, an expression of the document&#x27;s parameters read as a dimension&#x27;s
+value is (`[&quot;w&quot;, 0, &quot;h / 2&quot;]`). The fields: `sketch3d.add_point`&#x27;s `at`,
+and the point inputs of `sketch3d.add_line`, `sketch3d.add_arc` (`start`,
+`end`, a centre arc&#x27;s `center`), `sketch3d.add_circle`,
+`sketch3d.add_spline`, `sketch3d.add_ellipse`, `sketch3d.add_rectangle`
+and `sketch3d.add_polygon`.
+</pre></details></body></html>

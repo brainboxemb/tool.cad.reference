@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad build_upgrade</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="build_upgrade.json">Native JSON</a></nav><h1>build_upgrade</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>BUILD: profile assemblies &gt; Commands</p><h2>Native command JSON Schema</h2><p><a href="../schemas/build_upgrade.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Places again by the current rule the slot connectors and fasteners the first placing rule placed, and sets right the fasteners held by a mount frame the wrong way round. Result: upgraded, count. model_reference {\&quot;section\&quot;: \&quot;BUILD: profile assemblies\&quot;} (its Commands and Placement). Its reference: model_reference {\&quot;command\&quot;: \&quot;build_upgrade\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;build_upgrade&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;build_upgrade&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;
+  ],
+  &quot;title&quot;: &quot;build_upgrade&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>BUILD: profile assemblies &gt; Commands
+
+| Command | Fields | Result |
+|---|---|---|
+| `build_upgrade` | | `upgraded` (the connectors and fasteners placed again) and `count`: the slot connectors and their fasteners that the first placing rule placed, placed by the current one (*Where a connector goes*, mitcad#1115), and the fasteners of the current rule held by a mount frame the wrong way round, set right (mitcad#2001); undo step `Place connectors by the current rule`, none when nothing changes. The application and `mitcad-cli` run it when they open a design; a refusal leaves the design as loaded, with a warning (mitcad#1151) |
+
+### BUILD: profile assemblies &gt; Queries
+
+**Where a connector goes** (mitcad#1115). Its first mate&#x27;s frame slides
+on profile `a`&#x27;s frame of the mate&#x27;s kind that faces most into b (a
+`slider` joint, flipped): at an L on b&#x27;s side, towards b&#x27;s farther end,
+so that at every corner of a frame, the opposite and mirrored ones too,
+the connector lies inside the frame. Along a slot its corner seats where
+b&#x27;s face towards a crosses that slot (a&#x27;s end on b&#x27;s side; at a shared
+mitre b&#x27;s inner face, half b&#x27;s section further in), and its first mate
+lies its distance from the second mate&#x27;s face beyond that (`tx` an
+expression of a&#x27;s length when the end is a&#x27;s end B). Its fasteners get
+`rigid` joints on their frames: a nut by its `slot` frame, **not
+flipped** (the nut&#x27;s frame and the connector&#x27;s both point into the
+profile, so the nut lies in the slot), a screw or a washer with its
+shank into the profile and a `frame_override` `shift` that moves its
+seat (a screw&#x27;s head underside, a washer&#x27;s face) back by the connector&#x27;s
+wall: the head bears on the wall&#x27;s outer face, on a washer when there is
+one (mitcad#2001). Held by its mount frame (an ISO screw&#x27;s `shaft` frame
+`seat`, z along the shank; a washer&#x27;s `hole` frame, z out of its bearing
+face; any mount frame&#x27;s z points towards what the part goes on), it is
+**not flipped** and the shift is along the frame&#x27;s +z; a fastener without
+mount frames is held by its design&#x27;s origin (z out of the head), flipped,
+and the shift is along its -z. The wall is measured on the
+connector&#x27;s own shape (`Kernel::segment_crossings`): segments along the
+frame&#x27;s -z, from half a millimetre in front of it, at eight points nine
+tenths of the head&#x27;s radius around the frame&#x27;s origin (beside the hole),
+the nearest exit of those that enter the material at the frame. A fastener whose library row the
+design already holds as a source is taken from it without reading the
+library. The records of such connectors and fasteners have `rule: 2`;
+those without it were placed by the first rule (on a&#x27;s side facing b&#x27;s
+own axis, a nut flipped, a screw&#x27;s head on the profile&#x27;s face), and
+`build_upgrade` places them again: a connector only while it is where
+the first rule put it (one moved along its slot since stays), a fastener
+only while its joint is as the first rule made it. It also sets right a
+fastener of `rule: 2` held by a mount frame whose joint is flipped, as
+the rule placed it before mitcad#2001 (its shank out of the profile, its
+seat on the wall&#x27;s far side): not flipped, its shift&#x27;s z negated, so
+that its seat lies on the wall&#x27;s outer face.
+</pre></details></body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad belt_check</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="belt_check.json">Native JSON</a></nav><h1>belt_check</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Placement by picked geometry &gt; Belt Drive</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Placement by picked geometry &gt; Belt Drive
+
+| Query | Fields | Result |
+|---|---|---|
+| `belt_check` | `pulleys` (two pulley features of one component, as built), optional `belt_lengths`, `whole_teeth` (false), `belts` (3) | the same check for a pair of pulleys already made, from their axes as built (their mount frames `bore`): `center_distance`, `axial_offset`, `warning` (as `belt_drive`&#x27;s, the opposite axes included), `belt_length`, `belt_teeth`, `wrap_angles`, `teeth_in_mesh`, `catalogue`, `belts` with their `travel` and `fit`, `fit` (the first belt&#x27;s); an error when the pulleys share no belt (different profiles, overlapping pitch circles) or their axes are not parallel |
+
+### Placement by picked geometry &gt; Meshes and belts from placed parts
+
+- **Belts are a check.** A pulley is placed on its own shaft, axis or
+  point; the belt round two placed pulleys is checked by `belt_check`
+  (below), not made. `belt_with` stays for the designs that have it.
+
+### Placement by picked geometry &gt; Belt Drive
+
+Verdict. Each belt has a `fit` from its travel: `ok` within 0.5 mm either
+way (it goes on as the axes are; MitCad&#x27;s default), `tensioner` when it
+fits further apart (longer than the path: the axes move apart by the
+travel, or a tensioner takes up the slack), `short` when it fits only
+closer (shorter than the path: the axes must move closer by the travel).
+A candidate&#x27;s and `belt_check`&#x27;s `fit` is its first belt&#x27;s.
+
+**A belt check kept with a pulley.** A pulley may keep its belt with an
+earlier pulley feature checked: `&quot;belt_check&quot;: {&quot;pulley&quot;: &quot;F3&quot;}` in its
+definition. It places nothing and changes no geometry; it is a relation
+the design keeps (saved and loaded with the definition, a reference to
+the other pulley by its uid as `belt_with`&#x27;s, so a rename does not break
+it and the other pulley is not deleted under it). `pulley_values` of the
+pulley (by `uid`, as built) then has `belt_check`: `belt_check`&#x27;s answer
+for the two pulleys with `pulley`, or `{&quot;pulley&quot;, &quot;error&quot;}` when the
+check cannot be made (not built, other components, not parallel, no
+shared belt); its catalogue is `belt_lengths` of the query, else the
+library&#x27;s or whole teeth as above.
+</pre></details></body></html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad drawing_corners</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="drawing_corners.json">Native JSON</a></nav><h1>drawing_corners</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Corners and centre lines on drawing views</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Corners and centre lines on drawing views
+
+**A corner to a centre line.** A click on a line of a centre mark that
+a view draws (its automatic centre marks while `center_marks` is on, a
+`center_mark` annotation&#x27;s mark, or a `center_pattern`&#x27;s radial line
+through one of its circles, mitcad#1693), within 3 mm of
+paper and with no edge or point within reach, picks the centre of that
+mark&#x27;s circle or arc (`&quot;point&quot;: &quot;center&quot;` of its edge), for
+`drawing_pick` (`want` `any` or `point`) and for a command&#x27;s picks given
+as sheet points. `drawing_pick` then answers `&quot;seen&quot;: &quot;point&quot;`,
+`&quot;center_line&quot;: true` and `items` with the mark&#x27;s line first, then the
+centre (`{&quot;point&quot;}`). A corner and such a centre make a `linear`
+dimension (*Dimensions chosen by their picks*), in either order: placed
+above or below them `horizontal`, beside them `vertical`, so that it
+measures from the corner to the mark&#x27;s vertical or horizontal line. A
+click away from a drawn mark picks nothing there, as before (a circle
+without a mark keeps its rim and centre picks only); a round face seen
+from the side is picked on its axis, its centreline, as before.
+
+**The corners a sheet shows.** The `drawing_corners` query (`drawing`,
+`sheet` (0)) gives `views`: for each drawn view of the sheet its `view`
+and `points` (sheet mm), the ends of its edges that a click picks
+(`&quot;point&quot;: &quot;start&quot;` or `&quot;end&quot;`, the same candidates as `drawing_pick`&#x27;s;
+on a section the ends of its cut lines&#x27; pieces too, mitcad#1361) that lie on a line the view draws as visible and that the view sees
+(inside a detail&#x27;s circle, outside a break), each place once. A view
+the model could not draw is left out. The application draws them as
+dots while its Preferences › Display › *Always show corners in drawings*
+is on; they are never written to a file, an export or a print. Class:
+the model&#x27;s.
+
+Tests: `core/model-tests/drawing-views/src/chosen_dimension_tests.rs`
+(`a_corner_is_dimensioned_to_a_centre_marks_line`: nothing on a mark&#x27;s
+line before the mark, then the slot&#x27;s centre with its line in the
+hover&#x27;s items, horizontal and vertical in both orders;
+`the_corners_of_a_view_are_its_visible_edge_ends`),
+`tools/ui-drawing-corners-test.sh`, `app.ui-windows-drawing-corners`
+(`tools/ui-windows-drawing-corners-test.ps1`).
+
+</pre></details></body></html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad make_differences</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="make_differences.json">Native JSON</a></nav><h1>make_differences</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>A body&#x27;s own print values from the Make tab</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## A body&#x27;s own print values from the Make tab
+
+mitcad#1178: the Make tab&#x27;s body card adds and clears a body&#x27;s own print
+values with the existing property commands; no command of its own.
+
+- **Add Print Value…** sets the chosen printer or process key on the
+  body at the value the body prints with now: `set_property` with the
+  body&#x27;s uid as `owner`, `set` `Print Process` (or `Print Printer`), the
+  key and the `value` that `print_settings` gives for the body (its
+  `values[].value`, as the profile or the nearer level holds it). One
+  undo step, `Set perimeters`. A value typed on the card afterwards is
+  another `set_property` (`Set perimeters` again).
+- **Remove** is `remove_property` with the same `owner`, `set` and `key`:
+  one undo step, `Remove perimeters`; the body prints with the value it
+  inherits again (an occurrence&#x27;s, a component&#x27;s or the profile&#x27;s).
+- These are the body-level properties of [The `Print` property
+  sets](#print-profiles): `print_settings` gives them `from: property`,
+  `level: body`, `make_differences` lists their plain names, and the 3MF
+  exports write them as the body&#x27;s own (PrusaSlicer&#x27;s object `perimeters`,
+  Bambu Studio&#x27;s part `wall_loops`, Cura&#x27;s `wall_line_count`).
+
+Test: `a_print_value_added_to_a_body_reaches_the_3mf_export`
+(`core/model-tests/print/src/print_files_tests.rs`, mock kernel).
+
+</pre></details></body></html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad library_parts</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="library_parts.json">Native JSON</a></nav><h1>library_parts</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Component libraries &gt; Library parts</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Component libraries &gt; Library parts
+
+| Query | Result |
+|---|---|
+| `library_parts` | `parts`: `component`, `name`, `linked`, `occurrences`, `library` (as recorded), `version` (`v1.0.0 (3f9a2c1)`) |
+
+Options of inserted components
+
+| Query | Fields | Result |
+|---|---|---|
+| `library_parts`, `parts_list` | | a component with options has `options`: `part`, `source`, `config`, `parameters` (its values as written: the part&#x27;s own expression, or the name of the design&#x27;s parameter), `row`, `designation`, `error` (the rule a bound value breaks, or why the source cannot be made; null) and `options` (as the `configure` query&#x27;s) |
+
+## Options of inserted components
+
+| Command | Fields | Result |
+|---|---|---|
+| `insert_component` | `parameters` ({option: expression or number}) beside `path` or `library` | as without, plus `moves` and `refused` |
+| `set_component_parameters` | `component`, `parameters` ({option: expression or number; null removes the component&#x27;s own value, so the row&#x27;s holds}), `config` (another row to start from; not for a BUILD part, whose row is `build_edit`&#x27;s) | `component`, `name`, `part`, `moves`, `refused` and the component&#x27;s options as `library_parts` gives them; undo step `Change Options of Shelf board` |
+| `update_library_parts` | a part with options: its `rev` and `config` as for other parts (parts with and without options are changed apart) | `changes` |
+| `build_place` | `part.parameters` ({option: expression}) beside `part.config`; the command&#x27;s own `parameters` win for a name in both, and the cut length is `length`&#x27;s | as without |
+
+### BUILD: profile assemblies &gt; Sources
+
+`update_library_parts` takes `{&quot;source&quot;: &quot;S1&quot;, &quot;rev&quot;: &quot;...&quot;}` in its
+`changes`. The source takes the other version&#x27;s design and `build`, and
+every derived part made from it recomputes, in one undo step (`Update
+Profile 30x30 B8 to v1.1.0`). A change names a source or a component, not
+both; one command changes sources or components, not both; a source&#x27;s
+rows are its parts&#x27; own (`build_edit`&#x27;s `config`). The `library_parts`
+query lists each source as an entry of `parts` with `source`, `component`
+(null), `name`, `library` (the record: `library`, `url`, `rev`,
+`component`, `label`, ...), `url`, `rev`, `label`, `designation` (the
+pattern), `build`, `supplier`, `part_number`, `supplier_url`, `config`
+(null), `version` and `uses` (the derived parts).
+
+## Print service check
+
+- **The design keeps it.** A part inserted from such a library (linked or
+  a copy) records `&quot;non_printable&quot;: true` in its `library` record
+  ([Library parts](#library-parts)), and so does a BUILD source&#x27;s record
+  in `library_sources`; a printable part&#x27;s record leaves it out. It is
+  copied when the part is inserted or updated (`update_library_parts`,
+  another version or row takes the flag of that version), so that it
+  holds when the design opens without the library, and it goes with the
+  part when the part&#x27;s design is copied out (an unlinked copy, Save
+  Component as Design of a component that holds it), as the licence does.
+  The `library_parts` query&#x27;s `library` and `library_show`&#x27;s components
+  (`non_printable`, the component&#x27;s else the library&#x27;s) give it.
+</pre></details></body></html>

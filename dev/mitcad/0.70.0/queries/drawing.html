@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad drawing</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="drawing.json">Native JSON</a></nav><h1>drawing</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Drawings in the design</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Drawings in the design
+
+Drawings kept in the design (mitcad#707, phase 1;
+`core/model/src/drawing/def.rs`, `document/drawings.rs`,
+`api/drawings.rs`): the root&#x27;s and each component&#x27;s Drawings folder.
+A drawing is a definition only: its sheets and their views, each with its
+place on the sheet, scale, style, label and subject. The lines are
+projected from the model whenever the drawing is asked for, so a drawing
+follows the model; nothing computed is stored. A drawing of a component
+shows that component in its own coordinates and belongs to it: a copy of
+the component (Paste New, Insert Component as a copy) brings copies of
+its drawings, with their bodies and occurrences mapped, and deleting the
+component deletes them. A component a feature made (a new-component
+operation, a component from bodies) that is filled into an existing
+empty component (`move_made_component`) moves its drawings there (a
+name the folder has gets the next free one); an edit that would remove
+it (the feature no longer a new-component operation) is refused while
+it has drawings (`Component1 has drawings in its Drawings folder;
+delete them first, or keep the new-component operation`), as while it
+has features or occurrences; deleting the feature keeps it, with its
+drawings, as a plain component. Dimensions, centre marks, notes and
+symbols on views: *Annotations on drawing views* (phase 2).
+
+Ids: a drawing is `D&lt;n&gt;` (`uid`), named uniquely in its folder
+(`Drawing1`); commands take the id or a name only one drawing has. Its
+sheets are numbered from 0 in their order; its views have ids from 1,
+unique in the drawing. Points on a sheet are millimetres of paper from its
+lower left corner.
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_drawing` | `component` (uid or name; the root when left out), `name` (the next free `Drawing&lt;n&gt;`), the first sheet&#x27;s `size`, `orientation`, `projection`, `title_block`, `units`, `annotations` (below), `layout` (instead of an empty sheet: `export_drawing`&#x27;s fields without `path` and `format`, laid out as the export lays them out; the root&#x27;s only) | `drawing`, `name`, `component`, `sheets`, `warnings`; undo step `Add Drawing1` |
+| `edit_drawing` | `drawing`, `name` | undo step `Rename Drawing1` |
+| `delete_drawing` | `drawing` | undo step `Delete Drawing1` |
+| `add_drawing_sheet` | `drawing`, `sheet` (where it goes; the end), `name` (`Sheet&lt;n&gt;`), and the sheet&#x27;s fields; the others are the last sheet&#x27;s (not its views and text notes, mitcad#742) | `sheet`; undo step `Add Sheet2 to Drawing1` |
+| `edit_drawing_sheet` | `drawing`, `sheet` (0), and the fields to change | undo step `Edit Sheet1 of Drawing1` |
+| `delete_drawing_sheet` | `drawing`, `sheet`; refused for the last one | undo step `Delete Sheet2 of Drawing1` |
+| `add_drawing_view` | `drawing`, `sheet` (0), `type`, and the fields of its type (below) | `view`; undo step `Add view 3 to Drawing1` |
+| `edit_drawing_view` | `drawing`, `view`, and what changes (below) | undo step `Move view 3 of Drawing1` (a move alone) or `Edit view 3 of Drawing1` |
+| `delete_drawing_view` | `drawing`, `view` | `deleted`: the view and the views that come from it; undo step `Delete view 3 of Drawing1` |
+
+The commands change no geometry and recompute nothing; nothing changed is
+no undo step.
+
+**The views&#x27; projections in answers** (mitcad#1033). A drawing command
+(above, and the annotation, revision and template commands) and the
+`drawing` query answer with `projections` when their work asked for any
+view&#x27;s projection: one entry per view, `{&quot;view&quot;: 1, &quot;bodies&quot;: 1, &quot;ms&quot;:
+2252.7, &quot;cached&quot;: false, &quot;polygonal&quot;: false}`: how many bodies the view
+shows (a view of the
+design: the bodies it recorded, shown in the 3D view when it was placed,
+mitcad#1293),
+whether the kernel projected them (`cached` false, its milliseconds) or
+the projection came from the document&#x27;s projection cache (`cached` true,
+the lookup&#x27;s milliseconds), and whether the projection was made from a
+triangulation (`polygonal`: the quick path, `exact` above, or the
+`polygonal` style) instead of the exact edges, for some of its bodies at
+least. A move projects nothing: the cache&#x27;s key is
+the bodies&#x27; shape versions and placements and the view&#x27;s direction and
+style, never its place on the sheet; a projection made from a
+triangulation is kept by the view&#x27;s scale too (its lines follow it,
+mitcad#1671), so a new scale projects such a view again, never an exact
+one. The application writes one line of
+each to its log (`Drawing projection of view 1: 1 bodies, 2252.7 ms,
+projected exactly`, `…, projected from a triangulation`, or `…, from the
+cache`).
+
+**Projected once, inside the command** (mitcad#1997). A view added or
+edited is projected at the scale it keeps inside its command:
+`add_drawing_view`, `edit_drawing_view` (all but a move or a label&#x27;s
+move) and `edit_drawing_sheet` (when its projection method turns views)
+work their sheet out before they keep it, so the `drawing` query after
+them takes every view from the cache, and the work is the command&#x27;s job
+in the application (its progress after 400 ms, its Cancel). A base view&#x27;s
+scale that fits the sheet (`&quot;fit&quot;`, left out, or `&quot;parent&quot;` on a base
+view) comes from the boxes of its bodies seen along it, not from a
+projection: the view is projected once, at that scale (only a kernel
+without bodies&#x27; boxes projects it first to measure it). In a job the
+kernel&#x27;s projection is given up on a Cancel (OCCT&#x27;s hidden-line removal
+looks at no progress, `core/ffi/src/kernel/abandon.rs`) and the command
+is refused (`the computation was canceled`), the drawing as it was; the
+kernel&#x27;s time limit (300 s, `MITCAD_KERNEL_TIME_LIMIT`) gives a
+projection up too, and the view is then not drawn (its `error`). For
+tests the job&#x27;s delay (`RecomputeMonitor::set_test_delay`; the
+application&#x27;s `MITCAD_TEST_RECOMPUTE_DELAY_MS=add_drawing_view=3000`)
+holds each projection that long, ending early on a cancel.
+
+**A view of many bodies** (mitcad#1997). The bodies&#x27; boxes that fit a
+base view to its sheet (`Kernel::bounding_boxes`), the boxes that split
+a view between the exact and the quick path, and the quick path&#x27;s copies
+and triangulations are made body beside body on the kernel&#x27;s threads,
+each as it would be alone, so the lines are those made one body after
+another. The automatic centre marks find the visible lines near each
+circle through a grid of the lines&#x27; boxes instead of measuring every
+line for each point. The bodies an occurrence moves are placed beside
+each other too (`Kernel::transform_shapes`, mitcad#2021: each the copy
+`transform_shape` makes alone), and the hiding pass of the polygonal
+hidden-line removal runs on the kernel&#x27;s threads, each segment tested
+only against the faces near it (OCCT port patch 1810), its lines the
+same: a view of 884 bodies placed them in 0.2 s instead of 2.7 s and hid
+its lines in 0.5 s instead of 7 to 8 s. What stays on one thread is the
+removal&#x27;s setup (`HLRBRep_PolyAlgo::Update`, about 1.3 s there).
+
+**The triangulation follows the view&#x27;s scale** (mitcad#2014). The quick
+path&#x27;s triangulation keeps its lines within 0.02 mm of the edges on the
+sheet (`SHEET_DEVIATION`, by its deviation in model millimetres), and
+the angle between two of its chords along a round edge
+(`ViewSpec::quick_chord_angle`) is 0.2 radians on a view at full size or
+larger, that divided by the scale on a reduced one, up to a twelfth of a
+turn from 1:3 on: a round edge stays an arc to the fitting of the lines
+(a whole circle five points at least, a quarter of one three chords),
+and a reduced view no longer triangulates its round faces that are small
+on the sheet more finely than it draws them. A view of 884 bodies at
+1:17 went from 67 s of hidden-line removal to about 9 s (writing its
+drawing from 78 s to 16 s), its lines the same on the sheet.
+
+**Sheets.** `size`: `A4` (default) … `A0`, `ANSI_A` … `ANSI_E`;
+`orientation`: `landscape` (default) or `portrait`; `projection`:
+`third_angle` (default) or `first_angle`; `title_block`: `title` (the
+component&#x27;s name, or the design&#x27;s: the query&#x27;s `title`, else the root&#x27;s
+name unless it is `Root`), `number` (the drawing number; without one the
+block names the bodies drawn), `author` (`DRAWN BY`; without one `MADE
+WITH Mitcad`), `date` (today&#x27;s when drawn); `&quot;&quot;` clears a field;
+`units`: a length unit symbol (the design&#x27;s when left out, `&quot;&quot;`);
+`annotations`: `{&quot;dimensions&quot;, &quot;hole_table&quot;, &quot;sketch_dimensions&quot;}`,
+File › Export Drawing&#x27;s automatic annotations (all off for a new drawing;
+those of its options for one laid out). A drawing of several sheets
+numbers them in the title block (`A3 1/2`).
+
+**Views.** Each view has a `place`: where its anchor lies on the sheet,
+the component&#x27;s origin as the view sees it (a detail&#x27;s centre), so views
+that share an axis share a coordinate of their places at the same scale.
+
+| `type` | Fields when added | What it shows |
+|---|---|---|
+| `base` | `direction` (`front` (default, from -Y), `back`, `top` (+Z), `bottom`, `left`, `right` (+X), `iso` (front, right, above), `iso_top_left`, `iso_bottom_right`, `iso_bottom_left`; `{&quot;toward_eye&quot;, &quot;x_axis&quot;}`; or `{&quot;toward_eye&quot;, &quot;up&quot;}`: the application&#x27;s camera), `subject`, `at` (where its box&#x27;s middle goes; the sheet&#x27;s middle, moved right clear of the other views; a view placed for itself is moved on while it overlaps another, then the other way, never out of the sheet&#x27;s area for views, and stays where it would go, overlapping, when there is no room), `scale` (`&quot;fit&quot;` or left out: the largest ISO 5455 scale at which it takes two fifths of the sheet at most each way) | the subject from that direction |
+| `projected` | `parent`, `side` (`right`, `left`, `above`, `below`, or a corner `above_right`, …; from `at` when left out), `at` (where its box&#x27;s middle goes; beside its parent, moved away from it clear of the other views, never back past it: with no room that way it stays beside its parent, overlapping) | an orthographic view seen from that side of its parent (third angle) or from the opposite one (first angle); at a corner, the view from that corner (an isometric view of a standard one) |
+| `section` | `parent`, `line` (two sheet points on the parent), `flip` (look the other way), `letter` (the next free: A, B, … without I, O, Q), `hatch` (true), `at` (where its box&#x27;s middle goes; beside its parent on the side it is seen from in third angle, on the other side in first angle, clear of the other views, moved away from its parent only) | the parent&#x27;s subject cut by the plane through the line and the parent&#x27;s direction; what lies on the normal&#x27;s side (left of the line as drawn, `flip`: right) goes and the view looks at the cut along -normal; the line, its arrows and letters are drawn on the parent |
+| `detail` | `parent`, `center` (a sheet point on the parent), `radius` (sheet millimetres on the parent, 10), `letter`, `at` (where its centre goes; right of its parent, clear of the other views, moved away from its parent only) | what the parent shows inside the circle, projected in the detail&#x27;s own style as its parent looks (a detail of a section cut by the section&#x27;s plane), at twice the parent&#x27;s scale unless given; the circle and its letter are drawn on the parent |
+
+Every view also takes `scale` (`&quot;1:2&quot;`, `&quot;2:1&quot;`, a number; a projected
+and a section view take their parent&#x27;s when left out), `style`
+(`{&quot;hidden_lines&quot;, &quot;tangent_edges&quot;, &quot;shaded&quot;, &quot;polygonal&quot;}`; a view other
+than a base view takes its parent&#x27;s when left out; an isometric view and
+a section show no hidden edges; `shaded` fills the faces in grey under
+the lines from the kernel&#x27;s triangles; `polygonal` projects a
+triangulation, as every view of bodies with free-form faces or many
+B-spline edges is projected anyway, `export_drawing`&#x27;s `exact` above,
+mitcad#962, mitcad#1033) and `label` (written under the
+view; a section&#x27;s `SECTION A-A` and a detail&#x27;s `DETAIL B (2:1)` when left
+out). A base view&#x27;s `subject`: `{&quot;type&quot;: &quot;design&quot;}` (default: every body
+of the drawing&#x27;s component and its occurrences that the 3D view shows
+now, recorded as the view&#x27;s `bodies`, below),
+`{&quot;type&quot;: &quot;occurrence&quot;, &quot;occurrence&quot;: &quot;O2/O5&quot;}` (every body of that
+occurrence, a path from the drawing&#x27;s component, and of its
+occurrences), `{&quot;type&quot;: &quot;bodies&quot;, &quot;bodies&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;,
+&quot;occurrence&quot;: &quot;O2&quot;}]}` (each where the occurrence places it, or wherever
+the design places it when `occurrence` is left out). Views of other
+types show their parent&#x27;s subject.
+
+**A drawing keeps what was put into it** (mitcad#1293, GitHub #144).
+Visibility in the 3D view decides nothing a view draws: a view placed
+with the whole component (`design`, the default) records the bodies
+shown at that moment, each with its occurrence (none for the
+component&#x27;s own bodies), so that hiding or showing in the 3D view later
+does not change it and a component added later does not appear in it;
+more comes in only by editing the view (`edit_drawing_view` with
+`subject`: the application&#x27;s Shows list). `edit_drawing_view` with
+`&quot;subject&quot;: {&quot;type&quot;: &quot;design&quot;}` records what the 3D view shows then
+(the application&#x27;s Update from Model; undo step `Update view 1 of
+Drawing1` when nothing else changes); with nothing of the component
+shown it is refused (`nothing of the design is shown in the 3D view: …`)
+and the view keeps its subject. Its projected, section and detail views
+follow, as they show their parent&#x27;s subject. A recorded body or
+occurrence that is deleted from the design leaves the view drawing the
+rest with a warning naming it (`warnings` of the view, `the occurrence
+O3 is gone`, `the body F9.b0 is gone`, and the sheet&#x27;s `view 1: …`);
+only a view with nothing of its subject left is not drawn (`error`).
+A design file written before mitcad#1293 has no `subject` on such views
+(the whole component, as the 3D view showed it): the first recompute
+after it is read pins each of them to the bodies shown then, no undo
+step and no change to save (a save writes the list), and the `recompute`
+command&#x27;s answer has one `info` notice per drawing pinned (`Drawing1 now
+keeps what its views showed when the design was opened (2 bodies):
+hiding, showing or adding components no longer changes them`;
+`Document::take_drawing_notes`). The title block&#x27;s material and mass are
+those of the bodies the drawing&#x27;s views show (its component&#x27;s shown
+bodies while it has no view). File › Export Drawing&#x27;s layout records
+its bodies where the 3D view shows them (wherever the design places
+them when nowhere).
+
+`edit_drawing_view` takes `place` (the anchor&#x27;s new place) or `move`
+(`[dx, dy]`, a drag), `scale` (`&quot;parent&quot;`: the parent&#x27;s again; a base view, which has no
+parent, takes the one that fits the sheet, as `&quot;fit&quot;` does), `style`,
+`label` (`&quot;&quot;`: the default), a base view&#x27;s `direction` and `subject`, a
+projected view&#x27;s `side`, a section&#x27;s `letter`, `hatch` and `flip`, a
+detail&#x27;s `center` and `radius` (on the sheet) and `letter`, `breaks` (all
+of them, `[]` none) or `add_break`, and `aligned`. A view that moves
+takes the views that come from it along. A projected or section view is
+kept in line with its parent (`aligned`, true): one beside its parent
+keeps its parent&#x27;s y, one above or below its x (a section the axis its
+view shares with the parent&#x27;s; a view of a detail lines up with the
+detail&#x27;s centre); `&quot;aligned&quot;: false` lets it go. A break:
+`{&quot;direction&quot;: &quot;horizontal&quot; | &quot;vertical&quot;, &quot;from&quot;: [x, y], &quot;to&quot;: [x, y],
+&quot;gap&quot;: 6}`, two sheet points whose coordinates along the view&#x27;s x
+(horizontal) or y (vertical) bound the band taken out; the two sides
+close up to `gap` millimetres of paper with a break line at each. A
+break is its own view&#x27;s: the views in line with it keep their length.
+
+Refused: a parent that is not an earlier view of the sheet, a subject on
+a view other than a base view (a laid out section without a parent keeps
+its sheet&#x27;s bodies as its own), a section line of no length, a detail
+circle of no size, overlapping breaks, a field the view&#x27;s type does not
+have, `&quot;fit&quot;` for a view other than a base view, an unknown unit, two
+drawings of a folder with one name, the last sheet&#x27;s deletion and a
+drawing of a linked component. Turning a view that has sections or
+details drawn on it or on a view from it (a base view&#x27;s `direction`, a
+projected view&#x27;s `side`, a section&#x27;s `flip`, the sheet&#x27;s `projection`)
+was refused until mitcad#729; they now follow it (*Drawing defaults,
+sketches, patterns and turned views*).
+
+The `drawings` query lists the drawings: `drawing`, `name`, `component`,
+`component_name`, `exported`, `sheets` (`name`, `size`, `views`: their
+count). `exported` numbers the drawings `add_drawing` laid out from a
+`layout`, in the order they were made (1, 2, …; 0 for the others): File ›
+Export Drawing offers the highest one first and writes it as it is
+(mitcad#725). A drawing is never laid out again: what was made on it by
+hand stays.
+
+The `drawing` query (`drawing`, `sheet` (0), `geometry` (true), `title`,
+`cached` (false)) gives the drawing&#x27;s `sheets`, each with `name`, `size`, `orientation`,
+`projection`, `width`, `height`, `title_block`, `units`, `annotations` and
+`views`: `id`, `type`, `parent`, `place`, `scale` and `scale_text`,
+`own_scale`, `automatic_scale` (what it would be without its own: its
+parent&#x27;s, twice that for a detail, 1:1 for a base view), `style`,
+`own_style`, `label`, `aligned` (`&quot;x&quot;`, `&quot;y&quot;` or null), `breaks`, and a
+base view&#x27;s `direction` and `subject`, a projected view&#x27;s `side`, a
+section&#x27;s `letter`, `hatch` and `span`, a detail&#x27;s `letter` and `circle`
+(`center` and `radius` on the sheet). The sheet asked for is drawn: each
+view&#x27;s `box` on the sheet (null when it shows nothing), a base view&#x27;s
+`warnings` (the recorded bodies and occurrences that are gone, the rest
+drawn, mitcad#1293), or `error` (why
+it is not drawn: `the body F9.b0 is gone` when nothing of its subject is
+left, `the occurrence O3 is gone`,
+`its parent, view 2, is not drawn`, a kernel failure) with `broken` and
+a 30 mm `box` about its place, so that it can be picked and deleted; the
+sheet&#x27;s `scale` (the first base view&#x27;s) and `warnings`, and
+with `geometry` its `groups` as the export writes them (`class`, `id`,
+`items`: `{&quot;line&quot;: [a, b], &quot;pen&quot;}`, `{&quot;arc&quot;: {&quot;center&quot;, &quot;radius&quot;,
+&quot;start&quot;, &quot;end&quot;}, &quot;pen&quot;}`, `{&quot;polyline&quot;: points, &quot;closed&quot;, &quot;pen&quot;}`,
+`{&quot;fill&quot;: points}`, `{&quot;shade&quot;: points, &quot;grey&quot;}`, `{&quot;text&quot;, &quot;at&quot;,
+&quot;height&quot;, &quot;angle&quot;, &quot;anchor&quot;}`; pens `thick`, `extra_thick`, `thin`,
+`hidden`, `hatch`, `chain`, `frame`, and for lines and arcs drawn by
+hand `dashed_thick`, `dashed_extra_thick`, `chain_thick`,
+`chain_extra_thick`, mitcad#1447) and `pens`, the writers&#x27; widths and
+dashes of those pens in sheet millimetres (`{&quot;thick&quot;: {&quot;width&quot;: 0.35,
+&quot;dashes&quot;: []}, &quot;extra_thick&quot;: {&quot;width&quot;: 0.7, …}, …}`, mitcad#1112 and
+mitcad#1402: the application draws the sheet with them). Groups: `view` (`id` `view-front`, … by its direction,
+`view-section`, `view-detail`, else `view-V&lt;id&gt;`), `view-label`,
+`section-line`, `detail-circle`, the automatic annotations&#x27; groups,
+`frame`, `title-block`. Each view drawn names the `group` of its lines
+(`view-front`, mitcad#1997: the application draws them scaled while a
+new scale is worked out).
+
+With `cached` (mitcad#1997) the sheet is drawn only from the projection
+cache: when a view of it would need the kernel (a projection or a shading
+the cache does not have: a model change, an undo, a drawing opened), the
+answer is the drawing with its `sheets` listed but the one asked for not
+drawn (no `box`, `group`, `scale` or `groups`), with `&quot;uncached&quot;: true`
+and no `projections`; the kernel is not asked. The application asks so
+first and draws such a sheet in a job of its own.
+
+How a view is worked out: a base view&#x27;s subject is found in the drawing&#x27;s
+component at the timeline marker (`Document::instances` below the
+component&#x27;s first placement, moved into its coordinates); the kernel
+projects it (`Kernel::project_view`, the drawing family: hidden-line
+removal and sections by OCCT); the projection is kept in the document&#x27;s
+projection cache (the 64 used last) by the bodies&#x27; shape versions and
+placements and the view&#x27;s spec, so asking again projects only what
+changed; the bodies&#x27; edges and faces that picks are found among are kept
+by a bound of their own (4096 bodies, a body&#x27;s newer version replacing its
+older one), so a sheet of many bodies does not
+throw them out on every draw. A detail is projected in its own style and cut to its circle,
+and breaks take their bands out (`mitcad_model_drawing::clip`: lines and
+polylines cut where they cross, arcs split at the circle or, across a
+break, as polylines, cut faces clipped as polygons), all in Rust on the
+projected lines. A shaded view&#x27;s faces are those that face the eye (a
+mirroring placement turns their triangles over). The sheet is then drawn
+by the export&#x27;s code (`mitcad_model_drawing::compose::render`); each view tags the
+round holes of the bodies it shows, not those inside its breaks, and a
+kernel failure finding a body&#x27;s holes is a warning of the sheet.
+
+Files: `&quot;drawings&quot;: [{&quot;uid&quot;, &quot;name&quot;, &quot;component&quot; (unless the root&#x27;s),
+&quot;exported&quot; (when a layout laid it out), &quot;sheets&quot;: [{&quot;name&quot;, &quot;size&quot;, &quot;orientation&quot;, &quot;projection&quot;, &quot;title_block&quot;,
+&quot;units&quot;, &quot;annotations&quot;, &quot;views&quot;: [{&quot;id&quot;, &quot;kind&quot;: {&quot;type&quot;: &quot;base&quot;,
+&quot;direction&quot;} | {&quot;type&quot;: &quot;projected&quot;, &quot;parent&quot;, &quot;side&quot;} | {&quot;type&quot;:
+&quot;section&quot;, &quot;parent&quot;, &quot;origin&quot;, &quot;normal&quot;, &quot;span&quot;, &quot;letter&quot;, &quot;hatch&quot;} |
+{&quot;type&quot;: &quot;detail&quot;, &quot;parent&quot;, &quot;center&quot;, &quot;radius&quot;, &quot;letter&quot;}, &quot;place&quot;,
+&quot;scale&quot;, &quot;style&quot;, &quot;label&quot;, &quot;subject&quot;, &quot;breaks&quot;, &quot;aligned&quot;}]}]}]`, left
+out when there are none and each field at its default left out; the
+comparison of versions lists drawings by id with their changed fields
+(`sheets[0].views[1].place`). Since mitcad#1293 every base view (and a
+laid out section without a parent) is written with its `subject`, a view
+placed with the whole component as `{&quot;type&quot;: &quot;bodies&quot;, &quot;bodies&quot;: [{&quot;body&quot;,
+&quot;occurrence&quot;}, …]}`; a view without one, which only older files have, is
+pinned when the design is read and recomputed (above), and older MitCads
+read the list as chosen bodies.
+
+Classes: the commands and both queries are the model&#x27;s (`classes.rs`).
+`export_drawing` with `drawing` writes one (*Drawings*); `mitcad-cli
+export-drawing &lt;design&gt; &lt;out&gt; --drawing D1 [--sheet N]` too (the sheet
+from 1; the options that lay out a new drawing are refused with it).
+Tests: `core/model-tests/drawing/src/stored_tests.rs` (directions of projected and section
+views; the definition, its checks and file form; views placed,
+projected, cut and detailed; moves in line with parents; breaks; the
+model changed under a drawing and projections kept; undo, the design
+file, the comparison; refusals; a component&#x27;s drawings copied and
+deleted with it, and inserted with a design; a kept drawing exported; a
+laid out drawing the same as the export&#x27;s; the drawings laid out
+numbered and one written again as it is, mitcad#725; per-body sheets;
+hole tags
+per view and under breaks; first-angle placement; a detail of a
+section; sections and details on a broken view; the refusal to turn a
+view; a view that cannot be drawn; a made component&#x27;s drawings; a view
+that keeps what it showed when placed and an older file&#x27;s view pinned,
+mitcad#1293),
+the tests in `core/model-drawing/src/clip.rs`; `tools/ui-drawings-test.sh`,
+`tools/ui-windows-drawings-test.ps1` (`app.ui-windows-drawings`);
+`tools/cli/drawing-keeps-content-test.cmake` (`cli.drawing_keeps_content`),
+`tools/ui-drawing-keeps-content-test.sh`,
+`tools/ui-windows-drawing-keeps-content-test.ps1`
+(`app.ui-windows-drawing-keeps-content`).
+
+
+## Drawings
+
+| Field | Default | What |
+|---|---|---|
+| `path` | | the file; its extension (`.pdf`, `.svg`, `.dxf`, `.dwg`) gives the format |
+| `format` | by the extension | `pdf`, `svg`, `dxf` or `dwg` |
+| `bodies` | the shown bodies | uids or names; each where the design shows it (every placement of a component&#x27;s body) |
+| `sheet` | `A4` | `A4` … `A0` (ISO 216), `ANSI_A` … `ANSI_E` |
+| `orientation` | `landscape` | or `portrait` |
+| `scale` | `fit` | `fit`: the largest ISO 5455 scale (50:1 … 1:1000) at which the views fit; or `&quot;1:2&quot;`, `&quot;2:1&quot;`, a number (paper per model length) |
+| `projection` | `third_angle` | or `first_angle` (ISO 5456-2) |
+| `views` | `[&quot;front&quot;,&quot;top&quot;,&quot;right&quot;]` | any of `front` (from -Y), `top` (from +Z), `right` (from +X), `iso` (from the front, right and above); Z is up |
+| `section` | none | a section view: `{&quot;analysis&quot;: &quot;&lt;Section Analysis&gt;&quot;}` (where it cuts) or `{&quot;origin&quot;: [x,y,z], &quot;normal&quot;: [x,y,z]}`; what lies on the normal&#x27;s side goes, the view looks against the normal |
+| `hidden_lines` | false | hidden edges dashed (not in the isometric and section views) |
+| `tangent_edges` | false | edges between faces that meet smoothly, thin |
+| `dimensions` | true | the width and height of each orthographic view, and one callout per hole size (`4x Ø6.6 THRU`, `CBORE Ø11 DEPTH 6.8`, a tapped hole by its thread) |
+| `sketch_dimensions` | false | the distances, lengths, radii and diameters of the sketches whose plane faces a view square on, in that view |
+| `hole_table` | true | the holes each view shows end on, tagged per view (`A1`, `A2`, … `B1`), with X and Y from the view&#x27;s lower left corner, size, depth and thread |
+| `units` | the design&#x27;s length unit | the unit of the values (`mm`, `in`, …), and of a DXF file&#x27;s coordinates: the sheet in that unit of paper (mitcad#1408, [DXF units](#the-length-unit-of-dxf-exports-mitcad1408)); with `drawing` only the DXF file&#x27;s unit (each sheet&#x27;s own, else the design&#x27;s, when left out) |
+| `title` | `Untitled` | the design&#x27;s name in the title block |
+| `date` | today (UTC) | the date in the title block |
+| `per_body` | false | a sheet per body: pages of one PDF, or SVG, DXF and DWG files `&lt;name&gt;-2.svg`, … |
+| `exact` | true | exact edges; false: from a triangulation (quicker on large bodies; also the fallback when the exact projection fails, and for mesh bodies). Views of bodies with free-form faces (not planes, cylinders, cones, spheres or tori), or with many edges on B-splines against many faces (mitcad#1033), come from a triangulation either way, their edges as lines and arcs where they follow them, polylines elsewhere (mitcad#962: exact edges took half a minute a view on modelled threads): within 0.02 mm of the edges on the sheet at the view&#x27;s scale (0.1 mm in the model at 1:5), and never farther than 1.5 times a 2000th of the bodies&#x27; size (mitcad#1671). Only those bodies, and the bodies whose outline in the view overlaps theirs, take the triangulation: the others keep the exact edges when they are not slow on their own |
+| `drawing` | none | a drawing kept in the design (`D1` or its name, *Drawings in the design*), written as it is: its sheets, views and title blocks; the fields above are then its own and refused, except `title` (where its sheets have none) and `units` (a DXF file&#x27;s unit) |
+| `sheet` | all | with `drawing`: one sheet&#x27;s index (0 the first) |
+
+Without `drawing` the export lays out a temporary drawing from the fields
+above (`api/drawing.rs`, `auto_drawing`: each view a base view in the
+grid below, the section a section view without a parent) and draws it as
+a kept one is drawn, so the two give the same file; `add_drawing` with
+`layout` keeps such a drawing in the design (File › Export Drawing).
+
+The answer: `path`, `format`, `files`, `sheets`, `pages` (of a PDF; 1
+otherwise), `sheet`, `orientation`, `scale` (`&quot;1:1&quot;`, of the first sheet)
+and `scales`, `views` (per sheet), `bodies` and `body_names` (each body
+drawn once), `placements` (mitcad#2147: the placements drawn over the
+sheets written, each body once per occurrence path that places it: a
+component placed 100 times adds its bodies once to `bodies` and 100 times
+to `placements`; a laid-out drawing draws each body at every placement
+the 3D view shows, a hidden occurrence&#x27;s left out), `dimensions`,
+`holes`, `hole_table_rows`, `units` (of the values), `file_units` (DXF:
+the first file&#x27;s length unit), `polygonal` (a view came from a
+triangulation) and `warnings` (a view that shows nothing, views that do not
+fit at the given scale, rows the table had no room for, holes that could not
+be found). Refused: an unknown format, unit, view or sheet, no views, a
+listed body that is not at the marker, an unknown Section Analysis, no
+bodies to draw. File IO (`classes.rs`); MCP&#x27;s `model_export` writes one
+with `format: &quot;pdf&quot;` or `&quot;svg&quot;` (or `&quot;dxf&quot;` with `drawing`), the options in
+`drawing` (`docs/mcp.md`); `mitcad-cli export-drawing` runs it. Tests:
+`geometry.drawing` (the views, section and holes of a counterbored block),
+`core/model-tests/drawing/src/drawing_tests.rs` and `core/model-tests/drawing/src/dwg_tests.rs`, `core/model-drawing/src/convention_tests.rs` (the line set, details smaller than the pen, threads), `core.dwg` (the DWG writer), `cli.export_drawing`, `app.ui-windows-drawing`.
+
+## Annotations
+
+Dimensions and leader notes kept in the design (mitcad#702,
+`core/model/src/document/annotations.rs`, `api/annotations.rs`,
+`iso286.rs`), grown from the [measurement objects](#measurement-objects):
+every measurement object is an annotation and the measurement commands are
+short forms of these. ISO 129 style and millimetres. An annotation is a
+dimension (`kind` one of the measurement kinds) or a leader note (`kind`
+`note`); it has the measurement&#x27;s `name`, `color`, `visible` and picks, and:
+
+- **A preview** (mitcad#1097). `add_annotation` with `&quot;preview&quot;: true`
+  checks and places the annotation as it would be added (the same
+  checks, the same refusals, the same view&#x27;s suggestion) and returns it
+  as the `annotations` query will list it once added — its `name` (the
+  next free one), `kind`, `label`, `drawing` laid out after the
+  annotations there, its texts&#x27; height with it among them — with
+  `&quot;preview&quot;: true`, without storing anything: the document and the
+  undo stack stay as they were (one that would be broken at once is
+  refused with why). The Make tab&#x27;s Annotate panels draw it,
+  dimmed, before Add, so the preview and the annotation added come from
+  the same code (`core/model-tests/analysis/src/annotation_tests.rs`,
+  `a_preview_is_what_add_annotation_adds_and_changes_nothing`).
+
+The `annotations` query lists them as the `measurements` query does (the
+file form; `values`, `value`, `points` … of a dimension, or `error`), and,
+where the annotation is not broken:
+
+- `drawing`, in the design&#x27;s coordinates: `plane` (`origin`; `x` and `y`,
+  the unit axes `text_offset` is along — a length&#x27;s dimension line and
+  across it, the tangent at an angle&#x27;s arc&#x27;s middle and its radius there,
+  a circle&#x27;s `across` of its axis and square to it, a note&#x27;s text and up —
+  and `normal`; a right-handed frame), `line_offset` and `text_offset` (the
+  ones in use: dragging adds to them), `extension_lines` (from a measured point
+  to the dimension line: the application leaves a gap at the point and
+  runs past the line), `dimension_lines` (a length&#x27;s line, run on under
+  text moved past an end; a radius from the centre or a diameter across,
+  run on to text outside the circle; a note&#x27;s leader from its text to its
+  point), `arcs` (`center`, `radius`, `from`, `to` unit rays, `normal`),
+  `arrows` (`tip` and the unit `direction` it points along: outwards at a
+  length&#x27;s ends and on a rim, along an angle&#x27;s arc, at a note&#x27;s point),
+  `center` (a circle&#x27;s, for its centre mark), `text` (`at`: its middle
+  on the line, or a note&#x27;s start; `direction` and `up`, unit vectors in
+  the plane) and `text_height` (mm, the design&#x27;s, mitcad#894). A length&#x27;s
+  extension line starts at its measured point, or at its bodies&#x27; outline
+  on the line&#x27;s side where its pick is a plane. The application keeps the
+  text readable within its plane (ISO 129-1), sets it `text_height` high
+  in the plane (at least 9 pixels on screen) and sizes arrowheads by it.
+
+### Annotations &gt; Datums and feature control frames
+
+- **`frame`**, a feature control frame (ISO 1101), default name
+  `Frame&lt;n&gt;`: `frame` is `{&quot;characteristic&quot;, &quot;value&quot;, &quot;diameter&quot;,
+  &quot;modifier&quot;, &quot;datums&quot;}` — the characteristic (`straightness`,
+  `flatness`, `circularity`, `cylindricity`, `line_profile`,
+  `surface_profile`, `parallelism`, `perpendicularity`, `angularity`,
+  `position`, `concentricity`, `symmetry`, `circular_runout`,
+  `total_runout`), the zone&#x27;s width in mm (more than 0), `diameter: true`
+  for a cylindrical zone (Ø; straightness, the orientations, position and
+  concentricity only), a material condition `&quot;M&quot;` or `&quot;L&quot;` (Ⓜ, Ⓛ;
+  straightness, the orientations, position, concentricity and symmetry
+  only) and up to three datum letters in order of precedence, each once:
+  none for a form tolerance (straightness, flatness, circularity,
+  cylindricity), at least one for an orientation, concentricity,
+  symmetry and runout, either way for the profiles and position. Its
+  leader ends in an arrow on its pick; with `on` (a dimension&#x27;s name) it
+  has no leader and stands under that dimension&#x27;s text: its drawing is
+  that text&#x27;s place and frame with `&quot;attached&quot;: &quot;&lt;name&gt;&quot;` (the
+  application sets the frame just under the dimension line), it is not
+  drawn (no `drawing`) while that dimension is hidden, it follows the
+  dimension&#x27;s new name when the dimension is renamed (the same undo step),
+  it becomes a leader to its own pick again (no `on`) when the dimension
+  is deleted (the same step), as it does when a file or the document
+  names no dimension of that name in `on`. Under a dimension its drawing
+  and errors are that dimension&#x27;s alone; its own pick (the dimension&#x27;s
+  first when it was put there) is only an anchor and is not checked, so
+  it may be a vertex, a datum point or a whole body. A datum label or a
+  frame on its leader whose pick is a point (one left so by a deleted
+  dimension) is broken with the reason. `on` naming a note, a
+  datum, a frame (itself too) or nothing is refused (`DatumA is no
+  dimension`, `there is no dimension Width to stand under`). The label is
+  `{&quot;text&quot;: &quot;⟂ | Ø0.05 Ⓜ | A | B&quot;, &quot;frame&quot;: [&quot;⟂&quot;, &quot;Ø0.05 Ⓜ&quot;, &quot;A&quot;, &quot;B&quot;],
+  &quot;tolerance&quot;: &quot;Ø0.05 Ⓜ&quot;}` — the cells of the
+  frame: the ISO 1101 symbol (⏤ ⏥ ○ ⌭ ⌒ ⌓ ∥ ⟂ ∠ ⌖ ◎ ⌯ ↗ ⌰), the tolerance
+  in the document&#x27;s unit (none written), each datum — with a `warning`
+  (`no datum label C`) for a letter no datum label has.
+
+## Annotations on drawing views
+
+**Picks are model topology seen through the view.** A pick is
+`{&quot;body&quot;, &quot;occurrence&quot;, &quot;edge&quot; | &quot;face&quot;, &quot;point&quot;}`: a body the view shows,
+where an occurrence places it (a path from the drawing&#x27;s component;
+none for its own placement), and one of its edges or round faces by its
+topological name, or a point of an edge (`&quot;start&quot;`, `&quot;end&quot;`, `&quot;center&quot;`:
+a circle&#x27;s centre, a straight edge&#x27;s middle; a round face&#x27;s `&quot;center&quot;`:
+its axis). Commands take a pick, or a sheet point (`[x, y]`, mm) where
+the view&#x27;s nearest pick is found: the bodies&#x27; named edges
+(`Kernel::edge_geometries`) and round faces (`Kernel::face_geometries`,
+cylinders, their ends the body&#x27;s circles on their axis), projected as
+the view sees them (a circle end on as a circle, from the side as its
+diameter; a round face from the side as its axis between its ends); an
+edge&#x27;s end or a circle&#x27;s centre within 2 mm of paper first, else an edge
+or face within 3 mm, of what the type wants (an ordinate a point, a
+circle&#x27;s rim or a round face giving its centre; an angle a straight
+edge; a radius, a diameter and a centre mark a circle or a round face).
+A view sees what it shows (mitcad#717): an edge&#x27;s part nearest the click
+must lie inside a detail&#x27;s circle and outside a break&#x27;s band (a long edge
+across a band or into a detail is picked where it shows); a section sees
+what lies behind its plane (an edge in front of it is no pick, one across
+it is cut there) and picks a planar face where its plane cuts it (the
+cut face&#x27;s edge in the face&#x27;s plane, found again on every draw among the
+projection&#x27;s cut faces). The cut edges in the face&#x27;s plane, joined end to
+end, are that face&#x27;s cut line in pieces (mitcad#1361: a face cut beside a
+hole is cut in two); a click picks the piece under it, `{&quot;body&quot;, &quot;face&quot;,
+&quot;on_cut&quot;: [u, v]}`, its middle in the face&#x27;s own coordinates (as
+`on_face`&#x27;s below), found again on every draw as the piece that point
+lies on (one it lies on no piece of makes the annotation broken: `the
+point picked on the cut of the face … lies on no piece of it`), and its
+ends (`&quot;point&quot;: &quot;start&quot;` or `&quot;end&quot;`, the piece&#x27;s ends along the line,
+picked as corners where no edge&#x27;s end is seen) and middle (`&quot;center&quot;`).
+A face picked without `on_cut` (older files) is its whole cut line, from
+its first piece&#x27;s start to its last piece&#x27;s end across the gaps; no
+`point` but `center` goes with it. Picks as near as one
+another (within 0.25 mm of paper) are told apart by the view: the one
+the projection draws as a visible line first, then the one nearest the
+eye. An arc is where it is (seen end on its range of angles, from the
+side its reach), and a whole circle has no start or end to pick. A round
+face reaches between the circles of its own edges (not those of another
+face on its axis). Whenever the
+sheet is drawn each pick is found again by its name
+(`Kernel::edge_geometry`, `Kernel::face_geometry`), so the annotation
+follows the model; one that is gone (its body no longer shown by the
+view, its edge or face not in the body, a face that is not round) makes
+the annotation **broken**: it is not drawn or exported, the `drawing`
+query says why and gives it a small box beside its view, and the sheet&#x27;s
+warnings say `annotation 2 on view 3: the face F4:side(c1) of Body1 is
+gone`.
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_drawing_annotation` | `drawing`, `view`, `type` (below), `picks` (picks or sheet points), `along`, `at` (a sheet point: a dimension&#x27;s line and text there, a leader&#x27;s text, a symbol), `format`, `tolerance`, `text`, `letter`, `frame`, `finish`, `series`, `terminator` (a datum label&#x27;s, mitcad#1296); a text note: `&quot;type&quot;: &quot;text&quot;`, `sheet` (0), `at`, `text`, `height` (3.5 mm) | `annotation` (its id), `annotations` (all of a series); undo step `Add dimension 3 to Drawing1`, `Add note 4 to Drawing1`, `Add 2 dimensions to Drawing1` |
+| `edit_drawing_annotation` | `drawing`, `annotation`, and what changes: `move` (`[dx, dy]`, a drag on the sheet), `slide` (`[dx, dy]`, a drag of a datum label&#x27;s triangle or a frame&#x27;s arrow: its tip slides along its pick, below; mitcad#1295), `at`, `picks` (drawn afresh), `along`, `format` (the fields that change; `null` back to the default), `tolerance` (`null`: none), `text`, `letter`, `frame`, `finish`, `line_offset`, `text_offset` (`null`: the default); a text note&#x27;s `text`, `at`, `move`, `height` | undo step `Move dimension 3 of Drawing1` (a move alone) or `Edit dimension 3 of Drawing1` |
+| `delete_drawing_annotation` | `drawing`, `annotation` or `annotations` | `deleted`; undo step `Delete annotation 3 of Drawing1` |
+
+The `drawing` query&#x27;s sheet asked for has `annotations`: each view
+annotation in its file form with `view`, `broken`, `label` (its words on
+one line: `40 ±0.1`, `Ø10 H7`, a note&#x27;s lines joined by ` / `, a datum&#x27;s
+letter, a frame&#x27;s cells joined by ` | `), `value` (a dimension&#x27;s, mm or
+radians), `measured` (a dimension&#x27;s value as the sheet writes it without
+its own texts: its prefix, value and tolerance, `40 ±0.1`, what a
+`format.replace` stands in place of; mitcad#1292), `warning` (a fit code out of range, a datum referred to that no
+label has), `box` (on the sheet), or `error`; then the text notes
+(`&quot;type&quot;: &quot;text&quot;`, `text`, `at`, `box`). Views list `center_marks`,
+`retrieved_dimensions` and their annotations&#x27; ids. Groups: `dimension`
+(`id` `A3`), `center-mark`, `note`, `datum`, `feature-control-frame`,
+`surface-finish`, `retrieved-dimension`. The export draws them and counts
+the dimensions in its `dimensions`.
+
+The `drawing_pick` query (`drawing`, `sheet` (0), `view` (the smallest
+drawn view there when left out), `at`, `type` or `want`: `any`, `point`,
+`line`, `circle`, and since mitcad#1693 `dimension` (neither given: as
+`any`, and a centre pattern&#x27;s circle), `round` (`radius`, `diameter`: a
+circle, a round face or a centre pattern&#x27;s circle) and `straight`
+(`angle`: a straight edge or a centre line the view draws)) gives the pick a click there makes: `view`, `pick`,
+`seen` (`point`, `line`, `circle`, `axis`), `at` (its point on the
+sheet) and `items` to show it (`{&quot;point&quot;}`, `{&quot;line&quot;}`, `{&quot;circle&quot;:
+{&quot;center&quot;, &quot;radius&quot;}}`, `{&quot;arc&quot;: {&quot;center&quot;, &quot;radius&quot;, &quot;start&quot;, &quot;end&quot;}}`,
+sheet mm), or `&quot;pick&quot;: null`. The `drawing` query also gives
+`datum_letters`: the letters of the model&#x27;s and every drawing&#x27;s datum
+labels, what a frame can refer to.
+
+## Tables on drawing views
+
+The `drawing` query&#x27;s entry of a table has `columns` (shown), `available`
+(`column` and `header`: its type&#x27;s own and a parts list&#x27;s property
+columns shown), `sort`, `rows` (how many), a parts list&#x27;s
+`empty_columns` (its shown `part_number` and `description` columns
+that have an empty cell, for the panel&#x27;s hint, mitcad#2138) and `label`: a hole table&#x27;s
+rows&#x27; cells (`A1 20 15 Ø6.6 THRU -; A2 60 5 Ø6.6 THRU -`, `no holes`),
+a parts list&#x27;s numbers, names and quantities (`1 Pin x1; 2 Plate x2`,
+`no components`), a balloon&#x27;s number. Groups: `hole-table` (its title,
+cells, tags at their holes and its origin&#x27;s cross), `parts-list`,
+`balloon`, each `A&lt;id&gt;`; the export writes them (PDF, SVG, DXF). File ›
+Export Drawing keeps its own sheet-wide hole table (`annotations`&#x27;
+`hole_table`: every orthographic view&#x27;s holes, tagged per view), which
+is not one of these.
+
+## Drawing templates and revisions
+
+A template file: `{&quot;format&quot;: &quot;mitcad-drawing-template&quot;, &quot;id&quot;, &quot;name&quot;,
+&quot;size&quot; (the sheet a drawing made with it starts with), &quot;projection&quot; (its
+projection method, `first_angle` or `third_angle`; ISO first, ANSI third;
+mitcad#725), &quot;margins&quot;: [left,
+bottom, right, top], &quot;title_block&quot;: {&quot;width&quot;, &quot;height&quot;, &quot;lines&quot;: [[x0,
+y0, x1, y1], …], &quot;fields&quot;: [{&quot;label&quot;, &quot;text&quot;, &quot;at&quot;: [x, y], &quot;size&quot;: [w,
+h], &quot;height&quot;}], &quot;projection_symbol&quot;: [x, y]}, &quot;revision_table&quot;: {&quot;rows&quot;:
+4}}`, lengths in mm from the block&#x27;s lower left corner; the id is the
+file&#x27;s name. A field&#x27;s label is written small in its cell&#x27;s upper left
+corner, its text at the bottom, made smaller down to 2 mm and then cut
+when it is too wide. Names in braces in a text are filled in from the
+design whenever the sheet is drawn, so the block follows the design:
+
+| Name | Value |
+|---|---|
+| `title` | the sheet&#x27;s title (`title_block.title`), else the component&#x27;s property `Title` (the root&#x27;s is the design&#x27;s summary, `Summary/Title`, mitcad#1088), else the component&#x27;s or the design&#x27;s name (the `drawing` query&#x27;s `title`) |
+| `name` | the component&#x27;s or the design&#x27;s name |
+| `drawing` | the drawing&#x27;s name |
+| `number` | the sheet&#x27;s drawing number, else the component&#x27;s part number |
+| `part_number`, `description` | the component&#x27;s properties `Part number`, `Description`; a description without one is `Summary/Comments`, the component&#x27;s, else the design&#x27;s (mitcad#1088) |
+| `material` | the component&#x27;s property `Material`, else the materials of the bodies it shows, each once: a body without its own takes the nearest default up its path from the component, then the component&#x27;s and those above it where it is first placed, then the root&#x27;s (mitcad#758) |
+| `mass` | the component&#x27;s property `Mass` (stored or its library&#x27;s, not the one worked out; mitcad#722), else the bodies the component shows, each where it is placed: their volumes (kept by shape version) times their materials&#x27; densities, in the design&#x27;s mass unit |
+| `author` | the sheet&#x27;s (`title_block.author`), else the property `Author`, else the design&#x27;s summary&#x27;s `Summary/Author` (mitcad#1088) |
+| `date` | the sheet&#x27;s, else today&#x27;s |
+| `scale` | the sheet&#x27;s first base view&#x27;s |
+| `sheet`, `sheet_number`, `sheets` | `1/2`, `1`, `2` |
+| `size`, `units`, `projection` | `A3` (`ANSI B`), the length unit, `THIRD ANGLE` |
+| `revision` | the latest revision&#x27;s letter, `-` before the first |
+| any other | a property of the drawing&#x27;s component, `Key` or `Set/Key` (empty without one) |
+
+Commands and the query:
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_drawing`, `add_drawing_sheet`, `edit_drawing_sheet` | `template`: a built-in one&#x27;s id (`iso`, `ansi`), a template&#x27;s data as `drawing_templates` lists it (a user&#x27;s or a project&#x27;s), or `&quot;&quot;`/null for the simple title block; `add_drawing` takes the template&#x27;s `size` and `projection` unless they are given (not a `layout`&#x27;s projection: its views are placed by it; mitcad#725); a new sheet takes the last sheet&#x27;s template | as before |
+| `add_drawing_revision` | `drawing`, `description` (needed), `letter` (the one after the latest: A, B, … without I, O, Q, then AA), `date` (today&#x27;s), `author` | `revision`; undo step `Add revision A to Drawing1` |
+| `edit_drawing_revision` | `drawing`, `revision` (its letter), and what changes: `letter`, `description`, `date` (`&quot;&quot;`: today&#x27;s, as for a new one, mitcad#722), `author` (`&quot;&quot;` clears) | undo step `Edit revision A of Drawing1` |
+| `delete_drawing_revision` | `drawing`, `revision` | undo step `Delete revision A of Drawing1` |
+| `save_drawing_template` | `drawing`, `sheet` (0), `library` (`user` or `project`), `name`, `id` (from the name: `Company A3` → `company-a3`), `project` (the project&#x27;s folder) | `path`, `id`, `choice` (`project:company-a3`); writes the sheet&#x27;s template with its size and projection method, replacing one of the id; no undo step |
+
+The `drawing` query gives each sheet&#x27;s `template` (`id`, `name`,
+`library`, `choice`; null for the simple block), the drawn sheet&#x27;s
+`title_fields` (each `label` with its `text` as drawn; the simple
+block&#x27;s TITLE, DRAWING NO. or BODY, DATE and DRAWN BY), and the
+drawing&#x27;s `revisions` (`letter`, `description`, `date`, `author`) and
+`next_revision`. A template&#x27;s sheet draws `frame`, `title-block` (its
+lines, labels, values and the projection symbol) and, once the drawing
+has a revision, `revision-table` (REV, DESCRIPTION, DATE, BY: its
+`rows` latest revisions above the block, the latest on top); the views&#x27;
+area is the template&#x27;s frame above its block and the revision table&#x27;s
+whole room (its `rows` and its header, 5 mm each), kept clear from the
+start so that the first revision overlaps no view placed in the area
+(mitcad#722; the export&#x27;s hole table keeps clear of it too). Exports
+(PDF, SVG, DXF) write them as drawn.
+
+## Drawing defaults, sketches, patterns and turned views
+
+**The drawing&#x27;s decimals and letters.** `add_drawing` and
+`edit_drawing` take `decimals` (0 to 6) and `text_height` (paper mm,
+more than 0 and at most 100); `edit_drawing` takes `null` for none (undo
+step `Edit Drawing1`; `Rename Drawing1` for a name alone). They are what
+every dimension and annotation of the drawing takes unless it has its
+own: a dimension&#x27;s value its `format`&#x27;s `decimals` (else the drawing&#x27;s,
+else as many as it needs, up to three), and the retrieved sketch
+dimensions the drawing&#x27;s; an annotation&#x27;s letters (dimensions, leaders,
+datum labels, frames, finish symbols, balloons, tables, whose cells and
+rows grow with them) its own `height`, else the drawing&#x27;s, else 3.5 mm;
+a text note&#x27;s and a text&#x27;s likewise. `add_drawing_annotation` and
+`edit_drawing_annotation` take `height` for every annotation now
+(`null`: the drawing&#x27;s again; before, a text note&#x27;s only). The
+`drawing` query gives the drawing&#x27;s `decimals` and `text_height` (null
+when none). File: the drawing&#x27;s `defaults` (`decimals`, `text_height`),
+an annotation&#x27;s `height`; left out when none.
+
+**Lines, arcs and texts outside the model.** `add_drawing_annotation`
+takes `&quot;type&quot;: &quot;line&quot;` (`points`: its two ends), `&quot;arc&quot;` (`points`: its
+centre, its start and its end, counter-clockwise from the start; an end
+the way the start lies makes a whole circle) and `&quot;text&quot;` with a `view`
+(`at`, `text`, `height`), each with `pen` (`thin` (default), `thick`,
+`extra_thick` (0.7 mm, ISO 128&#x27;s extra wide line, mitcad#1402), `hidden`,
+`chain`; not a text&#x27;s) and, instead of a view, a `sheet` (0):
+points are sheet millimetres. On the sheet they are kept in sheet
+millimetres (a text on the sheet is a text note); in a view in its
+coordinates (model millimetres in the view&#x27;s plane), so that they move,
+scale and turn with the view; they pick nothing of the model and follow
+nothing else. Their ids are the drawing&#x27;s annotation ids:
+`edit_drawing_annotation` takes `points` (as when added), `pen`, `text`,
+`height`, `at` (a text&#x27;s place) and `move` (a drag on the sheet), undo
+steps `Add line 4 to Drawing1`, `Move arc 5 of Drawing1`, `Edit text 6
+of Drawing1`; `delete_drawing_annotation` deletes them, and a view&#x27;s
+deletion takes its own along. The `drawing` query lists them among the
+sheet&#x27;s `annotations` in their file form (`type`, `id`, `from` and `to`;
+`center`, `radius`, `start`, `end` in radians; `text`, `at`, `height`;
+`pen`) with `view` (null on the sheet), `label` (a text&#x27;s lines joined by
+` / `, else `line` or `arc`) and `box`; a view lists their ids under
+`sketch`. Group: `sketch` (`A&lt;id&gt;`). Files: a sheet&#x27;s and a view&#x27;s
+`sketch`, left out when empty. Refused: other annotations&#x27; fields on
+them, a line of no length, an arc of no size or turning backwards, a
+text without its text or place, a pen for a text, `points` or `pen` for
+other annotations, a text in a sheet&#x27;s `sketch` in a file.
+
+**A drawn line&#x27;s width and pattern (mitcad#1447).** A line&#x27;s or an arc&#x27;s
+pen is a `width` (`thin` (default, 0.18 mm), `thick` (0.35 mm),
+`extra_thick` (0.7 mm)) and a `pattern` (`continuous` (default),
+`dashed` (3 mm dashes, 1 mm gaps), `chain` (long dash dotted, 12, 1.5,
+0.5, 1.5 mm)), any width with any pattern; the dashes are the same at
+every width. `add_drawing_annotation` and `edit_drawing_annotation` take
+both (an edit changes the one given and keeps the other), and still take
+`pen`: `thin`, `thick` and `extra_thick` are that width and continuous,
+`hidden` thin and dashed, `chain` thin and chain; given with `width` or
+`pattern`, `pen` sets both first and those change their part. Refused
+where `pen` is (a text, other annotations: &quot;no points or pen&quot;), and an
+unknown width or pattern. The `drawing` query gives every line and arc
+its `width` and `pattern` beside its file form. Files: a pen one of the
+five names says exactly is written as before, as `pen` (left out when
+thin and continuous), so that a file of those pens is the same as before
+and older versions read it; the four other combinations are written as
+`width` and `pattern` (older versions do not read a file that has one). Old files&#x27;
+`pen` is read as above: nothing an existing drawing draws changes. The
+sheet draws a combination with its width&#x27;s line width and its pattern&#x27;s
+dashes (the drawing query&#x27;s pens `thin`, `thick`, `extra_thick`,
+`hidden`, `chain` as before, and `dashed_thick`, `dashed_extra_thick`,
+`chain_thick`, `chain_extra_thick`), and so do the PDF and SVG files; DXF
+and DWG put each new combination on a layer of its own (`HIDDEN_THICK`,
+`HIDDEN_EXTRA_THICK`, `SECTION_LINE_THICK`, `SECTION_LINE_EXTRA_THICK`;
+`export_drawing`&#x27;s layers). Model edges, hatching, section lines and the frame keep their
+fixed pens.
+
+**A view turned on the sheet.** `edit_drawing_view` takes `rotation`:
+how far the view is turned on the sheet, degrees counter-clockwise
+(normalised to -180 to 180), about the middle of its box, which stays
+where it is (refused for a detail, which turns with its parent: `a
+detail turns with its parent`). Its x axis turns the other way about
+its direction to the eye (`DrawingSheet::axes`); a view from it takes
+its parent&#x27;s axes as turned, so a projected view looks from its side of
+the turned view, and a projected view turned on its own no longer keeps
+in line with its parent. An isometric view stays pictorial however it
+is turned. The `drawing` query gives each view&#x27;s `rotation`; files its
+`rotation` (left out when 0). The view&#x27;s group keeps its direction&#x27;s id
+(`view-front`).
+
+## Cut sheets
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_cut_sheet` | `component` (uid or name; the root when left out), `name` (the next free `CutSheet&lt;n&gt;`), `width`, `height` (the material, mm; 600 × 300), `bodies` (parts to start with, below), `count` (1) | `drawing`, `name`, `component`, `parts` (their ids), `warnings`; undo step `Add CutSheet1` |
+| `edit_cut_sheet` | `drawing`, `name`, `width`, `height` | undo step `Rename CutSheet1` or `Edit CutSheet1` |
+| `add_cut_sheet_parts` | `drawing`, `bodies`, `face` (a planar face of the one body given; its largest when left out), `count` (1 to 1000), `at` (where the first one&#x27;s middle goes; each in a free place of the sheet when left out, in rows from the top left 5 mm apart, beside the sheet when none is left) | `parts`, `warnings`; undo step `Add part 3 to CutSheet1` or `Add 4 parts to CutSheet1` |
+| `edit_cut_sheet_part` | `drawing`, `part`, `place` or `move` (`[dx, dy]`), `rotation` (degrees) or `turn` (degrees more: 90 a quarter turn left, -90 right), `face` (null: the largest) | undo step `Move part 3 of CutSheet1`, `Turn part 3 of CutSheet1` or `Edit part 3 of CutSheet1` |
+| `delete_cut_sheet_parts` | `drawing`, `parts` (ids) | `deleted`; undo step `Delete part 3 of CutSheet1` or `Delete 2 parts of CutSheet1` |
+| `export_cut_sheet` | `drawing`, `path`, `format` (`dxf` or `svg`; from the extension when left out), `labels` (false), `units` (a DXF file&#x27;s length unit; the design&#x27;s when left out, [DXF units](#the-length-unit-of-dxf-exports-mitcad1408)) | `path`, `format`, `parts` (written), `outer`, `inner` (loops written), `labels`, `width`, `height`, `units` (a DXF file&#x27;s unit; null for SVG), `warnings` |
+
+The generic drawing commands work on a cut sheet&#x27;s parts as on views:
+`edit_drawing_view` with `place`, `move` or `rotation` (any other field
+is refused), `delete_drawing_view`, `edit_drawing` (its name),
+`delete_drawing`; `add_drawing_view` is refused. `export_drawing` with
+the cut sheet as `drawing` writes it as `export_cut_sheet` does, without
+labels.
+
+The `cut_sheet` query (`drawing`, `geometry` (true)) gives `drawing`,
+`name`, `component`, `component_name`, `kind`, `width`, `height`,
+`warnings`, `counts` (each body, occurrence and face once: `body`, `name`,
+`face`, `occurrence`, `count`, `parts`) and `parts`: `id`, `body`,
+`body_name`, `occurrence`, `face` (the face it is seen along), `own_face`
+(chosen rather than the largest), `faces` (the body&#x27;s planar faces with
+their `area`, mm²), `place`, `rotation`, `size` (its outline&#x27;s box
+before it is turned), `box` (on the sheet; a 30 mm box about its place
+when it is not worked out), `outer` and `inner` (its loops), `missing`,
+`error`, `off_sheet`, `overlaps` (the parts it overlaps), and with
+`geometry` its `loops` on the sheet: `{&quot;outer&quot;, &quot;pieces&quot;}`, the pieces
+end to end with the material on their left (outer boundaries
+counter-clockwise, inner loops clockwise): `{&quot;line&quot;: [a, b]}`, `{&quot;arc&quot;:
+{&quot;center&quot;, &quot;radius&quot;, &quot;start&quot;, &quot;sweep&quot;}}` (radians; a positive sweep
+counter-clockwise, a whole circle ±2 pi), `{&quot;polyline&quot;: points}`,
+`{&quot;spline&quot;: {&quot;degree&quot;, &quot;knots&quot;, &quot;poles&quot;, &quot;weights&quot;}}` (from the piece&#x27;s
+start to its end; `weights` empty when not rational). A part also
+gives `splines`: the B-splines of its outline on the sheet, as the
+pieces&#x27; `spline`.
+
+The `drawing` query of a cut sheet draws it for the application: its
+`kind` (`cut_sheet`), one sheet of the material&#x27;s `width` and `height`
+whose `views` are the parts (`type` `part`, `id`, `place`, `rotation`,
+`label` (the body&#x27;s name), `box`, `broken` and `error` when it is not
+worked out, and the query&#x27;s fields of a part), its `warnings`, and with
+`geometry` its `groups`: a `view` group `part-&lt;id&gt;` of each part&#x27;s
+outline (pen `thick`) and a `view-label` group of its name.
+
+## Annotations&#x27; look: text height, Auto colour and placement
+
+**Text height.** The annotations&#x27; texts are one height in model units
+(mm), in their planes, so that they grow and shrink with the model like
+their lines: the design&#x27;s setting, or, left unset, the automatic one —
+of the ISO 3098 series 2.5, 3.5, 5, 7 and 10 mm the largest at most a
+fiftieth of the size of what is annotated (the diagonal of the box of the
+bodies the shown annotations&#x27; picks are on), at least 2.5 mm; 3.5 mm when
+no body is known (datums only). Each annotation&#x27;s `drawing` has it as
+`text_height`. The application keeps a text at least about 9 pixels high
+on screen when zoomed out.
+
+## Hole callouts and the reference look
+
+Its `drawing` is a note&#x27;s: the leader from the text to the arrow on the
+hole&#x27;s edge, at the end of the round face picked towards the side its
+plane faces (the view&#x27;s when added), at the point of the rim nearest
+`at`. A broken pick or a hole feature that does not build breaks it with
+the reason, as other annotations. A feature control frame can stand under
+it (`on`, as under a dimension: its position frame on the same leader).
+
+**What the drawing gives the look.** Each leader&#x27;s `drawing` has `align`,
+`start` or `end`: its text starts at the leader&#x27;s end, or ends there when
+it lies on the arrow&#x27;s side along the text; a frame under a hole callout
+has the callout&#x27;s `align` and `under_lines` (the callout&#x27;s lines it stands
+below). A note&#x27;s and a frame&#x27;s leader on a face ends in a dot
+(`&quot;terminator&quot;: &quot;dot&quot;`), on an edge or outline in an arrow; a datum
+label&#x27;s in its triangle (`&quot;datum&quot;`). A length&#x27;s extension line from a
+planar face picked starts at that face&#x27;s own outline (the corners of its
+box, `MeasuredPicks::outlines`), on the line&#x27;s side, never at the edge of
+the bodies&#x27; box in mid-air; from an edge or a vertex at its point. The
+places left to the defaults are in text heights, which follow the design&#x27;s
+text height, and keep the annotations out of the part as a drawing does:
+a length&#x27;s line 6 text heights past its bodies (2.5 more for each
+parallel one), on the side towards the eye of the view it was added in; a length
+between two planes picked has its ends slid within both faces to their
+common edge on that side and to their far edge along its plane&#x27;s normal
+(the plane faces the eye: away from it), so that its extension lines run
+from the faces&#x27; corners to a line outside the part; a view&#x27;s ties between
+planes facing it alike go to the one most along its up (a horizontal
+plane). A leader&#x27;s text (a note&#x27;s, a frame&#x27;s, a callout&#x27;s) goes the
+shortest way out of the part in its plane on an oblique leader, never
+along the text nor straight up: of the directions up and out to its own
+side (45 degrees, then steeper), up and out to the other side, and down
+and out (in that order of preference), the one that leaves the bodies&#x27;
+extent soonest without crossing a leader or a text laid out before it
+in a parallel plane, 2 text heights past the extent, after a landing of
+1.5 text heights level with the text&#x27;s first line (the leader&#x27;s
+`dimension_lines`: the leader to the point, then the landing; the other
+lines hang below), and moves on up past the leaders&#x27; texts laid out
+before it (their size estimated from their words) and on past the
+lengths&#x27; dimension lines laid out before it as seen in its plane;
+without a body four along and three across from its point. A leader&#x27;s
+text moved (`text_offset`) nearer its point along the text than its
+landing is long takes a landing of at most half that way back, so that
+the leader meets it at an obtuse bend, and none right above its point
+(mitcad#1168); the application draws the landing in proportion to its
+text as drawn (longer where the text is held to its least height on
+screen). A datum
+label on a face stands on a stem 3 text heights long square to that
+face (its normal in the label&#x27;s plane), its square centred past the
+stem&#x27;s end (`&quot;align&quot;: &quot;middle&quot;`, no landing); on a planar face its
+triangle stands on the face&#x27;s outline where the stem leaves the face
+(the convex outline of the face&#x27;s box corners seen in the label&#x27;s
+plane), its base along that outline and the stem square to it in the
+plane. A round face&#x27;s circle (a radius, a diameter) is drawn at the
+face&#x27;s end towards the default isometric view&#x27;s eye. A radius, and a
+diameter without a plane, lie in the circle&#x27;s plane, the text out from
+the bodies&#x27; middle, one and a half radii and at least three text heights
+past its rim, a diameter on a leader from outside with its one arrow on
+the rim and no centre mark. A diameter added in a view takes the view&#x27;s
+plane as a note does (its `plane`, the view&#x27;s horizontal its `x`):
+there it is a leader from outside to the rim&#x27;s point that lies out from
+the bodies&#x27; middle, its arrow on the rim, its text level on a landing
+(`align` as a note&#x27;s), laid out as a note&#x27;s; a frame under it stands
+below its text as under a hole callout; an
+angle&#x27;s arc is five out without its picks&#x27; reach. A view no longer
+freezes pixel sizes when an annotation is added. The automatic text
+height takes the size of the design (its root&#x27;s bodies with the annotated
+ones).
+
+## Notices
+
+- **Annotations.** A broken annotation is a warning: its entry in the
+  `annotations` and `drawing` queries has `level` `warning` and a
+  `notices` entry about it, its `error` the reason as before; one laid out
+  with a caveat (`warning`) likewise.
+
+## Material and process notes
+
+A pick whose body is gone makes it broken (`a pick is not there: …`), as
+any annotation. Its `drawing` is a note&#x27;s; on a face its leader ends in a
+dot.
+
+## Corners and centre lines on drawing views
+
+**The corners a sheet shows.** The `drawing_corners` query (`drawing`,
+`sheet` (0)) gives `views`: for each drawn view of the sheet its `view`
+and `points` (sheet mm), the ends of its edges that a click picks
+(`&quot;point&quot;: &quot;start&quot;` or `&quot;end&quot;`, the same candidates as `drawing_pick`&#x27;s;
+on a section the ends of its cut lines&#x27; pieces too, mitcad#1361) that lie on a line the view draws as visible and that the view sees
+(inside a detail&#x27;s circle, outside a break), each place once. A view
+the model could not draw is left out. The application draws them as
+dots while its Preferences › Display › *Always show corners in drawings*
+is on; they are never written to a file, an export or a print. Class:
+the model&#x27;s.
+
+## The model&#x27;s items in drawing views
+
+**A view&#x27;s `model_annotations`** (`add_drawing_view`, `edit_drawing_view`;
+off when left out; the `drawing` query&#x27;s views and the file list it,
+left out when off): the model&#x27;s shown annotations whose plane the view
+sees square on, each laid out by the drawing&#x27;s engine (the same as the
+drawing&#x27;s own annotations: its paper text height, its defaults, the
+drawing&#x27;s decimals where the annotation has none) with the model&#x27;s value,
+format, tolerance, letter, frame and words, worked out whenever the sheet
+is drawn, so they follow the model:
+
+- a length (`distance`, `offset`, `axis_distance`, `center_distance`) a
+  linear dimension between its measured ends, horizontal or vertical
+  where they lie level or plumb in the view, else aligned; a radius and a
+  diameter of their circle (end on, or from the side for a diameter on a
+  leader); an angle between its rays;
+
+- a note, a material or process note and a hole callout a note on a
+  leader to the arrow&#x27;s point with the model&#x27;s lines; a datum label a
+  datum label of its letter; a feature control frame a frame (one that
+  stands under a dimension on a leader to that dimension&#x27;s first point);
+
+- a hole callout (and a frame under it) where the view sees its hole end
+  on, whatever its own plane.
+
+The `drawing` query&#x27;s sheet asked for lists them as `model_items`:
+`{&quot;view&quot;, &quot;name&quot;, &quot;kind&quot;` (the model&#x27;s), `&quot;type&quot;` (the drawing&#x27;s type
+that draws it), `&quot;label&quot;` (its words on one line), `&quot;box&quot;}`. Group
+`model-annotation`, its `id` `M:` and the annotation&#x27;s name (`M:Offset1`;
+not an annotation of the drawing&#x27;s, which are `A&lt;id&gt;`).
+
+| Command | Fields | Result |
+|---|---|---|
+| `drawing_model_items` | `drawing`, `sheet` (0), `views` (ids; all the sheet&#x27;s when left out or empty), `sketch_dimensions`, `model_annotations` (each `true` when left out: switched on; `false` leaves it as it is) | `views` (those acted on), `switched` (those that changed); one undo step `Model Items on Sheet1 of Drawing1`, none when nothing changes; refused for a cut sheet, a view the sheet has not, and both `false` |
+| `keep_drawing_model_items` | `drawing`, `view`, `names` (the model annotations the view draws; all of them when left out) | `annotations` (the new ids), `kept`; one undo step `Keep Offset1 in Drawing1`, `Keep 3 model annotations in Drawing1` |
+
+## Line styles in drawing views
+
+**The long dash double dotted pattern.** Every pattern takes `phantom`
+now (ISO 128 type 05, the phantom line: 12, 1.5, 0.5, 1.5, 0.5, 1.5 mm),
+the lines and arcs drawn by hand too (`add_drawing_annotation`,
+`edit_drawing_annotation`; *Drawing defaults, sketches, patterns and
+turned views*), written as `width` and `pattern` in files. Pens of the
+`drawing` query: `phantom`, `phantom_thick`, `phantom_extra_thick`.
+
+| Command | Fields | Result |
+|---|---|---|
+</pre></details><details ><summary>Reference part 2</summary><pre>| `edit_drawing_line` | `drawing`, `view`; what: `body`, `occurrence`, `edge` (as a pick names them: an edge of a body by its topological name, a body alone, or an `occurrence` alone: every body it and its occurrences place), or `at` (a sheet point on the view: the edge a click there picks, `drawing_pick`&#x27;s `&quot;want&quot;: &quot;edge&quot;`) with `of` (`edge` (default), `body`, `component`: the occurrence that places the picked body); `width` (`thin`, `thick`, `extra_thick`) and `pattern` (`continuous`, `dashed`, `chain`, `phantom`), one or both (a new choice starts wide and continuous, an existing one keeps the part not given); or `reset: true` | `drawing`, `view`, `line` (the choice as kept, null after a reset); undo step `Edit line in view 1 of Drawing1` or `Reset line in view 1 of Drawing1`; a reset of what has no choice changes nothing |
+
+**The query, files and exports.** The `drawing` query&#x27;s view gives
+`lines`, its choices in their file form (`body`, `occurrence`, `edge`,
+`width`, `pattern`); `drawing_pick` takes `&quot;want&quot;: &quot;edge&quot;` (an edge,
+whole, whatever its curve). Files: a view&#x27;s `lines`, left out when empty;
+a component&#x27;s copied drawing maps their bodies, occurrences and edges,
+and an occurrence moved to another parent takes their paths along, as
+annotations&#x27; picks. The sheet, the PDF and SVG files and print draw a
+chosen line with its width&#x27;s line width and its pattern&#x27;s dashes. Since
+mitcad#1546 a DXF file&#x27;s pen layers carry their line types and weights:
+`DASHED`, `CHAIN` and `PHANTOM` defined in the `LTYPE` table with their
+dashes (scaled with an inch file) on the dashed, long dash dotted and long
+dash double dotted layers (`PHANTOM`, `PHANTOM_THICK`,
+`PHANTOM_EXTRA_THICK` the new ones), `CONTINUOUS` on the others, and each
+layer&#x27;s weight the pen&#x27;s width in hundredths of a millimetre (group 370:
+13, 18, 35, 50, 70); `mitcad_dxf` writes and reads `Linetype` and
+`Layer::lineweight`. DWG keeps the layers only.
+
+## Pick marks as wide as their lines
+
+The `drawing_pick` query&#x27;s `items` of a line, a circle or an arc carry
+the `pen` (a name of the `drawing` query&#x27;s `pens` table) of the lines the
+view draws there: of the projected lines that lie on it, the widest one&#x27;s,
+with the view&#x27;s chosen line styles (mitcad#1546); a line along a centre
+mark (`center_line`) is `chain` unless it lies on a line of the view. An
+item the view draws no line under has
+no `pen`; a `point` never has one. The application draws a hover&#x27;s or a
+pick&#x27;s mark that wide at the zoom (at least a pixel) and 2 pixels more on
+each side, never narrower than 2 pixels (the hover) or 2.5 (a pick), and
+see-through so that the line shows under it; a point keeps its own size
+(mitcad#1338). Tests: `line_style_tests.rs`
+(`a_picks_mark_carries_the_pen_of_the_lines_it_lies_on`) and
+`app/tests/drawing_sheet_view.cpp` (the mark&#x27;s width at two zooms and its
+pixels beside the line); pictures of a hovered and a picked edge, fitted
+and zoomed in: `tools/ui-drawing-mark-width-look.sh &lt;dir&gt;`.
+
+## Drawing templates of one&#x27;s own: sizes, images and the title block
+
+**Custom sheet sizes.** Wherever a sheet size is given (a sheet&#x27;s `size`
+in `add_drawing`, `add_drawing_sheet`, `edit_drawing_sheet`, a template&#x27;s
+`size`, `export_drawing`&#x27;s `sheet`, the design file) it is a name (`A4`
+… `A0`, `ANSI_A` … `ANSI_E`) or `{&quot;width&quot;: 500, &quot;height&quot;: 300}` in mm,
+each side 10 to 10 000 mm. Such a sheet lies as given: its `orientation`
+turns nothing. A template of such a size brings it to a new drawing as a
+named one does, and `save_drawing_template` keeps it. The `drawing`
+query&#x27;s sheet `size` is the name, or `custom` with the sheet&#x27;s `width`
+and `height`; the `drawings` query, the title block&#x27;s `{size}` and the
+simple block&#x27;s SHEET cell name it `500 x 300 mm`. Exports are written at
+that size (the PDF&#x27;s page, the SVG&#x27;s `width` and `height`, the DWG&#x27;s
+paper). Refused: a side out of range (`a sheet of its own size is 10 to
+10000 mm each way`), an object with other fields than `width` and
+`height`, an unknown name.
+
+**Images in the title block.** A template&#x27;s `title_block.images`: `[{&quot;at&quot;:
+[x, y], &quot;size&quot;: [w, h], &quot;data&quot;: &quot;&lt;base64&gt;&quot;}]`, mm from the block&#x27;s lower
+left corner, the file a PNG, JPEG or SVG image of 4 MB at most (known by
+its bytes: the PNG and JPEG signatures, an SVG&#x27;s root element). The
+sheet&#x27;s copy of the template keeps them, so a drawing carries its logo
+wherever its design goes. An image is drawn whole in its box, its
+proportions kept (a PNG&#x27;s and a JPEG&#x27;s pixels, an SVG&#x27;s `viewBox`, else
+its `width` and `height`), in the box&#x27;s middle, under the block&#x27;s lines
+and texts. The `drawing` query&#x27;s `title-block` group has it as `{&quot;image&quot;:
+&quot;&lt;base64&gt;&quot;, &quot;format&quot;: &quot;png&quot;, &quot;at&quot;: [x, y], &quot;size&quot;: [w, h]}` (the fitted
+box on the sheet); the exports: SVG an `&lt;image&gt;` with the file as a data
+URL; PDF a PNG decoded (any colour type, bit depth and interlacing) as an
+image with its transparency as a soft mask, a JPEG as it is, each file
+once per document; an SVG image (mitcad#1627) in PDF, DXF and DWG as
+its paths, read with usvg (CSS, `use`, transforms and shapes resolved):
+in a PDF as vector paths fitted in its box as the sheet draws it, its
+fills and strokes in their colours (a gradient as its mean colour),
+opacities as transparency, strokes&#x27; widths, caps, joins and dashes, clip
+paths; in DXF and DWG as lines (curves flattened within 0.01 mm) on a
+layer per colour and line weight, `IMAGE_&lt;colour index&gt;_&lt;weight&gt;` (the
+nearest colour index of the colour on white paper, 7 for black), a fill
+as its path&#x27;s closed outline, a stroke on the weight nearest its width.
+An SVG image&#x27;s text (mitcad#1637) goes in as the outlines of its glyphs,
+filled and stroked as its paths: laid out by usvg in the first font of
+its `font-family` the computer has (the system&#x27;s fonts, read once per
+run, and the bundled Droid Sans, embedded in the model as sketch text
+embeds it in the geometry), else in Droid Sans, which is also every
+generic family (`sans-serif`, `serif`, `monospace`, `cursive`,
+`fantasy`) and the font of text that names none, so that such text has
+the same outlines on every machine; a character the font lacks from
+another font of the computer that has it.
+A PNG or JPEG image in DXF and DWG (which hold no raster image), and an
+SVG file usvg cannot read in any of the three, is its outline. The
+export&#x27;s `warnings` say what is left out or drawn otherwise (`a DXF file
+holds no raster images: the title block&#x27;s PNG and JPEG images are written
+as their outlines`, `an SVG image of the title block cannot be read: the
+PDF file has its outline`, for text in fonts the computer does not have
+`the title block&#x27;s SVG images name fonts this computer does not have
+(Corporate Sans): the PDF file draws their text in Droid Sans` (each
+`font-family` list as the file names it, several with `; ` between), for
+characters no font of the computer has `the text of the title block&#x27;s SVG
+images has characters no font on this computer has: the DWG file cannot
+draw them`, and for pictures inside an SVG image `the pictures inside the
+title block&#x27;s SVG images are left out of the DXF file`). Masks and
+filters of an SVG image are not applied, and DXF and DWG draw its paths
+without its clip paths.
+Refused:
+an image of no box, one that is no image, larger than 4 MB or no base64.
+Template files may be 16 MB.
+
+| Command | Fields | Result |
+|---|---|---|
+| `edit_drawing_title_block` | `drawing`, `sheet` (0), `title_block`: the whole block as a template has it (`width`, `height`, `lines`, `fields`, `images`, `projection_symbol`) | `drawing`, `sheet`; undo step `Edit title block of Sheet1 of Drawing1`; nothing changed is no undo step |
+
+It replaces the title block of the sheet&#x27;s copy of its template; a sheet
+of the simple title block gets a copy of the ISO template (`id`
+`custom`, `name` `Custom`, without its size and projection method)
+around the block given, which `save_drawing_template` can then save.
+Refused as a template is (a field without a cell, an image that is
+none) and when the block with the revision table&#x27;s room does not fit in
+the sheet&#x27;s frame. The `drawing` query&#x27;s drawn sheet gives what the
+editor edits: `frame` (its corners), `title_box` (the block&#x27;s corners on
+the sheet) and `title_block_layout` (the block; the ISO template&#x27;s for
+the simple block).
+
+## Curved outlines and extreme points on drawing views; labels moved
+
+**A view&#x27;s label moved.** A section&#x27;s label (`SECTION A-A`), a detail&#x27;s
+(`DETAIL B (2:1)`) and any view&#x27;s own `label` is drawn under the middle of
+the view&#x27;s box, moved by the view&#x27;s `label_offset` (sheet mm), which
+`edit_drawing_view` sets: `label_move` (a drag: added to it) or
+`label_offset` (where it goes; `[0, 0]` puts it back under the view; undo
+step `Move the label of view 2 of Drawing1` when nothing else changes).
+The offset is from the label&#x27;s own place, so it moves with the view. The
+`drawing` query lists each view&#x27;s `label_offset` (null when it was not
+moved) and, on the sheet asked for, its `label_box` (on the sheet, where
+the application starts a drag). Files: a view&#x27;s `label_offset`, left out
+when none.
+
+### Sheet process profiles &gt; Cut sheets: kerf compensation and nesting
+
+`add_cut_sheet` and `edit_cut_sheet` take `kerf` (mm, 0 to 10; 0 or left
+out: none); the `drawing` query of a cut sheet gives it. `export_cut_sheet`
+moves each loop&#x27;s path half the kerf away from the material, outer loops
+out and holes in (`cut_sheet::kerf_compensated`: each loop flattened, its
+edges moved along their normals, corners mitred, a mitre longer than four
+times the offset bevelled), so the beam leaves each part at its size.
+
+### Sheet process profiles &gt; Flat Pack
+
+`add_flat_pack` turns a box solid into the six plates of a laser-cut
+box: the `flat_pack` feature (`features/flat_pack.rs`) and a cut sheet with its
+plates nested (`add_cut_sheet` with `nest`), one undo step &quot;Flat Pack&quot;.
+The answer has the feature&#x27;s `uid`, its `bodies`, the cut sheet&#x27;s
+`drawing` and its `warnings`. `width`, `height` and `kerf` are the cut
+sheet&#x27;s.
+
+## Drawings: the dimensioning standard
+
+- **Commands.** `add_drawing` takes `standard` (`iso`, `asme`); left out,
+  the template&#x27;s (`template`), else `iso`. `edit_drawing` takes `standard`
+  (undo step `Edit Drawing1`): every dimension of the drawing follows. The
+  `drawing` query gives `standard`. File: the drawing&#x27;s
+  `defaults.standard`, left out for `iso`, so drawings and files of before
+  open as ISO and are written as they were.
+
+## A drawing&#x27;s own hole callouts
+
+A drawing annotation of the type `hole_callout` (`add_drawing_annotation`
+on a view, as the other leaders) writes a hole&#x27;s size information on a
+leader note, picked on the view instead of a hole table:
+
+- **The `drawing` query** gives its entry the hole&#x27;s lines as they are
+  now, `lines`, and on one line each (split at `\n`) `measured`, what
+  `replace` takes the place of (the panel&#x27;s placeholder and Measured
+  row); `label` is what the sheet writes, its lines joined by ` / `.
+
+Code: `core/model/src/drawing/annotate_def.rs` (`AnnotationType::HoleCallout`
+and its checks), `core/model-drawing/src/annotate.rs` (its layout and
+`hole_callout_text`), `core/model-api/src/drawing_annotations.rs`
+(`hole_callout_lines_of`, the `drawing` query&#x27;s entry, the keep).
+Tests: `core/model-drawing/src/annotate.rs` (`hole_callout_tests`: the
+exact lines of a simple, a counterbored, a countersunk and a tapped hole
+with texts before, after and in place of them, line breaks at their
+inner ends), `core/model-drawing/src/annotate_callout_tests.rs` (the
+arrow on the line to the centre placed left of, above and right of a
+hole, dragged round it, snapped, a callout written before, a round face
+seen from the side), `core/model-api/src/annotations.rs` (a format
+edit keeping the line break),
+`core/model-tests/drawing-views/src/hole_callout_tests.rs` (a counterbored
+hole&#x27;s lines following its diameter and depth, own texts kept, replace
+and back, a tapped hole, a round face of no hole, a refused pick, the
+file, undo, a kept model callout),
+`core/model-tests/drawing/src/hole_callout_export_tests.rs` (PDF, SVG,
+DXF and DWG), `app/tests/drawing_tools.cpp` and the UI test
+`tools/ui-scripts/drawing-hole-callout.mitcad-ui` (Linux, Windows, macOS).
+</pre></details></body></html>

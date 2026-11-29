@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad build_swap_fasteners</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="build_swap_fasteners.json">Native JSON</a></nav><h1>build_swap_fasteners</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>BUILD: choosing and swapping fasteners</p><h2>Native command JSON Schema</h2><p><a href="../schemas/build_swap_fasteners.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Swaps fasteners in place for another fastener. Result: the swapped components, their sizes, warnings and designation. model_reference {\&quot;section\&quot;: \&quot;BUILD: choosing and swapping fasteners\&quot;}. Its reference: model_reference {\&quot;command\&quot;: \&quot;build_swap_fasteners\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;build_swap_fasteners&quot;,
+      &quot;fasteners&quot;: [
+        &quot;C41&quot;,
+        &quot;C42&quot;
+      ],
+      &quot;part&quot;: {
+        &quot;config&quot;: &quot;M6x16&quot;,
+        &quot;source&quot;: &quot;S4&quot;
+      }
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;build_swap_fasteners&quot;
+    },
+    &quot;fasteners&quot;: {
+      &quot;description&quot;: &quot;The fasteners to swap (components)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;part&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): {\&quot;source\&quot;: \&quot;S&lt;n&gt;\&quot;, \&quot;config\&quot;} reuses a source of the design (a library part is {\&quot;library\&quot;, \&quot;url\&quot;, \&quot;rev\&quot;, \&quot;component\&quot;, \&quot;config\&quot;}, which MCP refuses)&quot;,
+      &quot;properties&quot;: {
+        &quot;component&quot;: {
+          &quot;description&quot;: &quot;A library&#x27;s component&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;config&quot;: {
+          &quot;description&quot;: &quot;Its configuration row (a size); left out: the source&#x27;s default&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;library&quot;: {
+          &quot;description&quot;: &quot;A library&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;parameters&quot;: {
+          &quot;description&quot;: &quot;Values of its options by name (expressions of the design&#x27;s parameters); the command&#x27;s own parameters win&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;rev&quot;: {
+          &quot;description&quot;: &quot;The library&#x27;s version&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;source&quot;: {
+          &quot;description&quot;: &quot;A source of the design&quot;,
+          &quot;pattern&quot;: &quot;^S[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;url&quot;: {
+          &quot;description&quot;: &quot;The library&#x27;s address&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;fasteners&quot;,
+    &quot;part&quot;
+  ],
+  &quot;title&quot;: &quot;build_swap_fasteners&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;MCP runs it only with part.source, a source the design has (\&quot;S1\&quot;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused.&quot;,
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## BUILD: choosing and swapping fasteners
+
+The wood fastener of a timber frame and of a spacing set, its size and
+count, and fasteners of a design made from another fastener where they
+are (mitcad#497). The app&#x27;s Timber tool chooses them in its Frame and
+Spacing modes, Swap Fastener swaps them (`app/COMMANDS.md`, *Timber* and
+*Swap Fastener*). Code: `core/model-build/src/frames.rs`, `spacing.rs`,
+`swap.rs`; tests `core/model-tests/build-timber/src/fastener_tests.rs`.
+
+**A frame&#x27;s fastener.** `build_frame` (and a frame&#x27;s `build_edit`) takes
+`fastener` (a wood screw or nail, *Wood fasteners*) and `fastener_count`
+(how many at each junction, default 2). With a row in `fastener.config`
+every junction gets that size (a nail `3.1x90`); without one each
+junction&#x27;s are sized from its members, as `build_connect` sizes them. The
+definition keeps both: a frame laid out again drives the same fastener,
+size and count. The warnings are `build_connect`&#x27;s (the first ten).
+
+**The default fastener** (mitcad#516). The model takes the fastener it is
+given; without `fastener` a frame has none. The app&#x27;s Timber tool sends,
+until the user chooses another, the library&#x27;s default wood fastener:
+the one marked `wood.default` (`docs/libraries.md`, *Timber parts*;
+`library_build_candidates` with `kind: wood` lists it first). MitCad&#x27;s
+library marks **Wood screw, countersunk**, seated by its head&#x27;s top
+(flush with the wood, *Seating* below), not the pan-head **Connector
+screw** (`head_underside`, for a metal connector&#x27;s plate), which by name
+came first and stood proud of every default frame. Without a mark the
+app takes the first screw seated by its head&#x27;s top. Tests:
+`core/vcs/src/tests/library_build.rs` (the mark, the picker&#x27;s order, the
+shipped group file&#x27;s one default) and `tools/cli/build-timber-test.cmake`
+(the generated library&#x27;s first wood fastener, a frame with it seated
+flush).
+
+**A spacing set&#x27;s fasteners.** `build_place` with `spacing` takes
+`spacing.fastener` and `spacing.fastener_count` (as a frame&#x27;s; none: no
+fasteners, the default). Each member is then fastened to its hosts: at
+every junction of a member with a part outside the set that has no
+connector (a joist on the beams it stands on and reaches, a deck board on
+each joist it crosses), `fastener_count` of them as `build_connect` drives
+them, in the same undo step as the set. The answer adds `fasteners`, the
+junctions fastened, and its `warnings` the fasteners&#x27;. The set keeps them
+in its definition: `build_edit` with `spacing` (which may change
+`fastener` and `fastener_count`) takes the set&#x27;s fasteners away and
+drives them anew with the members, in its one undo step, and answers
+`fasteners` too; `build_remove` with `&quot;set&quot;: true` removes them with the
+set. A set&#x27;s fasteners are the wood fasteners at junctions of exactly one
+of its members with another part; one connected there by hand is taken
+away with them when the set is laid out again. `build_edit` with
+`spacing.fastener` is class `remote`.
+
+```json
+{&quot;cmd&quot;: &quot;build_swap_fasteners&quot;, &quot;fasteners&quot;: [&quot;C41&quot;, &quot;C42&quot;],
+ &quot;part&quot;: {&quot;library&quot;: &quot;mitcad-parts&quot;, &quot;url&quot;: &quot;...&quot;, &quot;rev&quot;: &quot;...&quot;, &quot;component&quot;: &quot;ring-nail&quot;,
+          &quot;config&quot;: &quot;3.1x90&quot;}}
+```
+
+**Swapping fasteners.** `build_swap_fasteners` (class `remote`; `model`
+with `part.source`) makes each fastener of `fasteners` (components of
+role `fastener`) from `part`, in place: the component, its occurrence,
+its derived part (another source and row), its joint (holding it by the
+new part&#x27;s frame of the same kind) and its junction stay, so it stays
+where it is and what removes or lists it finds it as before; its name
+becomes the new designation. One undo step, `Swap 2 fasteners for Ring
+nail 3.1x90`.
+
+- **Which can replace which.** A wood screw or nail (a `wood` block)
+  only another wood fastener (`... is no wood screw or nail: C41 is
+  driven into timber`); a connector&#x27;s nut, screw or washer only another
+  fastener without `wood`, and when both name slot `systems`, one that
+  fits (`the systems do not fit: ...`). Another part is refused (`... is
+  no fastener`).
+- **The size.** `part.config` names the row. Left out, a wood fastener at
+  a junction is sized from the junction&#x27;s members as `build_connect`
+  sizes it (once per junction); one without a junction (a hanger&#x27;s
+  screws) and a connector&#x27;s fastener take the source&#x27;s default row.
+- **The warnings** of each wood fastener at its junction for the new
+  size, as `build_connect` gives them (embedment, edges, the member&#x27;s
+  end, through), numbered by the fastener&#x27;s place at its junction.
+- The answer: `swapped` (the components), `count`, `designation`,
+  `sizes` (`[{component, config, diameter, length}]`, the diameter and
+  length a wood fastener&#x27;s) and `warnings`.
+
+</pre></details></body></html>

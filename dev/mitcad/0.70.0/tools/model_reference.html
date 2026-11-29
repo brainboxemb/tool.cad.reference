@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad model_reference</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="model_reference.json">Native JSON</a></nav><h1>model_reference</h1><p>tools · Mitcad 0.70.0 · headless MCP</p><p>Look up the model API reference: commands, queries, feature definitions, values and units, identities. Give at most one of these:
+No arguments: the contents (the sections&#x27; headings), the names of every query, command and feature type this server permits, and the commands with a JSON Schema (schemas).
+section: a heading or a name it lists (&quot;Values&quot;, &quot;split_body&quot;, &quot;Sketch commands&quot;). feature: a feature type&#x27;s section with an example definition. Both come in brief: the fields and tables without nested details.
+query, command: its entry, its table rows or the section that describes it in prose (section, path); a command also its JSON Schema (schema) where one exists, with this server&#x27;s restrictions.
+search: the sections and excerpts that contain a text.
+guide (how to model well in MitCad rather than what exists): &quot;index&quot; lists the topics with when to read each, as the contents&#x27; guides do; read the topic that fits the task; &quot;bug-reporting&quot; after an unexpected result.
+Size: extended: true gives the whole text (for a query or a command also what other sections say of it). brief: true says an answer was shortened on purpose; truncated: true that it was cut at 64 kB: pass its next_offset as offset for the rest.
+Resources: mitcad://reference/commands is the whole reference (about 1 MB), and mitcad://guide/&lt;id&gt; each guide.
+Pictures: to see what a document looks like, model_render draws it (PNG).</p><h2>MCP input schema</h2><pre>{
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;command&quot;: {
+      &quot;description&quot;: &quot;A command&#x27;s name (its cmd), e.g. \&quot;add_feature\&quot; or \&quot;sketch.add_line\&quot;: its entry, and its JSON Schema where one exists&quot;,
+      &quot;maxLength&quot;: 1024,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;extended&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;With section or feature: the whole text instead of the brief one (nested details, every example, the subsections&#x27; texts); with query or command: its entry and what other sections of the reference say of it&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;feature&quot;: {
+      &quot;description&quot;: &quot;A feature type (a definition&#x27;s type), e.g. \&quot;extrude\&quot; or \&quot;construction_plane\&quot;&quot;,
+      &quot;maxLength&quot;: 1024,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;guide&quot;: {
+      &quot;description&quot;: &quot;A guide on how to model well here: \&quot;index\&quot; (the topics, with when to read each) or a topic&#x27;s id, e.g. \&quot;principles\&quot;, or \&quot;bug-reporting\&quot; for a report of an unexpected result&quot;,
+      &quot;maxLength&quot;: 1024,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;offset&quot;: {
+      &quot;description&quot;: &quot;Where a truncated answer continues: its next_offset&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;query&quot;: {
+      &quot;description&quot;: &quot;A query&#x27;s name, e.g. \&quot;bodies\&quot; or \&quot;faces\&quot;&quot;,
+      &quot;maxLength&quot;: 1024,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;search&quot;: {
+      &quot;description&quot;: &quot;A text to find in any case, e.g. \&quot;bbox\&quot;&quot;,
+      &quot;maxLength&quot;: 1024,
+      &quot;minLength&quot;: 2,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;section&quot;: {
+      &quot;description&quot;: &quot;A section&#x27;s heading, or a name its heading lists, e.g. \&quot;Values\&quot;, \&quot;split_body\&quot; or \&quot;Sketch commands\&quot;&quot;,
+      &quot;maxLength&quot;: 1024,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [],
+  &quot;type&quot;: &quot;object&quot;
+}</pre></body></html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad pulley</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="pulley.json">Native JSON</a></nav><h1>pulley</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Pulleys</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;pulley&quot;, &quot;kind&quot;: &quot;toothed&quot;, &quot;profile&quot;: &quot;gt2_2mm&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;center&quot;: [0, 0],
+ &quot;angle&quot;: 0, &quot;teeth&quot;: 20, &quot;belt_width&quot;: 6, &quot;clearance&quot;: 1, &quot;pitch_correction&quot;: 0,
+ &quot;flanges&quot;: {&quot;sides&quot;: &quot;both&quot;, &quot;diameter&quot;: 18, &quot;thickness&quot;: 1},
+ &quot;hub&quot;: {&quot;diameter&quot;: 16, &quot;length&quot;: 7},
+ &quot;bore&quot;: {&quot;type&quot;: &quot;plain&quot;, &quot;diameter&quot;: 5}, &quot;keyway&quot;: false,
+ &quot;set_screws&quot;: {&quot;count&quot;: 2, &quot;thread&quot;: {&quot;designation&quot;: &quot;M3x0.5&quot;}, &quot;position&quot;: 3.5},
+ &quot;operation&quot;: &quot;new_component&quot;}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Pulleys
+
+A `pulley` feature (mitcad#562; `core/model/src/features/pulley.rs` the
+definition, its placement and the belt, `pulley_profile.rs` the grooves,
+the kernel&#x27;s `gear_sweep` the solids, `api/pulleys.rs` the query) makes a
+timing belt pulley, a smooth idler or a toothed idler from parameters.
+The application&#x27;s Pulley panel makes them
+([app/COMMANDS.md](../../../app/COMMANDS.md#notes-on-particular-commands)).
+Tests: `features::pulley_profile` and `features::pulley_tests`,
+`features::seat_tests` (seated on shafts), `tools/cli/tests/pulleys.json`,
+`tools/ui-pulley-test.sh`, `tools/ui-windows-pulley-test.ps1`.
+
+```json
+{&quot;type&quot;: &quot;pulley&quot;, &quot;kind&quot;: &quot;toothed&quot;, &quot;profile&quot;: &quot;gt2_2mm&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;center&quot;: [0, 0],
+ &quot;angle&quot;: 0, &quot;teeth&quot;: 20, &quot;belt_width&quot;: 6, &quot;clearance&quot;: 1, &quot;pitch_correction&quot;: 0,
+ &quot;flanges&quot;: {&quot;sides&quot;: &quot;both&quot;, &quot;diameter&quot;: 18, &quot;thickness&quot;: 1},
+ &quot;hub&quot;: {&quot;diameter&quot;: 16, &quot;length&quot;: 7},
+ &quot;bore&quot;: {&quot;type&quot;: &quot;plain&quot;, &quot;diameter&quot;: 5}, &quot;keyway&quot;: false,
+ &quot;set_screws&quot;: {&quot;count&quot;: 2, &quot;thread&quot;: {&quot;designation&quot;: &quot;M3x0.5&quot;}, &quot;position&quot;: 3.5},
+ &quot;operation&quot;: &quot;new_component&quot;}
+```
+
+| Field | Value |
+|---|---|
+| `kind` | `toothed` (a pulley), `idler` (smooth, for the belt&#x27;s back or as a tensioner), `toothed_idler` (teeth on a bearing bore) |
+| `profile` | `gt2_2mm`, `gt2_3mm`, `htd_3m`, `htd_5m`, `t5`, `xl`: needed with teeth; optional for an `idler` (the belt&#x27;s pitch, and the check that two pulleys share a belt) |
+| `plane`, `center` | where the axis meets its plane (the plane&#x27;s normal), in the plane&#x27;s coordinates. Not with `belt_with` |
+| `angle` | turns the pulley about its axis: tooth 1 is centred on the plane&#x27;s x axis without it; the keyway and the first set screw lie in this direction. Not with `belt_with` (refused: `belt_with.angle` places the pulley, its teeth then start on that plane&#x27;s x axis) |
+| `teeth` | the toothed kinds&#x27; number of teeth: whole, from the profile&#x27;s minimum (12 for HTD 5M, 10 for the others) to 1000 |
+| `diameter` | an `idler`&#x27;s running diameter (instead of `teeth`) |
+| `belt_width`, `clearance` | mm; the toothed (running) width is `belt_width + clearance`, the clearance 1 mm without it |
+| `pitch_correction` | mm added to the outside diameter (a pitch-diameter correction, e.g. for backlash), at most a quarter of the pitch either way; 0 without it. The belt&#x27;s values keep the nominal pitch diameter |
+| `flanges` | `sides` (`none`, `one`, `both`; `both` without it), `diameter` (more than the outside diameter; optional, mitcad#656: without it the outside diameter plus, all round, the profile&#x27;s groove depth and 1 mm, MitCad&#x27;s default; the outside diameter plus 2 mm without a profile), `thickness`. One flange lies on the plane&#x27;s side, away from the hub |
+| `hub` | `diameter` (optional, mitcad#656: without it the bore (a seated pulley&#x27;s too) plus a wall all round of 2 mm, or of a set screw&#x27;s tap drill when that is more; half the root diameter without a bore, at least two walls), `length`: after the toothed part and the second flange, away from the plane |
+| `bore` | `{&quot;type&quot;: &quot;plain&quot;, &quot;diameter&quot;: d}` or `{&quot;type&quot;: &quot;thread&quot;, &quot;thread&quot;: {&quot;designation&quot;: &quot;M8x1.25&quot;}}` (the size&#x27;s minor diameter, its tap drill), through the whole pulley; it stays 0.5 mm inside the groove bottoms (an idler&#x27;s running face) with its keyway |
+| `keyway` | a DIN 6885-1 (form A) keyway in a plain bore of 6 to 230 mm, at the pulley&#x27;s `angle` |
+| `set_screws` | `count` (1 to 4, 90 degrees apart from `angle`), `thread` (a tap drill of that size, radial from the axis through the hub; listed as cosmetic threads by `threads`), `position` (mm from the hub&#x27;s outer end along the axis; the hub&#x27;s middle without it). Needs a hub |
+| `belt_with` | `{&quot;pulley&quot;: &quot;F3&quot;, &quot;center_distance&quot;: 80, &quot;angle&quot;: &lt;angle&gt;}`: in the plane of an earlier pulley feature of the same component, at `center_distance` from its centre in the direction `angle` (from its plane&#x27;s x axis; 0 without it), for one belt round both. The two share the belt profile (an idler without one takes the other&#x27;s); their pitch circles must not overlap |
+| `seat` | on a shaft instead of `plane` and `center` ([Seats on shafts](#seats-on-shafts), mitcad#578): the pulley&#x27;s plane (where its first flange starts) at the seat&#x27;s offset along the shaft, running along the shaft from it; not with `belt_with` (a pulley running with a seated one lies in its plane). Without `bore` the bore is plain, the shaft&#x27;s diameter plus `bore_clearance`, and follows the shaft (a `keyway` in it too); a `thread` bore stays the thread&#x27;s; a plain `bore` of its own is refused |
+| `bore_clearance` | mm added to the shaft&#x27;s diameter for a seated pulley&#x27;s plain bore (0 without it; a printed fit 0.2, say); only with `seat` and without `bore` |
+| `operation`, `participants` | as an extrusion&#x27;s |
+
+Values are parameters: numbers in mm (radians for angles; `teeth` and
+`set_screws.count` unitless) or names and expressions, as for gears.
+
+- **Diameters:** the pitch diameter is z p / pi (the belt&#x27;s pitch line);
+  the outside diameter is the pitch diameter less twice the profile&#x27;s
+  pitch line offset (PLD), plus `pitch_correction`; the root diameter is
+  the outside diameter less twice the groove&#x27;s depth.
+
+  | Profile | Pitch | PLD | Groove |
+  |---|---|---|---|
+  | `gt2_2mm` | 2 mm | 0.254 | round: 0.764 deep, 1.494 wide, bottom radius 0.555, tip radius 0.15 |
+  | `gt2_3mm` | 3 mm | 0.381 | round: 1.169 deep, 2.31 wide, bottom radius 0.85, tip radius 0.25 |
+  | `htd_3m` | 3 mm | 0.381 | round: 1.289 deep, 2.27 wide, bottom radius 0.86, tip radius 0.3 |
+  | `htd_5m` | 5 mm | 0.5715 | round: 2.199 deep, 3.781 wide, bottom radius 1.49, tip radius 0.43 |
+  | `t5` | 5 mm | 0.425 | straight-sided: 1.75 at the bottom, 1.25 deep, 50 degrees, bottom radius 0.4, tip radius 0.6 |
+  | `xl` | 5.08 mm | 0.254 | straight-sided: 1.32 at the bottom, 1.65 deep, 50 degrees, bottom radius 0.41, tip radius 0.64 |
+
+- **Grooves:** our own construction around the published belt
+  dimensions (the sources per profile are in `pulley_profile.rs`); one
+  fixed groove per profile, not generated by the belt&#x27;s motion. A round
+  groove has a bottom arc centred on its axis and straight flanks tangent
+  to it through the corners its width and depth give; a straight-sided
+  groove a flat bottom with fillets and flanks at half its included
+  angle; both have tip fillets tangent to the flanks and the outside
+  circle. Too few teeth for a groove&#x27;s width leave no land and are
+  refused.
+- **Faces:** tooth k (from 1, counter-clockwise about the axis) has
+  `tip(k)` (its land on the outside circle), `tip_fillet_a(k)`,
+  `flank_a(k)` and `root_fillet_a(k)` (straight-sided grooves) on its
+  clockwise side, `tip_fillet_b(k)`, `flank_b(k)`, `root_fillet_b(k)` on
+  the other, `root(k)` the groove bottom after it; an idler&#x27;s `running`;
+  the caps `start`, `end`; `flange_a`, `flange_a_end`, `flange_a_inner`,
+  `flange_b`, `flange_b_inner`, `flange_b_end`; `hub`, `hub_start`,
+  `hub_end`; `bore`, `keyway_a`, `keyway_top`, `keyway_b`; `set_screw(k)`.
+- **Mount frame:** the result keeps its frame as the mount `bore` (x, y
+  and the axis as columns, the origin on the axis on its plane), as a
+  library pulley&#x27;s: joints and joint origins take it as
+  `{&quot;mount&quot;: &quot;F3:mount(bore)&quot;}` (a plane, the axis or its origin); a
+  joint origin there with a `mount` (kind `hole`) is a mount frame of the
+  design for Place Part ([Mount frames](#mount-frames)).
+- **Belts:** the open belt round two pulleys of pitch radii R and r (an
+  idler&#x27;s running radius), C apart: L = 2 C cos(t) + pi (R + r) +
+  2 t (R - r), sin(t) = (R - r) / C. It wraps pi - 2 t of the smaller
+  pulley and pi + 2 t of the larger. A belt body is not made.
+
+| Query | Fields | Result |
+|---|---|---|
+| `pulley_values` | `uid` (a pulley feature) or `def` (a definition as `add_feature` takes it, without `type`); `belt_lengths` (optional: catalogue belt lengths in mm) | `kind`, `tooth_width` (the toothed width), `length` (along the axis); `bore_diameter` (given, or a seated pulley&#x27;s from its shaft at the timeline marker, with `shaft_diameter` and the `seat` as `seat_frame` gives it); `flange_diameter` and `hub_diameter` (given or worked out, with flanges and a hub) and `computed` (those worked out, so that a panel shows them as computed until one is typed); with a profile `profile`, `pitch`, `pitch_line_offset`, `min_teeth`; the toothed kinds&#x27; `teeth`, `pitch_diameter`, `outside_diameter`, `root_diameter`; an idler&#x27;s `diameter` (and `outside_diameter`); `section_area` (the toothed or running section&#x27;s, without bore and flanges); with `belt_with` `center_distance`, `mate` (the other pulley&#x27;s uid), `belt_length` (the belt&#x27;s pitch length), `wrap_angles` (on the smaller and the larger pulley), `belt_teeth` (belt_length / pitch, with a profile), `teeth_in_mesh` (whole teeth on the smaller toothed pulley), `catalogue_length` (the nearest of `belt_lengths`, only when given); `error` when the values make no pulley or no belt |
+</pre></details></body></html>

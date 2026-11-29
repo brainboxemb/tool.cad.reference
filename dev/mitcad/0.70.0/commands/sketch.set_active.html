@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.set_active</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.set_active.json">Native JSON</a></nav><h1>sketch.set_active</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.set_active.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Makes constraints and dimensions inactive (kept, left out of the solve) or active again. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.set_active\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;active&quot;: false,
+      &quot;cmd&quot;: &quot;sketch.set_active&quot;,
+      &quot;items&quot;: [
+        &quot;k4&quot;
+      ],
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;active&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;Active&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.set_active&quot;
+    },
+    &quot;items&quot;: {
+      &quot;description&quot;: &quot;The constraints and dimensions (k&lt;n&gt;)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;reason&quot;: {
+      &quot;description&quot;: &quot;Why inactive (with active false)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;items&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.set_active&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Sketch commands
+
+| Command | Fields | Notes |
+|---|---|---|
+| `sketch.set_active` | `items` (constraints and dimensions, `k3`), `active` (default true), `reason` (optional, with `active` false) | inactive ones are kept but left out of the solve; activating is refused when the sketch then does not solve or is over-constrained; `made` lists the items whose state changed; undo step `Activate in Sketch1` / `Deactivate in Sketch1` (see [Inactive constraints and dimensions](#inactive-constraints-and-dimensions)) |
+
+### Sketch commands &gt; Rounded corners of offsets and partly implied constraints
+
+- **A constraint implied only in part is kept.** `sketch.add_constraint`
+  (and `sketch.add_dimension`, `sketch.set_driven`, `sketch.set_active`
+  and the holds of Move/Copy) refuse what the others imply in full: it
+  raises the solve&#x27;s redundant count and takes no degree of freedom away
+  (`SketchEdit::require_needed` with `edit::Freedom`; &quot;the new constraint
+  would over-constrain the sketch: it takes no freedom away, the others
+  already fix all it constrains (a dimension can be added as driven)&quot;). A
+  constraint that contradicts the others is refused by what blocks it
+  (&quot;… can&#x27;t hold with the new constraint&quot;, [Conflicting
+  constraints](#conflicting-constraints)). One that raises the count but
+  takes at least one degree of freedom away is added: the centre of an arc
+  tangent to two parallel offset lines slides along the corner&#x27;s bisector
+  (its radius is free); a `coincident` of the centre with the corner is two
+  equations of which one (the centre on the bisector) follows from the
+  tangents, and it fixes the radius. Before, it was refused as if the
+  others fixed all it constrains. Where removing older geometric
+  constraints brings the count back, they still go in its favour first
+  ([A constraint that replaces one it makes
+  redundant](#a-constraint-that-replaces-one-it-makes-redundant)); else
+  its redundant part is listed in `redundant` like any other, and undo,
+  the constraint list and the sketch&#x27;s status show it as any constraint.
+
+## Inactive constraints and dimensions
+
+In the definition, an inactive constraint or dimension has
+`&quot;active&quot;: false` and an optional `inactive_reason`, both written only
+for an inactive one:
+
+- `sketch.set_active` sets the flag: `{&quot;cmd&quot;: &quot;sketch.set_active&quot;,
+  &quot;sketch&quot;: &quot;F1&quot;, &quot;items&quot;: [&quot;k7&quot;, &quot;k9&quot;], &quot;active&quot;: true}`; `active` false
+  with an optional `reason`. Activating is refused, the sketch left as it
+  was, when the sketch then does not solve (`cannot be activated: the
+  Vertical on a line can&#x27;t hold with the activated constraints`, then
+  `[conflicts: k3]` on its last line; see [Conflicting
+  constraints](#conflicting-constraints)) or when an
+  activated one is implied by the others (over-constraining, as
+  `sketch.add_constraint` refuses it). One undo step, `Activate in Sketch1`
+  or `Deactivate in Sketch1`. An equal spacing takes its spacing
+  dimension with it either way, and activating the spacing dimension
+  activates its equal spacing, since it applies only with it; deactivating
+  the dimension alone leaves the equal spacing (mitcad#723). A copy
+  (`sketch.move` with `copy`) of an inactive constraint is inactive too.
+</pre></details></body></html>

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad add_joint</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="add_joint.json">Native JSON</a></nav><h1>add_joint</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Joints &gt; Commands and queries</p><h2>Native command JSON Schema</h2><p><a href="../schemas/add_joint.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Adds a joint: origin a on geometry of one occurrence joined to origin b on another&#x27;s. Result: uid, name, parameters, state, solved. Its reference: model_reference {\&quot;command\&quot;: \&quot;add_joint\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;a&quot;: {
+        &quot;geometry&quot;: &quot;z&quot;,
+        &quot;occurrence&quot;: &quot;Arm:1&quot;
+      },
+      &quot;b&quot;: {
+        &quot;geometry&quot;: &quot;z&quot;
+      },
+      &quot;cmd&quot;: &quot;add_joint&quot;,
+      &quot;kind&quot;: &quot;revolute&quot;
+    },
+    {
+      &quot;a&quot;: {
+        &quot;geometry&quot;: &quot;xy&quot;,
+        &quot;occurrence&quot;: &quot;Carriage:1&quot;
+      },
+      &quot;b&quot;: {
+        &quot;geometry&quot;: &quot;xy&quot;
+      },
+      &quot;cmd&quot;: &quot;add_joint&quot;,
+      &quot;kind&quot;: &quot;slider&quot;,
+      &quot;limits&quot;: {
+        &quot;tx&quot;: {
+          &quot;max&quot;: &quot;stroke&quot;,
+          &quot;min&quot;: 0
+        }
+      },
+      &quot;name&quot;: &quot;Slide&quot;,
+      &quot;position&quot;: {
+        &quot;tx&quot;: 10
+      },
+      &quot;slide_axis&quot;: &quot;x&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;a&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The first origin (the occurrence that moves)&quot;,
+      &quot;properties&quot;: {
+        &quot;frame_override&quot;: {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;The frame moved or turned: origin, z_axis, x_axis, shift ([x, y, z] each, all optional)&quot;,
+          &quot;properties&quot;: {
+            &quot;origin&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;shift&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;x_axis&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;z_axis&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;geometry&quot;: {
+          &quot;description&quot;: &quot;The geometry the frame is on: an origin plane, axis or point (\&quot;xy\&quot;, \&quot;z\&quot;, \&quot;origin\&quot;), a construction feature (\&quot;F5\&quot;), or an object naming a face, edge or vertex of a body ({\&quot;body\&quot;, \&quot;face\&quot;}), a sketch&#x27;s curve or point ({\&quot;sketch\&quot;, \&quot;curve\&quot;}, {\&quot;sketch\&quot;, \&quot;point\&quot;}); model_reference {\&quot;section\&quot;: \&quot;Joints\&quot;}&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;object&quot;
+          ]
+        },
+        &quot;occurrence&quot;: {
+          &quot;default&quot;: &quot;&quot;,
+          &quot;description&quot;: &quot;The occurrence by a path from the joint&#x27;s component, uids or names (\&quot;O1/O4\&quot;, \&quot;Arm:1\&quot;); \&quot;\&quot; or left out: the component&#x27;s own geometry&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;geometry&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;angle&quot;: {
+      &quot;description&quot;: &quot;An angle about the joint&#x27;s z axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;b&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The second origin&quot;,
+      &quot;properties&quot;: {
+        &quot;frame_override&quot;: {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;The frame moved or turned: origin, z_axis, x_axis, shift ([x, y, z] each, all optional)&quot;,
+          &quot;properties&quot;: {
+            &quot;origin&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;shift&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;x_axis&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;z_axis&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;geometry&quot;: {
+          &quot;description&quot;: &quot;The geometry the frame is on: an origin plane, axis or point (\&quot;xy\&quot;, \&quot;z\&quot;, \&quot;origin\&quot;), a construction feature (\&quot;F5\&quot;), or an object naming a face, edge or vertex of a body ({\&quot;body\&quot;, \&quot;face\&quot;}), a sketch&#x27;s curve or point ({\&quot;sketch\&quot;, \&quot;curve\&quot;}, {\&quot;sketch\&quot;, \&quot;point\&quot;}); model_reference {\&quot;section\&quot;: \&quot;Joints\&quot;}&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;object&quot;
+          ]
+        },
+        &quot;occurrence&quot;: {
+          &quot;default&quot;: &quot;&quot;,
+          &quot;description&quot;: &quot;The occurrence by a path from the joint&#x27;s component, uids or names (\&quot;O1/O4\&quot;, \&quot;Arm:1\&quot;); \&quot;\&quot; or left out: the component&#x27;s own geometry&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;geometry&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;add_joint&quot;
+    },
+    &quot;component&quot;: {
+      &quot;description&quot;: &quot;The component (uid or name) it goes into; the active component when left out&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;flip&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Flips the joint&#x27;s z axis&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;kind&quot;: {
+      &quot;description&quot;: &quot;The joint&#x27;s kind: its free motions&quot;,
+      &quot;enum&quot;: [
+        &quot;rigid&quot;,
+        &quot;revolute&quot;,
+        &quot;slider&quot;,
+        &quot;cylindrical&quot;,
+        &quot;pin_slot&quot;,
+        &quot;planar&quot;,
+        &quot;ball&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;limits&quot;: {
+      &quot;description&quot;: &quot;The free motions&#x27; limits, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (\&quot;30 deg\&quot;): {\&quot;min\&quot;, \&quot;max\&quot;, \&quot;rest\&quot;} each, all optional&quot;,
+      &quot;propertyNames&quot;: {
+        &quot;enum&quot;: [
+          &quot;tx&quot;,
+          &quot;ty&quot;,
+          &quot;tz&quot;,
+          &quot;rx&quot;,
+          &quot;ry&quot;,
+          &quot;rz&quot;
+        ]
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;Its name; default the next Joint&lt;n&gt;&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;offset&quot;: {
+      &quot;description&quot;: &quot;An offset along the joint&#x27;s z axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;position&quot;: {
+      &quot;description&quot;: &quot;The values the free motions are driven to, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (\&quot;30 deg\&quot;)&quot;,
+      &quot;propertyNames&quot;: {
+        &quot;enum&quot;: [
+          &quot;tx&quot;,
+          &quot;ty&quot;,
+          &quot;tz&quot;,
+          &quot;rx&quot;,
+          &quot;ry&quot;,
+          &quot;rz&quot;
+        ]
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;slide_axis&quot;: {
+      &quot;default&quot;: &quot;z&quot;,
+      &quot;description&quot;: &quot;A slider&#x27;s axis in the joint&#x27;s frame&quot;,
+      &quot;enum&quot;: [
+        &quot;x&quot;,
+        &quot;y&quot;,
+        &quot;z&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;start&quot;: {
+      &quot;description&quot;: &quot;The motions&#x27; values where the joint starts, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (\&quot;30 deg\&quot;) (numbers only)&quot;,
+      &quot;propertyNames&quot;: {
+        &quot;enum&quot;: [
+          &quot;tx&quot;,
+          &quot;ty&quot;,
+          &quot;tz&quot;,
+          &quot;rx&quot;,
+          &quot;ry&quot;,
+          &quot;rz&quot;
+        ]
+      },
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;kind&quot;,
+    &quot;a&quot;,
+    &quot;b&quot;
+  ],
+  &quot;title&quot;: &quot;add_joint&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Joints &gt; Commands and queries
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_joint` | `kind`, `slide_axis`, `a`, `b` (origins; `occurrence` by uids or names from the component), `offset`, `angle`, `flip`, `limits`, `position`, `start` (where the free motions start, as the definition&#x27;s; `{&quot;tz&quot;: 0, &quot;rz&quot;: 0}` puts a cylindrical joint&#x27;s origins together as the Joint command does), `name`, `component` (the active one when left out) | `uid`, `name`, `parameters` (created), `state`, `solved` |
+
+### Joints &gt; Kinds and frames
+
+**Origins.** `{&quot;occurrence&quot;: &quot;O1/O4&quot;, &quot;geometry&quot;: &lt;reference&gt;,
+&quot;frame_override&quot;: {...}}`. `occurrence` is a path of occurrences from the
+joint&#x27;s component (uids in definitions; `add_joint` also takes names,
+`Arm:1/Pin:2`), empty or left out for the component&#x27;s own geometry (which
+never moves). `geometry` is a [reference](#references-to-geometry) to
+geometry of the component the path ends in, resolved there:
+
+| Geometry | Origin | z axis |
+|---|---|---|
+| planar face | its middle (`Kernel::face_plane`) | the outward normal |
+| cylindrical or conical face | the axis point nearest to the face&#x27;s middle | the axis (along its largest component) |
+| toroidal face | the centre | the axis |
+| spherical face | the centre | the component&#x27;s z |
+| circular edge | the centre | the axis (along its largest component) |
+| straight edge | the middle | along the edge |
+| vertex, sketch point, construction point, the origin, a fixed point | the point | the component&#x27;s z |
+| sketch circle or arc | the centre | the sketch&#x27;s normal |
+| sketch line, construction or origin axis, fixed axis | the start or the axis&#x27;s origin | along it |
+| origin plane, construction plane, joint origin, fixed plane | its origin | its normal (its x axis kept) |
+
+### Joints &gt; Feature definitions
+
+- `start` (mitcad#1745): per free motion of the kind, a number (mm,
+  radians): where the motion is when the joint places its moving side,
+  instead of the value nearest to where that side is. The application&#x27;s
+  Joint command writes 0 for every free motion of a new joint, so that the
+  moving side goes where its origin meets the other at the offset and
+  angle (a cylindrical joint&#x27;s offset then moves it), and `drag_occurrence`
+  writes the values a drag leaves its free motions at. Unused for a driven
+  motion (its `position` or `rest`), for a joint that closes a loop
+  (the solver iterates those from where the occurrences are) and when a
+  later joint&#x27;s solve places the joint again where it holds (it starts at
+  the values it is at there, mitcad#2199); kept within
+  the motion&#x27;s limits. A joint without it (older designs, imports,
+  `add_joint` without it) keeps its free motions nearest to where the
+  moving side is, so that its offset along a free slide only shifts the
+  slide&#x27;s value.
+
+### Joints &gt; The component that holds the picks
+
+A joint, an as-built joint, a rigid group or a constraint set moves,
+joins or holds only the units of its own component. Made in a
+sub-assembly, it cannot place that sub-assembly in its parent; made in
+the parent (`add_feature`&#x27;s or `add_joint`&#x27;s `component`), the same joint
+moves the sub-assembly&#x27;s occurrence whole, its own joints and rigid
+groups kept. The `joint_holder` query finds the lowest component that
+holds every pick, so that the application can offer it (app/COMMANDS.md,
+&quot;The component that holds the picks&quot;):
+
+| Query | Fields | Result |
+|---|---|---|
+| `joint_holder` | `occurrences` (two or more: each pick&#x27;s occurrence path from the root, uids or names; `&quot;&quot;` for the root&#x27;s own geometry), `component` (the one compared with it; the active one when left out) | `component` (the holder&#x27;s uid) and `name`, `path` (the occurrence path from the root that places it, uids; `&quot;&quot;` for the root), `active` and `active_name` (the component compared), `relation`, `picks` (per pick, in order: `path` from the holder, `top` the holder&#x27;s top-level occurrence it lies in, null for the holder&#x27;s own geometry, `occurrence` its name, `name` its component&#x27;s name, the holder&#x27;s for its own geometry), with `inside` also `whole` (a component name) and `whole_occurrence`; `error` when no joint joins the picks even there |
+
+- `relation`: `same` (the compared component is the holder), `inside`
+  (it is placed under the pick of `whole_occurrence`: a joint made in it
+  moves only its own parts, one made in the holder moves `whole` as a
+  whole), `above` (it holds the holder: every pick lies in one of its
+  top-level occurrences, which a joint made in it moves only whole) or
+  `apart`.
+
+- `error`, in words: every pick on one occurrence (`both picks are on
+  Pin:1: a joint joins two different components`). A rigid group that
+  joins both sides in the holder is not found here: the joint&#x27;s recompute
+  says so (`both sides move as one (a rigid group joins …)`).
+
+- Refused: fewer than two picks, a path that does not lead from the root
+  (`no occurrence Frame:1/X`).
+
+```json
+{&quot;query&quot;: &quot;joint_holder&quot;, &quot;occurrences&quot;: [&quot;Roller:1/Shaft:1&quot;, &quot;Frame:1&quot;]}
+{&quot;component&quot;: &quot;C0&quot;, &quot;name&quot;: &quot;Root&quot;, &quot;path&quot;: &quot;&quot;, &quot;active&quot;: &quot;C1&quot;, &quot;active_name&quot;: &quot;Roller&quot;,
+ &quot;relation&quot;: &quot;inside&quot;, &quot;whole&quot;: &quot;Roller&quot;, &quot;whole_occurrence&quot;: &quot;O1&quot;,
+ &quot;picks&quot;: [{&quot;path&quot;: &quot;O1/O2&quot;, &quot;top&quot;: &quot;O1&quot;, &quot;occurrence&quot;: &quot;Roller:1&quot;, &quot;name&quot;: &quot;Roller&quot;},
+           {&quot;path&quot;: &quot;O5&quot;, &quot;top&quot;: &quot;O5&quot;, &quot;occurrence&quot;: &quot;Frame:1&quot;, &quot;name&quot;: &quot;Frame&quot;}]}
+```
+
+## Mount frames
+
+So a part dropped in is joined later with `add_joint` by a frame as by
+any joint origin (`&quot;a&quot;: {&quot;occurrence&quot;: &quot;Lamp:1&quot;, &quot;geometry&quot;: &quot;F12&quot;}`).
+Paste New of a linked part copies its bodies only, not its frames.
+</pre></details></body></html>

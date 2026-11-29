@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad add_standard_box</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="add_standard_box.json">Native JSON</a></nav><h1>add_standard_box</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sheet process profiles &gt; Standard boxes</p><h2>Native command JSON Schema</h2><p><a href="../schemas/add_standard_box.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Makes a board box of a standard style from its options: board rules, its blank and creases as sketches, a Face and a Fold at every crease, and its Flat Pattern, in one undo step (mitcad#1939). Result: rules, outline, creases, face, body, folds, component. Its reference: model_reference {\&quot;command\&quot;: \&quot;add_standard_box\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;board&quot;: &quot;c_flute&quot;,
+      &quot;cmd&quot;: &quot;add_standard_box&quot;,
+      &quot;height&quot;: 150,
+      &quot;length&quot;: 300,
+      &quot;style&quot;: &quot;fefco_0201&quot;,
+      &quot;width&quot;: 200
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;board&quot;: {
+      &quot;description&quot;: &quot;A board of the board profile (the sheet_process query&#x27;s boards): its thickness, flute and crease deduction&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;add_standard_box&quot;
+    },
+    &quot;component&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;In a new component of its own, activated: a part to save into a library&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;deduction&quot;: {
+      &quot;description&quot;: &quot;The measured deduction of a 90 degree crease, mm&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;flute&quot;: {
+      &quot;description&quot;: &quot;The board&#x27;s flute&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;folded&quot;: {
+      &quot;default&quot;: true,
+      &quot;description&quot;: &quot;Folded; false: the flat blank with its creases&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;glue_flap&quot;: {
+      &quot;description&quot;: &quot;The glue flap&#x27;s width, mm; 30 when left out&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;height&quot;: {
+      &quot;description&quot;: &quot;Inside height, mm&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;length&quot;: {
+      &quot;description&quot;: &quot;Inside length, mm&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;radius&quot;: {
+      &quot;description&quot;: &quot;The creases&#x27; inside radius, mm; an eighth of the thickness when left out&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;style&quot;: {
+      &quot;description&quot;: &quot;fefco_0201 (a slotted box) or ecma_a20 (a reverse tuck end carton)&quot;,
+      &quot;enum&quot;: [
+        &quot;fefco_0201&quot;,
+        &quot;ecma_a20&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;thickness&quot;: {
+      &quot;description&quot;: &quot;The board&#x27;s thickness, mm (needed without a board)&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;tuck&quot;: {
+      &quot;description&quot;: &quot;A tuck end&#x27;s tuck depth, mm&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;width&quot;: {
+      &quot;description&quot;: &quot;Inside width, mm&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;style&quot;,
+    &quot;length&quot;,
+    &quot;width&quot;,
+    &quot;height&quot;
+  ],
+  &quot;title&quot;: &quot;add_standard_box&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Standard boxes
+
+```json
+{&quot;cmd&quot;:&quot;add_standard_box&quot;,&quot;style&quot;:&quot;fefco_0201&quot;,&quot;length&quot;:300,&quot;width&quot;:200,&quot;height&quot;:150,
+ &quot;board&quot;:&quot;c_flute&quot;}
+```
+
+A board box of a standard style from its options (`sheet_process.rs`):
+board rules (`process` `board`, a measured `bend_deduction`), the blank&#x27;s
+outline as a sketch, its creases as another, a Face of the blank and a
+Fold at every crease, and the Flat Pattern item; one undo step &quot;Standard
+Box&quot;. The answer names the `rules`, `outline`, `creases`, `face`, `body`
+and `folds`. `length`, `width` and `height` are inside sizes, mm. The board
+is `board`, one of `sheet_process`&#x27;s `boards` (folding carton 0.5 mm, E, B,
+C flute and BC double wall corrugated board, corrugated polypropylene 3, 4
+and 5 mm), whose thickness, flute and crease deduction are taken unless
+`thickness`, `flute` or `deduction` are given (the deductions are starting
+values: calibrate them from a folded sample); without a board, `thickness`
+is needed and the deduction defaults to the thickness. `radius` (the
+creases&#x27; inside radius) defaults to an eighth of the thickness,
+`glue_flap` to 30 mm, `tuck` to a third of the height, at most 20 mm.
+`&quot;folded&quot;: false` leaves the blank flat with its creases.
+
+Styles: `fefco_0201`, the regular slotted box (four flaps at each end,
+each half the width deep less the thickness); `ecma_a20`, the reverse tuck
+end carton (a closing panel with its tuck at the top of one long side and
+at the bottom of the other, dust flaps on the short sides: its tuck and
+lock flaps). The blank (`blank`): the four side panels along x (short,
+long, short, long) and the glue flap after the last; creases fold at their
+middle, so two creases are a wall&#x27;s straight plus one allowance apart; the
+long panels&#x27; end creases lie a thickness further out than the short
+panels&#x27;, so their flaps fold over the short panels&#x27;; the glue flap folds
+under the first panel&#x27;s free edge and touches it inside; slots between
+the flaps are a thickness wider than the creases&#x27; strips. The folds run:
+the short panels&#x27; flaps, then the long panels&#x27; (a stack outermost first,
+tucks before their closing panels), the glue flap, then the walls from the
+far end, so that each crease lies on the flat remainder of the blank&#x27;s
+panel when it folds and no earlier bend&#x27;s seam lies past a crease outside
+its ends (a fold refuses that). The slots reach half a crease strip into
+the band, and the walls&#x27; creases run past the blank at both ends, through
+the slots, so the whole side past a wall&#x27;s crease folds with it. Sheets
+that lie against each other in the folded box keep a seam gap (a tenth of
+the thickness, at least 0.05 mm), since a sheet body holds no two walls
+touching over a face: the long panels&#x27; flaps over the short panels&#x27;, the
+glue flap inside the first panel, a tuck inside its wall. The first
+panel&#x27;s flaps keep half a slot off its free edge, the glue flap and its
+crease a thickness clear of the flaps&#x27; creases, and a tuck end&#x27;s dust flaps
+clear of the tucks. Flaps that touch each other or a panel
+(the glue flap, a tuck inside the opposite wall) build: `cli.sheet_board_box`
+and `cli.sheet_board_polypropylene` fold and unfold both styles. Its options
+are kept in its rules (`standard_box`: style, sizes, board and the rest but
+`folded` and `component`), so the box is a part with options:
+
+```json
+{&quot;cmd&quot;:&quot;edit_standard_box&quot;,&quot;rules&quot;:&quot;F1&quot;,&quot;height&quot;:200}
+```
+
+`edit_standard_box` makes the box&#x27;s rules, blank outline and creases again
+from its options with those given changed (null takes an option away),
+one undo step &quot;Edit Standard Box&quot;; its Face and Folds name the same curves
+and follow. Options that change the blank&#x27;s shape (another style) are
+refused: &quot;these options change the shape of the box&#x27;s blank: make the box
+again&quot;. With `&quot;component&quot;: true`, `add_standard_box` makes the box in a new
+component of its own, activated (`FEFCO 0201 Box`, `ECMA A20 Carton`): a
+part to save into a library; the answer names it as `component`.
+
+A **Glue Flap** is a Flange whose wall is tapered, as glue flaps are:
+
+```json
+{&quot;cmd&quot;:&quot;add_glue_flap&quot;,&quot;taper&quot;:15,&quot;inset&quot;:2,&quot;def&quot;:{&quot;type&quot;:&quot;sheet_flange&quot;,&quot;body&quot;:&quot;F3.b0&quot;,
+ &quot;boundary&quot;:{&quot;panel&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},&quot;curve&quot;:{&quot;type&quot;:&quot;sketch&quot;,&quot;sketch&quot;:&quot;F2&quot;,&quot;segment&quot;:&quot;c6[c5,c7]&quot;}},
+ &quot;angle&quot;:1.5707963267948966,&quot;length&quot;:{&quot;mode&quot;:&quot;tangent&quot;,&quot;value&quot;:30},&quot;position&quot;:&quot;inside&quot;}}
+```
+
+`add_glue_flap` makes the flange&#x27;s profile sketch on its wall
+(`sheet_flange_profile`), turns its rectangle into a trapezoid (its root
+along the edge `inset`, default 0, in from each end, its sides slanting in
+by `taper` degrees, default 15, 0 to 60) and adds the flange with that
+`profile`, one undo step &quot;Glue Flap&quot;; the answer has the flange&#x27;s `uid` and
+its `profile`. A taper and inset that leave no flap are refused in words.
+OCCT: `cli.sheet_glue_flap`; a **reverse crease** is a fold whose inside is on the
+sheet&#x27;s back: its crease row is matched as `inner`/`outer` by its side, and
+the die line writes it on `CREASE_REVERSE`.
+
+</pre></details></body></html>

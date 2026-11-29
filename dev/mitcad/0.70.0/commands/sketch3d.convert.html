@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch3d.convert</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch3d.convert.json">Native JSON</a></nav><h1>sketch3d.convert</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>3D sketches: `spatial_sketch` and `sketch3d` &gt; Turning a planar sketch into a 3D sketch</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch3d.convert.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Turns a planar sketch into a 3D sketch in place. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch3d.convert\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch3d.convert&quot;,
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch3d.convert&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The planar sketch&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;
+  ],
+  &quot;title&quot;: &quot;sketch3d.convert&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>3D sketches: `spatial_sketch` and `sketch3d` &gt; Turning a planar sketch into a 3D sketch
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.convert` | `sketch` (a planar sketch) | the same feature as a 3D sketch with its ids kept: `kept`, `in_plane`, `coincident`, `fixes`, `on_sketch_plane`, `attachments`, `references`, `dropped`, `rewritten` and `status` (below); refused as a whole, naming the features in the way |
+
+## 3D sketches: `spatial_sketch` and `sketch3d`
+
+3D sketch geometry is copied with `sketch_fragment` and pasted into a 3D
+sketch with `sketch3d.paste`, which also takes a planar sketch&#x27;s copy
+([below](#copy-and-paste-of-3d-sketch-geometry-mitcad1661));
+`sketch.paste` refuses a 3D sketch&#x27;s copy. Pipe and
+Sweep take 3D sketch curves as paths
+([below](#pipe-and-sweep-along-3d-sketch-curves-mitcad1523)); a planar
+sketch turns into a 3D one in place with `sketch3d.convert`
+([below](#turning-a-planar-sketch-into-a-3d-sketch-mitcad1544)).
+
+### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Turning a planar sketch into a 3D sketch
+
+```json
+{&quot;cmd&quot;: &quot;sketch3d.convert&quot;, &quot;sketch&quot;: &quot;F1&quot;}
+```
+
+→ `{&quot;uid&quot;: &quot;F1&quot;, &quot;name&quot;: &quot;Sketch1&quot;, &quot;type&quot;: &quot;spatial_sketch&quot;, &quot;kept&quot;:
+{&quot;points&quot;: [&quot;p5&quot;, &quot;p6&quot;, &quot;p7&quot;, &quot;p8&quot;], &quot;curves&quot;: [&quot;c1&quot;, &quot;c2&quot;, &quot;c3&quot;, &quot;c4&quot;],
+&quot;texts&quot;: [], &quot;constraints&quot;: [&quot;k1&quot;, &quot;k2&quot;, &quot;k3&quot;, &quot;k4&quot;], &quot;dimensions&quot;: [&quot;k5&quot;,
+&quot;k6&quot;]}, &quot;in_plane&quot;: [&quot;k1&quot;, &quot;k2&quot;, &quot;k3&quot;, &quot;k4&quot;, &quot;k5&quot;, &quot;k6&quot;], &quot;coincident&quot;: [],
+&quot;fixes&quot;: [&quot;k7&quot;], &quot;on_sketch_plane&quot;: {&quot;relation&quot;: &quot;k8&quot;, &quot;points&quot;: [&quot;p5&quot;,
+&quot;p6&quot;, &quot;p7&quot;, &quot;p8&quot;]}, &quot;attachments&quot;: [], &quot;references&quot;: [], &quot;dropped&quot;: [],
+&quot;rewritten&quot;: [], &quot;status&quot;: {&quot;dof&quot;: 0, &quot;fully_constrained&quot;: true, ...}}`
+
+The app&#x27;s Sketch Palette has a `3D Sketch` box for the open sketch, and the
+Browser&#x27;s and timeline&#x27;s menus of a planar sketch `Convert to 3D Sketch`
+(`app/COMMANDS.md`); an agent&#x27;s `sketch3d.convert` of the sketch it has
+open switches the editor the same way.
+
+### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Curves of 3D sketches that grow walls and surfaces
+
+**Refused.** Before the evaluation, as a path&#x27;s selection is: an id the
+sketch does not have, one listed twice, a reference curve (draw a curve on
+it). At the evaluation, a curve out of the sketch plane fails the feature,
+naming the sketch and the curves (`3DSketch1&#x27;s c7 does not lie in its
+sketch plane: walls and surfaces grow from a 3D sketch&#x27;s curves in its
+sketch plane`); no other plane is taken in its stead. A planar sketch
+whose curves a rib, a web, thin walls or a surface sweep use turns into a
+3D sketch and back with them (`sketch3d.convert`, `sketch3d.convert_to_2d`).
+</pre></details></body></html>

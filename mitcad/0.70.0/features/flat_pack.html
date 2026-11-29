@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad flat_pack</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="flat_pack.json">Native JSON</a></nav><h1>flat_pack</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Sheet process profiles &gt; Flat Pack</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;:&quot;flat_pack&quot;,&quot;body&quot;:&quot;F1.b0&quot;,&quot;thickness&quot;:6,&quot;finger_width&quot;:15,&quot;clearance&quot;:0.1}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Flat Pack
+
+```json
+{&quot;cmd&quot;:&quot;add_flat_pack&quot;,&quot;body&quot;:&quot;F1.b0&quot;,&quot;thickness&quot;:6,&quot;finger_width&quot;:15,&quot;width&quot;:1000,&quot;height&quot;:600}
+```
+
+`add_flat_pack` turns a box solid into the six plates of a laser-cut
+box: the `flat_pack` feature (`features/flat_pack.rs`) and a cut sheet with its
+plates nested (`add_cut_sheet` with `nest`), one undo step &quot;Flat Pack&quot;.
+The answer has the feature&#x27;s `uid`, its `bodies`, the cut sheet&#x27;s
+`drawing` and its `warnings`. `width`, `height` and `kerf` are the cut
+sheet&#x27;s.
+
+```json
+{&quot;type&quot;:&quot;flat_pack&quot;,&quot;body&quot;:&quot;F1.b0&quot;,&quot;thickness&quot;:6,&quot;finger_width&quot;:15,&quot;clearance&quot;:0.1}
+```
+
+The body must be a rectangular block along the component&#x27;s axes (its
+volume that of its box; else refused: &quot;Flat Pack takes a box: …&quot;). Its box
+is the outside of the flat pack, or with `inside` the room inside it. The
+plates are the bottom, the top, the front (smallest y), the back, the left
+(smallest x) and the right, the bodies `F&lt;feature&gt;.b0` to `.b5` in that
+order, each drawn to the outside of its edges, with Finger Joint&#x27;s plan at
+every edge (a corner of three plates kept by the first in that order); the
+block is removed. `finger_width` defaults to 2.5 times the thickness,
+`clearance` to 0.1 mm. A side not longer than twice the thickness is
+refused. OCCT: `cli.sheet_flat_pack`.
+</pre></details></body></html>

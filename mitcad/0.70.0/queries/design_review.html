@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad design_review</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="design_review.json">Native JSON</a></nav><h1>design_review</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Design review</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Design review
+
+| Query | Fields | Result |
+|---|---|---|
+| `design_review` | `scope` (`all` by default, a component uid or name, or an array of feature uids), `checks` (rule ids; all when omitted, none for an empty array), `print` (`auto` by default, `true`, `false`) | `findings`: `rule`, `level` (`error`, `warning`, `info`, the Notice levels), `target` (feature uid, body uid, plate id or user parameter name), `message`, `advice`, `guide` (`topic`, `anchor`); `errors` (print checks that could not run: `rule`, `target`, `message`); `print` (`enabled`, `bodies`, `contexts`, `default_nozzle_diameter`, `default_layer_height`) |
+
+## Feature definitions
+
+Shared rules:
+
+- What a feature&#x27;s panel points out while it is open, but the user
+  accepts with the result, is a remark (mitcad#1914): a fillet&#x27;s or a
+  chamfer&#x27;s tangent chain that stops where other sharp edges meet, the
+  edges that continue it left sharp ([fillet](#fillet), `tangent_chain`).
+  A remark is no warning and does not count in the feature&#x27;s `level` or
+  `status`: once the feature is accepted nothing in the application marks
+  it. Agents keep the fact: each remark is an `info` notice with its
+  places, after the feature&#x27;s other notices, in the `timeline` and
+  `feature` queries, a preview&#x27;s `notices` (without `target`) and the
+  results of `add_feature` and `edit_feature`, and its message is listed
+  in their `remarks` (the plain words). `design_review` does not count
+  it. The command panel shows a preview&#x27;s `remarks` in its message line
+  as information, after its infos; the pointer over the message paints
+  their places. Evaluators call `EvalContext::remark` (`warn_notes`
+  takes the geometry&#x27;s); `Kernel::remarks` gives the geometry&#x27;s with their
+  places (`geometry::Shape::remarks`, kept with the feature&#x27;s result in
+  the result store, not in a stored shape).
+
+## Design review
+
+A read-only review of the current design (`design_review`, mitcad#1513).
+It returns modeling guidance from the existing definitions and computed
+results; it does not repair references, change geometry, recompute or add
+an undo step. The ordinary non-print checks do not request meshes.
+
+Examples through the model query tool:
+
+```json
+{&quot;query&quot;: &quot;design_review&quot;, &quot;print&quot;: false}
+{&quot;query&quot;: &quot;design_review&quot;, &quot;scope&quot;: &quot;C2&quot;, &quot;checks&quot;: [&quot;failed-feature&quot;, &quot;fixed-placement&quot;]}
+{&quot;query&quot;: &quot;design_review&quot;, &quot;scope&quot;: [&quot;F2&quot;, &quot;F5&quot;], &quot;checks&quot;: [&quot;sketch-underconstrained&quot;, &quot;fixed-placement&quot;, &quot;volatile-parent&quot;], &quot;print&quot;: false}
+```
+
+A component scope selects features owned by that component; `C0` selects
+only the root&#x27;s own features, while `all` selects the whole design. A
+feature array selects exactly those features, each once; an empty array
+selects none. Unknown components, feature uids and check ids are refused.
+User parameters are global, so `unused-parameter` runs only with scope
+`all`. Geometry and sketch guidance is for unsuppressed features before
+the timeline marker; names and grouping also describe rolled-back and
+suppressed definitions.
+
+## Modeling hints in MCP command results
+
+The rules are `sketch-underconstrained`, `fixed-placement`, and
+`volatile-parent`, shared with the `design_review` query. Untouched features,
+merely recomputed dependants and old failures are not included. An empty
+`hints` array means no finding for the edited features. A stopped command
+array reviews only the entries that actually ran; a refused and rolled-back
+array returns its refusal without hints. Undo and redo produce no hints.
+</pre></details></body></html>

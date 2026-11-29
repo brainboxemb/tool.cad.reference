@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sheet_corner_relief</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sheet_corner_relief.json">Native JSON</a></nav><h1>sheet_corner_relief</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Sheet Unfold, Refold and Flat Pattern &gt; Corner relief</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;:&quot;sheet_corner_relief&quot;,&quot;body&quot;:&quot;F3.b0&quot;,
+ &quot;bends&quot;:[{&quot;feature&quot;:&quot;F4&quot;,&quot;slot&quot;:0},{&quot;feature&quot;:&quot;F5&quot;,&quot;slot&quot;:0}],
+ &quot;relief&quot;:{&quot;type&quot;:&quot;round&quot;,&quot;width&quot;:6,&quot;depth&quot;:2}}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Corner relief
+
+```json
+{&quot;type&quot;:&quot;sheet_corner_relief&quot;,&quot;body&quot;:&quot;F3.b0&quot;,
+ &quot;bends&quot;:[{&quot;feature&quot;:&quot;F4&quot;,&quot;slot&quot;:0},{&quot;feature&quot;:&quot;F5&quot;,&quot;slot&quot;:0}],
+ &quot;relief&quot;:{&quot;type&quot;:&quot;round&quot;,&quot;width&quot;:6,&quot;depth&quot;:2}}
+```
+
+`sheet_corner_relief` (mitcad#209) relieves the junction of two bends. The
+junction is found with a panel held and the bends developed into its plane:
+the panel both bends leave (`panel` selects it when they share several). Bends
+that leave no common panel (mitcad#125: their panels meet through planar seams,
+other panels or bends) are developed together with every bend on the seam path
+between them, holding the panel next to the first bend on the shortest such
+path, or `panel`, which must then join one of the two bends (&quot;joins neither&quot;
+otherwise). `s` measures distance from the tangent line through which the
+development reaches a bend (the one on the common panel) into its strip; the
+`s = 0` lines meet at the junction `J0` and the centrelines (`s = BA/2`) at `C`,
+which does not depend on that choice. The relief is cut from all material in
+the panel&#x27;s developed plane exactly as `sheet_cut` does, then the input
+configuration returns. `relief` overrides the rules&#x27; `corner_relief`:
+
+| `type` | Removed region |
+|---|---|
+| `round` | disc of diameter `width` centred at `C` |
+| `rectangular` | the crossing of two bands of width `width` centred on the two centrelines: for perpendicular bends the square of side `width` centred at `C` with sides along both bends&#x27; developed directions, otherwise the parallelogram with sides parallel to both bend lines and `width` across each strip (area `width^2 / sin(angle)`; mitcad#125) |
+| `tear` | exactly the crossing zone `0 &lt;= s1 &lt;= BA1`, `0 &lt;= s2 &lt;= BA2`, the minimum separation of the two bend zones; no size |
+
+`depth` is used by bend reliefs only. Relief curves are generated curves of the
+feature (`F&lt;relief&gt;/g&lt;k&gt;`) and keep that provenance through later cuts,
+Unfold and Refold. Parallel bends (no junction), bends not connected through
+registered seams, a relief that removes a whole panel or strip (the flange is
+too short for it) or disconnects the sheet, and one reaching a seam of a
+third, folded bend fail. A relief that removes nothing gives a warning.
+</pre></details></body></html>

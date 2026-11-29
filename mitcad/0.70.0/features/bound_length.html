@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad bound_length</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="bound_length.json">Native JSON</a></nav><h1>bound_length</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>BUILD: profile assemblies &gt; bound_length</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;bound_length&quot;, &quot;parameter&quot;: &quot;d12&quot;,
+ &quot;from&quot;: {&quot;occurrence&quot;: &quot;O3&quot;, &quot;geometry&quot;: {&quot;mount&quot;: &quot;F5:mount(slot_y+_1)&quot;},
+          &quot;shift&quot;: {&quot;x&quot;: &quot;d9&quot;, &quot;y&quot;: 0, &quot;z&quot;: 0}},
+ &quot;direction&quot;: &quot;z&quot;,
+ &quot;to&quot;: {&quot;occurrence&quot;: &quot;O4&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F8.b0&quot;, &quot;face&quot;: &quot;F8:part(...)&quot;}},
+ &quot;mode&quot;: &quot;face&quot;, &quot;add&quot;: 0}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### bound_length
+
+```json
+{&quot;type&quot;: &quot;bound_length&quot;, &quot;parameter&quot;: &quot;d12&quot;,
+ &quot;from&quot;: {&quot;occurrence&quot;: &quot;O3&quot;, &quot;geometry&quot;: {&quot;mount&quot;: &quot;F5:mount(slot_y+_1)&quot;},
+          &quot;shift&quot;: {&quot;x&quot;: &quot;d9&quot;, &quot;y&quot;: 0, &quot;z&quot;: 0}},
+ &quot;direction&quot;: &quot;z&quot;,
+ &quot;to&quot;: {&quot;occurrence&quot;: &quot;O4&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F8.b0&quot;, &quot;face&quot;: &quot;F8:part(...)&quot;}},
+ &quot;mode&quot;: &quot;face&quot;, &quot;add&quot;: 0}
+```
+
+`BoundLength&lt;n&gt;` is a feature of the component that places both parts:
+the BUILD commands make it in the parent of the two occurrences. It owns
+`parameter`, a **reference parameter** (kind `reference`, like a driven
+dimension&#x27;s, [Values](#values)). Its value is a length measured at the
+feature&#x27;s point of the timeline:
+
+- The ray starts at `from`&#x27;s frame, an origin as for a joint, taken in
+  the feature&#x27;s component through the occurrences&#x27; placements there.
+- The start is shifted along that frame&#x27;s axes by `shift`, a set of
+  values. BUILD writes there the parameters of the joint that slides the
+  new part along a slot, so the ray follows the part when it is moved
+  along the slot.
+- The ray runs along the frame&#x27;s `direction` (`z`, the default, `-z`,
+  `x`, ...), or a vector `[x, y, z]` in the frame&#x27;s coordinates (a part
+  turned at an end).
+- It ends on `to`, a planar face or a frame (the plane through its origin
+  across its z axis). `mode` decides where:
+  - `face`: the distance to the face;
+  - `centre`: to the middle of the profile the face belongs to, half its
+    section further;
+  - `through`: to its far side;
+  - `to_face` (mitcad#1630): to the plane of a face picked anywhere, not
+    only one in the ray&#x27;s way (*Length to a face* below); `to` may then
+    also be an origin or construction plane.
+
+  (The part is the body of the face, or of the derived part the frame is
+  of; its far side is the farthest corner of its box along the ray.)
+- `add` is added to the result: an overlap or a gap, and may be negative.
+
+**Timeline order.** BUILD always puts the three features in this order:
+
+1. the `bound_length`;
+2. the derived part whose length the parameter sets;
+3. the joint that places that part.
+
+The ray never depends on the part it sizes. So moving the target
+(dragging its joint), or moving the part along its slot, recomputes the
+length.
+
+**Failures and detaching.**
+
+- A ray that meets nothing (its target behind the start or along the
+  ray), a length of zero or less, or a target that is gone, fails the
+  feature with the reason, and the reference keeps its last value.
+- Two lengths bound to each other (each part&#x27;s ray ends on the other)
+  make a cycle, and the second one is refused when it is made. A length
+  is bound only to a part placed before it in the timeline (its joint
+  before the part&#x27;s derived part): one placed later is refused too.
+- **Detaching** (`build_edit` with a length value) replaces the reference
+  with a dimension parameter of the same name, keeps its last value, and
+  deletes the feature; the value given is then the length.
+- A new bound length&#x27;s `parameter` is given as a number, its first value:
+  it becomes the feature&#x27;s own reference parameter.
+</pre></details></body></html>

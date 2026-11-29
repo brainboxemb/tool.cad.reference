@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad set_marker</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="set_marker.json">Native JSON</a></nav><h1>set_marker</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Commands &gt; Timeline and parameters</p><h2>Native command JSON Schema</h2><p><a href="../schemas/set_marker.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Moves the timeline marker: the features from position on are rolled back. Its reference: model_reference {\&quot;command\&quot;: \&quot;set_marker\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;set_marker&quot;,
+      &quot;position&quot;: 2
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;set_marker&quot;
+    },
+    &quot;position&quot;: {
+      &quot;description&quot;: &quot;The number of features before the marker&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;temporary&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;For a command&#x27;s preview only: no undo step, no new revision; the marker must be put back before anything is committed or saved&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;position&quot;
+  ],
+  &quot;title&quot;: &quot;set_marker&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Commands &gt; Timeline and parameters
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_marker` | `position`: the number of features before the marker; `temporary` (default false) | |
+
+## Commands
+
+A command that brings a warning to a feature that was there before it
+says so in its result (mitcad#1729): `&quot;warnings&quot;` lists each warning such
+a feature has now and did not have before the command, as
+`&quot;&lt;feature&#x27;s name&gt;: &lt;warning&gt;&quot;` in timeline order, the text the `feature`
+query gives (with the names, for agents), and `&quot;warning_messages&quot;` says
+the same in plain words. So `set_parameter`, `suppress_feature`,
+`set_marker`, `undo` and the others tell, for example, that a driven
+dimension split an extruded profile and the extrude kept its region as
+the pieces (`&quot;Extrude1: region r{…} found as r{…} + r{…} after a change in
+Sketch1&quot;`), without a look at the timeline; a warning that stays as it
+was is not repeated, and one that goes brings nothing. In `add_feature`
+and `edit_feature` they come after the feature&#x27;s own warnings (which are
+without its name; no `&quot;warning_messages&quot;` there); in a sketch command
+after its own, in both lists. A feature the command added is left out
+(`add_feature` gives its own, an import reports its items). A command
+whose `&quot;warnings&quot;` say something else (an export&#x27;s, a count) keeps them
+as they are. In every case each is also a warning among the result&#x27;s
+`&quot;notices&quot;`, with the feature&#x27;s uid as its `target` and its places.
+Tests: `core.model.sketch-refs` (`profile_selection_tests.rs`), `cli.mcp`
+(`mcp-test.py`, with `&quot;timeline&quot;: &quot;none&quot;`).
+
+### Commands &gt; Timeline and parameters
+
+- `set_marker` with `&quot;temporary&quot;: true` evaluates a command editor&#x27;s
+  rollback without adding an undo step, dropping redo or changing the
+  revision. The editor must restore the original marker with the same flag
+  before committing an edit or saving. Cancellation leaves the marker,
+  history, revision and displayed results unchanged. Ordinary marker moves
+  keep their existing undo behavior.
+</pre></details></body></html>

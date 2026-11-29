@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad gear_values</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="gear_values.json">Native JSON</a></nav><h1>gear_values</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Gears</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Gears
+
+| Query | Fields | Result |
+|---|---|---|
+| `gear_values` | `uid` (a gear feature) or `def` (a definition as `add_feature` takes it, without `type`) | `kind`, `module`, `teeth`, `transverse_module`, `pressure_angle`, `circular_pitch`; `bore_diameter` (given, or a seated gear&#x27;s from its shaft at the timeline marker, with `shaft_diameter` and the `seat` as `seat_frame` gives it); `hub_diameter` (given or worked out) and `computed` (`[&quot;hub_diameter&quot;]` when worked out); `pitch_diameter`, `base_diameter`, `outside_diameter`, `root_diameter`, `tooth_thickness` (at the pitch circle), `undercut`, `form_diameter` (where the involute starts), `helix_angle`, `lead` (external gears); a ring&#x27;s `inside_diameter`, `space_width`; a rack&#x27;s `pitch_line_length`, `length`; a bevel gear&#x27;s `pitch_angle`, `cone_distance`, `virtual_teeth`, `mate_teeth`, `mate_pitch_angle`, `shaft_angle`; `section_area` (the transverse section&#x27;s, without bore and hub); with `mesh_with` `centre_distance`, `mate`, `ratio`, `pitch_radii`; `error` when the values make no gear |
+
+## Seats on shafts
+
+`pulley_values` and `gear_values` resolve a definition&#x27;s seat the same way
+(`bore_diameter`, `shaft_diameter`, `seat`). Tests: `features::seat`
+(the frame), `features::seat_tests` (pulleys and gears on the mock
+kernel), `tools/cli/tests/pulleys.json`, `tools/cli/tests/gears.json`,
+`tools/ui-pulley-test.sh`, `tools/ui-windows-pulley-test.ps1`,
+`tools/ui-gear-test.sh`, `tools/ui-windows-gear-test.ps1`.
+
+## Printed fit parameters
+
+`{&quot;query&quot;:&quot;printed_fit_parameters&quot;}` returns the table as an array of
+`name`, `field`, `features`, `value` (millimetres), `unit` and `comment`.
+The panel&#x27;s `evaluate` query can pass `&quot;printed_fits&quot;:true` to evaluate
+not-yet-created fit names against a temporary parameter copy. Without
+that opt-in, unknown names remain errors. Definition-based `gear_values`,
+`pulley_values` and `bearing_values` also understand these prospective
+defaults; none of these queries changes the document.
+
+### Placement by picked geometry &gt; Belt Drive
+
+`gear_values` and `pulley_values` give a placed part&#x27;s bore from its
+`at` as from a seat (`shaft_diameter`, `seat` for an axis form), and
+`bearing_values` its fitting size.
+</pre></details></body></html>

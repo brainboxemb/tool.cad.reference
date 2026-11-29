@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad build_preview</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="build_preview.json">Native JSON</a></nav><h1>build_preview</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>BUILD: profile assemblies &gt; Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>BUILD: profile assemblies &gt; Queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `build_preview` | `build_place`&#x27;s, `build_panel`&#x27;s or `build_connect`&#x27;s fields | what the command would do, without changing anything. A placing: `frame` (the new part&#x27;s own axes at its end A, z running from A to B), `place` (`side`, `end`, `frame`, `geometry` or `grounded`, as `auto` decided), `length` (`value`: the length given, else what the part&#x27;s ray gives in `mode`, else the source&#x27;s default; `default`; `target`: what the ray meets first, `{occurrence, geometry}` with a frame of another BUILD part facing it, or the `bind` given, null when nothing; and `mode`), `ends` (`a`, `b`: `{angle, tilt}` or null; `target`: the target&#x27;s end cut), `tilt` (radians, mitcad#444), `snaps` (on a side, mitcad#394: `{kind, offset, point}` for each place a click snaps to: `kind` `end_a`, `end_b`, `middle`, `gap` (mitcad#1401), `grid`, `inline` or `flush_face` (mitcad#1886, with `with`: `{component, occurrence, name}`, the profile it lines up with), `offset` the new part&#x27;s near face from end A, `point` where its middle then stands on the slot, in the design), `side` (on a side: `{kind, from, offset, point, width, gap, with, across}`: the snap the click took (`end_a`, `end_b`, `middle`, `gap`, `grid`, `inline`, `flush_face`; `with` the profile of a line-up, else null), null between snaps, or `clamped` when the placement was kept within the target; the reference and the offset from it the click resolved to, or the typed ones, as `at.from` and `at.offset` take them (mitcad#417); where the part stands; its width along the slot; `across`, how it stands across a side with several slots (`middle`, `slot`; null on a side with one slot, mitcad#2002); `foot`, where the part&#x27;s frame meets the slot, a tilted part&#x27;s foot long point, in the design; null elsewhere), `end` (on an end, mitcad#417: `{zone, direction, turns, offset, mitre}`: `zone` `straight` or `edge` (what the click chose) or `given` (`at.direction`); `direction` the new part&#x27;s axis in the host&#x27;s coordinates; `turns` the four unit vectors square to the target in the host&#x27;s coordinates, +x, +y, -x, -y of its end frame; `offset` a corner&#x27;s offset, null when straight; `mitre` `{cut, angle}` the placement will use, the default resolved (`cut` `none`, `new`, `existing` or `shared`, `angle` in radians or null); null elsewhere), `host` (as `build_host` answers), `designation`, `warnings`. A panel: `frame`, `fits`, `reason`, `width`, `height`, `bound`. A connector: `frame`, `junction`, `fasteners` (`{frame, at}`), `fastener_parts`, `machining` (`{component, at, point, diameter, depth, thread}`). All: `body` (`&quot;see analysis_shape&quot;`) and `problems` (the refusal the command would give, then nothing else) |
+
+### BUILD: profile assemblies &gt; Commands
+
+- `build_preview`&#x27;s `side` gives `from` and `offset` as `at.from` and
+  `at.offset` take them.
+
+**Middle of Gap (mitcad#1401).** The profiles standing on a side&#x27;s slot
+(BUILD profiles whose slider joint is on that slot frame of that target)
+split it into free stretches, each from the far face of the profile
+towards end A (or end A) to the near face of the one towards end B (or
+end B). A part on the side can be centred in one and stay centred there:
+
+- `build_preview`&#x27;s `snaps` have a `gap` at the middle of each free
+  stretch a profile bounds and the part fits in (where no end or middle
+  snap is); its `side` has `gap`: `{start, end, a, b}`, the free stretch
+  the part stands in (from end A; null on a profile), whatever its
+  reference, so that a change of From to Middle of Gap can keep it in
+  place. `build_parts` gives `gap` (the record&#x27;s, else null).
+
+- `build_preview`&#x27;s `snaps` have them, with `with`, where no end,
+  middle, gap or grid snap is. A placing without `at.point`, a tilted
+  part and a part on a side with no length have none.
+
+- `build_preview`&#x27;s `side.across` says how the part stands: `middle`
+  (on the side&#x27;s middle), `slot` (on a slot of a side that has a middle),
+  null on a side with one slot. `build_parts` and the queries that list a
+  part&#x27;s frames do not list the middles; a placed part&#x27;s joint names one.
+
+**Tilt (mitcad#444).** A profile on a side can lean along its host: a
+brace. `tilt` (an angle, `build_place`, `build_preview`, `build_edit`;
+0 or left out: square) leans it in the plane of the host&#x27;s axis and the
+side&#x27;s normal, positive towards the host&#x27;s end B, negative towards end A,
+never across the slot. It is from -80° up to 80°; more is refused (`the
+tilt is 85 degrees; it is from -80 up to 80`). Only a part on a side
+tilts (a profile standing on the slot with an end); on an end its
+direction turns it, and a tilted part takes no `mitre`.
+
+### BUILD: profile assemblies &gt; Length to a face
+
+- `build_edit` takes the same `length` (an offset left out is 0); the
+  `build_parts` query names the mode `to_face` with the offset as `add`,
+  and `build_preview`&#x27;s `length.target` is the face given.
+
+### BUILD: profile assemblies &gt; Along sketch lines
+
+- `build_preview` with `lines` answers the first member&#x27;s preview with
+  `lines`: `{&quot;count&quot;, &quot;frames&quot;, &quot;lengths&quot;, &quot;joints&quot;}` (each member&#x27;s end A
+  frame and length, the corners square; `joints` each joint as `corners`
+  treats it: `at`, `kind` (`L`, `T` or `three`), `condition`, `members`
+  and `through`, the member that runs through, each an index in the
+  lines&#x27; order, or null); its shape (`analysis_shape`) is every member&#x27;s.
+
+### BUILD: timber construction &gt; Face sides
+
+A `face` frame of a member (`role: &quot;profile&quot;`) is a side as a slot frame
+is: `build_place` (and `build_preview`, `build_edit`, `build_junctions`,
+bound lengths) treat it as one, with these differences:
+
+- `at.geometry` may be a face frame (`{&quot;mount&quot;: &quot;F7:mount(face_yp)&quot;}`) or
+  a side face of the member with `at.point`: the face frame of that side
+  (the one on the face&#x27;s plane when the kernel tells it, else the nearest
+  to `at.point`). A side with a slot frame takes the slot as before; a
+  face frame is taken only where a side has no slot frame.
+
+- The new part sits anywhere along the side: no grid snaps (a member has
+  no system); the end and middle snaps, `at.offset` and `at.from` (`a`,
+  `b`, `middle`), keeping within the length, `rotate`, `flip`, `tilt`,
+  `mitre` (`new`), bound lengths (`face`, `centre`, `through`), corners
+  and shared mitres on an end work as for profiles.
+
+- Across the side the new part stands centred on the side&#x27;s centre line.
+
+- No systems are checked between members (a part without `systems` fits
+  any); a slot connector or nut is refused on a member (`a member has no
+  slots`).
+
+- A bound length&#x27;s ray meets a member&#x27;s face frames as it meets a
+  profile&#x27;s slot frames.
+
+### BUILD: timber construction &gt; Members by two points
+
+`build_place` takes `to` and `lie`:
+
+- The answer&#x27;s `place` is `points`. `build_preview` answers as for any
+  placing (`frame`, `length`, `box`). Without `length` its `length.value`
+  is the points&#x27; distance (as placed), and `length.target` names what the
+  ray from the start towards `to.point` meets first, the target an auto
+  length binds to (null when nothing is in the way).
+
+- **Between members** (mitcad#509): without `length` (and without
+  `spacing`), an end whose point is inside another member cut to length
+  (a timber member or a profile; its box), while the other point is not
+  on that member, is cut back to where the member&#x27;s axis meets that
+  member&#x27;s face: a square butt there, so that a member clicked between two
+  studs (on their centre lines, as the app&#x27;s snaps give them) fits between
+  them, not into them. A free member (no `at.geometry`: its axis through
+  the points) is cut so too where its point is on a member&#x27;s face and its
+  axis runs through that member (a click on its far side); on the near
+  face it ends there already. A member lying on a plane has its axis off
+  the points: only a point inside a member counts (members lapped on a
+  plane stay so). The far end so cut that meets a member end to end closes
+  the corner (*Frames of members*: a square butt, `closing`). Ends that
+  would meet leave nothing between them: refused (`nothing is left between
+  them`). The member keeps the points given (`build_edit` places it anew
+  from them, cut again). `build_preview` answers `points`: `{&quot;start&quot;:
+  {&quot;on&quot;, &quot;name&quot;, &quot;cut&quot;}, &quot;end&quot;: {...}, &quot;lies&quot;: &quot;plane&quot; | &quot;free&quot;}`, the
+  member each point is on or in (its component and name, or null), whether
+  that end was cut back, and whether the member lies on `at.geometry` or
+  is free; its `length.value` is the length after the cuts.
+
+### BUILD: timber construction &gt; Members along an edge
+
+`build_place` takes `along`: a member laid along a straight edge, lying
+on a face beside it (a batten along a plate&#x27;s edge, flush with it):
+
+- The answer&#x27;s `place` is `edge`. `build_preview` with `along` answers as
+  for any placing (`frame`, `length.value` the run&#x27;s length, `box`).
+
+### BUILD: timber construction &gt; Spacing sets
+
+`spacing` is `{&quot;mode&quot;, &quot;distance&quot;, &quot;count&quot;, &quot;from&quot;, &quot;to&quot;, &quot;along&quot;,
+&quot;length&quot;, &quot;fit&quot;}`:
+
+- `build_preview` with `spacing` answers the first member as a placing does
+  and adds `spacing`: `{count, frames, rip}` (each member&#x27;s own axes at its
+  end A, and whether the last is ripped); `analysis_shape` with the same
+  fields gives every member&#x27;s bodies (mitcad#487).
+
+### BUILD: timber construction &gt; Wood fasteners
+
+`build_connect` at a junction of two members with a wood fastener as
+`part` drives screws or nails through one member into the other:
+
+- `build_preview` with the same fields answers `fasteners` (`{frame, at}`
+  per fastener, `at` the joint&#x27;s frame in the design), `fastener_parts`,
+  `size` (`{config, diameter, length}`) and `warnings`.
+
+### BUILD: timber construction &gt; Joinery
+
+The cuts are kept in the members&#x27; derived parts, in `cuts` (beside
+`ends`):
+
+- The answer: `component` null, `features` (the derived parts cut),
+  `cuts` (`{component, kind, size}`), `warnings`; undo step `Connect
+  half_lap`. `build_preview` with `joint` answers `cuts` likewise.
+
+### BUILD: timber construction &gt; Frames of members
+
+  The bound length stays: moving either member (a length changed, a joint
+  dragged) keeps the corner. `build_preview` answers it as `closing`:
+  `{component, end (&quot;a&quot; or &quot;b&quot;: the member&#x27;s end at the corner), mitre
+  (&quot;shared&quot; or &quot;none&quot;), angle}`, null when the placing closes no corner;
+  its `length.mode` is the mode the length gets.
+
+### BUILD: timber construction &gt; Resting, lying as the host, typed corners
+
+Four more rules (code `build/place.rs`, `build/spacing.rs`; tests
+`build/close_tests.rs`, `build/timber_tests.rs`):
+
+- **A typed length closes a corner too.** A part placed on an end whose
+  typed length (`length` a value) ends on the face or the outer side of a
+  member it meets as a corner (as *Closing a frame* finds it, the far
+  end within 0.05 mm of that face or side) closes the corner as a bound
+  length does: ending on the outer side after a mitred start, both ends
+  get the shared mitre; on the face, a square butt. A typed length that
+  ends inside the member gets a warning naming the two lengths that would
+  meet it. `build_preview` answers it as `closing`. Its axis must run
+  through the member, not along one of its faces. A member by two points
+  (`place` `points`, whose start is square) with the points&#x27; distance or
+  a typed length gets the same: a square butt where it ends on the
+  member&#x27;s face, else the warning; a bound length keeps the mode given.
+  With the points&#x27; distance, an end in the member (or, free, on its outer
+  side) is cut back to its face first (mitcad#509, *Members by two
+  points*): the square butt, no warning.
+
+## BUILD: timber frames
+
+    Its length runs from there: as far as `end` is along it (a second
+    click, anywhere); else, unless `auto_end` is false (mitcad#515), to the
+    first wall frame its run meets: one it crosses (not one parallel to
+    it), its centre line between that wall&#x27;s end faces (not one it merely
+    touches at a corner), beyond the side it starts from, their heights
+    overlapping; the nearest along the run. It ends there butting against
+    that wall&#x27;s side as a start on a side does (`joins.end` that wall: its
+    end stud and plates square against the side, a backing stud each side
+    of it in that wall; with `corner: lapped` that wall&#x27;s corner or T), its
+    length to that wall&#x27;s face. Else (nothing met, or `auto_end: false`)
+    `length`. Refused without `end` or `length` when nothing is met, and
+    when it would not reach beyond the wall&#x27;s side (from an end, beyond its
+    other side). The definition keeps the `start`, `end` and `joins`
+    worked out (not `square`, `from`, `offset`, `snap`, `auto_end`). The
+    answer, and `build_preview`&#x27;s with `frame`, add `junction`: `{kind
+    (&quot;side&quot;, &quot;end&quot;, &quot;L&quot; or &quot;T&quot;), corner (&quot;butt&quot; or &quot;lapped&quot;), wall (its
+    name), frame (its lead), end (&quot;a&quot; or &quot;b&quot; for an end or an L, else
+    null), at (mm along the wall from its start to the new centre line),
+    length (mm), from (&quot;a&quot;, &quot;b&quot; or &quot;middle&quot;; null at an end), offset (mm;
+    null at an end), to ({wall, frame, auto}: the wall its end butts
+    against, `auto` true when its run met it, false for an end clicked on
+    it; else null), run (mm: the new wall between the faces it butts
+    against, from the wall&#x27;s side, at an end from its far side)}`; null
+    without `square`.
+
+**A frame is a component of its own** (mitcad#522). `build_frame` makes
+a component named after the frame (`Wall 1`, `Floor 1`, `Roof 1`; `Wall 1
+(1)` when a component has that name) in the BUILD host, placed at the
+host&#x27;s origin, and makes the frame&#x27;s members, their fasteners and the
+fasteners&#x27; joints inside it: the host gets one component per frame, not
+its members, and a frame&#x27;s Joints are only its own. Joints between frames
+(a fastener connected by hand at a junction of two frames&#x27; members) stay
+in the host, the common parent. Everything that works on a frame takes
+its component as well as any member: `build_edit` with `frame` (laid out
+again inside the same component, renamed with the frame), `build_preview`
+with `frame` and `component`, `build_remove` with `set` (the members,
+their fasteners and the component when nothing else is left in it; the
+answer&#x27;s `components` lists the parts as before, not the component),
+`joins` and a roof&#x27;s `walls`. The definition&#x27;s points (`start`, `end`,
+`outline`, `direction`) are in the component&#x27;s coordinates, the host&#x27;s
+until the component is moved: a frame moved as one (its occurrence
+moved) is laid out again where it is, and the frames around it read it
+there; a frame edit&#x27;s points are in the component&#x27;s coordinates too.
+`build_parts` gives each member `frame_component`; the lead&#x27;s record keeps
+it with the definition (`framing.component`). **Frames saved before**
+keep their members flat in their host and load and edit unchanged: laid
+out again (MODIFY Timber Frame, or as a frame another one depends on)
+they stay in the host, their fasteners there too; nothing is re-parented,
+so paths other parts&#x27; joints and bound lengths name stay valid. Only a
+new frame is made as a component. **The cut list** goes by frame: a
+frame&#x27;s members are grouped only with members of the same frame, each row
+names its frame (`frame`, null for parts in no frame), the rows of parts
+in no frame first, then each frame&#x27;s by name; the stock is worked out
+over all of them as before. Tests: `core/model-tests/build-frames/src/frame_component_tests.rs`.
+
+**Preview.** `build_preview` with `frame` (`build_frame`&#x27;s fields, or a
+frame edit&#x27;s with `component`) answers `place: &quot;frame&quot;`, `kind`, `name`,
+`count`, `roles` (`{role: count}`), `members` (`[{member, role, start,
+end, length, x, section}]` in the design: the axis, the section&#x27;s X and
+its `[W, T]`), `warnings`, `problems`, and for a wall `length` (as worked
+out: the auto end&#x27;s, mm) and `splices` (as `build_frame`&#x27;s, mitcad#536).
+**A refused preview** (mitcad#536) still answers which frame it is and
+what its start and auto end worked out: `name` (the default name given
+first, `Wall 1`), `kind`, `junction`, `length`, `count: 0`, no members,
+and the reason in `problems` (the same as `build_frame`&#x27;s refusal, which
+names the frame too).
+
+## BUILD: profiles in parallel
+
+**Preview.** `build_preview`&#x27;s `place` is `parallel`; `side` is as on a
+side (`from`, `offset`, `point`, `width` the part&#x27;s length, `across`:
+`middle`, `slot`, or null on a side with one frame), `snaps` is empty, and
+`parallel` has `target` (component), `occurrence`, `frame` (the target&#x27;s
+frame it lies on), `across`, `rotate` (radians), `length` (`match` or
+`typed`) and `normal` (the side&#x27;s outward normal, in the design).
+`length.value` is the target&#x27;s length or the typed one.
+</pre></details></body></html>

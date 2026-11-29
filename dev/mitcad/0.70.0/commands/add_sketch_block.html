@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad add_sketch_block</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="add_sketch_block.json">Native JSON</a></nav><h1>add_sketch_block</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch blocks</p><h2>Native command JSON Schema</h2><p><a href="../schemas/add_sketch_block.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Create Block: a sketch&#x27;s points and curves become a named block of the design and an instance of it in place (keeping their ids); the block&#x27;s own constraints and dimensions leave the sketch. Projected geometry and texts are refused. Result: the sketch edit&#x27;s fields, block, name, sketch, instance. Its reference: model_reference {\&quot;command\&quot;: \&quot;add_sketch_block\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;base&quot;: [
+        10,
+        0
+      ],
+      &quot;cmd&quot;: &quot;add_sketch_block&quot;,
+      &quot;items&quot;: [
+        &quot;c1&quot;,
+        &quot;c2&quot;,
+        &quot;c3&quot;,
+        &quot;c4&quot;
+      ],
+      &quot;name&quot;: &quot;Slot&quot;,
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;angle&quot;: {
+      &quot;default&quot;: 0,
+      &quot;description&quot;: &quot;Its base direction from the sketch&#x27;s x axis, radians&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;base&quot;: {
+      &quot;description&quot;: &quot;Its base point, [x, y] in the sketch; the first item&#x27;s first point when left out&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;add_sketch_block&quot;
+    },
+    &quot;items&quot;: {
+      &quot;description&quot;: &quot;Its points and curves (p3, c4)&quot;,
+      &quot;items&quot;: {
+        &quot;pattern&quot;: &quot;^[pc][0-9]+$&quot;,
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;Its name; Block&lt;n&gt; when left out&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;items&quot;
+  ],
+  &quot;title&quot;: &quot;add_sketch_block&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Sketch blocks
+
+| Command | Fields | Notes |
+|---|---|---|
+| `add_sketch_block` | `sketch`, `items` (points and curves), `name` (default `Block&lt;n&gt;`), `base` [x, y] (default the first item&#x27;s first point), `angle` (radians, default 0) | Create Block: the selection becomes block `name` and an instance of it in place, keeping its ids and the sketch&#x27;s constraints that place it (dropped when the sketch would not solve with them); undo step `Create Block Slot`; result as a sketch edit, with `block`, `name`, `sketch`, `instance` |</pre></details></body></html>

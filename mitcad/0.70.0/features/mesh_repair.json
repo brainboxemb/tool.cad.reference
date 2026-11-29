@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"mesh_repair\", \"body\": \"F2.b0\", \"tolerance\": 0.01, \"max_hole\": 10}",
+    "feature": "mesh_repair",
+    "path": "Mesh tools for reverse engineering > Repair",
+    "permitted": true,
+    "section": "Repair",
+    "text": "### Repair\n\n```json\n{\"type\": \"mesh_repair\", \"body\": \"F2.b0\", \"tolerance\": 0.01, \"max_hole\": 10}\n```\n\nA new mesh body repaired, in this order:\n\n1. **Weld:** vertices within `tolerance` (mm, 0 to 1; 0 welds none) of a\n   vertex kept before them are that vertex (the nearest).\n2. Triangles left with two corners the same go (without area), and of\n   triangles on the same three vertices all but the first (lying on\n   another).\n3. **Manifold:** at an edge of more than two triangles the two largest\n   stay; a vertex where separate fans of triangles touch becomes one\n   vertex per fan.\n4. **Orient:** the triangles are turned to agree with their neighbours\n   across every edge, a closed shell outwards, an open surface the way\n   most of its area already faced; a piece that cannot be oriented (a\n   one-sided surface) is left as it was, with a warning.\n5. **Holes** up to `max_hole` across (mm; the diagonal of the box of the\n   hole's rim) are filled: ears clipped in the rim's plane, or a fan to\n   its centre where no ear is free (at most 4096 edges round). Without\n   `max_hole` no hole is filled.\n\nInformation, in words: `Welded 478 vertices, removed 1 triangle lying on\nanother, turned 1 triangle to face the same way as their neighbors,\nfilled 1 hole; 1 hole larger than the size to fill left open`, or `the\nmesh needed no repair`. Default name `Repair<n>`.\n",
+    "truncated": false
+  }
+]

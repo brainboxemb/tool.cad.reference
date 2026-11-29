@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad set_measurement_kind</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="set_measurement_kind.json">Native JSON</a></nav><h1>set_measurement_kind</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Measurement objects</p><h2>Native command JSON Schema</h2><p><a href="../schemas/set_measurement_kind.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Changes what a measurement shows of its picks. Its reference: model_reference {\&quot;command\&quot;: \&quot;set_measurement_kind\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;set_measurement_kind&quot;,
+      &quot;kind&quot;: &quot;offset&quot;,
+      &quot;name&quot;: &quot;Distance1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;set_measurement_kind&quot;
+    },
+    &quot;kind&quot;: {
+      &quot;description&quot;: &quot;What it shows; a dimension stays a dimension, a note a note&quot;,
+      &quot;enum&quot;: [
+        &quot;distance&quot;,
+        &quot;angle&quot;,
+        &quot;offset&quot;,
+        &quot;axis_distance&quot;,
+        &quot;center_distance&quot;,
+        &quot;radius&quot;,
+        &quot;diameter&quot;,
+        &quot;note&quot;,
+        &quot;datum&quot;,
+        &quot;frame&quot;,
+        &quot;hole_callout&quot;,
+        &quot;material&quot;,
+        &quot;process_note&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The annotation (measurement) by its name (Distance1)&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;name&quot;,
+    &quot;kind&quot;
+  ],
+  &quot;title&quot;: &quot;set_measurement_kind&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Measurement objects
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_measurement_kind` | `name`, `kind` | undo step `Kind of Distance1` unless nothing changes |
+
+## Measurement objects
+
+The kinds (`kind`) and the picks they take:
+
+- **Kept.** `add_measurement` measures the picks first and refuses those
+  that are not there (`the measurement&#x27;s picks: …`) and a kind they do not
+  have (`the picks have no offset; they have distance, angle`). Without a
+  `kind` it takes the first the picks have of: a circle&#x27;s `diameter` (an
+  arc&#x27;s `radius`); of two picks `offset`, then `axis_distance`, then
+  `center_distance`, then `distance` (each when longer than 1e-6 mm), then
+  `angle` (two picks that touch), else `distance`. One pick without a
+  circle has nothing to keep. Names are the measurements&#x27; own (an
+  analysis or a body may have the same). `set_measurement_kind` refuses a
+  kind the picks do not have now.
+
+## Annotations
+
+Dimensions and leader notes kept in the design (mitcad#702,
+`core/model/src/document/annotations.rs`, `api/annotations.rs`,
+`iso286.rs`), grown from the [measurement objects](#measurement-objects):
+every measurement object is an annotation and the measurement commands are
+short forms of these. ISO 129 style and millimetres. An annotation is a
+dimension (`kind` one of the measurement kinds) or a leader note (`kind`
+`note`); it has the measurement&#x27;s `name`, `color`, `visible` and picks, and:
+
+- **Checked.** A note points at one pick, which gives it a point (a body
+  picked without `at` gives none), and needs a text; it has no format or
+  tolerance, a dimension no `text`; a note stays a note and a dimension a
+  dimension. A fit code is a length&#x27;s (`a fit code is a length&#x27;s
+  tolerance`); codes not covered are refused with the reason. Several are
+  edited without a new name or picks. Other picks or another kind draw
+  the dimension afresh (its places back to the defaults; between an angle
+  and a length its tolerance dropped too, here and in
+  `set_measurement_kind`); picks whose kind is gone take their first (as
+  `add_measurement`&#x27;s default). Another first pick drops a `plane` direction
+  and a note&#x27;s `at` (kept in the old pick&#x27;s coordinates) unless given anew;
+  a note edited so must still give a point, as when added.
+</pre></details></body></html>

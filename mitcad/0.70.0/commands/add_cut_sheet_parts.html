@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad add_cut_sheet_parts</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="add_cut_sheet_parts.json">Native JSON</a></nav><h1>add_cut_sheet_parts</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Cut sheets</p><h2>Native command JSON Schema</h2><p><a href="../schemas/add_cut_sheet_parts.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Adds bodies as parts of a cut sheet, each count times. Result: parts (their ids), warnings. Its reference: model_reference {\&quot;command\&quot;: \&quot;add_cut_sheet_parts\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;bodies&quot;: [
+        &quot;Side&quot;
+      ],
+      &quot;cmd&quot;: &quot;add_cut_sheet_parts&quot;,
+      &quot;count&quot;: 2,
+      &quot;drawing&quot;: &quot;D1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;at&quot;: {
+      &quot;description&quot;: &quot;Where the first one&#x27;s middle goes; a free place when left out: [x, y] in sheet mm&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;bodies&quot;: {
+      &quot;description&quot;: &quot;The bodies: each a body&#x27;s uid or name, or {\&quot;body\&quot;, \&quot;occurrence\&quot;, \&quot;count\&quot;} with the occurrence path that places it and how many of it (the command&#x27;s count when left out)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: [
+          &quot;string&quot;,
+          &quot;object&quot;
+        ]
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;add_cut_sheet_parts&quot;
+    },
+    &quot;count&quot;: {
+      &quot;description&quot;: &quot;How many of each&quot;,
+      &quot;maximum&quot;: 1000,
+      &quot;minimum&quot;: 1,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;drawing&quot;: {
+      &quot;description&quot;: &quot;The cut sheet: its id (D1) or name&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;face&quot;: {
+      &quot;description&quot;: &quot;The planar face they are seen along, by its topological name (one body only); the largest when left out&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;flat&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Each body&#x27;s Flat Pattern as its part (its developed blank, outline and bend lines) instead of a face&#x27;s outline; a sheet-metal body only, and no face&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;marks&quot;: {
+      &quot;description&quot;: &quot;Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along&quot;,
+      &quot;items&quot;: {
+        &quot;additionalProperties&quot;: false,
+        &quot;properties&quot;: {
+          &quot;kind&quot;: {
+            &quot;description&quot;: &quot;Engraved or scored&quot;,
+            &quot;enum&quot;: [
+              &quot;engrave&quot;,
+              &quot;score&quot;
+            ],
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;sketch&quot;: {
+            &quot;description&quot;: &quot;A sketch by its uid (F9)&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;sketch&quot;,
+          &quot;kind&quot;
+        ],
+        &quot;type&quot;: &quot;object&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;drawing&quot;,
+    &quot;bodies&quot;
+  ],
+  &quot;title&quot;: &quot;add_cut_sheet_parts&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Cut sheets
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_cut_sheet_parts` | `drawing`, `bodies`, `face` (a planar face of the one body given; its largest when left out), `count` (1 to 1000), `at` (where the first one&#x27;s middle goes; each in a free place of the sheet when left out, in rows from the top left 5 mm apart, beside the sheet when none is left) | `parts`, `warnings`; undo step `Add part 3 to CutSheet1` or `Add 4 parts to CutSheet1` |
+
+## Bill of Materials kinds and the Sheet Metal list
+
+**Flat Pattern parts on cut sheets.** `add_cut_sheet` and
+`add_cut_sheet_parts` take `&quot;flat&quot;: true`: each body&#x27;s part is then its
+Flat Pattern instead of a face&#x27;s silhouette, a new kind of part (`flat` in
+the file&#x27;s part and in the queries): its developed blank from the body&#x27;s
+own Flat Pattern settings and side, its outline (each region&#x27;s exterior
+and holes, pieces of one line or circle joined again) as cut edges on
+`CUT_OUTER` and `CUT_INNER`, and its bends&#x27; centre lines on `BEND_UP` and
+`BEND_DOWN` as the Flat Pattern&#x27;s DXF has them (in the SVG, layers of open
+paths). A body in `bodies` may give its own `count`
+(`{&quot;body&quot;: &quot;F6.b0&quot;, &quot;count&quot;: 2}`). A flat part takes no `face` (refused in
+`add_cut_sheet_parts` and `edit_cut_sheet_part`). Adding a body whose
+pattern cannot be developed is refused with the reason; a flat part whose
+body is gone or whose pattern can no longer be developed stays on the
+sheet with a warning (`part 2 (Body1): ...`), as a missing part does. The
+`cut_sheet` query&#x27;s parts add `flat` and `bends` (their count), with
+`geometry` `bend_lines` (`[{&quot;line&quot;: [a, b], &quot;up&quot;}]` on the sheet);
+`export_cut_sheet` answers `bends` too.
+
+### Sheet process profiles &gt; Marks, profile layers and Flat Pack editing
+
+A cut sheet&#x27;s part takes `marks` (`add_cut_sheet_parts` with the parts,
+`edit_cut_sheet_part` in place of the part&#x27;s): `[{&quot;sketch&quot;:&quot;F9&quot;,&quot;kind&quot;:&quot;engrave&quot;}]`,
+`kind` `engrave` or `score`. Each sketch&#x27;s curves and text outlines
+(construction curves left out) are laid on the part along the face it is
+seen along (on a Flat Pattern part, in its fixed panel&#x27;s plane, mirrored
+for a back view) and placed with it; `export_cut_sheet` writes them on the
+part&#x27;s profile&#x27;s engrave and score layers (`ENGRAVE`, `SCORE` for laser
+sheet and metal; `PRINT`, `SCORE` for board) and as SVG layers. A Flat
+Pattern part&#x27;s bend lines take its profile&#x27;s bend layers (`BEND_UP` and
+`BEND_DOWN` for metal, `CREASE` and `CREASE_REVERSE` for board, `SCORE` for
+laser sheet), and a kerf bend&#x27;s slits are cut on `CUT_INNER` in place of its
+line. A part&#x27;s profile is its body&#x27;s sheet rules&#x27;, else its component&#x27;s
+material&#x27;s, else metal. The Materials window&#x27;s **Sheet Process** (By Class,
+naming the class&#x27;s, or Metal, Board, Laser Sheet) sets a material&#x27;s
+`sheet_process` (`edit_material`). `export_die_line` takes `marks` too, laid on the
+Flat Pattern&#x27;s fixed panel.
+</pre></details></body></html>

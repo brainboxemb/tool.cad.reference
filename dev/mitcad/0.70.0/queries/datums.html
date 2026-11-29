@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad datums</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="datums.json">Native JSON</a></nav><h1>datums</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries &gt; Analysis queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Queries &gt; Analysis queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `datums` | `origin` (also the origin datums) | per datum: `uid`, `name`, `type` and its geometry; `display_size` where set; a construction plane&#x27;s or axis&#x27;s `drawn` (where the application draws it: `rect` or `segment`, `source`, `size`; [Display size of construction planes and axes](#display-size-of-construction-planes-and-axes-mitcad1748)) |
+
+#### Commands &gt; Visibility and display &gt; Display size of construction planes and axes
+
+- The `datums` and `datum` queries list `&quot;display_size&quot;` for a datum that
+  has one (left out otherwise); the design file keeps it on the feature
+  (`&quot;display_size&quot;: 40`, left out when not set), a design comparison lists
+  it as a `display_size` change. Deleting the feature forgets it; a file
+  with a size on another feature reads without it, a size that is not a
+  positive number is refused. Code: `document/browser.rs`. Tests:
+  `core/model-tests/api/src/datum_display_size_tests.rs`.
+
+- **Where it is drawn (mitcad#1827, GitHub mitcad/Mitcad#321):** without a
+  `display_size` a construction plane or axis is drawn at the size and
+  shape of what it is made from, worked out with the feature
+  (`features/construction/drawn.rs`), so it follows the model. The
+  `datums` and `datum` queries (and a construction feature&#x27;s preview,
+  under `datum`) give it as `drawn`:
+
+### Queries &gt; Analysis queries
+
+- `Document::analysis(query, json)` (C++ `analysis`) answers
+  `properties`, `measure`, `interference`, `section`, `compare_step` and
+  `datums` as text (`mitcad-cli`) or pretty JSON.
+
+### Joints &gt; Feature definitions
+
+- `joint_origin` (`JointOrigin&lt;n&gt;`): construction geometry of its
+  component, a frame on `geometry` (as an origin&#x27;s) with `frame_override`,
+  then moved by `angle` about and `offset` along its z axis and turned
+  over by `flip`. Its datum is a plane with that frame (the `datums`
+  query; a sketch can be placed on it); joints use it as `&quot;F9&quot;`. It has a
+  light bulb like construction geometry. With `mount` it is a mount frame
+  of the part (mitcad#525, [Mount frames](#mount-frames)).
+
+### Annotations &gt; Datums and feature control frames
+
+`{&quot;query&quot;: &quot;geometric_characteristics&quot;}` lists the characteristics in
+that order, each with its rules, for an editor of frames:
+`{&quot;key&quot;: &quot;position&quot;, &quot;symbol&quot;: &quot;⌖&quot;, &quot;datums&quot;: &quot;optional&quot;, &quot;diameter&quot;:
+true, &quot;modifier&quot;: true}` (`datums`: `none`, `optional` or `required`;
+`diameter`: whether it may have a cylindrical zone; `modifier`: whether
+it takes Ⓜ or Ⓛ).
+
+## Coordinate System
+
+- **Its datum** is a plane with the frame (as a joint origin&#x27;s): the
+  `datum` and `datums` queries give `type` `plane`, `origin`, `x_axis`,
+  `y_axis` and `normal` (Z). So everything that takes a plane with its
+  frame takes it: a sketch on it (`sketch.create` with `&quot;plane&quot;: &quot;F5&quot;`:
+  the sketch&#x27;s x and y along the frame&#x27;s X and Y), a joint&#x27;s or joint
+  origin&#x27;s geometry (the frame itself), Align&#x27;s plane, and another
+  coordinate system&#x27;s `z_axis` (its Z).
+</pre></details></body></html>

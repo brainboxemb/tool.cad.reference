@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad cam_generate</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="cam_generate.json">Native JSON</a></nav><h1>cam_generate</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>CAM: setups, operations and machines</p><h2>Native command JSON Schema</h2><p><a href="../schemas/cam_generate.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Computes the toolpaths of a setup (every setup when left out) and records each operation&#x27;s fingerprint. Result: setups (each with its operations&#x27; state, cut_length, duration, moves and error, and the machine check&#x27;s findings). Its reference: model_reference {\&quot;command\&quot;: \&quot;cam_generate\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;cam_generate&quot;
+    },
+    {
+      &quot;cmd&quot;: &quot;cam_generate&quot;,
+      &quot;setup&quot;: 1
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;cam_generate&quot;
+    },
+    &quot;setup&quot;: {
+      &quot;description&quot;: &quot;The setup; every setup when left out: its id (a number) or its name&quot;,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;string&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;
+  ],
+  &quot;title&quot;: &quot;cam_generate&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Toolpaths are not saved; the cam_toolpaths and cam_post queries compute them again.&quot;,
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>CAM: setups, operations and machines
+
+| Command | Fields | Result |
+|---|---|---|
+| `cam_generate` | `setup` (every setup when left out) | `{&quot;setups&quot;: [{id, name, operations: [{id, name, state (up_to_date, failed, suppressed), cut_length (mm), duration (minutes), moves, error}], findings, error}]}`; undo `Generate Toolpaths` when a fingerprint changed |
+
+## CAM: setups, operations and machines
+
+- **Out of date:** `cam_generate` records in each operation that computes
+  the fingerprint of its inputs (`generated`: its definition and its
+  setup&#x27;s but the setup&#x27;s eye and the values as typed, its tool, the
+  work frame and stock, its values as evaluated now, the versions of the bodies and sketches it
+  reads and where their occurrences place them). The queries
+  give each operation&#x27;s `state`: `up_to_date`, `out_of_date` (the
+  fingerprint differs: the model or the operation changed),
+  `not_generated` or `suppressed`. Toolpaths are not saved.
+
+## CAM: turning on a lathe
+
+- **`cam_generate`, `cam_toolpaths`:** as for milling, `&quot;turning&quot;: true`;
+  a toolpath&#x27;s `toolpath.moves` lie in the section&#x27;s plane in work
+  coordinates (`[x, 0, z]`, x a radius, arcs as short lines, feeds per
+  revolution) for the view, `turn_path` the moves as computed (`[x, z]`,
+  arcs about `center` with `cw`, threading moves with their `lead`, and
+  the `cycle` a post may write). The lathe check (`findings`, when the
+  setup has its `placement`: its Z is the work zero&#x27;s machine Z) finds
+  the station not on the turret, a spindle speed or limit beyond the
+  spindle, a feed (per revolution times the speed) beyond `max_feed`, the
+  travel, the zones and the chuck.
+</pre></details></body></html>

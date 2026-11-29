@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.edit_pattern</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.edit_pattern.json">Native JSON</a></nav><h1>sketch.edit_pattern</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Sketch commands</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.edit_pattern.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Changes a pattern; the copies follow. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.edit_pattern\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch.edit_pattern&quot;,
+      &quot;count&quot;: 8,
+      &quot;pattern&quot;: &quot;k5&quot;,
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;angle&quot;: {
+      &quot;description&quot;: &quot;A circular pattern&#x27;s angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\&quot;40 mm\&quot;, \&quot;w / 2\&quot;, \&quot;90 deg\&quot;)&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;center&quot;: {
+      &quot;description&quot;: &quot;A circular pattern&#x27;s centre: an existing point \&quot;p&lt;n&gt;\&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (\&quot;w\&quot;, \&quot;w/2\&quot;, \&quot;h + 3\&quot;), kept as a dimension from the sketch&#x27;s origin so that the point follows the parameters (model_reference {\&quot;section\&quot;: \&quot;Point coordinates as expressions\&quot;})&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^p[0-9]+$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;number&quot;,
+              &quot;string&quot;
+            ]
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ]
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.edit_pattern&quot;
+    },
+    &quot;count&quot;: {
+      &quot;description&quot;: &quot;n, or [n1, n2]&quot;,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;array&quot;
+      ]
+    },
+    &quot;direction&quot;: {
+      &quot;description&quot;: &quot;A rectangular pattern&#x27;s first direction&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;direction2&quot;: {
+      &quot;description&quot;: &quot;A rectangular pattern&#x27;s second direction; null: a quarter turn from the first&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;entities&quot;: {
+      &quot;description&quot;: &quot;The originals&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;pattern&quot;: {
+      &quot;description&quot;: &quot;The pattern (k&lt;n&gt;)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;spacing&quot;: {
+      &quot;description&quot;: &quot;A rectangular pattern&#x27;s spacing&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: [
+          &quot;number&quot;,
+          &quot;string&quot;
+        ]
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;pattern&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.edit_pattern&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Sketch commands
+
+| Command | Fields | Notes |
+|---|---|---|
+| `sketch.edit_pattern` | `pattern` (`k5`), and any of `count` (n, or [n1, n2]), `angle`, `spacing`, `direction`, `direction2` (`null`: back to a quarter turn from the first; left out: kept), `center` (as `sketch.circular_pattern`&#x27;s), `entities` (the originals) | the copies follow |
+
+## Values
+
+- **A sketch pattern&#x27;s spacing (either direction) or circular angle may
+  use a driven dimension of its own sketch** (mitcad#2057), directly
+  (`sketch.edit_pattern` with `&quot;spacing&quot;: [&quot;d5&quot;, 10]`) or through
+  parameters (its own `d6` set to `d5`), as a driving dimension does: the
+  pattern is solved in the stages above, left out of the first ones (its
+  copies stay where they are) and put back once the driven dimensions it
+  uses are measured, so the copies are placed by the measured value and
+  follow it in the same recompute. A pattern that uses a reference moves
+  only its copies: the originals need not be fully constrained. A pattern
+  whose copies can move what a driven dimension it uses measures (a
+  driven dimension that measures a copy, a copy constrained or
+  dimensioned to the measured geometry) is a circular dependency, refused
+  the same way with the pattern named (`Sketch1: the pattern k8 (d3, d4)
+  uses d3 and can move what the driven dimension k7 (d3) measures, so d3
+  would depend on itself. A pattern&#x27;s spacing or angle can use …`), at the
+  command and in a recompute. Pattern counts are plain numbers, not
+  values. A 3D sketch&#x27;s planar patterns keep the rule above.
+
+### Feature definitions &gt; sketch
+
+- `patterns`: copy groups, `{&quot;id&quot;: &quot;k5&quot;, &quot;type&quot;: &quot;circular&quot;, &quot;center&quot;:
+  &quot;p3&quot;, &quot;count&quot;: 6, &quot;angle&quot;: &quot;d4&quot;, &quot;entities&quot;: [&quot;c2&quot;, &quot;p7&quot;], &quot;copies&quot;:
+  [{&quot;index&quot;: [1, 0], &quot;entities&quot;: {&quot;c2&quot;: &quot;c9&quot;, &quot;p7&quot;: &quot;p10&quot;}}, …]}` or
+  `{&quot;type&quot;: &quot;rectangular&quot;, &quot;direction&quot;: [1, 0], &quot;count&quot;: [3, 2], &quot;symmetric&quot;:
+  [true, false],
+  &quot;spacing&quot;: [&quot;d5&quot;, &quot;d6&quot;], …}`, with `&quot;direction2&quot;: [0.5, 0.866]` when its
+  second direction is not a quarter turn counter-clockwise from the first
+  (mitcad#1969; left out otherwise, and in older files). Each solve binds every copy to its
+  original with the pattern&#x27;s transform (solver constraints `Translated`,
+  `Rotated`, `TurnedDirection`, `EqualSize`; not stored as constraints),
+  so the copies follow the originals and add no degrees of freedom. Each
+  copy is bound through its neighbour instance one step toward the
+  originals (mitcad#677), so the solve&#x27;s cost grows about linearly with
+  the copies. Slots
+  `patterns[k5].angle`, `.spacing1`, `.spacing2`. A new count regenerates
+  the copies, keeping those that stay. A `symmetric` direction (an odd
+  count) has the originals at its middle instance: the copies&#x27; indices
+  count from the end against the direction, and the originals are the
+  instance `[count / 2, 0]`. Copies cannot be patterned again or moved on
+  their own.
+  - **Copies deleted, patterns freed** (mitcad#2007, GitHub
+    mitcad/Mitcad#432). `sketch.remove` of a copy (a curve or a point of
+    one instance, while its original stays) leaves that instance out:
+    its index goes into the record&#x27;s `skipped` (`&quot;skipped&quot;: [[2, 0]]`,
+    sorted; left out when none, and in older files; no new file version,
+    and an older MitCad refuses a design with one, as an unknown field),
+    the pattern makes it
+    no more, and the copies of that instance not deleted stay where they
+    are as plain sketch geometry. The pattern stays editable:
+    `sketch.edit_pattern` keeps each skip while its index is still an
+    instance (a smaller count drops the skips past it; a larger one again
+    makes that instance anew). Deleting the last copy, every instance
+    left out while an original stays (one `sketch.remove` or several),
+    removes the pattern as Free Pattern does, in the same command and undo
+    step (mitcad#2058, GitHub mitcad/Mitcad#471): the originals stay as
+    plain sketch geometry, the edit releases the pattern&#x27;s spacing or
+    angle parameters that nothing else uses, and the `notes` say `the
+    pattern was removed with its last copy` (the agents&#x27; text: `pattern k5
+    was removed with its last copy`). Every sketch edit does this
+    (`SketchEdit::sync_patterns`), so a design saved with such a record
+    (0.66.0) loses it, with the same note, on the next edit of that
+    sketch; opening it changes nothing. Deleting an original still takes
+    all its copies. `sketch.trim`, `sketch.extend`, `sketch.fillet` and
+    `sketch.chamfer` on a pattern&#x27;s curve (an original or a copy) first
+    free that pattern, as `sketch.remove` of the pattern (`k5`) does, in
+    the same undo step (`SketchEdit::free_patterns_of`): the record goes,
+    and since the solve bound the copies to their originals without stored
+    constraints, every curve keeps its id, shape, shared points and the
+    user&#x27;s constraints; nothing makes the copies again afterwards. The
+    command&#x27;s `notes` say `the pattern&#x27;s copies are now plain sketch
+    geometry` (one for each pattern freed; the agents&#x27; text names it,
+    `pattern k5&#x27;s copies are now plain sketch geometry`). Before, a deleted
+    or trimmed copy was made again after the edit (a trim left a stray
+    piece beside it). Tests:
+    `core/model-tests/sketch/src/sketch_pattern_free_2007_tests.rs`,
+    `core/model-tests/sketch/src/sketch_pattern_last_copy_2058_tests.rs`,
+    `core/model-tests/files/src/sketch_pattern_last_copy_reported_2058_tests.rs`
+    (a reported design, from `MITCAD_MITCAD_REPORTED`),
+    `tools/ui-sketch-pattern-free-test.sh`,
+    `app.ui-windows-sketch-pattern-free` and
+    `app.ui-macos-sketch-pattern-free`.
+
+## Equal spacing in sketches
+
+- Refused, with nothing changed: anchors that are all instances
+  (originals or copies) of one sketch pattern (its spacing governs them:
+  `sketch.edit_pattern`), and, like other constraints and driving
+  dimensions, a spacing the other constraints already imply (redundant) or
+  contradict (conflicting).
+
+## Point coordinates as expressions in 3D sketches
+
+**Planar position fields.** A field that is only read once cannot follow
+parameters, and a text in it is refused in words: `sketch.move`&#x27;s `by`
+(`&quot;by&quot; of a move is read once, so it cannot follow parameters: give
+numbers`), `from`, `to` and `rotate`&#x27;s `center` (`… give numbers or an
+existing point`), and `sketch.scale`&#x27;s `center`. A circular pattern&#x27;s
+`center` (`sketch.circular_pattern`, `sketch.edit_pattern`) is a point of
+the sketch: written with an expression, the new centre point is held by
+signed `horizontal_distance` and `vertical_distance` dimensions from the
+origin in both coordinates (a number coordinate as a length of its own,
+`&quot;0 mm&quot;`) instead of being fixed, so that the pattern follows the
+parameters:
+
+```json
+{&quot;cmd&quot;: &quot;sketch.circular_pattern&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;entities&quot;: [&quot;c1&quot;], &quot;center&quot;: [&quot;w/2&quot;, 0], &quot;count&quot;: 6}
+```
+</pre></details></body></html>

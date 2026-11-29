@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad plane_geometry</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="plane_geometry.json">Native JSON</a></nav><h1>plane_geometry</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Scripts</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Scripts
+
+`run_script` (`mitcad-cli run`) takes an array of steps: commands,
+comments (`{&quot;comment&quot;: &quot;…&quot;}`) and expectations (`{&quot;expect&quot;: {…}}`), which
+check the document after the steps before them. Examples:
+`tools/cli/tests/*.json`.
+
+| Expectation | Checks |
+|---|---|
+| `&quot;bodies&quot;: n` | bodies at the marker |
+| `&quot;body&quot;: &quot;Body1&quot;` (name or uid) | `&quot;volume&quot;`, `&quot;area&quot;` (relative `&quot;tolerance&quot;`, default 1e-6), `&quot;faces&quot;`, `&quot;edges&quot;` (counts), `&quot;has_face&quot;`, `&quot;no_face&quot;` (mitcad#1588), `&quot;has_edge&quot;`, `&quot;no_edge&quot;` (names), `&quot;min&quot;`, `&quot;max&quot;` (bounding box corners, the same tolerance), `&quot;bbox&quot;: {&quot;min&quot;, &quot;max&quot;}`, `&quot;center&quot;` (of mass; `&quot;tolerance&quot;` in mm), `&quot;min_face_area&quot;` (every face has at least this area, mm²: no slivers) |
+| `&quot;total_volume&quot;` | all bodies |
+| `&quot;occurrence&quot;` (a path, or an occurrence placed once) with `&quot;body&quot;` | the body as placed: `volume`, `area`, `center`, `bbox`, `min`, `max` |
+| `&quot;instances&quot;`, `&quot;world_volume&quot;` | the visible placed bodies: count, sum of volumes |
+| `&quot;feature&quot;: &quot;Fillet1&quot;` (name or uid; a name several features share is refused, [Feature names are not unique](#feature-names-are-not-unique-mitcad1107)) | `&quot;status&quot;`, `&quot;error_contains&quot;` |
+| `&quot;parameter&quot;: &quot;d3&quot;` | `&quot;value&quot;` |
+| `&quot;sketch&quot;: &quot;Sketch1&quot;` (name or uid; of a shared name the only sketch) | `&quot;regions&quot;` (its region keys in any order), `&quot;dof&quot;` |
+| `&quot;query&quot;: {…}` | `&quot;result&quot;`: the query&#x27;s answer contains it (objects: the keys given; arrays: element by element; numbers within the relative `&quot;tolerance&quot;`, default 1e-6), e.g. `{&quot;expect&quot;: {&quot;query&quot;: {&quot;query&quot;: &quot;datum&quot;, &quot;uid&quot;: &quot;F3&quot;}, &quot;result&quot;: {&quot;origin&quot;: [0, 0, 30]}}}`; `&quot;none&quot;` / `&quot;some&quot;` (mitcad#1702): no element / at least one element of the answer (an array) contains the value given, e.g. `&quot;none&quot;: {&quot;occurrence&quot;: &quot;O2&quot;}` |
+
+A spline in a query&#x27;s answer (`degree`, `control`, `weights`, `knots`, as
+the `sketch` and `plane_geometry` queries give a curve) is compared by
+where it runs with `&quot;runs&quot;` in its expected geometry (mitcad#1669):
+`{&quot;geometry&quot;: {&quot;runs&quot;: {&quot;ends&quot;: [[52, 6], [68, 6]], &quot;through&quot;: [[60, 10]],
+&quot;length&quot;: 18.5459}}}`: its two ends in either order, points it passes
+through (the nearest point of the curve) and its length, each within the
+`&quot;runs&quot;` object&#x27;s own `&quot;tolerance&quot;` in millimetres (default 1e-6), not the
+expectation&#x27;s relative one. A spline the kernel approximates (where two
+surfaces cross) has other control points, knots and parameters on another
+platform along the same path, so an expectation names where it runs
+instead of pinning those (`cli.plane_geometry_bodies`). Lines, circles,
+arcs and vertices are compared by their values as before.
+
+The first failing step stops the script: `steps[4]: expected Body1 to have
+volume 48000, got 47961.37`.
+
+
+## The key of a sketch&#x27;s body geometry
+
+`{&quot;query&quot;: &quot;plane_geometry_key&quot;, &quot;sketch&quot;: &quot;F3&quot;}` answers
+`{&quot;key&quot;: &quot;&lt;32 hex digits&gt;&quot;}`, a fingerprint of what the sketch&#x27;s
+[`plane_geometry`](#body-geometry-in-a-sketchs-plane) query reads: the
+sketch&#x27;s frame and, for each body it looks at, the body, the version of
+its shape (the result that made it), the occurrence path it is seen at
+and the transform into the sketch&#x27;s coordinates. The same key means the
+same `plane_geometry` answer, in the plane and with `out_of_plane`
+alike, so a client keeps what it read while the key stays. An edit of
+the sketch itself (an entity, a constraint or a dimension added) changes
+the document&#x27;s revision but not the key, as the bodies before the sketch
+stay; a body before it built again differently, shown or hidden (by its
+light bulb or by Isolate, mitcad#1702), or an occurrence moved changes it. The key is cheap (no kernel call), unlike
+the out-of-plane answer of a large assembly: hundreds of thousands of
+items, seconds to list. Refused as `plane_geometry` is: an unknown
+feature, one that is not a sketch, a sketch with no plane yet. Tests:
+`core/model-tests/analysis/src/plane_geometry_tests.rs`
+(`plane_geometry_key_*`).
+</pre></details></body></html>

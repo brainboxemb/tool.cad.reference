@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad set_print_bed_face</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="set_print_bed_face.json">Native JSON</a></nav><h1>set_print_bed_face</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Print bed faces</p><h2>Native command JSON Schema</h2><p><a href="../schemas/set_print_bed_face.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Sets the planar face of a body that lies on the print bed, or takes it away. Its reference: model_reference {\&quot;command\&quot;: \&quot;set_print_bed_face\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;set_print_bed_face&quot;,
+      &quot;face&quot;: &quot;F1:top&quot;,
+      &quot;uid&quot;: &quot;F2.b0&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;set_print_bed_face&quot;
+    },
+    &quot;face&quot;: {
+      &quot;description&quot;: &quot;A planar face of the body at the marker by its topological name; null or left out takes it away&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;uid&quot;: {
+      &quot;description&quot;: &quot;The body (its uid, F2.b0)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;uid&quot;
+  ],
+  &quot;title&quot;: &quot;set_print_bed_face&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Print bed faces
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_print_bed_face` | `uid` (body), `face` (a topological name of a planar face of the body at the marker; null or left out takes it away) | undo step `Set Print Bed Face of Body1` / `Clear Print Bed Face of Body1` unless nothing changes; it recomputes nothing but print-shaped holes ([hole](#hole) `print_shape`, mitcad#1515), whose roofs point away from it. A body that is not there or is no solid or mesh body (a surface body is not printed), a name that is no face name or names no face of the body, and a face that is not planar are refused |
+
+### Feature definitions &gt; hole
+
+- `print_shape` (optional, mitcad#1515): how a hole printed lying is
+  shaped, for FDM printing: `round` (the default), `teardrop` or
+  `flat_roof`. A round hole whose axis lies parallel to the print bed
+  prints with an unsupported roof that sags, out-of-round and undersized.
+  Over the hole&#x27;s cylindrical part (and a counterbore&#x27;s or counterdrill&#x27;s
+  wider one) its upper arc then gives way to two sides at 45° to the
+  bed&#x27;s normal, tangent to the circle: a `teardrop` meets them at a point
+  the radius × √2 above the axis; a `flat_roof` cuts them short with a
+  flat roof that bridges, `roof_sag` above the circle so that the bridge
+  sags onto it (a roof above the point leaves the point). The lower arc
+  keeps the diameter.
+  - The bed is the participant bodies&#x27; [print bed
+    faces](#print-bed-faces) (`set_print_bed_face`): the first participant
+    that has one, as it is found before the hole, its outward normal
+    down; the design&#x27;s −Z is down when none has one (as the 3D print
+    export and Print Analysis take it). Each hole whose axis lies
+    parallel to the bed gets its roof pointing away from it; a hole whose
+    axis does not stays round (all of them round: an information on the
+    feature). A bed face the participants have that is not found before
+    the hole leaves the holes round, with a warning. Setting or clearing
+    a print bed face evaluates print-shaped holes again.
+  - `roof_sag` (`flat_roof` only, greater than zero, 0.4 mm when left
+    out): usually the [printed fit parameter](#printed-fit-parameters)
+    `hole_roof_sag` (0.4 mm, created when a field names it).
+  - Only the solid is shaped: the hole keeps its `diameter`, its callout
+    and the drawing&#x27;s size (`hole_callouts`). Not with a `press_fit`, a
+    `taper`, or a modelled or tapering thread (a cosmetic thread is fine:
+    its bore takes the roof).
+  - Faces besides the round hole&#x27;s: `hole&lt;i&gt;.roof0` and `hole&lt;i&gt;.roof1`
+    (the sides, counterclockwise about the hole&#x27;s direction after the
+    wall), `hole&lt;i&gt;.roof` (the flat roof), `hole&lt;i&gt;.roof_end` (the roof&#x27;s
+    end where the cylindrical part ends; on a flat bottom the bottom, also
+    `hole&lt;i&gt;.tip`), and a counterbore&#x27;s `hole&lt;i&gt;.cbore_roof0`,
+    `cbore_roof1`, `cbore_roof` and `cbore_roof_end`.
+  - Tests: `print_shape_hole_tests` (core/model-tests/features-profile),
+    `test_print_shapes` (geometry/tests/test_hole.cpp).
+
+## Print bed faces
+
+```json
+{&quot;cmd&quot;: &quot;set_print_bed_face&quot;, &quot;uid&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]})&quot;}
+{&quot;cmd&quot;: &quot;export&quot;, &quot;path&quot;: &quot;print.3mf&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;on_bed&quot;: true, &quot;dialect&quot;: &quot;bambu_studio&quot;}
+```
+
+Print Analysis starts from the bed face as the export does: the
+application&#x27;s panel fills its Bed face with it when exactly one of the
+analysed bodies has a usable one ([Print analysis](#print-analysis)); the
+analysis keeps its own `bed_face`.
+</pre></details></body></html>

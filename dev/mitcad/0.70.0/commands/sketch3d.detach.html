@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch3d.detach</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch3d.detach.json">Native JSON</a></nav><h1>sketch3d.detach</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>3D sketches: `spatial_sketch` and `sketch3d`</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch3d.detach.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Removes points&#x27; attachments and their relations with reference curves. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch3d.detach\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch3d.detach&quot;,
+      &quot;points&quot;: [
+        &quot;p1&quot;
+      ],
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch3d.detach&quot;
+    },
+    &quot;points&quot;: {
+      &quot;description&quot;: &quot;The points (p&lt;n&gt;)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The 3D sketch (its uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;points&quot;
+  ],
+  &quot;title&quot;: &quot;sketch3d.detach&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>3D sketches: `spatial_sketch` and `sketch3d`
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.detach` | `points` | removes each point&#x27;s attachment, or its Point on Curve and Midpoint relations with reference curves (a reference curve nothing uses any more goes with them); the point stays where it is, free as far as the other relations allow (`removed`) |
+
+## 3D sketches: `spatial_sketch` and `sketch3d`
+
+**Editing** in the application (mitcad#1526, app/COMMANDS.md &quot;3D sketch
+editing&quot;) sends these commands as an API client would: a relation or a
+dimension added from the selection (`sketch3d.add_constraint`,
+`sketch3d.add_dimension` without `value`: at what it measures; several
+alignments merged into one step), `sketch3d.set_dimension` and
+`sketch3d.set_driven` from the list, `sketch3d.remove` of a relation, a
+dimension or the selection (`dependents` once the user takes them),
+`sketch3d.fix`, `sketch3d.detach`, `sketch3d.attach` and
+`sketch3d.replace_reference` with a source picked in the view, and
+`sketch3d.drag` with `preview` while a point, a curve (its points by one
+offset) or a tangent handle is dragged, without it on release. Tests:
+`core/model-tests/api/src/sketch3d_tests.rs`
+(`tangent_handles_curves_and_dimensions_are_edited`),
+`core/model/src/spatial_sketch_tests.rs` (`a_dragged_tangent_handle_stays`)
+and CLI `sketch3d_edit` (W2, W3 and W17 through the commands).
+
+### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Linked references of 3D sketches
+
+`sketch3d.add_point`&#x27;s `source`, `sketch3d.add_line`&#x27;s and
+`sketch3d.add_arc`&#x27;s `start_source` and `end_source`, and an `attach`
+relation of `sketch3d.add_constraint` take every source: a curve source
+puts the point on the curve. `sketch3d.detach` removes a point&#x27;s
+attachment or its relations with reference curves, and a record nothing
+uses any more goes with its last user (also when its last relation is
+removed or its last point deleted). The `sketch3d` query lists the records
+in `references`: [{`id` (`k3` or `c7`), `kind` (`point`, `curve`, or
+`face` for an On Face relation, mitcad#1549),
+`source`, `body`, `occurrence` (the link&#x27;s source path), `mode` (`include`
+or `project`), `users` (the attached point, or the relations with the
+reference curve), `status` (`ok`, `failed` with its `message`, or `unknown`
+when the last evaluation stopped before it)}].
+
+### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Points on faces of 3D sketches
+
+`sketch3d.add_point`&#x27;s `source`, `sketch3d.add_line`&#x27;s and
+`sketch3d.add_arc`&#x27;s `start_source` and `end_source`, and an `on_face`
+relation of `sketch3d.add_constraint` (`{&quot;type&quot;: &quot;on_face&quot;, &quot;point&quot;:
+&quot;p3&quot;, &quot;source&quot;: {...}}`) put a point on a face. `sketch3d.detach` removes
+a point&#x27;s On Face relations with its other links. The `sketch3d` query
+lists each On Face relation in `constraints` and in `references` with
+`kind` `face`, its `body`, `occurrence`, `users` (the point) and `status`.
+</pre></details></body></html>

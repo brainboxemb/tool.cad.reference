@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad derived_part</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="derived_part.json">Native JSON</a></nav><h1>derived_part</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>BUILD: profile assemblies &gt; derived_part</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;derived_part&quot;, &quot;source&quot;: &quot;S1&quot;, &quot;config&quot;: &quot;M6&quot;,
+ &quot;parameters&quot;: {&quot;L&quot;: &quot;d12&quot;},
+ &quot;ends&quot;: {&quot;a&quot;: {&quot;angle&quot;: &quot;45 deg&quot;, &quot;tilt&quot;: &quot;x&quot;}, &quot;b&quot;: {&quot;angle&quot;: 0}},
+ &quot;operation&quot;: &quot;new_body&quot;}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### derived_part
+
+```json
+{&quot;type&quot;: &quot;derived_part&quot;, &quot;source&quot;: &quot;S1&quot;, &quot;config&quot;: &quot;M6&quot;,
+ &quot;parameters&quot;: {&quot;L&quot;: &quot;d12&quot;},
+ &quot;ends&quot;: {&quot;a&quot;: {&quot;angle&quot;: &quot;45 deg&quot;, &quot;tilt&quot;: &quot;x&quot;}, &quot;b&quot;: {&quot;angle&quot;: 0}},
+ &quot;operation&quot;: &quot;new_body&quot;}
+```
+
+The first body of a placed part&#x27;s component (named `Part&lt;n&gt;`). To make
+it, the model:
+
+1. evaluates the source&#x27;s design with the configuration row `config`
+   (the source&#x27;s default when left out) and `parameters` set ({the
+   source&#x27;s user parameter: a [value](#values)}; a cut-to-length part
+   always lists its length parameter);
+2. copies its visible bodies in;
+3. cuts its ends.
+
+- **Ends** (cut-to-length parts only):
+  - `angle` is the cut&#x27;s angle from square, from 0 up to (not including)
+    90°.
+  - `tilt` is the section axis the cut turns about: `x` or `y` of the
+    source&#x27;s section, the cut leaning towards +y or +x; `-x` and `-y`
+    lean the other way.
+  - The length is the part&#x27;s outer length, its long point (mitcad#443).
+    End A is cut at z = 0 and end B at z = L, each by the plane through
+    the section&#x27;s outermost edge on the long side (the side the cut leans
+    away from, measured from the section&#x27;s bounds, so an asymmetric
+    section works too). The body never reaches past 0 and L; the short
+    point is the section&#x27;s width across the tilt × tan(angle) shorter (a
+    20 mm profile of 500 mm cut at 45°: 500 on the long side, 480 on the
+    short one). The cuts only take material away; the frames stay those
+    of the length itself.
+  - The cut is made inside the feature, not as a cut feature of its own,
+    so the cut list reads it from the definition.
+- **Names.**
+  - The bodies are `&lt;feature&gt;.b&lt;i&gt;`, in the source&#x27;s order.
+  - A face of the source is `&lt;feature&gt;:part(&lt;the source&#x27;s face name&gt;)`.
+  - The end faces are always `&lt;feature&gt;:end_a` and `&lt;feature&gt;:end_b`,
+    cut or not, so a sketch or hole on an end stays on it when its mitre
+    changes.
+  - The source&#x27;s names do not change with its parameters (a profile&#x27;s
+    side faces are named after its section&#x27;s curves). So sketches, holes
+    and cuts on the part keep their place when the length or a mitre
+    changes.
+  - The face in `part(...)` is named in the source&#x27;s own ids: they are no
+    features of the design (references to `F7:part(F2:side(c1))` depend
+    on F7 only, and copies leave the inner name as it is).
+  - A square end&#x27;s faces are the source&#x27;s planar faces at z = 0 facing −z
+    (z = L facing +z); the faces of the kernel&#x27;s other names are kept.
+- **Frames.**
+  - Every `mount:&lt;name&gt;` joint origin of the source becomes a frame of
+    the feature, `&lt;feature&gt;:mount(&lt;name&gt;)`, moved with the part&#x27;s
+    parameters (`end_b` follows the length).
+  - A joint origin&#x27;s `geometry` may name one: `{&quot;mount&quot;:
+    &quot;F7:mount(slot_x+_1)&quot;}` ([Kinds and frames](#kinds-and-frames)). Its
+    origin and axes are then the frame&#x27;s, not a face&#x27;s middle.
+- **Editing.**
+  - The component can be activated and given features like any other
+    component: a sketch on `F7:part(...)` and a hole, a cut.
+  - Paste New copies the derived part with its own `parameters`. Move to
+    Component, of its bodies and of its occurrence (another parent), keeps
+    it.
+  - Convert to Features (`convert_derived_part`, mitcad#1815) replaces it
+    with its source&#x27;s own features, every reference to it rewritten
+    ([Convert to Features](#convert-to-features-mitcad1815)).
+  - Results are cached by the source&#x27;s digest, the row, the parameters&#x27;
+    values and the ends; they are not kept in the result store (the
+    source is evaluated again when the design opens).
+  - `parameters` take lengths (a number is millimetres). A length outside
+    the `build` block&#x27;s limits is a warning of the feature (the commands
+    refuse it).
+- **Look and material** (mitcad#478, #1817). A part whose library&#x27;s
+  `build` block names a `material` takes, on its bodies, the appearance
+  its source&#x27;s bodies all show (the end grain on its ends) and its
+  library&#x27;s material: the one the source&#x27;s bodies all name, else the
+  block&#x27;s species or product with its density for the part&#x27;s row (planed
+  spruce 28 x 45 x 1800 mm is `Spruce`, 0.45 g/cm³, 1.02 kg). See
+  [Materials](#materials), &quot;A part placed from a library&quot;. A part of a
+  design saved without it gets it when the design opens.
+</pre></details></body></html>

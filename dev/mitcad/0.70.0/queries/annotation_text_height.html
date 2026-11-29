@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad annotation_text_height</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="annotation_text_height.json">Native JSON</a></nav><h1>annotation_text_height</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Annotations&#x27; look: text height, Auto colour and placement</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## Annotations&#x27; look: text height, Auto colour and placement
+
+mitcad#894 (`core/model/src/document/annotations.rs`,
+`core/model-api/src/annotations.rs`, `api/analysis.rs`): the
+[annotations](#annotations) of the model drawn as a technical drawing&#x27;s
+dimensions (ISO 129-1, ISO 3098, ISO 1101).
+
+**Text height.** The annotations&#x27; texts are one height in model units
+(mm), in their planes, so that they grow and shrink with the model like
+their lines: the design&#x27;s setting, or, left unset, the automatic one —
+of the ISO 3098 series 2.5, 3.5, 5, 7 and 10 mm the largest at most a
+fiftieth of the size of what is annotated (the diagonal of the box of the
+bodies the shown annotations&#x27; picks are on), at least 2.5 mm; 3.5 mm when
+no body is known (datums only). Each annotation&#x27;s `drawing` has it as
+`text_height`. The application keeps a text at least about 9 pixels high
+on screen when zoomed out.
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_annotation_text_height` | `text_height`: mm, 0.1 to 1000, or `null` for the automatic one | undo step `Annotation Text Height` (nothing to recompute), none when nothing changes; out of range refused (`an annotation text height is 0.1 to 1000 mm, got 0`) |
+
+`{&quot;query&quot;: &quot;annotation_text_height&quot;}` gives `{&quot;text_height&quot;` (the one
+set, `null` for the automatic one)`, &quot;in_use&quot;` (mm), `&quot;automatic&quot;` (the
+one the size gives), `&quot;series&quot;: [2.5, 3.5, 5.0, 7.0, 10.0]}`. The design
+file keeps a height set as `annotation_text_height`.
+
+**Auto colour.** A new annotation&#x27;s `color` is `auto` when none is given
+(`add_annotation`, `add_measurement`): no colour of its own, the neutral
+annotation colour the application draws it in, which follows the view&#x27;s
+background tone (near-black on a light background, light grey on a dark
+one). `color` takes `auto` in any case as it takes `#rrggbb`. The six
+colours new annotations took in turn before (`#d9480f`, `#1971c2`,
+`#2f9e44`, `#c2255c`, `#7048e8`, `#e67700`) were the program&#x27;s, not the
+user&#x27;s: an annotation stored in a design file with one of them is read as
+`auto` (and saved so). A colour given in a command, or any other stored
+one, stays the annotation&#x27;s own.
+
+**Placement of a length.** Left out (`line_offset` not set: added
+without a view, or set back to the default with `null`, the editor&#x27;s
+Automatic), a length&#x27;s dimension line lies outside its bodies&#x27; extent in
+its plane: of the corners of the boxes of the bodies its picks are on,
+projected across the ends in the plane, on the side they reach less far
+past the ends (`y`&#x27;s when as far; when added in a view, the side towards
+the view&#x27;s eye, mitcad#902), 6 text heights past the farthest corner
+there (1.5 before mitcad#902); a parallel line laid out before it (by the
+order of the annotations, a shown length in a parallel plane, along the
+same direction, overlapping it along the length) that it would come
+within 2.5 text heights of moves it 2.5 text heights past that line, on
+its side. A line set (by a view
+when added, or dragged) keeps its place. The places are worked out from
+what `measure_picks` keeps for the picks (`MeasuredPicks::extent`,
+`MeasuredPicks::faces`: the bodies&#x27; boxes placed by their occurrences, the
+planar faces at the picks), measured again only when the picks&#x27; bodies
+change (mitcad#716).
+
+Tests: `api::annotations::tests` (a length outside a box&#x27;s extent and a
+second one stacked outside it, one elsewhere along it not, one set by hand
+kept; an offset of planes leaving the box at its outline; a view&#x27;s plane
+of the part), `document::annotations::tests` (old default colours read
+as Auto, the ISO 3098 series by size, heights refused),
+`core/model-tests/analysis/src/annotation_tests.rs`
+(`lengths_are_placed_outside_the_body_and_stack_outside_each_other`,
+`old_default_colours_are_read_as_auto`,
+`the_text_height_is_automatic_or_set_for_the_design`).
+
+</pre></details></body></html>

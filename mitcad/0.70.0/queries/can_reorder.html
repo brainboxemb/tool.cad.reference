@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad can_reorder</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="can_reorder.json">Native JSON</a></nav><h1>can_reorder</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `can_reorder` | `uid`, `index` | `ok`, and `error` (the reason `reorder_feature` would give) when not |
+
+## Values
+
+- A reference&#x27;s value is known only after its sketch: only features after
+  the sketch in the timeline may use it, directly or through other
+  parameters&#x27; expressions, and the sketch&#x27;s own driving dimensions and
+  pattern spacings and angles (next items). A use by a feature before the
+  sketch, by a parameter such a feature uses, or by another value of the
+  sketch itself (an offset&#x27;s distance, a text, its placement; a 3D
+  sketch&#x27;s patterns too) rejects the command with an error naming the
+  reference, its dimension, the sketch and, for a value of the sketch, that
+  value in words (`d3 is what the driven dimension k7 of Sketch1 measures:
+  Sketch1&#x27;s offset distance cannot use it (through parameter d8); only its
+  dimensions, pattern spacings and angles, and the features after Sketch1
+  can`, mitcad#2057); so does a `reorder_feature` that would make one
+  (`can_reorder` tells). A parameter no feature uses may use it.
+
+### Commands &gt; Timeline and parameters
+
+- `reorder_feature` refuses a position where a feature would come before
+  something it refers to (the `can_reorder` query asks first).
+</pre></details></body></html>

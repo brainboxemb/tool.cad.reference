@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad materials</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="materials.json">Native JSON</a></nav><h1>materials</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Materials</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Materials
+
+| Query | Fields | Result |
+|---|---|---|
+| `materials` | | the built-in materials the design does not replace, in their order, then the design&#x27;s: the fields above, `built_in`, `replaces_built_in` (a design&#x27;s material with a built-in&#x27;s id), `class` (its own or worked out, as in `library_items`), `class_fixed` (true when print settings make it an FDM plastic, mitcad#1102), `display_color` (its appearance&#x27;s), `bodies` (uids of bodies that name it) and `components` (whose default it is) |
+
+### Import and export &gt; USDZ
+
+- The result adds `materials` (their names, in order: appearance ids,
+  `color rrggbb`, `default look`), `skipped` (`body`, `name`, `reason`)
+  and `warnings`.
+
+#### Import and export &gt; .f3d import with the timeline &gt; Appearances and materials of the file
+
+The report&#x27;s `appearances`: `bodies`, `bodies_set` (the stored design&#x27;s
+solids, and those whose replayed body got the file&#x27;s appearance),
+`faces`, `faces_set`, `materials`, `materials_set`, `overrides`,
+`overrides_set`, `not_in_design` (body records of bodies the stored
+design does not hold: a snapshot blob&#x27;s copies of bodies the history
+holds, bodies taken by later operations), `hidden` and `hidden_set` (the
+file&#x27;s bodies whose light bulb is off, and those hidden, mitcad#1175;
+left out when none),
+`appearances` (each made: `id`, `name`, `asset`, `schema`, `preset`,
+`base_color`, `notes` on what MitCad&#x27;s parameters do not hold —
+translucency, emission, bump maps — and `texture`: the image the colour
+comes from with its `size` and `offset` in mm and `rotation`, which the
+file does not hold, and `maps`: the images of its other maps by
+MitCad&#x27;s map name, `roughness`, `normal`, `bump`, `cutout`, mitcad#313,
+which it does not hold either, so no texture set is made from them), `physical_materials` (`asset`, `preset`, `name`,
+`category`, `classification`, `density` kg/m³, `mitcad`, `bodies`) and
+`gaps` (what did not come in, and why). The readable report gives a line
+`appearances: bodies x/y, faces x/y, …`. Left out when the file has none.
+
+### Import and export &gt; .rvt import
+
+The command&#x27;s result: `file`, `design` (the family&#x27;s name, else the
+file&#x27;s), `bodies` and `report`: `format` (`rvt` or `rfa`), `kind`
+(`project`, `family`), `release` and `build` (from `BasicFileInfo`),
+`family` and `family_categories` (a family&#x27;s `PartAtom`),
+`external_files` (linked models and other files by name: `name`, `kind`,
+`element`), `preview` (`bytes`, `size`), `schema` (`classes`,
+`id_width`, `unknown_encodings`), `elements` (`declared`,
+`with_records`, `walked`, `read_in_part`, `not_read`), `levels` (`id`,
+`name`, `elevation` mm), `materials` (count), `import` (projects:
+`levels` with `id`, `name`, `elevation`, `component`, `feature`, `link`,
+`features`, `bodies`, `meshes`, `boxes`; `features` and `built` (elements
+built as features, by kind), `fallbacks` (elements of those kinds that
+came in as meshes or boxes), `reference`, `reference_agree` (the
+reference&#x27;s solids agreed with, by IFC class) and `reference_unmatched`
+(its walls, slabs, roofs, columns, beams and members no feature agrees
+with, and why), `bodies`, `meshes`, `oriented_boxes`, `boxes`,
+`level_planes`, `grid_axes`, `grid_arcs`, `appearances`, `links` (`id`,
+`file`, `found`, `component`, `elements`, `note`), `categories`,
+`left_out`, `by_elevation`, `not_built`, `memory_low`, `warnings`, and
+`geometry_meshes` and `geometry_triangles` (meshes of the geometry the
+file keeps), `reference_bodies`, `hidden_boxes`, `curtain_walls`,
+`railings`, `group_copies`, `openings_cut`, `openings_missing`,
+`openings_missing_lines`, and `elements`: a line
+per element (`id`, `link`, `global_id`, `kind`, `category`, `name`,
+`level`, `outcome` (`features`, `mesh`, `reference body`, `box`,
+`parts`, `not built`), `features`, `bodies`, `volume`, `checked_against`,
+`reference_volume`, `volume_difference`, `box_difference`, `hidden`,
+`notes`)), `warnings` and
+`seconds`.
+
+### Import and export &gt; glTF import
+
+The query `{&quot;query&quot;: &quot;gltf_file&quot;, &quot;path&quot;: &quot;robot.glb&quot;}` answers the file
+as the import reads it, without changing anything: `generator`, `nodes`
+(each node the scene places, in the order of a walk from the roots:
+`name`, `path` (names joined by `/`), `mesh`, `children` (count),
+`triangles`, `texture_coordinates` (its mesh has some for its image,
+mitcad#1862) and `uv_bounds` (their box as MitCad keeps them, `[[u, v]
+low, [u, v] high]`, else null), `materials` (per primitive: `name`, `base_color` sRGB,
+`alpha`, `metallic`, `roughness`, `texture`,
+`metallic_roughness_texture`), `transform` (rows of 4 in
+the parent, millimetres, a root&#x27;s turned to Z up) and `world` (in the
+design)), `meshes`, `triangles`, `materials`, `images` (read),
+`notes` (the words) and `note_details` (each note with its detail for
+agents).
+
+## Print profiles
+
+| Command | Fields | Result |
+|---|---|---|
+| `import_print_profile` | `path`, `dialect`, `into` (`design` the default, `user`, `project`), `project`, `choose` (into the design: the root chooses the printer and process read; true by default) | into the design (one undo step `Import Print Settings plate.3mf`): `printers`, `processes` (`id`, `name`), `materials` (`id`, `name`: a name the design already holds is numbered, `PLA (2)`, `PLA (3)`, ...; `colour`: its appearance&#x27;s `#RRGGBB`; `source`: the file it came from, mitcad#1728), `chosen`; into a library: `items` (`kind`, `id`, `name`, `version`, `path`); both `dialect` and `report`: `mapped`, `mapped_keys`, `kept`, `kept_keys`, `left_out`, `problems`, `log` |
+
+| Command | Fields | Result |
+|---|---|---|
+| `import_slicer_presets` | `dialect` (`bambu_studio`, `orcaslicer`, `qidi_studio`), `folder` (the slicer&#x27;s data folder, `slicer_presets`&#x27; `folder`), `presets` (`[{path, same_name}]`, `same_name` `copy` or `override`), `into` (`design` the default, `user`, `project`), `project` | as `import_print_profile`&#x27;s (into the design `printers`, `processes`, `materials`, each `id` and `name`; into a library `items`), the overridden items among them, with `overridden` (`kind`, `id`, `name`; in a library `version`, `path`), `copied` (`kind`, `name`, `from`: the preset&#x27;s name), `dialect`, `into`, `report` |
+
+## A filament&#x27;s colour is its appearance
+
+- **A material&#x27;s appearances.** A [material](#materials) keeps its
+  default `appearance` and `appearances`: the others it offers, in their
+  order (PLA Basic: Bright Green, then Black, White, Translucent Blue).
+  The `materials` query gives each material&#x27;s `appearances`: every one it
+  offers, its default first (the default alone without a list, none
+  without an appearance). `create_material` and `edit_material` take
+  `appearances`, every appearance it offers in order, in the place of its
+  list: the default stays when it is among them, else the first is the
+  default (none for an empty list); each must exist. `appearance` alone
+  makes one of the list the default (the old default staying in the
+  list), or replaces the default with another one as before; with
+  `appearances` too, it is the default and the list keeps the others.
+  `library_items` gives a material row&#x27;s `appearances` too.
+
+- **A component&#x27;s appearance.** `set_component_material` takes
+  `appearance_id` too: the appearance of the component&#x27;s default material
+  that its bodies without one of their own print with (left out: the
+  material&#x27;s default; refused without a material). The design file keeps
+  it in the component&#x27;s `component_materials` entry (`appearance`). A
+  file whose entry names an appearance neither the design nor the library
+  has (edited by hand) still opens: that appearance is dropped, the
+  component keeps its material and shows the material&#x27;s appearance, and
+  `load_warnings` says so (`component_materials[0]: there is no
+  appearance no_such_look; the component shows its material&#x27;s`;
+  mitcad#1150). The
+  `materials` query gives a material&#x27;s `component_appearances`
+  (`{&quot;C2&quot;: &quot;plastic_black&quot;}`, only the components that chose one).
+
+## Material properties
+
+| Query | Fields | Result |
+|---|---|---|
+| `material_units` | `units` (`metric` or `imperial`: the design&#x27;s when left out), `temperature` (`C` or `F`, the preferred unit when left out) | `units`, `temperature`, `quantities` (`density`, `stress`, `temperature`, `expansion`, `ratio`: each `{symbol, scale, offset}`, a value in the model&#x27;s unit shown as `value * scale + offset`: psi&#x27;s scale is 145.0377), `properties` (`{key, name, group, group_title, quantity, unit}` in their order), `printing` (the print settings&#x27; `temperature` and `bed_temperature`: `{key, name, quantity, unit}`) |
+| `material_dataset` | `search` (words each found material&#x27;s name, material, grade or id holds, any case; all when left out) | `name`, `license` (the third-party dataset&#x27;s), `caution` (that the values are typical), `sources` (`{name, license}` of each part: `material-properties dataset`, `Apache-2.0`; `MitCad wood and panel materials`, `MIT`; mitcad#1552), `count` (all its materials), `materials`: `{id, name, class, density, properties, filament, reference}` in the model&#x27;s units |
+| `export_materials` | `format` (`json` or `csv`), `ids` (the design&#x27;s and built-in materials; the design&#x27;s own when left out and no `materials` are given), `materials` (materials given whole, as `materials` or `library_items` list them: a library&#x27;s items), `units` (the design&#x27;s when left out), `temperature` (the preferred unit when left out) | `text` (the file), `count`, `format`, `units`, `temperature` |
+
+## Print jobs: geometry only or a print project
+
+The **`print_job`** query answers what a job sends, before Send:
+
+| query | fields | answer |
+|---|---|---|
+| `print_job` | `bodies` (uid or name, in the list&#x27;s order), `dialect` (the slicer), optional `materials` (the job&#x27;s choices so far per body: a material id or `null`; bodies not listed take the design&#x27;s material, their own or their component&#x27;s, else `null`; unless every body is listed, a mixed list is made sendable: the bodies without a material take the first body&#x27;s, so that the list shows what is sent), optional `choose` (`{&quot;body&quot;, &quot;material&quot;}`: a choice in the list; without `body` it is Set to all) | `delivery`, `status`, `bodies`, `common`, `printer`, `process`, `notes`, `left_out`, `capabilities`, and `refused` for a refused choice (below) |
+
+The answer: `delivery` (`geometry` or `project`), `status` (`receiver`:
+geometry only, the receiver&#x27;s own settings; `complete`: a printer, a
+process and every material chosen; `partial`: some parts come from the
+receiver&#x27;s defaults, or the destination leaves chosen settings out),
+`bodies` (`body`, `name`, `material`, `material_name`), `common`
+(`{&quot;material&quot;, &quot;mixed&quot;}`: the job-level value, the material every body
+has or `mixed`), `printer` and `process` (`{&quot;chosen&quot;, &quot;name&quot;}`), `notes`
+(in words, what comes from the receiver&#x27;s defaults: no printer, a printer
+with only MitCad&#x27;s own settings, no process), `left_out` (in words, the
+chosen settings the destination does not take) and `capabilities`
+(`project`, `printer`, `materials`, `sends`, `note`).
+
+**UltiMaker Cura** gets no project stacks: `capabilities` are `sends`
+`[&quot;geometry&quot;, &quot;extruder_slots&quot;, &quot;process_values&quot;]` with `printer` and
+`materials` false and a `note` that Cura uses the printer and materials
+chosen in Cura. Each body&#x27;s slot is its object&#x27;s `cura:extruder_nr`
+(0-based) and its process values its per-model settings. A chosen
+printer, materials, or process values Cura has no per-model setting for
+are listed in `left_out` and in the export&#x27;s `warnings`.
+</pre></details></body></html>

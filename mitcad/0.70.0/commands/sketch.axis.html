@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.axis</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.axis.json">Native JSON</a></nav><h1>sketch.axis</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>The sketch&#x27;s axes and origin as entities</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.axis.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;The sketch&#x27;s own axis or origin as an entity: the one there is, or a new one. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.axis\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;axis&quot;: &quot;x&quot;,
+      &quot;cmd&quot;: &quot;sketch.axis&quot;,
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;axis&quot;: {
+      &quot;description&quot;: &quot;Which&quot;,
+      &quot;enum&quot;: [
+        &quot;x&quot;,
+        &quot;y&quot;,
+        &quot;origin&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.axis&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;axis&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.axis&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>## The sketch&#x27;s axes and origin as entities
+
+Constraints and dimensions refer to the sketch&#x27;s own x and y axes and its
+origin through entities that stand for them (mitcad#500), made on demand
+the first time something refers to them:
+
+```json
+{&quot;cmd&quot;: &quot;sketch.axis&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;axis&quot;: &quot;x&quot;}
+→ {&quot;entity&quot;: &quot;c4&quot;, &quot;new&quot;: true, &quot;entities&quot;: [&quot;p5&quot;, &quot;c4&quot;], ...}
+{&quot;cmd&quot;: &quot;sketch.axis&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;axis&quot;: &quot;x&quot;}
+→ {&quot;entity&quot;: &quot;c4&quot;, &quot;new&quot;: false, ...}
+```
+
+- `axis`: `&quot;x&quot;`, `&quot;y&quot;` or `&quot;origin&quot;` (anything else is refused:
+  `unknown axis “z” (x, y or origin)`).
+- **The origin** is the sketch&#x27;s fixed point stored at [0, 0] (the one
+  drawing makes when it snaps to the origin, mitcad#355): the first such
+  point that is not projected. Without one, `sketch.axis` makes it.
+- **An axis** is a fixed construction line from the origin point (made
+  first when there is none) to a fixed point 100 mm along the axis. The
+  line and that far end carry `&quot;axis&quot;: &quot;x&quot;` (or `&quot;y&quot;`) in the sketch
+  definition and the `sketch` query; the origin point does not. Only the
+  line&#x27;s direction counts: constraints and dimensions take it as the
+  infinite axis (`coincident` puts a point on it, `point_line_distance`
+  is a point&#x27;s distance from it, `angle` a line&#x27;s angle to it, `symmetric`
+  mirrors about it), and as construction geometry it bounds no profile.
+  The app draws the axis across the view instead of the line and does not
+  show its far end (`app/COMMANDS.md`, Sketch Dimension and the
+  constraint tools).
+- **One of each.** An entity that is there is returned with `&quot;new&quot;:
+  false`, and nothing changes: no undo step. A new one is one undo step
+  `Axis in Sketch1`, and the result has the editing commands&#x27; fields
+  (`entities`, `status`, …) besides `entity` and `&quot;new&quot;: true`. The app
+  runs it inside the action that needs it and merges the steps
+  (`merge_undo`), so undo takes the axis back with the constraint or
+  dimension.
+- Sketches saved before have no `axis` flags and read and save as they
+  were. Copies (move, mirror, patterns) do not copy the flag. The DXF
+  export (`export_sketch`) leaves the axes&#x27; lines out, also with
+  `construction` (mitcad#1445).
+- **Mirror about an axis** (mitcad#876): `sketch.mirror` takes `&quot;axis&quot;:
+  &quot;x&quot;` or `&quot;y&quot;` as well as a line; the axis is made (as `sketch.axis`
+  makes it) in the mirror&#x27;s own undo step `Mirror in Sketch1`, and the
+  copies are symmetric about it. Its made line&#x27;s `c` id works as any
+  line.
+- **Not redundant** (mitcad#877): a fixed line whose both end points are
+  fixed (an axis line, a projected line) is held in the solve by its
+  points&#x27; fixes alone, so the sketch&#x27;s `redundant` does not list it; the
+  line stays `&quot;fixed&quot;: true` in the definition and the `sketch` query.
+  So is every fixed curve made only of fixed points (mitcad#1171): an arc
+  with its centre and ends, a spline with its control or fit points (as a
+  projection makes them). A circle or an ellipse keeps its own fix (its
+  radius), and a set of fixes that only repeat each other (a projected
+  arc&#x27;s three points, which its own equation ties; a projected circle&#x27;s
+  centre) is not listed either.
+
+Code: `core/sketch/src/axes.rs`. Tests:
+`core/model-tests/sketch/src/sketch_axes_tests.rs`, Mirror about an axis
+`core/model-tests/sketch/src/sketch_mirror_876_tests.rs`.
+
+
+### Sketch commands &gt; Scaling a sketch
+
+- Only a length, distance, radius or diameter (every kind but `angle`),
+  and only when the sketch has no other dimension, offset or rectangular
+  pattern, no projected, intersected or linked geometry, and no fixed
+  entity other than its origin point and axes (`sketch.axis`). Otherwise,
+  and for a driven dimension, nothing is scaled, as without the flag.
+
+## Copy and paste of sketch geometry
+
+- **The origin and the axes** are not copied: the fragment&#x27;s `references`
+  name the ids that stood for them (`origin`, `x`, `y`, and `x_end`,
+  `y_end` for an axis&#x27;s far end), and a paste uses the target sketch&#x27;s
+  own, made when it has none (as `sketch.axis` makes them). A curve that
+  starts at the origin point starts at the target&#x27;s.
+</pre></details></body></html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad fair_surface</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="fair_surface.json">Native JSON</a></nav><h1>fair_surface</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Surface modelling &gt; fair_surface</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;: &quot;fair_surface&quot;, &quot;body&quot;: &quot;F6.b0&quot;, &quot;faces&quot;: [&quot;F6:boundary&quot;], &quot;strength&quot;: 1, &quot;iterations&quot;: 1,
+ &quot;keep_edges&quot;: true, &quot;tolerance&quot;: 0.1}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### fair_surface
+
+```json
+{&quot;type&quot;: &quot;fair_surface&quot;, &quot;body&quot;: &quot;F6.b0&quot;, &quot;faces&quot;: [&quot;F6:boundary&quot;], &quot;strength&quot;: 1, &quot;iterations&quot;: 1,
+ &quot;keep_edges&quot;: true, &quot;tolerance&quot;: 0.1}
+```
+
+The B-spline faces among `faces` (every face when left out) smoothed:
+each step moves the inner control points `strength` (more than 0, at
+most 1) of a damped bi-Laplacian step towards a net of less bending, for
+`iterations` steps (1 to 1000), none farther than `tolerance` (a
+parameter, mm, more than 0) from where it was. The boundary row of
+control points stays, so the faces keep meeting their neighbours; with
+`keep_edges` (the default) the row next to it stays too, so they keep
+their tangents there. Faces of other surface types are fair already and
+stay as they are; a faired face must be bounded by its surface&#x27;s
+parameter range alone. The body keeps its id and the faces their names.
+A solid is refused.
+
+The `.solidcraft` import maps SolidCraft&#x27;s surface blend, boundary patch,
+network, match and fair to these ([core/import-solidcraft/docs/solidcraft.md](../../import-solidcraft/docs/solidcraft.md)).
+
+Tests (surface modelling): `core/model-tests/features-solid/src/surface_modelling_tests.rs`
+(mock kernel), `geometry/tests/test_surface_modelling.cpp`
+(`geometry.surface_modelling`, the input check on), the `.solidcraft`
+test designs `surface-*` (`cli.import_solidcraft`, areas and boxes
+through the OCCT kernel), `core/import-solidcraft/src/tests.rs`,
+`tools/ui-surface-test.sh` and `tools/ui-surface-fill-test.sh` (the
+SURFACE group on a hidden display).
+</pre></details></body></html>

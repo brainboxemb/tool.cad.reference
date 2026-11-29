@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad cam_tool_put</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="cam_tool_put.json">Native JSON</a></nav><h1>cam_tool_put</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>CAM: setups, operations and machines</p><h2>Native command JSON Schema</h2><p><a href="../schemas/cam_tool_put.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Puts a tool into a machine&#x27;s tool library, replacing the tool of its number. Result: tool (as kept, in mm and degrees). Its reference: model_reference {\&quot;command\&quot;: \&quot;cam_tool_put\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;cam_tool_put&quot;,
+      &quot;machine&quot;: &quot;router&quot;,
+      &quot;tool&quot;: {
+        &quot;cutting&quot;: {
+          &quot;feed&quot;: 1200,
+          &quot;plunge_feed&quot;: 300,
+          &quot;spindle_rpm&quot;: 18000
+        },
+        &quot;diameter&quot;: 6,
+        &quot;flutes&quot;: 2,
+        &quot;name&quot;: &quot;6 mm flat&quot;,
+        &quot;number&quot;: 1,
+        &quot;shape&quot;: {
+          &quot;kind&quot;: &quot;flat&quot;
+        }
+      }
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;cam_tool_put&quot;
+    },
+    &quot;machine&quot;: {
+      &quot;description&quot;: &quot;The machine&#x27;s id&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;tool&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The tool; lengths and angles as values with units (model_reference {\&quot;section\&quot;: \&quot;CAM: setups, operations and machines\&quot;})&quot;,
+      &quot;properties&quot;: {
+        &quot;cutting&quot;: {
+          &quot;description&quot;: &quot;Its default {spindle_rpm, feed, plunge_feed}, values (a feed is a length per minute)&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;diameter&quot;: {
+          &quot;description&quot;: &quot;Its cutting diameter: a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (\&quot;0.25 in\&quot;, \&quot;thickness + 1\&quot;)&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;string&quot;
+          ]
+        },
+        &quot;flute_length&quot;: {
+          &quot;description&quot;: &quot;Its flute length; three diameters when left out: a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (\&quot;0.25 in\&quot;, \&quot;thickness + 1\&quot;)&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;string&quot;
+          ]
+        },
+        &quot;flutes&quot;: {
+          &quot;description&quot;: &quot;Its number of flutes&quot;,
+          &quot;minimum&quot;: 1,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;holder&quot;: {
+          &quot;description&quot;: &quot;Its holder&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;length&quot;: {
+          &quot;description&quot;: &quot;Its stick-out; the flute length and 5 mm when left out: a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (\&quot;0.25 in\&quot;, \&quot;thickness + 1\&quot;)&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;string&quot;
+          ]
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;Its name&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;number&quot;: {
+          &quot;description&quot;: &quot;Its number&quot;,
+          &quot;maximum&quot;: 999,
+          &quot;minimum&quot;: 1,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;shank_diameter&quot;: {
+          &quot;description&quot;: &quot;Its shank&#x27;s diameter: a number in mm, mm/min, rpm or degrees (the design&#x27;s units), or an expression with units (\&quot;0.25 in\&quot;, \&quot;thickness + 1\&quot;)&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;string&quot;
+          ]
+        },
+        &quot;shape&quot;: {
+          &quot;description&quot;: &quot;{\&quot;kind\&quot;: \&quot;flat\&quot;}, {\&quot;kind\&quot;: \&quot;ball\&quot;}, {\&quot;kind\&quot;: \&quot;bull\&quot;, \&quot;corner_radius\&quot;}, {\&quot;kind\&quot;: \&quot;drill\&quot;, \&quot;point_angle\&quot;}, {\&quot;kind\&quot;: \&quot;chamfer\&quot;, \&quot;angle\&quot;, \&quot;tip_diameter\&quot;} or {\&quot;kind\&quot;: \&quot;engraver\&quot;, \&quot;angle\&quot;, \&quot;tip_diameter\&quot;}&quot;,
+          &quot;properties&quot;: {
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;flat&quot;,
+                &quot;ball&quot;,
+                &quot;bull&quot;,
+                &quot;drill&quot;,
+                &quot;chamfer&quot;,
+                &quot;engraver&quot;
+              ],
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;number&quot;,
+        &quot;shape&quot;,
+        &quot;diameter&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;machine&quot;,
+    &quot;tool&quot;
+  ],
+  &quot;title&quot;: &quot;cam_tool_put&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>CAM: setups, operations and machines
+
+| Command | Fields | Result |
+|---|---|---|
+| `cam_tool_put` | `machine`, `tool`: `{number (1-999), name, shape: {&quot;kind&quot;: &quot;flat&quot; \| &quot;ball&quot; \| &quot;bull&quot; (corner_radius) \| &quot;drill&quot; (point_angle) \| &quot;chamfer&quot; (angle, tip_diameter) \| &quot;engraver&quot; (angle, tip_diameter)}, diameter, shank_diameter, flute_length (three diameters), length (stick-out: the flutes and 5 mm), flutes, holder, cutting: {spindle_rpm, feed, plunge_feed}}`, lengths as values with units | `{&quot;tool&quot;}` as kept, in mm and degrees; replaces the tool of its number; undo `Set CAM Tool` |
+
+## CAM: turning on a lathe
+
+- **Lathe tools** (`cam_tool_put`, on a lathe only; milling tools on a
+  mill only): `shape` `{&quot;kind&quot;: &quot;turning&quot;, &quot;nose_radius&quot;}`, `{&quot;kind&quot;:
+  &quot;boring&quot;, &quot;nose_radius&quot;}`, `{&quot;kind&quot;: &quot;grooving&quot;, &quot;width&quot;,
+  &quot;nose_radius&quot;, &quot;inside&quot;}`, `{&quot;kind&quot;: &quot;parting&quot;, &quot;width&quot;}`, `{&quot;kind&quot;:
+  &quot;threading&quot;, &quot;angle&quot; (60), &quot;inside&quot;}`. The `number` is the turret
+  station (1 to 99, written `T0101` with the same offset), `diameter` the
+  holder&#x27;s size (a boring bar&#x27;s diameter: it must fit the stock&#x27;s bore),
+  `flute_length` the deepest the insert cuts (4 mm, a grooving insert&#x27;s
+  5, a parting blade&#x27;s 25 when left out), `length` the overhang.
+</pre></details></body></html>

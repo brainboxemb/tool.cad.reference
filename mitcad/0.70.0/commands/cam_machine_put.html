@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad cam_machine_put</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="cam_machine_put.json">Native JSON</a></nav><h1>cam_machine_put</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>CAM: setups, operations and machines</p><h2>Native command JSON Schema</h2><p><a href="../schemas/cam_machine_put.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Puts a machine with its tool library into the design, replacing the machine of its id. Result: machine (its id). Its reference: model_reference {\&quot;command\&quot;: \&quot;cam_machine_put\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;cam_machine_put&quot;,
+      &quot;machine&quot;: {
+        &quot;id&quot;: &quot;router&quot;,
+        &quot;machine&quot;: {
+          &quot;controller&quot;: &quot;grbl&quot;,
+          &quot;max_feed&quot;: 5000,
+          &quot;name&quot;: &quot;Router&quot;,
+          &quot;rapid_feed&quot;: 8000,
+          &quot;spindle&quot;: {
+            &quot;max_rpm&quot;: 24000,
+            &quot;min_rpm&quot;: 8000,
+            &quot;nose_diameter&quot;: 52,
+            &quot;nose_length&quot;: 60
+          },
+          &quot;travel&quot;: {
+            &quot;max&quot;: [
+              800,
+              600,
+              0
+            ],
+            &quot;min&quot;: [
+              0,
+              0,
+              -80
+            ]
+          }
+        }
+      }
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;cam_machine_put&quot;
+    },
+    &quot;machine&quot;: {
+      &quot;description&quot;: &quot;The machine: id (letters, digits, _ and -), machine {name, controller (grbl, grblhal, reprapfirmware, millenniumos, mach3, mach4, linuxcnc), travel {min, max} (mm, machine coordinates), spindle {min_rpm, max_rpm, spin_up_seconds, nose_diameter, nose_length}, max_feed, rapid_feed (mm/min), zones, tool_changer, park}, tools {tools} (model_reference {\&quot;section\&quot;: \&quot;CAM: setups, operations and machines\&quot;})&quot;,
+      &quot;properties&quot;: {
+        &quot;id&quot;: {
+          &quot;pattern&quot;: &quot;^[A-Za-z0-9_-]{1,64}$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;machine&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;origin&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;tools&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;machine&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;machine&quot;
+  ],
+  &quot;title&quot;: &quot;cam_machine_put&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>CAM: setups, operations and machines
+
+| Command | Fields | Result |
+|---|---|---|
+| `cam_machine_put` | `machine`: `{id, machine: {name, controller, travel, spindle, max_feed, rapid_feed, zones, tool_changer, park}, tools: {tools}}` | `{&quot;machine&quot;: id}`; replaces the machine of its id; undo `Set CAM Machine`. Refused: a controller MitCad does not write for (&quot;The machine Router has a controller MitCad does not write for.&quot;), a dialect of the other kind of machine (&quot;The machine Router is a milling machine; Fanuc (turning) writes for lathes.&quot;, &quot;The lathe Lathe needs a lathe controller; grbl writes for milling machines.&quot;, mitcad#2119), two tools of one number |
+
+## CAM: turning on a lathe
+
+- **A lathe** (`cam_machine_put`): a machine with `&quot;lathe&quot;:
+  {&quot;turret_stations&quot;, &quot;chuck_diameter&quot;, &quot;chuck_length&quot;, &quot;axes&quot;}` and a
+  turning dialect as its `controller` (`fanuc_turning`; a milling
+  dialect is refused, as a turning dialect on a mill is, in words that
+  name the kind the dialect writes for). Its `travel`
+  and `zones` are in the lathe&#x27;s axes: X the controlled point&#x27;s distance
+  from the spindle axis (a radius; Y unused), Z along the spindle. `axes`
+  (`c`, `live_tools`, `y`, `b`) are kept for later work and unused.
+  `cam_dialects` lists the turning dialects with `&quot;lathe&quot;: true`.
+</pre></details></body></html>

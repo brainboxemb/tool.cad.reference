@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch.blend_curve</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch.blend_curve.json">Native JSON</a></nav><h1>sketch.blend_curve</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Blend Curve in a sketch</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch.blend_curve.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Blend Curve: a spline from the end of curve1 nearest at1 to the end of curve2 nearest at2 (both on one open curve allowed), its ends the curves&#x27; end points, with a tangent (degree 3) or smooth, curvature-continuous (degree 5) constraint at each end that keeps it attached. Lines, arcs, elliptical arcs and open splines; refused for closed curves, one end picked twice and ends that already meet. Result: made (the spline), constraints. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch.blend_curve\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;at1&quot;: [
+        9,
+        0
+      ],
+      &quot;at2&quot;: [
+        20,
+        11
+      ],
+      &quot;cmd&quot;: &quot;sketch.blend_curve&quot;,
+      &quot;continuity&quot;: &quot;curvature&quot;,
+      &quot;curve1&quot;: &quot;c3&quot;,
+      &quot;curve2&quot;: &quot;c4&quot;,
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;at1&quot;: {
+      &quot;description&quot;: &quot;Near the end of curve1 to join: [x, y] in mm, sketch coordinates (numbers only)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;at2&quot;: {
+      &quot;description&quot;: &quot;Near the end of curve2 to join: [x, y] in mm, sketch coordinates (numbers only)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch.blend_curve&quot;
+    },
+    &quot;continuity&quot;: {
+      &quot;description&quot;: &quot;tangent (G1, the default) or curvature (G2)&quot;,
+      &quot;enum&quot;: [
+        &quot;tangent&quot;,
+        &quot;curvature&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;curve1&quot;: {
+      &quot;description&quot;: &quot;The first curve (c&lt;n&gt;)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;curve2&quot;: {
+      &quot;description&quot;: &quot;The second curve (c&lt;n&gt;), or curve1 again&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch (a planar sketch&#x27;s uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;curve1&quot;,
+    &quot;at1&quot;,
+    &quot;curve2&quot;,
+    &quot;at2&quot;
+  ],
+  &quot;title&quot;: &quot;sketch.blend_curve&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Blend Curve in a sketch
+
+| command | fields | result |
+|---|---|---|
+| `sketch.blend_curve` | `sketch`; `curve1`, `at1` [x, y]; `curve2`, `at2` [x, y] (the end of each curve nearest its pick is joined; `curve2` may be `curve1`, its two ends then joined across the gap); `continuity` (`tangent`, the default, or `curvature`) | the editing commands&#x27; fields, `made` (the spline) and `constraints` (a `tangent` or `smooth` at each end, after a `coincident` for an end held at a projected point) |
+
+## Blend Curve in a sketch
+
+`sketch.blend_curve` (`sketch/blend.rs`) joins the ends of two curves with
+a smooth spline that stays attached to them. One undo step,
+`Blend Curve in &lt;sketch&gt;`; the work step&#x27;s kind is `blend_curve`.
+
+```json
+{&quot;cmd&quot;: &quot;sketch.blend_curve&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;curve1&quot;: &quot;c3&quot;, &quot;at1&quot;: [9, 0],
+ &quot;curve2&quot;: &quot;c4&quot;, &quot;at2&quot;: [20, 11], &quot;continuity&quot;: &quot;curvature&quot;}
+```
+</pre></details></body></html>

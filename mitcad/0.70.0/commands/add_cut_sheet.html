@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad add_cut_sheet</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="add_cut_sheet.json">Native JSON</a></nav><h1>add_cut_sheet</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Cut sheets</p><h2>Native command JSON Schema</h2><p><a href="../schemas/add_cut_sheet.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Adds a cut sheet to a component&#x27;s Drawings folder (the root&#x27;s when left out): its material&#x27;s size and the parts it starts with, laid out. Result: drawing, name, component, parts (their ids), warnings. Its reference: model_reference {\&quot;command\&quot;: \&quot;add_cut_sheet\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;add_cut_sheet&quot;,
+      &quot;height&quot;: 1220,
+      &quot;name&quot;: &quot;Plywood 12&quot;,
+      &quot;width&quot;: 2440
+    },
+    {
+      &quot;bodies&quot;: [
+        &quot;Side&quot;,
+        {
+          &quot;body&quot;: &quot;Shelf&quot;,
+          &quot;occurrence&quot;: &quot;O2&quot;
+        }
+      ],
+      &quot;cmd&quot;: &quot;add_cut_sheet&quot;,
+      &quot;count&quot;: 2
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;bodies&quot;: {
+      &quot;description&quot;: &quot;The bodies it starts with as parts: each a body&#x27;s uid or name, or {\&quot;body\&quot;, \&quot;occurrence\&quot;, \&quot;count\&quot;} with the occurrence path that places it and how many of it (the command&#x27;s count when left out)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: [
+          &quot;string&quot;,
+          &quot;object&quot;
+        ]
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;add_cut_sheet&quot;
+    },
+    &quot;component&quot;: {
+      &quot;description&quot;: &quot;The component (uid or name)&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;count&quot;: {
+      &quot;description&quot;: &quot;How many of each&quot;,
+      &quot;maximum&quot;: 1000,
+      &quot;minimum&quot;: 1,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;flat&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Each body&#x27;s Flat Pattern as its part (its developed blank, outline and bend lines) instead of a face&#x27;s outline; a sheet-metal body only, and no face&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;height&quot;: {
+      &quot;description&quot;: &quot;The material&#x27;s height, mm (default 300)&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;kerf&quot;: {
+      &quot;description&quot;: &quot;The cutting beam&#x27;s width, mm (0 to 10): the export moves outer outlines out and holes in by half of it&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;Its name; default the next free one&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;nest&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;The parts placed by simple automatic nesting&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;width&quot;: {
+      &quot;description&quot;: &quot;The material&#x27;s width, mm (default 600)&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;
+  ],
+  &quot;title&quot;: &quot;add_cut_sheet&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Cut sheets
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_cut_sheet` | `component` (uid or name; the root when left out), `name` (the next free `CutSheet&lt;n&gt;`), `width`, `height` (the material, mm; 600 × 300), `bodies` (parts to start with, below), `count` (1) | `drawing`, `name`, `component`, `parts` (their ids), `warnings`; undo step `Add CutSheet1` |
+
+## Cut sheets
+
+Example:
+
+```json
+[{&quot;cmd&quot;: &quot;add_cut_sheet&quot;, &quot;width&quot;: 600, &quot;height&quot;: 300,
+  &quot;bodies&quot;: [&quot;Rib 3&quot;, &quot;Spar&quot;], &quot;count&quot;: 2},
+ {&quot;cmd&quot;: &quot;edit_cut_sheet_part&quot;, &quot;drawing&quot;: &quot;CutSheet1&quot;, &quot;part&quot;: 2, &quot;turn&quot;: 90},
+ {&quot;cmd&quot;: &quot;export_cut_sheet&quot;, &quot;drawing&quot;: &quot;CutSheet1&quot;, &quot;path&quot;: &quot;ribs.dxf&quot;, &quot;labels&quot;: true}]
+```
+
+Classes: the commands and the query are the model&#x27;s, `export_cut_sheet`
+writes a file (`classes.rs`); MCP&#x27;s `model_export` takes `cut_sheet` (and
+`labels`) to write one as DXF or SVG. Tests:
+`core/model-drawing/src/cut_sheet_tests.rs` (a plate with two holes and
+a slot seen with its edges twice and a seam: one outer loop and three
+inner within 1e-6 mm; a blind hole; placing and turning; overlaps,
+touching and nesting; the DXF and SVG read back with their layers and
+sizes; a polyline as a spline; B-splines cut, turned and as Béziers; a
+plate whose top is a cubic B-spline split by a seam: one spline again
+with its degree, knots and control points within 1e-6 mm, read back from
+the DXF as a `SPLINE` and written in the SVG as a cubic Bézier; the
+spline turned with its part), `core/model-tests/drawing/src/cut_sheet_tests.rs`
+(the commands and queries on the mock kernel: a part added with a count,
+a parameter change, a deleted body marked missing, overlaps and parts
+off the sheet, the generic drawing commands, undo, the design file, the
+files written and read back), `tools/cli/tests/cut_sheet.json`
+(`cli.cut_sheet`: a plate with two holes and a slot through OCCT, and a
+plate whose top is a B-spline of degree 2, its control points on the
+sheet),
+`tools/ui-drawings-test.sh` (New Drawing › Cut Sheet, two bodies added,
+DXF written).
+
+## Bill of Materials kinds and the Sheet Metal list
+
+**Flat Pattern parts on cut sheets.** `add_cut_sheet` and
+`add_cut_sheet_parts` take `&quot;flat&quot;: true`: each body&#x27;s part is then its
+Flat Pattern instead of a face&#x27;s silhouette, a new kind of part (`flat` in
+the file&#x27;s part and in the queries): its developed blank from the body&#x27;s
+own Flat Pattern settings and side, its outline (each region&#x27;s exterior
+and holes, pieces of one line or circle joined again) as cut edges on
+`CUT_OUTER` and `CUT_INNER`, and its bends&#x27; centre lines on `BEND_UP` and
+`BEND_DOWN` as the Flat Pattern&#x27;s DXF has them (in the SVG, layers of open
+paths). A body in `bodies` may give its own `count`
+(`{&quot;body&quot;: &quot;F6.b0&quot;, &quot;count&quot;: 2}`). A flat part takes no `face` (refused in
+`add_cut_sheet_parts` and `edit_cut_sheet_part`). Adding a body whose
+pattern cannot be developed is refused with the reason; a flat part whose
+body is gone or whose pattern can no longer be developed stays on the
+sheet with a warning (`part 2 (Body1): ...`), as a missing part does. The
+`cut_sheet` query&#x27;s parts add `flat` and `bends` (their count), with
+`geometry` `bend_lines` (`[{&quot;line&quot;: [a, b], &quot;up&quot;}]` on the sheet);
+`export_cut_sheet` answers `bends` too.
+
+```json
+[{&quot;query&quot;: &quot;parts_list&quot;, &quot;properties&quot;: [&quot;Kind&quot;], &quot;kind&quot;: [&quot;Sheet metal&quot;]},
+ {&quot;query&quot;: &quot;sheet_metal_list&quot;},
+ {&quot;cmd&quot;: &quot;add_cut_sheet&quot;, &quot;flat&quot;: true,
+  &quot;bodies&quot;: [{&quot;body&quot;: &quot;F3.b0&quot;, &quot;count&quot;: 1}, {&quot;body&quot;: &quot;F6.b0&quot;, &quot;count&quot;: 2}]}]
+```
+
+The application&#x27;s Bill of Materials window has the filter and a Sheet
+Metal tab ([app/COMMANDS.md](../../../app/COMMANDS.md), *Cut List and Bill
+of Materials kinds*). Tests: `core/model-tests/sheet/src/bom_kind_tests.rs`
+(the kinds of sheet-metal, imported, solid, mixed and subassembly
+components, as the property, the rows and a search; the BOM Structure&#x27;s
+default, an override, a value refused, the filters; the Sheet Metal list of a
+two-part assembly, one part placed twice; a cut sheet with two flat
+patterns, one seen from its back, writing their developed outlines to DXF
+and SVG, a solid refused and parts whose body is gone warned of),
+`core/model-tests/build-frames/src/bom_kind_tests.rs` (a BUILD profile
+Normal and a library cap Purchased, the user&#x27;s choice over the library&#x27;s),
+`tools/ui-bom-kinds-test.sh` and `app.ui-windows-bom-kinds` (the shared
+`tools/ui-scripts/bom-kinds.mitcad-ui`).
+
+### Sheet process profiles &gt; Cut sheets: kerf compensation and nesting
+
+`add_cut_sheet` and `edit_cut_sheet` take `kerf` (mm, 0 to 10; 0 or left
+out: none); the `drawing` query of a cut sheet gives it. `export_cut_sheet`
+moves each loop&#x27;s path half the kerf away from the material, outer loops
+out and holes in (`cut_sheet::kerf_compensated`: each loop flattened, its
+edges moved along their normals, corners mitred, a mitre longer than four
+times the offset bevelled), so the beam leaves each part at its size.
+
+`nest_cut_sheet` (and `add_cut_sheet` with `&quot;nest&quot;: true`) places every
+part by simple automatic nesting (`cut_sheet::nest`): each turned so that
+its longer side lies along the sheet&#x27;s width when it fits so, then in rows
+from the sheet&#x27;s lower left corner, the tallest first, `gap` (default 5 mm)
+apart and from the edges. Parts that do not fit on the sheet are warned
+about as before. One undo step, &quot;Nest the parts of CutSheet1&quot;.
+
+### Sheet process profiles &gt; Flat Pack
+
+`add_flat_pack` turns a box solid into the six plates of a laser-cut
+box: the `flat_pack` feature (`features/flat_pack.rs`) and a cut sheet with its
+plates nested (`add_cut_sheet` with `nest`), one undo step &quot;Flat Pack&quot;.
+The answer has the feature&#x27;s `uid`, its `bodies`, the cut sheet&#x27;s
+`drawing` and its `warnings`. `width`, `height` and `kerf` are the cut
+sheet&#x27;s.
+</pre></details></body></html>

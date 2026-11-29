@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad pattern_at_points</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="pattern_at_points.json">Native JSON</a></nav><h1>pattern_at_points</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Feature definitions &gt; pattern_at_points</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;type&quot;:&quot;pattern_at_points&quot;,
+ &quot;objects&quot;:{&quot;type&quot;:&quot;features&quot;,&quot;features&quot;:[&quot;F3&quot;,&quot;F4&quot;]},
+ &quot;targets&quot;:[{&quot;point&quot;:{&quot;sketch&quot;:&quot;F5&quot;,&quot;point&quot;:&quot;p1&quot;}},
+            {&quot;point&quot;:&quot;F6&quot;,&quot;occurrence&quot;:&quot;O1/O2&quot;}],
+ &quot;context&quot;:&quot;&quot;, &quot;compute&quot;:&quot;adjust&quot;}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### pattern_at_points
+
+```json
+{&quot;type&quot;:&quot;pattern_at_points&quot;,
+ &quot;objects&quot;:{&quot;type&quot;:&quot;features&quot;,&quot;features&quot;:[&quot;F3&quot;,&quot;F4&quot;]},
+ &quot;targets&quot;:[{&quot;point&quot;:{&quot;sketch&quot;:&quot;F5&quot;,&quot;point&quot;:&quot;p1&quot;}},
+            {&quot;point&quot;:&quot;F6&quot;,&quot;occurrence&quot;:&quot;O1/O2&quot;}],
+ &quot;context&quot;:&quot;&quot;, &quot;compute&quot;:&quot;adjust&quot;}
+```
+
+Repeats bodies (`objects.type:&quot;bodies&quot;, bodies:[BodyUid]`), features
+(`features:[FeatureUid]`), or shared component occurrences
+(`objects.type:&quot;components&quot;, occurrences:[&quot;O1/O2&quot;,…]`). Body and feature
+sources belong to the feature&#x27;s component; component sources may be elsewhere
+in the assembly, provided the new occurrence does not create a component cycle.
+Originals remain. Each target adds one translated copy of the entire source
+group, preserving relative positions and orientation. Features replay their
+tools and operations, including grouped fillets/chamfers, rather than duplicating
+the resulting cut body. An unreachable feature copy fails with its target number.
+
+The anchor is automatic unless `anchor:{point:GeomRef, occurrence?:&quot;O1&quot;}` is
+given. Remove `anchor` to restore Automatic. The deterministic policies are:
+
+- Components: centre of the axis-aligned bounds of the selected occurrence
+  origins; one component uses its local origin at its current placement.
+- Feature groups containing holes: centre of the bounds of all selected holes&#x27;
+  placement/start points. Other selected features, including fillets and chamfers,
+  do not move this anchor. Hole depth never substitutes a tool midpoint.
+- Feature groups of threads only (mitcad#733): centre of the bounds of the
+  middles of the faces they thread (`thread_faces`); the copies go on the faces
+  at those faces&#x27; places moved to each target, as a pattern or mirror of a
+  thread alone does.
+- Other bodies/features: centre of the union of source body/tool bounds. A group
+  consisting only of finishing features uses the bodies those features changed.
+
+`point` is the normal geometry reference: a sketch point, construction point,
+vertex, origin, fixed point, or a resolvable edge centre/midpoint. Keep references
+to retain associativity. `occurrence` names the point&#x27;s frame by an absolute path
+from the root; an explicit empty path means the root. If omitted, coordinates
+belong to the feature&#x27;s component. `context` identifies the feature component&#x27;s
+displayed occurrence; if omitted, its first occurrence is used. Invalid explicit
+paths never fall back to the origin. Point and source edits recompute placements;
+missing or unavailable references produce a failed feature without stale copies.
+
+Duplicate references are rejected. Distinct references resolving to the same
+position, or to the source anchor, fail explicitly (distance below 1e-7 mm).
+Other geometric overlap follows normal pattern semantics: separate body or
+component instances remain separate; feature tools use their normal booleans.
+One to 10000 targets are supported. Reordering component targets preserves each
+instance&#x27;s UID; removing a target removes its occurrence. Suppression, rollback
+and failure make generated occurrences unavailable, including to downstream moves
+and joints. Undo and design files preserve ownership and shared definitions.
+
+Preview adds `anchor:{point:[x,y,z],world:[x,y,z],mode,policy}` and the normal
+pattern `elements` (identity first). `mode` is `automatic` or `selected`; `policy`
+is `component_origins`, `hole_placements`, `thread_faces`, `source_bounds` or `selected_point`.
+`instances:[{body,occurrence,transform,visible}]` lists added occurrence/body pairs
+with 4×4 world-transform rows. `removed_instances:[{body,occurrence}]` removes
+existing pairs during an edit preview; unchanged shared body IDs stay in `bodies`.
+</pre></details></body></html>

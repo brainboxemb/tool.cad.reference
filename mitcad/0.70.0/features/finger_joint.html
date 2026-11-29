@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad finger_joint</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="finger_joint.json">Native JSON</a></nav><h1>finger_joint</h1><p>features · Mitcad 0.70.0 · headless MCP</p><p>Sheet process profiles &gt; Finger Joint</p><h2>Upstream example (not replay-verified)</h2><pre>{&quot;cmd&quot;:&quot;add_feature&quot;,&quot;def&quot;:{&quot;type&quot;:&quot;finger_joint&quot;,&quot;bodies&quot;:[&quot;F1.b0&quot;,&quot;F2.b0&quot;],
+ &quot;finger_width&quot;:12,&quot;clearance&quot;:0.1}}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>### Finger Joint
+
+```json
+{&quot;cmd&quot;:&quot;add_feature&quot;,&quot;def&quot;:{&quot;type&quot;:&quot;finger_joint&quot;,&quot;bodies&quot;:[&quot;F1.b0&quot;,&quot;F2.b0&quot;],
+ &quot;finger_width&quot;:12,&quot;clearance&quot;:0.1}}
+```
+
+Laser-sheet plates that meet at an edge get alternating fingers along it
+(`core/model/src/features/finger_joint.rs`). Plates whose faces lie along
+the component&#x27;s axes are planned exactly from their boxes, as below; plates
+at any other angle from their slabs (each plate&#x27;s largest planar face, its
+axes and its thickness behind it): where two plates&#x27; solids overlap, the
+overlap is divided along the line their planes meet on (the cross product
+of their normals), each segment&#x27;s slab, wider by the clearance as below,
+kept to the overlap and cut from the plate that does not own it, a third
+plate&#x27;s overlap at a joint&#x27;s end kept by the first of the three. Plates at
+an angle that only touch, one&#x27;s end on the other&#x27;s face, are joined where
+the end meets the face: the end plate&#x27;s slab carried on past its end runs
+into the other plate there, and the end plate grows its fingers into it as
+for touching plates below. Plates that neither overlap nor touch are
+refused in words (&quot;the plates do not meet: …&quot;). Two plates meet where their boxes
+overlap (a corner prism: each plate drawn to the outside of the joint) or
+touch (one plate&#x27;s end against the other&#x27;s face). The joint&#x27;s region is
+the overlap, or for touching plates the end&#x27;s footprint taken through the
+other plate&#x27;s thickness, and runs along its longest side. Its length is
+divided into fingers of `finger_width` (default 2.5 times the joint&#x27;s
+thickness): the odd count nearest to the length over the width (the larger
+on a tie), or `count` when given. The first plate in `bodies` (the second
+with `flip`) takes the fingers at both ends of an odd count; `end_margin`
+(default 0) keeps that much at each end whole for it. Each plate&#x27;s fingers
+keep their size and the other plate&#x27;s slots are wider by `clearance`
+(default 0.1 mm) on each side along the joint, so every finger has the
+clearance on both sides. Touching plates: the end&#x27;s plate grows its
+fingers into the other plate, which loses them with the clearance. With
+more than two bodies every pair that meets is joined; where three plates
+meet (a box&#x27;s corner) the part of the joint inside the third stays with
+the plate listed first of the three. Both bodies keep their ids. Refused
+in words: fewer than two plates, &quot;the two plates do not meet: …&quot;, a count
+that is not a whole number from 1 to 1000, &quot;the fingers (… mm) are too
+narrow for the clearance of … mm on each side&quot;, a plate its slots cut
+apart. Slots are `finger_width`, `count`, `clearance` and `end_margin`
+(the count unitless). Volumes with OCCT: `cli.sheet_laser_joints`.
+</pre></details></body></html>

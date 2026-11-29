@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad sketch3d.release_from_plane</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="sketch3d.release_from_plane.json">Native JSON</a></nav><h1>sketch3d.release_from_plane</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>3D sketches: `spatial_sketch` and `sketch3d`</p><h2>Native command JSON Schema</h2><p><a href="../schemas/sketch3d.release_from_plane.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Takes points out of the On Sketch Plane relation. Its reference: model_reference {\&quot;command\&quot;: \&quot;sketch3d.release_from_plane\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;sketch3d.release_from_plane&quot;,
+      &quot;points&quot;: [
+        &quot;p2&quot;
+      ],
+      &quot;sketch&quot;: &quot;F1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;sketch3d.release_from_plane&quot;
+    },
+    &quot;points&quot;: {
+      &quot;description&quot;: &quot;The points (p&lt;n&gt;)&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The 3D sketch (its uid)&quot;,
+      &quot;pattern&quot;: &quot;^F(0|[1-9][0-9]*)$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;sketch&quot;,
+    &quot;points&quot;
+  ],
+  &quot;title&quot;: &quot;sketch3d.release_from_plane&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>3D sketches: `spatial_sketch` and `sketch3d`
+
+| Command | Fields | Result |
+|---|---|---|
+| `sketch3d.release_from_plane` | `points` | their elevation groups (coincident points, a plane-bound curve&#x27;s points) leave the On Sketch Plane relation, which goes when it is empty; `released`: the representatives taken out |
+
+### 3D sketches: `spatial_sketch` and `sketch3d` &gt; Turning a planar sketch into a 3D sketch
+
+One `on_sketch_plane` relation keeps the geometry in the sketch plane: it
+lists the lowest id of each group of points whose elevations are tied
+(by coincidences and plane-bound curves), so a fully constrained planar
+sketch stays fully constrained (`dof` 0) and nothing becomes redundant. A
+group that something else holds (an attached point, a point on a projected
+curve) is not listed. `sketch3d.release_from_plane` frees a point&#x27;s group
+(DOF +1 per group: its elevation); relations and dimensions added after the
+conversion are 3D ones (an in-plane length stays in plane until it is
+removed and dimensioned again).
+</pre></details></body></html>

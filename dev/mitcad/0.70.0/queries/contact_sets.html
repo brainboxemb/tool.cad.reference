@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad contact_sets</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="contact_sets.json">Native JSON</a></nav><h1>contact_sets</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Motion studies and contact sets</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Motion studies and contact sets
+
+| Query | Fields | Result |
+|---|---|---|
+| `contact_sets` | | each set&#x27;s `name`, `occurrences` (`path`, `name`), `suppressed` |
+
+## Motion studies and contact sets
+
+Assemblies&#x27; motion studies and contact sets (mitcad#454; `core/model/src/motion.rs`
+the data, `contact.rs` the contact checks, `document/motion.rs` and
+`api/motion.rs` the commands). Both are definition state, not timeline
+features: saved in the design file (`motion_studies`, `contact_sets`, left
+out when there are none), changed by undoable commands that recompute
+nothing, deleted with what they name (a study&#x27;s keys of a joint that is
+deleted or no longer has the motion; a set&#x27;s occurrences that are gone),
+and moved with an occurrence that moves to another parent. Tests:
+`core/model-tests/joints/src/motion_tests.rs`, `tools/cli/tests/motion_contact.json`,
+`tools/ui-motion-study-test.sh`, `tools/ui-contact-test.sh`.
+</pre></details></body></html>

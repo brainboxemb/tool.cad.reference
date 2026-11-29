@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad end_ports</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="end_ports.json">Native JSON</a></nav><h1>end_ports</h1><p>queries · Mitcad 0.70.0 · headless MCP</p><p>Flex &gt; Queries</p><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Flex &gt; Queries
+
+| Query | Fields | Result |
+|---|---|---|
+| `end_ports` | `feature` (optional: only that Pipe&#x27;s or Flex item&#x27;s), `body` (optional: only the ports of that body, the one under the pointer; only its faces are looked at), `occurrence` and `context` (optional: where the ports&#x27; component was picked, as a node&#x27;s `on`), `component` (optional, with `occurrence`: the component of the item that will use the ports; the active one when left out) | [End ports](#end-ports) |
+
+## Flex
+
+A Flex item is a flexible item laid through the model: a wire, a cable, a
+hose, a flat cable, a strip, a belt. It is a feature type of its own,
+`flex`, with its own commands (`flex.*`) and queries (`flex`,
+`flex_items`, `end_ports`, `flex_types`). What is stored is the item (its
+type&#x27;s data), the nodes and the options; the **route** between the nodes
+is derived on every evaluation: the shortest one that passes through no
+body and stays within the item&#x27;s bend radius, along the surfaces the
+nodes lie on. A route with problems still makes the solid, with warnings
+whose places show where. Code: `core/model-base/src/flex.rs` (the stored
+type and the kernel&#x27;s inputs and results), `core/model/src/features/flex.rs`
+(the feature), `core/model/src/document/flex.rs` (its results and edits),
+`core/model-api/src/flex.rs` (commands and queries),
+`core/model/src/flex_library.rs` (the library of types),
+`geometry/include/mitcad/geometry/flex.hpp` (routing, the solid, end
+ports).
+
+### Flex &gt; End ports
+
+The ends of a Pipe and of a Flex item are **end ports**: where another
+item begins or ends. A port is the feature&#x27;s cap face (`F5:start`,
+`F5:end`) in the body that holds it now (the pipe&#x27;s own, or the body it
+was joined to). The `end_ports` query lists them:
+
+```json
+[{&quot;feature&quot;: &quot;F5&quot;, &quot;name&quot;: &quot;Pipe1&quot;, &quot;kind&quot;: &quot;pipe&quot;, &quot;end&quot;: &quot;end&quot;,
+  &quot;ref&quot;: {&quot;body&quot;: &quot;F5.b0&quot;, &quot;face&quot;: &quot;F5:end&quot;},
+  &quot;position&quot;: [40, 0, 0], &quot;direction&quot;: [1, 0, 0], &quot;x_axis&quot;: [0, 1, 0],
+  &quot;size&quot;: [8, 8]}, …]
+```
+</pre></details></body></html>

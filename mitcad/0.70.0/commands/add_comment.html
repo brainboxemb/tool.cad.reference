@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad add_comment</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="add_comment.json">Native JSON</a></nav><h1>add_comment</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Comments</p><h2>Native command JSON Schema</h2><p><a href="../schemas/add_comment.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Pins a comment to the model. Result: id, and attachments (the images&#x27; ids) when it has images. Its reference: model_reference {\&quot;command\&quot;: \&quot;add_comment\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;cmd&quot;: &quot;add_comment&quot;,
+      &quot;target&quot;: {
+        &quot;feature&quot;: &quot;F2&quot;
+      },
+      &quot;text&quot;: &quot;Make this wall 3 mm&quot;
+    },
+    {
+      &quot;cmd&quot;: &quot;add_comment&quot;,
+      &quot;target&quot;: {
+        &quot;parameter&quot;: &quot;w&quot;
+      },
+      &quot;text&quot;: &quot;Check this size&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;attachments&quot;: {
+      &quot;description&quot;: &quot;Images to attach: a picture of the place or of the result; comment_attachment gives one back&quot;,
+      &quot;items&quot;: {
+        &quot;additionalProperties&quot;: false,
+        &quot;properties&quot;: {
+          &quot;data&quot;: {
+            &quot;description&quot;: &quot;The PNG or JPEG file&#x27;s bytes in base64, at most 4 MB of file&quot;,
+            &quot;minLength&quot;: 1,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;name&quot;: {
+            &quot;description&quot;: &quot;The file&#x27;s name, shown with the image (capture.png)&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;data&quot;
+        ],
+        &quot;type&quot;: &quot;object&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;author&quot;: {
+      &quot;description&quot;: &quot;Set by MCP to the client&#x27;s name; a value given is replaced&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;add_comment&quot;
+    },
+    &quot;target&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;What the comment is pinned to: {\&quot;feature\&quot;}, {\&quot;body\&quot;} with face, edge or vertex, {\&quot;sketch\&quot;} with curve, point, constraint or dimension, {\&quot;parameter\&quot;}, {\&quot;at\&quot;: [x, y, z]} (mm in its component&#x27;s coordinates) with component, or {\&quot;design\&quot;: true} (the whole design, also an empty one); occurrence places a body or a point&#x27;s component&quot;,
+      &quot;properties&quot;: {
+        &quot;at&quot;: {
+          &quot;description&quot;: &quot;A free point, mm&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;body&quot;: {
+          &quot;description&quot;: &quot;A body (F2.b0)&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;component&quot;: {
+          &quot;description&quot;: &quot;The component a free point is in; left out, \&quot;\&quot; or null: the root&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;constraint&quot;: {
+          &quot;description&quot;: &quot;A sketch&#x27;s constraint (k&lt;n&gt;)&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;curve&quot;: {
+          &quot;description&quot;: &quot;A sketch&#x27;s curve (c&lt;n&gt;)&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;design&quot;: {
+          &quot;const&quot;: true,
+          &quot;description&quot;: &quot;The whole design, alone: no place, never orphaned&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;dimension&quot;: {
+          &quot;description&quot;: &quot;A sketch&#x27;s dimension (k&lt;n&gt;)&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;edge&quot;: {
+          &quot;description&quot;: &quot;An edge of the body, by its name&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;face&quot;: {
+          &quot;description&quot;: &quot;A face of the body, by its name&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;feature&quot;: {
+          &quot;description&quot;: &quot;A feature (F3)&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;occurrence&quot;: {
+          &quot;description&quot;: &quot;The occurrence that places the body or the point&#x27;s component (O1/O4); \&quot;\&quot; the root&#x27;s&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;parameter&quot;: {
+          &quot;description&quot;: &quot;A parameter, by its name&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;point&quot;: {
+          &quot;description&quot;: &quot;A sketch&#x27;s point (p&lt;n&gt;)&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;sketch&quot;: {
+          &quot;description&quot;: &quot;A sketch (its uid), with one of curve, point, constraint and dimension&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;vertex&quot;: {
+          &quot;description&quot;: &quot;A vertex of the body, by its name&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;text&quot;: {
+      &quot;description&quot;: &quot;The comment&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;text&quot;,
+    &quot;target&quot;
+  ],
+  &quot;title&quot;: &quot;add_comment&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Comments
+
+| Command | Fields | Result |
+|---|---|---|
+| `add_comment` | `text`, `target`, `author` (default `user`), optional `attachments` (images, below) | `id`, and `attachments` (the images&#x27; ids) when it has images; undo step `Add Comment C1` |
+
+## Comments
+
+**Images** (mitcad#2011, GitHub mitcad/Mitcad#402). A comment and each
+reply may carry images: a picture of the place, marked up, or of the
+result (an agent&#x27;s too). `add_comment` and `reply_comment` take
+`attachments`, `[{&quot;data&quot;: &quot;&lt;base64&gt;&quot;, &quot;name&quot;: &quot;capture.png&quot;}]`: each a
+PNG or JPEG file of at most 4 MB (`the image is 5.2 MB, more than the 4
+MB a comment&#x27;s image may be`; `only PNG and JPEG images can be attached,
+and this one is BMP`; `image 2: …` for the second of several), its
+`name` cut to the file&#x27;s name (`image.png` when none). The images come
+with their comment or reply in its one undo step. Each is listed as:
+
+| Field | Meaning |
+|---|---|
+| `id` | `A1`, `A2`, …: one sequence for the design&#x27;s images, one past the largest ever used, so an id is not given again within the design and stays the image&#x27;s while it is there. |
+| `media_type` | `image/png` or `image/jpeg`. |
+| `width`, `height` | in pixels, from the file&#x27;s header. |
+| `bytes` | the file&#x27;s size. |
+| `sha256` | the file&#x27;s SHA-256, hex. |
+| `name` | the file&#x27;s name, no folders. |
+</pre></details></body></html>

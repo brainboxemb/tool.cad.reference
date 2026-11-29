@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitcad delete_drawing_annotation</title><style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}
+a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
+pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
+</style></head><body><nav><a href="../">Mitcad 0.70.0</a> · <a href="delete_drawing_annotation.json">Native JSON</a></nav><h1>delete_drawing_annotation</h1><p>commands · Mitcad 0.70.0 · headless MCP</p><p>Annotations on drawing views</p><h2>Native command JSON Schema</h2><p><a href="../schemas/delete_drawing_annotation.json">Schema-only JSON</a></p><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Deletes annotations (one, or several at once). Its reference: model_reference {\&quot;command\&quot;: \&quot;delete_drawing_annotation\&quot;}.&quot;,
+  &quot;examples&quot;: [
+    {
+      &quot;annotation&quot;: 3,
+      &quot;cmd&quot;: &quot;delete_drawing_annotation&quot;,
+      &quot;drawing&quot;: &quot;D1&quot;
+    },
+    {
+      &quot;annotations&quot;: [
+        3,
+        4
+      ],
+      &quot;cmd&quot;: &quot;delete_drawing_annotation&quot;,
+      &quot;drawing&quot;: &quot;D1&quot;
+    }
+  ],
+  &quot;properties&quot;: {
+    &quot;annotation&quot;: {
+      &quot;description&quot;: &quot;One annotation by its id&quot;,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;annotations&quot;: {
+      &quot;description&quot;: &quot;Instead of annotation: several by their ids&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;cmd&quot;: {
+      &quot;const&quot;: &quot;delete_drawing_annotation&quot;
+    },
+    &quot;drawing&quot;: {
+      &quot;description&quot;: &quot;The drawing: its id (D1) or name&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cmd&quot;,
+    &quot;drawing&quot;
+  ],
+  &quot;title&quot;: &quot;delete_drawing_annotation&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;x-mitcad-restrictions&quot;: [
+    &quot;Headless: the document handle is required.&quot;,
+    &quot;In a model_command array an entry may also name its result with \&quot;as\&quot;: \&quot;&lt;name&gt;\&quot;, and a later entry may give a value as {\&quot;ref\&quot;: \&quot;&lt;name&gt;.&lt;path&gt;\&quot;} (model_reference {\&quot;section\&quot;: \&quot;Array\&quot;}); the array resolves both before this schema applies.&quot;
+  ],
+  &quot;x-mitcad-server&quot;: &quot;headless&quot;
+}</pre><h2>Native reference text</h2><details open><summary>Reference part 1</summary><pre>Annotations on drawing views
+
+| Command | Fields | Result |
+|---|---|---|
+| `delete_drawing_annotation` | `drawing`, `annotation` or `annotations` | `deleted`; undo step `Delete annotation 3 of Drawing1` |
+
+## Drawing defaults, sketches, patterns and turned views
+
+**Lines, arcs and texts outside the model.** `add_drawing_annotation`
+takes `&quot;type&quot;: &quot;line&quot;` (`points`: its two ends), `&quot;arc&quot;` (`points`: its
+centre, its start and its end, counter-clockwise from the start; an end
+the way the start lies makes a whole circle) and `&quot;text&quot;` with a `view`
+(`at`, `text`, `height`), each with `pen` (`thin` (default), `thick`,
+`extra_thick` (0.7 mm, ISO 128&#x27;s extra wide line, mitcad#1402), `hidden`,
+`chain`; not a text&#x27;s) and, instead of a view, a `sheet` (0):
+points are sheet millimetres. On the sheet they are kept in sheet
+millimetres (a text on the sheet is a text note); in a view in its
+coordinates (model millimetres in the view&#x27;s plane), so that they move,
+scale and turn with the view; they pick nothing of the model and follow
+nothing else. Their ids are the drawing&#x27;s annotation ids:
+`edit_drawing_annotation` takes `points` (as when added), `pen`, `text`,
+`height`, `at` (a text&#x27;s place) and `move` (a drag on the sheet), undo
+steps `Add line 4 to Drawing1`, `Move arc 5 of Drawing1`, `Edit text 6
+of Drawing1`; `delete_drawing_annotation` deletes them, and a view&#x27;s
+deletion takes its own along. The `drawing` query lists them among the
+sheet&#x27;s `annotations` in their file form (`type`, `id`, `from` and `to`;
+`center`, `radius`, `start`, `end` in radians; `text`, `at`, `height`;
+`pen`) with `view` (null on the sheet), `label` (a text&#x27;s lines joined by
+` / `, else `line` or `arc`) and `box`; a view lists their ids under
+`sketch`. Group: `sketch` (`A&lt;id&gt;`). Files: a sheet&#x27;s and a view&#x27;s
+`sketch`, left out when empty. Refused: other annotations&#x27; fields on
+them, a line of no length, an arc of no size or turning backwards, a
+text without its text or place, a pen for a text, `points` or `pen` for
+other annotations, a text in a sheet&#x27;s `sketch` in a file.
+</pre></details></body></html>
