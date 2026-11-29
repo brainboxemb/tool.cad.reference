@@ -1,0 +1,322 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "timeline",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "timeline.suppress",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/timeline.suppress.html"
+}
+
+Suppress Feature
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/timeline.suppress.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/timeline.suppress.json)
+
+## Input JSON Schema
+
+Suppress features (and the joints of the folders given), or bring them back, as one undo step. A suppressed feature is skipped when the design is built. Give at least one of \`feature\`, \`features\` and \`groups\`.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` feature ` | ` FeatureRef \| null ` | No | One feature, by id or name. \`null\` is read as absent. |
+| ` features ` | ` FeatureSelection \| null ` | No | Features, by id or name: one, or a list. \`null\` is read as absent. |
+| ` groups ` | ` FolderIds ` | No | Timeline folders, by id: every feature and joint in them and in their nested folders. With no \`feature\` or \`features\`, only those. \`null\` is refused. |
+| ` suppressed ` | ` boolean \| null ` | No | True to suppress, false to bring back. Default: toggle: all of them are suppressed unless all already are, then all are brought back. \`null\` is read as absent. |
+
+
+### Structure: ` feature `
+
+- ` anyOf 1 ` — ` FeatureRef `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` features `
+
+- ` anyOf 1 ` — ` FeatureSelection `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` FeatureRef `
+
+` integer \| string `
+
+A feature by id (a whole number) or by name.; minimum: ` 0 `
+
+
+#### ` FeatureSelection `
+
+` FeatureRef \| array<FeatureRef> `
+
+One feature, or a list of features, by id or name.
+
+- ` anyOf 1 ` — ` FeatureRef `
+- ` anyOf 2 ` — ` array<FeatureRef> `: maxItems: ` 10000 `
+    - ` Array item ` — ` FeatureRef `
+
+#### ` FolderIds `
+
+` array<integer> `
+
+Timeline folder ids.; maxItems: ` 10000 `
+
+- ` Array item ` — ` integer `: minimum: ` 0 `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "FeatureRef": {
+      "description": "A feature by id (a whole number) or by name.",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "FeatureSelection": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FeatureRef"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/FeatureRef"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      ],
+      "description": "One feature, or a list of features, by id or name."
+    },
+    "FolderIds": {
+      "description": "Timeline folder ids.",
+      "items": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 10000,
+      "type": "array"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "feature"
+      ]
+    },
+    {
+      "required": [
+        "features"
+      ]
+    },
+    {
+      "required": [
+        "groups"
+      ]
+    }
+  ],
+  "description": "Suppress features (and the joints of the folders given), or bring them back, as one undo\nstep. A suppressed feature is skipped when the design is built. Give at least one of\n`feature`, `features` and `groups`.",
+  "properties": {
+    "feature": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FeatureRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "One feature, by id or name. `null` is read as absent."
+    },
+    "features": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FeatureSelection"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Features, by id or name: one, or a list. `null` is read as absent."
+    },
+    "groups": {
+      "$ref": "#/$defs/FolderIds",
+      "description": "Timeline folders, by id: every feature and joint in them and in their nested folders. With\nno `feature` or `features`, only those. `null` is refused."
+    },
+    "suppressed": {
+      "description": "True to suppress, false to bring back. Default: toggle: all of them are suppressed unless\nall already are, then all are brought back. `null` is read as absent.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "title": "TimelineSuppressParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`timeline.suppress\` returns: one feature given alone is named by \`feature\`; folders add \`joints\` and \`groups\`.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "description": "One feature, given as `feature`.",
+      "properties": {
+        "feature": {
+          "description": "The feature, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "suppressed": {
+          "description": "Whether it is suppressed now.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "feature",
+        "suppressed"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Features: `features` was given (not `null`), or more than one feature came out of the\ncall, and no folders were given.",
+      "properties": {
+        "features": {
+          "description": "The features changed, by id.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "suppressed": {
+          "description": "Whether they are suppressed now.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "features",
+        "suppressed"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Timeline folders were given.",
+      "properties": {
+        "features": {
+          "description": "The features changed, by id: those given and those of the folders.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "groups": {
+          "description": "The folders given, by id.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "joints": {
+          "description": "The joints changed, by id.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "suppressed": {
+          "description": "Whether they are suppressed now.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "features",
+        "joints",
+        "groups",
+        "suppressed"
+      ],
+      "type": "object"
+    }
+  ],
+  "description": "What `timeline.suppress` returns: one feature given alone is named by `feature`; folders add\n`joints` and `groups`.",
+  "properties": {
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "title": "TimelineSuppressResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+feature: id|name | features: [id|name] | groups: [timeline folder ids] (every feature and joint in those folders and their nested folders; one undo step), suppressed?: bool (default toggles: features and joints are all suppressed unless all of them already are, then all are unsuppressed) → feature: id (or features: [ids]; groups: [ids] and joints: [ids] when groups are given), suppressed
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "suppress",
+  "id": "timeline.suppress",
+  "label": "Suppress Feature",
+  "panel": "",
+  "params": "feature: id|name | features: [id|name] | groups: [timeline folder ids] (every feature and joint in those folders and their nested folders; one undo step), suppressed?: bool (default toggles: features and joints are all suppressed unless all of them already are, then all are unsuppressed) → feature: id (or features: [ids]; groups: [ids] and joints: [ids] when groups are given), suppressed",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/timeline.suppress.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/timeline.suppress.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/timeline.suppress.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/timeline.suppress.md) | unchanged | unchanged |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/timeline.suppress.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

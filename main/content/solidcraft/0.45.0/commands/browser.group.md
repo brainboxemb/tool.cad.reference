@@ -1,0 +1,252 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "browser",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "browser.group",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/browser.group.html"
+}
+
+New Group
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/browser.group.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/browser.group.json)
+
+## Input JSON Schema
+
+Make a group in a Browser folder, of the items given or empty. One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` component ` | ` integer \| null ` | No | The component whose folder it is. Default: 0, the design.; default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` folder ` | ` BrowserFolder ` | No | The folder: bodies, sketches or construction. Needed unless \`parent\` gives it. |
+| ` items ` | ` GroupedItems ` | No | The items to put in it, by key; they leave the other groups they were in. |
+| ` name ` | ` GroupName \| null ` | No | The group's name, at most 128 characters. Default: "Group" and the next number in the folder. |
+| ` parent ` | ` GroupId \| null ` | No | The group the new one nests in, which gives it its component and folder (at most 8 levels). |
+
+
+### Structure: ` name `
+
+- ` anyOf 1 ` — ` GroupName `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` parent `
+
+- ` anyOf 1 ` — ` GroupId `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` BrowserFolder `
+
+` string `
+
+A browser folder: bodies, sketches or construction.; enum: ` ["bodies", "sketches", "construction"] `
+
+
+#### ` GroupId `
+
+` integer `
+
+A browser group's id (see \`browser.group\`).; minimum: ` 0 `
+
+
+#### ` GroupName `
+
+` string `
+
+A name of at most 128 characters once surrounding spaces are cut.
+
+
+#### ` GroupedItems `
+
+` array<string> `
+
+Item keys (strings).; minItems: ` 0 `; maxItems: ` 10000 `
+
+- ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 256 `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "BrowserFolder": {
+      "description": "A browser folder: bodies, sketches or construction.",
+      "enum": [
+        "bodies",
+        "sketches",
+        "construction"
+      ],
+      "type": "string"
+    },
+    "GroupId": {
+      "description": "A browser group's id (see `browser.group`).",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "GroupName": {
+      "description": "A name of at most 128 characters once surrounding spaces are cut.",
+      "type": "string"
+    },
+    "GroupedItems": {
+      "description": "Item keys (strings).",
+      "items": {
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 10000,
+      "minItems": 0,
+      "type": "array"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Make a group in a Browser folder, of the items given or empty. One undo step.",
+  "properties": {
+    "component": {
+      "default": null,
+      "description": "The component whose folder it is. Default: 0, the design.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "folder": {
+      "$ref": "#/$defs/BrowserFolder",
+      "description": "The folder: bodies, sketches or construction. Needed unless `parent` gives it."
+    },
+    "items": {
+      "$ref": "#/$defs/GroupedItems",
+      "description": "The items to put in it, by key; they leave the other groups they were in."
+    },
+    "name": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GroupName"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The group's name, at most 128 characters. Default: \"Group\" and the next number in the folder."
+    },
+    "parent": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GroupId"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The group the new one nests in, which gives it its component and folder (at most 8\nlevels)."
+    }
+  },
+  "title": "BrowserGroupParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`browser.group\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` group ` | ` integer ` | Yes | The new group's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes |  |
+| ` parent ` | ` integer \| null ` | Yes | The group it is in, or \`null\` at the folder's top level.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `browser.group` returns.",
+  "properties": {
+    "group": {
+      "description": "The new group's id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "name": {
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "parent": {
+      "description": "The group it is in, or `null` at the folder's top level.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "group",
+    "name",
+    "parent"
+  ],
+  "title": "BrowserGroupMade",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+folder?: bodies|sketches|construction; component?: id (default 0); parent?: group id (the new group nests in it, taking its component and folder; at most 8 levels); name?; items?: [keys] (they leave other groups)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "folder",
+  "id": "browser.group",
+  "label": "New Group",
+  "panel": "",
+  "params": "folder?: bodies|sketches|construction; component?: id (default 0); parent?: group id (the new group nests in it, taking its component and folder; at most 8 levels); name?; items?: [keys] (they leave other groups)",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/browser.group.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/browser.group.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/browser.group.md) | unchanged | output: modified |
+| 0.45.0 (current) | unchanged | input: modified |
+| [0.43.0](../../0.43.0/commands/browser.group.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/browser.group.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

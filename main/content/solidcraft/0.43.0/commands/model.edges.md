@@ -1,0 +1,226 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "model",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "model.edges",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/model.edges.html"
+}
+
+List Edges
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/model.edges.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/model.edges.json)
+
+## Input JSON Schema
+
+List a body's edges or faces, with what picks each one.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The body, by name. |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "List a body's edges or faces, with what picks each one.",
+  "properties": {
+    "body": {
+      "description": "The body, by name.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "body"
+  ],
+  "title": "BodyListParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`model.edges\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The body's name. |
+| ` edges ` | ` array<ModelEdge> ` | Yes | Its edges, in the kernel's order. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` edges `
+
+- ` Array item ` — ` ModelEdge `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` ModelEdge `
+
+` object `
+
+One edge of a body.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` end ` | ` array \| null ` | Yes | Where it ends; \`null\` for an edge with no points.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` index ` | ` integer ` | Yes | Its index, which changes when the body is rebuilt differently.; minimum: ` 0 `; format: ` "uint" ` |
+| ` length ` | ` number ` | Yes | Its length (mm).; format: ` "double" ` |
+| ` mid ` | ` array<number> ` | Yes | The point halfway along it, which picks it.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` name ` | ` string \| null ` | Yes | Its name, \`\<face A\>\|\<face B\>\` from the faces it joins (numbered when repeated); \`null\` when it has none. |
+| ` start ` | ` array \| null ` | Yes | Where it starts; \`null\` for an edge with no points.; minItems: ` 3 `; maxItems: ` 3 ` |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "ModelEdge": {
+      "description": "One edge of a body.",
+      "properties": {
+        "end": {
+          "description": "Where it ends; `null` for an edge with no points.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "index": {
+          "description": "Its index, which changes when the body is rebuilt differently.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "length": {
+          "description": "Its length (mm).",
+          "format": "double",
+          "type": "number"
+        },
+        "mid": {
+          "description": "The point halfway along it, which picks it.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "name": {
+          "description": "Its name, `<face A>|<face B>` from the faces it joins (numbered when repeated); `null`\nwhen it has none.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "start": {
+          "description": "Where it starts; `null` for an edge with no points.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "index",
+        "name",
+        "mid",
+        "length",
+        "start",
+        "end"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `model.edges` returns.",
+  "properties": {
+    "body": {
+      "description": "The body's name.",
+      "type": "string"
+    },
+    "edges": {
+      "description": "Its edges, in the kernel's order.",
+      "items": {
+        "$ref": "#/$defs/ModelEdge"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "body",
+    "edges"
+  ],
+  "title": "ModelEdges",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+body: name
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "inspect",
+  "id": "model.edges",
+  "label": "List Edges",
+  "panel": "",
+  "params": "body: name",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/model.edges.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/model.edges.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/model.edges.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/model.edges.md) | unchanged | unchanged |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/model.edges.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

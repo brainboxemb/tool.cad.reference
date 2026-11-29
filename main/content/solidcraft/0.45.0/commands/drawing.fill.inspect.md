@@ -1,0 +1,277 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "drawing",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "drawing.fill.inspect",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/drawing.fill.inspect.html"
+}
+
+Inspect Sheet Fill
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.fill.inspect.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.fill.inspect.json)
+
+## Input JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` fill ` | ` string \| null ` | No |  |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "fill": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "Inspect",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` drawing ` | ` string ` | Yes |  |
+| ` fills ` | ` array<Reading> ` | Yes |  |
+
+
+### Structure: ` fills `
+
+- ` Array item ` — ` Reading `
+
+### Referenced types
+
+#### ` Boundary `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` holes ` | ` array<array<string>> ` | Yes |  |
+| ` outer ` | ` array<string> ` | Yes |  |
+
+
+#### ` Paint `
+
+` object \| object `
+
+
+
+- ` oneOf 1 ` — ` object `
+    - ` kind ` — ` "solid" ` (required in this object)
+- ` oneOf 2 ` — ` object `
+    - ` kind ` — ` "hatch" ` (required in this object)
+    - ` pattern ` — ` string ` (required in this object)
+    - ` pen_width_mm ` — ` number ` (required in this object): format: ` "double" `
+
+#### ` Reading `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` boundary ` | ` Boundary ` | Yes |  |
+| ` fill ` | ` string ` | Yes |  |
+| ` paint ` | ` Paint ` | Yes |  |
+| ` sheet ` | ` string ` | Yes |  |
+| ` sketch ` | ` string ` | Yes |  |
+| ` status ` | ` Status ` | Yes |  |
+| ` reason ` | ` string \| null ` | No |  |
+
+
+#### ` Status `
+
+` string `
+
+enum: ` ["current", "lost_boundary", "failed"] `
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "Boundary": {
+      "additionalProperties": false,
+      "properties": {
+        "holes": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "outer": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "outer",
+        "holes"
+      ],
+      "type": "object"
+    },
+    "Paint": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "solid",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "hatch",
+              "type": "string"
+            },
+            "pattern": {
+              "type": "string"
+            },
+            "pen_width_mm": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "pattern",
+            "pen_width_mm"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reading": {
+      "properties": {
+        "boundary": {
+          "$ref": "#/$defs/Boundary"
+        },
+        "fill": {
+          "type": "string"
+        },
+        "paint": {
+          "$ref": "#/$defs/Paint"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sheet": {
+          "type": "string"
+        },
+        "sketch": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/Status"
+        }
+      },
+      "required": [
+        "fill",
+        "sheet",
+        "sketch",
+        "boundary",
+        "paint",
+        "status"
+      ],
+      "type": "object"
+    },
+    "Status": {
+      "enum": [
+        "current",
+        "lost_boundary",
+        "failed"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "drawing": {
+      "type": "string"
+    },
+    "fills": {
+      "items": {
+        "$ref": "#/$defs/Reading"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "drawing",
+    "fills"
+  ],
+  "title": "Readings",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+fill?: exact fill id, else all fills in the open drawing. Reports complete boundary identity, paint and current, lost-boundary or failed status without changing saved geometry.
+```
+
+```json
+{
+  "disabled_reason": "open a drawing first (drawing.open, or drawing.create)",
+  "enabled": false,
+  "icon": "inspect",
+  "id": "drawing.fill.inspect",
+  "label": "Inspect Sheet Fill",
+  "panel": "",
+  "params": "fill?: exact fill id, else all fills in the open drawing. Reports complete boundary identity, paint and current, lost-boundary or failed status without changing saved geometry.",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/drawing.fill.inspect.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/drawing.fill.inspect.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/drawing.fill.inspect.md) | unchanged | output: modified |
+| 0.45.0 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

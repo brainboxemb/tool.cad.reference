@@ -1,0 +1,671 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "solid",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "solid.pattern.rectangular",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/solid.pattern.rectangular.html"
+}
+
+Rectangular Pattern
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/solid.pattern.rectangular.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/solid.pattern.rectangular.json)
+
+## Input JSON Schema
+
+Copy features, bodies or components in a row, or a grid with a second direction. Give one of \`features\`, \`bodies\` or \`components\`. One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` count1 ` | ` NumberExpr ` | Yes | How many along the first direction, the original included: a whole number or an expression that gives one. |
+| ` dir1 ` | ` PatternDir ` | Yes | The first direction. |
+| ` spacing1 ` | ` LengthExpr ` | Yes | The step between neighbours along the first direction. |
+| ` alignment ` | ` string ` | No | Where the original sits along the first direction. Default: right, the original at the start.; enum: ` ["left", "center", "right"] ` |
+| ` alignment2 ` | ` string ` | No | Where the original sits along the second direction. Default: right.; enum: ` ["left", "center", "right"] ` |
+| ` bodies ` | ` NameList \| null ` | No | The bodies to copy, by name. Used when \`components\` is left out or empty. |
+| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
+| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
+| ` components ` | ` NameList \| null ` | No | The components to place more of, by id or name. The reply then lists the new occurrences. |
+| ` count2 ` | ` NumberExpr \| null ` | No | How many along the second direction, the original included. |
+| ` dir2 ` | ` PatternDir \| null ` | No | A second direction, for a grid. Default: none, a single row. |
+| ` features ` | ` NameList \| null ` | No | The features to copy, by name. Used when \`bodies\` and \`components\` are left out or empty. |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
+| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` reversed ` | ` boolean ` | No | Flip the first direction; for an even count centred, selects the extra side. |
+| ` reversed2 ` | ` boolean ` | No | Flip the second direction. |
+| ` spacing2 ` | ` LengthExpr \| null ` | No | The step between neighbours along the second direction. |
+
+
+### Structure: ` bodies `
+
+- ` anyOf 1 ` — ` NameList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` body_names `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` components `
+
+- ` anyOf 1 ` — ` NameList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` count2 `
+
+- ` anyOf 1 ` — ` NumberExpr `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` dir2 `
+
+- ` anyOf 1 ` — ` PatternDir `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` features `
+
+- ` anyOf 1 ` — ` NameList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` participants `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` spacing2 `
+
+- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` LengthExpr `
+
+` number \| string `
+
+A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` NameList `
+
+` string \| array<string> `
+
+A name, or a list of names (at most 10000).
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+#### ` NumberExpr `
+
+` number \| string `
+
+A number with no unit, or an expression such as "k / 2".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` PatternDir `
+
+` array<number> \| object `
+
+A direction: \[x, y, z\] or \{"x", "y", "z"\}. Only its direction counts; the spacing sets the step.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` StringList `
+
+` string \| array<string> `
+
+A name, or a list of names.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "LengthExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+    },
+    "NameList": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      ],
+      "description": "A name, or a list of names (at most 10000)."
+    },
+    "NumberExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A number with no unit, or an expression such as \"k / 2\"."
+    },
+    "PatternDir": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A direction: [x, y, z] or {\"x\", \"y\", \"z\"}. Only its direction counts; the spacing sets the step."
+    },
+    "StringList": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      ],
+      "description": "A name, or a list of names."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Copy features, bodies or components in a row, or a grid with a second direction. Give one of\n`features`, `bodies` or `components`. One undo step.",
+  "properties": {
+    "alignment": {
+      "description": "Where the original sits along the first direction. Default: right, the original at the\nstart.",
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ],
+      "type": "string"
+    },
+    "alignment2": {
+      "description": "Where the original sits along the second direction. Default: right.",
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ],
+      "type": "string"
+    },
+    "bodies": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NameList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The bodies to copy, by name. Used when `components` is left out or empty."
+    },
+    "body_name": {
+      "default": null,
+      "description": "The new body's name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "body_names": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Names for the new bodies, in order."
+    },
+    "components": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NameList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The components to place more of, by id or name. The reply then lists the new occurrences."
+    },
+    "count1": {
+      "$ref": "#/$defs/NumberExpr",
+      "description": "How many along the first direction, the original included: a whole number or an\nexpression that gives one."
+    },
+    "count2": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NumberExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "How many along the second direction, the original included."
+    },
+    "dir1": {
+      "$ref": "#/$defs/PatternDir",
+      "description": "The first direction."
+    },
+    "dir2": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PatternDir"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A second direction, for a grid. Default: none, a single row."
+    },
+    "features": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NameList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The features to copy, by name. Used when `bodies` and `components` are left out or empty."
+    },
+    "name": {
+      "default": null,
+      "description": "The feature's name in the timeline.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "participants": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The bodies taking part, each an existing body or `*`; what that changes depends on the\nfeature."
+    },
+    "reversed": {
+      "description": "Flip the first direction; for an even count centred, selects the extra side.",
+      "type": "boolean"
+    },
+    "reversed2": {
+      "description": "Flip the second direction.",
+      "type": "boolean"
+    },
+    "spacing1": {
+      "$ref": "#/$defs/LengthExpr",
+      "description": "The step between neighbours along the first direction."
+    },
+    "spacing2": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LengthExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The step between neighbours along the second direction."
+    }
+  },
+  "required": [
+    "dir1",
+    "count1",
+    "spacing1"
+  ],
+  "title": "PatternRectangularParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What the patterns return: \`solid.pattern.rectangular\`, \`solid.pattern.circular\` and \`solid.pattern.path\` all finish through \`features::finish\_pattern\`.
+
+- ` anyOf 1 ` — ` FeatureResult `: With \`features\` or \`bodies\`.
+- ` anyOf 2 ` — ` object `: With \`components\`.
+    - ` occurrences ` — ` array<integer> ` (required in this object): The new occurrences' ids.
+        - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
+    - ` param_warnings ` — ` array<string> `: In the warn parameter-check mode: what the call's parameters got wrong.
+        - ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` FeatureNotice `
+
+` object `
+
+Something a feature's result tells the user without stopping them, with an action to take.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
+| ` message ` | ` string ` | Yes | The text to show. |
+
+
+#### ` FeatureResult `
+
+` object `
+
+What a feature command returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |
+| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
+| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+#### ` NoticeAction `
+
+` object `
+
+A command a notice offers to run.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |
+| ` label ` | ` string ` | Yes | The action's label. |
+| ` params ` | ` not specified ` | Yes | Its parameters. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "FeatureNotice": {
+      "description": "Something a feature's result tells the user without stopping them, with an action to take.",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/NoticeAction",
+          "description": "The command that changes the feature as the notice offers."
+        },
+        "contact": {
+          "description": "How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don't hold).",
+          "type": "string"
+        },
+        "message": {
+          "description": "The text to show.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message",
+        "contact",
+        "action"
+      ],
+      "type": "object"
+    },
+    "FeatureResult": {
+      "description": "What a feature command returns.",
+      "properties": {
+        "bodies": {
+          "description": "Every body after the feature.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "changed_bodies": {
+          "description": "Bodies that were there before and now have other geometry.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "created_bodies": {
+          "description": "The bodies the feature made.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "feature": {
+          "description": "The new feature's id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ms": {
+          "description": "How long the feature took to evaluate, in milliseconds.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The new feature's name.",
+          "type": "string"
+        },
+        "notice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FeatureNotice"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body."
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "removed_bodies": {
+          "description": "Bodies that are gone.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "warning": {
+          "description": "A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "feature",
+        "name",
+        "bodies",
+        "created_bodies",
+        "changed_bodies",
+        "removed_bodies",
+        "warning",
+        "ms"
+      ],
+      "type": "object"
+    },
+    "NoticeAction": {
+      "description": "A command a notice offers to run.",
+      "properties": {
+        "command": {
+          "description": "The command's id.",
+          "type": "string"
+        },
+        "label": {
+          "description": "The action's label.",
+          "type": "string"
+        },
+        "params": {
+          "description": "Its parameters."
+        }
+      },
+      "required": [
+        "label",
+        "command",
+        "params"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/FeatureResult",
+      "description": "With `features` or `bodies`."
+    },
+    {
+      "description": "With `components`.",
+      "properties": {
+        "occurrences": {
+          "description": "The new occurrences' ids.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "occurrences"
+      ],
+      "type": "object"
+    }
+  ],
+  "description": "What the patterns return: `solid.pattern.rectangular`, `solid.pattern.circular` and\n`solid.pattern.path` all finish through `features::finish_pattern`.",
+  "title": "PatternResult"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+features: [names] | bodies: [names] | components: [names]; dir1: [x,y,z]; count1; spacing1; dir2?, count2?, spacing2?; alignment?, alignment2?: left|center|right (default right; counts include the original); reversed?, reversed2?: bool (Flip)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "pattern_rect",
+  "id": "solid.pattern.rectangular",
+  "label": "Rectangular Pattern",
+  "panel": "CREATE",
+  "params": "features: [names] | bodies: [names] | components: [names]; dir1: [x,y,z]; count1; spacing1; dir2?, count2?, spacing2?; alignment?, alignment2?: left|center|right (default right; counts include the original); reversed?, reversed2?: bool (Flip)",
+  "shortcut": null,
+  "tab": "SOLID"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/solid.pattern.rectangular.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/solid.pattern.rectangular.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/solid.pattern.rectangular.md) | metadata changed | input: modified, output: modified |
+| 0.45.0 (current) | unchanged | input: introduced, output: introduced |
+| [0.43.0](../../0.43.0/commands/solid.pattern.rectangular.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/solid.pattern.rectangular.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

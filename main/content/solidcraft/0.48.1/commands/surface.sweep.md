@@ -1,0 +1,1070 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "surface",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "surface.sweep",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/surface.sweep.html"
+}
+
+Surface Sweep
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/surface.sweep.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/surface.sweep.json)
+
+## Input JSON Schema
+
+Sweep sketch curves or profile boundaries along a path of sketch curves into a surface body: walls only, no caps. A path with corners, or of 3D curves, gives ruled walls mitred at the corners. \`participants\` changes nothing here.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
+| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
+| ` curves ` | ` StringList \| null ` | No | Curve ids to sweep, at most 1000: open or closed chains of curves meeting end to end. |
+| ` exact_regions ` | ` boolean \| null ` | No | Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face's projected outline) cuts into regions takes the whole drawn profile. The dialogs send \`true\`: they highlight the regions they pick.; default: ` null ` |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
+| ` orientation ` | ` SweepOrientation \| null ` | No | How the profile turns as it follows the path. Default: perpendicular. |
+| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` path ` | ` StringList ` | No | The path's curve ids, in order along the path: 1 to 1000. Not needed when the path is a body's edges. |
+| ` path_body ` | ` string \| null ` | No | The name of the body whose edges are the path, instead of a sketch's curves. |
+| ` path_edges ` | ` PathEdgePoints ` | No | The points on that body's edges that are the path, 1 to 1000. |
+| ` path_sketch ` | ` SketchRef ` | No | The sketch holding the path, by id or name. Not needed when the path is a body's edges. |
+| ` profiles ` | ` Profiles ` | No | Which of the sketch's profiles to sweep the boundaries of. Default: all of them when no \`curves\` are given, else none. |
+| ` rail_fit ` | ` RailFit \| null ` | No | How the rails reshape the profile. Default: scale. Used only with \`rails\`. |
+| ` rails ` | ` SweepRails \| null ` | No | Guide rails, each meeting every plane square to the path once along it, followed from the end nearest the path's start. One rail turns the profile so that its point where the rail starts stays on the rail, and scales it with the rail's distance from the path; two rails carry it between them, its points where they start staying on both. The path must have no sharp corners. |
+| ` scale ` | ` NumberExpr \| null ` | No | The profile's scale at the end of the path, changing linearly along it from 1 at the start: 0.01 to 100. Default: 1. |
+| ` sketch ` | ` IdOrName ` | No | The sketch holding the curves or profiles, by id or name. Default: the active sketch, else the last one. |
+| ` twist ` | ` AngleExpr \| null ` | No | How far the profile turns about the path over its length, from none at the start: within four turns (1440 deg) either way. Default: none. |
+
+
+### Structure: ` body_names `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` curves `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` orientation `
+
+- ` anyOf 1 ` — ` SweepOrientation `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` participants `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` rail_fit `
+
+- ` anyOf 1 ` — ` RailFit `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` rails `
+
+- ` anyOf 1 ` — ` SweepRails `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` scale `
+
+- ` anyOf 1 ` — ` NumberExpr `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` twist `
+
+- ` anyOf 1 ` — ` AngleExpr `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` AngleExpr `
+
+` number \| string `
+
+An angle: a number of degrees, or an expression such as "30 deg" or "a / 2".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` IdOrName `
+
+` number \| string `
+
+A feature's id (a number) or its name.
+
+
+#### ` NumberExpr `
+
+` number \| string `
+
+A number with no unit, or an expression such as "k / 2".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` PathEdgePoints `
+
+` array<Point3> `
+
+The points on the body's edges that are the path, one on each edge of the chain: 1 to 1000.; minItems: ` 1 `; maxItems: ` 1000 `
+
+- ` Array item ` — ` Point3 `
+
+#### ` Point2 `
+
+` array<number> \| object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` Point3 `
+
+` array<number> \| object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` Profiles `
+
+` string \| integer \| array<integer> \| array<object> \| array<array<string> \| object \| object> \| object \| object \| object `
+
+Which sketch profiles to use: "all" (the default, any case), an index, or a list of indices, of \{"point": \[x, y\]\} inside a profile, or of curve selections (a list of curve ids, \{"curves": \[ids\]\} or \{"loops": \[...\]\}). Picks by index or point are stored by the curves around the profile.
+
+- ` anyOf 1 ` — ` string `: pattern: ` "^[Aa][Ll][Ll]$" `
+- ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
+- ` anyOf 3 ` — ` array<integer> `: minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
+- ` anyOf 4 ` — ` array<object> `: minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` object `
+        - ` point ` — ` Point2 ` (required in this object)
+- ` anyOf 5 ` — ` array<array<string> \| object \| object> `: minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` array<string> \| object \| object `
+        - ` anyOf 1 ` — ` array<string> `: minItems: ` 1 `
+            - ` Array item ` — ` string `
+        - ` anyOf 2 ` — ` object `
+            - ` curves ` — ` string \| array<string> ` (required in this object)
+                - Further nesting: see exact JSON Schema.
+        - ` anyOf 3 ` — ` object `
+            - ` loops ` — ` array<object> ` (required in this object): minItems: ` 1 `
+                - Further nesting: see exact JSON Schema.
+- ` anyOf 6 ` — ` object \| object \| object `: Internal selections written by the app.
+    - ` anyOf 1 ` — ` object `
+        - ` type ` — ` enum ` (required in this object): enum: ` ["whole_boundaries"] `
+    - ` anyOf 2 ` — ` object `
+        - ` offset_boundaries ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+            - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
+    - ` anyOf 3 ` — ` object `
+        - ` associations ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+            - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
+        - ` type ` — ` enum ` (required in this object): enum: ` ["offset_boundaries"] `
+
+#### ` RailFit `
+
+` string `
+
+How guide rails reshape the profile: scale (the default) grows and shrinks it evenly with the distance from the path to the rail (between the rails); stretch only across to the rail (between the rails). Matching ignores case.; enum: ` ["scale", "stretch"] `
+
+
+#### ` SketchRef `
+
+` number \| string `
+
+A sketch's feature id (a number) or its name.
+
+
+#### ` StringList `
+
+` string \| array<string> `
+
+A name, or a list of names.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+#### ` SweepOrientation `
+
+` string \| Point3 \| object `
+
+How the profile turns as it follows the path: perpendicular (the default), square to the path and turning with it; parallel, as drawn, moving without turning (the path must keep crossing the profile's plane); or a direction, \[x, y, z\], \{"x", "y", "z"\} or \{"direction": \[x, y, z\]\}, not zero: square to the path, its turn about the path fixed so that the direction's projection onto the profile stays where it was at the start. Matching ignores case.
+
+- ` anyOf 1 ` — ` string `: enum: ` ["perpendicular", "parallel"] `
+- ` anyOf 2 ` — ` Point3 `
+- ` anyOf 3 ` — ` object `
+    - ` direction ` — ` Point3 ` (required in this object)
+
+#### ` SweepRails `
+
+` array<object> `
+
+One or two guide rails, each \{"sketch"?: the sketch its curves are in (default: the path's sketch), "curves": its curve ids in order, 1 to 1000 (one id may be given as text)\}.; minItems: ` 1 `; maxItems: ` 2 `
+
+- ` Array item ` — ` object `
+    - ` curves ` — ` string \| array<string> ` (required in this object)
+        - ` anyOf 1 ` — ` string `
+        - ` anyOf 2 ` — ` array<string> `: minItems: ` 1 `; maxItems: ` 1000 `
+            - ` Array item ` — ` string `
+    - ` sketch ` — ` SketchRef \| null `
+        - ` anyOf 1 ` — ` SketchRef `
+        - ` anyOf 2 ` — ` null `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "AngleExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "An angle: a number of degrees, or an expression such as \"30 deg\" or \"a / 2\"."
+    },
+    "IdOrName": {
+      "description": "A feature's id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "NumberExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A number with no unit, or an expression such as \"k / 2\"."
+    },
+    "PathEdgePoints": {
+      "description": "The points on the body's edges that are the path, one on each edge of the chain: 1 to 1000.",
+      "items": {
+        "$ref": "#/$defs/Point3"
+      },
+      "maxItems": 1000,
+      "minItems": 1,
+      "type": "array"
+    },
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    },
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    },
+    "Profiles": {
+      "anyOf": [
+        {
+          "pattern": "^[Aa][Ll][Ll]$",
+          "type": "string"
+        },
+        {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "items": {
+            "properties": {
+              "point": {
+                "$ref": "#/$defs/Point2"
+              }
+            },
+            "required": [
+              "point"
+            ],
+            "type": "object"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "items": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "properties": {
+                  "curves": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "curves"
+                ],
+                "type": "object"
+              },
+              {
+                "not": {
+                  "required": [
+                    "curves"
+                  ]
+                },
+                "properties": {
+                  "loops": {
+                    "items": {
+                      "properties": {
+                        "curves": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "items": {
+                                "type": "string"
+                              },
+                              "minItems": 1,
+                              "type": "array"
+                            }
+                          ]
+                        },
+                        "outer": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "curves"
+                      ],
+                      "type": "object"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "loops"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "not": {
+            "items": {
+              "required": [
+                "point"
+              ],
+              "type": "object"
+            }
+          },
+          "type": "array"
+        },
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "whole_boundaries"
+                  ]
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "type": "object"
+            },
+            {
+              "not": {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "whole_boundaries"
+                    ]
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "properties": {
+                "offset_boundaries": {
+                  "items": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 128,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "offset_boundaries"
+              ],
+              "type": "object"
+            },
+            {
+              "not": {
+                "required": [
+                  "offset_boundaries"
+                ]
+              },
+              "properties": {
+                "associations": {
+                  "items": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 128,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "type": {
+                  "enum": [
+                    "offset_boundaries"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "associations"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "Internal selections written by the app."
+        }
+      ],
+      "description": "Which sketch profiles to use: \"all\" (the default, any case), an index, or a list of indices, of {\"point\": [x, y]} inside a profile, or of curve selections (a list of curve ids, {\"curves\": [ids]} or {\"loops\": [...]}). Picks by index or point are stored by the curves around the profile."
+    },
+    "RailFit": {
+      "description": "How guide rails reshape the profile: scale (the default) grows and shrinks it evenly with the distance from the path to the rail (between the rails); stretch only across to the rail (between the rails). Matching ignores case.",
+      "enum": [
+        "scale",
+        "stretch"
+      ],
+      "type": "string"
+    },
+    "SketchRef": {
+      "description": "A sketch's feature id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "StringList": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      ],
+      "description": "A name, or a list of names."
+    },
+    "SweepOrientation": {
+      "anyOf": [
+        {
+          "enum": [
+            "perpendicular",
+            "parallel"
+          ],
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/Point3"
+        },
+        {
+          "properties": {
+            "direction": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "required": [
+            "direction"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "How the profile turns as it follows the path: perpendicular (the default), square to the path and turning with it; parallel, as drawn, moving without turning (the path must keep crossing the profile's plane); or a direction, [x, y, z], {\"x\", \"y\", \"z\"} or {\"direction\": [x, y, z]}, not zero: square to the path, its turn about the path fixed so that the direction's projection onto the profile stays where it was at the start. Matching ignores case."
+    },
+    "SweepRails": {
+      "description": "One or two guide rails, each {\"sketch\"?: the sketch its curves are in (default: the path's sketch), \"curves\": its curve ids in order, 1 to 1000 (one id may be given as text)}.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "curves": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 1000,
+                "minItems": 1,
+                "type": "array"
+              }
+            ]
+          },
+          "sketch": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SketchRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "curves"
+        ],
+        "type": "object"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sweep sketch curves or profile boundaries along a path of sketch curves into a surface body:\nwalls only, no caps. A path with corners, or of 3D curves, gives ruled walls mitred at the\ncorners. `participants` changes nothing here.",
+  "properties": {
+    "body_name": {
+      "default": null,
+      "description": "The new body's name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "body_names": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Names for the new bodies, in order."
+    },
+    "curves": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Curve ids to sweep, at most 1000: open or closed chains of curves meeting end to end."
+    },
+    "exact_regions": {
+      "default": null,
+      "description": "Each index or point pick is exactly the region it names. Without it, a pick on a drawn\nprofile that reference geometry (a face's projected outline) cuts into regions takes the\nwhole drawn profile. The dialogs send `true`: they highlight the regions they pick.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "name": {
+      "default": null,
+      "description": "The feature's name in the timeline.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "orientation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SweepOrientation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "How the profile turns as it follows the path. Default: perpendicular."
+    },
+    "participants": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The bodies taking part, each an existing body or `*`; what that changes depends on the\nfeature."
+    },
+    "path": {
+      "$ref": "#/$defs/StringList",
+      "description": "The path's curve ids, in order along the path: 1 to 1000. Not needed when the path is a\nbody's edges."
+    },
+    "path_body": {
+      "description": "The name of the body whose edges are the path, instead of a sketch's curves.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "path_edges": {
+      "$ref": "#/$defs/PathEdgePoints",
+      "description": "The points on that body's edges that are the path, 1 to 1000."
+    },
+    "path_sketch": {
+      "$ref": "#/$defs/SketchRef",
+      "description": "The sketch holding the path, by id or name. Not needed when the path is a body's edges."
+    },
+    "profiles": {
+      "$ref": "#/$defs/Profiles",
+      "description": "Which of the sketch's profiles to sweep the boundaries of. Default: all of them when no\n`curves` are given, else none."
+    },
+    "rail_fit": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RailFit"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "How the rails reshape the profile. Default: scale. Used only with `rails`."
+    },
+    "rails": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SweepRails"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Guide rails, each meeting every plane square to the path once along it, followed from the\nend nearest the path's start. One rail turns the profile so that its point where the rail\nstarts stays on the rail, and scales it with the rail's distance from the path; two rails\ncarry it between them, its points where they start staying on both. The path must have no\nsharp corners."
+    },
+    "scale": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NumberExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The profile's scale at the end of the path, changing linearly along it from 1 at the\nstart: 0.01 to 100. Default: 1."
+    },
+    "sketch": {
+      "$ref": "#/$defs/IdOrName",
+      "description": "The sketch holding the curves or profiles, by id or name. Default: the active sketch, else\nthe last one."
+    },
+    "twist": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AngleExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "How far the profile turns about the path over its length, from none at the start: within\nfour turns (1440 deg) either way. Default: none."
+    }
+  },
+  "title": "SurfaceSweepParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What a feature command returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |
+| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` changed_bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` created_bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` notice `
+
+- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` removed_bodies `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` FeatureNotice `
+
+` object `
+
+Something a feature's result tells the user without stopping them, with an action to take.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
+| ` message ` | ` string ` | Yes | The text to show. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` NoticeAction `
+
+` object `
+
+A command a notice offers to run.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |
+| ` label ` | ` string ` | Yes | The action's label. |
+| ` params ` | ` not specified ` | Yes | Its parameters. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "FeatureNotice": {
+      "description": "Something a feature's result tells the user without stopping them, with an action to take.",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/NoticeAction",
+          "description": "The command that changes the feature as the notice offers."
+        },
+        "contact": {
+          "description": "How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don't hold).",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "message": {
+          "description": "The text to show.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message",
+        "contact",
+        "action"
+      ],
+      "type": "object"
+    },
+    "NoticeAction": {
+      "description": "A command a notice offers to run.",
+      "properties": {
+        "command": {
+          "description": "The command's id.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "label": {
+          "description": "The action's label.",
+          "type": "string"
+        },
+        "params": {
+          "description": "Its parameters."
+        }
+      },
+      "required": [
+        "label",
+        "command",
+        "params"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What a feature command returns.",
+  "properties": {
+    "bodies": {
+      "description": "Every body after the feature.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "changed_bodies": {
+      "description": "Bodies that were there before and now have other geometry.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "created_bodies": {
+      "description": "The bodies the feature made.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "feature": {
+      "description": "The new feature's id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "ms": {
+      "description": "How long the feature took to evaluate, in milliseconds.",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "The new feature's name.",
+      "type": "string"
+    },
+    "notice": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FeatureNotice"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body."
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "removed_bodies": {
+      "description": "Bodies that are gone.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "warning": {
+      "description": "A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "feature",
+    "name",
+    "bodies",
+    "created_bodies",
+    "changed_bodies",
+    "removed_bodies",
+    "warning",
+    "ms"
+  ],
+  "title": "FeatureResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+sketch?: id|name; curves?: [curve ids] and/or profiles? (as surface.extrude); path_sketch: sketch; path: [curve ids in order] (a path with corners, or 3D curves, gives ruled walls mitred at the corners); path_body?: body name; path_edges?: [points on its edges] (the path is a chain of that body's edges, instead of a sketch's curves); orientation?, twist?, scale?, rails?, rail_fit? (as solid.sweep); name?, body_name? (a surface body, no caps)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "surface_sweep",
+  "id": "surface.sweep",
+  "label": "Surface Sweep",
+  "panel": "CREATE",
+  "params": "sketch?: id|name; curves?: [curve ids] and/or profiles? (as surface.extrude); path_sketch: sketch; path: [curve ids in order] (a path with corners, or 3D curves, gives ruled walls mitred at the corners); path_body?: body name; path_edges?: [points on its edges] (the path is a chain of that body's edges, instead of a sketch's curves); orientation?, twist?, scale?, rails?, rail_fit? (as solid.sweep); name?, body_name? (a surface body, no caps)",
+  "shortcut": null,
+  "tab": "SURFACE"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/surface.sweep.md) | metadata changed | input: modified |
+| [0.49.0](../../0.49.0/commands/surface.sweep.md) | unchanged | unchanged |
+| 0.48.1 (current) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/surface.sweep.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/surface.sweep.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/surface.sweep.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

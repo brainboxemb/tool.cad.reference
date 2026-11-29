@@ -1,0 +1,279 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "sketch.extend",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/sketch.extend.html"
+}
+
+Extend
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.extend.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.extend.json)
+
+## Input JSON Schema
+
+Extend a line or arc to the nearest curve in its way (\`curve\` and \`at\`), or grow two lines or arcs until they meet and join them there (\`curves\`). A line with nothing in its way runs on to the reach the preview shows; an arc grows along its circle and closes into a whole circle when nothing stops it. One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` at ` | ` ExtendAt ` | No | With \`curve\`: a point near the end to extend. With \`curves\`: one point per curve, the end to grow (default: the end of each nearest the meeting point). |
+| ` curve ` | ` string ` | No | The curve to extend, by id. Not with \`curves\`. |
+| ` curves ` | ` array<string> ` | No | Two lines or arcs of the sketch to grow until they meet, 2 ids, joined where they meet. Not with \`curve\`.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+
+
+### Structure: ` curves `
+
+- ` Array item ` — ` string `
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` ExtendAt `
+
+` Point2 \| array<Point2> `
+
+With \`curve\`: a point near the end to extend, \[x, y\] in mm. With \`curves\`: one point per curve, \[\[x, y\], \[x, y\]\].
+
+- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 2 ` — ` array<Point2> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` Point2 `
+
+#### ` Point2 `
+
+` array<number> \| object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "ExtendAt": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Point2"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/Point2"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      ],
+      "description": "With `curve`: a point near the end to extend, [x, y] in mm. With `curves`: one point per curve, [[x, y], [x, y]]."
+    },
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "curve",
+        "at"
+      ]
+    },
+    {
+      "required": [
+        "curves"
+      ]
+    }
+  ],
+  "description": "Extend a line or arc to the nearest curve in its way (`curve` and `at`), or grow two lines or\narcs until they meet and join them there (`curves`). A line with nothing in its way runs on\nto the reach the preview shows; an arc grows along its circle and closes into a whole circle\nwhen nothing stops it. One undo step.",
+  "not": {
+    "required": [
+      "curve",
+      "curves"
+    ]
+  },
+  "properties": {
+    "at": {
+      "$ref": "#/$defs/ExtendAt",
+      "description": "With `curve`: a point near the end to extend. With `curves`: one point per curve, the\nend to grow (default: the end of each nearest the meeting point)."
+    },
+    "curve": {
+      "description": "The curve to extend, by id. Not with `curves`.",
+      "type": "string"
+    },
+    "curves": {
+      "description": "Two lines or arcs of the sketch to grow until they meet, 2 ids, joined where they meet.\nNot with `curve`.",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch (default: the one being edited)."
+    }
+  },
+  "title": "ExtendParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.extend\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` moved ` | ` string ` | Yes | What moved or was made: the id of the point the line's end moved to or the new curve's id for one curve; the meeting point's id for two. |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.extend` returns.",
+  "properties": {
+    "moved": {
+      "description": "What moved or was made: the id of the point the line's end moved to or the new curve's\nid for one curve; the meeting point's id for two.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "moved",
+    "sketch"
+  ],
+  "title": "ExtendResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+curve: id, at: [x,y] near the end to extend (a line runs on to the nearest curve, or the previewed reach when nothing is in the way; an arc grows along its circle and closes into a whole circle when nothing stops it) | curves: [id, id] (two lines or arcs of this sketch, grown until they meet and joined there), at?: [[x,y],[x,y]] (one point per curve: the end to grow; default the end nearest the meeting point). `curve` and `curves` exclude each other; the two-curve form returns moved: the meeting point's id
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "extend",
+  "id": "sketch.extend",
+  "label": "Extend",
+  "panel": "MODIFY",
+  "params": "curve: id, at: [x,y] near the end to extend (a line runs on to the nearest curve, or the previewed reach when nothing is in the way; an arc grows along its circle and closes into a whole circle when nothing stops it) | curves: [id, id] (two lines or arcs of this sketch, grown until they meet and joined there), at?: [[x,y],[x,y]] (one point per curve: the end to grow; default the end nearest the meeting point). `curve` and `curves` exclude each other; the two-curve form returns moved: the meeting point's id",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.extend.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.extend.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.extend.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.extend.md) | unchanged | unchanged |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.extend.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

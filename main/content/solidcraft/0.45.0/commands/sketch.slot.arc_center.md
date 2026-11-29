@@ -1,0 +1,332 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "sketch.slot.arc_center",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/sketch.slot.arc_center.html"
+}
+
+Center Point Arc Slot
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.slot.arc_center.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.slot.arc_center.json)
+
+## Input JSON Schema
+
+Draw a slot along an arc from its centre, the start of its centre arc and its end or sweep. Returns \`centre\_arc\`: the construction arc along the slot's middle.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` center ` | ` Point2 ` | Yes | The centre of the arcs, \[x, y\] in mm. |
+| ` start ` | ` Point2 ` | Yes | The centre arc's start, \[x, y\] in mm; its distance from \`center\` is the arc's radius. |
+| ` width ` | ` LengthExpr ` | Yes | The slot's width, in mm: a number, or an expression over the design's parameters, which makes the width a dimension driven by them. Positive. |
+| ` end ` | ` Point2 ` | No | Without \`sweep\`: a point in the direction of the centre arc's end from \`center\` (the arc runs counter-clockwise from \`start\` to it), \[x, y\] in mm. |
+| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` sweep ` | ` Sweep ` | No | How far the centre arc turns counter-clockwise, in degrees (0 to 360, not including either). Wins over \`end\`, which is then not read. |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` LengthExpr `
+
+` number \| string `
+
+A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` Point2 `
+
+` array<number> \| object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+#### ` Sweep `
+
+` number `
+
+The sweep in degrees, counter-clockwise from \`start\`; the sketch refuses one that is not above 0 and below 360.; exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "LengthExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+    },
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    },
+    "Sweep": {
+      "description": "The sweep in degrees, counter-clockwise from `start`; the sketch refuses one that is not above 0 and below 360.",
+      "exclusiveMaximum": 1000000000.0,
+      "exclusiveMinimum": -1000000000.0,
+      "type": "number"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "sweep"
+      ]
+    },
+    {
+      "required": [
+        "end"
+      ]
+    }
+  ],
+  "description": "Draw a slot along an arc from its centre, the start of its centre arc and its end or sweep.\nReturns `centre_arc`: the construction arc along the slot's middle.",
+  "properties": {
+    "center": {
+      "$ref": "#/$defs/Point2",
+      "description": "The centre of the arcs, [x, y] in mm."
+    },
+    "end": {
+      "$ref": "#/$defs/Point2",
+      "description": "Without `sweep`: a point in the direction of the centre arc's end from `center` (the arc\nruns counter-clockwise from `start` to it), [x, y] in mm."
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch (default: the one being edited)."
+    },
+    "start": {
+      "$ref": "#/$defs/Point2",
+      "description": "The centre arc's start, [x, y] in mm; its distance from `center` is the arc's radius."
+    },
+    "sweep": {
+      "$ref": "#/$defs/Sweep",
+      "description": "How far the centre arc turns counter-clockwise, in degrees (0 to 360, not including\neither). Wins over `end`, which is then not read."
+    },
+    "width": {
+      "$ref": "#/$defs/LengthExpr",
+      "description": "The slot's width, in mm: a number, or an expression over the design's parameters, which\nmakes the width a dimension driven by them. Positive."
+    }
+  },
+  "required": [
+    "center",
+    "start",
+    "width"
+  ],
+  "title": "ArcSlotCenterParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.slot.arc\_three\_point\` and \`sketch.slot.arc\_center\` return.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` centre_arc ` | ` string \| null ` | Yes | The id of the construction arc along the slot's middle. |
+| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints made. |
+| ` curves ` | ` array<string> ` | Yes | The ids of the curves made. |
+| ` middle ` | ` string \| null ` | Yes | The point held halfway along the construction centre arc. |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` constraints `
+
+- ` Array item ` — ` string `
+
+### Structure: ` curves `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.slot.arc_three_point` and `sketch.slot.arc_center` return.",
+  "properties": {
+    "centre_arc": {
+      "description": "The id of the construction arc along the slot's middle.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "constraints": {
+      "description": "The ids of the constraints made.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "created": {
+      "description": "What it added: `{points, curves, constraints, dimensions}`."
+    },
+    "curves": {
+      "description": "The ids of the curves made.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "middle": {
+      "description": "The point held halfway along the construction centre arc.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "curves",
+    "constraints",
+    "sketch",
+    "centre_arc",
+    "middle"
+  ],
+  "title": "ArcSlotResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+center, start: centre arc start, end: direction of the centre arc end (counter-clockwise) or sweep: degrees (0 < sweep < 360), width: number or expression (an expression naming a parameter is a dimension driven by it); returns centre_arc and middle. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "arc_slot_center",
+  "id": "sketch.slot.arc_center",
+  "label": "Center Point Arc Slot",
+  "panel": "CREATE",
+  "params": "center, start: centre arc start, end: direction of the centre arc end (counter-clockwise) or sweep: degrees (0 < sweep < 360), width: number or expression (an expression naming a parameter is a dimension driven by it); returns centre_arc and middle. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.slot.arc_center.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.slot.arc_center.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.slot.arc_center.md) | unchanged | output: modified |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/sketch.slot.arc_center.md) | metadata changed | input: modified |
+| [0.42.0](../../0.42.0/commands/sketch.slot.arc_center.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

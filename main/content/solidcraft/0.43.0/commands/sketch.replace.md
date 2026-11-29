@@ -1,0 +1,229 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "sketch.replace",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/sketch.replace.html"
+}
+
+Replace Sketch
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.replace.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.replace.json)
+
+## Input JSON Schema
+
+Replace the contents of a sketch with a copy of another sketch's, in one undo step. The sketch keeps its plane, its place in the timeline and the features built on it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` from ` | ` SketchRef ` | Yes | The sketch whose curves, points, constraints, dimensions and texts take its place. |
+| ` file ` | ` string \| null ` | No | A design file \`from\` is in (default: this design).; default: ` null ` |
+| ` sketch ` | ` SketchRef \| null ` | No | The sketch to replace (default: the one being edited). |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchRef `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` SketchRef `
+
+` number \| string `
+
+A sketch's feature id (a number) or its name.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "SketchRef": {
+      "description": "A sketch's feature id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Replace the contents of a sketch with a copy of another sketch's, in one undo step. The sketch\nkeeps its plane, its place in the timeline and the features built on it.",
+  "properties": {
+    "file": {
+      "default": null,
+      "description": "A design file `from` is in (default: this design).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "from": {
+      "$ref": "#/$defs/SketchRef",
+      "description": "The sketch whose curves, points, constraints, dimensions and texts take its place."
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch to replace (default: the one being edited)."
+    }
+  },
+  "required": [
+    "from"
+  ],
+  "title": "ReplaceParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.replace\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` constraints ` | ` array<string> ` | Yes | Its new constraints' and dimensions' ids. |
+| ` curves ` | ` array<string> ` | Yes | The sketch's new curves' ids. |
+| ` from ` | ` string ` | Yes | The sketch the contents came from. |
+| ` points ` | ` array<string> ` | Yes | Its new lone points' ids. |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` sketch_id ` | ` integer ` | Yes | The replaced sketch's feature id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` file ` | ` string \| null ` | No | The design file it is in, when not this design. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` constraints `
+
+- ` Array item ` — ` string `
+
+### Structure: ` curves `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` points `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.replace` returns.",
+  "properties": {
+    "constraints": {
+      "description": "Its new constraints' and dimensions' ids.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "curves": {
+      "description": "The sketch's new curves' ids.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "file": {
+      "description": "The design file it is in, when not this design.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "from": {
+      "description": "The sketch the contents came from.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "points": {
+      "description": "Its new lone points' ids.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    },
+    "sketch_id": {
+      "description": "The replaced sketch's feature id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "sketch_id",
+    "from",
+    "curves",
+    "points",
+    "constraints",
+    "sketch"
+  ],
+  "title": "Replaced",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+sketch?: the sketch to replace (default: the active sketch); from: the sketch whose contents take its place (id or name); file?: a design file `from` is in (default: this design). The sketch keeps its plane, place in the timeline and the features built on it; its curves, points, constraints, dimensions and texts become a copy of `from`'s, at the same sketch coordinates (one undo step)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "sketch",
+  "id": "sketch.replace",
+  "label": "Replace Sketch",
+  "panel": "",
+  "params": "sketch?: the sketch to replace (default: the active sketch); from: the sketch whose contents take its place (id or name); file?: a design file `from` is in (default: this design). The sketch keeps its plane, place in the timeline and the features built on it; its curves, points, constraints, dimensions and texts become a copy of `from`'s, at the same sketch coordinates (one undo step)",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.replace.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.replace.md) | metadata changed | input: modified, output: modified |
+| [0.48.1](../../0.48.1/commands/sketch.replace.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.replace.md) | unchanged | unchanged |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.replace.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

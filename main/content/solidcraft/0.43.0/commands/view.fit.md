@@ -1,0 +1,58 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "view",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "view.fit",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/view.fit.html"
+}
+
+Fit
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/view.fit.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/view.fit.json)
+
+## Input JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Output JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+no parameters → frame the active canvas or selection; display only
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "fit",
+  "id": "view.fit",
+  "label": "Fit",
+  "panel": "",
+  "params": "no parameters → frame the active canvas or selection; display only",
+  "shortcut": "F6",
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/view.fit.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/view.fit.md) | metadata changed | unchanged |
+| [0.48.1](../../0.48.1/commands/view.fit.md) | unchanged | input: introduced, output: introduced |
+| [0.45.0](../../0.45.0/commands/view.fit.md) | metadata changed | unchanged |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/view.fit.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

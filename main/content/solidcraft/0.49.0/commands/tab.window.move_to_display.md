@@ -1,0 +1,132 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "tab",
+  "referenceKind": "command",
+  "referenceVersion": "0.49.0",
+  "title": "tab.window.move_to_display",
+  "type": "reference",
+  "url": "/solidcraft/0.49.0/commands/tab.window.move_to_display.html"
+}
+
+Move Window to Display
+
+[Registry JSON](../../../../solidcraft/0.49.0/commands/tab.window.move_to_display.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/tab.window.move_to_display.json)
+
+## Input JSON Schema
+
+Move a native view window to a numbered display.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` display ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
+| ` window ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Move a native view window to a numbered display.",
+  "properties": {
+    "display": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "window": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "window",
+    "display"
+  ],
+  "title": "TabWindowDisplayParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+Move a native view window to a numbered display.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` display ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
+| ` window ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Move a native view window to a numbered display.",
+  "properties": {
+    "display": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "window": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "window",
+    "display"
+  ],
+  "title": "TabWindowDisplayParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+window: a pop-out id; display: a zero-based display index → window, display
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "window_other",
+  "id": "tab.window.move_to_display",
+  "label": "Move Window to Display",
+  "panel": "",
+  "params": "window: a pop-out id; display: a zero-based display index → window, display",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/tab.window.move_to_display.md) | unchanged | unchanged |
+| 0.49.0 (current) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/tab.window.move_to_display.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

@@ -1,0 +1,1391 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "solid",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "solid.align",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/solid.align.html"
+}
+
+Align
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/solid.align.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/solid.align.json)
+
+## Input JSON Schema
+
+Move bodies so that a point, face, plane or frame on them meets another one, as a feature in the timeline (one undo step). Each side is one of: a point (\`from\`, \`to\`), a planar face picked by a point on it (\`from\_face\`, \`to\_face\`), a plane (\`from\_plane\`, \`to\_plane\`) or a frame (\`from\_frame\`, \`to\_frame\`); give one key for each side. A plane or a frame is worked out again whenever the design changes, so the bodies follow it. Faces, planes and frames also turn the bodies so that they meet (the first side's face against the second's, or with \`flip\` side by side); a point onto a plane moves along the plane's normal. \`axes\` keeps the move to some world axes and only goes with two points. Align makes no body, so \`body\_name\` and \`body\_names\` do nothing here (as for Remove), and \`participants\` changes nothing in the result.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bodies ` | ` string \| array<string> ` | Yes | The bodies to move, by name: one, or a list of 1 to 10 000. |
+| ` angle ` | ` AngleExpr \| null ` | No | A turn about the target's direction (a face's normal, a plane's normal or a frame's z) after the move, in degrees or an expression. Needs a face, a plane or a frame as the target. Default: none. |
+| ` axes ` | ` AlignAxes ` | No | Which world axes the offset moves along, with a point on each side: \[x, y, z\] booleans, at least one true. Default: all three. Refused with a face, plane or frame. |
+| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
+| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
+| ` flip ` | ` boolean \| null ` | No | With faces, planes or frames: true turns the bodies so that the two normals point the same way, instead of facing each other. Default: false.; default: ` null ` |
+| ` from ` | ` AlignPoint ` | No | Where the move starts, on the bodies. Not read when \`from\_face\` is a point; not with \`from\_plane\` or \`from\_frame\` (the handler refuses both). |
+| ` from_face ` | ` Point3 ` | No | A point on a planar face of the bodies to start from: the bodies turn so that the face meets the target's. When it is a point, \`from\` is not read. Not with \`from\_plane\` or \`from\_frame\`. |
+| ` from_frame ` | ` AlignFrame ` | No | A frame to start from, in place of the point, face or plane; the bodies turn so that it meets the target. Not with \`from\`, \`from\_face\` or \`from\_plane\`. |
+| ` from_plane ` | ` Plane ` | No | A plane to start from, kept as a plane so the bodies follow it when it moves; the bodies turn so that it meets the target. Not with \`from\`, \`from\_face\` or \`from\_frame\`. |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
+| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` to ` | ` AlignPoint ` | No | Where the bodies go. Not read when \`to\_face\` is a point; not with \`to\_plane\` or \`to\_frame\`. |
+| ` to_face ` | ` Point3 ` | No | A point on a planar face to go to. When it is a point, \`to\` is not read. Not with \`to\_plane\` or \`to\_frame\`. |
+| ` to_frame ` | ` AlignFrame ` | No | A frame to go to, in place of the point, face or plane. It must not be on a body that moves. Not with \`to\`, \`to\_face\` or \`to\_plane\`. |
+| ` to_plane ` | ` Plane ` | No | A plane to go to, which may move later (the bodies follow); a point or a face goes onto it along its normal. Not with \`to\`, \`to\_face\` or \`to\_frame\`. |
+
+
+### Structure: ` angle `
+
+- ` anyOf 1 ` — ` AngleExpr `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` bodies `
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+### Structure: ` body_names `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` participants `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` AlignAxes `
+
+` array<boolean> `
+
+Which world axes the move follows: \[x, y, z\] booleans, at least one true.; minItems: ` 3 `; maxItems: ` 3 `
+
+- ` Array item ` — ` boolean `
+
+#### ` AlignFrame `
+
+` not specified \| not specified \| JointOriginArg `
+
+A frame that is found again whenever the design changes, so the bodies follow it: a sketch point, or the centre of a sketch circle, arc or ellipse, as \{"sketch", "point" \| "curve"\} (z along the sketch's normal); or a joint origin as joint.create takes one: \{face \| circle \| edge \| point: \[x, y, z\]\}, a face's name, or the name of a joint origin. On the bodies' own component, which must hold all of them and be placed once.
+
+- ` anyOf 1 ` — ` not specified \| not specified `
+    - ` curve ` — ` string `: A sketch circle's, arc's or ellipse's id: 1 to 256 characters. Give this or \`point\`.
+        - ` allOf 1 ` — ` string `: minLength: ` 1 `; maxLength: ` 256 `
+    - ` point ` — ` string `: A sketch point's id: 1 to 256 characters. Give this or \`curve\`.
+        - ` allOf 1 ` — ` string `: minLength: ` 1 `; maxLength: ` 256 `
+    - ` sketch ` — ` SketchRef ` (required in this object)
+    - ` anyOf 1 ` — ` not specified `
+    - ` anyOf 2 ` — ` not specified `
+- ` anyOf 2 ` — ` JointOriginArg `
+    - ` allOf 1 ` — ` JointOriginArg `
+
+#### ` AlignPoint `
+
+` array<number> \| string \| object `
+
+A point: \[x, y, z\] in mm, the text "origin" (any case), or \{"snap"?, "at"\}: the nearest vertex, edge midpoint, planar face centre or circular edge centre of the model to the point \`at\`. \{"x", "y", "z"\} is not a point here.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: pattern: ` "^[Oo][Rr][Ii][Gg][Ii][Nn]$" `
+- ` anyOf 3 ` — ` object `
+    - ` at ` — ` array<number> \| object ` (required in this object): The point to snap near: \[x, y, z\] or \{"x", "y", "z"\}, in mm.
+        - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+            - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+        - ` anyOf 2 ` — ` object `
+            - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+            - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+            - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` snap ` — ` string `: What to snap to. Default: vertex.; enum: ` ["vertex", "edge_mid", "face_center", "circle_center"] `
+
+#### ` AngleExpr `
+
+` number \| string `
+
+An angle: a number of degrees, or an expression such as "30 deg" or "a / 2".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` JointOriginArg `
+
+` string \| object `
+
+A joint origin: the name of a joint origin made with joint.origin, or an object that says where it is, in world coordinates. Give one of face, circle, edge, point, plane or axis (a point \[x, y, z\]; for face and circle also a face's name; a plane or axis by name or definition object), or a frame \{origin, z, x?\}.
+
+- ` anyOf 1 ` — ` string `: The name of a joint origin.
+- ` anyOf 2 ` — ` object `
+    - ` axis ` — ` string \| object `: The axis to sit on: "X", "Y" or "Z", "o:\<ids\>/origin/\<item\>" (a placement's origin axis), a construction axis's name, or an axis definition object.
+        - ` anyOf 1 ` — ` string `: minLength: ` 1 `
+        - ` anyOf 2 ` — ` object `
+    - ` body ` — ` string `: The body a face name is on.
+    - ` circle ` — ` array<number> \| object \| string `: The centre of a round end: a point \[x, y, z\] on its wall, rim or centre, or the round face's name.
+        - ` anyOf 1 ` — ` array<number> \| object `
+            - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+                - Further nesting: see exact JSON Schema.
+            - ` anyOf 2 ` — ` object `
+                - Further nesting: see exact JSON Schema.
+        - ` anyOf 2 ` — ` string `
+    - ` corner ` — ` array<number> \| object `: An edge origin: a point near one end of the edge, for the corner there.
+        - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+            - ` Array item ` — ` number `
+        - ` anyOf 2 ` — ` object `
+            - ` x ` — ` number ` (required in this object)
+            - ` y ` — ` number ` (required in this object)
+            - ` z ` — ` number ` (required in this object)
+    - ` edge ` — ` array<number> \| object `: A point \[x, y, z\] on an edge of a planar face.
+        - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+            - ` Array item ` — ` number `
+        - ` anyOf 2 ` — ` object `
+            - ` x ` — ` number ` (required in this object)
+            - ` y ` — ` number ` (required in this object)
+            - ` z ` — ` number ` (required in this object)
+    - ` end ` — ` string `: A circle's end: the name of the face across its rim there.
+    - ` face ` — ` array<number> \| object \| string `: The centre of a planar face: a point on it \[x, y, z\], or its name.
+        - ` anyOf 1 ` — ` array<number> \| object `
+            - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+                - Further nesting: see exact JSON Schema.
+            - ` anyOf 2 ` — ` object `
+                - Further nesting: see exact JSON Schema.
+        - ` anyOf 2 ` — ` string `
+    - ` frame ` — ` object `: An explicit frame \{origin: \[x, y, z\], z: \[x, y, z\], x?: \[x, y, z\]\}.
+    - ` occurrence ` — ` number \| string `: The occurrence the origin is on, by id or name. Default: found from the point, or the named face's component.
+    - ` on ` — ` array<number> \| object `: An edge origin: a point on the face to use.
+        - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+            - ` Array item ` — ` number `
+        - ` anyOf 2 ` — ` object `
+            - ` x ` — ` number ` (required in this object)
+            - ` y ` — ` number ` (required in this object)
+            - ` z ` — ` number ` (required in this object)
+    - ` path ` — ` OccurrencePath \| null `: The placement picked, as occurrence ids from the top of the assembly down to occurrence: says which copy of a sub-assembly placed more than once.
+        - ` anyOf 1 ` — ` OccurrencePath `
+        - ` anyOf 2 ` — ` null `
+    - ` plane ` — ` string \| object `: The plane to sit on: "XY", "XZ" or "YZ" (the design's own), "o:\<ids\>/origin/\<item\>" (a placement's origin plane), a construction plane's name, or a plane definition object.
+        - ` anyOf 1 ` — ` string `: minLength: ` 1 `
+        - ` anyOf 2 ` — ` object `
+    - ` point ` — ` array<number> \| object `: A point \[x, y, z\].
+        - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+            - ` Array item ` — ` number `
+        - ` anyOf 2 ` — ` object `
+            - ` x ` — ` number ` (required in this object)
+            - ` y ` — ` number ` (required in this object)
+            - ` z ` — ` number ` (required in this object)
+    - ` x ` — ` array<number> \| object \| string \| object `: The frame's turn about z: a direction \[x, y, z\], a face's name or \{face: \[x, y, z\]\}.
+        - ` anyOf 1 ` — ` array<number> \| object `
+            - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+                - Further nesting: see exact JSON Schema.
+            - ` anyOf 2 ` — ` object `
+                - Further nesting: see exact JSON Schema.
+        - ` anyOf 2 ` — ` string `
+        - ` anyOf 3 ` — ` object `
+    - ` z ` — ` array<number> \| object `: The frame's z axis, a direction \[x, y, z\], where it is not the face's normal.
+        - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+            - ` Array item ` — ` number `
+        - ` anyOf 2 ` — ` object `
+            - ` x ` — ` number ` (required in this object)
+            - ` y ` — ` number ` (required in this object)
+            - ` z ` — ` number ` (required in this object)
+
+#### ` LengthExpr `
+
+` number \| string `
+
+A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` OccurrencePath `
+
+` array<integer> `
+
+An exact placement path: 1 to 64 occurrence ids from the root down.; minItems: ` 1 `; maxItems: ` 64 `
+
+- ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
+
+#### ` Plane `
+
+` string \| integer \| not specified \| not specified `
+
+A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's name or feature id, or an explicit plane \{"origin"?, "x\_dir", "y\_dir"\} or \{"origin"?, "normal"\}: directions \[x, y, z\] (two that aren't parallel, or a normal that isn't zero; the two directions win over normal when both are points) and an origin in mm, each coordinate a number or a length expression (default: the origin).
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
+- ` anyOf 3 ` — ` not specified \| not specified `
+    - ` origin ` — ` PointExpr3 `
+    - ` anyOf 1 ` — ` not specified `
+        - ` x_dir ` — ` Point3 ` (required in this object)
+        - ` y_dir ` — ` Point3 ` (required in this object)
+    - ` anyOf 2 ` — ` not specified `
+        - ` normal ` — ` Point3 ` (required in this object)
+
+#### ` Point3 `
+
+` array<number> \| object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` PointExpr3 `
+
+` array<LengthExpr> \| object `
+
+A point: \[x, y, z\] or \{"x", "y", "z"\}, each a number in mm or a length expression.
+
+- ` anyOf 1 ` — ` array<LengthExpr> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` LengthExpr `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` LengthExpr ` (required in this object)
+    - ` y ` — ` LengthExpr ` (required in this object)
+    - ` z ` — ` LengthExpr ` (required in this object)
+
+#### ` SketchRef `
+
+` number \| string `
+
+A sketch's feature id (a number) or its name.
+
+
+#### ` StringList `
+
+` string \| array<string> `
+
+A name, or a list of names.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "AlignAxes": {
+      "contains": {
+        "const": true
+      },
+      "description": "Which world axes the move follows: [x, y, z] booleans, at least one true.",
+      "items": {
+        "type": "boolean"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "AlignFrame": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "not": {
+                "required": [
+                  "curve"
+                ]
+              },
+              "required": [
+                "point"
+              ]
+            },
+            {
+              "not": {
+                "required": [
+                  "point"
+                ]
+              },
+              "required": [
+                "curve"
+              ]
+            }
+          ],
+          "properties": {
+            "curve": {
+              "allOf": [
+                {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ],
+              "description": "A sketch circle's, arc's or ellipse's id: 1 to 256 characters. Give this or `point`."
+            },
+            "point": {
+              "allOf": [
+                {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ],
+              "description": "A sketch point's id: 1 to 256 characters. Give this or `curve`."
+            },
+            "sketch": {
+              "$ref": "#/$defs/SketchRef"
+            }
+          },
+          "required": [
+            "sketch"
+          ],
+          "type": "object"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/JointOriginArg"
+            }
+          ],
+          "not": {
+            "required": [
+              "sketch"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "description": "A frame that is found again whenever the design changes, so the bodies follow it: a sketch point, or the centre of a sketch circle, arc or ellipse, as {\"sketch\", \"point\" | \"curve\"} (z along the sketch's normal); or a joint origin as joint.create takes one: {face | circle | edge | point: [x, y, z]}, a face's name, or the name of a joint origin. On the bodies' own component, which must hold all of them and be placed once."
+    },
+    "AlignPoint": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "pattern": "^[Oo][Rr][Ii][Gg][Ii][Nn]$",
+          "type": "string"
+        },
+        {
+          "properties": {
+            "at": {
+              "anyOf": [
+                {
+                  "items": {
+                    "exclusiveMaximum": 1000000000.0,
+                    "exclusiveMinimum": -1000000000.0,
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                {
+                  "properties": {
+                    "x": {
+                      "exclusiveMaximum": 1000000000.0,
+                      "exclusiveMinimum": -1000000000.0,
+                      "type": "number"
+                    },
+                    "y": {
+                      "exclusiveMaximum": 1000000000.0,
+                      "exclusiveMinimum": -1000000000.0,
+                      "type": "number"
+                    },
+                    "z": {
+                      "exclusiveMaximum": 1000000000.0,
+                      "exclusiveMinimum": -1000000000.0,
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "description": "The point to snap near: [x, y, z] or {\"x\", \"y\", \"z\"}, in mm."
+            },
+            "snap": {
+              "description": "What to snap to. Default: vertex.",
+              "enum": [
+                "vertex",
+                "edge_mid",
+                "face_center",
+                "circle_center"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "at"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point: [x, y, z] in mm, the text \"origin\" (any case), or {\"snap\"?, \"at\"}: the nearest vertex, edge midpoint, planar face centre or circular edge centre of the model to the point `at`. {\"x\", \"y\", \"z\"} is not a point here."
+    },
+    "AngleExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "An angle: a number of degrees, or an expression such as \"30 deg\" or \"a / 2\"."
+    },
+    "JointOriginArg": {
+      "anyOf": [
+        {
+          "description": "The name of a joint origin.",
+          "type": "string"
+        },
+        {
+          "properties": {
+            "axis": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "object"
+                }
+              ],
+              "description": "The axis to sit on: \"X\", \"Y\" or \"Z\", \"o:<ids>/origin/<item>\" (a placement's origin axis), a construction axis's name, or an axis definition object."
+            },
+            "body": {
+              "description": "The body a face name is on.",
+              "type": "string"
+            },
+            "circle": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    },
+                    {
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "z": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "z"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "description": "The centre of a round end: a point [x, y, z] on its wall, rim or centre, or the round face's name."
+            },
+            "corner": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                {
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "z": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "description": "An edge origin: a point near one end of the edge, for the corner there."
+            },
+            "edge": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                {
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "z": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "description": "A point [x, y, z] on an edge of a planar face."
+            },
+            "end": {
+              "description": "A circle's end: the name of the face across its rim there.",
+              "type": "string"
+            },
+            "face": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    },
+                    {
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "z": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "z"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "description": "The centre of a planar face: a point on it [x, y, z], or its name."
+            },
+            "frame": {
+              "description": "An explicit frame {origin: [x, y, z], z: [x, y, z], x?: [x, y, z]}.",
+              "type": "object"
+            },
+            "occurrence": {
+              "description": "The occurrence the origin is on, by id or name. Default: found from the point, or the named face's component.",
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "on": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                {
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "z": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "description": "An edge origin: a point on the face to use."
+            },
+            "path": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/OccurrencePath"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The placement picked, as occurrence ids from the top of the assembly down to occurrence: says which copy of a sub-assembly placed more than once."
+            },
+            "plane": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "object"
+                }
+              ],
+              "description": "The plane to sit on: \"XY\", \"XZ\" or \"YZ\" (the design's own), \"o:<ids>/origin/<item>\" (a placement's origin plane), a construction plane's name, or a plane definition object."
+            },
+            "point": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                {
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "z": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "description": "A point [x, y, z]."
+            },
+            "x": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    },
+                    {
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "z": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "z"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object"
+                }
+              ],
+              "description": "The frame's turn about z: a direction [x, y, z], a face's name or {face: [x, y, z]}."
+            },
+            "z": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                {
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "z": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "description": "The frame's z axis, a direction [x, y, z], where it is not the face's normal."
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "description": "A joint origin: the name of a joint origin made with joint.origin, or an object that says where it is, in world coordinates. Give one of face, circle, edge, point, plane or axis (a point [x, y, z]; for face and circle also a face's name; a plane or axis by name or definition object), or a frame {origin, z, x?}."
+    },
+    "LengthExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+    },
+    "OccurrencePath": {
+      "description": "An exact placement path: 1 to 64 occurrence ids from the root down.",
+      "items": {
+        "maximum": 18446744073709551615,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array"
+    },
+    "Plane": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "x_dir": {
+                  "$ref": "#/$defs/Point3"
+                },
+                "y_dir": {
+                  "$ref": "#/$defs/Point3"
+                }
+              },
+              "required": [
+                "x_dir",
+                "y_dir"
+              ]
+            },
+            {
+              "properties": {
+                "normal": {
+                  "$ref": "#/$defs/Point3"
+                }
+              },
+              "required": [
+                "normal"
+              ]
+            }
+          ],
+          "properties": {
+            "origin": {
+              "$ref": "#/$defs/PointExpr3"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "description": "A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's name or feature id, or an explicit plane {\"origin\"?, \"x_dir\", \"y_dir\"} or {\"origin\"?, \"normal\"}: directions [x, y, z] (two that aren't parallel, or a normal that isn't zero; the two directions win over normal when both are points) and an origin in mm, each coordinate a number or a length expression (default: the origin)."
+    },
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    },
+    "PointExpr3": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/LengthExpr"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            "y": {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            "z": {
+              "$ref": "#/$defs/LengthExpr"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point: [x, y, z] or {\"x\", \"y\", \"z\"}, each a number in mm or a length expression."
+    },
+    "SketchRef": {
+      "description": "A sketch's feature id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "StringList": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      ],
+      "description": "A name, or a list of names."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "required": [
+            "from"
+          ]
+        },
+        {
+          "required": [
+            "from_face"
+          ]
+        },
+        {
+          "required": [
+            "from_plane"
+          ]
+        },
+        {
+          "required": [
+            "from_frame"
+          ]
+        }
+      ]
+    },
+    {
+      "anyOf": [
+        {
+          "required": [
+            "to"
+          ]
+        },
+        {
+          "required": [
+            "to_face"
+          ]
+        },
+        {
+          "required": [
+            "to_plane"
+          ]
+        },
+        {
+          "required": [
+            "to_frame"
+          ]
+        }
+      ]
+    }
+  ],
+  "description": "Move bodies so that a point, face, plane or frame on them meets another one, as a feature in\nthe timeline (one undo step). Each side is one of: a point (`from`, `to`), a planar face\npicked by a point on it (`from_face`, `to_face`), a plane (`from_plane`, `to_plane`) or a frame\n(`from_frame`, `to_frame`); give one key for each side. A plane or a frame is worked out again\nwhenever the design changes, so the bodies follow it. Faces, planes and frames also turn the\nbodies so that they meet (the first side's face against the second's, or with `flip` side by\nside); a point onto a plane moves along the plane's normal. `axes` keeps the move to some\nworld axes and only goes with two points. Align makes no body, so `body_name` and `body_names`\ndo nothing here (as for Remove), and `participants` changes nothing in the result.",
+  "properties": {
+    "angle": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AngleExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A turn about the target's direction (a face's normal, a plane's normal or a frame's z)\nafter the move, in degrees or an expression. Needs a face, a plane or a frame as the\ntarget. Default: none."
+    },
+    "axes": {
+      "$ref": "#/$defs/AlignAxes",
+      "description": "Which world axes the offset moves along, with a point on each side: [x, y, z] booleans,\nat least one true. Default: all three. Refused with a face, plane or frame."
+    },
+    "bodies": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "type": "array"
+        }
+      ],
+      "description": "The bodies to move, by name: one, or a list of 1 to 10 000."
+    },
+    "body_name": {
+      "default": null,
+      "description": "The new body's name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "body_names": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Names for the new bodies, in order."
+    },
+    "flip": {
+      "default": null,
+      "description": "With faces, planes or frames: true turns the bodies so that the two normals point the same\nway, instead of facing each other. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "from": {
+      "$ref": "#/$defs/AlignPoint",
+      "description": "Where the move starts, on the bodies. Not read when `from_face` is a point; not with\n`from_plane` or `from_frame` (the handler refuses both)."
+    },
+    "from_face": {
+      "$ref": "#/$defs/Point3",
+      "description": "A point on a planar face of the bodies to start from: the bodies turn so that the face\nmeets the target's. When it is a point, `from` is not read. Not with `from_plane` or\n`from_frame`."
+    },
+    "from_frame": {
+      "$ref": "#/$defs/AlignFrame",
+      "description": "A frame to start from, in place of the point, face or plane; the bodies turn so that it\nmeets the target. Not with `from`, `from_face` or `from_plane`."
+    },
+    "from_plane": {
+      "$ref": "#/$defs/Plane",
+      "description": "A plane to start from, kept as a plane so the bodies follow it when it moves; the bodies\nturn so that it meets the target. Not with `from`, `from_face` or `from_frame`."
+    },
+    "name": {
+      "default": null,
+      "description": "The feature's name in the timeline.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "participants": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The bodies taking part, each an existing body or `*`; what that changes depends on the\nfeature."
+    },
+    "to": {
+      "$ref": "#/$defs/AlignPoint",
+      "description": "Where the bodies go. Not read when `to_face` is a point; not with `to_plane` or\n`to_frame`."
+    },
+    "to_face": {
+      "$ref": "#/$defs/Point3",
+      "description": "A point on a planar face to go to. When it is a point, `to` is not read. Not with\n`to_plane` or `to_frame`."
+    },
+    "to_frame": {
+      "$ref": "#/$defs/AlignFrame",
+      "description": "A frame to go to, in place of the point, face or plane. It must not be on a body that\nmoves. Not with `to`, `to_face` or `to_plane`."
+    },
+    "to_plane": {
+      "$ref": "#/$defs/Plane",
+      "description": "A plane to go to, which may move later (the bodies follow); a point or a face goes onto\nit along its normal. Not with `to`, `to_face` or `to_frame`."
+    }
+  },
+  "required": [
+    "bodies"
+  ],
+  "title": "AlignParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What a feature command returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |
+| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
+| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` changed_bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` created_bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` notice `
+
+- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` removed_bodies `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` FeatureNotice `
+
+` object `
+
+Something a feature's result tells the user without stopping them, with an action to take.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
+| ` message ` | ` string ` | Yes | The text to show. |
+
+
+#### ` NoticeAction `
+
+` object `
+
+A command a notice offers to run.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |
+| ` label ` | ` string ` | Yes | The action's label. |
+| ` params ` | ` not specified ` | Yes | Its parameters. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "FeatureNotice": {
+      "description": "Something a feature's result tells the user without stopping them, with an action to take.",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/NoticeAction",
+          "description": "The command that changes the feature as the notice offers."
+        },
+        "contact": {
+          "description": "How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don't hold).",
+          "type": "string"
+        },
+        "message": {
+          "description": "The text to show.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message",
+        "contact",
+        "action"
+      ],
+      "type": "object"
+    },
+    "NoticeAction": {
+      "description": "A command a notice offers to run.",
+      "properties": {
+        "command": {
+          "description": "The command's id.",
+          "type": "string"
+        },
+        "label": {
+          "description": "The action's label.",
+          "type": "string"
+        },
+        "params": {
+          "description": "Its parameters."
+        }
+      },
+      "required": [
+        "label",
+        "command",
+        "params"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What a feature command returns.",
+  "properties": {
+    "bodies": {
+      "description": "Every body after the feature.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "changed_bodies": {
+      "description": "Bodies that were there before and now have other geometry.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "created_bodies": {
+      "description": "The bodies the feature made.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "feature": {
+      "description": "The new feature's id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "ms": {
+      "description": "How long the feature took to evaluate, in milliseconds.",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "The new feature's name.",
+      "type": "string"
+    },
+    "notice": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FeatureNotice"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body."
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "removed_bodies": {
+      "description": "Bodies that are gone.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "warning": {
+      "description": "A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "feature",
+    "name",
+    "bodies",
+    "created_bodies",
+    "changed_bodies",
+    "removed_bodies",
+    "warning",
+    "ms"
+  ],
+  "title": "FeatureResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+bodies: [names]; from: [x,y,z] | "origin" | {snap: vertex|edge_mid|face_center|circle_center, at: [x,y,z]} | from_face: [x,y,z] | from_plane: XY|XZ|YZ|construction or offset plane name or id|{origin, normal}; to: (the same) | to_face: [x,y,z] | to_plane: (a plane as from_plane; the point or face goes onto it along its normal, and the plane may move later: the bodies follow); from_frame / to_frame: a frame found again whenever the design changes, so the bodies follow it, in place of that side's point, face or plane: a joint origin as joint.create takes one ({face|circle|edge|point: [x,y,z]}, a face's name, a named joint origin) or {sketch, point|curve} (a sketch point, or a circle's, arc's or ellipse's centre, z along the sketch's normal), on the bodies' own component; faces, planes and frames also turn to meet; flip?: bool; axes?: [x, y, z] (point-to-point only: which world axes the offset moves along; default all three, at least one true); angle?: expr (a turn about the target's direction after the move)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "align",
+  "id": "solid.align",
+  "label": "Align",
+  "panel": "MODIFY",
+  "params": "bodies: [names]; from: [x,y,z] | \"origin\" | {snap: vertex|edge_mid|face_center|circle_center, at: [x,y,z]} | from_face: [x,y,z] | from_plane: XY|XZ|YZ|construction or offset plane name or id|{origin, normal}; to: (the same) | to_face: [x,y,z] | to_plane: (a plane as from_plane; the point or face goes onto it along its normal, and the plane may move later: the bodies follow); from_frame / to_frame: a frame found again whenever the design changes, so the bodies follow it, in place of that side's point, face or plane: a joint origin as joint.create takes one ({face|circle|edge|point: [x,y,z]}, a face's name, a named joint origin) or {sketch, point|curve} (a sketch point, or a circle's, arc's or ellipse's centre, z along the sketch's normal), on the bodies' own component; faces, planes and frames also turn to meet; flip?: bool; axes?: [x, y, z] (point-to-point only: which world axes the offset moves along; default all three, at least one true); angle?: expr (a turn about the target's direction after the move)",
+  "shortcut": null,
+  "tab": "SOLID"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/solid.align.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/solid.align.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/solid.align.md) | unchanged | input: modified, output: modified |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/solid.align.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/solid.align.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

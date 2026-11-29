@@ -1,0 +1,440 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "drawing",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "drawing.view.auxiliary",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/drawing.view.auxiliary.html"
+}
+
+Auxiliary View
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.view.auxiliary.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.view.auxiliary.json)
+
+## Input JSON Schema
+
+What \`drawing.view.auxiliary\` takes: its parent, the edge or the face it looks square to (one of them), the side of its parent it sits on, and where.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` parent ` | ` DrawingViewId ` | Yes |  |
+| ` edge ` | ` DrawingDimensionEdge ` | No | A straight edge the parent shows as a line: the view looks square to it, so it shows at its true length. |
+| ` face ` | ` DrawingDimensionFace ` | No | A flat face the parent shows edge-on: the view looks along its normal, so it shows at its true shape. |
+| ` place ` | ` PlaceParam ` | No | Where its centre goes: \`\{at: \[x, y\]\}\` only (when not given, lined up with its parent, its boundary a gap past the parent's). |
+| ` toward ` | ` array<number> ` | No | The side of its parent it sits on, a direction on paper \`\[dx, dy\]\` (when not given, the side away from the middle of what the parent shows).; minItems: ` 2 `; maxItems: ` 2 ` |
+
+
+### Structure: ` toward `
+
+- ` Array item ` — ` number `: format: ` "double" `
+
+### Referenced types
+
+#### ` DrawingDimensionEdge `
+
+` array<number> \| object `
+
+An edge: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `
+- ` anyOf 2 ` — ` object `
+
+#### ` DrawingDimensionFace `
+
+` array<number> \| object `
+
+A face: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's faces as the model lists them), with path? as an edge's.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `
+- ` anyOf 2 ` — ` object `
+
+#### ` DrawingViewId `
+
+` string `
+
+A view's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+
+
+#### ` PlaceParam `
+
+` object \| object `
+
+Where a saved view's centre sits on its sheet, in paper millimetres.
+
+- ` oneOf 1 ` — ` object `: At this point of the sheet, from its lower-left corner.
+    - ` at ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+        - ` Array item ` — ` number `: format: ` "double" `
+- ` oneOf 2 ` — ` object `: Lined up with its parent, this far along the free axis (a projected view only).
+    - ` aligned ` — ` number ` (required in this object): format: ` "double" `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "DrawingDimensionEdge": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "type": "object"
+        }
+      ],
+      "description": "An edge: a point on it [x, y, z] in the design's frame, or {point} or {body, index} (its index among the body's edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top."
+    },
+    "DrawingDimensionFace": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "type": "object"
+        }
+      ],
+      "description": "A face: a point on it [x, y, z] in the design's frame, or {point} or {body, index} (its index among the body's faces as the model lists them), with path? as an edge's."
+    },
+    "DrawingViewId": {
+      "description": "A view's id: 13 characters of lowercase Crockford base32.",
+      "pattern": "^[0-9a-hjkmnp-tv-z]{13}$",
+      "type": "string"
+    },
+    "PlaceParam": {
+      "description": "Where a saved view's centre sits on its sheet, in paper millimetres.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "At this point of the sheet, from its lower-left corner.",
+          "properties": {
+            "at": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "at"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Lined up with its parent, this far along the free axis (a projected view only).",
+          "properties": {
+            "aligned": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "aligned"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What `drawing.view.auxiliary` takes: its parent, the edge or the face it looks square to (one of\nthem), the side of its parent it sits on, and where.",
+  "properties": {
+    "edge": {
+      "$ref": "#/$defs/DrawingDimensionEdge",
+      "description": "A straight edge the parent shows as a line: the view looks square to it, so it shows at its\ntrue length."
+    },
+    "face": {
+      "$ref": "#/$defs/DrawingDimensionFace",
+      "description": "A flat face the parent shows edge-on: the view looks along its normal, so it shows at its true\nshape."
+    },
+    "parent": {
+      "$ref": "#/$defs/DrawingViewId"
+    },
+    "place": {
+      "$ref": "#/$defs/PlaceParam",
+      "description": "Where its centre goes: `{at: [x, y]}` only (when not given, lined up with its parent, its\nboundary a gap past the parent's)."
+    },
+    "toward": {
+      "description": "The side of its parent it sits on, a direction on paper `[dx, dy]` (when not given, the side\naway from the middle of what the parent shows).",
+      "items": {
+        "format": "double",
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    }
+  },
+  "required": [
+    "parent"
+  ],
+  "title": "AuxiliaryParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`drawing.view.base\`, \`drawing.view.projected\`, \`drawing.view.auxiliary\`, \`drawing.view.flat\` and \`drawing.view.section\` return.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` boundary_mm ` | ` BoxResult ` | Yes |  |
+| ` scale ` | ` ScaleResult ` | Yes | The scale it draws at: given or fitted for a base or flat pattern view, its parent's for a projected one. |
+| ` sheet ` | ` string ` | Yes |  |
+| ` view ` | ` string ` | Yes | The new view. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` letter ` | ` string \| null ` | No | The letter it was given, placed apart from its projection place. |
+| ` outside ` | ` array<OutsideResult> ` | No | It, when its boundary leaves the sheet's drawing space; it isn't moved back in. |
+| ` param_warnings ` | ` array<string> ` | No |  |
+
+
+### Structure: ` outside `
+
+- ` Array item ` — ` OutsideResult `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` BoxResult `
+
+` object `
+
+A box on the sheet, in paper millimetres.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` max ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` OutsideResult `
+
+` object `
+
+A view whose boundary leaves its sheet's drawing space, and where it sits.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` boundary_mm ` | ` BoxResult ` | Yes |  |
+| ` view ` | ` string ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |
+
+
+#### ` ScaleResult `
+
+` object `
+
+The scale the view was drawn at.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` factor ` | ` number ` | Yes | format: ` "double" ` |
+| ` fitted ` | ` boolean ` | Yes | Whether the scale was worked out to fit the sheet rather than given. |
+| ` text ` | ` string ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "BoxResult": {
+      "description": "A box on the sheet, in paper millimetres.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "max": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "min": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "type": "object"
+    },
+    "OutsideResult": {
+      "description": "A view whose boundary leaves its sheet's drawing space, and where it sits.",
+      "properties": {
+        "boundary_mm": {
+          "$ref": "#/$defs/BoxResult"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "unmeasured": {
+          "description": "With nothing to measure, why its boundary is the placeholder's, as `extents.provenance`\nnames it in `drawing.view.inspect`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "view": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "view",
+        "boundary_mm"
+      ],
+      "type": "object"
+    },
+    "ScaleResult": {
+      "description": "The scale the view was drawn at.",
+      "properties": {
+        "factor": {
+          "format": "double",
+          "type": "number"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "fitted": {
+          "description": "Whether the scale was worked out to fit the sheet rather than given.",
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "factor",
+        "fitted"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `drawing.view.base`, `drawing.view.projected`, `drawing.view.auxiliary`, `drawing.view.flat` and\n`drawing.view.section` return.",
+  "properties": {
+    "boundary_mm": {
+      "$ref": "#/$defs/BoxResult"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "letter": {
+      "description": "The letter it was given, placed apart from its projection place.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "outside": {
+      "description": "It, when its boundary leaves the sheet's drawing space; it isn't moved back in.",
+      "items": {
+        "$ref": "#/$defs/OutsideResult"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "scale": {
+      "$ref": "#/$defs/ScaleResult",
+      "description": "The scale it draws at: given or fitted for a base or flat pattern view, its parent's for a\nprojected one."
+    },
+    "sheet": {
+      "type": "string"
+    },
+    "view": {
+      "description": "The new view.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "view",
+    "sheet",
+    "scale",
+    "boundary_mm"
+  ],
+  "title": "CreateResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+parent: a saved view's id; edge?: a straight edge the parent shows as a line, as drawing.dimension.add takes one (a point on it [x, y, z], {point} or {body, index}, with path?): the view looks square to it, so it shows at its true length; face?: a flat face the parent shows edge-on, given as an edge is: the view looks along its normal, so it shows at its true shape (give one of edge and face); toward?: [dx, dy], the side of the parent it sits on, a direction on the parent's paper (default: the side away from the middle of what the parent shows); place?: {at: [x, y]} (default: unfolded from its parent, so each point lines up with the parent across the fold line, and moved along its side until its boundary is 20 mm past the parent's) → {view, sheet: its parent's, scale: its parent's, boundary_mm, outside?}. It saves only its side, not the edge or face; its scale and display settings follow its parent. Refused: an edge that isn't straight or that the parent shows end-on, a face that isn't flat or that the parent doesn't show edge-on (with its angle), a side along the fold line, a pictorial or flat pattern parent. One undo step; a view of another configuration evaluates a copy of the design; the design is unchanged.
+```
+
+```json
+{
+  "disabled_reason": "open a drawing first (drawing.open, or drawing.create)",
+  "enabled": false,
+  "icon": "new",
+  "id": "drawing.view.auxiliary",
+  "label": "Auxiliary View",
+  "panel": "",
+  "params": "parent: a saved view's id; edge?: a straight edge the parent shows as a line, as drawing.dimension.add takes one (a point on it [x, y, z], {point} or {body, index}, with path?): the view looks square to it, so it shows at its true length; face?: a flat face the parent shows edge-on, given as an edge is: the view looks along its normal, so it shows at its true shape (give one of edge and face); toward?: [dx, dy], the side of the parent it sits on, a direction on the parent's paper (default: the side away from the middle of what the parent shows); place?: {at: [x, y]} (default: unfolded from its parent, so each point lines up with the parent across the fold line, and moved along its side until its boundary is 20 mm past the parent's) → {view, sheet: its parent's, scale: its parent's, boundary_mm, outside?}. It saves only its side, not the edge or face; its scale and display settings follow its parent. Refused: an edge that isn't straight or that the parent shows end-on, a face that isn't flat or that the parent doesn't show edge-on (with its angle), a side along the fold line, a pictorial or flat pattern parent. One undo step; a view of another configuration evaluates a copy of the design; the design is unchanged.",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/drawing.view.auxiliary.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/drawing.view.auxiliary.md) | unchanged | unchanged |
+| 0.48.1 (current) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/drawing.view.auxiliary.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

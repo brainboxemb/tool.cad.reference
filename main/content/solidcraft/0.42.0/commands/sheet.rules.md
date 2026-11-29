@@ -1,0 +1,310 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sheet",
+  "referenceKind": "command",
+  "referenceVersion": "0.42.0",
+  "title": "sheet.rules",
+  "type": "reference",
+  "url": "/solidcraft/0.42.0/commands/sheet.rules.html"
+}
+
+List Sheet Metal Rules
+
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sheet.rules.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sheet.rules.json)
+
+## Input JSON Schema
+
+List the design's sheet metal rules (the built-in steel rule if none are saved).
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "List the design's sheet metal rules (the built-in steel rule if none are saved).",
+  "title": "RulesParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+The rule list and effective active name.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` active ` | ` string ` | Yes |  |
+| ` rules ` | ` array<ListedRule> ` | Yes |  |
+| ` param_warnings ` | ` array<string> ` | No |  |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` rules `
+
+- ` Array item ` — ` ListedRule `
+
+### Referenced types
+
+#### ` ListedRule `
+
+` object `
+
+A rule and its evaluated values, or null values if its expressions no longer evaluate.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` rule ` | ` RuleReply ` | Yes |  |
+| ` values ` | ` RuleValuesReply \| null ` | Yes |  |
+
+
+#### ` RuleReply `
+
+` object `
+
+A saved rule's expressions, including the default bend-angle display which the saved design omits. These are expressions, not evaluated values.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` angle_display ` | ` string ` | Yes |  |
+| ` bend_radius ` | ` string ` | Yes |  |
+| ` corner_relief ` | ` string ` | Yes |  |
+| ` corner_relief_shape ` | ` string ` | Yes |  |
+| ` gap ` | ` string ` | Yes |  |
+| ` hem_gap ` | ` string ` | Yes |  |
+| ` k_factor ` | ` string ` | Yes |  |
+| ` name ` | ` string ` | Yes |  |
+| ` relief_depth ` | ` string ` | Yes |  |
+| ` relief_width ` | ` string ` | Yes |  |
+| ` thickness ` | ` string ` | Yes |  |
+
+
+#### ` RuleValuesReply `
+
+` object `
+
+Evaluated rule values: lengths in millimetres, dimensionless K-factor and canonical choices.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` angle_display ` | ` string ` | Yes |  |
+| ` bend_radius ` | ` number ` | Yes | format: ` "double" ` |
+| ` corner_relief ` | ` number ` | Yes | format: ` "double" ` |
+| ` corner_relief_shape ` | ` string ` | Yes |  |
+| ` gap ` | ` number ` | Yes | format: ` "double" ` |
+| ` hem_gap ` | ` number ` | Yes | format: ` "double" ` |
+| ` k_factor ` | ` number ` | Yes | format: ` "double" ` |
+| ` relief_depth ` | ` number ` | Yes | format: ` "double" ` |
+| ` relief_width ` | ` number ` | Yes | format: ` "double" ` |
+| ` thickness ` | ` number ` | Yes | format: ` "double" ` |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "ListedRule": {
+      "description": "A rule and its evaluated values, or null values if its expressions no longer evaluate.",
+      "properties": {
+        "rule": {
+          "$ref": "#/$defs/RuleReply"
+        },
+        "values": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RuleValuesReply"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "rule",
+        "values"
+      ],
+      "type": "object"
+    },
+    "RuleReply": {
+      "description": "A saved rule's expressions, including the default bend-angle display which the saved\ndesign omits. These are expressions, not evaluated values.",
+      "properties": {
+        "angle_display": {
+          "type": "string"
+        },
+        "bend_radius": {
+          "type": "string"
+        },
+        "corner_relief": {
+          "type": "string"
+        },
+        "corner_relief_shape": {
+          "type": "string"
+        },
+        "gap": {
+          "type": "string"
+        },
+        "hem_gap": {
+          "type": "string"
+        },
+        "k_factor": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "relief_depth": {
+          "type": "string"
+        },
+        "relief_width": {
+          "type": "string"
+        },
+        "thickness": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "thickness",
+        "k_factor",
+        "bend_radius",
+        "relief_width",
+        "relief_depth",
+        "corner_relief",
+        "corner_relief_shape",
+        "hem_gap",
+        "gap",
+        "angle_display"
+      ],
+      "type": "object"
+    },
+    "RuleValuesReply": {
+      "description": "Evaluated rule values: lengths in millimetres, dimensionless K-factor and canonical choices.",
+      "properties": {
+        "angle_display": {
+          "type": "string"
+        },
+        "bend_radius": {
+          "format": "double",
+          "type": "number"
+        },
+        "corner_relief": {
+          "format": "double",
+          "type": "number"
+        },
+        "corner_relief_shape": {
+          "type": "string"
+        },
+        "gap": {
+          "format": "double",
+          "type": "number"
+        },
+        "hem_gap": {
+          "format": "double",
+          "type": "number"
+        },
+        "k_factor": {
+          "format": "double",
+          "type": "number"
+        },
+        "relief_depth": {
+          "format": "double",
+          "type": "number"
+        },
+        "relief_width": {
+          "format": "double",
+          "type": "number"
+        },
+        "thickness": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "thickness",
+        "k_factor",
+        "bend_radius",
+        "relief_width",
+        "relief_depth",
+        "corner_relief",
+        "corner_relief_shape",
+        "hem_gap",
+        "gap",
+        "angle_display"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The rule list and effective active name.",
+  "properties": {
+    "active": {
+      "type": "string"
+    },
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/ListedRule"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "rules",
+    "active"
+  ],
+  "title": "RulesResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+→ rules with their expressions and values, and the active one
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "sheet_rules",
+  "id": "sheet.rules",
+  "label": "List Sheet Metal Rules",
+  "panel": "",
+  "params": "→ rules with their expressions and values, and the active one",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sheet.rules.md) | unchanged | output: modified |
+| [0.49.0](../../0.49.0/commands/sheet.rules.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sheet.rules.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sheet.rules.md) | unchanged | output: modified |
+| [0.43.0](../../0.43.0/commands/sheet.rules.md) | unchanged | unchanged |
+| 0.42.0 (current) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

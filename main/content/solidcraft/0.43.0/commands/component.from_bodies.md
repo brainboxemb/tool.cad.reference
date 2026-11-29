@@ -1,0 +1,198 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "component",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "component.from_bodies",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/component.from_bodies.html"
+}
+
+Create Components from Bodies
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/component.from_bodies.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/component.from_bodies.json)
+
+## Input JSON Schema
+
+Make one new component per body, in the active component and named after the body, and move each body into its component, keeping it where it is in the world. All or nothing, one undo step; refused while the timeline is rolled back.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bodies ` | ` DefinitionBodies ` | Yes | The bodies, by name. |
+
+
+### Referenced types
+
+#### ` DefinitionBodies `
+
+` array<string> `
+
+1 to 1000 different body names.; minItems: ` 1 `; maxItems: ` 1000 `
+
+- ` Array item ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "DefinitionBodies": {
+      "description": "1 to 1000 different body names.",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 1000,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Make one new component per body, in the active component and named after the body, and move\neach body into its component, keeping it where it is in the world. All or nothing, one undo\nstep; refused while the timeline is rolled back.",
+  "properties": {
+    "bodies": {
+      "$ref": "#/$defs/DefinitionBodies",
+      "description": "The bodies, by name."
+    }
+  },
+  "required": [
+    "bodies"
+  ],
+  "title": "FromBodiesParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`component.from\_bodies\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` components ` | ` array<BodyComponent> ` | Yes | The new components, in the order of \`bodies\`. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` components `
+
+- ` Array item ` — ` BodyComponent `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` BodyComponent `
+
+` object `
+
+One component \`component.from\_bodies\` made.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes | The body it holds, by name. |
+| ` component ` | ` integer ` | Yes | The new component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` feature ` | ` integer ` | Yes | The Body Transfer feature that moved the body, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "BodyComponent": {
+      "description": "One component `component.from_bodies` made.",
+      "properties": {
+        "body": {
+          "description": "The body it holds, by name.",
+          "type": "string"
+        },
+        "component": {
+          "description": "The new component, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "feature": {
+          "description": "The Body Transfer feature that moved the body, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "component",
+        "body",
+        "feature"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `component.from_bodies` returns.",
+  "properties": {
+    "components": {
+      "description": "The new components, in the order of `bodies`.",
+      "items": {
+        "$ref": "#/$defs/BodyComponent"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "components"
+  ],
+  "title": "FromBodiesResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+bodies: [names] → one new component per body, named after it
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "component",
+  "id": "component.from_bodies",
+  "label": "Create Components from Bodies",
+  "panel": "",
+  "params": "bodies: [names] → one new component per body, named after it",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/component.from_bodies.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/component.from_bodies.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/component.from_bodies.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/component.from_bodies.md) | unchanged | unchanged |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/component.from_bodies.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

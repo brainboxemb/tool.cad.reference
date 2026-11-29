@@ -1,0 +1,116 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "tab",
+  "referenceKind": "command",
+  "referenceVersion": "0.49.0",
+  "title": "tab.layout.remove",
+  "type": "reference",
+  "url": "/solidcraft/0.49.0/commands/tab.layout.remove.html"
+}
+
+Remove Saved View Layout
+
+[Registry JSON](../../../../solidcraft/0.49.0/commands/tab.layout.remove.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/tab.layout.remove.json)
+
+## Input JSON Schema
+
+Save, apply or remove a layout by name. The checked request is also the reply.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | 1 to 64 characters after trimming, without control characters. |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Save, apply or remove a layout by name. The checked request is also the reply.",
+  "properties": {
+    "name": {
+      "description": "1 to 64 characters after trimming, without control characters.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "TabLayoutNameParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+Save, apply or remove a layout by name. The checked request is also the reply.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | 1 to 64 characters after trimming, without control characters. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Save, apply or remove a layout by name. The checked request is also the reply.",
+  "properties": {
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "name": {
+      "description": "1 to 64 characters after trimming, without control characters.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "TabLayoutNameParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+name: a saved view layout → name; removes it from the app's saved layouts
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "close",
+  "id": "tab.layout.remove",
+  "label": "Remove Saved View Layout",
+  "panel": "",
+  "params": "name: a saved view layout → name; removes it from the app's saved layouts",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/tab.layout.remove.md) | unchanged | unchanged |
+| 0.49.0 (current) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/tab.layout.remove.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

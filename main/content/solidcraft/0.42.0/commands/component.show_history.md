@@ -1,0 +1,151 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "component",
+  "referenceKind": "command",
+  "referenceVersion": "0.42.0",
+  "title": "component.show_history",
+  "type": "reference",
+  "url": "/solidcraft/0.42.0/commands/component.show_history.html"
+}
+
+Show Component History
+
+[Registry JSON](../../../../solidcraft/0.42.0/commands/component.show_history.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/component.show_history.json)
+
+## Input JSON Schema
+
+Keep a component's features in the design but out of the History bar (\`component.hide\_history\`), or put them back (\`component.show\_history\`). A component inside one that is hidden is left out of the bar too; the design itself never is, and its features always show.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` component ` | ` ComponentRef ` | Yes | The component, by id or name. |
+
+
+### Referenced types
+
+#### ` ComponentRef `
+
+` number \| string `
+
+A component's id (a number) or its name.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "ComponentRef": {
+      "description": "A component's id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Keep a component's features in the design but out of the History bar (`component.hide_history`),\nor put them back (`component.show_history`). A component inside one that is hidden is left out of\nthe bar too; the design itself never is, and its features always show.",
+  "properties": {
+    "component": {
+      "$ref": "#/$defs/ComponentRef",
+      "description": "The component, by id or name."
+    }
+  },
+  "required": [
+    "component"
+  ],
+  "title": "HistoryVisibilityParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What both commands return: the component they changed and how its history sits now.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` history_hidden ` | ` boolean ` | Yes | Whether its features are left out of the History bar now. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What both commands return: the component they changed and how its history sits now.",
+  "properties": {
+    "component": {
+      "description": "The component, by id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "history_hidden": {
+      "description": "Whether its features are left out of the History bar now.",
+      "type": "boolean"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "component",
+    "history_hidden"
+  ],
+  "title": "HistoryVisibilityResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+component: id or name; puts a component's features back in the History bar after Hide Component History (#10393)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "eye",
+  "id": "component.show_history",
+  "label": "Show Component History",
+  "panel": "",
+  "params": "component: id or name; puts a component's features back in the History bar after Hide Component History (#10393)",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/component.show_history.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/component.show_history.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/component.show_history.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/component.show_history.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/component.show_history.md) | unchanged | unchanged |
+| 0.42.0 (current) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

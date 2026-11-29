@@ -1,0 +1,202 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "diagnostics",
+  "referenceKind": "command",
+  "referenceVersion": "0.50.0",
+  "title": "diagnostics.validation",
+  "type": "reference",
+  "url": "/solidcraft/0.50.0/commands/diagnostics.validation.html"
+}
+
+Validation
+
+[Registry JSON](../../../../solidcraft/0.50.0/commands/diagnostics.validation.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/diagnostics.validation.json)
+
+## Input JSON Schema
+
+Read, or set, when SMLib's full check runs on the features computed from now on.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` mode ` | ` ValidationMode \| null ` | No | The mode to compute features under from now on. Default: leave it as it is. The results already there stand until their features are computed again (\`timeline.compute\_all\`).; default: ` null ` |
+
+
+### Structure: ` mode `
+
+- ` anyOf 1 ` — ` ValidationMode `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` ValidationMode `
+
+` "each_step" \| "each_feature" \| "off" `
+
+When SMLib's full check runs while features are computed.
+
+- ` oneOf 1 ` — ` "each_step" `: After every sweep, boolean and blend inside a feature: a step whose result fails the check fails the feature there.
+- ` oneOf 2 ` — ` "each_feature" `: Once per feature (the default): each body the feature makes or changes is checked before it is kept, and a body the check refuses fails the feature with the check's reason.
+- ` oneOf 3 ` — ` "off" `: Never (experimental): a body the check would refuse is kept.
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "ValidationMode": {
+      "description": "When SMLib's full check runs while features are computed.",
+      "oneOf": [
+        {
+          "const": "each_step",
+          "description": "After every sweep, boolean and blend inside a feature: a step whose result fails the\ncheck fails the feature there.",
+          "type": "string"
+        },
+        {
+          "const": "each_feature",
+          "description": "Once per feature (the default): each body the feature makes or changes is checked before\nit is kept, and a body the check refuses fails the feature with the check's reason.",
+          "type": "string"
+        },
+        {
+          "const": "off",
+          "description": "Never (experimental): a body the check would refuse is kept.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Read, or set, when SMLib's full check runs on the features computed from now on.",
+  "properties": {
+    "mode": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ValidationMode"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The mode to compute features under from now on. Default: leave it as it is. The results\nalready there stand until their features are computed again (`timeline.compute_all`)."
+    }
+  },
+  "title": "ValidationParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+The reply of \`diagnostics.validation\`.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` mode ` | ` ValidationMode ` | Yes | The mode features are computed under now. |
+| ` previous ` | ` ValidationMode ` | Yes | The mode before this call. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Referenced types
+
+#### ` ValidationMode `
+
+` "each_step" \| "each_feature" \| "off" `
+
+When SMLib's full check runs while features are computed.
+
+- ` oneOf 1 ` — ` "each_step" `: After every sweep, boolean and blend inside a feature: a step whose result fails the check fails the feature there.
+- ` oneOf 2 ` — ` "each_feature" `: Once per feature (the default): each body the feature makes or changes is checked before it is kept, and a body the check refuses fails the feature with the check's reason.
+- ` oneOf 3 ` — ` "off" `: Never (experimental): a body the check would refuse is kept.
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "ValidationMode": {
+      "description": "When SMLib's full check runs while features are computed.",
+      "oneOf": [
+        {
+          "const": "each_step",
+          "description": "After every sweep, boolean and blend inside a feature: a step whose result fails the\ncheck fails the feature there.",
+          "type": "string"
+        },
+        {
+          "const": "each_feature",
+          "description": "Once per feature (the default): each body the feature makes or changes is checked before\nit is kept, and a body the check refuses fails the feature with the check's reason.",
+          "type": "string"
+        },
+        {
+          "const": "off",
+          "description": "Never (experimental): a body the check would refuse is kept.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The reply of `diagnostics.validation`.",
+  "properties": {
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "mode": {
+      "$ref": "#/$defs/ValidationMode",
+      "description": "The mode features are computed under now."
+    },
+    "previous": {
+      "$ref": "#/$defs/ValidationMode",
+      "description": "The mode before this call."
+    }
+  },
+  "required": [
+    "mode",
+    "previous"
+  ],
+  "title": "ValidationReply",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+mode?: each_step | each_feature | off (default: leave it). When the kernel's full check runs on the features computed from now on: after every sweep, boolean and blend (each_step), once on the bodies each feature makes or changes (each_feature, the default; a body it refuses still fails its feature, with the check's reason), or never (off, experimental). Results already there stand until their features are computed again (timeline.compute_all). The app's preference of the same name sets it. Returns {mode, previous}
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "bug_report",
+  "id": "diagnostics.validation",
+  "label": "Validation",
+  "panel": "",
+  "params": "mode?: each_step | each_feature | off (default: leave it). When the kernel's full check runs on the features computed from now on: after every sweep, boolean and blend (each_step), once on the bodies each feature makes or changes (each_feature, the default; a body it refuses still fails its feature, with the check's reason), or never (off, experimental). Results already there stand until their features are computed again (timeline.compute_all). The app's preference of the same name sets it. Returns {mode, previous}",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.50.0 (current) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/diagnostics.validation.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/diagnostics.validation.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/diagnostics.validation.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/diagnostics.validation.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/diagnostics.validation.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

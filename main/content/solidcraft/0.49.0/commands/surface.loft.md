@@ -1,0 +1,958 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "surface",
+  "referenceKind": "command",
+  "referenceVersion": "0.49.0",
+  "title": "surface.loft",
+  "type": "reference",
+  "url": "/solidcraft/0.49.0/commands/surface.loft.html"
+}
+
+Surface Loft
+
+[Registry JSON](../../../../solidcraft/0.49.0/commands/surface.loft.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/surface.loft.json)
+
+## Input JSON Schema
+
+A surface body through sections in order, ruled between two and smooth through three or more, with no caps. One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` sections ` | ` array<object \| object> ` | Yes | The sections in order, 2 to 50, all open or all closed. Each is one chain: \{"sketch", "curves"?, "profiles"?\} (a profile without holes, or curves meeting end to end) or \{"body", "edges"\} (points on a chain of a body's edges; the face the chain bounds is the surface that end repeats).; minItems: ` 2 `; maxItems: ` 50 ` |
+| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
+| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
+| ` continuity ` | ` array<string> ` | No | How much of the surface at the first and at the last section the loft repeats: g0 (the default), g1 the tangent plane, g2 also the curvature, g3 also how that curvature changes.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` crown ` | ` array \| null ` | No | How full each end leaves, -0.9 flattest to 3 fullest. Default: 0 at both.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` faced ` | ` boolean \| null ` | No | Through planar sketch sections, the walls face out of the region closed sections bound, as \`solid.loft\`'s faces do, and along an open section's direction crossed with its sketch normal, as \`surface.extrude\`'s. Default: true. False keeps each wall along its skinned surface's normal, as surface lofts saved before it build.; default: ` null ` |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
+| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` rail_fit ` | ` RailFit \| null ` | No | How the rails reshape the sections. Default: scale. Used only with \`rails\`. |
+| ` rails ` | ` LoftRails \| null ` | No |  |
+
+
+### Structure: ` body_names `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` continuity `
+
+- ` Array item ` — ` string `: pattern: ` "^\\s*[gG][0-3]\\s*$" `
+
+### Structure: ` crown `
+
+- ` Array item ` — ` number `: minimum: ` -0.9 `; maximum: ` 3.0 `
+
+### Structure: ` participants `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` rail_fit `
+
+- ` anyOf 1 ` — ` RailFit `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` rails `
+
+- ` anyOf 1 ` — ` LoftRails `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` sections `
+
+- ` Array item ` — ` object \| object `
+    - ` anyOf 1 ` — ` object `
+        - ` curves ` — ` string \| array<string> \| null `
+            - ` anyOf 1 ` — ` string `
+            - ` anyOf 2 ` — ` array<string> `: maxItems: ` 1000 `
+                - Further nesting: see exact JSON Schema.
+            - ` anyOf 3 ` — ` null `
+        - ` profiles ` — ` Profiles `
+        - ` sketch ` — ` SketchRef ` (required in this object)
+    - ` anyOf 2 ` — ` object `
+        - ` body ` — ` string ` (required in this object)
+        - ` edges ` — ` array<Point3> ` (required in this object): minItems: ` 1 `; maxItems: ` 10000 `
+            - ` Array item ` — ` Point3 `
+
+### Referenced types
+
+#### ` LoftRails `
+
+` array<object> `
+
+Guide rails (the command checks how many a loft takes), each \{"sketch": the sketch its curves are in, "curves": its curve ids in order, 1 to 1000 (one id may be given as text)\}. Sketch sections only, both ends g0.; minItems: ` 1 `
+
+- ` Array item ` — ` object `
+    - ` curves ` — ` string \| array<string> ` (required in this object)
+        - ` anyOf 1 ` — ` string `
+        - ` anyOf 2 ` — ` array<string> `: minItems: ` 1 `; maxItems: ` 1000 `
+            - ` Array item ` — ` string `
+    - ` sketch ` — ` SketchRef ` (required in this object)
+
+#### ` Point2 `
+
+` array<number> \| object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` Point3 `
+
+` array<number> \| object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` Profiles `
+
+` string \| integer \| array<integer> \| array<object> \| array<array<string> \| object \| object> \| object \| object \| object `
+
+Which sketch profiles to use: "all" (the default, any case), an index, or a list of indices, of \{"point": \[x, y\]\} inside a profile, or of curve selections (a list of curve ids, \{"curves": \[ids\]\} or \{"loops": \[...\]\}). Picks by index or point are stored by the curves around the profile.
+
+- ` anyOf 1 ` — ` string `: pattern: ` "^[Aa][Ll][Ll]$" `
+- ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
+- ` anyOf 3 ` — ` array<integer> `: minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
+- ` anyOf 4 ` — ` array<object> `: minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` object `
+        - ` point ` — ` Point2 ` (required in this object)
+- ` anyOf 5 ` — ` array<array<string> \| object \| object> `: minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` array<string> \| object \| object `
+        - ` anyOf 1 ` — ` array<string> `: minItems: ` 1 `
+            - ` Array item ` — ` string `
+        - ` anyOf 2 ` — ` object `
+            - ` curves ` — ` string \| array<string> ` (required in this object)
+                - Further nesting: see exact JSON Schema.
+        - ` anyOf 3 ` — ` object `
+            - ` loops ` — ` array<object> ` (required in this object): minItems: ` 1 `
+                - Further nesting: see exact JSON Schema.
+- ` anyOf 6 ` — ` object \| object \| object `: Internal selections written by the app.
+    - ` anyOf 1 ` — ` object `
+        - ` type ` — ` enum ` (required in this object): enum: ` ["whole_boundaries"] `
+    - ` anyOf 2 ` — ` object `
+        - ` offset_boundaries ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+            - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
+    - ` anyOf 3 ` — ` object `
+        - ` associations ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+            - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
+        - ` type ` — ` enum ` (required in this object): enum: ` ["offset_boundaries"] `
+
+#### ` RailFit `
+
+` string `
+
+How guide rails reshape the profile: scale (the default) grows and shrinks it evenly with the distance from the path to the rail (between the rails); stretch only across to the rail (between the rails). Matching ignores case.; enum: ` ["scale", "stretch"] `
+
+
+#### ` SketchRef `
+
+` number \| string `
+
+A sketch's feature id (a number) or its name.
+
+
+#### ` StringList `
+
+` string \| array<string> `
+
+A name, or a list of names.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "LoftRails": {
+      "description": "Guide rails (the command checks how many a loft takes), each {\"sketch\": the sketch its curves are in, \"curves\": its curve ids in order, 1 to 1000 (one id may be given as text)}. Sketch sections only, both ends g0.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "curves": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 1000,
+                "minItems": 1,
+                "type": "array"
+              }
+            ]
+          },
+          "sketch": {
+            "$ref": "#/$defs/SketchRef"
+          }
+        },
+        "required": [
+          "sketch",
+          "curves"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    },
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    },
+    "Profiles": {
+      "anyOf": [
+        {
+          "pattern": "^[Aa][Ll][Ll]$",
+          "type": "string"
+        },
+        {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "items": {
+            "maximum": 18446744073709551615,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "items": {
+            "properties": {
+              "point": {
+                "$ref": "#/$defs/Point2"
+              }
+            },
+            "required": [
+              "point"
+            ],
+            "type": "object"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "items": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "properties": {
+                  "curves": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "curves"
+                ],
+                "type": "object"
+              },
+              {
+                "not": {
+                  "required": [
+                    "curves"
+                  ]
+                },
+                "properties": {
+                  "loops": {
+                    "items": {
+                      "properties": {
+                        "curves": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "items": {
+                                "type": "string"
+                              },
+                              "minItems": 1,
+                              "type": "array"
+                            }
+                          ]
+                        },
+                        "outer": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "curves"
+                      ],
+                      "type": "object"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "loops"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "not": {
+            "items": {
+              "required": [
+                "point"
+              ],
+              "type": "object"
+            }
+          },
+          "type": "array"
+        },
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "whole_boundaries"
+                  ]
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "type": "object"
+            },
+            {
+              "not": {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "whole_boundaries"
+                    ]
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "properties": {
+                "offset_boundaries": {
+                  "items": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 128,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "offset_boundaries"
+              ],
+              "type": "object"
+            },
+            {
+              "not": {
+                "required": [
+                  "offset_boundaries"
+                ]
+              },
+              "properties": {
+                "associations": {
+                  "items": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 128,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "type": {
+                  "enum": [
+                    "offset_boundaries"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "associations"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "Internal selections written by the app."
+        }
+      ],
+      "description": "Which sketch profiles to use: \"all\" (the default, any case), an index, or a list of indices, of {\"point\": [x, y]} inside a profile, or of curve selections (a list of curve ids, {\"curves\": [ids]} or {\"loops\": [...]}). Picks by index or point are stored by the curves around the profile."
+    },
+    "RailFit": {
+      "description": "How guide rails reshape the profile: scale (the default) grows and shrinks it evenly with the distance from the path to the rail (between the rails); stretch only across to the rail (between the rails). Matching ignores case.",
+      "enum": [
+        "scale",
+        "stretch"
+      ],
+      "type": "string"
+    },
+    "SketchRef": {
+      "description": "A sketch's feature id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "StringList": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      ],
+      "description": "A name, or a list of names."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A surface body through sections in order, ruled between two and smooth through three or more,\nwith no caps. One undo step.",
+  "properties": {
+    "body_name": {
+      "default": null,
+      "description": "The new body's name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "body_names": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Names for the new bodies, in order."
+    },
+    "continuity": {
+      "description": "How much of the surface at the first and at the last section the loft repeats: g0 (the default), g1 the tangent plane, g2 also the curvature, g3 also how that curvature changes.",
+      "items": {
+        "pattern": "^\\s*[gG][0-3]\\s*$",
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "crown": {
+      "description": "How full each end leaves, -0.9 flattest to 3 fullest. Default: 0 at both.",
+      "items": {
+        "maximum": 3.0,
+        "minimum": -0.9,
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "faced": {
+      "default": null,
+      "description": "Through planar sketch sections, the walls face out of the region closed sections bound,\nas `solid.loft`'s faces do, and along an open section's direction crossed with its sketch\nnormal, as `surface.extrude`'s. Default: true. False keeps each wall along its skinned\nsurface's normal, as surface lofts saved before it build.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "name": {
+      "default": null,
+      "description": "The feature's name in the timeline.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "participants": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The bodies taking part, each an existing body or `*`; what that changes depends on the\nfeature."
+    },
+    "rail_fit": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RailFit"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "How the rails reshape the sections. Default: scale. Used only with `rails`."
+    },
+    "rails": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LoftRails"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sections": {
+      "description": "The sections in order, 2 to 50, all open or all closed. Each is one chain: {\"sketch\", \"curves\"?, \"profiles\"?} (a profile without holes, or curves meeting end to end) or {\"body\", \"edges\"} (points on a chain of a body's edges; the face the chain bounds is the surface that end repeats).",
+      "items": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "curves": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 1000,
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "profiles": {
+                "$ref": "#/$defs/Profiles"
+              },
+              "sketch": {
+                "$ref": "#/$defs/SketchRef"
+              }
+            },
+            "required": [
+              "sketch"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "body": {
+                "type": "string"
+              },
+              "edges": {
+                "items": {
+                  "$ref": "#/$defs/Point3"
+                },
+                "maxItems": 10000,
+                "minItems": 1,
+                "type": "array"
+              }
+            },
+            "required": [
+              "body",
+              "edges"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "maxItems": 50,
+      "minItems": 2,
+      "type": "array"
+    }
+  },
+  "required": [
+    "sections"
+  ],
+  "title": "SurfaceLoftParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What a feature command returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |
+| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` changed_bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` created_bodies `
+
+- ` Array item ` — ` string `
+
+### Structure: ` notice `
+
+- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` removed_bodies `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` FeatureNotice `
+
+` object `
+
+Something a feature's result tells the user without stopping them, with an action to take.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
+| ` message ` | ` string ` | Yes | The text to show. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` NoticeAction `
+
+` object `
+
+A command a notice offers to run.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |
+| ` label ` | ` string ` | Yes | The action's label. |
+| ` params ` | ` not specified ` | Yes | Its parameters. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "FeatureNotice": {
+      "description": "Something a feature's result tells the user without stopping them, with an action to take.",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/NoticeAction",
+          "description": "The command that changes the feature as the notice offers."
+        },
+        "contact": {
+          "description": "How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don't hold).",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "message": {
+          "description": "The text to show.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message",
+        "contact",
+        "action"
+      ],
+      "type": "object"
+    },
+    "NoticeAction": {
+      "description": "A command a notice offers to run.",
+      "properties": {
+        "command": {
+          "description": "The command's id.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "label": {
+          "description": "The action's label.",
+          "type": "string"
+        },
+        "params": {
+          "description": "Its parameters."
+        }
+      },
+      "required": [
+        "label",
+        "command",
+        "params"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What a feature command returns.",
+  "properties": {
+    "bodies": {
+      "description": "Every body after the feature.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "changed_bodies": {
+      "description": "Bodies that were there before and now have other geometry.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "created_bodies": {
+      "description": "The bodies the feature made.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "feature": {
+      "description": "The new feature's id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "ms": {
+      "description": "How long the feature took to evaluate, in milliseconds.",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "The new feature's name.",
+      "type": "string"
+    },
+    "notice": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FeatureNotice"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body."
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "removed_bodies": {
+      "description": "Bodies that are gone.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "warning": {
+      "description": "A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "feature",
+    "name",
+    "bodies",
+    "created_bodies",
+    "changed_bodies",
+    "removed_bodies",
+    "warning",
+    "ms"
+  ],
+  "title": "FeatureResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+sections: [{sketch, curves?: [curve ids], profiles?} | {body, edges: [[x,y,z]]}] (2…50 in order; each one chain: a profile without holes, or curves meeting end to end, planar or of a 3D sketch; all open or all closed (all open with a 3D sketch curve); a body edge chain takes the face the chain bounds as the surface the end repeats); continuity?: [g0|g1|g2|g3, g0|g1|g2|g3] (each end, default g0: how much of the surface at the first and last section the loft repeats — the tangent plane, the curvature, or how that curvature changes); crown?: [number, number] (default 0: how full each end leaves, -0.9 flattest to 3 fullest); rails?, rail_fit? (as solid.loft; planar sketch sections only, both ends g0); faced?: bool (default true: through planar sketch sections, the walls face out of the region closed sections bound, as solid.loft's faces do, and an open section's direction crossed with its sketch normal, as surface.extrude's; false: each wall along its skinned surface's normal, as surface lofts saved before it keep); name?, body_name? (a surface body: ruled between two sections, smooth through three or more; no caps)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "surface_loft",
+  "id": "surface.loft",
+  "label": "Surface Loft",
+  "panel": "CREATE",
+  "params": "sections: [{sketch, curves?: [curve ids], profiles?} | {body, edges: [[x,y,z]]}] (2…50 in order; each one chain: a profile without holes, or curves meeting end to end, planar or of a 3D sketch; all open or all closed (all open with a 3D sketch curve); a body edge chain takes the face the chain bounds as the surface the end repeats); continuity?: [g0|g1|g2|g3, g0|g1|g2|g3] (each end, default g0: how much of the surface at the first and last section the loft repeats — the tangent plane, the curvature, or how that curvature changes); crown?: [number, number] (default 0: how full each end leaves, -0.9 flattest to 3 fullest); rails?, rail_fit? (as solid.loft; planar sketch sections only, both ends g0); faced?: bool (default true: through planar sketch sections, the walls face out of the region closed sections bound, as solid.loft's faces do, and an open section's direction crossed with its sketch normal, as surface.extrude's; false: each wall along its skinned surface's normal, as surface lofts saved before it keep); name?, body_name? (a surface body: ruled between two sections, smooth through three or more; no caps)",
+  "shortcut": null,
+  "tab": "SURFACE"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/surface.loft.md) | metadata changed | input: modified |
+| 0.49.0 (current) | metadata changed | input: modified |
+| [0.48.1](../../0.48.1/commands/surface.loft.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/surface.loft.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/surface.loft.md) | metadata changed | unchanged |
+| [0.42.0](../../0.42.0/commands/surface.loft.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

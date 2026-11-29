@@ -1,0 +1,307 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.50.0",
+  "title": "sketch.project_to_surface",
+  "type": "reference",
+  "url": "/solidcraft/0.50.0/commands/sketch.project_to_surface.html"
+}
+
+Project To Surface
+
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.project_to_surface.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.project_to_surface.json)
+
+## Input JSON Schema
+
+Project curves of other sketches along the active sketch's normal onto a face of the model, as linked 3D curves. One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` curves ` | ` SurfaceCurves ` | Yes | The curves to project: 1 to 500 of \`\{"sketch": id or name, "curve": id\}\`, curves of other sketches. |
+| ` face ` | ` Point3 ` | Yes | A point \[x, y, z\] in mm on the target face. |
+| ` body ` | ` string \| null ` | No | The face's body. Default: any body the point is on. Text only; anything else is read as left out.; default: ` null ` |
+
+
+### Referenced types
+
+#### ` Point3 `
+
+` array<number> \| object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` SurfaceCurves `
+
+` array<object> `
+
+From 1 to 500 curves of other sketches, each \{"sketch": id or name, "curve": curve id\}.; minItems: ` 1 `; maxItems: ` 500 `
+
+- ` Array item ` — ` object `
+    - ` curve ` — ` string ` (required in this object)
+    - ` sketch ` — ` number \| string ` (required in this object)
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    },
+    "SurfaceCurves": {
+      "description": "From 1 to 500 curves of other sketches, each {\"sketch\": id or name, \"curve\": curve id}.",
+      "items": {
+        "properties": {
+          "curve": {
+            "type": "string"
+          },
+          "sketch": {
+            "type": [
+              "number",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "sketch",
+          "curve"
+        ],
+        "type": "object"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Project curves of other sketches along the active sketch's normal onto a face of the model,\nas linked 3D curves. One undo step.",
+  "properties": {
+    "body": {
+      "default": null,
+      "description": "The face's body. Default: any body the point is on. Text only; anything else is read as\nleft out.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "curves": {
+      "$ref": "#/$defs/SurfaceCurves",
+      "description": "The curves to project: 1 to 500 of `{\"sketch\": id or name, \"curve\": id}`, curves of other\nsketches."
+    },
+    "face": {
+      "$ref": "#/$defs/Point3",
+      "description": "A point [x, y, z] in mm on the target face."
+    }
+  },
+  "required": [
+    "curves",
+    "face"
+  ],
+  "title": "ProjectToSurfaceParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.project\_to\_surface\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` links ` | ` array<LinkMade> ` | Yes | One link for each curve, in order. |
+| ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` links `
+
+- ` Array item ` — ` LinkMade `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` LinkMade `
+
+` object `
+
+The link one command made: what \`sketch.intersection\_curve\`, \`sketch.spun\_profile\` and \`sketch.isoparametric\_curve\` return, and each of the \`links\` of \`sketch.project\_to\_surface\`.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` curves ` | ` array<string> ` | Yes | The ids of the curves it made. |
+| ` link ` | ` string ` | Yes | The link's id (\`j1\`). |
+| ` points ` | ` array<string> ` | Yes | The ids of the points it made. |
+| ` wires ` | ` array<string> ` | Yes | The ids of the wires it made. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "LinkMade": {
+      "description": "The link one command made: what `sketch.intersection_curve`, `sketch.spun_profile` and\n`sketch.isoparametric_curve` return, and each of the `links` of `sketch.project_to_surface`.",
+      "properties": {
+        "curves": {
+          "description": "The ids of the curves it made.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "link": {
+          "description": "The link's id (`j1`).",
+          "type": "string"
+        },
+        "points": {
+          "description": "The ids of the points it made.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "wires": {
+          "description": "The ids of the wires it made.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "link",
+        "curves",
+        "points",
+        "wires"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.project_to_surface` returns.",
+  "properties": {
+    "created": {
+      "description": "What the command added to the sketch, as every sketch command reports it (the engine adds\nit): `{points, curves, constraints, dimensions}`, and `wires` when there are any."
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "links": {
+      "description": "One link for each curve, in order.",
+      "items": {
+        "$ref": "#/$defs/LinkMade"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "links"
+  ],
+  "title": "ProjectToSurfaceResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+curves: [{sketch, curve}…] (curves of other sketches), face: [x,y,z] point on the target face, body?: projected along the active sketch's normal onto the face, as linked 3D curves. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "project_surface",
+  "id": "sketch.project_to_surface",
+  "label": "Project To Surface",
+  "panel": "CREATE",
+  "params": "curves: [{sketch, curve}…] (curves of other sketches), face: [x,y,z] point on the target face, body?: projected along the active sketch's normal onto the face, as linked 3D curves. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.50.0 (current) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.project_to_surface.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.project_to_surface.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.project_to_surface.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/sketch.project_to_surface.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.project_to_surface.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

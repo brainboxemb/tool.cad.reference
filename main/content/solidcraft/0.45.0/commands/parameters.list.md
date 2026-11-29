@@ -1,0 +1,288 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "parameters",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "parameters.list",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/parameters.list.html"
+}
+
+List Parameters
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/parameters.list.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/parameters.list.json)
+
+## Input JSON Schema
+
+List the parameters: the user's, the sketch dimensions' and the feature inputs', favourites first, with each one's expression, value, uses and users, and any cycles. Changes nothing.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` favorites ` | ` boolean \| null ` | No | Only the favourites. When true, \`filter\` isn't read. Default: false.; default: ` null ` |
+| ` filter ` | ` string \| null ` | No | Which parameters, ignoring case: \`all\`, \`user\`, \`sketch\` (dimensions), \`feature\` (inputs), \`model\` (every one but the user's) or \`favorites\`. Anything else lists all. Default: all.; default: ` null ` |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "List the parameters: the user's, the sketch dimensions' and the feature inputs', favourites\nfirst, with each one's expression, value, uses and users, and any cycles. Changes nothing.",
+  "properties": {
+    "favorites": {
+      "default": null,
+      "description": "Only the favourites. When true, `filter` isn't read. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "filter": {
+      "default": null,
+      "description": "Which parameters, ignoring case: `all`, `user`, `sketch` (dimensions), `feature` (inputs),\n`model` (every one but the user's) or `favorites`. Anything else lists all. Default: all.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "ParamListParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`parameters.list\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` count ` | ` integer ` | Yes | How many there are.; minimum: ` 0 `; format: ` "uint" ` |
+| ` cycles ` | ` array<string> ` | Yes | The names whose expressions refer to themselves, directly or through others. |
+| ` parameters ` | ` array<ParameterRow> ` | Yes | The parameters listed, favourites first. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` cycles `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` parameters `
+
+- ` Array item ` — ` ParameterRow `
+
+### Referenced types
+
+#### ` ParameterRow `
+
+` object `
+
+One row of the parameters table.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` comment ` | ` string ` | Yes |  |
+| ` display_value ` | ` number \| null ` | Yes | Its value in its own unit, as the Parameters window shows it.; format: ` "double" ` |
+| ` error ` | ` string \| null ` | Yes | Why it can't be worked out, when it can't. |
+| ` expression ` | ` string ` | Yes |  |
+| ` favorite ` | ` boolean ` | Yes |  |
+| ` name ` | ` string ` | Yes |  |
+| ` source ` | ` string ` | Yes | \`user\`, \`sketch\` (a dimension) or \`feature\` (a feature's named input). |
+| ` unit ` | ` string ` | Yes | Its unit; \`""\` for none, \`text\` for a text parameter. |
+| ` used_by ` | ` array<string> ` | Yes | The names whose expressions use it. |
+| ` uses ` | ` array<string> ` | Yes | The names its expression uses. |
+| ` value ` | ` number \| null ` | Yes | Its value in mm for a length and degrees for an angle, whatever its own unit; \`null\` if it can't be worked out (a text parameter has none).; format: ` "double" ` |
+| ` feature ` | ` string \| null ` | No | For a feature input: the feature. |
+| ` input ` | ` string \| null ` | No | For a feature input: the input's label. |
+| ` text ` | ` string \| null ` | No | A text parameter's text. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "ParameterRow": {
+      "description": "One row of the parameters table.",
+      "properties": {
+        "comment": {
+          "type": "string"
+        },
+        "display_value": {
+          "description": "Its value in its own unit, as the Parameters window shows it.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "error": {
+          "description": "Why it can't be worked out, when it can't.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expression": {
+          "type": "string"
+        },
+        "favorite": {
+          "type": "boolean"
+        },
+        "feature": {
+          "description": "For a feature input: the feature.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "input": {
+          "description": "For a feature input: the input's label.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "source": {
+          "description": "`user`, `sketch` (a dimension) or `feature` (a feature's named input).",
+          "type": "string"
+        },
+        "text": {
+          "description": "A text parameter's text.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "description": "Its unit; `\"\"` for none, `text` for a text parameter.",
+          "type": "string"
+        },
+        "used_by": {
+          "description": "The names whose expressions use it.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "uses": {
+          "description": "The names its expression uses.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "value": {
+          "description": "Its value in mm for a length and degrees for an angle, whatever its own unit; `null` if\nit can't be worked out (a text parameter has none).",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "expression",
+        "unit",
+        "value",
+        "display_value",
+        "error",
+        "comment",
+        "source",
+        "favorite",
+        "uses",
+        "used_by"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `parameters.list` returns.",
+  "properties": {
+    "count": {
+      "description": "How many there are.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "cycles": {
+      "description": "The names whose expressions refer to themselves, directly or through others.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "parameters": {
+      "description": "The parameters listed, favourites first.",
+      "items": {
+        "$ref": "#/$defs/ParameterRow"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "parameters",
+    "count",
+    "cycles"
+  ],
+  "title": "ParamListResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+favorites?: bool (only favourites), filter?: all|user|sketch|feature|favorites → parameters (name, expression, unit, value (mm/deg in every reply), display_value (in its own unit), source, feature/input, comment, favorite, uses, used_by, error) and cycles
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "list",
+  "id": "parameters.list",
+  "label": "List Parameters",
+  "panel": "",
+  "params": "favorites?: bool (only favourites), filter?: all|user|sketch|feature|favorites → parameters (name, expression, unit, value (mm/deg in every reply), display_value (in its own unit), source, feature/input, comment, favorite, uses, used_by, error) and cycles",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/parameters.list.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/parameters.list.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/parameters.list.md) | unchanged | output: modified |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/parameters.list.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/parameters.list.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

@@ -1,0 +1,116 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "note",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "note.delete",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/note.delete.html"
+}
+
+Delete Note
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/note.delete.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/note.delete.json)
+
+## Input JSON Schema
+
+Delete a note.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` note ` | ` integer ` | Yes | The note's id.; minimum: ` 0 `; format: ` "uint64" ` |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Delete a note.",
+  "properties": {
+    "note": {
+      "description": "The note's id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "note"
+  ],
+  "title": "NoteDeleteParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+The result of \`note.delete\`: the id that was removed.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` deleted ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The result of `note.delete`: the id that was removed.",
+  "properties": {
+    "deleted": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "deleted"
+  ],
+  "title": "NoteDeleted",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+note: id → deleted: id
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "delete",
+  "id": "note.delete",
+  "label": "Delete Note",
+  "panel": "",
+  "params": "note: id → deleted: id",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/note.delete.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/note.delete.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/note.delete.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/note.delete.md) | unchanged | unchanged |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/note.delete.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

@@ -1,0 +1,169 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "component",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "component.rename",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/component.rename.html"
+}
+
+Rename Component
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/component.rename.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/component.rename.json)
+
+## Input JSON Schema
+
+Rename a component, or the design itself (id 0). Placements still named after it follow.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` component ` | ` ComponentRef ` | Yes | The component, by id or name (0 or \`"root"\` for the design). |
+| ` name ` | ` ComponentName ` | Yes | The new name. |
+
+
+### Referenced types
+
+#### ` ComponentName `
+
+` string `
+
+Text with something in it; once surrounding blanks are cut, at most 128 characters.; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+
+#### ` ComponentRef `
+
+` number \| string `
+
+A component's id (a number) or its name.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "ComponentName": {
+      "description": "Text with something in it; once surrounding blanks are cut, at most 128 characters.",
+      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+      "type": "string"
+    },
+    "ComponentRef": {
+      "description": "A component's id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Rename a component, or the design itself (id 0). Placements still named after it follow.",
+  "properties": {
+    "component": {
+      "$ref": "#/$defs/ComponentRef",
+      "description": "The component, by id or name (0 or `\"root\"` for the design)."
+    },
+    "name": {
+      "$ref": "#/$defs/ComponentName",
+      "description": "The new name."
+    }
+  },
+  "required": [
+    "component",
+    "name"
+  ],
+  "title": "RenameParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`component.rename\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name now, trimmed. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `component.rename` returns.",
+  "properties": {
+    "component": {
+      "description": "The component, by id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "name": {
+      "description": "Its name now, trimmed.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "component",
+    "name"
+  ],
+  "title": "RenameResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+component, name
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "rename",
+  "id": "component.rename",
+  "label": "Rename Component",
+  "panel": "",
+  "params": "component, name",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/component.rename.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/component.rename.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/component.rename.md) | unchanged | output: modified |
+| 0.45.0 (current) | unchanged | input: modified |
+| [0.43.0](../../0.43.0/commands/component.rename.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/component.rename.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

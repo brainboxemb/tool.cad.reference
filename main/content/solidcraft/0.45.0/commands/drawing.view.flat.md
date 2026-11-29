@@ -1,0 +1,371 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "drawing",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "drawing.view.flat",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/drawing.view.flat.html"
+}
+
+Flat Pattern View
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.view.flat.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.view.flat.json)
+
+## Input JSON Schema
+
+What \`drawing.view.flat\` takes: the sheet, the sheet-metal body whose flat pattern it draws, its scale, where its centre goes and how far it is turned.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` sheet ` | ` string ` | Yes | The sheet, by id or name. |
+| ` body ` | ` string ` | No | The sheet-metal body, by name (the last one made when not given). |
+| ` position_mm ` | ` Point2 ` | No | Where its centre goes, in paper millimetres from the sheet's lower-left corner (the sheet's centre when not given). |
+| ` scale ` | ` DrawingScale ` | No | Its scale (when not given, the largest preset at which it lies inside the sheet's drawing space); saved either way. |
+| ` turn ` | ` QuarterTurn ` | No |  |
+
+
+### Referenced types
+
+#### ` DrawingScale `
+
+` string `
+
+The scale as paper:model text, such as "1:2" or "5:1", from 1:100000 to 1000:1. When not given, the largest ISO 5455 scale at which the view fits the sheet's drawing area.; pattern: ` "^[0-9]+(\\.[0-9]+)?:[0-9]+(\\.[0-9]+)?$" `
+
+
+#### ` Point2 `
+
+` array<number> \| object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` QuarterTurn `
+
+` integer `
+
+How far it is turned on the sheet, counter-clockwise, in degrees: 0 (when not given), 90, 180 or 270.; enum: ` [0, 90, 180, 270] `
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "DrawingScale": {
+      "description": "The scale as paper:model text, such as \"1:2\" or \"5:1\", from 1:100000 to 1000:1. When not given, the largest ISO 5455 scale at which the view fits the sheet's drawing area.",
+      "pattern": "^[0-9]+(\\.[0-9]+)?:[0-9]+(\\.[0-9]+)?$",
+      "type": "string"
+    },
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    },
+    "QuarterTurn": {
+      "description": "How far it is turned on the sheet, counter-clockwise, in degrees: 0 (when not given), 90, 180 or 270.",
+      "enum": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "type": "integer"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What `drawing.view.flat` takes: the sheet, the sheet-metal body whose flat pattern it draws, its\nscale, where its centre goes and how far it is turned.",
+  "properties": {
+    "body": {
+      "description": "The sheet-metal body, by name (the last one made when not given).",
+      "type": "string"
+    },
+    "position_mm": {
+      "$ref": "#/$defs/Point2",
+      "description": "Where its centre goes, in paper millimetres from the sheet's lower-left corner (the sheet's\ncentre when not given)."
+    },
+    "scale": {
+      "$ref": "#/$defs/DrawingScale",
+      "description": "Its scale (when not given, the largest preset at which it lies inside the sheet's drawing\nspace); saved either way."
+    },
+    "sheet": {
+      "description": "The sheet, by id or name.",
+      "type": "string"
+    },
+    "turn": {
+      "$ref": "#/$defs/QuarterTurn"
+    }
+  },
+  "required": [
+    "sheet"
+  ],
+  "title": "FlatParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`drawing.view.base\`, \`drawing.view.projected\`, \`drawing.view.auxiliary\`, \`drawing.view.flat\` and \`drawing.view.section\` return.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` boundary_mm ` | ` BoxResult ` | Yes |  |
+| ` scale ` | ` ScaleResult ` | Yes | The scale it draws at: given or fitted for a base or flat pattern view, its parent's for a projected one. |
+| ` sheet ` | ` string ` | Yes |  |
+| ` view ` | ` string ` | Yes | The new view. |
+| ` letter ` | ` string \| null ` | No | The letter it was given, placed apart from its projection place. |
+| ` outside ` | ` array<OutsideResult> ` | No | It, when its boundary leaves the sheet's drawing space; it isn't moved back in. |
+| ` param_warnings ` | ` array<string> ` | No |  |
+
+
+### Structure: ` outside `
+
+- ` Array item ` — ` OutsideResult `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` BoxResult `
+
+` object `
+
+A box on the sheet, in paper millimetres.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` max ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+
+
+#### ` OutsideResult `
+
+` object `
+
+A view whose boundary leaves its sheet's drawing space, and where it sits.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` boundary_mm ` | ` BoxResult ` | Yes |  |
+| ` view ` | ` string ` | Yes |  |
+| ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |
+
+
+#### ` ScaleResult `
+
+` object `
+
+The scale the view was drawn at.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` factor ` | ` number ` | Yes | format: ` "double" ` |
+| ` fitted ` | ` boolean ` | Yes | Whether the scale was worked out to fit the sheet rather than given. |
+| ` text ` | ` string ` | Yes |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "BoxResult": {
+      "description": "A box on the sheet, in paper millimetres.",
+      "properties": {
+        "max": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "min": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "type": "object"
+    },
+    "OutsideResult": {
+      "description": "A view whose boundary leaves its sheet's drawing space, and where it sits.",
+      "properties": {
+        "boundary_mm": {
+          "$ref": "#/$defs/BoxResult"
+        },
+        "unmeasured": {
+          "description": "With nothing to measure, why its boundary is the placeholder's, as `extents.provenance`\nnames it in `drawing.view.inspect`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "view": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "view",
+        "boundary_mm"
+      ],
+      "type": "object"
+    },
+    "ScaleResult": {
+      "description": "The scale the view was drawn at.",
+      "properties": {
+        "factor": {
+          "format": "double",
+          "type": "number"
+        },
+        "fitted": {
+          "description": "Whether the scale was worked out to fit the sheet rather than given.",
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "factor",
+        "fitted"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `drawing.view.base`, `drawing.view.projected`, `drawing.view.auxiliary`, `drawing.view.flat` and\n`drawing.view.section` return.",
+  "properties": {
+    "boundary_mm": {
+      "$ref": "#/$defs/BoxResult"
+    },
+    "letter": {
+      "description": "The letter it was given, placed apart from its projection place.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "outside": {
+      "description": "It, when its boundary leaves the sheet's drawing space; it isn't moved back in.",
+      "items": {
+        "$ref": "#/$defs/OutsideResult"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "scale": {
+      "$ref": "#/$defs/ScaleResult",
+      "description": "The scale it draws at: given or fitted for a base or flat pattern view, its parent's for a\nprojected one."
+    },
+    "sheet": {
+      "type": "string"
+    },
+    "view": {
+      "description": "The new view.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "view",
+    "sheet",
+    "scale",
+    "boundary_mm"
+  ],
+  "title": "CreateResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+sheet: id or name; body?: a sheet-metal body's name (default the last one made); scale?: "paper:model" (default: the largest ISO 5455 preset at which it lies inside the sheet's drawing space and off its title block; saved either way); position_mm?: [x, y] for its centre (default the sheet's centre); turn?: 0 (default), 90, 180 or 270 degrees counter-clockwise → {view, sheet, scale: {text, factor, fitted}, boundary_mm, outside?}. The flat pattern as sheet.flat_pattern reports it: its outlines and cut-outs as visible lines, bends up as chain lines (long dash, dot) and bends down as double-chain lines (long dash, two dots), narrow. Refused as sheet.flat_pattern refuses the body. One undo step; no model is evaluated.
+```
+
+```json
+{
+  "disabled_reason": "open a drawing first (drawing.open, or drawing.create)",
+  "enabled": false,
+  "icon": "new",
+  "id": "drawing.view.flat",
+  "label": "Flat Pattern View",
+  "panel": "",
+  "params": "sheet: id or name; body?: a sheet-metal body's name (default the last one made); scale?: \"paper:model\" (default: the largest ISO 5455 preset at which it lies inside the sheet's drawing space and off its title block; saved either way); position_mm?: [x, y] for its centre (default the sheet's centre); turn?: 0 (default), 90, 180 or 270 degrees counter-clockwise → {view, sheet, scale: {text, factor, fitted}, boundary_mm, outside?}. The flat pattern as sheet.flat_pattern reports it: its outlines and cut-outs as visible lines, bends up as chain lines (long dash, dot) and bends down as double-chain lines (long dash, two dots), narrow. Refused as sheet.flat_pattern refuses the body. One undo step; no model is evaluated.",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/drawing.view.flat.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/drawing.view.flat.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/drawing.view.flat.md) | unchanged | input: modified, output: modified |
+| 0.45.0 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

@@ -1,0 +1,120 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "render",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "render.result.select",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/render.result.select.html"
+}
+
+Select Render Result
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/render.result.select.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/render.result.select.json)
+
+## Input JSON Schema
+
+Select or discard a retained result without editing a design.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` index ` | ` integer ` | Yes | Zero-based index, oldest first. The result must still be retained.; minimum: ` 0 `; maximum: ` 7 `; format: ` "uint32" ` |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Select or discard a retained result without editing a design.",
+  "properties": {
+    "index": {
+      "description": "Zero-based index, oldest first. The result must still be retained.",
+      "format": "uint32",
+      "maximum": 7,
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "index"
+  ],
+  "title": "ResultIndex",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+Select or discard a retained result without editing a design.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` index ` | ` integer ` | Yes | Zero-based index, oldest first. The result must still be retained.; minimum: ` 0 `; maximum: ` 7 `; format: ` "uint32" ` |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Select or discard a retained result without editing a design.",
+  "properties": {
+    "index": {
+      "description": "Zero-based index, oldest first. The result must still be retained.",
+      "format": "uint32",
+      "maximum": 7,
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "index"
+  ],
+  "title": "ResultIndex",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+index: integer 0..7, oldest first; must be retained. Selects a completed result as transient per-document view state; echoes index.
+```
+
+```json
+{
+  "disabled_reason": "no completed render results are retained",
+  "enabled": false,
+  "icon": "render_image",
+  "id": "render.result.select",
+  "label": "Select Render Result",
+  "panel": "",
+  "params": "index: integer 0..7, oldest first; must be retained. Selects a completed result as transient per-document view state; echoes index.",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/render.result.select.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/render.result.select.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/render.result.select.md) | unchanged | output: modified |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/render.result.select.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/render.result.select.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

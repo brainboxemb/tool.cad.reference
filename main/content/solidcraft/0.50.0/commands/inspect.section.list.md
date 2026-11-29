@@ -1,0 +1,228 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "inspect",
+  "referenceKind": "command",
+  "referenceVersion": "0.50.0",
+  "title": "inspect.section.list",
+  "type": "reference",
+  "url": "/solidcraft/0.50.0/commands/inspect.section.list.html"
+}
+
+List Saved Section Analyses
+
+[Registry JSON](../../../../solidcraft/0.50.0/commands/inspect.section.list.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/inspect.section.list.json)
+
+## Input JSON Schema
+
+\`inspect.section.list\` takes no parameters.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`inspect.section.list` takes no parameters.",
+  "title": "SectionListParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`inspect.section.list\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` sections ` | ` array<SectionEntry> ` | Yes | The design's saved sections, in the order they were made. |
+| ` shown ` | ` string \| null ` | Yes | The saved section the planes on show are exactly those of, if any. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No |  |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` sections `
+
+- ` Array item ` — ` SectionEntry `
+
+### Referenced types
+
+#### ` SectionEntry `
+
+` object `
+
+One saved section, as \`inspect.section.list\` gives it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` hatch ` | ` boolean ` | Yes |  |
+| ` name ` | ` string ` | Yes |  |
+| ` planes ` | ` array<SectionPlaneState> ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` SectionPlaneState `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` hidden ` | ` boolean ` | Yes |  |
+| ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| ` normal ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "SectionEntry": {
+      "description": "One saved section, as `inspect.section.list` gives it.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "hatch": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "planes": {
+          "items": {
+            "$ref": "#/$defs/SectionPlaneState"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "planes",
+        "hatch"
+      ],
+      "type": "object"
+    },
+    "SectionPlaneState": {
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "id": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "normal": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "origin": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "origin",
+        "normal",
+        "hidden"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `inspect.section.list` returns.",
+  "properties": {
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sections": {
+      "description": "The design's saved sections, in the order they were made.",
+      "items": {
+        "$ref": "#/$defs/SectionEntry"
+      },
+      "type": "array"
+    },
+    "shown": {
+      "description": "The saved section the planes on show are exactly those of, if any.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "sections",
+    "shown"
+  ],
+  "title": "SectionListResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "list",
+  "id": "inspect.section.list",
+  "label": "List Saved Section Analyses",
+  "panel": "",
+  "params": "",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.50.0 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

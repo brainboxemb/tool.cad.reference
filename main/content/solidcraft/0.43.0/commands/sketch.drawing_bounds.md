@@ -1,0 +1,296 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "sketch.drawing_bounds",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/sketch.drawing_bounds.html"
+}
+
+Drawing Size
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.drawing_bounds.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.drawing_bounds.json)
+
+## Input JSON Schema
+
+How big a drawing is in its own file, to size it before inserting it: the drawing is read as \`sketch.insert\_dxf\` and \`sketch.insert\_svg\` read it, and its bounds are the answer. Nothing is added to a sketch, so it needs no sketch and changes nothing.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` format ` | ` string \| null ` | No | Which reader the drawing is read with, in any case: \`dxf\` reads a DXF, and so does any other text (\`format: "png"\` reads an SVG). Left out: a \`path\` ending in \`.dxf\` is a DXF, anything else an SVG. |
+| ` path ` | ` not specified ` | No | The drawing file to read (not blank, fewer than 4096 UTF-8 bytes). Used when \`text\` is not given; ignored when it is. |
+| ` text ` | ` DrawingText \| null ` | No | The drawing itself, as text. Wins over \`path\`. At most 16 MiB (\`MAX\_DRAWING\_BYTES\`). |
+
+
+### Structure: ` text `
+
+- ` anyOf 1 ` — ` DrawingText `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` DrawingText `
+
+` string `
+
+
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "DrawingText": {
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "text"
+      ]
+    },
+    {
+      "properties": {
+        "path": {
+          "maxLength": 4095,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  ],
+  "description": "How big a drawing is in its own file, to size it before inserting it: the drawing is read as\n`sketch.insert_dxf` and `sketch.insert_svg` read it, and its bounds are the answer. Nothing is\nadded to a sketch, so it needs no sketch and changes nothing.",
+  "properties": {
+    "format": {
+      "description": "Which reader the drawing is read with, in any case: `dxf` reads a DXF, and so does any\nother text (`format: \"png\"` reads an SVG). Left out: a `path` ending in `.dxf` is a DXF,\nanything else an SVG.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "path": {
+      "description": "The drawing file to read (not blank, fewer than 4096 UTF-8 bytes). Used when `text` is\nnot given; ignored when it is."
+    },
+    "text": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DrawingText"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The drawing itself, as text. Wins over `path`. At most 16 MiB (`MAX_DRAWING_BYTES`)."
+    }
+  },
+  "title": "DrawingBoundsParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.drawing\_bounds\` returns: the box around the drawing's geometry, and the SVG sheet's box when the file has a sheet.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` height ` | ` number ` | Yes | \`max\[1\] - min\[1\]\`: the box's height in mm.; format: ` "double" ` |
+| ` max ` | ` array<number> ` | Yes | The box's upper right corner, \`\[x, y\]\` in mm.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array<number> ` | Yes | The box's lower left corner, \`\[x, y\]\` in mm.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` width ` | ` number ` | Yes | \`max\[0\] - min\[0\]\`: the box's width in mm.; format: ` "double" ` |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` sheet ` | ` DrawingBox \| null ` | No | The SVG's sheet: its viewBox, else its width and height. Left out for a DXF, and for an SVG that names no sheet. |
+
+
+### Structure: ` max `
+
+- ` Array item ` — ` number `: format: ` "double" `
+
+### Structure: ` min `
+
+- ` Array item ` — ` number `: format: ` "double" `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` sheet `
+
+- ` anyOf 1 ` — ` DrawingBox `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` DrawingBox `
+
+` object `
+
+A box around drawn geometry, in millimetres: what \`sketch.insert\_dxf\` and \`sketch.insert\_svg\` size against when the caller gives a \`width\`. A DXF's coordinates are taken as they are; an SVG's user units are scaled by what its \`width\` and \`viewBox\` say, and a file that names no size is read at 96 dpi. The box is in SolidCraft's y-up coordinates, so a file whose y axis points down (an SVG) comes back turned over: a viewBox \`0 0 20 10\` at 1 mm per unit is \`min: \[0, -10\]\`, \`max: \[20, 0\]\`.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` height ` | ` number ` | Yes | \`max\[1\] - min\[1\]\`: the box's height in mm.; format: ` "double" ` |
+| ` max ` | ` array<number> ` | Yes | The box's upper right corner, \`\[x, y\]\` in mm.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array<number> ` | Yes | The box's lower left corner, \`\[x, y\]\` in mm.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` width ` | ` number ` | Yes | \`max\[0\] - min\[0\]\`: the box's width in mm.; format: ` "double" ` |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "DrawingBox": {
+      "description": "A box around drawn geometry, in millimetres: what `sketch.insert_dxf` and `sketch.insert_svg`\nsize against when the caller gives a `width`. A DXF's coordinates are taken as they are; an\nSVG's user units are scaled by what its `width` and `viewBox` say, and a file that names no\nsize is read at 96 dpi. The box is in SolidCraft's y-up coordinates, so a file whose y axis\npoints down (an SVG) comes back turned over: a viewBox `0 0 20 10` at 1 mm per unit is\n`min: [0, -10]`, `max: [20, 0]`.",
+      "properties": {
+        "height": {
+          "description": "`max[1] - min[1]`: the box's height in mm.",
+          "format": "double",
+          "type": "number"
+        },
+        "max": {
+          "description": "The box's upper right corner, `[x, y]` in mm.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "min": {
+          "description": "The box's lower left corner, `[x, y]` in mm.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "width": {
+          "description": "`max[0] - min[0]`: the box's width in mm.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "width",
+        "height"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.drawing_bounds` returns: the box around the drawing's geometry, and the SVG\nsheet's box when the file has a sheet.",
+  "properties": {
+    "height": {
+      "description": "`max[1] - min[1]`: the box's height in mm.",
+      "format": "double",
+      "type": "number"
+    },
+    "max": {
+      "description": "The box's upper right corner, `[x, y]` in mm.",
+      "items": {
+        "format": "double",
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "min": {
+      "description": "The box's lower left corner, `[x, y]` in mm.",
+      "items": {
+        "format": "double",
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sheet": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DrawingBox"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The SVG's sheet: its viewBox, else its width and height. Left out for a DXF, and for an\nSVG that names no sheet."
+    },
+    "width": {
+      "description": "`max[0] - min[0]`: the box's width in mm.",
+      "format": "double",
+      "type": "number"
+    }
+  },
+  "required": [
+    "min",
+    "max",
+    "width",
+    "height"
+  ],
+  "title": "DrawingBoundsResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+path | text: SVG or DXF (by `format`: "svg" | "dxf", default by the file name, else SVG); returns min, max, width and height of the drawn geometry in the file's own size, and for an SVG with a viewBox (or width and height) its sheet: {min, max, width, height}
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "svg",
+  "id": "sketch.drawing_bounds",
+  "label": "Drawing Size",
+  "panel": "",
+  "params": "path | text: SVG or DXF (by `format`: \"svg\" | \"dxf\", default by the file name, else SVG); returns min, max, width and height of the drawn geometry in the file's own size, and for an SVG with a viewBox (or width and height) its sheet: {min, max, width, height}",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.drawing_bounds.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.drawing_bounds.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.drawing_bounds.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.drawing_bounds.md) | unchanged | unchanged |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.drawing_bounds.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

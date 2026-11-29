@@ -1,0 +1,226 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.50.0",
+  "title": "sketch.auto_constrain",
+  "type": "reference",
+  "url": "/solidcraft/0.50.0/commands/sketch.auto_constrain.html"
+}
+
+AutoConstrain
+
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.auto_constrain.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.auto_constrain.json)
+
+## Input JSON Schema
+
+Infer the constraints the sketch's geometry nearly has (coincident points, horizontal and vertical lines, tangent joints), then dimension what is left until it is fully constrained. A constraint that removes no freedom or that the sketch could not solve with is dropped.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` angle_tolerance ` | ` number \| null ` | No | How far a line may be from horizontal or vertical, or a joint from tangent, in degrees (a number of 0 or less, or of 1e9 or more, is read as the default). Default: 1.; default: ` null `; format: ` "double" ` |
+| ` datum ` | ` string \| null ` | No | The point the position dimensions are measured from: a point id or a name the sketch resolves (as \`sketch.auto\_constrain\_from\_datum\` takes it). Default: the sketch origin.; default: ` null ` |
+| ` dimensions ` | ` boolean \| null ` | No | Add dimensions (lengths, radii, diameters, distances from the datum). Default: true.; default: ` null ` |
+| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` tolerance ` | ` number \| null ` | No | How close two points must be to be made coincident, in mm (a number of 0 or less, or of 1e9 or more, is read as the default). Default: 0.01.; default: ` null `; format: ` "double" ` |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Infer the constraints the sketch's geometry nearly has (coincident points, horizontal and\nvertical lines, tangent joints), then dimension what is left until it is fully constrained.\nA constraint that removes no freedom or that the sketch could not solve with is dropped.",
+  "properties": {
+    "angle_tolerance": {
+      "default": null,
+      "description": "How far a line may be from horizontal or vertical, or a joint from tangent, in degrees (a\nnumber of 0 or less, or of 1e9 or more, is read as the default). Default: 1.",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "datum": {
+      "default": null,
+      "description": "The point the position dimensions are measured from: a point id or a name the sketch\nresolves (as `sketch.auto_constrain_from_datum` takes it). Default: the sketch origin.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dimensions": {
+      "default": null,
+      "description": "Add dimensions (lengths, radii, diameters, distances from the datum). Default: true.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch (default: the one being edited)."
+    },
+    "tolerance": {
+      "default": null,
+      "description": "How close two points must be to be made coincident, in mm (a number of 0 or less, or of\n1e9 or more, is read as the default). Default: 0.01.",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "title": "AutoConstrainParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What the Auto Constrain commands return.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` added ` | ` array<string> ` | Yes | The ids of the constraints and dimensions it added. |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left (0: fully constrained).; minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` created ` | ` not specified ` | No | What the command added to its sketch, \`\{points, curves, constraints, dimensions\}\` (lists of ids): the session adds it to the reply of a sketch command, so the handler leaves it out. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` added `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What the Auto Constrain commands return.",
+  "properties": {
+    "added": {
+      "description": "The ids of the constraints and dimensions it added.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "created": {
+      "description": "What the command added to its sketch, `{points, curves, constraints, dimensions}` (lists\nof ids): the session adds it to the reply of a sketch command, so the handler leaves it out."
+    },
+    "dof": {
+      "description": "The degrees of freedom left (0: fully constrained).",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "added",
+    "dof",
+    "sketch"
+  ],
+  "title": "AutoConstrainResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+tolerance?: mm (default 0.01), angle_tolerance?: deg (default 1), dimensions?: bool (default true): infer constraints, then dimension until fully constrained
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "auto_constrain",
+  "id": "sketch.auto_constrain",
+  "label": "AutoConstrain",
+  "panel": "CONSTRAINTS",
+  "params": "tolerance?: mm (default 0.01), angle_tolerance?: deg (default 1), dimensions?: bool (default true): infer constraints, then dimension until fully constrained",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.50.0 (current) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.auto_constrain.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.auto_constrain.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.auto_constrain.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/sketch.auto_constrain.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.auto_constrain.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

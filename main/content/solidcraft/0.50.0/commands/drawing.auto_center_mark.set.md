@@ -1,0 +1,331 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "drawing",
+  "referenceKind": "command",
+  "referenceVersion": "0.50.0",
+  "title": "drawing.auto_center_mark.set",
+  "type": "reference",
+  "url": "/solidcraft/0.50.0/commands/drawing.auto_center_mark.set.html"
+}
+
+Set Automatic Center Marks
+
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.auto_center_mark.set.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.auto_center_mark.set.json)
+
+## Input JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` enabled ` | ` boolean ` | Yes |  |
+| ` view ` | ` DrawingViewId ` | Yes |  |
+
+
+### Referenced types
+
+#### ` DrawingViewId `
+
+` string `
+
+A view's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "DrawingViewId": {
+      "description": "A view's id: 13 characters of lowercase Crockford base32.",
+      "pattern": "^[0-9a-hjkmnp-tv-z]{13}$",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "enabled": {
+      "type": "boolean"
+    },
+    "view": {
+      "$ref": "#/$defs/DrawingViewId"
+    }
+  },
+  "required": [
+    "view",
+    "enabled"
+  ],
+  "title": "SetParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` changed ` | ` boolean ` | Yes |  |
+| ` enabled ` | ` boolean ` | Yes |  |
+| ` exclusions ` | ` array<ExclusionResult> ` | Yes |  |
+| ` view ` | ` string ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No |  |
+| ` reason ` | ` string \| null ` | No | Why automatic marks cannot be scanned from the model as it is now, while the rule is on. A deferred drawing's sheet may still show its last marks until \`drawing.update\`. |
+
+
+### Structure: ` exclusions `
+
+- ` Array item ` — ` ExclusionResult `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` CandidateResult `
+
+` object \| object \| object `
+
+One of the things an ambiguous reference's name finds, or a lead a lost one lists: as it stands, a repair's pick.
+
+- ` oneOf 1 ` — ` object `: An edge, as \`\{body, index\}\` names it.
+    - ` edge ` — ` object ` (required in this object)
+        - ` body ` — ` string ` (required in this object)
+        - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
+    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
+- ` oneOf 2 ` — ` object `: A point where the named edges meet, in the design's frame.
+    - ` corner ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` Array item ` — ` number `: format: ` "double" `
+    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
+- ` oneOf 3 ` — ` object `: A face, as \`\{body, index\}\` names it.
+    - ` face ` — ` object ` (required in this object)
+        - ` body ` — ` string ` (required in this object)
+        - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
+    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
+
+#### ` ExclusionResult `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` exact ` | ` boolean ` | Yes |  |
+| ` reference ` | ` any ` | Yes |  |
+| ` status ` | ` string ` | Yes |  |
+| ` candidates ` | ` array<CandidateResult> ` | No |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` why ` | ` string \| null ` | No |  |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "CandidateResult": {
+      "description": "One of the things an ambiguous reference's name finds, or a lead a lost one lists: as it stands,\na repair's pick.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An edge, as `{body, index}` names it.",
+          "properties": {
+            "edge": {
+              "properties": {
+                "body": {
+                  "type": "string"
+                },
+                "index": {
+                  "format": "uint",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "body",
+                "index"
+              ],
+              "type": "object"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "edge"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A point where the named edges meet, in the design's frame.",
+          "properties": {
+            "corner": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "corner"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A face, as `{body, index}` names it.",
+          "properties": {
+            "face": {
+              "properties": {
+                "body": {
+                  "type": "string"
+                },
+                "index": {
+                  "format": "uint",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "body",
+                "index"
+              ],
+              "type": "object"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "face"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ExclusionResult": {
+      "properties": {
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/CandidateResult"
+          },
+          "type": "array"
+        },
+        "exact": {
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "reference": true,
+        "status": {
+          "type": "string"
+        },
+        "why": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "reference",
+        "status",
+        "exact"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "changed": {
+      "type": "boolean"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "exclusions": {
+      "items": {
+        "$ref": "#/$defs/ExclusionResult"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "reason": {
+      "description": "Why automatic marks cannot be scanned from the model as it is now, while the rule is on. A\ndeferred drawing's sheet may still show its last marks until `drawing.update`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "view": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "view",
+    "enabled",
+    "exclusions",
+    "changed"
+  ],
+  "title": "RuleResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+view: id; enabled: bool. Disabling removes the rule and its exclusions; one undo step. Enabling is refused on a view that draws another configuration or position (not supported yet); disabling is always allowed.
+```
+
+```json
+{
+  "disabled_reason": "open a drawing first (drawing.open, or drawing.create)",
+  "enabled": false,
+  "icon": "edit",
+  "id": "drawing.auto_center_mark.set",
+  "label": "Set Automatic Center Marks",
+  "panel": "",
+  "params": "view: id; enabled: bool. Disabling removes the rule and its exclusions; one undo step. Enabling is refused on a view that draws another configuration or position (not supported yet); disabling is always allowed.",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.50.0 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

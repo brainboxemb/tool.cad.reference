@@ -1,0 +1,393 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "timeline",
+  "referenceKind": "command",
+  "referenceVersion": "0.42.0",
+  "title": "timeline.inspect",
+  "type": "reference",
+  "url": "/solidcraft/0.42.0/commands/timeline.inspect.html"
+}
+
+Inspect Feature
+
+[Registry JSON](../../../../solidcraft/0.42.0/commands/timeline.inspect.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/timeline.inspect.json)
+
+## Input JSON Schema
+
+Describe a timeline folder (\`group\`), or a feature (\`feature\`): its definition, the fields \`timeline.edit\` changes with their values, and its named inputs. Nothing is changed.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` feature ` | ` FeatureRef ` | No | A feature, by id or name. Without \`group\`, needed; \`null\` is refused. |
+| ` group ` | ` FolderId ` | No | A timeline folder, by id. When the key is given (\`null\` too, which is refused), \`feature\` is ignored. |
+
+
+### Referenced types
+
+#### ` FeatureRef `
+
+` integer \| string `
+
+A feature by id (a whole number) or by name.; minimum: ` 0 `
+
+
+#### ` FolderId `
+
+` integer `
+
+A timeline folder, by id.; minimum: ` 0 `
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "FeatureRef": {
+      "description": "A feature by id (a whole number) or by name.",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "FolderId": {
+      "description": "A timeline folder, by id.",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "group"
+      ]
+    },
+    {
+      "required": [
+        "feature"
+      ]
+    }
+  ],
+  "description": "Describe a timeline folder (`group`), or a feature (`feature`): its definition, the fields\n`timeline.edit` changes with their values, and its named inputs. Nothing is changed.",
+  "properties": {
+    "feature": {
+      "$ref": "#/$defs/FeatureRef",
+      "description": "A feature, by id or name. Without `group`, needed; `null` is refused."
+    },
+    "group": {
+      "$ref": "#/$defs/FolderId",
+      "description": "A timeline folder, by id. When the key is given (`null` too, which is refused),\n`feature` is ignored."
+    }
+  },
+  "title": "TimelineInspectParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`timeline.inspect\` returns: a folder, or a feature.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` FeatureInfo `
+
+` object `
+
+A feature as \`timeline.inspect\` describes it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` definition ` | ` object ` | Yes | The fields \`timeline.edit\`'s \`set\` changes, with their values now. |
+| ` error ` | ` string \| null ` | Yes | Why the feature fails to build; null when it doesn't. |
+| ` id ` | ` integer ` | Yes | The feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` inputs ` | ` array<FeatureInput> ` | Yes | The named inputs \`parameters.change\` can also set. |
+| ` name ` | ` string ` | Yes |  |
+| ` omitted ` | ` array<OmittedField> ` | Yes | Fields left out of \`definition\` for their size, with what each holds. |
+| ` rolled_back ` | ` boolean ` | Yes | Whether the feature is after the history marker, so it is not built. |
+| ` suppressed ` | ` boolean ` | Yes |  |
+| ` type ` | ` string ` | Yes | The feature's type key (as the command that made it names it). |
+| ` type_name ` | ` string ` | Yes | The type, in words. |
+| ` warning ` | ` string \| null ` | Yes | A warning the feature built with; null when there is none. |
+
+
+#### ` FeatureInput `
+
+` object `
+
+One input of a feature.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` expression ` | ` string ` | Yes | Its expression. |
+| ` label ` | ` string ` | Yes | What the input is, in words. |
+| ` param ` | ` string \| null ` | Yes | The parameter it is bound to; null when none. |
+| ` unit ` | ` string ` | Yes | The unit its number is read in. |
+
+
+#### ` OmittedField `
+
+` object `
+
+A field \`timeline.inspect\` left out of a definition.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` field ` | ` string ` | Yes | The field's name. |
+| ` what ` | ` string ` | Yes | What it holds. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "FeatureInfo": {
+      "description": "A feature as `timeline.inspect` describes it.",
+      "properties": {
+        "definition": {
+          "description": "The fields `timeline.edit`'s `set` changes, with their values now.",
+          "type": "object"
+        },
+        "error": {
+          "description": "Why the feature fails to build; null when it doesn't.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "The feature's id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "inputs": {
+          "description": "The named inputs `parameters.change` can also set.",
+          "items": {
+            "$ref": "#/$defs/FeatureInput"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "omitted": {
+          "description": "Fields left out of `definition` for their size, with what each holds.",
+          "items": {
+            "$ref": "#/$defs/OmittedField"
+          },
+          "type": "array"
+        },
+        "rolled_back": {
+          "description": "Whether the feature is after the history marker, so it is not built.",
+          "type": "boolean"
+        },
+        "suppressed": {
+          "type": "boolean"
+        },
+        "type": {
+          "description": "The feature's type key (as the command that made it names it).",
+          "type": "string"
+        },
+        "type_name": {
+          "description": "The type, in words.",
+          "type": "string"
+        },
+        "warning": {
+          "description": "A warning the feature built with; null when there is none.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "type_name",
+        "suppressed",
+        "rolled_back",
+        "definition",
+        "omitted",
+        "inputs",
+        "error",
+        "warning"
+      ],
+      "type": "object"
+    },
+    "FeatureInput": {
+      "description": "One input of a feature.",
+      "properties": {
+        "expression": {
+          "description": "Its expression.",
+          "type": "string"
+        },
+        "label": {
+          "description": "What the input is, in words.",
+          "type": "string"
+        },
+        "param": {
+          "description": "The parameter it is bound to; null when none.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "description": "The unit its number is read in.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "param",
+        "expression",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "OmittedField": {
+      "description": "A field `timeline.inspect` left out of a definition.",
+      "properties": {
+        "field": {
+          "description": "The field's name.",
+          "type": "string"
+        },
+        "what": {
+          "description": "What it holds.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "what"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "description": "A timeline folder, for `group`.",
+      "properties": {
+        "features": {
+          "description": "Its features, by id.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "group": {
+          "description": "The folder, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "joints": {
+          "description": "Its joints, by id.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Its name.",
+          "type": "string"
+        },
+        "parent": {
+          "description": "The folder that holds it; null at the timeline root.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "group",
+        "name",
+        "parent",
+        "features",
+        "joints"
+      ],
+      "type": "object"
+    },
+    {
+      "$ref": "#/$defs/FeatureInfo",
+      "description": "A feature, for `feature`."
+    }
+  ],
+  "description": "What `timeline.inspect` returns: a folder, or a feature.",
+  "properties": {
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "title": "TimelineInspectResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+group: folder id → group, name, parent, features, joints; or feature: id|name → type, definition (the fields timeline.edit's set changes, with their current values), inputs: [{label, param, expression, unit}] (named inputs parameters.change can also set), error, warning
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "inspect",
+  "id": "timeline.inspect",
+  "label": "Inspect Feature",
+  "panel": "",
+  "params": "group: folder id → group, name, parent, features, joints; or feature: id|name → type, definition (the fields timeline.edit's set changes, with their current values), inputs: [{label, param, expression, unit}] (named inputs parameters.change can also set), error, warning",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/timeline.inspect.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/timeline.inspect.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/timeline.inspect.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/timeline.inspect.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/timeline.inspect.md) | unchanged | unchanged |
+| 0.42.0 (current) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

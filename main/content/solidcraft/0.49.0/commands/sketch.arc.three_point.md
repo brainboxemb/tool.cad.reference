@@ -1,0 +1,555 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.49.0",
+  "title": "sketch.arc.three_point",
+  "type": "reference",
+  "url": "/solidcraft/0.49.0/commands/sketch.arc.three_point.html"
+}
+
+3-Point Arc
+
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.arc.three_point.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.arc.three_point.json)
+
+## Input JSON Schema
+
+Draw an arc from its two ends and a point on it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` end ` | ` SnapPoint ` | Yes | The other end of the arc. |
+| ` start ` | ` SnapPoint ` | Yes | One end of the arc. |
+| ` through ` | ` SnapPoint ` | Yes | A point the arc passes through, between the ends. One that is an existing point's id stays on the arc. The three may not be in a line. |
+| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true.; default: ` null ` |
+| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false.; default: ` null ` |
+| ` id ` | ` DrawId \| null ` | No | An id for the arc. Default: one of the sketch's own. |
+| ` sketch ` | ` SketchTarget \| null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
+
+
+### Structure: ` id `
+
+- ` anyOf 1 ` — ` DrawId `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` DrawId `
+
+` string `
+
+An id for the new geometry, such as "base". It may not hold \`\|\`, \`,\`, \`~\`, \`#\` or \`\]\`, which a face name made from it would read as its own.
+
+
+#### ` LengthExpr `
+
+` number \| string `
+
+A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` Point2 `
+
+` array<number> \| object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` Point3 `
+
+` array<number> \| object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+#### ` SnapPoint `
+
+` Point2 \| array<LengthExpr> \| string \| object \| object \| object \| object `
+
+A sketch point: \[x, y\] in mm (a coordinate may be an expression), an existing point's id ("l1.end"), \{ref\} or \{at\}, a snap as text ("mid:\<line\>", "on:\<curve\>:x,y", "x:\<a\>+\<b\>:x,y", "vertex:x,y,z"), or a model \{vertex\} or \{on\_edge\}.
+
+- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 2 ` — ` array<LengthExpr> `: \[x, y\] where a coordinate may be an expression over the design's parameters and the sketch's other points ("p1.x"), such as \["w / 2", 5\]: a point that follows the parameters and is fixed; text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point.; minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` LengthExpr `
+- ` anyOf 3 ` — ` string `: An existing point's id such as "l1.end" or "p3", or a snap such as "mid:l1".
+- ` anyOf 4 ` — ` object `: An existing point by id.
+    - ` ref ` — ` string ` (required in this object)
+- ` anyOf 5 ` — ` object `: A point by place.
+    - ` at ` — ` Point2 ` (required in this object)
+- ` anyOf 6 ` — ` object `: A model vertex \[x, y, z\] in mm, projected into the sketch.
+    - ` vertex ` — ` Point3 ` (required in this object)
+- ` anyOf 7 ` — ` object `: A point on a model edge \[x, y, z\] in mm, projected into the sketch.
+    - ` on_edge ` — ` Point3 ` (required in this object)
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "DrawId": {
+      "description": "An id for the new geometry, such as \"base\". It may not hold `|`, `,`, `~`, `#` or `]`, which a face name made from it would read as its own.",
+      "type": "string"
+    },
+    "LengthExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+    },
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    },
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    },
+    "SnapPoint": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Point2"
+        },
+        {
+          "description": "[x, y] where a coordinate may be an expression over the design's parameters and the sketch's other points (\"p1.x\"), such as [\"w / 2\", 5]: a point that follows the parameters and is fixed; text naming no parameter, such as \"5\", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point.",
+          "items": {
+            "$ref": "#/$defs/LengthExpr"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "description": "An existing point's id such as \"l1.end\" or \"p3\", or a snap such as \"mid:l1\".",
+          "type": "string"
+        },
+        {
+          "description": "An existing point by id.",
+          "properties": {
+            "ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ref"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A point by place.",
+          "properties": {
+            "at": {
+              "$ref": "#/$defs/Point2"
+            }
+          },
+          "required": [
+            "at"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A model vertex [x, y, z] in mm, projected into the sketch.",
+          "properties": {
+            "vertex": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "required": [
+            "vertex"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A point on a model edge [x, y, z] in mm, projected into the sketch.",
+          "properties": {
+            "on_edge": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "required": [
+            "on_edge"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point: [x, y] in mm (a coordinate may be an expression), an existing point's id (\"l1.end\"), {ref} or {at}, a snap as text (\"mid:<line>\", \"on:<curve>:x,y\", \"x:<a>+<b>:x,y\", \"vertex:x,y,z\"), or a model {vertex} or {on_edge}."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Draw an arc from its two ends and a point on it.",
+  "properties": {
+    "connect": {
+      "default": null,
+      "description": "Make a new point that lands exactly on an existing point (the origin too) coincident with\nit. Default: true.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "construction": {
+      "default": null,
+      "description": "Draw construction geometry, which is not part of a profile. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "end": {
+      "$ref": "#/$defs/SnapPoint",
+      "description": "The other end of the arc."
+    },
+    "id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DrawId"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "An id for the arc. Default: one of the sketch's own."
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch to draw in: its feature id or name. Default: the one being edited."
+    },
+    "start": {
+      "$ref": "#/$defs/SnapPoint",
+      "description": "One end of the arc."
+    },
+    "through": {
+      "$ref": "#/$defs/SnapPoint",
+      "description": "A point the arc passes through, between the ends. One that is an existing point's id\nstays on the arc. The three may not be in a line."
+    }
+  },
+  "required": [
+    "start",
+    "end",
+    "through"
+  ],
+  "title": "ArcThreePointParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What a drawing command returns for a line, a circle, an arc or a slot.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |
+| ` curves ` | ` array<string> ` | Yes | The ids of the curves drawn, in order. |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` constraints `
+
+- ` Array item ` — ` string `
+
+### Structure: ` created `
+
+- ` anyOf 1 ` — ` Created `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` curves `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` Created `
+
+` object `
+
+What a command added to its sketch: the ids that the sketch has now and did not before.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array<string> ` | Yes | Curve ids. |
+| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
+| ` points ` | ` array<string> ` | Yes | Point ids. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "Created": {
+      "description": "What a command added to its sketch: the ids that the sketch has now and did not before.",
+      "properties": {
+        "constraints": {
+          "description": "Constraint ids, dimensions not among them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "curves": {
+          "description": "Curve ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dimensions": {
+          "description": "Dimension ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "points": {
+          "description": "Point ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "wires": {
+          "description": "The ids of 3D curves, when the command made any.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "points",
+        "curves",
+        "constraints",
+        "dimensions"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What a drawing command returns for a line, a circle, an arc or a slot.",
+  "properties": {
+    "constraints": {
+      "description": "The ids of the constraints added besides the curves' own: a coincident for a point that\nlanded on an existing one, a point on the curve for a point that was given by id, a radius\nfor a size given as an expression, what `infer` added.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "created": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Created"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Everything the call added to the sketch: `{points, curves, constraints, dimensions}`, and\n`wires` when there are any."
+    },
+    "curves": {
+      "description": "The ids of the curves drawn, in order.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "curves",
+    "constraints",
+    "sketch"
+  ],
+  "title": "DrawResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+start, end, through: [x,y] or point ref (a referenced through point stays on the arc); construction?: bool; connect?: bool (default true: a new point landing exactly on an existing point, the origin too, is made coincident with it). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "arc3",
+  "id": "sketch.arc.three_point",
+  "label": "3-Point Arc",
+  "panel": "CREATE",
+  "params": "start, end, through: [x,y] or point ref (a referenced through point stays on the arc); construction?: bool; connect?: bool (default true: a new point landing exactly on an existing point, the origin too, is made coincident with it). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.arc.three_point.md) | unchanged | unchanged |
+| 0.49.0 (current) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.arc.three_point.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.arc.three_point.md) | unchanged | input: modified |
+| [0.43.0](../../0.43.0/commands/sketch.arc.three_point.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.arc.three_point.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

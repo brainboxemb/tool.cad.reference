@@ -1,0 +1,262 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "sketch.paste",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/sketch.paste.html"
+}
+
+Paste Sketch Entities
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.paste.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.paste.json)
+
+## Input JSON Schema
+
+Paste what was copied into a sketch, with its constraints and dimensions, in one undo step. The pasted geometry is selected. Without \`at\` or \`translate\`, it goes a step away from the original in its own sketch (further each time), and at the same coordinates in another.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` at ` | ` Point2 ` | No | The sketch point the copy's centre goes to. Takes the place of \`translate\`. |
+| ` sketch ` | ` SketchRef \| null ` | No | The sketch to paste into (default: the one being edited). |
+| ` translate ` | ` Point2 ` | No | How far to move the copy from where it was (mm). |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchRef `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` Point2 `
+
+` array<number> \| object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` SketchRef `
+
+` number \| string `
+
+A sketch's feature id (a number) or its name.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    },
+    "SketchRef": {
+      "description": "A sketch's feature id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Paste what was copied into a sketch, with its constraints and dimensions, in one undo step.\nThe pasted geometry is selected. Without `at` or `translate`, it goes a step away from the\noriginal in its own sketch (further each time), and at the same coordinates in another.",
+  "properties": {
+    "at": {
+      "$ref": "#/$defs/Point2",
+      "description": "The sketch point the copy's centre goes to. Takes the place of `translate`."
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch to paste into (default: the one being edited)."
+    },
+    "translate": {
+      "$ref": "#/$defs/Point2",
+      "description": "How far to move the copy from where it was (mm)."
+    }
+  },
+  "title": "PasteParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.paste\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` constraints ` | ` array<string> ` | Yes | The new constraints' and dimensions' ids. |
+| ` curves ` | ` array<string> ` | Yes | The new curves' ids. |
+| ` points ` | ` array<string> ` | Yes | The new lone points' ids. |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` translate ` | ` array<number> ` | Yes | How far the copy was moved from where it was (mm).; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` constraints `
+
+- ` Array item ` — ` string `
+
+### Structure: ` curves `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` points `
+
+- ` Array item ` — ` string `
+
+### Structure: ` translate `
+
+- ` Array item ` — ` number `: format: ` "double" `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.paste` returns.",
+  "properties": {
+    "constraints": {
+      "description": "The new constraints' and dimensions' ids.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "curves": {
+      "description": "The new curves' ids.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "points": {
+      "description": "The new lone points' ids.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    },
+    "translate": {
+      "description": "How far the copy was moved from where it was (mm).",
+      "items": {
+        "format": "double",
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    }
+  },
+  "required": [
+    "curves",
+    "points",
+    "constraints",
+    "translate",
+    "sketch"
+  ],
+  "title": "Pasted",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+at?: [x, y] (sketch point the copy's centre goes to) | translate?: [x, y]; without either, offset from the original in its own sketch and at the same coordinates in another; sketch?: target (default: the active sketch)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "paste",
+  "id": "sketch.paste",
+  "label": "Paste Sketch Entities",
+  "panel": "",
+  "params": "at?: [x, y] (sketch point the copy's centre goes to) | translate?: [x, y]; without either, offset from the original in its own sketch and at the same coordinates in another; sketch?: target (default: the active sketch)",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.paste.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.paste.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.paste.md) | unchanged | output: modified |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/sketch.paste.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.paste.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

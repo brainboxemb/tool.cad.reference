@@ -1,0 +1,1285 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "joint",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "joint.list",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/joint.list.html"
+}
+
+List Joints
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/joint.list.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/joint.list.json)
+
+## Input JSON Schema
+
+List the joints, motion links and joint origins, with the solve. With no filter every joint is listed, as always; the filters keep a joint only when it passes all of them, and \`omitted\` then counts what they left out.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dof_free_only ` | ` boolean \| null ` | No | In \`dof\`, list only the occurrences that can still move (dof above 0); \`omitted.dof\` counts the others. Default: false.; default: ` null ` |
+| ` exclude_rigid ` | ` boolean \| null ` | No | Leave out every rigid joint. Default: false.; default: ` null ` |
+| ` exclude_rigid_groups ` | ` boolean \| null ` | No | Leave out the rigid joints that hold a component's contents together (an imported assembly's placements: both ends inside the same component other than the root, as \`component.unlock\` removes them). Rigid joints between top-level parts stay. Default: false.; default: ` null ` |
+| ` kinds ` | ` array \| null ` | No | Keep only joints of these types (as the reply's \`type\` names them). Default: every type. |
+| ` moving_only ` | ` boolean \| null ` | No | Keep only joints that let something move: leave out rigid joints and suppressed joints (a suppressed joint places nothing). Default: false.; default: ` null ` |
+| ` occurrences ` | ` array \| null ` | No | Keep only joints with an end at one of these occurrences (by id or name) or at an occurrence placed inside one, at any depth (a component placed twice shares its contents, so they count for both); \`dof\` then lists only those occurrences. The root (0) matches only joints on the root itself. Default: every joint. |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false.; default: ` null ` |
+| ` summary ` | ` boolean \| null ` | No | Add \`summary\`: every joint counted by type, the suppressed ones, and the rigid joints that hold components' contents, one row per component. Default: false.; default: ` null ` |
+
+
+### Structure: ` kinds `
+
+- ` Array item ` — ` JointType `
+
+### Structure: ` occurrences `
+
+- ` Array item ` — ` OccurrenceKey `
+
+### Referenced types
+
+#### ` JointType `
+
+` string `
+
+A joint's type: rigid, revolute (turns), slider (slides), cylindrical (both), pin\_slot, planar or ball; or a relation that ties only some directions or points, made where the parts are: parallel, perpendicular, angle, point\_on\_plane, point\_on\_line or line\_on\_plane. Case, spaces, \`\_\` and \`-\` are ignored, and rotate, slide, square, point\_on\_face, point\_on\_axis and line\_on\_face are also taken.
+
+
+#### ` OccurrenceKey `
+
+` number \| string `
+
+An occurrence by id or name (0 or \`root\`: the root), or the name of a component: its first occurrence.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "JointType": {
+      "description": "A joint's type: rigid, revolute (turns), slider (slides), cylindrical (both), pin_slot, planar or ball; or a relation that ties only some directions or points, made where the parts are: parallel, perpendicular, angle, point_on_plane, point_on_line or line_on_plane. Case, spaces, `_` and `-` are ignored, and rotate, slide, square, point_on_face, point_on_axis and line_on_face are also taken.",
+      "examples": [
+        "rigid",
+        "revolute",
+        "slider",
+        "cylindrical",
+        "pin_slot",
+        "planar",
+        "ball",
+        "parallel",
+        "perpendicular",
+        "angle",
+        "point_on_plane",
+        "point_on_line",
+        "line_on_plane",
+        "rotate",
+        "slide",
+        "square",
+        "point_on_face",
+        "point_on_axis",
+        "line_on_face"
+      ],
+      "type": "string"
+    },
+    "OccurrenceKey": {
+      "description": "An occurrence by id or name (0 or `root`: the root), or the name of a component: its first occurrence.",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "List the joints, motion links and joint origins, with the solve. With no filter every joint is\nlisted, as always; the filters keep a joint only when it passes all of them, and `omitted` then\ncounts what they left out.",
+  "properties": {
+    "dof_free_only": {
+      "default": null,
+      "description": "In `dof`, list only the occurrences that can still move (dof above 0); `omitted.dof`\ncounts the others. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "exclude_rigid": {
+      "default": null,
+      "description": "Leave out every rigid joint. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "exclude_rigid_groups": {
+      "default": null,
+      "description": "Leave out the rigid joints that hold a component's contents together (an imported\nassembly's placements: both ends inside the same component other than the root, as\n`component.unlock` removes them). Rigid joints between top-level parts stay. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "kinds": {
+      "description": "Keep only joints of these types (as the reply's `type` names them). Default: every type.",
+      "items": {
+        "$ref": "#/$defs/JointType"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "moving_only": {
+      "default": null,
+      "description": "Keep only joints that let something move: leave out rigid joints and suppressed joints (a\nsuppressed joint places nothing). Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "occurrences": {
+      "description": "Keep only joints with an end at one of these occurrences (by id or name) or at an\noccurrence placed inside one, at any depth (a component placed twice shares its contents,\nso they count for both); `dof` then lists only those occurrences. The root (0) matches\nonly joints on the root itself. Default: every joint.",
+      "items": {
+        "$ref": "#/$defs/OccurrenceKey"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "quiet": {
+      "default": null,
+      "description": "Leave out `dof` and `fixed` in the reply. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "summary": {
+      "default": null,
+      "description": "Add `summary`: every joint counted by type, the suppressed ones, and the rigid joints that\nhold components' contents, one row per component. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "title": "ListJointsParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`joint.list\` returns: the solve, then every joint, motion link and joint origin.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` conflicts ` | ` array<JointProblem> ` | Yes | The joints that disagree with the placement found through others. |
+| ` errors ` | ` array<JointProblem> ` | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
+| ` floating ` | ` array<FloatingChain> ` | Yes | Joint chains joined to nothing grounded (with a joint filter, only the chains holding a joint it keeps). |
+| ` joints ` | ` array<ListedJoint> ` | Yes | Every joint. |
+| ` links ` | ` array<LinkInfo> ` | Yes | Every motion link, by its index. |
+| ` origins ` | ` array<ListedOrigin> ` | Yes | Every named joint origin. |
+| ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
+| ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
+| ` omitted ` | ` Omitted \| null ` | No | What the filters left out. Left out when nothing was. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` rigid_groups ` | ` array<ListedRigidGroup> ` | No | Every rigid group: the parts an import placed, held where they are in their parents, one row however many parts it holds. Absent when there are none. |
+| ` summary ` | ` JointSummary \| null ` | No | Every joint in a few numbers, with \`summary\`. |
+
+
+### Structure: ` conflicts `
+
+- ` Array item ` — ` JointProblem `
+
+### Structure: ` dof `
+
+- ` Array item ` — ` OccurrenceDof `
+
+### Structure: ` errors `
+
+- ` Array item ` — ` JointProblem `
+
+### Structure: ` fixed `
+
+- ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
+
+### Structure: ` floating `
+
+- ` Array item ` — ` FloatingChain `
+
+### Structure: ` joints `
+
+- ` Array item ` — ` ListedJoint `
+
+### Structure: ` links `
+
+- ` Array item ` — ` LinkInfo `
+
+### Structure: ` omitted `
+
+- ` anyOf 1 ` — ` Omitted `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` origins `
+
+- ` Array item ` — ` ListedOrigin `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` rigid_groups `
+
+- ` Array item ` — ` ListedRigidGroup `
+
+### Structure: ` summary `
+
+- ` anyOf 1 ` — ` JointSummary `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` CamLift `
+
+` object `
+
+A cam's follower travel over one turn of the cam.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` max ` | ` number ` | Yes | Its highest value.; format: ` "double" ` |
+| ` min ` | ` number ` | Yes | The follower's lowest value, in \`unit\`.; format: ` "double" ` |
+| ` rise ` | ` number ` | Yes | \`max\` less \`min\`.; format: ` "double" ` |
+| ` unit ` | ` ValueUnit ` | Yes | \`deg\` for an oscillating follower, \`mm\` for a translating one. |
+
+
+#### ` Coupling `
+
+` object `
+
+What the link's ratio is worked out from: \`type\` is gear (ra, rb, internal?, reverse?), rack\_pinion (radius, reverse?), screw (pitch, reverse?) or cam (profile, follower, tip?, reverse?), with the keys that type holds.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` type ` | ` enum ` | Yes | enum: ` ["gear", "rack_pinion", "screw", "cam"] ` |
+
+
+#### ` FloatingChain `
+
+` object `
+
+Joints joined to nothing grounded, which the solver places none of.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` joints ` | ` array<string> ` | Yes | Its joints, by name. Driving them moves nothing. |
+| ` occurrences ` | ` array<string> ` | Yes | The chain's occurrences, by name. |
+
+
+#### ` JointExpressions `
+
+` object `
+
+The expressions a joint's numbers follow, over the design's parameters.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` angle ` | ` string \| null ` | No | The angle's expression. |
+| ` offset ` | ` string \| null ` | No | The offset's expression. |
+| ` values ` | ` array<string \| null> ` | No | The expression of each value by index, \`null\` for a value that is a number. |
+
+
+#### ` JointFrame `
+
+` object `
+
+A joint origin's frame in the world.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` origin ` | ` array<number> ` | Yes | The origin \[x, y, z\], in mm.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` z ` | ` array<number> ` | Yes | The z axis \[x, y, z\].; minItems: ` 3 `; maxItems: ` 3 ` |
+
+
+#### ` JointKindName `
+
+` string `
+
+A joint's type as the replies name it.; enum: ` ["rigid", "revolute", "slider", "cylindrical", "pin_slot", "planar", "ball", "parallel", "perpendicular", "angle", "point_on_plane", "point_on_line", "line_on_plane"] `
+
+
+#### ` JointProblem `
+
+` object `
+
+A joint the solve reports: its id, name and why.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` joint ` | ` integer ` | Yes | The joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | The joint's name. |
+| ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
+
+
+#### ` JointSummary `
+
+` object `
+
+Every joint in a few numbers, for an assembly too large to read row by row.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` by_type ` | ` object ` | Yes | How many of each type (as \`type\` names them). |
+| ` joints ` | ` integer ` | Yes | How many joints there are.; minimum: ` 0 `; format: ` "uint" ` |
+| ` rigid_groups ` | ` array<RigidGroupSummary> ` | Yes | The rigid joints that hold components' contents together (an imported assembly's placements), one row per component: the innermost component holding both ends of each. The largest first, at most 20. |
+| ` suppressed ` | ` integer ` | Yes | How many are suppressed.; minimum: ` 0 `; format: ` "uint" ` |
+| ` more_rigid_groups ` | ` MoreRigidGroups \| null ` | No | The components past the first 20 in \`rigid\_groups\`, counted. Left out when there are none. |
+
+
+#### ` LinkInfo `
+
+` object `
+
+A motion link, as \`joint.list\` and \`joint.inspect\` give it: b's value follows a's.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` a ` | ` integer ` | Yes | The driving joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` b ` | ` integer ` | Yes | The driven joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` ia ` | ` integer ` | Yes | The driving value's index.; minimum: ` 0 `; format: ` "uint" ` |
+| ` ib ` | ` integer ` | Yes | The driven value's index.; minimum: ` 0 `; format: ` "uint" ` |
+| ` offset ` | ` number ` | Yes | In b's units (\`unit\`).; format: ` "double" ` |
+| ` unit ` | ` ValueUnit ` | Yes | b's unit. |
+| ` coupling ` | ` Coupling ` | No | What the ratio is worked out from, for a gear, a rack and pinion, a screw or a cam. |
+| ` error ` | ` string \| null ` | No | Why the coupling can't be worked out now. |
+| ` lift ` | ` CamLift \| null ` | No | A cam's follower travel: \`null\` when its table is not whole (a hand-edited file). Only for a cam. |
+| ` ratio ` | ` number \| null ` | No | b's units per a's, per degree: b = ratio · a + offset. A cam has a \`lift\` instead.; format: ` "double" ` |
+
+
+#### ` ListedJoint `
+
+` object `
+
+A joint as \`joint.list\` gives it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` a ` | ` integer ` | Yes | Side a's occurrence, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` b ` | ` integer ` | Yes | Side b's occurrence, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` flip ` | ` boolean ` | Yes | Whether b's z lies along a's. |
+| ` frame_a ` | ` JointFrame \| null ` | Yes | Side a's frame in the world, \`null\` when its origin is lost. |
+| ` frame_b ` | ` JointFrame \| null ` | Yes | Side b's frame in the world, \`null\` when its origin is lost. |
+| ` id ` | ` integer ` | Yes | The joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name. |
+| ` offset ` | ` number ` | Yes | The distance from a's frame to b's along z, in mm.; format: ` "double" ` |
+| ` offset_xy ` | ` array<number> ` | Yes | The offsets along a's frame x and y, in mm, before the joint's motion.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` suppressed ` | ` boolean ` | Yes | Whether the joint is suppressed (it places nothing). |
+| ` type ` | ` JointKindName ` | Yes | Its type. |
+| ` values ` | ` array<NamedValue> ` | Yes | Its values as the solver places them (after motion links), with their limits. |
+| ` visible ` | ` boolean ` | Yes | Whether the joint is shown in the viewport. |
+| ` constraint ` | ` string \| null ` | No | The assembly constraint the joint was made as (mate, flush…). Left out for a joint made as a joint. |
+| ` expressions ` | ` JointExpressions ` | No | The expressions the joint follows. Left out when it has none. |
+
+
+#### ` ListedOrigin `
+
+` object `
+
+A named joint origin.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | Its name. |
+| ` occurrence ` | ` integer ` | Yes | The occurrence it is on, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+
+
+#### ` ListedRigidGroup `
+
+` object `
+
+A rigid group as \`joint.list\` gives it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The import's component; \`component.unlock\` on it releases the parts.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` id ` | ` integer ` | Yes | Its id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` members ` | ` integer ` | Yes | How many occurrences it holds.; minimum: ` 0 `; format: ` "uint" ` |
+| ` name ` | ` string ` | Yes | Its name: the component's when it was made. |
+
+
+#### ` MoreRigidGroups `
+
+` object `
+
+The smaller rigid groups a summary counts instead of listing.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` groups ` | ` integer ` | Yes | How many components.; minimum: ` 0 `; format: ` "uint" ` |
+| ` joints ` | ` integer ` | Yes | How many rigid joints they hold between them.; minimum: ` 0 `; format: ` "uint" ` |
+
+
+#### ` NamedValue `
+
+` object `
+
+One of a joint's values, as \`joint.list\` gives it (rounded for reading).
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` limits ` | ` array \| null ` | Yes | Its limits \[min, max\] in \`unit\`, or \`null\` for none.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` name ` | ` string ` | Yes | The coordinate's name (angle, distance, slide, …). |
+| ` unit ` | ` ValueUnit ` | Yes | \`deg\` for an angle, \`mm\` for a distance. |
+| ` value ` | ` number ` | Yes | Its value, in \`unit\`.; format: ` "double" ` |
+
+
+#### ` OccurrenceDof `
+
+` object `
+
+The degrees of freedom one occurrence keeps (6 free, 0 fixed).
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root).; minimum: ` 0 `; format: ` "uint64" ` |
+
+
+#### ` Omitted `
+
+` object `
+
+The rows a filter left out of a reply, counted so that a caller knows they are there.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` by_type ` | ` object ` | No | Those joints by type (as \`type\` names them). |
+| ` dof ` | ` integer ` | No | How many occurrences were left out of \`dof\`.; minimum: ` 0 `; format: ` "uint" ` |
+| ` floating ` | ` integer ` | No | How many floating chains were left out.; minimum: ` 0 `; format: ` "uint" ` |
+| ` joints ` | ` integer ` | No | How many joints were left out.; minimum: ` 0 `; format: ` "uint" ` |
+
+
+#### ` RigidGroupSummary `
+
+` object `
+
+The rigid joints holding one component's contents together.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` joints ` | ` integer ` | Yes | How many rigid joints hold its contents.; minimum: ` 0 `; format: ` "uint" ` |
+| ` members ` | ` integer ` | Yes | How many occurrences they tie together.; minimum: ` 0 `; format: ` "uint" ` |
+| ` name ` | ` string ` | Yes | Its name. |
+
+
+#### ` ValueUnit `
+
+` "deg" \| "mm" `
+
+The unit of a joint value.
+
+- ` oneOf 1 ` — ` "deg" `: Degrees: an angle.
+- ` oneOf 2 ` — ` "mm" `: Millimetres: a distance.
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "CamLift": {
+      "description": "A cam's follower travel over one turn of the cam.",
+      "properties": {
+        "max": {
+          "description": "Its highest value.",
+          "format": "double",
+          "type": "number"
+        },
+        "min": {
+          "description": "The follower's lowest value, in `unit`.",
+          "format": "double",
+          "type": "number"
+        },
+        "rise": {
+          "description": "`max` less `min`.",
+          "format": "double",
+          "type": "number"
+        },
+        "unit": {
+          "$ref": "#/$defs/ValueUnit",
+          "description": "`deg` for an oscillating follower, `mm` for a translating one."
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "rise",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "Coupling": {
+      "description": "What the link's ratio is worked out from: `type` is gear (ra, rb, internal?, reverse?), rack_pinion (radius, reverse?), screw (pitch, reverse?) or cam (profile, follower, tip?, reverse?), with the keys that type holds.",
+      "properties": {
+        "type": {
+          "enum": [
+            "gear",
+            "rack_pinion",
+            "screw",
+            "cam"
+          ]
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "FloatingChain": {
+      "description": "Joints joined to nothing grounded, which the solver places none of.",
+      "properties": {
+        "joints": {
+          "description": "Its joints, by name. Driving them moves nothing.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "occurrences": {
+          "description": "The chain's occurrences, by name.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "occurrences",
+        "joints"
+      ],
+      "type": "object"
+    },
+    "JointExpressions": {
+      "description": "The expressions a joint's numbers follow, over the design's parameters.",
+      "properties": {
+        "angle": {
+          "description": "The angle's expression.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "offset": {
+          "description": "The offset's expression.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "values": {
+          "description": "The expression of each value by index, `null` for a value that is a number.",
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "JointFrame": {
+      "description": "A joint origin's frame in the world.",
+      "properties": {
+        "origin": {
+          "description": "The origin [x, y, z], in mm.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "z": {
+          "description": "The z axis [x, y, z].",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "origin",
+        "z"
+      ],
+      "type": "object"
+    },
+    "JointKindName": {
+      "description": "A joint's type as the replies name it.",
+      "enum": [
+        "rigid",
+        "revolute",
+        "slider",
+        "cylindrical",
+        "pin_slot",
+        "planar",
+        "ball",
+        "parallel",
+        "perpendicular",
+        "angle",
+        "point_on_plane",
+        "point_on_line",
+        "line_on_plane"
+      ],
+      "type": "string"
+    },
+    "JointProblem": {
+      "description": "A joint the solve reports: its id, name and why.",
+      "properties": {
+        "joint": {
+          "description": "The joint, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "The joint's name.",
+          "type": "string"
+        },
+        "why": {
+          "description": "Why it conflicts or could not be applied.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "joint",
+        "name",
+        "why"
+      ],
+      "type": "object"
+    },
+    "JointSummary": {
+      "description": "Every joint in a few numbers, for an assembly too large to read row by row.",
+      "properties": {
+        "by_type": {
+          "additionalProperties": {
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "description": "How many of each type (as `type` names them).",
+          "type": "object"
+        },
+        "joints": {
+          "description": "How many joints there are.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "more_rigid_groups": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MoreRigidGroups"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The components past the first 20 in `rigid_groups`, counted. Left out when there are none."
+        },
+        "rigid_groups": {
+          "description": "The rigid joints that hold components' contents together (an imported assembly's\nplacements), one row per component: the innermost component holding both ends of each.\nThe largest first, at most 20.",
+          "items": {
+            "$ref": "#/$defs/RigidGroupSummary"
+          },
+          "type": "array"
+        },
+        "suppressed": {
+          "description": "How many are suppressed.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "joints",
+        "by_type",
+        "suppressed",
+        "rigid_groups"
+      ],
+      "type": "object"
+    },
+    "LinkInfo": {
+      "description": "A motion link, as `joint.list` and `joint.inspect` give it: b's value follows a's.",
+      "properties": {
+        "a": {
+          "description": "The driving joint, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "b": {
+          "description": "The driven joint, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "coupling": {
+          "$ref": "#/$defs/Coupling",
+          "description": "What the ratio is worked out from, for a gear, a rack and pinion, a screw or a cam."
+        },
+        "error": {
+          "description": "Why the coupling can't be worked out now.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ia": {
+          "description": "The driving value's index.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ib": {
+          "description": "The driven value's index.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "lift": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CamLift"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A cam's follower travel: `null` when its table is not whole (a hand-edited file). Only for\na cam."
+        },
+        "offset": {
+          "description": "In b's units (`unit`).",
+          "format": "double",
+          "type": "number"
+        },
+        "ratio": {
+          "description": "b's units per a's, per degree: b = ratio · a + offset. A cam has a `lift` instead.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "$ref": "#/$defs/ValueUnit",
+          "description": "b's unit."
+        }
+      },
+      "required": [
+        "a",
+        "ia",
+        "b",
+        "ib",
+        "offset",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "ListedJoint": {
+      "description": "A joint as `joint.list` gives it.",
+      "properties": {
+        "a": {
+          "description": "Side a's occurrence, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "b": {
+          "description": "Side b's occurrence, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "constraint": {
+          "description": "The assembly constraint the joint was made as (mate, flush…). Left out for a joint made\nas a joint.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expressions": {
+          "$ref": "#/$defs/JointExpressions",
+          "description": "The expressions the joint follows. Left out when it has none."
+        },
+        "flip": {
+          "description": "Whether b's z lies along a's.",
+          "type": "boolean"
+        },
+        "frame_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JointFrame"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Side a's frame in the world, `null` when its origin is lost."
+        },
+        "frame_b": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JointFrame"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Side b's frame in the world, `null` when its origin is lost."
+        },
+        "id": {
+          "description": "The joint, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "Its name.",
+          "type": "string"
+        },
+        "offset": {
+          "description": "The distance from a's frame to b's along z, in mm.",
+          "format": "double",
+          "type": "number"
+        },
+        "offset_xy": {
+          "description": "The offsets along a's frame x and y, in mm, before the joint's motion.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "suppressed": {
+          "description": "Whether the joint is suppressed (it places nothing).",
+          "type": "boolean"
+        },
+        "type": {
+          "$ref": "#/$defs/JointKindName",
+          "description": "Its type."
+        },
+        "values": {
+          "description": "Its values as the solver places them (after motion links), with their limits.",
+          "items": {
+            "$ref": "#/$defs/NamedValue"
+          },
+          "type": "array"
+        },
+        "visible": {
+          "description": "Whether the joint is shown in the viewport.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "a",
+        "b",
+        "values",
+        "flip",
+        "offset",
+        "offset_xy",
+        "suppressed",
+        "visible",
+        "frame_a",
+        "frame_b"
+      ],
+      "type": "object"
+    },
+    "ListedOrigin": {
+      "description": "A named joint origin.",
+      "properties": {
+        "name": {
+          "description": "Its name.",
+          "type": "string"
+        },
+        "occurrence": {
+          "description": "The occurrence it is on, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "occurrence"
+      ],
+      "type": "object"
+    },
+    "ListedRigidGroup": {
+      "additionalProperties": false,
+      "description": "A rigid group as `joint.list` gives it.",
+      "properties": {
+        "component": {
+          "description": "The import's component; `component.unlock` on it releases the parts.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "description": "Its id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "members": {
+          "description": "How many occurrences it holds.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "Its name: the component's when it was made.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "component",
+        "members"
+      ],
+      "type": "object"
+    },
+    "MoreRigidGroups": {
+      "description": "The smaller rigid groups a summary counts instead of listing.",
+      "properties": {
+        "groups": {
+          "description": "How many components.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "joints": {
+          "description": "How many rigid joints they hold between them.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "groups",
+        "joints"
+      ],
+      "type": "object"
+    },
+    "NamedValue": {
+      "description": "One of a joint's values, as `joint.list` gives it (rounded for reading).",
+      "properties": {
+        "limits": {
+          "description": "Its limits [min, max] in `unit`, or `null` for none.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The coordinate's name (angle, distance, slide, …).",
+          "type": "string"
+        },
+        "unit": {
+          "$ref": "#/$defs/ValueUnit",
+          "description": "`deg` for an angle, `mm` for a distance."
+        },
+        "value": {
+          "description": "Its value, in `unit`.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "unit",
+        "limits"
+      ],
+      "type": "object"
+    },
+    "OccurrenceDof": {
+      "description": "The degrees of freedom one occurrence keeps (6 free, 0 fixed).",
+      "properties": {
+        "dof": {
+          "description": "Its remaining degrees of freedom.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "occurrence": {
+          "description": "The occurrence, by id (0 is the root).",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "occurrence",
+        "dof"
+      ],
+      "type": "object"
+    },
+    "Omitted": {
+      "description": "The rows a filter left out of a reply, counted so that a caller knows they are there.",
+      "properties": {
+        "by_type": {
+          "additionalProperties": {
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "description": "Those joints by type (as `type` names them).",
+          "type": "object"
+        },
+        "dof": {
+          "description": "How many occurrences were left out of `dof`.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "floating": {
+          "description": "How many floating chains were left out.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "joints": {
+          "description": "How many joints were left out.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "RigidGroupSummary": {
+      "description": "The rigid joints holding one component's contents together.",
+      "properties": {
+        "component": {
+          "description": "The component, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "joints": {
+          "description": "How many rigid joints hold its contents.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "members": {
+          "description": "How many occurrences they tie together.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "Its name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "name",
+        "joints",
+        "members"
+      ],
+      "type": "object"
+    },
+    "ValueUnit": {
+      "description": "The unit of a joint value.",
+      "oneOf": [
+        {
+          "const": "deg",
+          "description": "Degrees: an angle.",
+          "type": "string"
+        },
+        {
+          "const": "mm",
+          "description": "Millimetres: a distance.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `joint.list` returns: the solve, then every joint, motion link and joint origin.",
+  "properties": {
+    "conflicts": {
+      "description": "The joints that disagree with the placement found through others.",
+      "items": {
+        "$ref": "#/$defs/JointProblem"
+      },
+      "type": "array"
+    },
+    "dof": {
+      "description": "Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with `quiet`.",
+      "items": {
+        "$ref": "#/$defs/OccurrenceDof"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "errors": {
+      "description": "The joints that could not be applied (a lost origin, an expression that no longer works).",
+      "items": {
+        "$ref": "#/$defs/JointProblem"
+      },
+      "type": "array"
+    },
+    "fixed": {
+      "description": "The occurrences fixed in place (grounded, or the root), by id. Left out with `quiet`.",
+      "items": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "floating": {
+      "description": "Joint chains joined to nothing grounded (with a joint filter, only the chains holding a\njoint it keeps).",
+      "items": {
+        "$ref": "#/$defs/FloatingChain"
+      },
+      "type": "array"
+    },
+    "joints": {
+      "description": "Every joint.",
+      "items": {
+        "$ref": "#/$defs/ListedJoint"
+      },
+      "type": "array"
+    },
+    "links": {
+      "description": "Every motion link, by its index.",
+      "items": {
+        "$ref": "#/$defs/LinkInfo"
+      },
+      "type": "array"
+    },
+    "omitted": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Omitted"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What the filters left out. Left out when nothing was."
+    },
+    "origins": {
+      "description": "Every named joint origin.",
+      "items": {
+        "$ref": "#/$defs/ListedOrigin"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "rigid_groups": {
+      "description": "Every rigid group: the parts an import placed, held where they are in their parents, one\nrow however many parts it holds. Absent when there are none.",
+      "items": {
+        "$ref": "#/$defs/ListedRigidGroup"
+      },
+      "type": "array"
+    },
+    "summary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/JointSummary"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Every joint in a few numbers, with `summary`."
+    }
+  },
+  "required": [
+    "conflicts",
+    "errors",
+    "joints",
+    "links",
+    "origins",
+    "floating"
+  ],
+  "title": "ListJointsResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+quiet?, filters (a joint is kept when it passes every one given): kinds?: [types], exclude_rigid?, exclude_rigid_groups? (the rigid joints holding a component's contents together, as an imported assembly's placements), moving_only? (no rigid or suppressed joints), occurrences?: [id|name] (an end at one of them or inside one; dof narrowed to them too); dof_free_only? (dof lists only occurrences that can still move); summary? → joints (type, occurrences, values, limits, offset_xy: [x,y] in mm; expressions: {offset?, angle?, values?} when they were typed as expressions), origins, links, degrees of freedom, conflicts, floating: [{occurrences, joints}] (joint chains joined to nothing grounded: the solver places none of them, so driving them moves nothing), omitted?: {joints, by_type, floating, dof} (what the filters left out), summary?: {joints, by_type, suppressed, rigid_groups: [{component, name, joints, members}] (the 20 largest), more_rigid_groups?: {groups, joints}}
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "list",
+  "id": "joint.list",
+  "label": "List Joints",
+  "panel": "",
+  "params": "quiet?, filters (a joint is kept when it passes every one given): kinds?: [types], exclude_rigid?, exclude_rigid_groups? (the rigid joints holding a component's contents together, as an imported assembly's placements), moving_only? (no rigid or suppressed joints), occurrences?: [id|name] (an end at one of them or inside one; dof narrowed to them too); dof_free_only? (dof lists only occurrences that can still move); summary? → joints (type, occurrences, values, limits, offset_xy: [x,y] in mm; expressions: {offset?, angle?, values?} when they were typed as expressions), origins, links, degrees of freedom, conflicts, floating: [{occurrences, joints}] (joint chains joined to nothing grounded: the solver places none of them, so driving them moves nothing), omitted?: {joints, by_type, floating, dof} (what the filters left out), summary?: {joints, by_type, suppressed, rigid_groups: [{component, name, joints, members}] (the 20 largest), more_rigid_groups?: {groups, joints}}",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/joint.list.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/joint.list.md) | unchanged | output: modified |
+| [0.48.1](../../0.48.1/commands/joint.list.md) | metadata changed | output: modified |
+| 0.45.0 (current) | metadata changed | input: modified, output: modified |
+| [0.43.0](../../0.43.0/commands/joint.list.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/joint.list.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

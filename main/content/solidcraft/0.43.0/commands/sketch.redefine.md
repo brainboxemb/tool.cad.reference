@@ -1,0 +1,480 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "sketch.redefine",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/sketch.redefine.html"
+}
+
+Redefine Sketch Plane
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.redefine.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.redefine.json)
+
+## Input JSON Schema
+
+Move a sketch to another plane, keeping its geometry and its dimension names: an origin or construction plane, an explicit plane, or a planar face of the model. A face it follows is refused where the sketch's own geometry would depend on later features. One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` plane ` | ` CanvasPlane ` | Yes | The new plane, as \`sketch.create\` takes it. A picked face is read as it reads one. |
+| ` sketch ` | ` SketchKey ` | Yes | The sketch to move, by feature id or name. |
+| ` author_path ` | ` AuthorPath ` | No | The placement the sketch is authored in, as occurrence ids from the outermost down. Default: the sketch's saved one, else the active occurrence, else the component's only placement; a component sketch in a design with several placements needs it. |
+| ` frame ` | ` PlaneFrame \| null ` | No | For an explicit plane \`\{origin, x\_dir, y\_dir\}\`: whether it is in the world's or the component's own coordinates. Default: world. A named plane or a face takes none.; default: ` null ` |
+| ` offset ` | ` LengthExpr \| null ` | No | Move the plane this far along its normal (mm or a length expression). Default: 0. |
+
+
+### Structure: ` frame `
+
+- ` anyOf 1 ` — ` PlaneFrame `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` offset `
+
+- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` AuthorPath `
+
+` array<integer> `
+
+Occurrence ids, outermost first: at most 64 whole numbers above 0.; maxItems: ` 64 `
+
+- ` Array item ` — ` integer `: minimum: ` 1 `
+
+#### ` CanvasPlane `
+
+` string \| integer \| object \| object `
+
+A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's name or feature id, a picked planar face \{"face": \[x, y, z\], "body"?, "index"?, "path"?, "fixed"?\}, or an explicit plane \{"origin"?, "x\_dir", "y\_dir"\}: two directions \[x, y, z\] that aren't parallel and an origin in mm, numbers only (default: the origin).
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
+- ` anyOf 3 ` — ` object `
+    - ` body ` — ` string `: Goes with \`index\`: give both or neither.; minLength: ` 1 `
+    - ` face ` — ` Point3 ` (required in this object)
+    - ` fixed ` — ` boolean `
+    - ` index ` — ` integer `: Goes with \`body\`: give both or neither.; minimum: ` 0 `
+    - ` path ` — ` array<integer> `: maxItems: ` 64 `
+        - ` Array item ` — ` integer `: minimum: ` 1 `
+- ` anyOf 4 ` — ` object `
+    - ` origin ` — ` Point3 \| null `
+        - ` anyOf 1 ` — ` Point3 `
+        - ` anyOf 2 ` — ` null `
+    - ` x_dir ` — ` Point3 ` (required in this object)
+    - ` y_dir ` — ` Point3 ` (required in this object)
+
+#### ` LengthExpr `
+
+` number \| string `
+
+A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` PlaneFrame `
+
+` string `
+
+The coordinates an explicit plane \`\{origin, x\_dir, y\_dir\}\` is given in: \`world\` or \`component\`, the component's own. (No doc on the variants: they would make the schema a \`oneOf\` of constants instead of a plain \`enum\`.); enum: ` ["world", "component"] `
+
+
+#### ` Point3 `
+
+` array<number> \| object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` SketchKey `
+
+` number \| string `
+
+A sketch's feature id (a number) or its name.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "AuthorPath": {
+      "description": "Occurrence ids, outermost first: at most 64 whole numbers above 0.",
+      "items": {
+        "minimum": 1,
+        "type": "integer"
+      },
+      "maxItems": 64,
+      "type": "array"
+    },
+    "CanvasPlane": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "properties": {
+            "body": {
+              "description": "Goes with `index`: give both or neither.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "face": {
+              "$ref": "#/$defs/Point3"
+            },
+            "fixed": {
+              "type": "boolean"
+            },
+            "index": {
+              "description": "Goes with `body`: give both or neither.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "path": {
+              "items": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "maxItems": 64,
+              "type": "array"
+            }
+          },
+          "required": [
+            "face"
+          ],
+          "type": "object"
+        },
+        {
+          "not": {
+            "required": [
+              "face"
+            ]
+          },
+          "properties": {
+            "origin": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Point3"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "x_dir": {
+              "$ref": "#/$defs/Point3"
+            },
+            "y_dir": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "required": [
+            "x_dir",
+            "y_dir"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's name or feature id, a picked planar face {\"face\": [x, y, z], \"body\"?, \"index\"?, \"path\"?, \"fixed\"?}, or an explicit plane {\"origin\"?, \"x_dir\", \"y_dir\"}: two directions [x, y, z] that aren't parallel and an origin in mm, numbers only (default: the origin)."
+    },
+    "LengthExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+    },
+    "PlaneFrame": {
+      "description": "The coordinates an explicit plane `{origin, x_dir, y_dir}` is given in: `world` or\n`component`, the component's own. (No doc on the variants: they would make the schema a\n`oneOf` of constants instead of a plain `enum`.)",
+      "enum": [
+        "world",
+        "component"
+      ],
+      "type": "string"
+    },
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    },
+    "SketchKey": {
+      "description": "A sketch's feature id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Move a sketch to another plane, keeping its geometry and its dimension names: an origin or\nconstruction plane, an explicit plane, or a planar face of the model. A face it follows is\nrefused where the sketch's own geometry would depend on later features. One undo step.",
+  "properties": {
+    "author_path": {
+      "$ref": "#/$defs/AuthorPath",
+      "description": "The placement the sketch is authored in, as occurrence ids from the outermost down. Default: the\nsketch's saved one, else the active occurrence, else the component's only placement; a\ncomponent sketch in a design with several placements needs it."
+    },
+    "frame": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PlaneFrame"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "For an explicit plane `{origin, x_dir, y_dir}`: whether it is in the world's or the\ncomponent's own coordinates. Default: world. A named plane or a face takes none."
+    },
+    "offset": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LengthExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Move the plane this far along its normal (mm or a length expression). Default: 0."
+    },
+    "plane": {
+      "$ref": "#/$defs/CanvasPlane",
+      "description": "The new plane, as `sketch.create` takes it. A picked face is read as it reads one."
+    },
+    "sketch": {
+      "$ref": "#/$defs/SketchKey",
+      "description": "The sketch to move, by feature id or name."
+    }
+  },
+  "required": [
+    "sketch",
+    "plane"
+  ],
+  "title": "RedefineSketchParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.redefine\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` attachment ` | ` RedefineAttachment \| null ` | Yes | How it is attached now. |
+| ` sketch ` | ` integer ` | Yes | The sketch's feature id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` created ` | ` not specified ` | No | What the session reports for every sketch command: the ids of the points, curves, constraints and dimensions the sketch gained, \`\{points, curves, constraints, dimensions\}\`. The handler leaves it out; the session adds it. |
+| ` frame ` | ` PlaneFrame \| null ` | No | For an explicit plane: the coordinates it was read in. |
+| ` note ` | ` string \| null ` | No | For a world plane put into a component that is moved or turned: how it was stored. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` attachment `
+
+- ` anyOf 1 ` — ` RedefineAttachment `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` frame `
+
+- ` anyOf 1 ` — ` PlaneFrame `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` PlaneFrame `
+
+` string `
+
+The coordinates an explicit plane \`\{origin, x\_dir, y\_dir\}\` is given in: \`world\` or \`component\`, the component's own. (No doc on the variants: they would make the schema a \`oneOf\` of constants instead of a plain \`enum\`.); enum: ` ["world", "component"] `
+
+
+#### ` RedefineAttachment `
+
+` string `
+
+How a redefined sketch is attached to its plane: \`exact\_face\` (to a face of a body, which it follows), \`sheet\_face\` (to a face of a sheet part) or \`fixed\` (where it is: an origin, construction or explicit plane).; enum: ` ["exact_face", "sheet_face", "fixed"] `
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "PlaneFrame": {
+      "description": "The coordinates an explicit plane `{origin, x_dir, y_dir}` is given in: `world` or\n`component`, the component's own. (No doc on the variants: they would make the schema a\n`oneOf` of constants instead of a plain `enum`.)",
+      "enum": [
+        "world",
+        "component"
+      ],
+      "type": "string"
+    },
+    "RedefineAttachment": {
+      "description": "How a redefined sketch is attached to its plane: `exact_face` (to a face of a body, which it\nfollows), `sheet_face` (to a face of a sheet part) or `fixed` (where it is: an origin,\nconstruction or explicit plane).",
+      "enum": [
+        "exact_face",
+        "sheet_face",
+        "fixed"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.redefine` returns.",
+  "properties": {
+    "attachment": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RedefineAttachment"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "How it is attached now."
+    },
+    "created": {
+      "description": "What the session reports for every sketch command: the ids of the points, curves,\nconstraints and dimensions the sketch gained, `{points, curves, constraints, dimensions}`.\nThe handler leaves it out; the session adds it."
+    },
+    "frame": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PlaneFrame"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "For an explicit plane: the coordinates it was read in."
+    },
+    "note": {
+      "description": "For a world plane put into a component that is moved or turned: how it was stored.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's feature id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "sketch",
+    "attachment"
+  ],
+  "title": "RedefineSketchResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+sketch: id or name; plane: as sketch.create; frame?: as sketch.create; author_path?: exact owner occurrence ids; explicitly rebinds or freezes the plane while preserving geometry and dimension names
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "plane",
+  "id": "sketch.redefine",
+  "label": "Redefine Sketch Plane",
+  "panel": "",
+  "params": "sketch: id or name; plane: as sketch.create; frame?: as sketch.create; author_path?: exact owner occurrence ids; explicitly rebinds or freezes the plane while preserving geometry and dimension names",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.redefine.md) | metadata changed | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.redefine.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.redefine.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.redefine.md) | metadata changed | input: modified, output: modified |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.redefine.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

@@ -1,0 +1,376 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "parts",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "parts.seats",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/parts.seats.html"
+}
+
+Resolve Fastener Seats
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/parts.seats.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/parts.seats.json)
+
+## Input JSON Schema
+
+Resolve bore picks before placing custom hardware. Each pick names its world body.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` picks ` | ` array<BorePick> ` | Yes | minItems: ` 1 `; maxItems: ` 1000 ` |
+| ` countersunk_shank_diameter ` | ` number \| null ` | No | Major shank diameter in mm for a 90-degree countersunk head.; default: ` null `; format: ` "double" ` |
+
+
+### Structure: ` picks `
+
+- ` Array item ` — ` BorePick `
+
+### Referenced types
+
+#### ` BorePick `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes |  |
+| ` index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| ` point ` | ` Point3 ` | Yes |  |
+| ` type ` | ` BorePickKind ` | Yes |  |
+
+
+#### ` BorePickKind `
+
+` string `
+
+enum: ` ["edge", "face"] `
+
+
+#### ` Point3 `
+
+` array<number> \| object `
+
+A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "BorePick": {
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "index": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "point": {
+          "$ref": "#/$defs/Point3"
+        },
+        "type": {
+          "$ref": "#/$defs/BorePickKind"
+        }
+      },
+      "required": [
+        "type",
+        "body",
+        "index",
+        "point"
+      ],
+      "type": "object"
+    },
+    "BorePickKind": {
+      "enum": [
+        "edge",
+        "face"
+      ],
+      "type": "string"
+    },
+    "Point3": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "z": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Resolve bore picks before placing custom hardware. Each pick names its world body.",
+  "properties": {
+    "countersunk_shank_diameter": {
+      "default": null,
+      "description": "Major shank diameter in mm for a 90-degree countersunk head.",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "picks": {
+      "items": {
+        "$ref": "#/$defs/BorePick"
+      },
+      "maxItems": 1000,
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "picks"
+  ],
+  "title": "PartsSeatsParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` seats ` | ` array<BoreSeat> ` | Yes |  |
+| ` param_warnings ` | ` array<string> ` | No |  |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` seats `
+
+- ` Array item ` — ` BoreSeat `
+
+### Referenced types
+
+#### ` BoreOrigin `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` body ` | ` string ` | Yes |  |
+| ` circle ` | ` string ` | Yes |  |
+| ` end ` | ` string ` | Yes |  |
+| ` occurrence ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| ` path ` | ` array<integer> ` | No |  |
+
+
+#### ` BoreSeat `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` normal ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` BoreOrigin ` | Yes | Use as the host side of joint.create. |
+| ` pick_index ` | ` integer ` | Yes | Index of the first pick of this hole.; minimum: ` 0 `; format: ` "uint" ` |
+| ` point ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` shank_offset ` | ` number ` | Yes | From the bore end to the shank/head junction along the outward normal, in mm.; format: ` "double" ` |
+| ` x_dir ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "BoreOrigin": {
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "circle": {
+          "type": "string"
+        },
+        "end": {
+          "type": "string"
+        },
+        "occurrence": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "body",
+        "occurrence",
+        "circle",
+        "end"
+      ],
+      "type": "object"
+    },
+    "BoreSeat": {
+      "properties": {
+        "normal": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "origin": {
+          "$ref": "#/$defs/BoreOrigin",
+          "description": "Use as the host side of joint.create."
+        },
+        "pick_index": {
+          "description": "Index of the first pick of this hole.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "point": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "shank_offset": {
+          "description": "From the bore end to the shank/head junction along the outward normal, in mm.",
+          "format": "double",
+          "type": "number"
+        },
+        "x_dir": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "pick_index",
+        "origin",
+        "point",
+        "normal",
+        "x_dir",
+        "shank_offset"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "seats": {
+      "items": {
+        "$ref": "#/$defs/BoreSeat"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "seats"
+  ],
+  "title": "PartsSeats",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+picks: face or edge selections on bore walls or rims; countersunk_shank_diameter?: mm for a 90-degree countersink → one named joint origin, world point and axes and signed shank offset per distinct hole
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "fastener",
+  "id": "parts.seats",
+  "label": "Resolve Fastener Seats",
+  "panel": "",
+  "params": "picks: face or edge selections on bore walls or rims; countersunk_shank_diameter?: mm for a 90-degree countersink → one named joint origin, world point and axes and signed shank offset per distinct hole",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/parts.seats.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/parts.seats.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/parts.seats.md) | unchanged | output: modified |
+| 0.45.0 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

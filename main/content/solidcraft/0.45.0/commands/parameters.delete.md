@@ -1,0 +1,126 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "parameters",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "parameters.delete",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/parameters.delete.html"
+}
+
+Delete Parameter
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/parameters.delete.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/parameters.delete.json)
+
+## Input JSON Schema
+
+Delete a user parameter. It's refused while an expression, a feature input or a dimension uses it; the message lists them. One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The parameter, by name.; minLength: ` 1 ` |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Delete a user parameter. It's refused while an expression, a feature input or a dimension\nuses it; the message lists them. One undo step.",
+  "properties": {
+    "name": {
+      "description": "The parameter, by name.",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "ParamNameParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`parameters.delete\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` deleted ` | ` string ` | Yes | The deleted parameter's name. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `parameters.delete` returns.",
+  "properties": {
+    "deleted": {
+      "description": "The deleted parameter's name.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "deleted"
+  ],
+  "title": "ParamDeleted",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+name (refused while something uses it; the error lists the users)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "delete",
+  "id": "parameters.delete",
+  "label": "Delete Parameter",
+  "panel": "",
+  "params": "name (refused while something uses it; the error lists the users)",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/parameters.delete.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/parameters.delete.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/parameters.delete.md) | unchanged | output: modified |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/parameters.delete.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/parameters.delete.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

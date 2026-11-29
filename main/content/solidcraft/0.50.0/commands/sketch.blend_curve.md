@@ -1,0 +1,367 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.50.0",
+  "title": "sketch.blend_curve",
+  "type": "reference",
+  "url": "/solidcraft/0.50.0/commands/sketch.blend_curve.html"
+}
+
+Blend Curve
+
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.blend_curve.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.blend_curve.json)
+
+## Input JSON Schema
+
+Join the end points of two curves with a blend curve: a tangent spline (g1), or one Bézier that also matches the curves' curvature and more (g2 to g4).
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` a ` | ` SketchPoint ` | Yes | The end point of the first curve, by id (\`l1.end\`). |
+| ` b ` | ` SketchPoint ` | Yes | The end point of the second curve, by id (\`a2.start\`); not the same place as \`a\`. |
+| ` continuity ` | ` BlendContinuity \| null ` | No | g1 (the default), g2, g3 or g4. |
+| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+
+
+### Structure: ` continuity `
+
+- ` anyOf 1 ` — ` BlendContinuity `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` BlendContinuity `
+
+` string `
+
+How the blend meets the two curves: g1 (the default, a tangent spline), g2, g3 or g4 (the curvature, its rate and the 4th derivative match too, as one Bézier of degree 5, 7 or 9). Either case; blank is g1.; pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([gG][1-4][\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*)?$" `
+
+
+#### ` LengthExpr `
+
+` number \| string `
+
+A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` Point2 `
+
+` array<number> \| object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` SketchPoint `
+
+` Point2 \| array<LengthExpr> \| string \| object \| object `
+
+A sketch point: \[x, y\] in mm (a coordinate may be an expression over the design's parameters or over another point's coordinate, "p1.x"), an existing point's id such as "l1.end", or \{ref\} or \{at\}.
+
+- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 2 ` — ` array<LengthExpr> `: \[x, y\] where a coordinate may be an expression over the design's parameters and the sketch's other points ("p1.x"), such as \["w / 2", 5\]: a point that follows the parameters and is fixed; text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point.; minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` LengthExpr `
+- ` anyOf 3 ` — ` string `: An existing point's id such as "l1.end" or "p3", or a snap such as "mid:l1".
+- ` anyOf 4 ` — ` object `: An existing point by id.
+    - ` ref ` — ` string ` (required in this object)
+- ` anyOf 5 ` — ` object `: A point by place.
+    - ` at ` — ` Point2 ` (required in this object)
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "BlendContinuity": {
+      "description": "How the blend meets the two curves: g1 (the default, a tangent spline), g2, g3 or g4 (the curvature, its rate and the 4th derivative match too, as one Bézier of degree 5, 7 or 9). Either case; blank is g1.",
+      "pattern": "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([gG][1-4][\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*)?$",
+      "type": "string"
+    },
+    "LengthExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+    },
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    },
+    "SketchPoint": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Point2"
+        },
+        {
+          "description": "[x, y] where a coordinate may be an expression over the design's parameters and the sketch's other points (\"p1.x\"), such as [\"w / 2\", 5]: a point that follows the parameters and is fixed; text naming no parameter, such as \"5\", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point.",
+          "items": {
+            "$ref": "#/$defs/LengthExpr"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "description": "An existing point's id such as \"l1.end\" or \"p3\", or a snap such as \"mid:l1\".",
+          "type": "string"
+        },
+        {
+          "description": "An existing point by id.",
+          "properties": {
+            "ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ref"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A point by place.",
+          "properties": {
+            "at": {
+              "$ref": "#/$defs/Point2"
+            }
+          },
+          "required": [
+            "at"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point: [x, y] in mm (a coordinate may be an expression over the design's parameters or over another point's coordinate, \"p1.x\"), an existing point's id such as \"l1.end\", or {ref} or {at}."
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Join the end points of two curves with a blend curve: a tangent spline (g1), or one Bézier that\nalso matches the curves' curvature and more (g2 to g4).",
+  "properties": {
+    "a": {
+      "$ref": "#/$defs/SketchPoint",
+      "description": "The end point of the first curve, by id (`l1.end`)."
+    },
+    "b": {
+      "$ref": "#/$defs/SketchPoint",
+      "description": "The end point of the second curve, by id (`a2.start`); not the same place as `a`."
+    },
+    "continuity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BlendContinuity"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "g1 (the default), g2, g3 or g4."
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch (default: the one being edited)."
+    }
+  },
+  "required": [
+    "a",
+    "b"
+  ],
+  "title": "BlendCurveParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What the creation commands return: what they made and the sketch's solve.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints made. |
+| ` curves ` | ` array<string> ` | Yes | The ids of the curves made. |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` constraints `
+
+- ` Array item ` — ` string `
+
+### Structure: ` curves `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What the creation commands return: what they made and the sketch's solve.",
+  "properties": {
+    "constraints": {
+      "description": "The ids of the constraints made.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "created": {
+      "description": "What it added: `{points, curves, constraints, dimensions}`."
+    },
+    "curves": {
+      "description": "The ids of the curves made.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "curves",
+    "constraints",
+    "sketch"
+  ],
+  "title": "DrawResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+a, b: end points of two curves ("l1.end", "a2.start"), continuity?: g1|g2|g3|g4 (default g1: a tangent spline; g2…g4 match the reference curves' curvature, curvature rate and 4th derivative as well, as one Bézier of degree 5, 7 or 9). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "blend",
+  "id": "sketch.blend_curve",
+  "label": "Blend Curve",
+  "panel": "MODIFY",
+  "params": "a, b: end points of two curves (\"l1.end\", \"a2.start\"), continuity?: g1|g2|g3|g4 (default g1: a tangent spline; g2…g4 match the reference curves' curvature, curvature rate and 4th derivative as well, as one Bézier of degree 5, 7 or 9). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.50.0 (current) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.blend_curve.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.blend_curve.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.blend_curve.md) | unchanged | input: modified |
+| [0.43.0](../../0.43.0/commands/sketch.blend_curve.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.blend_curve.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

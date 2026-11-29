@@ -1,0 +1,145 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "pointcloud",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "pointcloud.delete",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/pointcloud.delete.html"
+}
+
+Delete Point Cloud
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/pointcloud.delete.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/pointcloud.delete.json)
+
+## Input JSON Schema
+
+Delete a point cloud. Its file is left where it is; only the design forgets the cloud.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` cloud ` | ` IdOrName ` | Yes | The point cloud, by id or name. |
+
+
+### Referenced types
+
+#### ` IdOrName `
+
+` number \| string `
+
+A feature's id (a number) or its name.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "IdOrName": {
+      "description": "A feature's id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Delete a point cloud. Its file is left where it is; only the design forgets the cloud.",
+  "properties": {
+    "cloud": {
+      "$ref": "#/$defs/IdOrName",
+      "description": "The point cloud, by id or name."
+    }
+  },
+  "required": [
+    "cloud"
+  ],
+  "title": "PointCloudDeleteParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`pointcloud.delete\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` deleted ` | ` integer ` | Yes | The cloud that was deleted, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `pointcloud.delete` returns.",
+  "properties": {
+    "deleted": {
+      "description": "The cloud that was deleted, by id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "deleted"
+  ],
+  "title": "PointCloudDeleteResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+cloud: id or name → deleted
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "delete",
+  "id": "pointcloud.delete",
+  "label": "Delete Point Cloud",
+  "panel": "",
+  "params": "cloud: id or name → deleted",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/pointcloud.delete.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/pointcloud.delete.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/pointcloud.delete.md) | unchanged | output: modified |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/pointcloud.delete.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/pointcloud.delete.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

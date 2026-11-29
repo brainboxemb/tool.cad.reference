@@ -1,0 +1,539 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "pointcloud",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "pointcloud.insert",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/pointcloud.insert.html"
+}
+
+Insert Point Cloud
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/pointcloud.insert.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/pointcloud.insert.json)
+
+## Input JSON Schema
+
+Insert a point cloud: the points of a \`.ply\`, \`.pcd\`, \`.xyz\`, \`.pts\` or \`.asc\` file join the design as a reference to model from. They are drawn as points and never become a body; a PLY's red, green and blue or a PCD's packed \`rgb\` become the cloud's colours, the other properties of a PLY or PCD can colour and filter the points, and a PLY's edge and face elements become segments and triangles.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` path ` | ` OpenPath ` | Yes | The file to read: a \`.ply\`, \`.pcd\`, \`.xyz\`, \`.pts\` or \`.asc\` file. Any other file is refused. |
+| ` center ` | ` boolean \| null ` | No | \`true\` moves the cloud so the middle of its base sits at the origin. Default: false.; default: ` null ` |
+| ` color ` | ` CloudColor \| null ` | No | The one colour of every point. Given on its own it colours the points with it; \`null\` means the file's colours. |
+| ` color_by ` | ` CloudColorBy \| null ` | No | How the points are coloured. Default: the file's colours. |
+| ` color_range ` | ` CloudRange \| null ` | No | The range the colour ramp runs between. \`null\` works the range out. |
+| ` filters ` | ` CloudFilters ` | No | Which elements are shown: only what every filter keeps. \`null\` means no filters. |
+| ` height_range ` | ` CloudRange \| null ` | No | The same as \`color\_range\`, which is read first when both are given. |
+| ` max_points ` | ` MaxPoints \| null ` | No | The most points kept; a file with more is thinned evenly. Default: 5000000. |
+| ` name ` | ` string \| null ` | No | The cloud's name in the design. Default: the file's name without its extension, with \` (2)\` and so on added when another cloud already has that name.; default: ` null ` |
+| ` point_size ` | ` CloudPointSize \| null ` | No | The size of a point on screen, in pixels. Default: 2. |
+| ` units ` | ` CloudUnits \| null ` | No | The file's length unit: the points are scaled from the unit they came in as to mm. Default: mm. |
+
+
+### Structure: ` color `
+
+- ` anyOf 1 ` — ` CloudColor `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` color_by `
+
+- ` anyOf 1 ` — ` CloudColorBy `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` color_range `
+
+- ` anyOf 1 ` — ` CloudRange `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` height_range `
+
+- ` anyOf 1 ` — ` CloudRange `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` max_points `
+
+- ` anyOf 1 ` — ` MaxPoints `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` point_size `
+
+- ` anyOf 1 ` — ` CloudPointSize `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` units `
+
+- ` anyOf 1 ` — ` CloudUnits `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` CloudColor `
+
+` array<number> `
+
+A colour as \[r, g, b\], each from 0 to 1.; minItems: ` 3 `; maxItems: ` 3 `
+
+- ` Array item ` — ` number `: minimum: ` 0 `; maximum: ` 1 `
+
+#### ` CloudColorBy `
+
+` string `
+
+\`file\` (the file's colours), \`single\` (one colour), \`height\` (a ramp by height, blue low to red high) or a property's name (a ramp over its values, or a palette for whole numbers). Any other text is a property's name; the cloud must have it.
+
+
+#### ` CloudFilters `
+
+` array<PointCloudFilter> \| null `
+
+At most 8 filters, each \{property, range: \[low, high\]\} (both ends included) or \{property, values: \[whole numbers\]\} for a property with named values, at most 256 of them. The cloud must have the property. \`null\` means no filters.
+
+- ` anyOf 1 ` — ` array<PointCloudFilter> `: maxItems: ` 8 `
+    - ` Array item ` — ` PointCloudFilter `
+- ` anyOf 2 ` — ` null `
+
+#### ` CloudPointSize `
+
+` number `
+
+A point's size on screen, in pixels.; minimum: ` 0.5 `; maximum: ` 16.0 `
+
+
+#### ` CloudRange `
+
+` array<number> `
+
+A range as \[low, high\], lowest first, each end a finite coordinate within 1e9.; minItems: ` 2 `; maxItems: ` 2 `
+
+- ` Array item ` — ` number `
+
+#### ` CloudUnits `
+
+` string `
+
+The file's length unit. Matching ignores case.; enum: ` ["mm", "cm", "m", "in", "ft"] `
+
+
+#### ` MaxPoints `
+
+` integer `
+
+Most points kept; a larger file is thinned evenly.; minimum: ` 1 `; maximum: ` 20000000 `
+
+
+#### ` OpenPath `
+
+` string `
+
+A file path: text with a character that is not white space, under 4096 bytes long (the schema's maxLength counts characters).; minLength: ` 1 `; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+
+#### ` PointCloudFilter `
+
+` object \| object `
+
+A filter on one of a point cloud's properties.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` property ` | ` string ` | Yes | The property it filters. |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "CloudColor": {
+      "description": "A colour as [r, g, b], each from 0 to 1.",
+      "items": {
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "CloudColorBy": {
+      "description": "`file` (the file's colours), `single` (one colour), `height` (a ramp by height, blue low to red high) or a property's name (a ramp over its values, or a palette for whole numbers). Any other text is a property's name; the cloud must have it.",
+      "type": "string"
+    },
+    "CloudFilters": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/PointCloudFilter"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "At most 8 filters, each {property, range: [low, high]} (both ends included) or {property, values: [whole numbers]} for a property with named values, at most 256 of them. The cloud must have the property. `null` means no filters."
+    },
+    "CloudPointSize": {
+      "description": "A point's size on screen, in pixels.",
+      "maximum": 16.0,
+      "minimum": 0.5,
+      "type": "number"
+    },
+    "CloudRange": {
+      "description": "A range as [low, high], lowest first, each end a finite coordinate within 1e9.",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "CloudUnits": {
+      "description": "The file's length unit. Matching ignores case.",
+      "enum": [
+        "mm",
+        "cm",
+        "m",
+        "in",
+        "ft"
+      ],
+      "type": "string"
+    },
+    "MaxPoints": {
+      "description": "Most points kept; a larger file is thinned evenly.",
+      "maximum": 20000000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "OpenPath": {
+      "description": "A file path: text with a character that is not white space, under 4096 bytes long (the schema's maxLength counts characters).",
+      "maxLength": 4095,
+      "minLength": 1,
+      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+      "type": "string"
+    },
+    "PointCloudFilter": {
+      "anyOf": [
+        {
+          "description": "Whose value lies in the range, both ends included.",
+          "properties": {
+            "range": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "range"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Which are one of these whole numbers, for a property with named values.",
+          "properties": {
+            "values": {
+              "items": {
+                "format": "int32",
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "values"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A filter on one of a point cloud's properties.",
+      "properties": {
+        "property": {
+          "description": "The property it filters.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "property"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Insert a point cloud: the points of a `.ply`, `.pcd`, `.xyz`, `.pts` or `.asc` file join the\ndesign as a reference to model from. They are drawn as points and never become a body; a PLY's\nred, green and blue or a PCD's packed `rgb` become the cloud's colours, the other properties of\na PLY or PCD can colour and filter the points, and a PLY's edge and face elements become\nsegments and triangles.",
+  "properties": {
+    "center": {
+      "default": null,
+      "description": "`true` moves the cloud so the middle of its base sits at the origin. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "color": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CloudColor"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The one colour of every point. Given on its own it colours the points with it; `null`\nmeans the file's colours."
+    },
+    "color_by": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CloudColorBy"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "How the points are coloured. Default: the file's colours."
+    },
+    "color_range": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CloudRange"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The range the colour ramp runs between. `null` works the range out."
+    },
+    "filters": {
+      "$ref": "#/$defs/CloudFilters",
+      "description": "Which elements are shown: only what every filter keeps. `null` means no filters."
+    },
+    "height_range": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CloudRange"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The same as `color_range`, which is read first when both are given."
+    },
+    "max_points": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MaxPoints"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The most points kept; a file with more is thinned evenly. Default: 5000000."
+    },
+    "name": {
+      "default": null,
+      "description": "The cloud's name in the design. Default: the file's name without its extension, with\n` (2)` and so on added when another cloud already has that name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "path": {
+      "$ref": "#/$defs/OpenPath",
+      "description": "The file to read: a `.ply`, `.pcd`, `.xyz`, `.pts` or `.asc` file. Any other file is\nrefused."
+    },
+    "point_size": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CloudPointSize"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The size of a point on screen, in pixels. Default: 2."
+    },
+    "units": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CloudUnits"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The file's length unit: the points are scaled from the unit they came in as to mm.\nDefault: mm."
+    }
+  },
+  "required": [
+    "path"
+  ],
+  "title": "PointCloudInsertParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`pointcloud.insert\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bounds ` | ` array \| null ` | Yes | The box round the cloud in the design, \`\[\[x, y, z\], \[x, y, z\]\]\` in mm; null for no points.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` cloud ` | ` integer ` | Yes | The cloud's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` name ` | ` string ` | Yes | Its name in the design. |
+| ` points ` | ` integer ` | Yes | How many points it has.; minimum: ` 0 `; format: ` "uint" ` |
+| ` segments ` | ` integer ` | Yes | How many segments it has.; minimum: ` 0 `; format: ` "uint" ` |
+| ` source_points ` | ` integer ` | Yes | How many points the file had (more than \`points\` when the cloud was thinned coming in).; minimum: ` 0 `; format: ` "uint64" ` |
+| ` triangles ` | ` integer ` | Yes | How many triangles it has.; minimum: ` 0 `; format: ` "uint" ` |
+| ` warnings ` | ` array<string> ` | Yes | What could not be read from the file, or was thinned out of it. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` bounds `
+
+- ` Array item ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `: format: ` "double" `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `pointcloud.insert` returns.",
+  "properties": {
+    "bounds": {
+      "description": "The box round the cloud in the design, `[[x, y, z], [x, y, z]]` in mm; null for no points.",
+      "items": {
+        "items": {
+          "format": "double",
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "cloud": {
+      "description": "The cloud's id.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "name": {
+      "description": "Its name in the design.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "points": {
+      "description": "How many points it has.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "segments": {
+      "description": "How many segments it has.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "source_points": {
+      "description": "How many points the file had (more than `points` when the cloud was thinned coming in).",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "triangles": {
+      "description": "How many triangles it has.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "warnings": {
+      "description": "What could not be read from the file, or was thinned out of it.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "cloud",
+    "name",
+    "points",
+    "segments",
+    "triangles",
+    "source_points",
+    "bounds",
+    "warnings"
+  ],
+  "title": "PointCloudInsertResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+path: .ply, .pcd, .xyz, .pts or .asc file (its points join the design as a point cloud: drawn as points, never a body; a PLY's red, green and blue or a PCD's packed rgb are its colours, the other properties of a PLY or PCD can colour and filter it; a PLY's edge and face elements become segments and triangles, a segment with width and height properties drawn as a bead) → cloud, name, points, segments, triangles, source_points, bounds, warnings; name?; units?: mm|cm|m|in|ft (the file's length unit, default mm); max_points?: most points kept (default 5000000, at most 20000000; a larger file is thinned evenly); center?: bool (move the cloud so the middle of its base sits at the origin); point_size?: pixels (0.5…16, default 2); color_by?: file|single|height or a property's name (the file's colours, the default; one colour; a ramp by height, blue low to red high; or by any property of the file, a ramp over its values or a palette for whole numbers); color?: [r, g, b] 0…1 (the single colour; given alone it sets color_by single, null sets color_by file); color_range?: [low, high] the ramp runs between (design Z in mm by height), or null for the automatic range (by height all but the lowest and highest 2 % of the points; by a property the values it takes over what the filters keep); height_range?: the same as color_range; filters?: [{property, range: [low, high]} or {property, values: [whole numbers]} for a property with named values], or null (only what every filter keeps is shown)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "import",
+  "id": "pointcloud.insert",
+  "label": "Insert Point Cloud",
+  "panel": "INSERT",
+  "params": "path: .ply, .pcd, .xyz, .pts or .asc file (its points join the design as a point cloud: drawn as points, never a body; a PLY's red, green and blue or a PCD's packed rgb are its colours, the other properties of a PLY or PCD can colour and filter it; a PLY's edge and face elements become segments and triangles, a segment with width and height properties drawn as a bead) → cloud, name, points, segments, triangles, source_points, bounds, warnings; name?; units?: mm|cm|m|in|ft (the file's length unit, default mm); max_points?: most points kept (default 5000000, at most 20000000; a larger file is thinned evenly); center?: bool (move the cloud so the middle of its base sits at the origin); point_size?: pixels (0.5…16, default 2); color_by?: file|single|height or a property's name (the file's colours, the default; one colour; a ramp by height, blue low to red high; or by any property of the file, a ramp over its values or a palette for whole numbers); color?: [r, g, b] 0…1 (the single colour; given alone it sets color_by single, null sets color_by file); color_range?: [low, high] the ramp runs between (design Z in mm by height), or null for the automatic range (by height all but the lowest and highest 2 % of the points; by a property the values it takes over what the filters keep); height_range?: the same as color_range; filters?: [{property, range: [low, high]} or {property, values: [whole numbers]} for a property with named values], or null (only what every filter keeps is shown)",
+  "shortcut": null,
+  "tab": "SOLID"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/pointcloud.insert.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/pointcloud.insert.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/pointcloud.insert.md) | metadata changed | input: modified, output: modified |
+| 0.45.0 (current) | metadata changed | input: modified |
+| [0.43.0](../../0.43.0/commands/pointcloud.insert.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/pointcloud.insert.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

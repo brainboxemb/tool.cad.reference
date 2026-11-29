@@ -1,0 +1,704 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "solid",
+  "referenceKind": "command",
+  "referenceVersion": "0.49.0",
+  "title": "solid.pattern.path",
+  "type": "reference",
+  "url": "/solidcraft/0.49.0/commands/solid.pattern.path.html"
+}
+
+Pattern on Path
+
+[Registry JSON](../../../../solidcraft/0.49.0/commands/solid.pattern.path.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/solid.pattern.path.json)
+
+## Input JSON Schema
+
+Copy features, bodies or components along a chain of sketch curves. Give one of \`features\`, \`bodies\` or \`components\`, and \`spacing\` or \`distance\`. One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` count ` | ` NumberExpr ` | Yes | How many, the original included: a whole number or an expression that gives one. |
+| ` path ` | ` string \| array<string> ` | Yes | The path's curve ids in the path sketch, in order along the path: 1 to 1000. |
+| ` bodies ` | ` NameList \| null ` | No | The bodies to copy, by name. Used when \`components\` is left out or empty. |
+| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
+| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
+| ` components ` | ` NameList \| null ` | No | The components to place more of, by id or name. The reply then lists the new occurrences. |
+| ` distance ` | ` LengthExpr \| null ` | No | The length along the path from the first copy to the last, instead of \`spacing\`. |
+| ` features ` | ` NameList \| null ` | No | The features to copy, by name. Used when \`bodies\` and \`components\` are left out or empty. |
+| ` flip ` | ` boolean \| null ` | No | Run along the path from its other end. Default: false.; default: ` null ` |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
+| ` orientation ` | ` PathOrientation \| null ` | No | How each copy is turned. Default: identical. |
+| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` path_sketch ` | ` SketchRef ` | No | The sketch holding the path, by id or name. Required, unless given as \`sketch\`. |
+| ` sketch ` | ` SketchRef ` | No | \`path\_sketch\`'s other name, read only when \`path\_sketch\` is left out. |
+| ` spacing ` | ` LengthExpr \| null ` | No | The step along the path between neighbours. Used before \`distance\`. |
+| ` start ` | ` LengthExpr \| null ` | No | The start point: how far along the path the original sits, the copies measured on from there. Default 0, the path's start. Give this or \`start\_fraction\`, not both. |
+| ` start_fraction ` | ` NumberExpr \| null ` | No | The start point as a fraction, 0 to 1, of the path's length, kept as the path changes. |
+
+
+### Structure: ` bodies `
+
+- ` anyOf 1 ` — ` NameList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` body_names `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` components `
+
+- ` anyOf 1 ` — ` NameList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` distance `
+
+- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` features `
+
+- ` anyOf 1 ` — ` NameList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` orientation `
+
+- ` anyOf 1 ` — ` PathOrientation `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` participants `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` path `
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: minItems: ` 1 `; maxItems: ` 1000 `
+    - ` Array item ` — ` string `
+
+### Structure: ` spacing `
+
+- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` start `
+
+- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` start_fraction `
+
+- ` anyOf 1 ` — ` NumberExpr `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` LengthExpr `
+
+` number \| string `
+
+A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` NameList `
+
+` string \| array<string> `
+
+A name, or a list of names (at most 10000).
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+#### ` NumberExpr `
+
+` number \| string `
+
+A number with no unit, or an expression such as "k / 2".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` PathOrientation `
+
+` string `
+
+How each copy is turned: identical (the default), as the original, or path, turned with the path's direction (path\_direction and along\_path are aliases). Lower case.; enum: ` ["identical", "path", "path_direction", "along_path"] `
+
+
+#### ` SketchRef `
+
+` number \| string `
+
+A sketch's feature id (a number) or its name.
+
+
+#### ` StringList `
+
+` string \| array<string> `
+
+A name, or a list of names.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "LengthExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+    },
+    "NameList": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      ],
+      "description": "A name, or a list of names (at most 10000)."
+    },
+    "NumberExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A number with no unit, or an expression such as \"k / 2\"."
+    },
+    "PathOrientation": {
+      "description": "How each copy is turned: identical (the default), as the original, or path, turned with the path's direction (path_direction and along_path are aliases). Lower case.",
+      "enum": [
+        "identical",
+        "path",
+        "path_direction",
+        "along_path"
+      ],
+      "type": "string"
+    },
+    "SketchRef": {
+      "description": "A sketch's feature id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "StringList": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      ],
+      "description": "A name, or a list of names."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Copy features, bodies or components along a chain of sketch curves. Give one of `features`,\n`bodies` or `components`, and `spacing` or `distance`. One undo step.",
+  "properties": {
+    "bodies": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NameList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The bodies to copy, by name. Used when `components` is left out or empty."
+    },
+    "body_name": {
+      "default": null,
+      "description": "The new body's name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "body_names": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Names for the new bodies, in order."
+    },
+    "components": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NameList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The components to place more of, by id or name. The reply then lists the new occurrences."
+    },
+    "count": {
+      "$ref": "#/$defs/NumberExpr",
+      "description": "How many, the original included: a whole number or an expression that gives one."
+    },
+    "distance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LengthExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The length along the path from the first copy to the last, instead of `spacing`."
+    },
+    "features": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NameList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The features to copy, by name. Used when `bodies` and `components` are left out or empty."
+    },
+    "flip": {
+      "default": null,
+      "description": "Run along the path from its other end. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "name": {
+      "default": null,
+      "description": "The feature's name in the timeline.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "orientation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PathOrientation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "How each copy is turned. Default: identical."
+    },
+    "participants": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The bodies taking part, each an existing body or `*`; what that changes depends on the\nfeature."
+    },
+    "path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 1000,
+          "minItems": 1,
+          "type": "array"
+        }
+      ],
+      "description": "The path's curve ids in the path sketch, in order along the path: 1 to 1000."
+    },
+    "path_sketch": {
+      "$ref": "#/$defs/SketchRef",
+      "description": "The sketch holding the path, by id or name. Required, unless given as `sketch`."
+    },
+    "sketch": {
+      "$ref": "#/$defs/SketchRef",
+      "description": "`path_sketch`'s other name, read only when `path_sketch` is left out."
+    },
+    "spacing": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LengthExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The step along the path between neighbours. Used before `distance`."
+    },
+    "start": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LengthExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The start point: how far along the path the original sits, the copies measured on from\nthere. Default 0, the path's start. Give this or `start_fraction`, not both."
+    },
+    "start_fraction": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NumberExpr"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The start point as a fraction, 0 to 1, of the path's length, kept as the path changes."
+    }
+  },
+  "required": [
+    "path",
+    "count"
+  ],
+  "title": "PatternPathParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What the patterns return: \`solid.pattern.rectangular\`, \`solid.pattern.circular\` and \`solid.pattern.path\` all finish through \`features::finish\_pattern\`.
+
+- ` anyOf 1 ` — ` FeatureResult `: With \`features\` or \`bodies\`.
+- ` anyOf 2 ` — ` object `: With \`components\`.
+    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
+    - ` occurrences ` — ` array<integer> ` (required in this object): The new occurrences' ids.
+        - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
+    - ` param_warnings ` — ` array<string> `: In the warn parameter-check mode: what the call's parameters got wrong.
+        - ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` FeatureNotice `
+
+` object `
+
+Something a feature's result tells the user without stopping them, with an action to take.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
+| ` message ` | ` string ` | Yes | The text to show. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` FeatureResult `
+
+` object `
+
+What a feature command returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` name ` | ` string ` | Yes | The new feature's name. |
+| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+#### ` NoticeAction `
+
+` object `
+
+A command a notice offers to run.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` command ` | ` string ` | Yes | The command's id. |
+| ` label ` | ` string ` | Yes | The action's label. |
+| ` params ` | ` not specified ` | Yes | Its parameters. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "FeatureNotice": {
+      "description": "Something a feature's result tells the user without stopping them, with an action to take.",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/NoticeAction",
+          "description": "The command that changes the feature as the notice offers."
+        },
+        "contact": {
+          "description": "How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don't hold).",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "message": {
+          "description": "The text to show.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message",
+        "contact",
+        "action"
+      ],
+      "type": "object"
+    },
+    "FeatureResult": {
+      "description": "What a feature command returns.",
+      "properties": {
+        "bodies": {
+          "description": "Every body after the feature.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "changed_bodies": {
+          "description": "Bodies that were there before and now have other geometry.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "created_bodies": {
+          "description": "The bodies the feature made.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "feature": {
+          "description": "The new feature's id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "ms": {
+          "description": "How long the feature took to evaluate, in milliseconds.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The new feature's name.",
+          "type": "string"
+        },
+        "notice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FeatureNotice"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body."
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "removed_bodies": {
+          "description": "Bodies that are gone.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "warning": {
+          "description": "A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "feature",
+        "name",
+        "bodies",
+        "created_bodies",
+        "changed_bodies",
+        "removed_bodies",
+        "warning",
+        "ms"
+      ],
+      "type": "object"
+    },
+    "NoticeAction": {
+      "description": "A command a notice offers to run.",
+      "properties": {
+        "command": {
+          "description": "The command's id.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "label": {
+          "description": "The action's label.",
+          "type": "string"
+        },
+        "params": {
+          "description": "Its parameters."
+        }
+      },
+      "required": [
+        "label",
+        "command",
+        "params"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/FeatureResult",
+      "description": "With `features` or `bodies`."
+    },
+    {
+      "description": "With `components`.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "occurrences": {
+          "description": "The new occurrences' ids.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "occurrences"
+      ],
+      "type": "object"
+    }
+  ],
+  "description": "What the patterns return: `solid.pattern.rectangular`, `solid.pattern.circular` and\n`solid.pattern.path` all finish through `features::finish_pattern`.",
+  "title": "PatternResult"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+features: [names] | bodies: [names]; path_sketch: sketch; path: [curve ids in order]; count; spacing (between instances) | distance (first to last); start?: expr (start point: how far along the path the original sits, the copies measured on from there; default 0, the path's start) | start_fraction?: expr (the start point as 0…1 of the path's length, kept as the path changes); orientation?: identical (copies keep the original's orientation, the default)|path (copies turn with the path, keeping the original's relation to it); flip?: bool (run from the path's other end)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "pattern_path",
+  "id": "solid.pattern.path",
+  "label": "Pattern on Path",
+  "panel": "CREATE",
+  "params": "features: [names] | bodies: [names]; path_sketch: sketch; path: [curve ids in order]; count; spacing (between instances) | distance (first to last); start?: expr (start point: how far along the path the original sits, the copies measured on from there; default 0, the path's start) | start_fraction?: expr (the start point as 0…1 of the path's length, kept as the path changes); orientation?: identical (copies keep the original's orientation, the default)|path (copies turn with the path, keeping the original's relation to it); flip?: bool (run from the path's other end)",
+  "shortcut": null,
+  "tab": "SOLID"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/solid.pattern.path.md) | unchanged | unchanged |
+| 0.49.0 (current) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/solid.pattern.path.md) | metadata changed | input: modified, output: modified |
+| [0.45.0](../../0.45.0/commands/solid.pattern.path.md) | unchanged | input: introduced, output: introduced |
+| [0.43.0](../../0.43.0/commands/solid.pattern.path.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/solid.pattern.path.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

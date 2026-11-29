@@ -1,0 +1,1010 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "inspect",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "inspect.measure",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/inspect.measure.html"
+}
+
+Measure
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/inspect.measure.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/inspect.measure.json)
+
+## Input JSON Schema
+
+How \`inspect.measure\` selects: bodies, or one or two picked items. With \`items\`, \`bodies\` and \`names\_only\` are not read, so the check leaves them alone.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bodies ` | ` string \| array<string> \| null ` | No | The bodies to measure, by name. Default: all. Not read with \`items\`. |
+| ` items ` | ` array<object> ` | No | One or two selections to measure, instead of bodies: a face or edge \`\{type, body, point\}\`, \`\{type, body, index\}\` (as \`model.faces\` and \`model.edges\` list it) or both, or a body, vertex, sketch curve or profile as \`Sel\` has it.; minItems: ` 1 `; maxItems: ` 1000 ` |
+| ` names_only ` | ` boolean \| null ` | No | Give each body's name and its definition's and measure nothing. Default: false. Not read with \`items\`.; default: ` null ` |
+
+
+### Structure: ` bodies `
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+- ` anyOf 3 ` — ` null `
+
+### Structure: ` items `
+
+- ` Array item ` — ` object `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "How `inspect.measure` selects: bodies, or one or two picked items. With `items`, `bodies` and\n`names_only` are not read, so the check leaves them alone.",
+  "properties": {
+    "bodies": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The bodies to measure, by name. Default: all. Not read with `items`."
+    },
+    "items": {
+      "description": "One or two selections to measure, instead of bodies: a face or edge `{type, body, point}`,\n`{type, body, index}` (as `model.faces` and `model.edges` list it) or both, or a body,\nvertex, sketch curve or profile as `Sel` has it.",
+      "items": {
+        "type": "object"
+      },
+      "maxItems": 1000,
+      "minItems": 1,
+      "type": "array"
+    },
+    "names_only": {
+      "default": null,
+      "description": "Give each body's name and its definition's and measure nothing. Default: false. Not read\nwith `items`.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "title": "MeasureParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`inspect.measure\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` BodyFailure `
+
+` object `
+
+Why a body has no measurement.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` error ` | ` string ` | Yes |  |
+| ` edges ` | ` integer \| null ` | No | format: ` "int64" ` |
+| ` faces ` | ` integer \| null ` | No | The counts known of a body that could not be measured, where a reply has them (\`inspect.measure\` has none).; format: ` "int64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` vertices ` | ` integer \| null ` | No | format: ` "int64" ` |
+
+
+#### ` BodyFigures `
+
+` object `
+
+The measurements of a body.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` area_mm2 ` | ` number ` | Yes | Its surface area (mm²).; format: ` "double" ` |
+| ` bbox ` | ` BoundingBox ` | Yes |  |
+| ` center_of_mass ` | ` array \| null ` | Yes | Its centre of mass at uniform density; \`null\` unless it is closed.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` closed ` | ` boolean ` | Yes | Whether it encloses a volume. |
+| ` edges ` | ` integer ` | Yes | format: ` "int64" ` |
+| ` face_types ` | ` object ` | Yes | The merged faces by kind of surface. |
+| ` faces ` | ` integer ` | Yes | Faces, with split pieces of one analytic surface counted once. These, the edges and the vertices count the body's stored B-rep: a sheet metal body's perforation holes, which its volume, area and centre of mass leave out, are not in it and are not counted.; format: ` "int64" ` |
+| ` kernel ` | ` KernelCounts ` | Yes | The kernel's own counts, which split closed curves and surfaces. |
+| ` measured_by ` | ` string ` | Yes | What volume, area and centre come from: \`smlib\` (exact) or \`mesh\` (a mesh body's own triangles). |
+| ` notes ` | ` array<string> ` | Yes | Anything the measurement says about itself. |
+| ` vertices ` | ` integer ` | Yes | format: ` "int64" ` |
+| ` volume_mm3 ` | ` number \| null ` | Yes | Its volume (mm³); \`null\` unless it is closed.; format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` BodyName `
+
+` object `
+
+A body by its name and its definition's.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` definition ` | ` string ` | Yes |  |
+| ` name ` | ` string ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` BodyNames `
+
+` object `
+
+Each world body's name and its definition's.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bodies ` | ` array<BodyName> ` | Yes |  |
+| ` body_count ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` BoundingBox `
+
+` object `
+
+An axis-aligned box (mm).
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` max ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` KernelCounts `
+
+` object `
+
+A body's topology counts as the kernel has them.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` edges ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| ` faces ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| ` shells ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| ` vertices ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` MeasureKind `
+
+` string `
+
+Which of two items' distances is the one to read.; enum: ` ["center", "min"] `
+
+
+#### ` MeasureTotal `
+
+` object `
+
+The sum over the bodies measured.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` area_mm2 ` | ` number ` | Yes | format: ` "double" ` |
+| ` edges ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| ` faces ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| ` mass_g ` | ` number ` | Yes | format: ` "double" ` |
+| ` open_bodies_skipped ` | ` integer ` | Yes | How many bodies are left out of the volume and mass because they enclose none.; minimum: ` 0 `; format: ` "uint" ` |
+| ` vertices ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| ` volume_mm3 ` | ` number ` | Yes | format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` MeasuredBodies `
+
+` object `
+
+The bodies measured, with their totals.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bodies ` | ` array<MeasuredBody> ` | Yes |  |
+| ` body_count ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| ` total ` | ` MeasureTotal ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` MeasuredBody `
+
+` BodyFigures \| BodyFailure `
+
+A body measured, with its material and mass.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` material ` | ` string ` | Yes | Its material's name. |
+| ` name ` | ` string ` | Yes |  |
+| ` density_g_cm3 ` | ` number \| null ` | No | The material's density; only for a body with a volume.; format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` mass_g ` | ` number \| null ` | No | Its mass (g); only for a body with a volume.; format: ` "double" ` |
+| ` sheet_metal ` | ` boolean \| null ` | No | True for a sheet metal body, whose counts are its own, with round holes as the design shows them. |
+
+
+#### ` MeasuredItems `
+
+` object `
+
+One or two picked items measured: each item, then what its shape gives (for one item) or what lies between the two.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` items ` | ` array<object> ` | Yes | Each item described: its kind, what it is and its own figures. |
+| ` angle_deg ` | ` number \| null ` | No | An arc's sweep in degrees; two items: the angle between them.; format: ` "double" ` |
+| ` arc_length ` | ` number \| null ` | No | An arc's length (mm).; format: ` "double" ` |
+| ` center ` | ` array \| null ` | No | One round item's centre.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center_delta ` | ` array \| null ` | No | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center_distance ` | ` number \| null ` | No | Two items: the distance between their centres (or from an axis) (mm).; format: ` "double" ` |
+| ` center_from ` | ` array \| null ` | No | One slot: where its first end is centred; two items: the first item's centre.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center_to ` | ` array \| null ` | No | One slot: its second end's centre; two items: the second's.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` circumference ` | ` number \| null ` | No | A full circle's circumference (mm).; format: ` "double" ` |
+| ` closest_exact ` | ` boolean \| null ` | No | Two items: \`false\` when the closest distance between edges, faces or vertices of a solid or surface body is approximate, measured on the display mesh because the kernel's exact solve gave no answer for them (\`closest\_note\` says why). Absent where it is exact, and for mesh bodies, whose triangles are their geometry. |
+| ` closest_note ` | ` string \| null ` | No | Two items: why the closest distance is approximate (\`closest\_exact\` false). |
+| ` delta ` | ` array \| null ` | No | Two items: \`to\` minus \`from\`. A coordinate is \`null\` where it isn't a number: two planes that meet have no such point to name (their distance is 0).; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` diameter ` | ` number \| null ` | No | One item that is round: its diameter (mm).; format: ` "double" ` |
+| ` distance_mm ` | ` number \| null ` | No | Two items: the closest distance between them (mm).; format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` from ` | ` array \| null ` | No | Two items: where it starts on the first. A coordinate is \`null\` where it isn't a number: two planes that meet have no such point to name (their distance is 0).; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max ` | ` number \| null ` | No | Two items: the farthest distance (mm).; format: ` "double" ` |
+| ` max_delta ` | ` array \| null ` | No | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max_from ` | ` array \| null ` | No | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max_to ` | ` array \| null ` | No | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` measure ` | ` MeasureKind \| null ` | No | Two items: which distance is the one to read, \`center\` or \`min\`. |
+| ` min ` | ` number \| null ` | No | Two items: the closest distance, as \`distance\_mm\`.; format: ` "double" ` |
+| ` radius ` | ` number \| null ` | No | Its radius (mm).; format: ` "double" ` |
+| ` slot ` | ` object \| null ` | No | One slot: its \`width\`, \`center\_distance\`, \`overall\_length\` and the two \`centers\`. |
+| ` to ` | ` array \| null ` | No | Two items: where it ends on the second. A coordinate is \`null\` where it isn't a number: two planes that meet have no such point to name (their distance is 0).; minItems: ` 3 `; maxItems: ` 3 ` |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "BodyFailure": {
+      "description": "Why a body has no measurement.",
+      "properties": {
+        "edges": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "error": {
+          "type": "string"
+        },
+        "faces": {
+          "description": "The counts known of a body that could not be measured, where a reply has them\n(`inspect.measure` has none).",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "vertices": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "type": "object"
+    },
+    "BodyFigures": {
+      "description": "The measurements of a body.",
+      "properties": {
+        "area_mm2": {
+          "description": "Its surface area (mm²).",
+          "format": "double",
+          "type": "number"
+        },
+        "bbox": {
+          "$ref": "#/$defs/BoundingBox"
+        },
+        "center_of_mass": {
+          "description": "Its centre of mass at uniform density; `null` unless it is closed.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "closed": {
+          "description": "Whether it encloses a volume.",
+          "type": "boolean"
+        },
+        "edges": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "face_types": {
+          "additionalProperties": {
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "description": "The merged faces by kind of surface.",
+          "type": "object"
+        },
+        "faces": {
+          "description": "Faces, with split pieces of one analytic surface counted once. These, the edges and the\nvertices count the body's stored B-rep: a sheet metal body's perforation holes, which its\nvolume, area and centre of mass leave out, are not in it and are not counted.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "kernel": {
+          "$ref": "#/$defs/KernelCounts",
+          "description": "The kernel's own counts, which split closed curves and surfaces."
+        },
+        "measured_by": {
+          "description": "What volume, area and centre come from: `smlib` (exact) or `mesh` (a mesh body's own\ntriangles).",
+          "type": "string"
+        },
+        "notes": {
+          "description": "Anything the measurement says about itself.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "vertices": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "volume_mm3": {
+          "description": "Its volume (mm³); `null` unless it is closed.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "closed",
+        "volume_mm3",
+        "area_mm2",
+        "center_of_mass",
+        "bbox",
+        "faces",
+        "edges",
+        "vertices",
+        "face_types",
+        "kernel",
+        "measured_by",
+        "notes"
+      ],
+      "type": "object"
+    },
+    "BodyName": {
+      "description": "A body by its name and its definition's.",
+      "properties": {
+        "definition": {
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "definition"
+      ],
+      "type": "object"
+    },
+    "BodyNames": {
+      "description": "Each world body's name and its definition's.",
+      "properties": {
+        "bodies": {
+          "items": {
+            "$ref": "#/$defs/BodyName"
+          },
+          "type": "array"
+        },
+        "body_count": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "body_count",
+        "bodies"
+      ],
+      "type": "object"
+    },
+    "BoundingBox": {
+      "description": "An axis-aligned box (mm).",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "max": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "min": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "type": "object"
+    },
+    "KernelCounts": {
+      "description": "A body's topology counts as the kernel has them.",
+      "properties": {
+        "edges": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "faces": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "shells": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vertices": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "faces",
+        "edges",
+        "vertices",
+        "shells"
+      ],
+      "type": "object"
+    },
+    "MeasureKind": {
+      "description": "Which of two items' distances is the one to read.",
+      "enum": [
+        "center",
+        "min"
+      ],
+      "type": "string"
+    },
+    "MeasureTotal": {
+      "description": "The sum over the bodies measured.",
+      "properties": {
+        "area_mm2": {
+          "format": "double",
+          "type": "number"
+        },
+        "edges": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "faces": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "mass_g": {
+          "format": "double",
+          "type": "number"
+        },
+        "open_bodies_skipped": {
+          "description": "How many bodies are left out of the volume and mass because they enclose none.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vertices": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "volume_mm3": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "open_bodies_skipped",
+        "volume_mm3",
+        "area_mm2",
+        "mass_g",
+        "faces",
+        "edges",
+        "vertices"
+      ],
+      "type": "object"
+    },
+    "MeasuredBodies": {
+      "description": "The bodies measured, with their totals.",
+      "properties": {
+        "bodies": {
+          "items": {
+            "$ref": "#/$defs/MeasuredBody"
+          },
+          "type": "array"
+        },
+        "body_count": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "total": {
+          "$ref": "#/$defs/MeasureTotal"
+        }
+      },
+      "required": [
+        "body_count",
+        "bodies",
+        "total"
+      ],
+      "type": "object"
+    },
+    "MeasuredBody": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BodyFigures"
+        },
+        {
+          "$ref": "#/$defs/BodyFailure"
+        }
+      ],
+      "description": "A body measured, with its material and mass.",
+      "properties": {
+        "density_g_cm3": {
+          "description": "The material's density; only for a body with a volume.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "mass_g": {
+          "description": "Its mass (g); only for a body with a volume.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "material": {
+          "description": "Its material's name.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sheet_metal": {
+          "description": "True for a sheet metal body, whose counts are its own, with round holes as the design\nshows them.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "material"
+      ],
+      "type": "object"
+    },
+    "MeasuredItems": {
+      "description": "One or two picked items measured: each item, then what its shape gives (for one item) or what\nlies between the two.",
+      "properties": {
+        "angle_deg": {
+          "description": "An arc's sweep in degrees; two items: the angle between them.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "arc_length": {
+          "description": "An arc's length (mm).",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "center": {
+          "description": "One round item's centre.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "center_delta": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "center_distance": {
+          "description": "Two items: the distance between their centres (or from an axis) (mm).",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "center_from": {
+          "description": "One slot: where its first end is centred; two items: the first item's centre.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "center_to": {
+          "description": "One slot: its second end's centre; two items: the second's.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "circumference": {
+          "description": "A full circle's circumference (mm).",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "closest_exact": {
+          "description": "Two items: `false` when the closest distance between edges, faces or vertices of a solid\nor surface body is approximate, measured on the display mesh because the kernel's exact\nsolve gave no answer for them (`closest_note` says why). Absent where it is exact, and for\nmesh bodies, whose triangles are their geometry.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "closest_note": {
+          "description": "Two items: why the closest distance is approximate (`closest_exact` false).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "delta": {
+          "description": "Two items: `to` minus `from`. A coordinate is `null` where it isn't a number: two planes that meet have no\nsuch point to name (their distance is 0).",
+          "items": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "diameter": {
+          "description": "One item that is round: its diameter (mm).",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "distance_mm": {
+          "description": "Two items: the closest distance between them (mm).",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "from": {
+          "description": "Two items: where it starts on the first. A coordinate is `null` where it isn't a number: two planes that meet have no\nsuch point to name (their distance is 0).",
+          "items": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "items": {
+          "description": "Each item described: its kind, what it is and its own figures.",
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "max": {
+          "description": "Two items: the farthest distance (mm).",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max_delta": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "max_from": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "max_to": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "measure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeasureKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Two items: which distance is the one to read, `center` or `min`."
+        },
+        "min": {
+          "description": "Two items: the closest distance, as `distance_mm`.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "radius": {
+          "description": "Its radius (mm).",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "slot": {
+          "additionalProperties": true,
+          "description": "One slot: its `width`, `center_distance`, `overall_length` and the two `centers`.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "to": {
+          "description": "Two items: where it ends on the second. A coordinate is `null` where it isn't a number: two planes that meet have no\nsuch point to name (their distance is 0).",
+          "items": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/MeasuredItems",
+      "description": "With `items`."
+    },
+    {
+      "$ref": "#/$defs/BodyNames",
+      "description": "With `names_only`."
+    },
+    {
+      "$ref": "#/$defs/MeasuredBodies",
+      "description": "Bodies."
+    }
+  ],
+  "description": "What `inspect.measure` returns.",
+  "properties": {
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "title": "MeasureResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+bodies?: [names] (default all); names_only?: bool (each world body's name and its definition's, nothing measured) → closed per body; volume_mm3, center_of_mass, density_g_cm3 and mass_g only for closed, consistently oriented bodies; area, bbox and counts for all; total.open_bodies_skipped counts bodies excluded from volume/mass totals; or items: [1-2 selections] (face/edge: type, body, and point on it or index from model.faces/model.edges, or both) → length/area/volume; a face's perimeter_mm, with outer_perimeter_mm and inner_perimeter_mm on a flat face with holes; diameter, radius, circumference or arc_length/angle_deg of circles, arcs and cylinders; slot sizes; min (distance_mm, from, to), max, center_distance (centre to centre, or from an axis) and angle
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "measure",
+  "id": "inspect.measure",
+  "label": "Measure",
+  "panel": "INSPECT",
+  "params": "bodies?: [names] (default all); names_only?: bool (each world body's name and its definition's, nothing measured) → closed per body; volume_mm3, center_of_mass, density_g_cm3 and mass_g only for closed, consistently oriented bodies; area, bbox and counts for all; total.open_bodies_skipped counts bodies excluded from volume/mass totals; or items: [1-2 selections] (face/edge: type, body, and point on it or index from model.faces/model.edges, or both) → length/area/volume; a face's perimeter_mm, with outer_perimeter_mm and inner_perimeter_mm on a flat face with holes; diameter, radius, circumference or arc_length/angle_deg of circles, arcs and cylinders; slot sizes; min (distance_mm, from, to), max, center_distance (centre to centre, or from an axis) and angle",
+  "shortcut": "I",
+  "tab": "SOLID"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/inspect.measure.md) | metadata changed | input: modified |
+| [0.49.0](../../0.49.0/commands/inspect.measure.md) | unchanged | unchanged |
+| 0.48.1 (current) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/inspect.measure.md) | unchanged | output: modified |
+| [0.43.0](../../0.43.0/commands/inspect.measure.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/inspect.measure.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

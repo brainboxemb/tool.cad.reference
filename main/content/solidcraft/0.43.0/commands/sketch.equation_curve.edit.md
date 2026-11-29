@@ -1,0 +1,362 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "sketch.equation_curve.edit",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/sketch.equation_curve.edit.html"
+}
+
+Edit Equation Curve
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.equation_curve.edit.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.equation_curve.edit.json)
+
+## Input JSON Schema
+
+Change an equation curve's formulas, range or tolerance.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` curve ` | ` EquationCurveId \| null ` | No | The equation curve. Required. |
+| ` end ` | ` Formula \| null ` | No | Where the variable ends. Kept when left out. |
+| ` explicit ` | ` boolean \| null ` | No | The explicit form, y = f(x). Kept when left out; false needs \`x\` (given or kept).; default: ` null ` |
+| ` sketch ` | ` SketchRef ` | No | The sketch (default: the one being edited). |
+| ` start ` | ` Formula \| null ` | No | Where the variable starts. Kept when left out. |
+| ` tolerance ` | ` EquationTolerance \| null ` | No | How far (mm) the curve may stray from its formulas. Kept when left out. |
+| ` variable_unit ` | ` EquationVariableUnit \| null ` | No | What the variable is in the formulas. Kept when left out. |
+| ` x ` | ` Formula \| null ` | No | x(t). Kept when left out; \`explicit: true\` drops it. |
+| ` y ` | ` Formula \| null ` | No | y(t), or f(x) for an explicit curve. Kept when left out. |
+
+
+### Structure: ` curve `
+
+- ` anyOf 1 ` — ` EquationCurveId `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` end `
+
+- ` anyOf 1 ` — ` Formula `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` start `
+
+- ` anyOf 1 ` — ` Formula `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` tolerance `
+
+- ` anyOf 1 ` — ` EquationTolerance `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` variable_unit `
+
+- ` anyOf 1 ` — ` EquationVariableUnit `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` x `
+
+- ` anyOf 1 ` — ` Formula `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` y `
+
+- ` anyOf 1 ` — ` Formula `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` EquationCurveId `
+
+` string `
+
+An equation curve's id (a curve id of the sketch).
+
+
+#### ` EquationTolerance `
+
+` number `
+
+How far (mm) the curve may stray from its formulas: 0.0001 to 10. Default 0.01.; minimum: ` 0.0001 `; maximum: ` 10.0 `
+
+
+#### ` EquationVariableUnit `
+
+` string `
+
+What the variable is in the formulas. "number": a plain number. "range": a length, as the range is; start and end must then both be lengths, or one a length and the other a plain number, which is in the design's unit. Default "number".; enum: ` ["number", "range"] `
+
+
+#### ` Formula `
+
+` number \| string `
+
+An expression in the design's expression language and parameters, such as "r \* cos(t)" or "2 \* pi", or a number.
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 1024 `; pattern: ` "\\S" `
+
+#### ` SketchRef `
+
+` number \| string `
+
+A sketch's feature id (a number) or its name.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "EquationCurveId": {
+      "description": "An equation curve's id (a curve id of the sketch).",
+      "type": "string"
+    },
+    "EquationTolerance": {
+      "description": "How far (mm) the curve may stray from its formulas: 0.0001 to 10. Default 0.01.",
+      "maximum": 10.0,
+      "minimum": 0.0001,
+      "type": "number"
+    },
+    "EquationVariableUnit": {
+      "description": "What the variable is in the formulas. \"number\": a plain number. \"range\": a length, as the range is; start and end must then both be lengths, or one a length and the other a plain number, which is in the design's unit. Default \"number\".",
+      "enum": [
+        "number",
+        "range"
+      ],
+      "type": "string"
+    },
+    "Formula": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 1024,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      ],
+      "description": "An expression in the design's expression language and parameters, such as \"r * cos(t)\" or \"2 * pi\", or a number."
+    },
+    "SketchRef": {
+      "description": "A sketch's feature id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Change an equation curve's formulas, range or tolerance.",
+  "properties": {
+    "curve": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EquationCurveId"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The equation curve. Required."
+    },
+    "end": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Formula"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Where the variable ends. Kept when left out."
+    },
+    "explicit": {
+      "default": null,
+      "description": "The explicit form, y = f(x). Kept when left out; false needs `x` (given or kept).",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "sketch": {
+      "$ref": "#/$defs/SketchRef",
+      "description": "The sketch (default: the one being edited)."
+    },
+    "start": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Formula"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Where the variable starts. Kept when left out."
+    },
+    "tolerance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EquationTolerance"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "How far (mm) the curve may stray from its formulas. Kept when left out."
+    },
+    "variable_unit": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EquationVariableUnit"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What the variable is in the formulas. Kept when left out."
+    },
+    "x": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Formula"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "x(t). Kept when left out; `explicit: true` drops it."
+    },
+    "y": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Formula"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "y(t), or f(x) for an explicit curve. Kept when left out."
+    }
+  },
+  "title": "EquationEditParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.equation\_curve.edit\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` closed ` | ` boolean ` | Yes | The curve ends where it starts and closes smoothly there. |
+| ` curve ` | ` string ` | Yes | The curve's id (unchanged). |
+| ` deviation ` | ` number ` | Yes | The largest distance (mm) found between the spline and the formulas.; format: ` "double" ` |
+| ` points ` | ` integer ` | Yes | How many points the spline now goes through (a closed curve's start counted once).; minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` created ` | ` not specified ` | No | What the edit added (the new points in between): \`\{points, curves, constraints, dimensions\}\`. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.equation_curve.edit` returns.",
+  "properties": {
+    "closed": {
+      "description": "The curve ends where it starts and closes smoothly there.",
+      "type": "boolean"
+    },
+    "created": {
+      "description": "What the edit added (the new points in between): `{points, curves, constraints, dimensions}`."
+    },
+    "curve": {
+      "description": "The curve's id (unchanged).",
+      "type": "string"
+    },
+    "deviation": {
+      "description": "The largest distance (mm) found between the spline and the formulas.",
+      "format": "double",
+      "type": "number"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "points": {
+      "description": "How many points the spline now goes through (a closed curve's start counted once).",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "curve",
+    "points",
+    "closed",
+    "deviation",
+    "sketch"
+  ],
+  "title": "EquationEditResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+curve: an equation curve's id; x?, y?, explicit?, start?, end?, tolerance?, variable_unit?: as in sketch.equation_curve, each kept when left out (explicit: true drops x; false needs x). The points are chosen again for the new formulas; the curve's start point (and the end point of an open curve) keeps its id, so geometry joined there stays joined. Returns curve, points, closed, deviation
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "equation_curve",
+  "id": "sketch.equation_curve.edit",
+  "label": "Edit Equation Curve",
+  "panel": "",
+  "params": "curve: an equation curve's id; x?, y?, explicit?, start?, end?, tolerance?, variable_unit?: as in sketch.equation_curve, each kept when left out (explicit: true drops x; false needs x). The points are chosen again for the new formulas; the curve's start point (and the end point of an open curve) keeps its id, so geometry joined there stays joined. Returns curve, points, closed, deviation",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.equation_curve.edit.md) | metadata changed | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.equation_curve.edit.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.equation_curve.edit.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.equation_curve.edit.md) | unchanged | unchanged |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.equation_curve.edit.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

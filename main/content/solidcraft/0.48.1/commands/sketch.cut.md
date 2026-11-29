@@ -1,0 +1,241 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "sketch.cut",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/sketch.cut.html"
+}
+
+Cut Sketch Entities
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.cut.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.cut.json)
+
+## Input JSON Schema
+
+Copy sketch curves and points as \`sketch.copy\` does, then delete them, in one undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` entities ` | ` StringList \| null ` | No | Curve or point ids (default: the selected sketch geometry). |
+| ` sketch ` | ` SketchRef \| null ` | No | The sketch they are in (default: the one being edited). |
+
+
+### Structure: ` entities `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchRef `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` SketchRef `
+
+` number \| string `
+
+A sketch's feature id (a number) or its name.
+
+
+#### ` StringList `
+
+` string \| array<string> `
+
+A name, or a list of names.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "SketchRef": {
+      "description": "A sketch's feature id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "StringList": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      ],
+      "description": "A name, or a list of names."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Copy sketch curves and points as `sketch.copy` does, then delete them, in one undo step.",
+  "properties": {
+    "entities": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Curve or point ids (default: the selected sketch geometry)."
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch they are in (default: the one being edited)."
+    }
+  },
+  "title": "CutParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.copy\` and \`sketch.cut\` return: what is on the clipboard.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` center ` | ` array<number> ` | Yes | The centre of what was copied, in sketch coordinates: where \`at\` puts it.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` constraints ` | ` integer ` | Yes | How many constraints and dimensions among them (plus external \`Equal\` constraints to curves in the same sketch) came along.; minimum: ` 0 `; format: ` "uint" ` |
+| ` curves ` | ` integer ` | Yes | How many curves, those of copied text included.; minimum: ` 0 `; format: ` "uint" ` |
+| ` points ` | ` integer ` | Yes | How many points that belong to no copied curve.; minimum: ` 0 `; format: ` "uint" ` |
+| ` texts ` | ` integer ` | Yes | How many texts.; minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` center `
+
+- ` Array item ` — ` number `: format: ` "double" `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.copy` and `sketch.cut` return: what is on the clipboard.",
+  "properties": {
+    "center": {
+      "description": "The centre of what was copied, in sketch coordinates: where `at` puts it.",
+      "items": {
+        "format": "double",
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "constraints": {
+      "description": "How many constraints and dimensions among them (plus external `Equal` constraints to\ncurves in the same sketch) came along.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "curves": {
+      "description": "How many curves, those of copied text included.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "points": {
+      "description": "How many points that belong to no copied curve.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "texts": {
+      "description": "How many texts.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "curves",
+    "points",
+    "texts",
+    "constraints",
+    "center"
+  ],
+  "title": "Copied",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+entities?: [curve or point ids] (default: the selected sketch geometry): copies them as sketch.copy does, then deletes them (one undo step)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "cut",
+  "id": "sketch.cut",
+  "label": "Cut Sketch Entities",
+  "panel": "",
+  "params": "entities?: [curve or point ids] (default: the selected sketch geometry): copies them as sketch.copy does, then deletes them (one undo step)",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.cut.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.cut.md) | unchanged | unchanged |
+| 0.48.1 (current) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.cut.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/sketch.cut.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.cut.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

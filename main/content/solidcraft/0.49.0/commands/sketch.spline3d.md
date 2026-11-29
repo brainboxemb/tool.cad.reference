@@ -1,0 +1,372 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.49.0",
+  "title": "sketch.spline3d",
+  "type": "reference",
+  "url": "/solidcraft/0.49.0/commands/sketch.spline3d.html"
+}
+
+3D Spline
+
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.spline3d.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.spline3d.json)
+
+## Input JSON Schema
+
+Draw a smooth 3D curve through world fit points. Needs 3D Sketch on for the sketch (\`sketch.options\` with \`sketch\_3d: true\`). One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` points ` | ` DrawnPoints ` | Yes | The world fit points \[x, y, z\] in mm, 2 to 500, which the curve passes through. |
+| ` sketch ` | ` SketchTarget \| null ` | No | The sketch to draw in: its feature id or its name. Default: the one being edited. |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` DrawnPoints `
+
+` array<PointExpr3> `
+
+World points \[x, y, z\] in mm, 2 to 500, each coordinate a number or an expression over the design's parameters.; minItems: ` 2 `; maxItems: ` 500 `
+
+- ` Array item ` — ` PointExpr3 `
+
+#### ` LengthExpr `
+
+` number \| string `
+
+A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+#### ` PointExpr3 `
+
+` array<LengthExpr> \| object `
+
+A point: \[x, y, z\] or \{"x", "y", "z"\}, each a number in mm or a length expression.
+
+- ` anyOf 1 ` — ` array<LengthExpr> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` LengthExpr `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` LengthExpr ` (required in this object)
+    - ` y ` — ` LengthExpr ` (required in this object)
+    - ` z ` — ` LengthExpr ` (required in this object)
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "DrawnPoints": {
+      "description": "World points [x, y, z] in mm, 2 to 500, each coordinate a number or an expression over the design's parameters.",
+      "items": {
+        "$ref": "#/$defs/PointExpr3"
+      },
+      "maxItems": 500,
+      "minItems": 2,
+      "type": "array"
+    },
+    "LengthExpr": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+          "type": "string"
+        }
+      ],
+      "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+    },
+    "PointExpr3": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/LengthExpr"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            "y": {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            "z": {
+              "$ref": "#/$defs/LengthExpr"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A point: [x, y, z] or {\"x\", \"y\", \"z\"}, each a number in mm or a length expression."
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Draw a smooth 3D curve through world fit points. Needs 3D Sketch on for the sketch\n(`sketch.options` with `sketch_3d: true`). One undo step.",
+  "properties": {
+    "points": {
+      "$ref": "#/$defs/DrawnPoints",
+      "description": "The world fit points [x, y, z] in mm, 2 to 500, which the curve passes through."
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch to draw in: its feature id or its name. Default: the one being edited."
+    }
+  },
+  "required": [
+    "points"
+  ],
+  "title": "Spline3dParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.line3d\`, \`sketch.spline3d\`, \`sketch.spline3d.control\_point\` and \`sketch.arc3d\` return.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` constraints ` | ` array<string> ` | Yes | The constraints made (#10608): the Coincident joints to the drawn 3D ends it meets, and a Fix that holds each point placed by expressions where they put it. |
+| ` curves ` | ` array<string> ` | Yes | The ids of the curves drawn: one per segment for a line, one for a spline or an arc. |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` constraints `
+
+- ` Array item ` — ` string `
+
+### Structure: ` created `
+
+- ` anyOf 1 ` — ` Created `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` curves `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` Created `
+
+` object `
+
+What a command added to its sketch: the ids that the sketch has now and did not before.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array<string> ` | Yes | Curve ids. |
+| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
+| ` points ` | ` array<string> ` | Yes | Point ids. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "Created": {
+      "description": "What a command added to its sketch: the ids that the sketch has now and did not before.",
+      "properties": {
+        "constraints": {
+          "description": "Constraint ids, dimensions not among them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "curves": {
+          "description": "Curve ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dimensions": {
+          "description": "Dimension ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "points": {
+          "description": "Point ids.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "wires": {
+          "description": "The ids of 3D curves, when the command made any.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "points",
+        "curves",
+        "constraints",
+        "dimensions"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.line3d`, `sketch.spline3d`, `sketch.spline3d.control_point` and `sketch.arc3d`\nreturn.",
+  "properties": {
+    "constraints": {
+      "description": "The constraints made (#10608): the Coincident joints to the drawn 3D ends it meets, and a Fix\nthat holds each point placed by expressions where they put it.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "created": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Created"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Everything the call added to the sketch: `{points, curves, constraints, dimensions}`, and\n`wires` when there are any."
+    },
+    "curves": {
+      "description": "The ids of the curves drawn: one per segment for a line, one for a spline or an arc.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "curves",
+    "constraints",
+    "sketch"
+  ],
+  "title": "Curves3dResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+points: [[x,y,z]…] world fit points (2 or more, coordinates numbers or expressions as for sketch.line3d): a smooth 3D curve through them (needs 3D Sketch on). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "spline",
+  "id": "sketch.spline3d",
+  "label": "3D Spline",
+  "panel": "",
+  "params": "points: [[x,y,z]…] world fit points (2 or more, coordinates numbers or expressions as for sketch.line3d): a smooth 3D curve through them (needs 3D Sketch on). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.spline3d.md) | unchanged | unchanged |
+| 0.49.0 (current) | unchanged | output: modified |
+| [0.48.1](../../0.48.1/commands/sketch.spline3d.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.spline3d.md) | metadata changed | input: modified, output: modified |
+| [0.43.0](../../0.43.0/commands/sketch.spline3d.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.spline3d.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

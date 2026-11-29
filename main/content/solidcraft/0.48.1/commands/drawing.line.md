@@ -1,0 +1,57 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "drawing",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "drawing.line",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/drawing.line.html"
+}
+
+Drawing Line
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.line.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.line.json)
+
+## Input JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Output JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+
+```
+
+```json
+{
+  "disabled_reason": "not supported yet (issue #4890)",
+  "enabled": false,
+  "icon": "line",
+  "id": "drawing.line",
+  "label": "Drawing Line",
+  "panel": "",
+  "params": "",
+  "planned": "4890",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/drawing.line.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/drawing.line.md) | unchanged | unchanged |
+| 0.48.1 (current) | unchanged | unchanged |
+| [0.45.0](../../0.45.0/commands/drawing.line.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

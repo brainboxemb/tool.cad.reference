@@ -1,0 +1,335 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "file",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "file.export_3mf",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/file.export_3mf.html"
+}
+
+Export 3MF
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/file.export_3mf.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/file.export_3mf.json)
+
+## Input JSON Schema
+
+Export bodies as a 3MF file, whatever the path's extension.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` path ` | ` string ` | Yes | The file to write. |
+| ` bodies ` | ` StringList \| null ` | No | The bodies to export, by name. Default: every body. |
+| ` lay_on_print_faces ` | ` boolean \| null ` | No | As \`file.export\_stl\`'s: true writes each body with a print face laid on it. A body that is one of the parts of an object (\`objects: component\`) stays as it lies, so the object keeps its shape. Default: false.; default: ` null ` |
+| ` objects ` | ` ObjectsParam \| null ` | No | What each object in the file holds. Default: body. |
+| ` quality ` | ` MeshQualityParam \| null ` | No | How closely the mesh follows curved faces. Default: standard. |
+
+
+### Structure: ` bodies `
+
+- ` anyOf 1 ` — ` StringList `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` objects `
+
+- ` anyOf 1 ` — ` ObjectsParam `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` quality `
+
+- ` anyOf 1 ` — ` MeshQualityParam `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` MeshQualityParam `
+
+` "standard" \| "fine" \| "finest" `
+
+How closely an exported mesh follows curved faces.
+
+- ` oneOf 1 ` — ` "standard" `: A chord tolerance of 2e-4 of each body's size.
+- ` oneOf 2 ` — ` "fine" `: 5e-5 of each body's size.
+- ` oneOf 3 ` — ` "finest" `: 1e-5 of each body's size.
+
+#### ` ObjectsParam `
+
+` "body" \| "component" `
+
+What each 3MF object holds.
+
+- ` oneOf 1 ` — ` "body" `: One object per body.
+- ` oneOf 2 ` — ` "component" `: One object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts; other bodies stay objects of their own.
+
+#### ` StringList `
+
+` string \| array<string> `
+
+A name, or a list of names.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+    - ` Array item ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "MeshQualityParam": {
+      "description": "How closely an exported mesh follows curved faces.",
+      "oneOf": [
+        {
+          "const": "standard",
+          "description": "A chord tolerance of 2e-4 of each body's size.",
+          "type": "string"
+        },
+        {
+          "const": "fine",
+          "description": "5e-5 of each body's size.",
+          "type": "string"
+        },
+        {
+          "const": "finest",
+          "description": "1e-5 of each body's size.",
+          "type": "string"
+        }
+      ]
+    },
+    "ObjectsParam": {
+      "description": "What each 3MF object holds.",
+      "oneOf": [
+        {
+          "const": "body",
+          "description": "One object per body.",
+          "type": "string"
+        },
+        {
+          "const": "component",
+          "description": "One object for each placed component with two or more bodies, with those bodies as its\nparts, so a slicer loads them as one object with parts; other bodies stay objects of their own.",
+          "type": "string"
+        }
+      ]
+    },
+    "StringList": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        }
+      ],
+      "description": "A name, or a list of names."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Export bodies as a 3MF file, whatever the path's extension.",
+  "properties": {
+    "bodies": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StringList"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The bodies to export, by name. Default: every body."
+    },
+    "lay_on_print_faces": {
+      "default": null,
+      "description": "As `file.export_stl`'s: true writes each body with a print face laid on it. A body that is\none of the parts of an object (`objects: component`) stays as it lies, so the object keeps\nits shape. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "objects": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ObjectsParam"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What each object in the file holds. Default: body."
+    },
+    "path": {
+      "description": "The file to write.",
+      "type": "string"
+    },
+    "quality": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MeshQualityParam"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "How closely the mesh follows curved faces. Default: standard."
+    }
+  },
+  "required": [
+    "path"
+  ],
+  "title": "Export3mfParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`file.export\_step\`, \`file.export\_stl\`, \`file.export\_3mf\` and \`file.export\_obj\` return.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` bytes ` | ` integer ` | Yes | Its size in bytes.; minimum: ` 0 `; format: ` "uint" ` |
+| ` format ` | ` string ` | Yes | The format written: Step, StlBinary, ThreeMf or Obj (and for \`file.export\` and \`file.save\_mesh\` also StlAscii or ThreeMfTagged, and for \`file.export\` also Design, Glb, Usd and Rhino). |
+| ` path ` | ` string ` | Yes | The file written. |
+| ` files ` | ` array<string> ` | No | OBJ only: every file written, the material library first and the mesh file last. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` print_faces ` | ` array<string> ` | No | With \`lay\_on\_print\_faces\` only: the bodies that were written laid on their print face. |
+| ` skipped ` | ` array<string> ` | No | Bodies that could not be meshed and were skipped in the export (#18780). |
+| ` warnings ` | ` array<string> ` | No | STL, OBJ and 3MF: a warning for each face the mesh path left short of its smallest angle or chord tolerance (and each edge whose sampling stopped off it), led by its body's name. With \`lay\_on\_print\_faces\`, also one for each body that has a print face but was written as it lies. |
+
+
+### Structure: ` files `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` print_faces `
+
+- ` Array item ` — ` string `
+
+### Structure: ` skipped `
+
+- ` Array item ` — ` string `
+
+### Structure: ` warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `file.export_step`, `file.export_stl`, `file.export_3mf` and `file.export_obj` return.",
+  "properties": {
+    "bytes": {
+      "description": "Its size in bytes.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "files": {
+      "description": "OBJ only: every file written, the material library first and the mesh file last.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "format": {
+      "description": "The format written: Step, StlBinary, ThreeMf or Obj (and for `file.export` and\n`file.save_mesh` also StlAscii or ThreeMfTagged, and for `file.export` also Design, Glb, Usd\nand Rhino).",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "path": {
+      "description": "The file written.",
+      "type": "string"
+    },
+    "print_faces": {
+      "description": "With `lay_on_print_faces` only: the bodies that were written laid on their print face.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "skipped": {
+      "description": "Bodies that could not be meshed and were skipped in the export (#18780).",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "warnings": {
+      "description": "STL, OBJ and 3MF: a warning for each face the mesh path left short of its smallest angle\nor chord tolerance (and each edge whose sampling stopped off it), led by its body's name.\nWith `lay_on_print_faces`, also one for each body that has a print face but was written\nas it lies.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "path",
+    "bytes",
+    "format"
+  ],
+  "title": "ExportResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+path; bodies?: [names] (default: every body); quality?: standard|fine|finest (default standard); objects?: body|component (as file.export); lay_on_print_faces?: bool (default false: as file.export) → {path, bytes, format, print_faces?, warnings?}: 3MF, whatever the path's extension
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "mesh_export",
+  "id": "file.export_3mf",
+  "label": "Export 3MF",
+  "panel": "",
+  "params": "path; bodies?: [names] (default: every body); quality?: standard|fine|finest (default standard); objects?: body|component (as file.export); lay_on_print_faces?: bool (default false: as file.export) → {path, bytes, format, print_faces?, warnings?}: 3MF, whatever the path's extension",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/file.export_3mf.md) | metadata changed | input: modified |
+| [0.49.0](../../0.49.0/commands/file.export_3mf.md) | metadata changed | unchanged |
+| 0.48.1 (current) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/file.export_3mf.md) | unchanged | output: modified |
+| [0.43.0](../../0.43.0/commands/file.export_3mf.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/file.export_3mf.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

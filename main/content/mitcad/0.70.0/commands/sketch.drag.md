@@ -1,0 +1,485 @@
+{
+  "referenceBackend": "mitcad",
+  "referenceCategory": "commands",
+  "referenceKind": "command",
+  "referenceVersion": "0.70.0",
+  "title": "sketch.drag",
+  "type": "reference",
+  "url": "/mitcad/0.70.0/commands/sketch.drag.html"
+}
+
+Commands · headless MCP
+
+[Native JSON](../../../../mitcad/0.70.0/commands/sketch.drag.json)
+
+Sketch commands
+
+[Schema-only JSON](../../../../mitcad/0.70.0/schemas/sketch.drag.json)
+
+## Native command JSON Schema
+
+Pulls geometry as far as the constraints allow. Its reference: model\_reference \{"command": "sketch.drag"\}.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` cmd ` | ` "sketch.drag" ` | Yes |  |
+| ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
+| ` by ` | ` array<number> ` | No | An offset \[dx, dy\]: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
+| ` entities ` | ` array<string> ` | No | Instead of entity: a selection dragged together by by |
+| ` entity ` | ` string ` | No | A point (with to) or a curve (with by or radius) |
+| ` radius ` | ` number ` | No | A circle's or arc's target radius, mm |
+| ` to ` | ` array<number> ` | No | A point's target: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
+
+
+### Structure: ` by `
+
+- ` Array item ` — ` number `
+
+### Structure: ` entities `
+
+- ` Array item ` — ` string `
+
+### Structure: ` to `
+
+- ` Array item ` — ` number `
+
+### Upstream examples (not replay-verified)
+
+```json
+[
+  {
+    "cmd": "sketch.drag",
+    "entity": "p3",
+    "sketch": "F1",
+    "to": [
+      12,
+      4
+    ]
+  }
+]
+```
+
+### Exact Native command JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Pulls geometry as far as the constraints allow. Its reference: model_reference {\"command\": \"sketch.drag\"}.",
+  "examples": [
+    {
+      "cmd": "sketch.drag",
+      "entity": "p3",
+      "sketch": "F1",
+      "to": [
+        12,
+        4
+      ]
+    }
+  ],
+  "properties": {
+    "by": {
+      "description": "An offset [dx, dy]: [x, y] in mm, sketch coordinates (numbers only)",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "cmd": {
+      "const": "sketch.drag"
+    },
+    "entities": {
+      "description": "Instead of entity: a selection dragged together by by",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "entity": {
+      "description": "A point (with to) or a curve (with by or radius)",
+      "type": "string"
+    },
+    "radius": {
+      "description": "A circle's or arc's target radius, mm",
+      "type": "number"
+    },
+    "sketch": {
+      "description": "The sketch (a planar sketch's uid)",
+      "pattern": "^F(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "to": {
+      "description": "A point's target: [x, y] in mm, sketch coordinates (numbers only)",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    }
+  },
+  "required": [
+    "cmd",
+    "sketch"
+  ],
+  "title": "sketch.drag",
+  "type": "object",
+  "x-mitcad-restrictions": [
+    "Headless: the document handle is required.",
+    "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+  ],
+  "x-mitcad-server": "headless"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Native reference text
+
+Sketch commands
+
+| Command | Fields | Notes |
+|---|---|---|
+| `sketch.drag` | `entity`: a point with `to` [x, y], or a curve with `by` [dx, dy] or `radius`; or `entities` (points and curves) with `by` | pulls as far as the constraints allow; a derived offset's curve or point pulls its source chain by as much; `entities` drags a selection together (see [Dragging a selection](#dragging-a-selection)) |
+
+### Feature definitions > sketch
+
+- `offsets`: `{"id": "k8", "curves": ["c1", "c4"], "distance": "d6",
+  "left": false, "results": ["c10", "c11"], "corners": [{"join": 0,
+  "arc": "c12"}], "derived": true}`: the source chain, the distance (slot
+  `offsets[k8].distance`, not negative; `left` is the side) and the curves
+  made.
+  - A chain of lines and arcs, or a circle, is offset exactly by
+    constraints: the results are ordinary curves, and dragging one drags
+    the source along (the distance dimension drives).
+    The construction lines across the gap of its arcs and circles are
+    listed as `helpers` (mitcad#358) and go with the results when
+    `sketch.edit_offset` flips the side and makes them again. Each solve
+    starts its results where the offset of the source is (mitcad#641), so
+    that a source moved before the solve (a linked projection that
+    followed its face farther than the distance) keeps them on their side;
+    a shared corner starts where the two offset curves cross, an arc's
+    free ends at the source's angles, and each helper across an arc's gap
+    where the solve holds it (mitcad#890, mitcad#1171: across the arc's
+    middle, a circle's level with its centre).
+  - Where the source curves touch at a corner by their definition (fixed
+    curves, a linked projection's, that touch at their shared point;
+    curves tangent by a constraint; results of an offset whose corner is
+    held so), the solve also holds the results' shared corner where the
+    result line touches the result arc, or where the two result arcs
+    touch (mitcad#890, `offset::tangent_corners`). The corner was fixed
+    only to the second order before: it slid along the line by the square
+    root of the solve's rounding (2e-5 mm), the arc ended past the
+    touching point and the profile turned there by about 1e-6 rad, so
+    that a grid design's offset outlines lost the edges its chamfers name
+    and a sweep along them cut its chute into rings after a width change.
+    The sketch's `dof` and `fully_constrained` count such a corner as
+    fixed. Free curves that only happen to touch are not held. A sketch
+    that cannot be solved says what contradicts as it would without the
+    corners held: the held tangencies restate what the offsets' own
+    constraints imply, and counted in the failed solve's explanation they
+    named every constraint of the offsets.
+  - **An independent set** (mitcad#1171, `offset::independent`): with its
+    corners held, an offset's stored constraints held each tangent corner
+    three times (the line at its distance, the arc's radius by its
+    helper's length, the tangency), so half of its dimensions were listed
+    in `redundant`, and each helper slid along its arc (a degree of
+    freedom per arc). The solve now leaves out what the held corners
+    imply: the distance dimension of a result line that touches a result
+    arc at a held corner (that arc's circle places it), also its parallel
+    when it touches one at both ends, and the helper length of a result
+    arc that touches the previous result arc at a held corner (along the
+    chain from an arc whose own length holds its radius; a closed chain
+    of arcs alone keeps its first arc's length only, and its arcs and
+    held corners, which close the loop by themselves, are the offset's
+    own and not listed). Each helper's end on an arc
+    source is held at the arc's middle, on a circle level with the centre
+    (a helper something else constrains too is left as it is). An exact
+    offset of a tangent chain, and an offset of that offset, then has
+    nothing in `redundant` and adds no degrees of freedom. Nothing is
+    stored: the definition keeps all of the offset's constraints and
+    dimensions (the dimensions show the distance as before), an older
+    design solves the same way when it is opened, and where a source
+    corner no longer touches by its definition the line keeps its own
+    constraints. Tests: `core/sketch/src/offset_tests.rs`,
+    `core/model-tests/sketch/src/sketch_offset_tangent_corners_890_tests.rs`,
+    `redundant_constraints_are_grouped_by_their_origin`
+    (`core/model-api/src/sketch.rs`).
+  - `round` (mitcad#1774, `"round": true`; left out: false) is Corners:
+    Round of an offset made by constraints: at each corner where two of
+    its curves meet at an angle (two lines, a line and an arc or two arcs,
+    mitcad#1786) and the chain turns away from the offset, an arc in `corners`
+    about the source's corner point (that point is its centre) joins the
+    two results, tangent to both; see [Rounded corners of
+    offsets](#rounded-corners-of-offsets-and-partly-implied-constraints).
+  - A chain with an ellipse, an elliptical arc or a spline is `derived`:
+    its curves are computed from the solved source after every solve
+    (lines and arcs exactly, an ellipse or spline as a C1 cubic B-spline
+    within 1e-4 mm of the exact offset), with round arcs at outer corners
+    and trimmed inner corners. Constraints cannot refer to them;
+    `sketch.drag` or `sketch.move` of them moves the whole source chain
+    by the same motion.
+    A chain is closed by a shared point only, not by ends that lie at the
+    same place (mitcad#360), when it is made and at every later solve; a
+    curve of it is not removed alone (mitcad#361): removing the offset
+    leaves its curves as plain geometry (below).
+  - The distance changes only in `sketch.edit_offset`. The source's
+    constraints apply (a fixed source holds its offset). A copy
+    (`sketch.move` with `copy`) is an ordinary curve that no longer
+    follows the source. Each corner's kind is fixed when the offset is
+    made: an edit that would change it is refused (as .f3d offsets fail
+    likewise), but for the curves that vanish (below).
+  - **Freed from the source** (mitcad#1755, GitHub mitcad/Mitcad#314):
+    `sketch.trim`, `sketch.extend`, `sketch.fillet` and `sketch.chamfer`
+    on a curve an offset made (a result or a corner arc, of either kind),
+    `sketch.convert_projected` with one of them, and `sketch.remove` of the
+    offset (`k8`) first turn all of that offset's curves into plain sketch
+    geometry, in the same undo step (`SketchEdit::free_offset`): the
+    record goes, with what tied the curves to the source (each line's
+    `parallel` and `line_distance`, the helper lines with their points,
+    constraints and length dimensions); a result arc or circle about its
+    source's centre gets a centre point of its own at the same place (an
+    offset of these curves goes round the new one too); the curves keep
+    their ids, shapes, shared points and the user's constraints, and a
+    tangent corner the solve held (`offset::tangent_corners`, above) becomes a
+    `tangent` constraint between them. The source is not changed. Nothing
+    makes the curves again afterwards: a trimmed curve stays cut when the
+    source changes, the distance's parameter is set elsewhere or the
+    design is recomputed. The command's `notes` say `the offset is no
+    longer linked to its source` (one for each offset freed; the agents'
+    text names it, `offset k8 is no longer linked to its source`).
+    Before, Trim on an exact offset's arc was cut at its helper line too,
+    a trimmed result could be made again whole from the record when the
+    curves that vanish changed, a derived offset's curve was refused, and
+    deleting the offset left its curves tied to the source.
+    Tests: `core/model-tests/sketch/src/sketch_offset_free_1755_tests.rs`,
+    `tools/ui-sketch-offset-trim-test.sh` and
+    `app.ui-windows-sketch-offset-trim`.
+  - **What vanishes is left out** (mitcad#1234, both kinds,
+    `offset::trim`): an arc whose offset radius is not above zero (1e-7
+    of the chain's size), a curve of another kind whose offset folds over
+    (the distance passes its radius of curvature), and then, again until
+    none is left, a curve whose offset turns inside out because its
+    neighbors' offsets cross beyond it (a loop on the source's side).
+    The offsets of the curves on either side are cut or run on (lines
+    along themselves, arcs round their circles) to where they cross, so
+    the overlap on the source's side is trimmed away and the outer
+    outline is kept: a hexagon with 2 mm corner arcs offset 2 mm or more
+    inward is a sharp hexagon. The record lists those source curves in
+    `dropped` (`"dropped": ["c4", "c7"]`, left out when empty); `results`
+    are those of the others in chain order, and the corners of a derived
+    offset count their `join` between the results. An offset made by
+    constraints joins the two results across a curve that vanished at a
+    shared point (a coincidence) where their offset curves cross, which
+    the results' own constraints place, so it stays fully constrained
+    when its source is. An open chain keeps its free ends. It fails,
+    naming the curve, where the curves on either side do not meet
+    (`c2 vanishes at this distance, and the offsets of c1 and c3 on either
+    side do not meet`: a slot offset inward past its arcs' radius, whose
+    sides are parallel), where every curve (of a closed chain, all but
+    one) vanishes, and where the point they meet at lies nearer than the
+    distance to a curve that folds over (only part of it would vanish:
+    `the offset is larger than c2's radius of curvature on that side`).
+    The command's result has `notes` (not `warnings`): `corner arcs c4
+    and c7 vanish at this distance`, which the panel's preview shows as
+    information.
+  - **Curves that fold over in places** (mitcad#1938, derived offsets,
+    `offset::split_folds`): a spline, ellipse or elliptical arc whose
+    radius of curvature on the offset's side is smaller than the distance
+    only in places (a tight bend of a short imported piece, an ellipse's
+    ends) is cut there: the stretches whose offset folds over vanish, and
+    the parts on either side meet where their offsets cross, or vanish in
+    turn when their offsets lie in the overlap, as whole curves do. What is
+    left of the curve is still its one result, a spline with a corner (a
+    triple knot) where its parts meet; a single closed curve so cut is
+    trimmed as a closed chain of its parts (an ellipse offset inward past
+    the radius at its ends is a lens). The offset fails only when nothing
+    is left, or where the parts of one curve fall into different outlines
+    (`the offset of a curve whose radius of curvature is smaller than the
+    distance falls apart where it folds over`), or a fold ends an open
+    chain, where nothing trims it.
+  - **What vanishes changes**: when an edit leaves other curves vanishing
+    at the distance (`sketch.edit_offset` with a distance, or any edit
+    that moves or resizes the source), the offset is made again with the
+    curves it needs (`SketchEdit::settle_offsets`; an offset made by
+    constraints at once from the source's stored places on a distance
+    edit, so that it never solves in a shape that no longer fits). The
+    result of a source curve that has one before and after keeps its id,
+    so constraints, dimensions and profile regions that name it keep
+    working; a curve that comes back gets a new id. The user's
+    constraints and dimensions on the results move onto the points made
+    again in the same place of their curves; one on a result that
+    vanishes is removed (`removed`) with a warning, `k12 is removed: it
+    was on c30, which vanishes at this distance`. This replaces "an
+    offset fails when its topology would change" for this case.
+  - **Outside the sketch**: when a parameter set elsewhere (the
+    parameters table, an expression) or a linked projection that follows
+    its source at a recompute changes what vanishes, the sketch's
+    evaluation makes the offsets again the same way
+    (`offset::retrim_for_evaluation`, from the evaluation's solve, or a
+    solve of the sources without the offsets' curves when the stale
+    offsets do not solve): kept results keep their ids, so the profile
+    regions and the features made from them follow. The evaluation's
+    output carries that definition with the stored one it was made from
+    (`SketchOutput::retrimmed`); the `sketch` query shows it and the next
+    edit of the sketch starts from it and stores it. The notes become the
+    feature's information (`infos`) and the warnings its warnings. While
+    the stored definition is the one it was made from, an evaluation
+    makes it again the same way, with the same ids.
+  - **Loops away from the joins**: where two neighbors' offsets do not
+    meet, and after the joins are trimmed, a curve whose offset lies
+    wholly nearer the source than the distance (sampled inside its range:
+    the overlap on the source's side) is left out too, and the curves on
+    either side meet instead; for example the walls of a neck narrower
+    than twice the distance, whose offsets pass each other, so that the
+    sides on either side of the neck meet at a sharp corner. When nothing
+    would be left (a slot's two sides) the offset fails as above.
+    Tests:
+    `core/model-tests/sketch/src/sketch_offset_vanishing_1234_tests.rs`,
+    `tools/ui-sketch-offset-vanishing-test.sh` and
+    `app.ui-windows-sketch-offset-vanishing`.
+  - **Lines on one line** (mitcad#1244, both kinds): two lines whose
+    offsets lie on one line, running the same way, across what vanished
+    (a narrow notch in a straight side that the offset closes) are one
+    result, that of the first along the chain: the later line is listed in
+    `dropped` and in `merged` with the line it runs on along
+    (`"merged": [{"curve": "c13", "into": "c1"}]`, left out when empty),
+    and the result runs on to where the curve after the later line meets
+    it (at an open chain's end, to the later line's end). The result is
+    held by the first line's constraints, so the sketch stays fully
+    constrained. The note says `c13's offset runs on along c1's at this
+    distance`.
+  - **Several outlines** (mitcad#1244, closed chains, both kinds): across
+    a waist narrower than twice the distance between two wider parts, the
+    offsets of the curves on either side of the waist do not meet; where
+    each meets the offset of a curve on the other side of the waist
+    instead (on one line, or crossing no nearer any curve than the
+    distance), the outline falls into two there, and so on for each such
+    waist. The one record keeps all of them: `results` stay in the
+    source's chain order (with the ids of their source curves as above),
+    and `outlines` lists the results of each closed outline in order
+    (`"outlines": [["c20", "c21", "c24", "c25"], ["c22", "c23", "c26",
+    "c27"]]`, left out for one outline or an open chain, whose results
+    follow each other in `results`' order). Each outline is joined at
+    shared points like a single one, so each is fully constrained when its
+    source is; a derived offset's corner arcs count their `join` by the
+    result before them in `results`. The note says `the offset falls into
+    2 outlines at this distance`. A dog-bone offset inward past its waist
+    is two outlines, each wall on either side of the waist running on
+    along the one across it. Where no such pairing is found the offset
+    fails as before, or, made by constraints where no arc collapses, is
+    made as before with its curves crossing. An open chain falls into parts
+    since mitcad#1246 (below).
+  - **Offsets of offsets** (mitcad#1244): when an offset made by
+    constraints is made again (its distance edited, its source changed,
+    or at an evaluation), the offsets of its results, and theirs, are made
+    again after it from its new results, with their ids, distances and
+    sides and the user's constraints as above: an offset of all of its
+    results takes all of the new ones (those that come back too), an
+    offset of some keeps those that are kept (a result whose source now
+    runs on along another's becomes that one's) and notes the others
+    (`offset k9 is made again without c31, which vanishes at this
+    distance`); one whose curves all vanish is removed with a warning.
+    An offset of an offset whose middle arc vanishes is no longer refused
+    by the definition check.
+  - The record's `merged` and `outlines` are new in mitcad#1244 and left
+    out when empty: designs saved before read and solve as before, and a
+    design with them is saved and read back the same
+    (`a_dog_bone_offset_inward_past_its_waist_falls_into_two_outlines`).
+    Tests: `core/model-tests/sketch/src/sketch_offset_outlines_1244_tests.rs`.
+  - **Open parts, arcs on one circle, crossing walls, parts too small**
+    (mitcad#1246, both kinds, `offset::trim`):
+    - An open chain falls into parts as a closed one does (a waist whose
+      sides meet across it), and where the offsets on either side of what
+      vanished do not meet at all and no such pairing is found, it ends on
+      both sides, each part keeping its own end there, when those ends lie
+      no nearer any curve than the distance (else it fails as before). The
+      record lists every part in `outlines` and the last result of each
+      open one in `ends` (`"ends": ["c24", "c29"]`, left out when empty);
+      an outline whose last result is not in `ends` closes on its first.
+      An open dog-bone (a dog-bone outline without one wall of its waist)
+      offset inward past its waist is two open parts. As for any open
+      chain, each part's two free ends slide along their curves (two
+      degrees of freedom per part); the rest is held as above.
+    - Two arcs whose offsets lie on one circle, running the same way,
+      across what vanished (a notch in a circle that the offset closes)
+      are one result, as two lines on one line are (`merged`): the result
+      runs on round the circle to where the curve after the later arc
+      meets it. An arc left alone in its outline whose offset circle lies
+      no nearer any curve than the distance runs round its whole circle:
+      its result is a circle about the arc's centre, held by the helper
+      across the arc's middle, so a circle drawn as two arcs with a narrow
+      notch, offset outward past it, is one circle, fully constrained.
+    - Where the offsets of two curves that do not follow each other cross
+      at a point no nearer any curve than the distance, and what runs on
+      past the crossing lies nearer the source than the distance (the walls
+      of a tapered waist, whose offsets cross on the source's side; an
+      outline that merely crosses itself is left as it is), the
+      outline is split there as across a waist: the first runs into the
+      crossing and on along the second, and the curve before the second
+      goes on to the one after the first; the loop between is then
+      trimmed as above. A dog-bone whose waist is a trapezoid, offset
+      inward past its narrow end, is two outlines with no crossing curves.
+    - An outline left with one curve that cannot close, or what is left of
+      a part between two neighbours whose offsets do not meet, which cannot
+      close on its own while the curves on either side of it meet (a lobe
+      narrower than twice the distance beyond a waist that vanished), is
+      left out when anything else is left; it is listed in `dropped`, and
+      the note says `the offset leaves out c5, a part too small for this
+      distance`.
+    - The record's `ends` is new and left out when empty: designs saved
+      before read and solve as before.
+    Tests: `core/model-tests/sketch/src/sketch_offset_open_parts_1246_tests.rs`.
+
+### Commands > Undo, revisions and the saved state
+
+- One user action is often several commands (a rectangle snapped to the
+  origin is `sketch.add_point`, `sketch.rectangle` and a `coincident`
+  constraint; a drag a `sketch.drag` per mouse move). The caller reads
+  `undo_depth` (`document` query) before the action, runs its commands
+  and merges them, or undoes back to that depth to take the action back.
+
+## Sketch commands
+
+The positions, curves and status come from the sketch's last evaluation
+while it succeeded and was made from the definition and the parameter
+values the document has now (mitcad#679: `Document::evaluated_solve`;
+the definition the result cache keeps with the evaluation, and the
+values it read). A sketch with projections, one that failed, is rolled
+back or suppressed, or whose definition or values changed since is
+solved by the query, with the same result. The document also keeps the
+last answers (`Document::known_sketch_answer`), each with the sketch's
+definition, its evaluation, warnings and the parameters it was made
+from: asked again while none of them changed, the query answers at
+once. A drag's edit stores the drag's own solve instead of solving its
+result again, so one `sketch.drag` solves twice: the drag and the
+recompute.
+
+### Sketch commands > Dragging a selection
+
+`sketch.drag` with `entities` (points and curves, mitcad#837) and `by`
+[dx, dy] drags them together, as sketch mode does when the press is on
+one of several selected curves or points:
+
+```json
+{"cmd": "sketch.drag", "sketch": "F1", "entities": ["c1", "c4", "p3"], "by": [5, 3]}
+```
+
+- Every point of the entities (a curve's ends, centre and control
+  points) is pulled by the offset from where it is now, as far as the
+  constraints allow; a point that several of them share, such as a
+  selected end of a selected curve, is pulled once. All of it is one
+  solve, as a single drag's, and one undo step `Drag in Sketch1`.
+
+- Constraints and dimensions hold: those among the entities keep the set
+  rigid, fixed geometry holds and geometry constrained to something
+  outside the set pulls back as the solver decides, and geometry outside
+  the set follows its constraints and shared points.
+
+- A derived offset's curve or point pulls its source chain, as in a
+  single drag.
+
+- `entities` takes `by` only, and not together with `entity`; an empty
+  list is refused.

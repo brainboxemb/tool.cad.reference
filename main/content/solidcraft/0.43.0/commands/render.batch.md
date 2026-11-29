@@ -1,0 +1,110 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "render",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "render.batch",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/render.batch.html"
+}
+
+Render All Shots
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/render.batch.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.batch.json)
+
+## Input JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` request ` | ` object \| null ` | No | Optional render.start request. Its setup is shared, with each saved shot's camera. Without a request, use the first saved shot's setup (name order). |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "request": {
+      "additionalProperties": true,
+      "description": "Optional render.start request. Its setup is shared, with each saved shot's camera.\nWithout a request, use the first saved shot's setup (name order).",
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "title": "BatchParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` queued ` | ` integer ` | Yes | Total accepted shots, including the first active job. At most 32.; minimum: ` 0 `; format: ` "uint32" ` |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "queued": {
+      "description": "Total accepted shots, including the first active job. At most 32.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "queued"
+  ],
+  "title": "BatchResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+request?: render.start parameters, shared across all saved shots except camera. Default: first saved setup in name order. Captures up to 32 shot cameras and queues sequentially through render.start; returns {queued:n}. Refuses active renders, no shots or stale geometry. render.status (also with {}) and the UI tick advance the queue; Cancel on the active job drops waiting shots. No design/history/revision change.
+```
+
+```json
+{
+  "disabled_reason": "no saved shots to render",
+  "enabled": false,
+  "icon": "render_image",
+  "id": "render.batch",
+  "label": "Render All Shots",
+  "panel": "BATCH",
+  "params": "request?: render.start parameters, shared across all saved shots except camera. Default: first saved setup in name order. Captures up to 32 shot cameras and queues sequentially through render.start; returns {queued:n}. Refuses active renders, no shots or stale geometry. render.status (also with {}) and the UI tick advance the queue; Cancel on the active job drops waiting shots. No design/history/revision change.",
+  "shortcut": null,
+  "tab": "RENDER"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/render.batch.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/render.batch.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/render.batch.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/render.batch.md) | unchanged | unchanged |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/render.batch.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

@@ -1,0 +1,264 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "inspect",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "inspect.zebra",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/inspect.zebra.html"
+}
+
+Zebra Analysis
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/inspect.zebra.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/inspect.zebra.json)
+
+## Input JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` clear ` | ` boolean \| null ` | No |  |
+| ` stripes ` | ` number \| null ` | No | Stripe frequency across the view, including fractional values. Default 12; 1…200.; format: ` "double" ` |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "clear": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "stripes": {
+      "description": "Stripe frequency across the view, including fractional values. Default 12; 1…200.",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "title": "ZebraParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` analysis ` | ` Analysis \| null ` | Yes |  |
+| ` param_warnings ` | ` array<string> ` | No |  |
+
+
+### Structure: ` analysis `
+
+- ` anyOf 1 ` — ` Analysis `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` Analysis `
+
+` object \| object \| object \| object \| object `
+
+
+
+- ` oneOf 1 ` — ` object `
+    - ` stripes ` — ` number ` (required in this object): format: ` "double" `
+    - ` type ` — ` "zebra" ` (required in this object)
+- ` oneOf 2 ` — ` object `
+    - ` angle ` — ` number ` (required in this object): format: ` "double" `
+    - ` pull ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` Array item ` — ` number `: format: ` "double" `
+    - ` type ` — ` "draft" ` (required in this object)
+- ` oneOf 3 ` — ` object `
+    - ` radius ` — ` number ` (required in this object): format: ` "double" `
+    - ` type ` — ` "curvature" ` (required in this object)
+- ` oneOf 4 ` — ` object `
+    - ` type ` — ` "environment" ` (required in this object)
+- ` oneOf 5 ` — ` object `
+    - ` dir ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` Array item ` — ` number `: format: ` "double" `
+    - ` type ` — ` "access" ` (required in this object)
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "Analysis": {
+      "oneOf": [
+        {
+          "properties": {
+            "stripes": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "const": "zebra",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "stripes"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "angle": {
+              "format": "double",
+              "type": "number"
+            },
+            "pull": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "type": {
+              "const": "draft",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "pull",
+            "angle"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "radius": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "const": "curvature",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "radius"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "environment",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "dir": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "type": {
+              "const": "access",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "dir"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "analysis": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Analysis"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "analysis"
+  ],
+  "title": "AnalysisResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+stripes?: number across the view (default 12); clear?: true turns the analysis off
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "zebra",
+  "id": "inspect.zebra",
+  "label": "Zebra Analysis",
+  "panel": "INSPECT",
+  "params": "stripes?: number across the view (default 12); clear?: true turns the analysis off",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/inspect.zebra.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/inspect.zebra.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/inspect.zebra.md) | unchanged | output: modified |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/inspect.zebra.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/inspect.zebra.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

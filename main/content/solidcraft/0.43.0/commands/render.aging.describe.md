@@ -1,0 +1,58 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "render",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "render.aging.describe",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/render.aging.describe.html"
+}
+
+Layered Surface Aging
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/render.aging.describe.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.aging.describe.json)
+
+## Input JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Output JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+Empty object. Read-only original Rust/patina/dust/grime/scratch/chip/fading presets and exact GPU aging contract. UI activation opens the shared Aging tab; edits remain a saved render draft, never engineering geometry or material-property mutation.
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "appearance",
+  "id": "render.aging.describe",
+  "label": "Layered Surface Aging",
+  "panel": "",
+  "params": "Empty object. Read-only original Rust/patina/dust/grime/scratch/chip/fading presets and exact GPU aging contract. UI activation opens the shared Aging tab; edits remain a saved render draft, never engineering geometry or material-property mutation.",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/render.aging.describe.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/render.aging.describe.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/render.aging.describe.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/render.aging.describe.md) | unchanged | input: introduced, output: introduced |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/render.aging.describe.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

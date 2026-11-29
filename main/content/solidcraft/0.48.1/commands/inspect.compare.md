@@ -1,0 +1,970 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "inspect",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "inspect.compare",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/inspect.compare.html"
+}
+
+Compare Bodies
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/inspect.compare.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/inspect.compare.json)
+
+## Input JSON Schema
+
+Compare two bodies laid over each other, in world placement: measure both, sample each surface's distance to the other, and find, measure and (with \`color\`) colour the places where only one of them has material. It works from the two surfaces, without a boolean of the bodies, so near-identical bodies compare too.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` a ` | ` string \| null ` | No | The first body, by name. Give both \`a\` and \`b\`, or neither: then the two selected bodies, or the design's only two.; default: ` null ` |
+| ` b ` | ` string \| null ` | No | The second body, by name.; default: ` null ` |
+| ` color ` | ` boolean \| object \| null ` | No |  |
+| ` max_points ` | ` number \| null ` | No | The most samples per body: 10 000 to 50 million (default 8 million).; default: ` null `; minimum: ` 10000.0 `; maximum: ` 50000000.0 ` |
+| ` max_regions ` | ` number \| null ` | No | The most regions measured: 1 to 1000 (default 50); more are counted in \`unlisted\_regions\`.; default: ` null `; minimum: ` 1.0 `; maximum: ` 1000.0 ` |
+| ` spacing ` | ` number \| null ` | No | The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5), coarser for a body that would need more than \`max\_points\` samples.; default: ` null `; minimum: ` 0.01 `; maximum: ` 1000.0 ` |
+| ` tolerance ` | ` number \| null ` | No | Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01).; default: ` null `; minimum: ` 0.001 `; maximum: ` 10.0 ` |
+
+
+### Structure: ` color `
+
+- ` anyOf 1 ` — ` boolean \| object `: Colour the faces that hold a region: true for red where only \`a\` has material and green where only \`b\` has, or \{only\_in\_a?, only\_in\_b?\} to choose either colour ("#rrggbb" or \[r, g, b\], 0 to 255). false colours nothing.
+    - ` anyOf 1 ` — ` boolean `
+    - ` anyOf 2 ` — ` object `
+        - ` only_in_a ` — ` string \| array<number> \| null `
+            - ` anyOf 1 ` — ` string `: "#rrggbb": six hex digits, the # optional.; pattern: ` "^\\s*#?[0-9a-fA-F]{6}\\s*$" `
+            - ` anyOf 2 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+                - Further nesting: see exact JSON Schema.
+            - ` anyOf 3 ` — ` null `
+        - ` only_in_b ` — ` string \| array<number> \| null `
+            - ` anyOf 1 ` — ` string `: "#rrggbb": six hex digits, the # optional.; pattern: ` "^\\s*#?[0-9a-fA-F]{6}\\s*$" `
+            - ` anyOf 2 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+                - Further nesting: see exact JSON Schema.
+            - ` anyOf 3 ` — ` null `
+- ` anyOf 2 ` — ` null `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Compare two bodies laid over each other, in world placement: measure both, sample each\nsurface's distance to the other, and find, measure and (with `color`) colour the places where\nonly one of them has material. It works from the two surfaces, without a boolean of the\nbodies, so near-identical bodies compare too.",
+  "properties": {
+    "a": {
+      "default": null,
+      "description": "The first body, by name. Give both `a` and `b`, or neither: then the two selected bodies,\nor the design's only two.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "b": {
+      "default": null,
+      "description": "The second body, by name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "color": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "only_in_a": {
+                  "anyOf": [
+                    {
+                      "description": "\"#rrggbb\": six hex digits, the # optional.",
+                      "pattern": "^\\s*#?[0-9a-fA-F]{6}\\s*$",
+                      "type": "string"
+                    },
+                    {
+                      "items": {
+                        "maximum": 255,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "only_in_b": {
+                  "anyOf": [
+                    {
+                      "description": "\"#rrggbb\": six hex digits, the # optional.",
+                      "pattern": "^\\s*#?[0-9a-fA-F]{6}\\s*$",
+                      "type": "string"
+                    },
+                    {
+                      "items": {
+                        "maximum": 255,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "type": "object"
+            }
+          ],
+          "description": "Colour the faces that hold a region: true for red where only `a` has material and green where only `b` has, or {only_in_a?, only_in_b?} to choose either colour (\"#rrggbb\" or [r, g, b], 0 to 255). false colours nothing."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "max_points": {
+      "default": null,
+      "description": "The most samples per body: 10 000 to 50 million (default 8 million).",
+      "maximum": 50000000.0,
+      "minimum": 10000.0,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "max_regions": {
+      "default": null,
+      "description": "The most regions measured: 1 to 1000 (default 50); more are counted in `unlisted_regions`.",
+      "maximum": 1000.0,
+      "minimum": 1.0,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "spacing": {
+      "default": null,
+      "description": "The largest piece of a face sampled as one point, in mm: 0.01 to 1000 (default 0.5),\ncoarser for a body that would need more than `max_points` samples.",
+      "maximum": 1000.0,
+      "minimum": 0.01,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "tolerance": {
+      "default": null,
+      "description": "Surfaces closer than this agree, in mm: 0.001 to 10 (default 0.01).",
+      "maximum": 10.0,
+      "minimum": 0.001,
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "title": "CompareParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`inspect.compare\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` a ` | ` object ` | Yes | \`a\`'s measures, as \`inspect.measure\` gives a body's. |
+| ` b ` | ` object ` | Yes | \`b\`'s measures, as \`inspect.measure\` gives a body's. |
+| ` deviation ` | ` Deviations ` | Yes | How far each surface is from the other. |
+| ` difference ` | ` Difference ` | Yes | \`b\` less \`a\`. |
+| ` identical ` | ` boolean ` | Yes | Whether no region differs by more than the tolerance. |
+| ` only_in_a ` | ` SideTotal ` | Yes | The regions with material only in \`a\`, and their volume together. |
+| ` only_in_b ` | ` SideTotal ` | Yes | The regions with material only in \`b\`, and their volume together. |
+| ` regions ` | ` array<Region> ` | Yes | The regions where only one body has material, largest first. |
+| ` sampling ` | ` Sampling ` | Yes | How the surfaces were sampled. |
+| ` tolerance_mm ` | ` number ` | Yes | The tolerance used (mm).; format: ` "double" ` |
+| ` unlisted_regions ` | ` integer ` | Yes | Regions beyond \`max\_regions\`, counted but not measured.; minimum: ` 0 `; format: ` "uint" ` |
+| ` verdict ` | ` string ` | Yes | The comparison in a sentence. |
+| ` warnings ` | ` array<string> ` | Yes | What makes the comparison less certain: a body whose surface doesn't enclose what it measures, a cut that couldn't be made, a body that encloses no volume. |
+| ` colored_faces ` | ` integer \| null ` | No | With \`color\`: how many faces were coloured.; minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` regions `
+
+- ` Array item ` — ` Region `
+
+### Structure: ` warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` Bounds `
+
+` object `
+
+A box, by its corners.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` max ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` CompareSide `
+
+` string `
+
+Which body alone has a region's material.; enum: ` ["only_in_a", "only_in_b"] `
+
+
+#### ` Deviation `
+
+` object `
+
+One surface's distance to the other, over its samples.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` area_beyond_mm2 ` | ` number ` | Yes | The area further than the tolerance (mm²).; format: ` "double" ` |
+| ` area_mm2 ` | ` number ` | Yes | The area sampled (mm²).; format: ` "double" ` |
+| ` at ` | ` array<number> ` | Yes | Where the largest is.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max_mm ` | ` number ` | Yes | format: ` "double" ` |
+| ` mean_mm ` | ` number ` | Yes | format: ` "double" ` |
+| ` points ` | ` integer ` | Yes | How many samples.; minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` Deviations `
+
+` object `
+
+How far each surface is from the other.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` a_to_b ` | ` Deviation ` | Yes | From \`a\`'s surface to \`b\`'s. |
+| ` b_to_a ` | ` Deviation ` | Yes | From \`b\`'s surface to \`a\`'s. |
+| ` max_mm ` | ` number ` | Yes | The larger of the two maxima (mm).; format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` Difference `
+
+` object `
+
+\`b\` less \`a\`; \`null\` where either has no such measure.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` area_mm2 ` | ` number \| null ` | Yes | format: ` "double" ` |
+| ` bbox_max ` | ` array \| null ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` bbox_min ` | ` array \| null ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center_of_mass ` | ` array \| null ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center_of_mass_distance_mm ` | ` number \| null ` | Yes | format: ` "double" ` |
+| ` volume_mm3 ` | ` number \| null ` | Yes | format: ` "double" ` |
+| ` volume_percent ` | ` number \| null ` | Yes | The volume difference as a share of \`a\`'s (%).; format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` MeasuredBy `
+
+` "boolean" \| "not measured" `
+
+How a region was measured.
+
+- ` oneOf 1 ` — ` "boolean" `: Exactly, on the pieces of the cut that lie there.
+- ` oneOf 2 ` — ` "not measured" `: Not at all: see \`not\_measured\`.
+
+#### ` Region `
+
+` object `
+
+A region where only one body has material.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` area_a_mm2 ` | ` number ` | Yes | format: ` "double" ` |
+| ` area_b_mm2 ` | ` number ` | Yes | format: ` "double" ` |
+| ` area_mm2 ` | ` number ` | Yes | Its surface on both bodies (mm²).; format: ` "double" ` |
+| ` at ` | ` array<number> ` | Yes | Where that is.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` bbox ` | ` Bounds ` | Yes | The measured pieces' box, or the box the region was found in when it isn't measured. |
+| ` center ` | ` array \| null ` | Yes | Its centre of volume, measured with the volume; \`null\` when it isn't measured.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` faces_a ` | ` array<integer> ` | Yes | The faces of \`a\` it lies on, by index, as \`model.faces\` lists them. |
+| ` faces_b ` | ` array<integer> ` | Yes | The faces of \`b\` it lies on. |
+| ` index ` | ` integer ` | Yes | Its number, from 1, largest first.; minimum: ` 0 `; format: ` "uint" ` |
+| ` material_of ` | ` string ` | Yes | The body that has the material. |
+| ` max_deviation_mm ` | ` number ` | Yes | How far the surfaces are apart there at most (mm).; format: ` "double" ` |
+| ` measured_by ` | ` MeasuredBy ` | Yes | \`boolean\` when the volume, centre and box were measured on the cut, else \`not measured\`. |
+| ` not_measured ` | ` string \| null ` | Yes | Why it isn't measured (the cut couldn't be made, a body encloses no volume, no piece fell here); \`null\` when it is. |
+| ` resolution ` | ` Resolution ` | Yes | The lines through it the surfaces were sampled along. |
+| ` side ` | ` CompareSide ` | Yes |  |
+| ` volume_mm3 ` | ` number \| null ` | Yes | Its volume (mm³), measured exactly on the pieces of the cut on its side (a − b or b − a) that lie there; \`null\` when it isn't measured, never an estimate.; format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` Resolution `
+
+` object `
+
+The lines through a region the surfaces were sampled along.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` along ` | ` string ` | Yes | The axis they run along: \`X\`, \`Y\` or \`Z\`. |
+| ` line_spacing_mm ` | ` array<number> ` | Yes | Their spacing across the other two axes (mm).; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` lines ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| ` skipped_lines ` | ` integer ` | Yes | Lines that crossed a gap in a surface and were left out.; minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` Sampling `
+
+` object `
+
+How the surfaces were sampled.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` chord_mm ` | ` number ` | Yes | How closely the meshes follow the surfaces (mm): a quarter of the tolerance.; format: ` "double" ` |
+| ` spacing_mm ` | ` number ` | Yes | The sample spacing used (mm).; format: ` "double" ` |
+| ` triangles_a ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| ` triangles_b ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` SideTotal `
+
+` object `
+
+The regions on one side, and their volume together.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` regions ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| ` volume_mm3 ` | ` number \| null ` | Yes | Their volume together (mm³); \`null\` when one of them isn't measured.; format: ` "double" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "Bounds": {
+      "description": "A box, by its corners.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "max": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "min": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "type": "object"
+    },
+    "CompareSide": {
+      "description": "Which body alone has a region's material.",
+      "enum": [
+        "only_in_a",
+        "only_in_b"
+      ],
+      "type": "string"
+    },
+    "Deviation": {
+      "description": "One surface's distance to the other, over its samples.",
+      "properties": {
+        "area_beyond_mm2": {
+          "description": "The area further than the tolerance (mm²).",
+          "format": "double",
+          "type": "number"
+        },
+        "area_mm2": {
+          "description": "The area sampled (mm²).",
+          "format": "double",
+          "type": "number"
+        },
+        "at": {
+          "description": "Where the largest is.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "max_mm": {
+          "format": "double",
+          "type": "number"
+        },
+        "mean_mm": {
+          "format": "double",
+          "type": "number"
+        },
+        "points": {
+          "description": "How many samples.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_mm",
+        "mean_mm",
+        "at",
+        "area_beyond_mm2",
+        "area_mm2",
+        "points"
+      ],
+      "type": "object"
+    },
+    "Deviations": {
+      "description": "How far each surface is from the other.",
+      "properties": {
+        "a_to_b": {
+          "$ref": "#/$defs/Deviation",
+          "description": "From `a`'s surface to `b`'s."
+        },
+        "b_to_a": {
+          "$ref": "#/$defs/Deviation",
+          "description": "From `b`'s surface to `a`'s."
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "max_mm": {
+          "description": "The larger of the two maxima (mm).",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "a_to_b",
+        "b_to_a",
+        "max_mm"
+      ],
+      "type": "object"
+    },
+    "Difference": {
+      "description": "`b` less `a`; `null` where either has no such measure.",
+      "properties": {
+        "area_mm2": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bbox_max": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "bbox_min": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "center_of_mass": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "center_of_mass_distance_mm": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "volume_mm3": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "volume_percent": {
+          "description": "The volume difference as a share of `a`'s (%).",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "volume_mm3",
+        "volume_percent",
+        "area_mm2",
+        "center_of_mass",
+        "center_of_mass_distance_mm",
+        "bbox_min",
+        "bbox_max"
+      ],
+      "type": "object"
+    },
+    "MeasuredBy": {
+      "description": "How a region was measured.",
+      "oneOf": [
+        {
+          "const": "boolean",
+          "description": "Exactly, on the pieces of the cut that lie there.",
+          "type": "string"
+        },
+        {
+          "const": "not measured",
+          "description": "Not at all: see `not_measured`.",
+          "type": "string"
+        }
+      ]
+    },
+    "Region": {
+      "description": "A region where only one body has material.",
+      "properties": {
+        "area_a_mm2": {
+          "format": "double",
+          "type": "number"
+        },
+        "area_b_mm2": {
+          "format": "double",
+          "type": "number"
+        },
+        "area_mm2": {
+          "description": "Its surface on both bodies (mm²).",
+          "format": "double",
+          "type": "number"
+        },
+        "at": {
+          "description": "Where that is.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "bbox": {
+          "$ref": "#/$defs/Bounds",
+          "description": "The measured pieces' box, or the box the region was found in when it isn't measured."
+        },
+        "center": {
+          "description": "Its centre of volume, measured with the volume; `null` when it isn't measured.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "faces_a": {
+          "description": "The faces of `a` it lies on, by index, as `model.faces` lists them.",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "faces_b": {
+          "description": "The faces of `b` it lies on.",
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "index": {
+          "description": "Its number, from 1, largest first.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "material_of": {
+          "description": "The body that has the material.",
+          "type": "string"
+        },
+        "max_deviation_mm": {
+          "description": "How far the surfaces are apart there at most (mm).",
+          "format": "double",
+          "type": "number"
+        },
+        "measured_by": {
+          "$ref": "#/$defs/MeasuredBy",
+          "description": "`boolean` when the volume, centre and box were measured on the cut, else `not measured`."
+        },
+        "not_measured": {
+          "description": "Why it isn't measured (the cut couldn't be made, a body encloses no volume, no piece fell\nhere); `null` when it is.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resolution": {
+          "$ref": "#/$defs/Resolution",
+          "description": "The lines through it the surfaces were sampled along."
+        },
+        "side": {
+          "$ref": "#/$defs/CompareSide"
+        },
+        "volume_mm3": {
+          "description": "Its volume (mm³), measured exactly on the pieces of the cut on its side (a − b or b − a)\nthat lie there; `null` when it isn't measured, never an estimate.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "index",
+        "side",
+        "material_of",
+        "volume_mm3",
+        "measured_by",
+        "not_measured",
+        "area_mm2",
+        "area_a_mm2",
+        "area_b_mm2",
+        "max_deviation_mm",
+        "at",
+        "center",
+        "bbox",
+        "faces_a",
+        "faces_b",
+        "resolution"
+      ],
+      "type": "object"
+    },
+    "Resolution": {
+      "description": "The lines through a region the surfaces were sampled along.",
+      "properties": {
+        "along": {
+          "description": "The axis they run along: `X`, `Y` or `Z`.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "line_spacing_mm": {
+          "description": "Their spacing across the other two axes (mm).",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "lines": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "skipped_lines": {
+          "description": "Lines that crossed a gap in a surface and were left out.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "along",
+        "line_spacing_mm",
+        "lines",
+        "skipped_lines"
+      ],
+      "type": "object"
+    },
+    "Sampling": {
+      "description": "How the surfaces were sampled.",
+      "properties": {
+        "chord_mm": {
+          "description": "How closely the meshes follow the surfaces (mm): a quarter of the tolerance.",
+          "format": "double",
+          "type": "number"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "spacing_mm": {
+          "description": "The sample spacing used (mm).",
+          "format": "double",
+          "type": "number"
+        },
+        "triangles_a": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "triangles_b": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "spacing_mm",
+        "chord_mm",
+        "triangles_a",
+        "triangles_b"
+      ],
+      "type": "object"
+    },
+    "SideTotal": {
+      "description": "The regions on one side, and their volume together.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "regions": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "volume_mm3": {
+          "description": "Their volume together (mm³); `null` when one of them isn't measured.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "regions",
+        "volume_mm3"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `inspect.compare` returns.",
+  "properties": {
+    "a": {
+      "additionalProperties": true,
+      "description": "`a`'s measures, as `inspect.measure` gives a body's.",
+      "type": "object"
+    },
+    "b": {
+      "additionalProperties": true,
+      "description": "`b`'s measures, as `inspect.measure` gives a body's.",
+      "type": "object"
+    },
+    "colored_faces": {
+      "description": "With `color`: how many faces were coloured.",
+      "format": "uint",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "deviation": {
+      "$ref": "#/$defs/Deviations",
+      "description": "How far each surface is from the other."
+    },
+    "difference": {
+      "$ref": "#/$defs/Difference",
+      "description": "`b` less `a`."
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "identical": {
+      "description": "Whether no region differs by more than the tolerance.",
+      "type": "boolean"
+    },
+    "only_in_a": {
+      "$ref": "#/$defs/SideTotal",
+      "description": "The regions with material only in `a`, and their volume together."
+    },
+    "only_in_b": {
+      "$ref": "#/$defs/SideTotal",
+      "description": "The regions with material only in `b`, and their volume together."
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "regions": {
+      "description": "The regions where only one body has material, largest first.",
+      "items": {
+        "$ref": "#/$defs/Region"
+      },
+      "type": "array"
+    },
+    "sampling": {
+      "$ref": "#/$defs/Sampling",
+      "description": "How the surfaces were sampled."
+    },
+    "tolerance_mm": {
+      "description": "The tolerance used (mm).",
+      "format": "double",
+      "type": "number"
+    },
+    "unlisted_regions": {
+      "description": "Regions beyond `max_regions`, counted but not measured.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "verdict": {
+      "description": "The comparison in a sentence.",
+      "type": "string"
+    },
+    "warnings": {
+      "description": "What makes the comparison less certain: a body whose surface doesn't enclose what it\nmeasures, a cut that couldn't be made, a body that encloses no volume.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "a",
+    "b",
+    "difference",
+    "tolerance_mm",
+    "deviation",
+    "identical",
+    "verdict",
+    "regions",
+    "only_in_a",
+    "only_in_b",
+    "unlisted_regions",
+    "warnings",
+    "sampling"
+  ],
+  "title": "Comparison",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+a, b: body names (default: the two selected bodies, or the design's only two), in world placement; tolerance?: mm (0.001 to 10, default 0.01): surfaces closer than this agree; spacing?: mm (default 0.5): the largest piece of a face sampled as one point, coarser for a body that would need more than max_points? (default 8 million, up to 50 million) samples; max_regions? (default 50); color?: true | {only_in_a?, only_in_b?: "#rrggbb"} (colours the faces that hold a region, red where only a has material and green where only b has: the faces mostly beyond the tolerance, else the one with the largest share; an undo step) → a, b: volume_mm3, area_mm2, center_of_mass, bbox; difference: b − a; deviation: a_to_b, b_to_a (max_mm, mean_mm, at, area_beyond_mm2); regions, largest first: side (only_in_a | only_in_b), volume_mm3, center and bbox (measured_by: "boolean": exact, the pieces of a − b or b − a there, measured as inspect.measure does; "not measured": the cut could not be made, so volume_mm3 and center are null and not_measured says why, never an estimate), area_mm2, max_deviation_mm, at, faces_a, faces_b (face indices, as model.faces lists them); identical; verdict; warnings (a body whose surface does not enclose what it measures, lines left out, a cut that could not be made). The regions are found from the two surfaces, so near-identical bodies compare too
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "compare",
+  "id": "inspect.compare",
+  "label": "Compare Bodies",
+  "panel": "",
+  "params": "a, b: body names (default: the two selected bodies, or the design's only two), in world placement; tolerance?: mm (0.001 to 10, default 0.01): surfaces closer than this agree; spacing?: mm (default 0.5): the largest piece of a face sampled as one point, coarser for a body that would need more than max_points? (default 8 million, up to 50 million) samples; max_regions? (default 50); color?: true | {only_in_a?, only_in_b?: \"#rrggbb\"} (colours the faces that hold a region, red where only a has material and green where only b has: the faces mostly beyond the tolerance, else the one with the largest share; an undo step) → a, b: volume_mm3, area_mm2, center_of_mass, bbox; difference: b − a; deviation: a_to_b, b_to_a (max_mm, mean_mm, at, area_beyond_mm2); regions, largest first: side (only_in_a | only_in_b), volume_mm3, center and bbox (measured_by: \"boolean\": exact, the pieces of a − b or b − a there, measured as inspect.measure does; \"not measured\": the cut could not be made, so volume_mm3 and center are null and not_measured says why, never an estimate), area_mm2, max_deviation_mm, at, faces_a, faces_b (face indices, as model.faces lists them); identical; verdict; warnings (a body whose surface does not enclose what it measures, lines left out, a cut that could not be made). The regions are found from the two surfaces, so near-identical bodies compare too",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/inspect.compare.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/inspect.compare.md) | unchanged | unchanged |
+| 0.48.1 (current) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/inspect.compare.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/inspect.compare.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/inspect.compare.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

@@ -1,0 +1,87 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "ui",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "ui.assistant",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/ui.assistant.html"
+}
+
+Toggle Assistant
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/ui.assistant.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/ui.assistant.json)
+
+## Input JSON Schema
+
+Assistant visibility is UI-owned and takes no parameters.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Assistant visibility is UI-owned and takes no parameters.",
+  "title": "AssistantParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+Headless sessions refuse Assistant display requests and produce no result.
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Headless sessions refuse Assistant display requests and produce no result.",
+  "title": "AssistantResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+Show or hide Assistant in the app. Headless calls are refused without changing the design
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "assistant",
+  "id": "ui.assistant",
+  "label": "Toggle Assistant",
+  "panel": "",
+  "params": "Show or hide Assistant in the app. Headless calls are refused without changing the design",
+  "shortcut": "Ctrl+Shift+A",
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/ui.assistant.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/ui.assistant.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/ui.assistant.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/ui.assistant.md) | unchanged | unchanged |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/ui.assistant.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

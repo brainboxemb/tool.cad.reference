@@ -1,0 +1,57 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "drawing",
+  "referenceKind": "command",
+  "referenceVersion": "0.49.0",
+  "title": "drawing.view.projected.planned",
+  "type": "reference",
+  "url": "/solidcraft/0.49.0/commands/drawing.view.projected.planned.html"
+}
+
+Projected View
+
+[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.view.projected.planned.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.view.projected.planned.json)
+
+## Input JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Output JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+
+```
+
+```json
+{
+  "disabled_reason": "not supported yet (issue #4816)",
+  "enabled": false,
+  "icon": "drawing_projected_view",
+  "id": "drawing.view.projected.planned",
+  "label": "Projected View",
+  "panel": "",
+  "params": "",
+  "planned": "4816",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/drawing.view.projected.planned.md) | unchanged | unchanged |
+| 0.49.0 (current) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/drawing.view.projected.planned.md) | unchanged | unchanged |
+| [0.45.0](../../0.45.0/commands/drawing.view.projected.planned.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

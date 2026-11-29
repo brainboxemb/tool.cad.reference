@@ -1,0 +1,58 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "surface",
+  "referenceKind": "command",
+  "referenceVersion": "0.42.0",
+  "title": "surface.extrude",
+  "type": "reference",
+  "url": "/solidcraft/0.42.0/commands/surface.extrude.html"
+}
+
+Surface Extrude
+
+[Registry JSON](../../../../solidcraft/0.42.0/commands/surface.extrude.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/surface.extrude.json)
+
+## Input JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Output JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+sketch?: id|name; curves?: [curve ids] (open or closed chains of curves meeting end to end) and/or profiles? (their boundaries; the default when no curves are given); distance: expr; direction?: positive|negative|symmetric (symmetric: distance is the total, split evenly around the start plane, as solid.extrude); convention?: total_distance|legacy_per_side (as solid.extrude; default total_distance; legacy_per_side: the distance on each side, as older symmetric surface extrudes keep); distance2?: expr; start_offset?: expr; name?, body_name? (a surface body: walls only, no caps)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "surface_extrude",
+  "id": "surface.extrude",
+  "label": "Surface Extrude",
+  "panel": "CREATE",
+  "params": "sketch?: id|name; curves?: [curve ids] (open or closed chains of curves meeting end to end) and/or profiles? (their boundaries; the default when no curves are given); distance: expr; direction?: positive|negative|symmetric (symmetric: distance is the total, split evenly around the start plane, as solid.extrude); convention?: total_distance|legacy_per_side (as solid.extrude; default total_distance; legacy_per_side: the distance on each side, as older symmetric surface extrudes keep); distance2?: expr; start_offset?: expr; name?, body_name? (a surface body: walls only, no caps)",
+  "shortcut": null,
+  "tab": "SURFACE"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/surface.extrude.md) | metadata changed | input: modified |
+| [0.49.0](../../0.49.0/commands/surface.extrude.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/surface.extrude.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/surface.extrude.md) | unchanged | input: introduced, output: introduced |
+| [0.43.0](../../0.43.0/commands/surface.extrude.md) | unchanged | unchanged |
+| 0.42.0 (current) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

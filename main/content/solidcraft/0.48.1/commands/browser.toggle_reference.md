@@ -1,0 +1,332 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "browser",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "browser.toggle_reference",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/browser.toggle_reference.html"
+}
+
+Show/Hide Reference Geometry
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/browser.toggle_reference.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/browser.toggle_reference.json)
+
+## Input JSON Schema
+
+\`browser.toggle\_planes\` and \`browser.toggle\_reference\` take no parameters: an empty object.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`browser.toggle_planes` and `browser.toggle_reference` take no parameters: an empty object.",
+  "title": "BrowserToggleParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`browser.visibility\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` visibility ` | ` VisibilityState ` | Yes | What is hidden and shown now. |
+| ` visible ` | ` boolean ` | Yes | What was asked for. |
+| ` changed ` | ` integer \| null ` | No | How many targets were changed. Not given by an isolate.; minimum: ` 0 `; format: ` "uint" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` isolated ` | ` Isolated \| null ` | No | What an isolate kept. Only given by an isolate. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` isolated `
+
+- ` anyOf 1 ` — ` Isolated `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` Isolated `
+
+` array<string> \| array<array<integer>> `
+
+What an isolate kept.
+
+- ` anyOf 1 ` — ` array<string> `: The bodies kept, by name (\`items\`).
+    - ` Array item ` — ` string `
+- ` anyOf 2 ` — ` array<array<integer>> `: The placements kept, by occurrence path (\`paths\`).
+    - ` Array item ` — ` array<integer> `
+        - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
+
+#### ` VisibilityState `
+
+` object `
+
+What the browser hides and shows, as the design saves it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` hidden_bodies ` | ` array<string> ` | Yes | Bodies hidden, by name. |
+| ` hidden_occurrences ` | ` array<array<integer>> ` | Yes | Placements hidden with all their descendants, by occurrence path. |
+| ` hidden_origin ` | ` array<string> ` | Yes | Origin items and construction geometry hidden, by name. |
+| ` hidden_sketches ` | ` array<integer> ` | Yes | Sketches hidden, by feature id. |
+| ` shown_sketches ` | ` array<integer> ` | Yes | Finished sketches shown although a feature uses them, by feature id. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` hidden_folders ` | ` array<string> ` | No | Browser folders and groups hidden themselves, by tree key. Present when there are any. |
+| ` hidden_joints ` | ` array<integer> ` | No | Joints whose glyphs are hidden, by id. Present when there are any. |
+| ` hidden_profiles ` | ` array<integer> ` | No | Sketches whose closed profiles are not shaded, by feature id. Present when there are any. |
+| ` locked_bodies ` | ` array<string> ` | No | Bodies locked in the browser, by name. Present when there are any. |
+| ` origin_hidden ` | ` boolean \| null ` | No | Whether the Origin folder is hidden. Present when set. |
+| ` shown_component_origins ` | ` array<array<integer>> ` | No | Component Origin folders explicitly shown, by occurrence path. Present when there are any. |
+| ` shown_dimensions ` | ` array<integer> ` | No | Sketches whose dimensions are shown, by feature id. Present when there are any. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "Isolated": {
+      "anyOf": [
+        {
+          "description": "The bodies kept, by name (`items`).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "description": "The placements kept, by occurrence path (`paths`).",
+          "items": {
+            "items": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        }
+      ],
+      "description": "What an isolate kept."
+    },
+    "VisibilityState": {
+      "description": "What the browser hides and shows, as the design saves it.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "hidden_bodies": {
+          "description": "Bodies hidden, by name.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "hidden_folders": {
+          "description": "Browser folders and groups hidden themselves, by tree key. Present when there are any.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "hidden_joints": {
+          "description": "Joints whose glyphs are hidden, by id. Present when there are any.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "hidden_occurrences": {
+          "description": "Placements hidden with all their descendants, by occurrence path.",
+          "items": {
+            "items": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "hidden_origin": {
+          "description": "Origin items and construction geometry hidden, by name.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "hidden_profiles": {
+          "description": "Sketches whose closed profiles are not shaded, by feature id. Present when there are any.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "hidden_sketches": {
+          "description": "Sketches hidden, by feature id.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "locked_bodies": {
+          "description": "Bodies locked in the browser, by name. Present when there are any.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "origin_hidden": {
+          "description": "Whether the Origin folder is hidden. Present when set.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "shown_component_origins": {
+          "description": "Component Origin folders explicitly shown, by occurrence path. Present when there are any.",
+          "items": {
+            "items": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "shown_dimensions": {
+          "description": "Sketches whose dimensions are shown, by feature id. Present when there are any.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "shown_sketches": {
+          "description": "Finished sketches shown although a feature uses them, by feature id.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "hidden_bodies",
+        "hidden_occurrences",
+        "hidden_origin",
+        "hidden_sketches",
+        "shown_sketches"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `browser.visibility` returns.",
+  "properties": {
+    "changed": {
+      "description": "How many targets were changed. Not given by an isolate.",
+      "format": "uint",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "isolated": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Isolated"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What an isolate kept. Only given by an isolate."
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "visibility": {
+      "$ref": "#/$defs/VisibilityState",
+      "description": "What is hidden and shown now."
+    },
+    "visible": {
+      "description": "What was asked for.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "visible",
+    "visibility"
+  ],
+  "title": "BrowserVisibilityResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+(no parameters) all reference geometry: the origin (point, axes, planes), every construction plane, axis and point, and every sketch;          hidden when any of it shows, shown otherwise (showing does not show a sketch a feature uses unless it was shown on its own).          Bodies and joints keep their state. Saved with the design and undone like browser.visibility
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "eye",
+  "id": "browser.toggle_reference",
+  "label": "Show/Hide Reference Geometry",
+  "panel": "",
+  "params": "(no parameters) all reference geometry: the origin (point, axes, planes), every construction plane, axis and point, and every sketch;          hidden when any of it shows, shown otherwise (showing does not show a sketch a feature uses unless it was shown on its own).          Bodies and joints keep their state. Saved with the design and undone like browser.visibility",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/browser.toggle_reference.md) | unchanged | input: modified |
+| [0.49.0](../../0.49.0/commands/browser.toggle_reference.md) | unchanged | unchanged |
+| 0.48.1 (current) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/browser.toggle_reference.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

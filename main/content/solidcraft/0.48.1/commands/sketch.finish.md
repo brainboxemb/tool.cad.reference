@@ -1,0 +1,297 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.48.1",
+  "title": "sketch.finish",
+  "type": "reference",
+  "url": "/solidcraft/0.48.1/commands/sketch.finish.html"
+}
+
+Finish Sketch
+
+[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.finish.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.finish.json)
+
+## Input JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` restore_marker ` | ` boolean ` | No | Restore the temporary editor marker (default true). False transfers it directly to another editor without rebuilding the intermediate timeline. |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "restore_marker": {
+      "description": "Restore the temporary editor marker (default true). False transfers it directly to\nanother editor without rebuilding the intermediate timeline.",
+      "type": "boolean"
+    }
+  },
+  "title": "ExitParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+Finish keeps the model reply and reports the drawing-owned receiver as a sheet reading.
+
+- ` anyOf 1 ` — ` FinishResult `
+- ` anyOf 2 ` — ` Reading `
+
+### Referenced types
+
+#### ` FinishResult `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` profiles ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | ` integer \| null ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No |  |
+
+
+#### ` Point `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` at ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` fixed ` | ` boolean ` | Yes |  |
+| ` id ` | ` string ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` Reading `
+
+` object `
+
+
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` constraints ` | ` array<string> ` | Yes |  |
+| ` curves ` | ` array<string> ` | Yes |  |
+| ` dof ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
+| ` drawing ` | ` string ` | Yes |  |
+| ` editing ` | ` boolean ` | Yes |  |
+| ` name ` | ` string ` | Yes |  |
+| ` points ` | ` array<Point> ` | Yes |  |
+| ` sheet ` | ` string ` | Yes |  |
+| ` sketch ` | ` string ` | Yes |  |
+| ` solved ` | ` boolean ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` sketching_view ` | ` integer \| null ` | No | Stable host Sheet tile; distinct from the drawing view owning the geometry.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` view ` | ` string \| null ` | No | The view it belongs to; left out for a sheet's own sketch. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "FinishResult": {
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "profiles": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sketch": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "sketch",
+        "profiles"
+      ],
+      "type": "object"
+    },
+    "Point": {
+      "properties": {
+        "at": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "fixed": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "at",
+        "fixed"
+      ],
+      "type": "object"
+    },
+    "Reading": {
+      "properties": {
+        "constraints": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "curves": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dof": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "drawing": {
+          "type": "string"
+        },
+        "editing": {
+          "type": "boolean"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/Point"
+          },
+          "type": "array"
+        },
+        "sheet": {
+          "type": "string"
+        },
+        "sketch": {
+          "type": "string"
+        },
+        "sketching_view": {
+          "description": "Stable host Sheet tile; distinct from the drawing view owning the geometry.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "solved": {
+          "type": "boolean"
+        },
+        "view": {
+          "description": "The view it belongs to; left out for a sheet's own sketch.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "drawing",
+        "sheet",
+        "sketch",
+        "name",
+        "editing",
+        "solved",
+        "dof",
+        "points",
+        "curves",
+        "constraints"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/FinishResult"
+    },
+    {
+      "$ref": "#/$defs/Reading"
+    }
+  ],
+  "description": "Finish keeps the model reply and reports the drawing-owned receiver as a sheet reading.",
+  "title": "FinishResult"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+restore_marker?: bool (default true); false transfers the temporary marker directly to another editor without rebuilding the intervening timeline
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "finish",
+  "id": "sketch.finish",
+  "label": "Finish Sketch",
+  "panel": "FINISH SKETCH",
+  "params": "restore_marker?: bool (default true); false transfers the temporary marker directly to another editor without rebuilding the intervening timeline",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.finish.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.finish.md) | unchanged | unchanged |
+| 0.48.1 (current) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.finish.md) | unchanged | output: modified |
+| [0.43.0](../../0.43.0/commands/sketch.finish.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.finish.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

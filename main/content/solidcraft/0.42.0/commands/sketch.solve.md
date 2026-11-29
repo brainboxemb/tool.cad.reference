@@ -1,0 +1,207 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.42.0",
+  "title": "sketch.solve",
+  "type": "reference",
+  "url": "/solidcraft/0.42.0/commands/sketch.solve.html"
+}
+
+Solve Sketch
+
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.solve.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.solve.json)
+
+## Input JSON Schema
+
+Report a sketch's solver status and degrees of freedom, as last evaluated. The design is not changed.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` sketch ` | ` SketchTarget \| null ` | No | The sketch. Default: the one being edited. |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Report a sketch's solver status and degrees of freedom, as last evaluated. The design is not\nchanged.",
+  "properties": {
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch. Default: the one being edited."
+    }
+  },
+  "title": "SolveParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.solve\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left (0: fully constrained).; minimum: ` 0 `; format: ` "uint" ` |
+| ` failing ` | ` array<string> ` | Yes | The constraints still violated after a failed solve, by id. |
+| ` profiles ` | ` integer ` | Yes | How many profiles the sketch has.; minimum: ` 0 `; format: ` "uint" ` |
+| ` status ` | ` SolveOutcome ` | Yes | The solver's status. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` failing `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` SolveOutcome `
+
+` string `
+
+Whether the solver satisfied the constraints: \`solved\` or \`failed\`.; enum: ` ["solved", "failed"] `
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "SolveOutcome": {
+      "description": "Whether the solver satisfied the constraints: `solved` or `failed`.",
+      "enum": [
+        "solved",
+        "failed"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.solve` returns.",
+  "properties": {
+    "dof": {
+      "description": "The degrees of freedom left (0: fully constrained).",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "failing": {
+      "description": "The constraints still violated after a failed solve, by id.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "profiles": {
+      "description": "How many profiles the sketch has.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "status": {
+      "$ref": "#/$defs/SolveOutcome",
+      "description": "The solver's status."
+    }
+  },
+  "required": [
+    "status",
+    "dof",
+    "failing",
+    "profiles"
+  ],
+  "title": "SolveResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+reports the solver status and degrees of freedom
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "compute",
+  "id": "sketch.solve",
+  "label": "Solve Sketch",
+  "panel": "",
+  "params": "reports the solver status and degrees of freedom",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.solve.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.solve.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.solve.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.solve.md) | unchanged | output: modified |
+| [0.43.0](../../0.43.0/commands/sketch.solve.md) | unchanged | unchanged |
+| 0.42.0 (current) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

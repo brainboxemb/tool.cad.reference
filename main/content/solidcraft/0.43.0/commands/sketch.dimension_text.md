@@ -1,0 +1,299 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "sketch.dimension_text",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/sketch.dimension_text.html"
+}
+
+Move Dimension Text
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.dimension_text.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.dimension_text.json)
+
+## Input JSON Schema
+
+Move the text of a dimension to a position in the sketch, or back to its default place. The text is kept relative to the dimension, so it follows the dimension when the sketch changes. One undo step.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dimension ` | ` string ` | Yes | The dimension: a constraint id, or the name of the parameter it drives. |
+| ` at ` | ` Point2 ` | No | Where the text's centre goes, in sketch coordinates (mm). Not read with \`reset: true\`. |
+| ` reset ` | ` boolean \| null ` | No | True puts the text back in its default place; \`at\` is then not read. Default: false. |
+| ` sketch ` | ` SketchTarget \| null ` | No | The sketch. Default: the one being edited. |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` Point2 `
+
+` array<number> \| object `
+
+A sketch point in mm: \[x, y\] or \{"x", "y"\}.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` object `
+    - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+    - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "Point2": {
+      "anyOf": [
+        {
+          "items": {
+            "exclusiveMaximum": 1000000000.0,
+            "exclusiveMinimum": -1000000000.0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            "y": {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+    },
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "at"
+      ]
+    },
+    {
+      "properties": {
+        "reset": {
+          "enum": [
+            true
+          ]
+        }
+      },
+      "required": [
+        "reset"
+      ]
+    }
+  ],
+  "description": "Move the text of a dimension to a position in the sketch, or back to its default place. The text is kept relative to the dimension, so it follows the dimension when the sketch changes. One undo step.",
+  "properties": {
+    "at": {
+      "$ref": "#/$defs/Point2",
+      "description": "Where the text's centre goes, in sketch coordinates (mm). Not read with `reset: true`."
+    },
+    "dimension": {
+      "description": "The dimension: a constraint id, or the name of the parameter it drives.",
+      "type": "string"
+    },
+    "reset": {
+      "description": "True puts the text back in its default place; `at` is then not read. Default: false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch. Default: the one being edited."
+    }
+  },
+  "required": [
+    "dimension"
+  ],
+  "title": "DimensionTextParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.dimension\_text\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dimension ` | ` string ` | Yes | The dimension's constraint id. |
+| ` sketch ` | ` SketchSolve \| null ` | Yes | The sketch's solve; null when it was not solved again. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchSolve `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` SketchSolve `
+
+` object `
+
+The sketch's solve after an edit.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left.; minimum: ` 0 `; format: ` "uint" ` |
+| ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "SketchSolve": {
+      "description": "The sketch's solve after an edit.",
+      "properties": {
+        "dof": {
+          "description": "The degrees of freedom left.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "solved": {
+          "description": "Whether the constraints solved, keeping the sketch's orientation.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "solved",
+        "dof"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.dimension_text` returns.",
+  "properties": {
+    "dimension": {
+      "description": "The dimension's constraint id.",
+      "type": "string"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchSolve"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The sketch's solve; null when it was not solved again."
+    }
+  },
+  "required": [
+    "dimension",
+    "sketch"
+  ],
+  "title": "DimensionTextResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+dimension: constraint id or parameter name; at: [x,y] text centre (sketch coordinates) | reset: true (default place)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "edit",
+  "id": "sketch.dimension_text",
+  "label": "Move Dimension Text",
+  "panel": "",
+  "params": "dimension: constraint id or parameter name; at: [x,y] text centre (sketch coordinates) | reset: true (default place)",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.dimension_text.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/sketch.dimension_text.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.dimension_text.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.dimension_text.md) | unchanged | output: modified |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.dimension_text.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

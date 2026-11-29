@@ -1,0 +1,120 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "plugin",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "plugin.revoke",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/plugin.revoke.html"
+}
+
+Revoke Plugin Approvals
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/plugin.revoke.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/plugin.revoke.json)
+
+## Input JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes |  |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "RevokeParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes |  |
+| ` revoked ` | ` boolean ` | Yes | Whether anything was approved for it. |
+| ` param_warnings ` | ` array<string> ` | No |  |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "revoked": {
+      "description": "Whether anything was approved for it.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "revoked"
+  ],
+  "title": "RevokeResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+id: plugin id; takes back everything approved for it and keeps it installed: it runs with nothing granted until it is installed again with approvals
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "delete",
+  "id": "plugin.revoke",
+  "label": "Revoke Plugin Approvals",
+  "panel": "",
+  "params": "id: plugin id; takes back everything approved for it and keeps it installed: it runs with nothing granted until it is installed again with approvals",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/plugin.revoke.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/plugin.revoke.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/plugin.revoke.md) | unchanged | output: modified |
+| 0.45.0 (current) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

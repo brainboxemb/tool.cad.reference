@@ -1,0 +1,156 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "document",
+  "referenceKind": "command",
+  "referenceVersion": "0.42.0",
+  "title": "document.metadata.remove",
+  "type": "reference",
+  "url": "/solidcraft/0.42.0/commands/document.metadata.remove.html"
+}
+
+Remove Design Property
+
+[Registry JSON](../../../../solidcraft/0.42.0/commands/document.metadata.remove.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/document.metadata.remove.json)
+
+## Input JSON Schema
+
+Remove design properties in one undo step: \`key\`, or \`keys\` for several. Any key can go, also one another tool wrote; a key that isn't there is left out of \`removed\`.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` key ` | ` string \| null ` | No | The property to remove. Not with \`keys\`.; default: ` null ` |
+| ` keys ` | ` array \| null ` | No | The properties to remove, at most 256. Not with \`key\`.; default: ` null ` |
+
+
+### Structure: ` keys `
+
+- ` Array item ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Remove design properties in one undo step: `key`, or `keys` for several. Any key can go,\nalso one another tool wrote; a key that isn't there is left out of `removed`.",
+  "properties": {
+    "key": {
+      "default": null,
+      "description": "The property to remove. Not with `keys`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "keys": {
+      "default": null,
+      "description": "The properties to remove, at most 256. Not with `key`.",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    }
+  },
+  "title": "MetadataRemoveParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`document.metadata.remove\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` metadata ` | ` object ` | Yes | The design's metadata object after the change. |
+| ` removed ` | ` array<string> ` | Yes | The keys that were there and are removed, each once, in the order asked. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` removed `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `document.metadata.remove` returns.",
+  "properties": {
+    "metadata": {
+      "additionalProperties": true,
+      "description": "The design's metadata object after the change.",
+      "type": "object"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "removed": {
+      "description": "The keys that were there and are removed, each once, in the order asked.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "metadata",
+    "removed"
+  ],
+  "title": "MetadataRemoveResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+key, or keys: [keys] (any key, also one another tool wrote) → metadata, removed: [keys that were there]
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "delete",
+  "id": "document.metadata.remove",
+  "label": "Remove Design Property",
+  "panel": "",
+  "params": "key, or keys: [keys] (any key, also one another tool wrote) → metadata, removed: [keys that were there]",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/document.metadata.remove.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/document.metadata.remove.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/document.metadata.remove.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/document.metadata.remove.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/document.metadata.remove.md) | unchanged | unchanged |
+| 0.42.0 (current) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

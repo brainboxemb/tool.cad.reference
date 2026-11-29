@@ -1,0 +1,732 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceKind": "changes",
+  "referenceVersion": "0.45.0",
+  "title": "SolidCraft 0.45.0 changes",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/changes.html"
+}
+
+Registry and typed metadata changes are not a compatibility classification.
+
+## Registry changes from 0.43.0
+
+[Exact JSON diff](../../../solidcraft/0.45.0/changes-from-0.43.0.json)
+
+# 0.43.0 → 0.45.0
+
+Registry comparison; not a runtime compatibility guarantee.
+
+## Added (161)
+
+- `assembly.bom.item.set`
+- `assembly.bom.renumber`
+- `browser.find`
+- `browser.toggle_planes`
+- `browser.toggle_reference`
+- `canvas.frame_sketch`
+- `drawing.annotations.align`
+- `drawing.annotations.space`
+- `drawing.balloon`
+- `drawing.balloon.add`
+- `drawing.balloon.auto`
+- `drawing.balloon.edit`
+- `drawing.balloon.inspect`
+- `drawing.balloon.repair`
+- `drawing.break.preview`
+- `drawing.centre_mark`
+- `drawing.check`
+- `drawing.check.planned`
+- `drawing.close`
+- `drawing.create`
+- `drawing.datum`
+- `drawing.delete`
+- `drawing.dimension`
+- `drawing.dimension.add`
+- `drawing.dimension.chain`
+- `drawing.dimension.edit`
+- `drawing.dimension.from_model`
+- `drawing.dimension.from_model.planned`
+- `drawing.dimension.inspect`
+- `drawing.dimension.repair`
+- `drawing.dimension.suggest`
+- `drawing.dimension.tidy`
+- `drawing.export`
+- `drawing.export.planned`
+- `drawing.fill.delete`
+- `drawing.fill.edit`
+- `drawing.fill.inspect`
+- `drawing.fill.profiles`
+- `drawing.gdt`
+- `drawing.hatch`
+- `drawing.hole_callout`
+- `drawing.image`
+- `drawing.image.add`
+- `drawing.inspect`
+- `drawing.leader`
+- `drawing.line`
+- `drawing.list`
+- `drawing.note`
+- `drawing.note.add`
+- `drawing.note.chamfer`
+- `drawing.note.edit`
+- `drawing.note.inspect`
+- `drawing.open`
+- `drawing.parts_list`
+- `drawing.parts_list.renumber`
+- `drawing.pattern.delete`
+- `drawing.pattern.import`
+- `drawing.pattern.inspect`
+- `drawing.print`
+- `drawing.properties`
+- `drawing.properties.remove`
+- `drawing.properties.set`
+- `drawing.replace_model`
+- `drawing.resources`
+- `drawing.revise`
+- `drawing.revise.planned`
+- `drawing.revision`
+- `drawing.revision.add`
+- `drawing.revision.delete`
+- `drawing.revision.edit`
+- `drawing.revision.tag.add`
+- `drawing.revision.tag.add.planned`
+- `drawing.revision.tag.delete`
+- `drawing.revision.tag.edit`
+- `drawing.revision_table`
+- `drawing.scene`
+- `drawing.scene.hit`
+- `drawing.scene.line`
+- `drawing.set`
+- `drawing.sheet.add`
+- `drawing.sheet.delete`
+- `drawing.sheet.reorder`
+- `drawing.sheet.set`
+- `drawing.sheet_sketch`
+- `drawing.sketch.create`
+- `drawing.sketch.edit`
+- `drawing.sketch.fill`
+- `drawing.sketch.inspect`
+- `drawing.status`
+- `drawing.surface_texture`
+- `drawing.symbol.define`
+- `drawing.symbol.delete`
+- `drawing.symbol.edit`
+- `drawing.table.add`
+- `drawing.table.delete`
+- `drawing.table.edit`
+- `drawing.table.edit.planned`
+- `drawing.table.inspect`
+- `drawing.template.apply`
+- `drawing.template.list`
+- `drawing.template.save`
+- `drawing.title_block.logo`
+- `drawing.update`
+- `drawing.update.planned`
+- `drawing.view.auxiliary`
+- `drawing.view.auxiliary.planned`
+- `drawing.view.base`
+- `drawing.view.base.planned`
+- `drawing.view.break`
+- `drawing.view.copy_to_sheet`
+- `drawing.view.copy_to_sheet.planned`
+- `drawing.view.detail`
+- `drawing.view.draft`
+- `drawing.view.edit`
+- `drawing.view.flat`
+- `drawing.view.flat_pattern`
+- `drawing.view.inspect`
+- `drawing.view.move`
+- `drawing.view.move_to_sheet`
+- `drawing.view.move_to_sheet.planned`
+- `drawing.view.pictorial`
+- `drawing.view.projected`
+- `drawing.view.projected.planned`
+- `drawing.view.projection_for`
+- `drawing.view.section`
+- `drawing.view.section.planned`
+- `drawing.view.snapshot`
+- `drawing.view.standard`
+- `drawing.views.align`
+- `drawing.weld`
+- `file.copy`
+- `file.export_sdf`
+- `file.gerber_files`
+- `file.import`
+- `file.insert_gerber`
+- `file.move`
+- `file.trash`
+- `occurrence.bom_type`
+- `parts.seats`
+- `plugin.check`
+- `plugin.grants`
+- `plugin.revoke`
+- `plugin.tools`
+- `pointcloud.deviation`
+- `select.all`
+- `select.sharp_edges`
+- `sheet.measure_body`
+- `sheet.recognize`
+- `sheet.rule_library`
+- `sketch.constraint.along_axis`
+- `sketch.constraint.on_plane`
+- `sketch.spline.control_knots`
+- `storage.delete_blob`
+- `storage.get`
+- `storage.get_blob`
+- `storage.list`
+- `storage.patch`
+- `storage.put_blob`
+- `storage.set`
+- `ui.dialog_ok`
+- `view.pick`
+
+## Removed (0)
+
+None.
+
+## Changed (76)
+
+- `assembly.bom`: params
+- `canvas.decal`: params
+- `canvas.edit`: params
+- `canvas.insert`: params
+- `component.create`: params
+- `component.insert_design`: params
+- `component.metadata`: params
+- `component.metadata.set`: params
+- `component.properties`: params
+- `component.update_links`: params
+- `construct.plane.at_angle`: params
+- `doc.open`: params
+- `file.export`: params
+- `file.export_obj`: params
+- `file.insert_step`: params
+- `inspect.clearance`: params
+- `inspect.interference`: params
+- `inspect.section`: params
+- `joint.create`: params
+- `joint.edit`: params
+- `joint.inspect`: params
+- `joint.list`: params
+- `joint.solve`: params
+- `model.faces`: params
+- `occurrence.ground`: params
+- `occurrence.properties`: params
+- `plugin.install`: params
+- `plugin.run`: params
+- `pointcloud.insert`: params
+- `select.set`: params
+- `selection.delete`: params
+- `sheet.convert`: params
+- `sheet.export_dxf`: params
+- `sheet.fold`: params
+- `sheet.hem`: params
+- `sheet.manage_rules`: params
+- `sketch.arc3d`: params
+- `sketch.break`: params
+- `sketch.circle.center`: params
+- `sketch.constraint.coincident`: params
+- `sketch.constraint.collinear`: params
+- `sketch.constraint.equal`: params
+- `sketch.constraint.fix`: params
+- `sketch.constraint.parallel`: params
+- `sketch.constraint.perpendicular`: params
+- `sketch.constraint.tangent`: params
+- `sketch.dimension`: params
+- `sketch.ellipse`: params
+- `sketch.line`: params
+- `sketch.line3d`: params
+- `sketch.move3d`: params
+- `sketch.point`: params
+- `sketch.point3d`: params
+- `sketch.rectangle.center`: params
+- `sketch.rectangle.rounded`: params
+- `sketch.rectangle.two_point`: params
+- `sketch.redefine`: params
+- `sketch.spline.control_point`: params
+- `sketch.spline.control_point_5`: params
+- `sketch.spline3d`: params
+- `sketch.transform`: params
+- `sketch.trim`: params
+- `sketch.trim.path`: params
+- `solid.bounding_solid`: params
+- `solid.extrude`: params
+- `solid.move`: params
+- `solid.press_pull`: params
+- `solid.rib`: params
+- `solid.split_body`: params
+- `solid.sweep`: params
+- `solid.web`: params
+- `timeline.export_script`: params
+- `view.fit`: params
+- `view.home`: params
+- `view.save`: params
+- `view.tool`: params
+
+Unchanged: 582. See JSON for exact before/after values.
+
+## Typed schema changes from 0.43.0
+
+[Exact JSON diff](../../../solidcraft/0.45.0/schema-changes-from-0.43.0.json)
+
+# Typed schema changes: 0.43.0 → 0.45.0
+
+Exact input/output schema metadata; not a compatibility classification.
+
+## Added (161)
+
+- `assembly.bom.item.set`
+- `assembly.bom.renumber`
+- `browser.find`
+- `browser.toggle_planes`
+- `browser.toggle_reference`
+- `canvas.frame_sketch`
+- `drawing.annotations.align`
+- `drawing.annotations.space`
+- `drawing.balloon`
+- `drawing.balloon.add`
+- `drawing.balloon.auto`
+- `drawing.balloon.edit`
+- `drawing.balloon.inspect`
+- `drawing.balloon.repair`
+- `drawing.break.preview`
+- `drawing.centre_mark`
+- `drawing.check`
+- `drawing.check.planned`
+- `drawing.close`
+- `drawing.create`
+- `drawing.datum`
+- `drawing.delete`
+- `drawing.dimension`
+- `drawing.dimension.add`
+- `drawing.dimension.chain`
+- `drawing.dimension.edit`
+- `drawing.dimension.from_model`
+- `drawing.dimension.from_model.planned`
+- `drawing.dimension.inspect`
+- `drawing.dimension.repair`
+- `drawing.dimension.suggest`
+- `drawing.dimension.tidy`
+- `drawing.export`
+- `drawing.export.planned`
+- `drawing.fill.delete`
+- `drawing.fill.edit`
+- `drawing.fill.inspect`
+- `drawing.fill.profiles`
+- `drawing.gdt`
+- `drawing.hatch`
+- `drawing.hole_callout`
+- `drawing.image`
+- `drawing.image.add`
+- `drawing.inspect`
+- `drawing.leader`
+- `drawing.line`
+- `drawing.list`
+- `drawing.note`
+- `drawing.note.add`
+- `drawing.note.chamfer`
+- `drawing.note.edit`
+- `drawing.note.inspect`
+- `drawing.open`
+- `drawing.parts_list`
+- `drawing.parts_list.renumber`
+- `drawing.pattern.delete`
+- `drawing.pattern.import`
+- `drawing.pattern.inspect`
+- `drawing.print`
+- `drawing.properties`
+- `drawing.properties.remove`
+- `drawing.properties.set`
+- `drawing.replace_model`
+- `drawing.resources`
+- `drawing.revise`
+- `drawing.revise.planned`
+- `drawing.revision`
+- `drawing.revision.add`
+- `drawing.revision.delete`
+- `drawing.revision.edit`
+- `drawing.revision.tag.add`
+- `drawing.revision.tag.add.planned`
+- `drawing.revision.tag.delete`
+- `drawing.revision.tag.edit`
+- `drawing.revision_table`
+- `drawing.scene`
+- `drawing.scene.hit`
+- `drawing.scene.line`
+- `drawing.set`
+- `drawing.sheet.add`
+- `drawing.sheet.delete`
+- `drawing.sheet.reorder`
+- `drawing.sheet.set`
+- `drawing.sheet_sketch`
+- `drawing.sketch.create`
+- `drawing.sketch.edit`
+- `drawing.sketch.fill`
+- `drawing.sketch.inspect`
+- `drawing.status`
+- `drawing.surface_texture`
+- `drawing.symbol.define`
+- `drawing.symbol.delete`
+- `drawing.symbol.edit`
+- `drawing.table.add`
+- `drawing.table.delete`
+- `drawing.table.edit`
+- `drawing.table.edit.planned`
+- `drawing.table.inspect`
+- `drawing.template.apply`
+- `drawing.template.list`
+- `drawing.template.save`
+- `drawing.title_block.logo`
+- `drawing.update`
+- `drawing.update.planned`
+- `drawing.view.auxiliary`
+- `drawing.view.auxiliary.planned`
+- `drawing.view.base`
+- `drawing.view.base.planned`
+- `drawing.view.break`
+- `drawing.view.copy_to_sheet`
+- `drawing.view.copy_to_sheet.planned`
+- `drawing.view.detail`
+- `drawing.view.draft`
+- `drawing.view.edit`
+- `drawing.view.flat`
+- `drawing.view.flat_pattern`
+- `drawing.view.inspect`
+- `drawing.view.move`
+- `drawing.view.move_to_sheet`
+- `drawing.view.move_to_sheet.planned`
+- `drawing.view.pictorial`
+- `drawing.view.projected`
+- `drawing.view.projected.planned`
+- `drawing.view.projection_for`
+- `drawing.view.section`
+- `drawing.view.section.planned`
+- `drawing.view.snapshot`
+- `drawing.view.standard`
+- `drawing.views.align`
+- `drawing.weld`
+- `file.copy`
+- `file.export_sdf`
+- `file.gerber_files`
+- `file.import`
+- `file.insert_gerber`
+- `file.move`
+- `file.trash`
+- `occurrence.bom_type`
+- `parts.seats`
+- `plugin.check`
+- `plugin.grants`
+- `plugin.revoke`
+- `plugin.tools`
+- `pointcloud.deviation`
+- `select.all`
+- `select.sharp_edges`
+- `sheet.measure_body`
+- `sheet.recognize`
+- `sheet.rule_library`
+- `sketch.constraint.along_axis`
+- `sketch.constraint.on_plane`
+- `sketch.spline.control_knots`
+- `storage.delete_blob`
+- `storage.get`
+- `storage.get_blob`
+- `storage.list`
+- `storage.patch`
+- `storage.put_blob`
+- `storage.set`
+- `ui.dialog_ok`
+- `view.pick`
+
+## Removed (0)
+
+
+## Changed (127)
+
+- `assembly.bom`
+  - input: modified (6 changed paths)
+  - output: modified (31 changed paths)
+- `assembly.constraint.edit`
+  - input: modified (1 changed paths)
+- `body.rename`
+  - input: modified (1 changed paths)
+- `body.repair`
+  - output: modified (2 changed paths)
+- `browser.group`
+  - input: modified (2 changed paths)
+- `browser.rename_group`
+  - input: modified (1 changed paths)
+- `canvas.decal`
+  - input: modified (7 changed paths)
+  - output: modified (2 changed paths)
+- `canvas.edit`
+  - input: modified (2 changed paths)
+- `canvas.insert`
+  - input: modified (7 changed paths)
+  - output: modified (2 changed paths)
+- `canvas.to_sketch`
+  - output: modified (3 changed paths)
+- `component.create`
+  - input: modified (2 changed paths)
+- `component.insert_design`
+  - input: modified (12 changed paths)
+- `component.list`
+  - output: modified (4 changed paths)
+- `component.metadata`
+  - output: modified (3 changed paths)
+- `component.metadata.set`
+  - input: modified (3 changed paths)
+- `component.rename`
+  - input: modified (1 changed paths)
+- `component.unlock`
+  - output: modified (2 changed paths)
+- `construct.plane.at_angle`
+  - input: modified (2 changed paths)
+- `doc.open`
+  - input: modified (5 changed paths)
+  - output: modified (7 changed paths)
+- `document.inspect`
+  - output: modified (7 changed paths)
+- `file.export`
+  - input: modified (6 changed paths)
+  - output: modified (4 changed paths)
+- `file.export_3mf`
+  - output: modified (2 changed paths)
+- `file.export_obj`
+  - output: modified (2 changed paths)
+- `file.export_step`
+  - output: modified (2 changed paths)
+- `file.export_stl`
+  - output: modified (2 changed paths)
+- `file.export_urdf`
+  - input: modified (1 changed paths)
+- `file.insert_mesh`
+  - input: modified (6 changed paths)
+  - output: modified (2 changed paths)
+- `file.insert_step`
+  - input: modified (7 changed paths)
+  - output: modified (4 changed paths)
+- `file.save`
+  - output: modified (2 changed paths)
+- `file.save_as`
+  - output: modified (2 changed paths)
+- `file.save_mesh`
+  - output: modified (1 changed paths)
+- `frame.member`
+  - input: modified (2 changed paths)
+- `frame.profile.insert`
+  - output: modified (3 changed paths)
+- `inspect.clearance`
+  - input: modified (1 changed paths)
+- `inspect.interference`
+  - input: modified (1 changed paths)
+- `inspect.measure`
+  - output: modified (4 changed paths)
+- `inspect.section`
+  - input: modified (8 changed paths)
+  - output: modified (6 changed paths)
+- `joint.create`
+  - input: modified (2 changed paths)
+- `joint.edit`
+  - input: modified (3 changed paths)
+- `joint.inspect`
+  - input: modified (8 changed paths)
+  - output: modified (5 changed paths)
+- `joint.limits`
+  - output: modified (2 changed paths)
+- `joint.list`
+  - input: modified (9 changed paths)
+  - output: modified (11 changed paths)
+- `joint.solve`
+  - input: modified (1 changed paths)
+  - output: modified (2 changed paths)
+- `model.faces`
+  - output: modified (1 changed paths)
+- `occurrence.ground`
+  - output: modified (8 changed paths)
+- `parameters.users`
+  - output: modified (1 changed paths)
+- `plugin.inspect`
+  - output: modified (12 changed paths)
+- `plugin.install`
+  - input: modified (1 changed paths)
+  - output: modified (11 changed paths)
+- `plugin.list`
+  - output: modified (14 changed paths)
+- `plugin.run`
+  - input: modified (1 changed paths)
+  - output: modified (2 changed paths)
+- `pointcloud.insert`
+  - input: modified (2 changed paths)
+- `render.aging.describe`
+  - input: introduced (1 changed paths)
+  - output: introduced (1 changed paths)
+- `render.backends`
+  - input: introduced (1 changed paths)
+  - output: introduced (1 changed paths)
+- `render.effects.describe`
+  - input: introduced (1 changed paths)
+  - output: introduced (1 changed paths)
+- `render.library.targets`
+  - input: modified (1 changed paths)
+- `render.scene`
+  - input: introduced (1 changed paths)
+  - output: introduced (1 changed paths)
+- `sheet.convert`
+  - input: modified (13 changed paths)
+- `sheet.fold`
+  - input: modified (3 changed paths)
+- `sheet.hem`
+  - input: modified (1 changed paths)
+- `sheet.manage_rules`
+  - input: modified (3 changed paths)
+  - output: modified (2 changed paths)
+- `sheet.rules`
+  - output: modified (1 changed paths)
+- `sketch.arc.center_point`
+  - input: modified (1 changed paths)
+- `sketch.arc.tangent`
+  - input: modified (2 changed paths)
+- `sketch.arc.three_point`
+  - input: modified (1 changed paths)
+- `sketch.arc3d`
+  - input: modified (6 changed paths)
+  - output: modified (2 changed paths)
+- `sketch.blend_curve`
+  - input: modified (2 changed paths)
+- `sketch.break`
+  - input: modified (2 changed paths)
+- `sketch.cancel`
+  - output: modified (6 changed paths)
+- `sketch.circle.center`
+  - input: modified (1 changed paths)
+- `sketch.circle.three_point`
+  - input: modified (1 changed paths)
+- `sketch.conic`
+  - input: modified (1 changed paths)
+- `sketch.constraint.coincident`
+  - input: modified (4 changed paths)
+  - output: modified (1 changed paths)
+- `sketch.construction`
+  - output: modified (3 changed paths)
+- `sketch.delete`
+  - output: modified (3 changed paths)
+- `sketch.dimension`
+  - output: modified (2 changed paths)
+- `sketch.dimension_text`
+  - output: modified (3 changed paths)
+- `sketch.drag`
+  - output: modified (3 changed paths)
+- `sketch.drag_end`
+  - output: modified (3 changed paths)
+- `sketch.ellipse`
+  - input: modified (1 changed paths)
+- `sketch.fillet`
+  - output: modified (2 changed paths)
+- `sketch.finish`
+  - output: modified (6 changed paths)
+- `sketch.glyphs`
+  - output: modified (2 changed paths)
+- `sketch.insert_dxf`
+  - output: modified (1 changed paths)
+- `sketch.insert_svg`
+  - output: modified (1 changed paths)
+- `sketch.inspect`
+  - output: modified (10 changed paths)
+- `sketch.line`
+  - input: modified (1 changed paths)
+- `sketch.line.midpoint`
+  - input: modified (1 changed paths)
+- `sketch.line3d`
+  - input: modified (5 changed paths)
+  - output: modified (2 changed paths)
+- `sketch.move_point`
+  - output: modified (3 changed paths)
+- `sketch.move_points`
+  - output: modified (3 changed paths)
+- `sketch.offset`
+  - output: modified (3 changed paths)
+- `sketch.options`
+  - output: modified (3 changed paths)
+- `sketch.point`
+  - input: modified (1 changed paths)
+- `sketch.point3d`
+  - input: modified (4 changed paths)
+  - output: modified (2 changed paths)
+- `sketch.rectangle.center`
+  - input: modified (1 changed paths)
+- `sketch.rectangle.rounded`
+  - input: modified (1 changed paths)
+  - output: modified (2 changed paths)
+- `sketch.rectangle.two_point`
+  - input: modified (1 changed paths)
+- `sketch.redefine`
+  - input: modified (3 changed paths)
+  - output: modified (2 changed paths)
+- `sketch.solve`
+  - output: modified (3 changed paths)
+- `sketch.spline.control_point`
+  - input: modified (5 changed paths)
+- `sketch.spline.control_point_5`
+  - input: modified (5 changed paths)
+- `sketch.spline.fit_point`
+  - input: modified (4 changed paths)
+- `sketch.spline3d`
+  - input: modified (5 changed paths)
+  - output: modified (2 changed paths)
+- `sketch.transform`
+  - output: modified (2 changed paths)
+- `sketch.trim`
+  - input: modified (1 changed paths)
+- `solid.bounding_solid`
+  - input: modified (3 changed paths)
+- `solid.extrude`
+  - input: modified (1 changed paths)
+- `solid.fillet`
+  - input: modified (1 changed paths)
+- `solid.mirror`
+  - input: introduced (1 changed paths)
+  - output: introduced (1 changed paths)
+- `solid.move`
+  - input: modified (4 changed paths)
+- `solid.pattern.circular`
+  - input: modified (1 changed paths)
+  - output: modified (2 changed paths)
+- `solid.pattern.path`
+  - input: introduced (1 changed paths)
+  - output: introduced (1 changed paths)
+- `solid.pattern.rectangular`
+  - input: introduced (1 changed paths)
+  - output: introduced (1 changed paths)
+- `solid.press_pull`
+  - input: modified (1 changed paths)
+- `solid.rib`
+  - input: modified (1 changed paths)
+- `solid.split_body`
+  - input: modified (1 changed paths)
+- `solid.sweep`
+  - input: modified (3 changed paths)
+- `solid.web`
+  - input: modified (1 changed paths)
+- `surface.extrude`
+  - input: introduced (1 changed paths)
+  - output: introduced (1 changed paths)
+- `surface.revolve`
+  - input: introduced (1 changed paths)
+  - output: introduced (1 changed paths)
+- `timeline.export_script`
+  - output: modified (4 changed paths)
+- `timeline.group`
+  - input: modified (1 changed paths)
+- `timeline.rename`
+  - input: modified (1 changed paths)
+- `timeline.rename_group`
+  - input: modified (1 changed paths)
+- `view.list`
+  - output: modified (3 changed paths)
+- `view.rename`
+  - input: modified (1 changed paths)
+- `view.save`
+  - input: modified (5 changed paths)
+
+Unchanged: 531. See JSON for exact before/after values and JSON Pointer paths.

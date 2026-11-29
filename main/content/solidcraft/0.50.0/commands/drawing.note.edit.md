@@ -1,0 +1,363 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "drawing",
+  "referenceKind": "command",
+  "referenceVersion": "0.50.0",
+  "title": "drawing.note.edit",
+  "type": "reference",
+  "url": "/solidcraft/0.50.0/commands/drawing.note.edit.html"
+}
+
+Edit Note
+
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.note.edit.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.note.edit.json)
+
+## Input JSON Schema
+
+What \`drawing.note.edit\` takes: the note, and what to change.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` note ` | ` DrawingNoteId ` | Yes |  |
+| ` set ` | ` NoteSet ` | Yes |  |
+
+
+### Referenced types
+
+#### ` BranchParam `
+
+` object \| object `
+
+Another leader of a note on a view, picked as its anchor's edge or corner is.
+
+- ` oneOf 1 ` — ` object `: Its leader ends on the edge's middle.
+    - ` edge ` — ` DrawingDimensionEdge ` (required in this object)
+- ` oneOf 2 ` — ` object `: Its leader ends on the corner or the centre.
+    - ` corner ` — ` DrawingDimensionCorner ` (required in this object)
+
+#### ` BranchesSet `
+
+` object `
+
+The branches an edit takes out and adds, as a dimension set's targets edit does.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` add ` | ` array<BranchParam> ` | No | Branches added after those that stay. |
+| ` remove ` | ` array<integer> ` | No | Branches taken out, by their numbers from 0 as the list is now; each once.; default: ` [] ` |
+
+
+#### ` DrawingDimensionCorner `
+
+` array<number> \| object `
+
+A corner: a point \[x, y, z\] in the design's frame, or \{point\} or \{edges: \[2 to 16 edges that meet there\]\}, or \{centre: an edge that is a circle or an arc\} for its centre (a hole's), with path? as an edge's.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `
+- ` anyOf 2 ` — ` object `
+
+#### ` DrawingDimensionEdge `
+
+` array<number> \| object `
+
+An edge: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top.
+
+- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number `
+- ` anyOf 2 ` — ` object `
+
+#### ` DrawingNoteId `
+
+` string `
+
+A note's id: 13 characters of lowercase Crockford base32.
+
+
+#### ` NoteContent `
+
+` string \| array<not specified> `
+
+What a note says: plain text, or a list of \{text\} and \{field: \{source: component\|drawing\|sheet\|revision, key, format?\}\}.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` array<not specified> `
+
+#### ` NoteSet `
+
+` object `
+
+What \`drawing.note.edit\` changes, each only when given. What a note belongs to isn't one of them: to point at something else, add a new one.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` align ` | ` string ` | No | Which end of its text sits at its place: \`left\`, \`centre\` or \`right\`.; enum: ` ["left", "centre", "center", "right"] ` |
+| ` at ` | ` array<number> ` | No | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` branches ` | ` BranchesSet ` | No |  |
+| ` cap_mm ` | ` number \| null ` | No | Its text height, or \`null\` for the drawing's.; format: ` "double" ` |
+| ` content ` | ` NoteContent ` | No |  |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "BranchParam": {
+      "description": "Another leader of a note on a view, picked as its anchor's edge or corner is.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Its leader ends on the edge's middle.",
+          "properties": {
+            "edge": {
+              "$ref": "#/$defs/DrawingDimensionEdge"
+            }
+          },
+          "required": [
+            "edge"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Its leader ends on the corner or the centre.",
+          "properties": {
+            "corner": {
+              "$ref": "#/$defs/DrawingDimensionCorner"
+            }
+          },
+          "required": [
+            "corner"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "BranchesSet": {
+      "additionalProperties": false,
+      "description": "The branches an edit takes out and adds, as a dimension set's targets edit does.",
+      "properties": {
+        "add": {
+          "description": "Branches added after those that stay.",
+          "items": {
+            "$ref": "#/$defs/BranchParam"
+          },
+          "type": "array"
+        },
+        "remove": {
+          "default": [],
+          "description": "Branches taken out, by their numbers from 0 as the list is now; each once.",
+          "items": {
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "DrawingDimensionCorner": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "type": "object"
+        }
+      ],
+      "description": "A corner: a point [x, y, z] in the design's frame, or {point} or {edges: [2 to 16 edges that meet there]}, or {centre: an edge that is a circle or an arc} for its centre (a hole's), with path? as an edge's."
+    },
+    "DrawingDimensionEdge": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "type": "object"
+        }
+      ],
+      "description": "An edge: a point on it [x, y, z] in the design's frame, or {point} or {body, index} (its index among the body's edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top."
+    },
+    "DrawingNoteId": {
+      "description": "A note's id: 13 characters of lowercase Crockford base32.",
+      "type": "string"
+    },
+    "NoteContent": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array"
+        }
+      ],
+      "description": "What a note says: plain text, or a list of {text} and {field: {source: component|drawing|sheet|revision, key, format?}}."
+    },
+    "NoteSet": {
+      "additionalProperties": false,
+      "description": "What `drawing.note.edit` changes, each only when given. What a note belongs to isn't one of them:\nto point at something else, add a new one.",
+      "properties": {
+        "align": {
+          "description": "Which end of its text sits at its place: `left`, `centre` or `right`.",
+          "enum": [
+            "left",
+            "centre",
+            "center",
+            "right"
+          ],
+          "type": "string"
+        },
+        "at": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "branches": {
+          "$ref": "#/$defs/BranchesSet"
+        },
+        "cap_mm": {
+          "description": "Its text height, or `null` for the drawing's.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "content": {
+          "$ref": "#/$defs/NoteContent"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What `drawing.note.edit` takes: the note, and what to change.",
+  "properties": {
+    "note": {
+      "$ref": "#/$defs/DrawingNoteId"
+    },
+    "set": {
+      "$ref": "#/$defs/NoteSet"
+    }
+  },
+  "required": [
+    "note",
+    "set"
+  ],
+  "title": "EditParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`drawing.note.edit\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` changed ` | ` array<string> ` | Yes | The fields the edit changed. |
+| ` note ` | ` string ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No |  |
+
+
+### Structure: ` changed `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `drawing.note.edit` returns.",
+  "properties": {
+    "changed": {
+      "description": "The fields the edit changed.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "note",
+    "changed"
+  ],
+  "title": "EditResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+note: its id; set: {at?: [x, y], content?, cap_mm?: a height, or null for the drawing's, align?: left, centre or right, branches?: {remove?: [numbers from 0 as the list is now, each once], add?: [{edge} or {corner}], after those that stay}} → {note, changed: [fields]}. What it belongs to stays: to point at something else, add a new one. One undo step, none when nothing changes; no model is evaluated.
+```
+
+```json
+{
+  "disabled_reason": "open a drawing first (drawing.open, or drawing.create)",
+  "enabled": false,
+  "icon": "edit",
+  "id": "drawing.note.edit",
+  "label": "Edit Note",
+  "panel": "",
+  "params": "note: its id; set: {at?: [x, y], content?, cap_mm?: a height, or null for the drawing's, align?: left, centre or right, branches?: {remove?: [numbers from 0 as the list is now, each once], add?: [{edge} or {corner}], after those that stay}} → {note, changed: [fields]}. What it belongs to stays: to point at something else, add a new one. One undo step, none when nothing changes; no model is evaluated.",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.50.0 (current) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/drawing.note.edit.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/drawing.note.edit.md) | metadata changed | input: modified, output: modified |
+| [0.45.0](../../0.45.0/commands/drawing.note.edit.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

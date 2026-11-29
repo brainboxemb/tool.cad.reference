@@ -1,0 +1,264 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "inspect",
+  "referenceKind": "command",
+  "referenceVersion": "0.42.0",
+  "title": "inspect.curvature_map",
+  "type": "reference",
+  "url": "/solidcraft/0.42.0/commands/inspect.curvature_map.html"
+}
+
+Curvature Map Analysis
+
+[Registry JSON](../../../../solidcraft/0.42.0/commands/inspect.curvature_map.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/inspect.curvature_map.json)
+
+## Input JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` clear ` | ` boolean \| null ` | No |  |
+| ` radius ` | ` number \| null ` | No | Radius in mm shown red, greater than 1e-6 and less than 1e9. Default a tenth of the largest model diagonal, or 10 mm for an empty model.; format: ` "double" ` |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "clear": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "radius": {
+      "description": "Radius in mm shown red, greater than 1e-6 and less than 1e9.\nDefault a tenth of the largest model diagonal, or 10 mm for an empty model.",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "title": "CurvatureParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` analysis ` | ` Analysis \| null ` | Yes |  |
+| ` param_warnings ` | ` array<string> ` | No |  |
+
+
+### Structure: ` analysis `
+
+- ` anyOf 1 ` — ` Analysis `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` Analysis `
+
+` object \| object \| object \| object \| object `
+
+
+
+- ` oneOf 1 ` — ` object `
+    - ` stripes ` — ` number ` (required in this object): format: ` "double" `
+    - ` type ` — ` "zebra" ` (required in this object)
+- ` oneOf 2 ` — ` object `
+    - ` angle ` — ` number ` (required in this object): format: ` "double" `
+    - ` pull ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` Array item ` — ` number `: format: ` "double" `
+    - ` type ` — ` "draft" ` (required in this object)
+- ` oneOf 3 ` — ` object `
+    - ` radius ` — ` number ` (required in this object): format: ` "double" `
+    - ` type ` — ` "curvature" ` (required in this object)
+- ` oneOf 4 ` — ` object `
+    - ` type ` — ` "environment" ` (required in this object)
+- ` oneOf 5 ` — ` object `
+    - ` dir ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` Array item ` — ` number `: format: ` "double" `
+    - ` type ` — ` "access" ` (required in this object)
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "Analysis": {
+      "oneOf": [
+        {
+          "properties": {
+            "stripes": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "const": "zebra",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "stripes"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "angle": {
+              "format": "double",
+              "type": "number"
+            },
+            "pull": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "type": {
+              "const": "draft",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "pull",
+            "angle"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "radius": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": {
+              "const": "curvature",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "radius"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "environment",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "dir": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "type": {
+              "const": "access",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "dir"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "analysis": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Analysis"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "analysis"
+  ],
+  "title": "AnalysisResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+radius?: mm shown red (default: a tenth of the model's size); clear?: true turns the analysis off
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "curvature_map",
+  "id": "inspect.curvature_map",
+  "label": "Curvature Map Analysis",
+  "panel": "INSPECT",
+  "params": "radius?: mm shown red (default: a tenth of the model's size); clear?: true turns the analysis off",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/inspect.curvature_map.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/inspect.curvature_map.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/inspect.curvature_map.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/inspect.curvature_map.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/inspect.curvature_map.md) | unchanged | unchanged |
+| 0.42.0 (current) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

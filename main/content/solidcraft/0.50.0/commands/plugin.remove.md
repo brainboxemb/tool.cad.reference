@@ -1,0 +1,131 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "plugin",
+  "referenceKind": "command",
+  "referenceVersion": "0.50.0",
+  "title": "plugin.remove",
+  "type": "reference",
+  "url": "/solidcraft/0.50.0/commands/plugin.remove.html"
+}
+
+Remove Plugin
+
+[Registry JSON](../../../../solidcraft/0.50.0/commands/plugin.remove.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/plugin.remove.json)
+
+## Input JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes |  |
+| ` remove_user_data ` | ` boolean ` | No | Remove this plugin's per-user settings too. Omitted or false keeps them.; default: ` false ` |
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "remove_user_data": {
+      "default": false,
+      "description": "Remove this plugin's per-user settings too. Omitted or false keeps them.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "RemoveParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` id ` | ` string ` | Yes |  |
+| ` removed ` | ` boolean ` | Yes |  |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No |  |
+
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "param_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "removed": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "removed"
+  ],
+  "title": "RemoveResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+id: installed plugin id, remove_user_data: optional bool (omitted or false keeps per-user settings, true deletes them too); removes its folder and stored grants without executing code or prompting
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "delete",
+  "id": "plugin.remove",
+  "label": "Remove Plugin",
+  "panel": "",
+  "params": "id: installed plugin id, remove_user_data: optional bool (omitted or false keeps per-user settings, true deletes them too); removes its folder and stored grants without executing code or prompting",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| 0.50.0 (current) | metadata changed | input: modified |
+| [0.49.0](../../0.49.0/commands/plugin.remove.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/plugin.remove.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/plugin.remove.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/plugin.remove.md) | added | not compared |
+
+Metadata changes are not a compatibility guarantee.

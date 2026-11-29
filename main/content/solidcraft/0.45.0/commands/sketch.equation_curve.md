@@ -1,0 +1,356 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "sketch.equation_curve",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/sketch.equation_curve.html"
+}
+
+Equation Curve
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.equation_curve.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.equation_curve.json)
+
+## Input JSON Schema
+
+Draw a curve from formulas: x(t) and y(t) over a range of t, or y = f(x) over a range of x.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default false.; default: ` null ` |
+| ` end ` | ` Formula \| null ` | No | Where the variable ends, as \`start\`. Required. |
+| ` explicit ` | ` boolean \| null ` | No | The explicit form, y = f(x): \`y\` is a formula of x and \`x\` is left out. Default false.; default: ` null ` |
+| ` sketch ` | ` SketchRef ` | No | The sketch (default: the one being edited). |
+| ` start ` | ` Formula \| null ` | No | Where the variable starts: a number, an angle ("360 deg" is 2·pi) or a length (in the design's unit). Required. |
+| ` tolerance ` | ` EquationTolerance \| null ` | No | How far (mm) the curve may stray from its formulas. Default 0.01. |
+| ` variable_unit ` | ` EquationVariableUnit \| null ` | No | What the variable is in the formulas. Default "number". |
+| ` x ` | ` Formula \| null ` | No | x(t), a formula of t. Leave it out with \`explicit: true\`. |
+| ` y ` | ` Formula \| null ` | No | y(t), a formula of t; or f(x), a formula of x, with \`explicit: true\`. Required. |
+
+
+### Structure: ` end `
+
+- ` anyOf 1 ` — ` Formula `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` start `
+
+- ` anyOf 1 ` — ` Formula `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` tolerance `
+
+- ` anyOf 1 ` — ` EquationTolerance `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` variable_unit `
+
+- ` anyOf 1 ` — ` EquationVariableUnit `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` x `
+
+- ` anyOf 1 ` — ` Formula `
+- ` anyOf 2 ` — ` null `
+
+### Structure: ` y `
+
+- ` anyOf 1 ` — ` Formula `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` EquationTolerance `
+
+` number `
+
+How far (mm) the curve may stray from its formulas: 0.0001 to 10. Default 0.01.; minimum: ` 0.0001 `; maximum: ` 10.0 `
+
+
+#### ` EquationVariableUnit `
+
+` string `
+
+What the variable is in the formulas. "number": a plain number. "range": a length, as the range is; start and end must then both be lengths, or one a length and the other a plain number, which is in the design's unit. Default "number".; enum: ` ["number", "range"] `
+
+
+#### ` Formula `
+
+` number \| string `
+
+An expression in the design's expression language and parameters, such as "r \* cos(t)" or "2 \* pi", or a number.
+
+- ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+- ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 1024 `; pattern: ` "\\S" `
+
+#### ` SketchRef `
+
+` number \| string `
+
+A sketch's feature id (a number) or its name.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "EquationTolerance": {
+      "description": "How far (mm) the curve may stray from its formulas: 0.0001 to 10. Default 0.01.",
+      "maximum": 10.0,
+      "minimum": 0.0001,
+      "type": "number"
+    },
+    "EquationVariableUnit": {
+      "description": "What the variable is in the formulas. \"number\": a plain number. \"range\": a length, as the range is; start and end must then both be lengths, or one a length and the other a plain number, which is in the design's unit. Default \"number\".",
+      "enum": [
+        "number",
+        "range"
+      ],
+      "type": "string"
+    },
+    "Formula": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        {
+          "maxLength": 1024,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      ],
+      "description": "An expression in the design's expression language and parameters, such as \"r * cos(t)\" or \"2 * pi\", or a number."
+    },
+    "SketchRef": {
+      "description": "A sketch's feature id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Draw a curve from formulas: x(t) and y(t) over a range of t, or y = f(x) over a range of x.",
+  "properties": {
+    "construction": {
+      "default": null,
+      "description": "Make it construction geometry. Default false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "end": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Formula"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Where the variable ends, as `start`. Required."
+    },
+    "explicit": {
+      "default": null,
+      "description": "The explicit form, y = f(x): `y` is a formula of x and `x` is left out. Default false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "sketch": {
+      "$ref": "#/$defs/SketchRef",
+      "description": "The sketch (default: the one being edited)."
+    },
+    "start": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Formula"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Where the variable starts: a number, an angle (\"360 deg\" is 2·pi) or a length (in the\ndesign's unit). Required."
+    },
+    "tolerance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EquationTolerance"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "How far (mm) the curve may stray from its formulas. Default 0.01."
+    },
+    "variable_unit": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EquationVariableUnit"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What the variable is in the formulas. Default \"number\"."
+    },
+    "x": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Formula"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "x(t), a formula of t. Leave it out with `explicit: true`."
+    },
+    "y": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Formula"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "y(t), a formula of t; or f(x), a formula of x, with `explicit: true`. Required."
+    }
+  },
+  "title": "EquationCurveParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.equation\_curve\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` closed ` | ` boolean ` | Yes | The curve ends where it starts and closes smoothly there. |
+| ` curve ` | ` string ` | Yes | The new curve's id. |
+| ` curves ` | ` array<string> ` | Yes | The new curve's id, as a list (as other drawing commands return it). |
+| ` deviation ` | ` number ` | Yes | The largest distance (mm) found between the spline and the formulas.; format: ` "double" ` |
+| ` points ` | ` integer ` | Yes | How many points the spline goes through (a closed curve's start counted once).; minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
+| ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` curves `
+
+- ` Array item ` — ` string `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.equation_curve` returns.",
+  "properties": {
+    "closed": {
+      "description": "The curve ends where it starts and closes smoothly there.",
+      "type": "boolean"
+    },
+    "created": {
+      "description": "What it added: `{points, curves, constraints, dimensions}`."
+    },
+    "curve": {
+      "description": "The new curve's id.",
+      "type": "string"
+    },
+    "curves": {
+      "description": "The new curve's id, as a list (as other drawing commands return it).",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "deviation": {
+      "description": "The largest distance (mm) found between the spline and the formulas.",
+      "format": "double",
+      "type": "number"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "points": {
+      "description": "How many points the spline goes through (a closed curve's start counted once).",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "sketch": {
+      "description": "The sketch's solve: `{solved, dof}`."
+    }
+  },
+  "required": [
+    "curves",
+    "curve",
+    "points",
+    "closed",
+    "deviation",
+    "sketch"
+  ],
+  "title": "EquationCurveResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+x: x(t), y: y(t): formulas of t in the design's expression language and parameters ("r * (cos(t) + t * sin(t))"); or explicit: true and y: f(x) alone (no x); start, end: the range of t (or of x): a number or an expression ("2 * pi", "360 deg" is 2·pi, a length is in the design's unit); tolerance?: mm (default 0.01): how far the curve may stray from the formulas (0.0001 to 10); construction?: bool; variable_unit?: "number" (default) or "range". The variable is a plain number: sin(t) reads it in radians; a result without a unit is in the design's length unit. With variable_unit "range" it is a length, so a ^ 2 / (4 * t) is a length when a is one: start and end must both be lengths, or one a length and the other a plain number, which is then in the design's unit. Makes a fit point spline through fixed points, as many as the tolerance needs (up to 500), closed smoothly when it ends where it starts; the points are placed again from the formulas whenever the parameters change. Returns curve, points (how many), closed, deviation (mm). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "equation_curve",
+  "id": "sketch.equation_curve",
+  "label": "Equation Curve",
+  "panel": "CREATE",
+  "params": "x: x(t), y: y(t): formulas of t in the design's expression language and parameters (\"r * (cos(t) + t * sin(t))\"); or explicit: true and y: f(x) alone (no x); start, end: the range of t (or of x): a number or an expression (\"2 * pi\", \"360 deg\" is 2·pi, a length is in the design's unit); tolerance?: mm (default 0.01): how far the curve may stray from the formulas (0.0001 to 10); construction?: bool; variable_unit?: \"number\" (default) or \"range\". The variable is a plain number: sin(t) reads it in radians; a result without a unit is in the design's length unit. With variable_unit \"range\" it is a length, so a ^ 2 / (4 * t) is a length when a is one: start and end must both be lengths, or one a length and the other a plain number, which is then in the design's unit. Makes a fit point spline through fixed points, as many as the tolerance needs (up to 500), closed smoothly when it ends where it starts; the points are placed again from the formulas whenever the parameters change. Returns curve, points (how many), closed, deviation (mm). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)",
+  "shortcut": null,
+  "tab": "SKETCH"
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.equation_curve.md) | metadata changed | input: modified |
+| [0.49.0](../../0.49.0/commands/sketch.equation_curve.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.equation_curve.md) | unchanged | output: modified |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/sketch.equation_curve.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.equation_curve.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

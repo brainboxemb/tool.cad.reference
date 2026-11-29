@@ -1,0 +1,1218 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "joint",
+  "referenceKind": "command",
+  "referenceVersion": "0.43.0",
+  "title": "joint.inspect",
+  "type": "reference",
+  "url": "/solidcraft/0.43.0/commands/joint.inspect.html"
+}
+
+Inspect Joint
+
+[Registry JSON](../../../../solidcraft/0.43.0/commands/joint.inspect.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/joint.inspect.json)
+
+## Input JSON Schema
+
+Say what a joint is defined by and attached to: its two origins (the snap as saved, and the feature, face, edge or sketch curve each name refers to), whether each is found today and why not, its type, offset, angle, flip, values, expressions and motion links. Reads only: nothing changes.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` joint ` | ` JointKey \| null ` | No | The joint, by id or name. Default: every joint. |
+
+
+### Structure: ` joint `
+
+- ` anyOf 1 ` — ` JointKey `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` JointKey `
+
+` number \| string `
+
+A joint's id (a number) or its name.
+
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "JointKey": {
+      "description": "A joint's id (a number) or its name.",
+      "type": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Say what a joint is defined by and attached to: its two origins (the snap as saved, and the\nfeature, face, edge or sketch curve each name refers to), whether each is found today and why\nnot, its type, offset, angle, flip, values, expressions and motion links. Reads only: nothing\nchanges.",
+  "properties": {
+    "joint": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/JointKey"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The joint, by id or name. Default: every joint."
+    }
+  },
+  "title": "InspectJointParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`joint.inspect\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` joints ` | ` array<InspectedJoint> ` | Yes | The joint asked for, or every joint. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` joints `
+
+- ` Array item ` — ` InspectedJoint `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Referenced types
+
+#### ` CamLift `
+
+` object `
+
+A cam's follower travel over one turn of the cam.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` max ` | ` number ` | Yes | Its highest value.; format: ` "double" ` |
+| ` min ` | ` number ` | Yes | The follower's lowest value, in \`unit\`.; format: ` "double" ` |
+| ` rise ` | ` number ` | Yes | \`max\` less \`min\`.; format: ` "double" ` |
+| ` unit ` | ` ValueUnit ` | Yes | \`deg\` for an oscillating follower, \`mm\` for a translating one. |
+
+
+#### ` Coupling `
+
+` object `
+
+What the link's ratio is worked out from: \`type\` is gear (ra, rb, internal?, reverse?), rack\_pinion (radius, reverse?), screw (pitch, reverse?) or cam (profile, follower, tip?, reverse?), with the keys that type holds.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` type ` | ` enum ` | Yes | enum: ` ["gear", "rack_pinion", "screw", "cam"] ` |
+
+
+#### ` EdgeReference `
+
+` object `
+
+What an edge's persistent name refers to: its two faces.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` faces ` | ` array<FaceReference> ` | Yes | What each of the edge's faces refers to. |
+| ` name ` | ` string ` | Yes | The persistent name, as saved. |
+| ` unverified ` | ` boolean \| null ` | No | A name saved before exact names. |
+
+
+#### ` FaceReference `
+
+` object `
+
+What a face's persistent name refers to.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` name ` | ` string ` | Yes | The persistent name, as saved. |
+| ` feature ` | ` MadeBy \| null ` | No | The feature that made the face. |
+| ` role_in_feature ` | ` string \| null ` | No | What the face is in the feature that made it (top, side:c1, …). |
+| ` sketch ` | ` SweptFrom \| null ` | No | The sketch curve a side face was swept from. |
+| ` unverified ` | ` boolean \| null ` | No | A name saved before exact names, so it may not be found again. |
+
+
+#### ` InspectedJoint `
+
+` object `
+
+A joint as \`joint.inspect\` gives it.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` a ` | ` JointSide ` | Yes | Side a. |
+| ` angle ` | ` number ` | Yes | The turn about that distance, in degrees.; format: ` "double" ` |
+| ` b ` | ` JointSide ` | Yes | Side b. |
+| ` conflicts ` | ` array<string> ` | Yes | Where it disagrees with the placement found through other joints. |
+| ` dofs ` | ` array<string> ` | Yes | The names of its coordinates. |
+| ` errors ` | ` array<string> ` | Yes | Why the solve could not apply it. |
+| ` flip ` | ` boolean ` | Yes | Whether b's z lies along a's. |
+| ` id ` | ` integer ` | Yes | The joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` links ` | ` array<JointLink> ` | Yes | The motion links it takes part in. |
+| ` name ` | ` string ` | Yes | Its name. |
+| ` offset ` | ` number ` | Yes | The distance from a's frame to b's along z, in mm.; format: ` "double" ` |
+| ` suppressed ` | ` boolean ` | Yes | Whether the joint is suppressed. |
+| ` type ` | ` JointKindName ` | Yes | Its type. |
+| ` values ` | ` array<NamedValue> ` | Yes | Its values as the solver places them, as joint.list gives them. |
+| ` visible ` | ` boolean ` | Yes | Whether the joint is shown in the viewport. |
+| ` constraint ` | ` string \| null ` | No | The assembly constraint it was made as (mate, flush…). Left out for a joint made as a joint. |
+| ` expressions ` | ` JointExpressions ` | No | The expressions it follows. Left out when it has none. |
+
+
+#### ` JointExpressions `
+
+` object `
+
+The expressions a joint's numbers follow, over the design's parameters.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` angle ` | ` string \| null ` | No | The angle's expression. |
+| ` offset ` | ` string \| null ` | No | The offset's expression. |
+| ` values ` | ` array<string \| null> ` | No | The expression of each value by index, \`null\` for a value that is a number. |
+
+
+#### ` JointKindName `
+
+` string `
+
+A joint's type as the replies name it.; enum: ` ["rigid", "revolute", "slider", "cylindrical", "pin_slot", "planar", "ball", "parallel", "perpendicular", "angle", "point_on_plane", "point_on_line", "line_on_plane"] `
+
+
+#### ` JointLink `
+
+` object `
+
+A motion link a joint takes part in.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` a ` | ` integer ` | Yes | The driving joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` b ` | ` integer ` | Yes | The driven joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` ia ` | ` integer ` | Yes | The driving value's index.; minimum: ` 0 `; format: ` "uint" ` |
+| ` ib ` | ` integer ` | Yes | The driven value's index.; minimum: ` 0 `; format: ` "uint" ` |
+| ` index ` | ` integer ` | Yes | The link's index.; minimum: ` 0 `; format: ` "uint" ` |
+| ` offset ` | ` number ` | Yes | In b's units (\`unit\`).; format: ` "double" ` |
+| ` role ` | ` LinkRole ` | Yes | Whether the joint drives it or is driven by it. |
+| ` unit ` | ` ValueUnit ` | Yes | b's unit. |
+| ` coupling ` | ` Coupling ` | No | What the ratio is worked out from, for a gear, a rack and pinion, a screw or a cam. |
+| ` error ` | ` string \| null ` | No | Why the coupling can't be worked out now. |
+| ` lift ` | ` CamLift \| null ` | No | A cam's follower travel: \`null\` when its table is not whole (a hand-edited file). Only for a cam. |
+| ` ratio ` | ` number \| null ` | No | b's units per a's, per degree: b = ratio · a + offset. A cam has a \`lift\` instead.; format: ` "double" ` |
+
+
+#### ` JointSide `
+
+` object `
+
+One of a joint's origins.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` component ` | ` integer ` | Yes | The component it places, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component_name ` | ` string ` | Yes | The component's name (\`root\` for the root). |
+| ` occurrence ` | ` integer ` | Yes | The occurrence the origin is on, by id (0 is the root).; minimum: ` 0 `; format: ` "uint64" ` |
+| ` occurrence_name ` | ` string ` | Yes | Its name (\`root\` for the root). |
+| ` path ` | ` string ` | Yes | The occurrence names from the top of the assembly down, with \`/\` between. |
+| ` references ` | ` array<Reference> ` | Yes | The persistent names the snap holds. |
+| ` resolves ` | ` boolean ` | Yes | Whether the origin is found now. |
+| ` snap ` | ` Snap ` | Yes | The snap as saved, in the component's coordinates. |
+| ` error ` | ` string \| null ` | No | Why the origin is lost. Left out when it is found. |
+| ` frame ` | ` WorldFrame \| null ` | No | Where it is in the world. Left out when it is not found. |
+| ` inside ` | ` array<integer> ` | No | The occurrences inside it down to the part the snap is on, by id: set for an origin on a part in a later copy of a sub-assembly. Left out when there are none. |
+
+
+#### ` LinkRole `
+
+` "driver" \| "driven" `
+
+Which end of a motion link a joint is.
+
+- ` oneOf 1 ` — ` "driver" `: The joint drives the link.
+- ` oneOf 2 ` — ` "driven" `: The joint is driven by it.
+
+#### ` MadeBy `
+
+` object \| object `
+
+What a face reference says about the feature that made the face.
+
+- ` anyOf 1 ` — ` object `: The feature.
+    - ` id ` — ` integer ` (required in this object): Its id.; minimum: ` 0 `; format: ` "uint64" `
+    - ` name ` — ` string ` (required in this object): Its name.
+    - ` type ` — ` string ` (required in this object): Its type.
+- ` anyOf 2 ` — ` object `: The feature is gone.
+    - ` error ` — ` string ` (required in this object): Why there is none.
+    - ` id ` — ` integer ` (required in this object): The id the name refers to.; minimum: ` 0 `; format: ` "uint64" `
+
+#### ` NamedValue `
+
+` object `
+
+One of a joint's values, as \`joint.list\` gives it (rounded for reading).
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` limits ` | ` array \| null ` | Yes | Its limits \[min, max\] in \`unit\`, or \`null\` for none.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` name ` | ` string ` | Yes | The coordinate's name (angle, distance, slide, …). |
+| ` unit ` | ` ValueUnit ` | Yes | \`deg\` for an angle, \`mm\` for a distance. |
+| ` value ` | ` number ` | Yes | Its value, in \`unit\`.; format: ` "double" ` |
+
+
+#### ` Reference `
+
+` FaceReference \| EdgeReference `
+
+A persistent name a joint origin holds, with what it refers to.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` role ` | ` ReferenceRole ` | Yes | The part of the snap that holds the name. |
+
+
+#### ` ReferenceRole `
+
+` "face" \| "end" \| "x" \| "edge" \| "corner" `
+
+What part of the snap a reference is.
+
+- ` oneOf 1 ` — ` "face" `: The face the origin is on.
+- ` oneOf 2 ` — ` "end" `: A round origin's end face.
+- ` oneOf 3 ` — ` "x" `: The face its x axis is taken from.
+- ` oneOf 4 ` — ` "edge" `: The edge an edge origin is on.
+- ` oneOf 5 ` — ` "corner" `: The edge that gives an edge origin's corner.
+
+#### ` Snap `
+
+` object `
+
+Where a joint origin sits on its component's geometry, as saved: \`type\` is frame, face\_center, circle\_center, edge or point, with the keys that type holds: origin, pick, point, z or x as \[x, y, z\] (x may also be a face reference), face, end, edge and corner as persistent names, and for an edge origin its axis.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` type ` | ` enum ` | Yes | enum: ` ["frame", "face_center", "circle_center", "edge", "point"] ` |
+| ` axis ` | ` object ` | No |  |
+| ` corner ` | ` string ` | No |  |
+| ` edge ` | ` string ` | No |  |
+| ` end ` | ` string ` | No |  |
+| ` face ` | ` string ` | No |  |
+| ` origin ` | ` array<number> ` | No | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` pick ` | ` array<number> ` | No | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array<number> ` | No | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` not specified ` | No | A direction \[x, y, z\], or \{face, pick?\}: a face the turn is taken from. |
+| ` z ` | ` array<number> ` | No | minItems: ` 3 `; maxItems: ` 3 ` |
+
+
+#### ` SweptFrom `
+
+` object \| object `
+
+The sketch curve a face was swept from.
+
+- ` anyOf 1 ` — ` object `: The curve, in a sketch the feature takes.
+    - ` curve ` — ` string ` (required in this object): The curve's id in the sketch.
+    - ` curve_type ` — ` string \| null ` (required in this object): The curve's type (line, arc, circle, …).
+    - ` id ` — ` integer ` (required in this object): The sketch feature's id.; minimum: ` 0 `; format: ` "uint64" `
+    - ` name ` — ` string ` (required in this object): Its name.
+- ` anyOf 2 ` — ` object `: No sketch of the feature has the curve.
+    - ` curve ` — ` string ` (required in this object): The curve's id.
+    - ` error ` — ` string ` (required in this object): Why there is no such curve.
+
+#### ` ValueUnit `
+
+` "deg" \| "mm" `
+
+The unit of a joint value.
+
+- ` oneOf 1 ` — ` "deg" `: Degrees: an angle.
+- ` oneOf 2 ` — ` "mm" `: Millimetres: a distance.
+
+#### ` WorldFrame `
+
+` object `
+
+A joint origin's frame in the world.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` origin ` | ` array<number> ` | Yes | The origin \[x, y, z\], in mm.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array<number> ` | Yes | The x axis \[x, y, z\].; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` z ` | ` array<number> ` | Yes | The z axis \[x, y, z\].; minItems: ` 3 `; maxItems: ` 3 ` |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "CamLift": {
+      "description": "A cam's follower travel over one turn of the cam.",
+      "properties": {
+        "max": {
+          "description": "Its highest value.",
+          "format": "double",
+          "type": "number"
+        },
+        "min": {
+          "description": "The follower's lowest value, in `unit`.",
+          "format": "double",
+          "type": "number"
+        },
+        "rise": {
+          "description": "`max` less `min`.",
+          "format": "double",
+          "type": "number"
+        },
+        "unit": {
+          "$ref": "#/$defs/ValueUnit",
+          "description": "`deg` for an oscillating follower, `mm` for a translating one."
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "rise",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "Coupling": {
+      "description": "What the link's ratio is worked out from: `type` is gear (ra, rb, internal?, reverse?), rack_pinion (radius, reverse?), screw (pitch, reverse?) or cam (profile, follower, tip?, reverse?), with the keys that type holds.",
+      "properties": {
+        "type": {
+          "enum": [
+            "gear",
+            "rack_pinion",
+            "screw",
+            "cam"
+          ]
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "EdgeReference": {
+      "description": "What an edge's persistent name refers to: its two faces.",
+      "properties": {
+        "faces": {
+          "description": "What each of the edge's faces refers to.",
+          "items": {
+            "$ref": "#/$defs/FaceReference"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "The persistent name, as saved.",
+          "type": "string"
+        },
+        "unverified": {
+          "description": "A name saved before exact names.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "faces"
+      ],
+      "type": "object"
+    },
+    "FaceReference": {
+      "description": "What a face's persistent name refers to.",
+      "properties": {
+        "feature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MadeBy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The feature that made the face."
+        },
+        "name": {
+          "description": "The persistent name, as saved.",
+          "type": "string"
+        },
+        "role_in_feature": {
+          "description": "What the face is in the feature that made it (top, side:c1, …).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SweptFrom"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch curve a side face was swept from."
+        },
+        "unverified": {
+          "description": "A name saved before exact names, so it may not be found again.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "InspectedJoint": {
+      "description": "A joint as `joint.inspect` gives it.",
+      "properties": {
+        "a": {
+          "$ref": "#/$defs/JointSide",
+          "description": "Side a."
+        },
+        "angle": {
+          "description": "The turn about that distance, in degrees.",
+          "format": "double",
+          "type": "number"
+        },
+        "b": {
+          "$ref": "#/$defs/JointSide",
+          "description": "Side b."
+        },
+        "conflicts": {
+          "description": "Where it disagrees with the placement found through other joints.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "constraint": {
+          "description": "The assembly constraint it was made as (mate, flush…). Left out for a joint made as a joint.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dofs": {
+          "description": "The names of its coordinates.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "errors": {
+          "description": "Why the solve could not apply it.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "expressions": {
+          "$ref": "#/$defs/JointExpressions",
+          "description": "The expressions it follows. Left out when it has none."
+        },
+        "flip": {
+          "description": "Whether b's z lies along a's.",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "The joint, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "links": {
+          "description": "The motion links it takes part in.",
+          "items": {
+            "$ref": "#/$defs/JointLink"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Its name.",
+          "type": "string"
+        },
+        "offset": {
+          "description": "The distance from a's frame to b's along z, in mm.",
+          "format": "double",
+          "type": "number"
+        },
+        "suppressed": {
+          "description": "Whether the joint is suppressed.",
+          "type": "boolean"
+        },
+        "type": {
+          "$ref": "#/$defs/JointKindName",
+          "description": "Its type."
+        },
+        "values": {
+          "description": "Its values as the solver places them, as joint.list gives them.",
+          "items": {
+            "$ref": "#/$defs/NamedValue"
+          },
+          "type": "array"
+        },
+        "visible": {
+          "description": "Whether the joint is shown in the viewport.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "suppressed",
+        "visible",
+        "flip",
+        "offset",
+        "angle",
+        "values",
+        "dofs",
+        "a",
+        "b",
+        "links",
+        "errors",
+        "conflicts"
+      ],
+      "type": "object"
+    },
+    "JointExpressions": {
+      "description": "The expressions a joint's numbers follow, over the design's parameters.",
+      "properties": {
+        "angle": {
+          "description": "The angle's expression.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "offset": {
+          "description": "The offset's expression.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "values": {
+          "description": "The expression of each value by index, `null` for a value that is a number.",
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "JointKindName": {
+      "description": "A joint's type as the replies name it.",
+      "enum": [
+        "rigid",
+        "revolute",
+        "slider",
+        "cylindrical",
+        "pin_slot",
+        "planar",
+        "ball",
+        "parallel",
+        "perpendicular",
+        "angle",
+        "point_on_plane",
+        "point_on_line",
+        "line_on_plane"
+      ],
+      "type": "string"
+    },
+    "JointLink": {
+      "description": "A motion link a joint takes part in.",
+      "properties": {
+        "a": {
+          "description": "The driving joint, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "b": {
+          "description": "The driven joint, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "coupling": {
+          "$ref": "#/$defs/Coupling",
+          "description": "What the ratio is worked out from, for a gear, a rack and pinion, a screw or a cam."
+        },
+        "error": {
+          "description": "Why the coupling can't be worked out now.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ia": {
+          "description": "The driving value's index.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ib": {
+          "description": "The driven value's index.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "index": {
+          "description": "The link's index.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "lift": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CamLift"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A cam's follower travel: `null` when its table is not whole (a hand-edited file). Only for\na cam."
+        },
+        "offset": {
+          "description": "In b's units (`unit`).",
+          "format": "double",
+          "type": "number"
+        },
+        "ratio": {
+          "description": "b's units per a's, per degree: b = ratio · a + offset. A cam has a `lift` instead.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "role": {
+          "$ref": "#/$defs/LinkRole",
+          "description": "Whether the joint drives it or is driven by it."
+        },
+        "unit": {
+          "$ref": "#/$defs/ValueUnit",
+          "description": "b's unit."
+        }
+      },
+      "required": [
+        "index",
+        "role",
+        "a",
+        "ia",
+        "b",
+        "ib",
+        "offset",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "JointSide": {
+      "description": "One of a joint's origins.",
+      "properties": {
+        "component": {
+          "description": "The component it places, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "component_name": {
+          "description": "The component's name (`root` for the root).",
+          "type": "string"
+        },
+        "error": {
+          "description": "Why the origin is lost. Left out when it is found.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "frame": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WorldFrame"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Where it is in the world. Left out when it is not found."
+        },
+        "inside": {
+          "description": "The occurrences inside it down to the part the snap is on, by id: set for an origin on a\npart in a later copy of a sub-assembly. Left out when there are none.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "occurrence": {
+          "description": "The occurrence the origin is on, by id (0 is the root).",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "occurrence_name": {
+          "description": "Its name (`root` for the root).",
+          "type": "string"
+        },
+        "path": {
+          "description": "The occurrence names from the top of the assembly down, with `/` between.",
+          "type": "string"
+        },
+        "references": {
+          "description": "The persistent names the snap holds.",
+          "items": {
+            "$ref": "#/$defs/Reference"
+          },
+          "type": "array"
+        },
+        "resolves": {
+          "description": "Whether the origin is found now.",
+          "type": "boolean"
+        },
+        "snap": {
+          "$ref": "#/$defs/Snap",
+          "description": "The snap as saved, in the component's coordinates."
+        }
+      },
+      "required": [
+        "occurrence",
+        "occurrence_name",
+        "component",
+        "component_name",
+        "path",
+        "snap",
+        "references",
+        "resolves"
+      ],
+      "type": "object"
+    },
+    "LinkRole": {
+      "description": "Which end of a motion link a joint is.",
+      "oneOf": [
+        {
+          "const": "driver",
+          "description": "The joint drives the link.",
+          "type": "string"
+        },
+        {
+          "const": "driven",
+          "description": "The joint is driven by it.",
+          "type": "string"
+        }
+      ]
+    },
+    "MadeBy": {
+      "anyOf": [
+        {
+          "description": "The feature.",
+          "properties": {
+            "id": {
+              "description": "Its id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "description": "Its name.",
+              "type": "string"
+            },
+            "type": {
+              "description": "Its type.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The feature is gone.",
+          "properties": {
+            "error": {
+              "description": "Why there is none.",
+              "type": "string"
+            },
+            "id": {
+              "description": "The id the name refers to.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id",
+            "error"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "What a face reference says about the feature that made the face."
+    },
+    "NamedValue": {
+      "description": "One of a joint's values, as `joint.list` gives it (rounded for reading).",
+      "properties": {
+        "limits": {
+          "description": "Its limits [min, max] in `unit`, or `null` for none.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The coordinate's name (angle, distance, slide, …).",
+          "type": "string"
+        },
+        "unit": {
+          "$ref": "#/$defs/ValueUnit",
+          "description": "`deg` for an angle, `mm` for a distance."
+        },
+        "value": {
+          "description": "Its value, in `unit`.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "unit",
+        "limits"
+      ],
+      "type": "object"
+    },
+    "Reference": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaceReference",
+          "description": "A face."
+        },
+        {
+          "$ref": "#/$defs/EdgeReference",
+          "description": "An edge."
+        }
+      ],
+      "description": "A persistent name a joint origin holds, with what it refers to.",
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/ReferenceRole",
+          "description": "The part of the snap that holds the name."
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "type": "object"
+    },
+    "ReferenceRole": {
+      "description": "What part of the snap a reference is.",
+      "oneOf": [
+        {
+          "const": "face",
+          "description": "The face the origin is on.",
+          "type": "string"
+        },
+        {
+          "const": "end",
+          "description": "A round origin's end face.",
+          "type": "string"
+        },
+        {
+          "const": "x",
+          "description": "The face its x axis is taken from.",
+          "type": "string"
+        },
+        {
+          "const": "edge",
+          "description": "The edge an edge origin is on.",
+          "type": "string"
+        },
+        {
+          "const": "corner",
+          "description": "The edge that gives an edge origin's corner.",
+          "type": "string"
+        }
+      ]
+    },
+    "Snap": {
+      "description": "Where a joint origin sits on its component's geometry, as saved: `type` is frame, face_center, circle_center, edge or point, with the keys that type holds: origin, pick, point, z or x as [x, y, z] (x may also be a face reference), face, end, edge and corner as persistent names, and for an edge origin its axis.",
+      "properties": {
+        "axis": {
+          "type": "object"
+        },
+        "corner": {
+          "type": "string"
+        },
+        "edge": {
+          "type": "string"
+        },
+        "end": {
+          "type": "string"
+        },
+        "face": {
+          "type": "string"
+        },
+        "origin": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "pick": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "point": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "type": {
+          "enum": [
+            "frame",
+            "face_center",
+            "circle_center",
+            "edge",
+            "point"
+          ]
+        },
+        "x": {
+          "description": "A direction [x, y, z], or {face, pick?}: a face the turn is taken from."
+        },
+        "z": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "SweptFrom": {
+      "anyOf": [
+        {
+          "description": "The curve, in a sketch the feature takes.",
+          "properties": {
+            "curve": {
+              "description": "The curve's id in the sketch.",
+              "type": "string"
+            },
+            "curve_type": {
+              "description": "The curve's type (line, arc, circle, …).",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "id": {
+              "description": "The sketch feature's id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "description": "Its name.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "curve",
+            "curve_type"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "No sketch of the feature has the curve.",
+          "properties": {
+            "curve": {
+              "description": "The curve's id.",
+              "type": "string"
+            },
+            "error": {
+              "description": "Why there is no such curve.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "curve",
+            "error"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "The sketch curve a face was swept from."
+    },
+    "ValueUnit": {
+      "description": "The unit of a joint value.",
+      "oneOf": [
+        {
+          "const": "deg",
+          "description": "Degrees: an angle.",
+          "type": "string"
+        },
+        {
+          "const": "mm",
+          "description": "Millimetres: a distance.",
+          "type": "string"
+        }
+      ]
+    },
+    "WorldFrame": {
+      "description": "A joint origin's frame in the world.",
+      "properties": {
+        "origin": {
+          "description": "The origin [x, y, z], in mm.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "x": {
+          "description": "The x axis [x, y, z].",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "z": {
+          "description": "The z axis [x, y, z].",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "origin",
+        "z",
+        "x"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `joint.inspect` returns.",
+  "properties": {
+    "joints": {
+      "description": "The joint asked for, or every joint.",
+      "items": {
+        "$ref": "#/$defs/InspectedJoint"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "joints"
+  ],
+  "title": "InspectJointResult",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+joint?: id|name (default: every joint) → joints: [{id, name, type, suppressed, visible, flip, offset (mm), angle (deg), values: as joint.list gives them, dofs, expressions?: {offset?, angle?, values?}, a, b: {occurrence, occurrence_name, component, component_name, path (occurrence names from the top, `/` between), snap (as saved: type, pick, face, end, edge, corner, x, point, z, in the component's coordinates), references: [{role: face|end|x|edge|corner, name, role_in_feature?: (top, side:c1…), feature?: {id, name, type} (the feature that made the face; error when it is gone), sketch?: {id, name, curve, curve_type} (a face swept from a sketch curve), faces?: [an edge's two faces], unverified?: a name saved before exact names}], resolves, frame?: {origin, z, x} in the world, error?: why the origin is lost}, links: [{index, role: driver|driven, …as joint.list}], errors, conflicts}] (reads only: nothing changes)
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "inspect",
+  "id": "joint.inspect",
+  "label": "Inspect Joint",
+  "panel": "",
+  "params": "joint?: id|name (default: every joint) → joints: [{id, name, type, suppressed, visible, flip, offset (mm), angle (deg), values: as joint.list gives them, dofs, expressions?: {offset?, angle?, values?}, a, b: {occurrence, occurrence_name, component, component_name, path (occurrence names from the top, `/` between), snap (as saved: type, pick, face, end, edge, corner, x, point, z, in the component's coordinates), references: [{role: face|end|x|edge|corner, name, role_in_feature?: (top, side:c1…), feature?: {id, name, type} (the feature that made the face; error when it is gone), sketch?: {id, name, curve, curve_type} (a face swept from a sketch curve), faces?: [an edge's two faces], unverified?: a name saved before exact names}], resolves, frame?: {origin, z, x} in the world, error?: why the origin is lost}, links: [{index, role: driver|driven, …as joint.list}], errors, conflicts}] (reads only: nothing changes)",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/joint.inspect.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/joint.inspect.md) | unchanged | output: modified |
+| [0.48.1](../../0.48.1/commands/joint.inspect.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/joint.inspect.md) | metadata changed | input: modified, output: modified |
+| 0.43.0 (current) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/joint.inspect.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

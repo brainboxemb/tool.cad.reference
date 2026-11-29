@@ -1,0 +1,58 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "appearance",
+  "referenceKind": "command",
+  "referenceVersion": "0.45.0",
+  "title": "appearance.chain",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/commands/appearance.chain.html"
+}
+
+Appearance Chain
+
+[Registry JSON](../../../../solidcraft/0.45.0/commands/appearance.chain.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/appearance.chain.json)
+
+## Input JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Output JSON Schema
+
+Upstream returned null: no typed schema is published for this field.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+target: {body: name} | {body: name, face: zero-based model.faces index} | {component: name or id}; a placed copy's name (`KB (K:2)`, `K:2`) means the body or component it shows. Returns steps [{step: face|body|component|material, look: {name,color,opacity,pbr?} or null}] in precedence order and active (step or null). Component material is the common default look of its directly owned bodies, null if mixed/empty. Imported paint is a display fallback outside the four steps. Read-only; no dialogs
+```
+
+```json
+{
+  "disabled_reason": null,
+  "enabled": true,
+  "icon": "inspect",
+  "id": "appearance.chain",
+  "label": "Appearance Chain",
+  "panel": "",
+  "params": "target: {body: name} | {body: name, face: zero-based model.faces index} | {component: name or id}; a placed copy's name (`KB (K:2)`, `K:2`) means the body or component it shows. Returns steps [{step: face|body|component|material, look: {name,color,opacity,pbr?} or null}] in precedence order and active (step or null). Component material is the common default look of its directly owned bodies, null if mixed/empty. Imported paint is a display fallback outside the four steps. Read-only; no dialogs",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/appearance.chain.md) | unchanged | unchanged |
+| [0.49.0](../../0.49.0/commands/appearance.chain.md) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/appearance.chain.md) | unchanged | input: introduced, output: introduced |
+| 0.45.0 (current) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/appearance.chain.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/appearance.chain.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.

@@ -1,0 +1,363 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceCategory": "sketch",
+  "referenceKind": "command",
+  "referenceVersion": "0.49.0",
+  "title": "sketch.loose_ends",
+  "type": "reference",
+  "url": "/solidcraft/0.49.0/commands/sketch.loose_ends.html"
+}
+
+Loose Ends
+
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.loose_ends.json)
+
+[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.loose_ends.json)
+
+## Input JSON Schema
+
+The ends of a sketch's profile curves (not construction, projected or text curves) that can make a profile fail.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` sketch ` | ` SketchTarget \| null ` | No |  |
+
+
+### Structure: ` sketch `
+
+- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 2 ` — ` null `
+
+### Referenced types
+
+#### ` SketchTarget `
+
+` integer \| string `
+
+The sketch: its feature id or its name (default: the one being edited).
+
+- ` anyOf 1 ` — ` integer `: minimum: ` 0 `
+- ` anyOf 2 ` — ` string `
+
+### Exact Input JSON Schema
+
+```json
+{
+  "$defs": {
+    "SketchTarget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "The sketch: its feature id or its name (default: the one being edited)."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The ends of a sketch's profile curves (not construction, projected or text curves) that can\nmake a profile fail.",
+  "properties": {
+    "sketch": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SketchTarget"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "title": "LooseEndsParams",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Output JSON Schema
+
+What \`sketch.loose\_ends\` returns.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` open ` | ` array<OpenEnd> ` | Yes | Ends that touch no other profile curve: no profile runs through them. |
+| ` untied ` | ` array<UntiedEnd> ` | Yes | Ends that touch another curve only by position: the profile closes now, but nothing keeps it closed when a dimension changes. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+
+
+### Structure: ` open `
+
+- ` Array item ` — ` OpenEnd `
+
+### Structure: ` param_warnings `
+
+- ` Array item ` — ` string `
+
+### Structure: ` untied `
+
+- ` Array item ` — ` UntiedEnd `
+
+### Referenced types
+
+#### ` OpenEnd `
+
+` object `
+
+An end that touches nothing.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` at ` | ` array \| null ` | Yes | Where it is, in sketch coordinates.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` curve ` | ` string \| null ` | Yes | The profile curve it ends. |
+| ` point ` | ` string \| null ` | Yes | The end's point id. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+#### ` Touches `
+
+` object \| object `
+
+What an untied end touches.
+
+- ` oneOf 1 ` — ` object `: Another curve's end, by point id.
+    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
+    - ` point ` — ` string \| null ` (required in this object)
+- ` oneOf 2 ` — ` object `: A curve, by id.
+    - ` curve ` — ` string \| null ` (required in this object)
+    - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
+
+#### ` UntiedEnd `
+
+` object `
+
+An end that touches another curve only by position.
+
+| Field | Type | Required here | Description / constraints |
+| --- | --- | --- | --- |
+| ` at ` | ` array \| null ` | Yes | Where it is, in sketch coordinates.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` curve ` | ` string \| null ` | Yes | The curve it ends. |
+| ` point ` | ` string \| null ` | Yes | The end's point id. |
+| ` touches ` | ` Touches ` | Yes | What it touches: another curve's end, or a curve. |
+| ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
+
+
+### Exact Output JSON Schema
+
+```json
+{
+  "$defs": {
+    "OpenEnd": {
+      "description": "An end that touches nothing.",
+      "properties": {
+        "at": {
+          "description": "Where it is, in sketch coordinates.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "curve": {
+          "description": "The profile curve it ends.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "point": {
+          "description": "The end's point id.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "point",
+        "curve",
+        "at"
+      ],
+      "type": "object"
+    },
+    "Touches": {
+      "description": "What an untied end touches.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Another curve's end, by point id.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "point": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "point"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A curve, by id.",
+          "properties": {
+            "curve": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "curve"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "UntiedEnd": {
+      "description": "An end that touches another curve only by position.",
+      "properties": {
+        "at": {
+          "description": "Where it is, in sketch coordinates.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "curve": {
+          "description": "The curve it ends.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "point": {
+          "description": "The end's point id.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "touches": {
+          "$ref": "#/$defs/Touches",
+          "description": "What it touches: another curve's end, or a curve."
+        }
+      },
+      "required": [
+        "point",
+        "curve",
+        "at",
+        "touches"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What `sketch.loose_ends` returns.",
+  "properties": {
+    "finished_sketch": {
+      "description": "Name of the sketch finished before this edit started.",
+      "type": "string"
+    },
+    "open": {
+      "description": "Ends that touch no other profile curve: no profile runs through them.",
+      "items": {
+        "$ref": "#/$defs/OpenEnd"
+      },
+      "type": "array"
+    },
+    "param_warnings": {
+      "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "untied": {
+      "description": "Ends that touch another curve only by position: the profile closes now, but nothing keeps\nit closed when a dimension changes.",
+      "items": {
+        "$ref": "#/$defs/UntiedEnd"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "open",
+    "untied"
+  ],
+  "title": "LooseEnds",
+  "type": "object"
+}
+```
+
+Required flags describe the current object only. The exact JSON Schema remains authoritative.
+
+## Registry metadata
+
+Native parameter summary:
+
+```text
+sketch?: id|name (default active): the ends of profile curves (not construction, projected or text) that can make a profile fail. open: [{point, curve, at}] ends that touch no other profile curve (no profile runs through them); untied: [{point, curve, at, touches: {point}|{curve}}] ends that touch another curve only by position (the profile closes now, but nothing keeps it closed when a dimension changes)
+```
+
+```json
+{
+  "disabled_reason": "no sketch is being edited (Create Sketch or Edit Sketch first)",
+  "enabled": false,
+  "icon": "c_coincident",
+  "id": "sketch.loose_ends",
+  "label": "Loose Ends",
+  "panel": "",
+  "params": "sketch?: id|name (default active): the ends of profile curves (not construction, projected or text) that can make a profile fail. open: [{point, curve, at}] ends that touch no other profile curve (no profile runs through them); untied: [{point, curve, at, touches: {point}|{curve}}] ends that touch another curve only by position (the profile closes now, but nothing keeps it closed when a dimension changes)",
+  "shortcut": null,
+  "tab": ""
+}
+```
+
+## Version history
+
+| Version | Registry | Typed schema |
+| --- | --- | --- |
+| [0.50.0](../../0.50.0/commands/sketch.loose_ends.md) | unchanged | unchanged |
+| 0.49.0 (current) | unchanged | unchanged |
+| [0.48.1](../../0.48.1/commands/sketch.loose_ends.md) | unchanged | output: modified |
+| [0.45.0](../../0.45.0/commands/sketch.loose_ends.md) | unchanged | unchanged |
+| [0.43.0](../../0.43.0/commands/sketch.loose_ends.md) | unchanged | unchanged |
+| [0.42.0](../../0.42.0/commands/sketch.loose_ends.md) | baseline | not compared |
+
+Metadata changes are not a compatibility guarantee.
