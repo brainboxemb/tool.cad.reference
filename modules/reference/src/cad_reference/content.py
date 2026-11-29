@@ -112,7 +112,7 @@ def mitcad_content(out, content, item):
              link("Upstream license", native_link(relative, prefix / "LICENSE")), ""]
     if "native_compared_to" in item:
         old = item["native_compared_to"]
-        lines.extend([f"## Native changes from {old}", "",
+        lines.extend([f"**Native changes from {old}**", "",
                       link("Exact native JSON diff", native_link(relative, prefix / f"native-changes-from-{old}.json")), "",
                       *table(("Category", "Added", "Removed", "Changed"), [
                           (text(kind), str(delta["added"]), str(delta["removed"]), str(delta["changed"]))
