@@ -1,0 +1,63 @@
+[
+  {
+    "id": "storage.put_blob",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Write one of the calling plugin's files: one undoable edit.",
+      "properties": {
+        "append": {
+          "default": false,
+          "description": "Add the bytes to the end of the file instead of replacing it, to write a large file in parts.",
+          "type": "boolean"
+        },
+        "cache": {
+          "default": false,
+          "description": "A file the plugin can make again (a cached toolpath): a save may drop it.",
+          "type": "boolean"
+        },
+        "data": {
+          "description": "The bytes, base64.",
+          "type": "string"
+        },
+        "name": {
+          "description": "A relative path of plain names (letters, digits, `.`, `_`, `-`; none starting with `.`).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "data"
+      ],
+      "title": "StoragePutBlobParams",
+      "type": "object"
+    },
+    "label": "Write Plugin File",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `storage.put_blob` left.",
+      "properties": {
+        "bytes": {
+          "description": "The file's size now.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cache": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "cache",
+        "bytes"
+      ],
+      "title": "BlobWritten",
+      "type": "object"
+    },
+    "params": "name: plain relative path, data: base64 bytes, cache?: bool (a file the plugin can make again), append?: bool (add to the end) \u2192 writes one of the running plugin's files in the design (256 MiB in all); only from a plugin's own run; one undoable edit"
+  }
+]

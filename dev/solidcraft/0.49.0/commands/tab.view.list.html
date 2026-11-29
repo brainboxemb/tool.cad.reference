@@ -5,4 +5,326 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="tab.view.list.json">Raw command JSON</a></nav><h1>List Views</h1><p><code>tab.view.list</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>no parameters → views: [{id, kind, name, subject?, active}] of the shown design in tab order; read-only</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;list&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/tab.view.list.html">0.43.0</a></li><li><a href="../../0.45.0/commands/tab.view.list.html">0.45.0</a></li><li><a href="../../0.48.1/commands/tab.view.list.html">0.48.1</a></li><li><a href="../../0.50.0/commands/tab.view.list.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="tab.view.list.json">Raw command JSON</a></nav><h1>List Views</h1><p><code>tab.view.list</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>no parameters → views: [{id, kind, name, subject?, active}] of the shown design in tab order; read-only</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;list&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/tab.view.list.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;`tab.view.reopen` and `tab.view.list` take no parameters.&quot;,
+  &quot;title&quot;: &quot;TabViewNoParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;TabViewEdge&quot;: {
+      &quot;description&quot;: &quot;Which side of the active view another view is shown on.&quot;,
+      &quot;enum&quot;: [
+        &quot;left&quot;,
+        &quot;right&quot;,
+        &quot;top&quot;,
+        &quot;bottom&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;TabViewInfo&quot;: {
+      &quot;description&quot;: &quot;One view in a `tab.view.list` reply.&quot;,
+      &quot;properties&quot;: {
+        &quot;active&quot;: {
+          &quot;description&quot;: &quot;Whether it is the view shown.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;id&quot;: {
+          &quot;description&quot;: &quot;Unique within the design while it is open.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;kind&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/TabViewKind&quot;
+        },
+        &quot;name&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;subject&quot;: {
+          &quot;description&quot;: &quot;The sheet it shows, when it shows one.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;kind&quot;,
+        &quot;name&quot;,
+        &quot;active&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;TabViewKind&quot;: {
+      &quot;description&quot;: &quot;What a view shows of its design.&quot;,
+      &quot;enum&quot;: [
+        &quot;model&quot;,
+        &quot;sheet&quot;,
+        &quot;render&quot;,
+        &quot;animation&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;TabViewLayout&quot;: {
+      &quot;description&quot;: &quot;How the window lays its Model views out side by side.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;enum&quot;: [
+            &quot;side_by_side&quot;,
+            &quot;stacked&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;single&quot;,
+          &quot;description&quot;: &quot;One view at a time.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;large_and_two&quot;,
+          &quot;description&quot;: &quot;One large view and two small ones.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;grid&quot;,
+          &quot;description&quot;: &quot;Two by two.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    },
+    &quot;TabViewPlacement&quot;: {
+      &quot;description&quot;: &quot;The destination of a view within the window showing the design.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;An empty cell, numbered from zero in reading order.&quot;,
+          &quot;properties&quot;: {
+            &quot;finished_sketch&quot;: {
+              &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;index&quot;: {
+              &quot;format&quot;: &quot;uint&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;empty&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;index&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;Replace the view in this cell or swap positions if both views are shown.&quot;,
+          &quot;properties&quot;: {
+            &quot;finished_sketch&quot;: {
+              &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;replace&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;target&quot;: {
+              &quot;format&quot;: &quot;uint64&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;target&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;Split this cell and place the view on the given edge.&quot;,
+          &quot;properties&quot;: {
+            &quot;edge&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/TabViewEdge&quot;
+            },
+            &quot;finished_sketch&quot;: {
+              &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;split&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;target&quot;: {
+              &quot;format&quot;: &quot;uint64&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;target&quot;,
+            &quot;edge&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What the `tab.view.*` commands return. The engine echoes the request it checked (the keys\nthe call gave); the window then fills in `id` (the view it opened, closed or now shows) and,\nfor `tab.view.list`, `views`. The design is not changed and nothing is added to undo.&quot;,
+  &quot;properties&quot;: {
+    &quot;edge&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/TabViewEdge&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The side asked for (`tab.view.beside`).&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;from&quot;: {
+      &quot;description&quot;: &quot;The place asked to move from (`tab.view.move`).&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;id&quot;: {
+      &quot;description&quot;: &quot;The view acted on: asked for, or (from the window) the one opened, reopened, closed or\nnow shown.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;index&quot;: {
+      &quot;description&quot;: &quot;The place asked for (`tab.view.activate`).&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;kind&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/TabViewKind&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The kind asked for.&quot;
+    },
+    &quot;layout&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/TabViewLayout&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The layout asked for (`tab.view.layout`).&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The name asked for, trimmed (`tab.view.rename`).&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;placement&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/TabViewPlacement&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;An explicit cell and position asked for by `tab.view.beside`.&quot;
+    },
+    &quot;reuse&quot;: {
+      &quot;description&quot;: &quot;Whether reuse was asked for (after the default).&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;shown&quot;: {
+      &quot;description&quot;: &quot;How many views the window shows together after the call (from the window).&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;subject&quot;: {
+      &quot;description&quot;: &quot;The subject asked for.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;to&quot;: {
+      &quot;description&quot;: &quot;The place asked to move to (`tab.view.move`).&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;views&quot;: {
+      &quot;description&quot;: &quot;The views of the shown design in tab order (`tab.view.list`, from the window).&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/TabViewInfo&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;window&quot;: {
+      &quot;description&quot;: &quot;The window asked for.&quot;,
+      &quot;format&quot;: &quot;uint32&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;title&quot;: &quot;TabViewReply&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/tab.view.list.html">0.43.0</a></li><li><a href="../../0.45.0/commands/tab.view.list.html">0.45.0</a></li><li><a href="../../0.48.1/commands/tab.view.list.html">0.48.1</a></li><li><a href="../../0.50.0/commands/tab.view.list.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

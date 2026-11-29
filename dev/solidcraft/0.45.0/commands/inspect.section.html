@@ -5,4 +5,365 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="inspect.section.json">Raw command JSON</a></nav><h1>Section Analysis</h1><p><code>inspect.section</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>plane: XY|XZ|YZ | construction plane name or id | {origin, normal}; offset?: expr, how far the cut moves against the plane&#x27;s normal as given (before any flip), so a positive distance cuts more away: into the part from a face&#x27;s outward plane (XY: -Z, XZ: -Y, YZ: -X; negative moves it the other way); at?: expr, the cut&#x27;s world coordinate on the named plane&#x27;s axis (XY: Z, XZ: Y, YZ: X), instead of offset; flip?: bool (hide the other side; the plane stays where it is); hatch?: bool (hatch the cut faces, in each body&#x27;s colour; default true, or as it was with add or replace); add?: bool (add the plane to the section, starting one if there is none, instead of replacing it: each plane hides what lies on its positive side, so the section keeps only what every plane keeps, a quarter for two square planes; at most 6 planes, hidden ones included; the new plane takes the lowest id no plane has); replace?: a plane&#x27;s id (move that plane to `plane`, keeping its id and the others; a hidden one is shown); or remove: a plane&#x27;s id (take that plane out; the last turns the section off); or hide / show: a plane&#x27;s id or [ids] (a hidden plane stays in the section and cuts nothing until shown); or folder: false (hide the Analysis folder: the planes on show stop cutting and come back with folder: true; while it is hidden, hide and show change only which planes come back, and a plane added or moved shows it again, with them); or clear: true (all planes). Each change is one undo step; the design is untouched. Returns section: the plane made {id, origin, normal, hatch, and for a named plane axis and at} (null when the section is off, or for remove, hide, show and folder), planes: [{id, origin, normal, hidden}], every plane of the section by id, and folder: null, or while the folder is hidden the ids that come back with it</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;section&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSPECT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/inspect.section.html">0.42.0</a></li><li><a href="../../0.43.0/commands/inspect.section.html">0.43.0</a></li><li><a href="../../0.48.1/commands/inspect.section.html">0.48.1</a></li><li><a href="../../0.49.0/commands/inspect.section.html">0.49.0</a></li><li><a href="../../0.50.0/commands/inspect.section.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="inspect.section.json">Raw command JSON</a></nav><h1>Section Analysis</h1><p><code>inspect.section</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>plane: XY|XZ|YZ | construction plane name or id | {origin, normal}; offset?: expr, how far the cut moves against the plane&#x27;s normal as given (before any flip), so a positive distance cuts more away: into the part from a face&#x27;s outward plane (XY: -Z, XZ: -Y, YZ: -X; negative moves it the other way); at?: expr, the cut&#x27;s world coordinate on the named plane&#x27;s axis (XY: Z, XZ: Y, YZ: X), instead of offset; flip?: bool (hide the other side; the plane stays where it is); hatch?: bool (hatch the cut faces, in each body&#x27;s colour; default true, or as it was with add or replace); add?: bool (add the plane to the section, starting one if there is none, instead of replacing it: each plane hides what lies on its positive side, so the section keeps only what every plane keeps, a quarter for two square planes; at most 6 planes, hidden ones included; the new plane takes the lowest id no plane has); replace?: a plane&#x27;s id (move that plane to `plane`, keeping its id and the others; a hidden one is shown); or remove: a plane&#x27;s id (take that plane out; the last turns the section off); or hide / show: a plane&#x27;s id or [ids] (a hidden plane stays in the section and cuts nothing until shown); or folder: false (hide the Analysis folder: the planes on show stop cutting and come back with folder: true; while it is hidden, hide and show change only which planes come back, and a plane added or moved shows it again, with them); or clear: true (all planes). Each change is one undo step; the design is untouched. Returns section: the plane made {id, origin, normal, hatch, and for a named plane axis and at} (null when the section is off, or for remove, hide, show and folder), planes: [{id, origin, normal, hidden}], every plane of the section by id, and folder: null, or while the folder is hidden the ids that come back with it</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;section&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSPECT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/inspect.section.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;AxisDir&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*[XYZxyz][\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;An axis: X, Y or Z (any case), or a direction [x, y, z] that isn&#x27;t zero.&quot;
+    },
+    &quot;LengthExpr&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;maxLength&quot;: 4096,
+          &quot;minLength&quot;: 1,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A length: a number in the design&#x27;s length unit, or an expression such as \&quot;w / 2\&quot; or \&quot;30 mm\&quot;.&quot;
+    },
+    &quot;Plane&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;normal&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/AxisDir&quot;
+            },
+            &quot;origin&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;normal&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;PlaneIds&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;uint64&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;One plane&#x27;s id or a list of them.&quot;
+    },
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;add&quot;: {
+      &quot;description&quot;: &quot;Add the plane to the section instead of replacing it (at most 6 planes).&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;at&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;World coordinate on a named plane&#x27;s normal axis; mutually exclusive with offset.&quot;
+    },
+    &quot;clear&quot;: {
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;flip&quot;: {
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;folder&quot;: {
+      &quot;description&quot;: &quot;The Analysis folder&#x27;s eye: false hides the planes on show until true brings them back.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;hatch&quot;: {
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;hide&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/PlaneIds&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Hide planes (by id): they stay in the section and cut nothing.&quot;
+    },
+    &quot;offset&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Signed distance against the original plane normal (positive cuts more away), in design units or an expression.&quot;
+    },
+    &quot;plane&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Plane&quot;,
+      &quot;description&quot;: &quot;Required unless clearing. XY/XZ/YZ, construction name/id, or {origin?,normal}.&quot;
+    },
+    &quot;remove&quot;: {
+      &quot;description&quot;: &quot;Take this plane (by id) out of the section.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;replace&quot;: {
+      &quot;description&quot;: &quot;Move this plane (by id) to `plane`, keeping the others.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;show&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/PlaneIds&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Show hidden planes (by id) again.&quot;
+    }
+  },
+  &quot;title&quot;: &quot;SectionParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Section&quot;: {
+      &quot;properties&quot;: {
+        &quot;at&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;axis&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;hatch&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;id&quot;: {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;normal&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;origin&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;origin&quot;,
+        &quot;normal&quot;,
+        &quot;hatch&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;SectionPlaneState&quot;: {
+      &quot;properties&quot;: {
+        &quot;hidden&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;id&quot;: {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;normal&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;origin&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;origin&quot;,
+        &quot;normal&quot;,
+        &quot;hidden&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;properties&quot;: {
+    &quot;folder&quot;: {
+      &quot;description&quot;: &quot;While the Analysis folder is hidden: the ids that come back with it.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;uint64&quot;,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;param_warnings&quot;: {
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;planes&quot;: {
+      &quot;description&quot;: &quot;Every plane of the section, by id.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/SectionPlaneState&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;section&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Section&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;section&quot;,
+    &quot;planes&quot;,
+    &quot;folder&quot;
+  ],
+  &quot;title&quot;: &quot;SectionResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/inspect.section.html">0.42.0</a></li><li><a href="../../0.43.0/commands/inspect.section.html">0.43.0</a></li><li><a href="../../0.48.1/commands/inspect.section.html">0.48.1</a></li><li><a href="../../0.49.0/commands/inspect.section.html">0.49.0</a></li><li><a href="../../0.50.0/commands/inspect.section.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

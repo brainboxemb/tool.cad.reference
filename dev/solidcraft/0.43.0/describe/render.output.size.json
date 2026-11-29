@@ -1,0 +1,69 @@
+[
+  {
+    "id": "render.output.size",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "`render.output.size`: the Render workspace's output-size draft. The command answers with what it\nwas given, so this one type describes the call and the answer, as [`ResultIndex`] does for the\nretained-result commands. The range is what the command accepts and refuses; it is stated here for\nthe caller, and the handler keeps its own message for a size outside it, in both parameter-check\nmodes, because the check does not read ranges.",
+      "properties": {
+        "custom": {
+          "description": "The size was typed rather than chosen from the listed sizes. Default: false; an answer leaves\nthe key out unless it is true.",
+          "type": "boolean"
+        },
+        "height": {
+          "description": "Output height in pixels, 1..16384, with the same limits as the width.",
+          "format": "uint32",
+          "maximum": 16384,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "width": {
+          "description": "Output width in pixels, 1..16384. The UI separately limits new choices to 8192 per side and\n33554432 output pixels; the command itself accepts the wider range.",
+          "format": "uint32",
+          "maximum": 16384,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "title": "OutputSize",
+      "type": "object"
+    },
+    "label": "Set Render Output Size",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "`render.output.size`: the Render workspace's output-size draft. The command answers with what it\nwas given, so this one type describes the call and the answer, as [`ResultIndex`] does for the\nretained-result commands. The range is what the command accepts and refuses; it is stated here for\nthe caller, and the handler keeps its own message for a size outside it, in both parameter-check\nmodes, because the check does not read ranges.",
+      "properties": {
+        "custom": {
+          "description": "The size was typed rather than chosen from the listed sizes. Default: false; an answer leaves\nthe key out unless it is true.",
+          "type": "boolean"
+        },
+        "height": {
+          "description": "Output height in pixels, 1..16384, with the same limits as the width.",
+          "format": "uint32",
+          "maximum": 16384,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "width": {
+          "description": "Output width in pixels, 1..16384. The UI separately limits new choices to 8192 per side and\n33554432 output pixels; the command itself accepts the wider range.",
+          "format": "uint32",
+          "maximum": 16384,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "title": "OutputSize",
+      "type": "object"
+    },
+    "params": "width, height: 1..16384; custom?: bool. Validated Render output draft request; headless echo only, no design edits or job. The UI separately limits new selections to 8192 per side, 33554432 output pixels and the selected rendering profile."
+  }
+]

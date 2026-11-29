@@ -5,4 +5,274 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.library.studio.apply.json">Raw command JSON</a></nav><h1>Apply Authored Studio Lights</h1><p><code>render.library.studio.apply</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>rig: id, variant, center_mm and subject_extent_mm; name; set?: typed CPU/GPU setup patch; expected_revision?:u64; enable_indirect?:false (explicit CPU Sun adoption after review); replace_lighting_and_environment:true required. Saves the explicit rig projection in one undo, removing prior lighting/environment only with that confirmation. Subject clearance still needs review; passive cards are never silently omitted.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;settings&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.library.studio.apply.html">0.42.0</a></li><li><a href="../../0.43.0/commands/render.library.studio.apply.html">0.43.0</a></li><li><a href="../../0.45.0/commands/render.library.studio.apply.html">0.45.0</a></li><li><a href="../../0.49.0/commands/render.library.studio.apply.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.library.studio.apply.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.library.studio.apply.json">Raw command JSON</a></nav><h1>Apply Authored Studio Lights</h1><p><code>render.library.studio.apply</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>rig: id, variant, center_mm and subject_extent_mm; name; set?: typed CPU/GPU setup patch; expected_revision?:u64; enable_indirect?:false (explicit CPU Sun adoption after review); replace_lighting_and_environment:true required. Saves the explicit rig projection in one undo, removing prior lighting/environment only with that confirmation. Subject clearance still needs review; passive cards are never silently omitted.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;settings&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/render.library.studio.apply.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;RigInput&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;A rig as the studio commands take it: which authored rig, how much of it, and where the\nsubject is.&quot;,
+      &quot;properties&quot;: {
+        &quot;center_mm&quot;: {
+          &quot;description&quot;: &quot;The subject&#x27;s centre, in mm: each within ±1e12.&quot;,
+          &quot;items&quot;: {
+            &quot;maximum&quot;: 1000000000000.0,
+            &quot;minimum&quot;: -1000000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;id&quot;: {
+          &quot;description&quot;: &quot;The rig, as `render.library.list` gives its id with `kind` `rigs` (`RIG-…`).&quot;,
+          &quot;pattern&quot;: &quot;^[A-Za-z0-9_-]{1,128}$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;subject_extent_mm&quot;: {
+          &quot;description&quot;: &quot;The subject&#x27;s largest size, in mm: 0.001 to 1000000. The rig scales to it.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;maximum&quot;: 1000000.0,
+          &quot;minimum&quot;: 0.001,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;variant&quot;: {
+          &quot;description&quot;: &quot;`complete` for every rig, `emitters_only` for a rig with passive cards, which it leaves\nout.&quot;,
+          &quot;enum&quot;: [
+            &quot;complete&quot;,
+            &quot;emitters_only&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;variant&quot;,
+        &quot;center_mm&quot;,
+        &quot;subject_extent_mm&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Save an authored lighting rig in a CPU raytrace or GPU path setup for a subject, in one undo\nstep: its lights, and its passive cards as the setup&#x27;s stage. The setup&#x27;s existing lighting\nand environment go, and with them an existing stage only with `replace_stage`. The subject&#x27;s\nclearance from the lights is checked against bounding boxes, not exact geometry.&quot;,
+  &quot;properties&quot;: {
+    &quot;enable_indirect&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Adopt the indirect lighting a CPU sun rig needs, as `render.library.studio.prepare`\nreports it. Without it, such a rig is refused. Default: false.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;expected_revision&quot;: {
+      &quot;description&quot;: &quot;The design&#x27;s revision when the caller last read it, as `render.library.studio.prepare`\ngives it. If the design changed since, the call is refused. Default: not checked.&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The render setup, saved or new.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;replace_lighting_and_environment&quot;: {
+      &quot;const&quot;: true,
+      &quot;description&quot;: &quot;Must be true: the rig replaces the setup&#x27;s lighting and environment, so that one thing\nowns the energy.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;replace_stage&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Replace a stage the setup already has. Without it, such a setup is refused. Default: false.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;rig&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/RigInput&quot;,
+      &quot;description&quot;: &quot;The rig and the subject it is scaled to.&quot;
+    },
+    &quot;set&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;default&quot;: {},
+      &quot;description&quot;: &quot;Changes to the setup before the rig is added, as `render.settings.set` takes them: an\nobject of at most 15 of the setup&#x27;s fields. The setup must render with the CPU raytracer\nor the GPU path tracer. Default: none.&quot;,
+      &quot;maxProperties&quot;: 15,
+      &quot;properties&quot;: {
+        &quot;backend&quot;: {},
+        &quot;background&quot;: {},
+        &quot;camera&quot;: {},
+        &quot;coats&quot;: {},
+        &quot;environment_intensity&quot;: {},
+        &quot;environment_rotation&quot;: {},
+        &quot;exposure_ev&quot;: {},
+        &quot;format&quot;: {},
+        &quot;height&quot;: {},
+        &quot;job&quot;: {},
+        &quot;mode&quot;: {},
+        &quot;optics&quot;: {},
+        &quot;stage&quot;: {},
+        &quot;surfaces&quot;: {},
+        &quot;width&quot;: {}
+      },
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;rig&quot;,
+    &quot;name&quot;,
+    &quot;replace_lighting_and_environment&quot;
+  ],
+  &quot;title&quot;: &quot;StudioApplyParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;RigProjection&quot;: {
+      &quot;description&quot;: &quot;What a rig was scaled to.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;id&quot;: {
+          &quot;description&quot;: &quot;The rig.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;passive_cards_included&quot;: {
+          &quot;description&quot;: &quot;The passive cards in the stage: all of them for `complete`.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;passive_cards_omitted&quot;: {
+          &quot;description&quot;: &quot;The passive cards left out: all of them for `emitters_only`.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;physical_units&quot;: {
+          &quot;description&quot;: &quot;Always says the lengths are world millimetres and the radiance is relative linear sRGB.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;reference_calibration_not_remeasured&quot;: {
+          &quot;description&quot;: &quot;Always true: the rig&#x27;s calibration is as authored.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;scale&quot;: {
+          &quot;description&quot;: &quot;The rig&#x27;s size in mm divided by 1000.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;variant&quot;: {
+          &quot;description&quot;: &quot;The variant asked for.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;variant&quot;,
+        &quot;passive_cards_omitted&quot;,
+        &quot;passive_cards_included&quot;,
+        &quot;scale&quot;,
+        &quot;physical_units&quot;,
+        &quot;reference_calibration_not_remeasured&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `render.library.studio.apply` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;clearance&quot;: {
+      &quot;description&quot;: &quot;Says the clearance was checked against bounding boxes, not exact geometry.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The render setup.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;projection&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/RigProjection&quot;,
+      &quot;description&quot;: &quot;What the rig was scaled to.&quot;
+    },
+    &quot;setup&quot;: {
+      &quot;description&quot;: &quot;The setup as saved, as the render settings commands give it.&quot;,
+      &quot;properties&quot;: {
+        &quot;backend&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;background&quot;: {
+          &quot;items&quot;: {
+            &quot;maximum&quot;: 255,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;camera&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;coats&quot;: {},
+        &quot;environment_intensity&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;environment_rotation&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;exposure_ev&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;format&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;height&quot;: {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;job&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;mode&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;optics&quot;: {},
+        &quot;stage&quot;: {
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;surfaces&quot;: {},
+        &quot;width&quot;: {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;backend&quot;,
+        &quot;mode&quot;,
+        &quot;camera&quot;,
+        &quot;width&quot;,
+        &quot;height&quot;,
+        &quot;format&quot;,
+        &quot;exposure_ev&quot;,
+        &quot;environment_rotation&quot;,
+        &quot;environment_intensity&quot;,
+        &quot;background&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;name&quot;,
+    &quot;setup&quot;,
+    &quot;projection&quot;,
+    &quot;clearance&quot;
+  ],
+  &quot;title&quot;: &quot;StudioApplied&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.library.studio.apply.html">0.42.0</a></li><li><a href="../../0.43.0/commands/render.library.studio.apply.html">0.43.0</a></li><li><a href="../../0.45.0/commands/render.library.studio.apply.html">0.45.0</a></li><li><a href="../../0.49.0/commands/render.library.studio.apply.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.library.studio.apply.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

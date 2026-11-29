@@ -5,4 +5,362 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.library.describe.json">Raw command JSON</a></nav><h1>Inspect Render Library Resource</h1><p><code>render.library.describe</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>kind, id: exact authored resource. Returns original specification, runtime projection variants and explicit omissions. A concept is not an executable preset.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.library.describe.html">0.42.0</a></li><li><a href="../../0.43.0/commands/render.library.describe.html">0.43.0</a></li><li><a href="../../0.48.1/commands/render.library.describe.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.library.describe.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.library.describe.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.library.describe.json">Raw command JSON</a></nav><h1>Inspect Render Library Resource</h1><p><code>render.library.describe</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>kind, id: exact authored resource. Returns original specification, runtime projection variants and explicit omissions. A concept is not an executable preset.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/render.library.describe.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Describe one resource of a catalog of the built-in render library: the resource as its\nsource holds it, and what the app can do with it. A described concept is not a preset the\napp can run.&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;description&quot;: &quot;The resource&#x27;s exact id, as `render.library.list` gives it: 1 to 128 ASCII letters,\ndigits, hyphens or underscores.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;kind&quot;: {
+      &quot;description&quot;: &quot;The catalog, as `render.library.list` takes it.&quot;,
+      &quot;enum&quot;: [
+        &quot;capabilities&quot;,
+        &quot;environments&quot;,
+        &quot;hdr&quot;,
+        &quot;lighting&quot;,
+        &quot;materials&quot;,
+        &quot;native_scenes&quot;,
+        &quot;physical_profiles&quot;,
+        &quot;quality&quot;,
+        &quot;rigs&quot;,
+        &quot;scenes&quot;,
+        &quot;selene_appearances&quot;,
+        &quot;selene_shots&quot;,
+        &quot;surface_manifest&quot;,
+        &quot;surfaces&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;kind&quot;,
+    &quot;id&quot;
+  ],
+  &quot;title&quot;: &quot;LibraryDescribeParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;LibraryResource&quot;: {
+      &quot;description&quot;: &quot;A resource of a catalog, described.&quot;,
+      &quot;properties&quot;: {
+        &quot;kind&quot;: {
+          &quot;description&quot;: &quot;The catalog.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;param_warnings&quot;: {
+          &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;physical_references&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/PhysicalReferences&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;For a material or a surface: the physical profiles that may suit it, which nothing\nassigns by itself.&quot;
+        },
+        &quot;projection&quot;: {
+          &quot;description&quot;: &quot;What the app can do with the resource: its `status`, and the forms it can take or why it can&#x27;t.&quot;,
+          &quot;properties&quot;: {
+            &quot;omitted&quot;: {
+              &quot;description&quot;: &quot;What the app leaves out of it.&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;reason&quot;: {
+              &quot;description&quot;: &quot;Why it is blocked or only a specification.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;status&quot;: {
+              &quot;description&quot;: &quot;`implemented_pending_batch_validation`: the app can use it. `native_composition`: a studio scene the app builds. `blocked`: not in this build, or not usable as authored. `specification_only`: described, not usable. `reference_only`: a physical profile, read but never assigned.&quot;,
+              &quot;enum&quot;: [
+                &quot;implemented_pending_batch_validation&quot;,
+                &quot;native_composition&quot;,
+                &quot;blocked&quot;,
+                &quot;specification_only&quot;,
+                &quot;reference_only&quot;
+              ],
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;variants&quot;: {
+              &quot;description&quot;: &quot;The forms it can be used in.&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;status&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;resource&quot;: {
+          &quot;additionalProperties&quot;: true,
+          &quot;description&quot;: &quot;The resource as its catalog holds it, unchanged.&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;source_manifest_unchanged&quot;: {
+          &quot;description&quot;: &quot;Always true: describing a resource leaves its catalog as it is.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;kind&quot;,
+        &quot;resource&quot;,
+        &quot;projection&quot;,
+        &quot;source_manifest_unchanged&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;PhysicalReferences&quot;: {
+      &quot;description&quot;: &quot;The physical profiles that may suit a material or a surface.&quot;,
+      &quot;properties&quot;: {
+        &quot;auto_assign&quot;: {
+          &quot;description&quot;: &quot;Always false: no profile is assigned by itself.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;candidate_profiles&quot;: {
+          &quot;description&quot;: &quot;The profiles that meet it, as a page lists them.&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/ProfileSummary&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;specifications&quot;: {
+          &quot;description&quot;: &quot;What the material or surface asks of a physical material, from the bindings catalog.&quot;,
+          &quot;items&quot;: {
+            &quot;additionalProperties&quot;: true,
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;unknown_is_zero&quot;: {
+          &quot;description&quot;: &quot;Always false: a property a profile doesn&#x27;t give is unknown, not zero.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;specifications&quot;,
+        &quot;candidate_profiles&quot;,
+        &quot;auto_assign&quot;,
+        &quot;unknown_is_zero&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ProfileDescription&quot;: {
+      &quot;description&quot;: &quot;A physical profile, described.&quot;,
+      &quot;properties&quot;: {
+        &quot;document_changed&quot;: {
+          &quot;description&quot;: &quot;Always false.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;kind&quot;: {
+          &quot;description&quot;: &quot;Always `physical_profiles`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;native_projection&quot;: {
+          &quot;additionalProperties&quot;: true,
+          &quot;description&quot;: &quot;The physical material card the profile becomes in the app.&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;native_validation&quot;: {
+          &quot;description&quot;: &quot;That card&#x27;s check.&quot;
+        },
+        &quot;param_warnings&quot;: {
+          &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;physical_assignment&quot;: {
+          &quot;description&quot;: &quot;Always false: describing assigns nothing.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;projection&quot;: {
+          &quot;description&quot;: &quot;What the app can do with the resource: its `status`, and the forms it can take or why it can&#x27;t.&quot;,
+          &quot;properties&quot;: {
+            &quot;omitted&quot;: {
+              &quot;description&quot;: &quot;What the app leaves out of it.&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;reason&quot;: {
+              &quot;description&quot;: &quot;Why it is blocked or only a specification.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;status&quot;: {
+              &quot;description&quot;: &quot;`implemented_pending_batch_validation`: the app can use it. `native_composition`: a studio scene the app builds. `blocked`: not in this build, or not usable as authored. `specification_only`: described, not usable. `reference_only`: a physical profile, read but never assigned.&quot;,
+              &quot;enum&quot;: [
+                &quot;implemented_pending_batch_validation&quot;,
+                &quot;native_composition&quot;,
+                &quot;blocked&quot;,
+                &quot;specification_only&quot;,
+                &quot;reference_only&quot;
+              ],
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;variants&quot;: {
+              &quot;description&quot;: &quot;The forms it can be used in.&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;status&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;receipts&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/ProfileReceipts&quot;,
+          &quot;description&quot;: &quot;The SHA-256 digests of the profiles and cards read.&quot;
+        },
+        &quot;resource&quot;: {
+          &quot;additionalProperties&quot;: true,
+          &quot;description&quot;: &quot;The profile as its catalog holds it, unchanged.&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;source_manifest_unchanged&quot;: {
+          &quot;description&quot;: &quot;Always true.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;sources&quot;: {
+          &quot;description&quot;: &quot;The sources of the profile&#x27;s properties.&quot;,
+          &quot;items&quot;: {
+            &quot;additionalProperties&quot;: true,
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;kind&quot;,
+        &quot;resource&quot;,
+        &quot;projection&quot;,
+        &quot;native_projection&quot;,
+        &quot;native_validation&quot;,
+        &quot;sources&quot;,
+        &quot;receipts&quot;,
+        &quot;document_changed&quot;,
+        &quot;physical_assignment&quot;,
+        &quot;source_manifest_unchanged&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ProfileReceipts&quot;: {
+      &quot;description&quot;: &quot;The SHA-256 digests of the physical profile data read.&quot;,
+      &quot;properties&quot;: {
+        &quot;native_cards_sha256&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;profiles_sha256&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;profiles_sha256&quot;,
+        &quot;native_cards_sha256&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ProfileSummary&quot;: {
+      &quot;description&quot;: &quot;A physical profile, as a page lists it: a reference material&#x27;s measured properties to choose\nfrom. It is never assigned to a body by itself.&quot;,
+      &quot;properties&quot;: {
+        &quot;family&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;id&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;Its designation.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;projection&quot;: {
+          &quot;description&quot;: &quot;What the app can do with the resource: its `status`, and the forms it can take or why it can&#x27;t.&quot;,
+          &quot;properties&quot;: {
+            &quot;omitted&quot;: {
+              &quot;description&quot;: &quot;What the app leaves out of it.&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;reason&quot;: {
+              &quot;description&quot;: &quot;Why it is blocked or only a specification.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;status&quot;: {
+              &quot;description&quot;: &quot;`implemented_pending_batch_validation`: the app can use it. `native_composition`: a studio scene the app builds. `blocked`: not in this build, or not usable as authored. `specification_only`: described, not usable. `reference_only`: a physical profile, read but never assigned.&quot;,
+              &quot;enum&quot;: [
+                &quot;implemented_pending_batch_validation&quot;,
+                &quot;native_composition&quot;,
+                &quot;blocked&quot;,
+                &quot;specification_only&quot;,
+                &quot;reference_only&quot;
+              ],
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;variants&quot;: {
+              &quot;description&quot;: &quot;The forms it can be used in.&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;status&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;property_count&quot;: {
+          &quot;description&quot;: &quot;How many properties it gives.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;source_status&quot;: {
+          &quot;description&quot;: &quot;Always `reference_selection_required`: someone has to choose it.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;family&quot;,
+        &quot;source_status&quot;,
+        &quot;projection&quot;,
+        &quot;property_count&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;anyOf&quot;: [
+    {
+      &quot;$ref&quot;: &quot;#/$defs/LibraryResource&quot;
+    },
+    {
+      &quot;$ref&quot;: &quot;#/$defs/ProfileDescription&quot;
+    }
+  ],
+  &quot;description&quot;: &quot;What `render.library.describe` returns: a resource of a catalog, or a physical profile.&quot;,
+  &quot;title&quot;: &quot;LibraryDescription&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.library.describe.html">0.42.0</a></li><li><a href="../../0.43.0/commands/render.library.describe.html">0.43.0</a></li><li><a href="../../0.48.1/commands/render.library.describe.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.library.describe.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.library.describe.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

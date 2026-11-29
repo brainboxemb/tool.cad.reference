@@ -5,4 +5,233 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="parts.insert.json">Raw command JSON</a></nav><h1>Insert Part</h1><p><code>parts.insert</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>family (socket_head_cap_screw | button_head_cap_screw | countersunk_socket_screw | hex_bolt | hex_nut | washer | set_screw | dowel_pin | bearing | hex_bolt_gost | socket_head_cap_screw_gost | set_screw_gost | hex_nut_gost | hex_nut_thin_gost | washer_gost | washer_large_gost | dowel_pin_gost | hex_cap_screw_inch | hex_nut_inch | washer_sae | washer_uss); size (&quot;M6&quot;, &quot;608&quot; for bearings, &quot;1/2-13 UNC&quot; for inch screws and nuts, &quot;1/2&quot; for inch washers); length? (mm, inch parts too; screws, bolts, set screws, pins; default a standard length near 2.5 d); at?: [x,y,z] on a hole&#x27;s rim or wall (the part seats on the hole&#x27;s face with a rigid joint, head on the picked face and shank into the hole, whichever way the face points) or on a flat face (seated at that point, head out of the face), or a list of them (one component, placed and seated once per pick) | point?: [x,y,z] with direction?: [x,y,z] (no joint: the part&#x27;s seating plane, under a head or the bottom of a nut, washer or bearing, the top of a set screw, pin or countersunk head, goes to point, and direction is its +z, from the shank&#x27;s tip toward the head; default [0,0,1], head up, shank down -z); flip?: bool (default false: turned over, head into the material with at, +z against direction with point); name? → component, occurrence, joint?, directions (each placement&#x27;s head direction in the world, the one chosen), and with at: occurrences, joints (one per pick, in pick order)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;fastener&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/parts.insert.html">0.42.0</a></li><li><a href="../../0.43.0/commands/parts.insert.html">0.43.0</a></li><li><a href="../../0.45.0/commands/parts.insert.html">0.45.0</a></li><li><a href="../../0.49.0/commands/parts.insert.html">0.49.0</a></li><li><a href="../../0.50.0/commands/parts.insert.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="parts.insert.json">Raw command JSON</a></nav><h1>Insert Part</h1><p><code>parts.insert</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>family (socket_head_cap_screw | button_head_cap_screw | countersunk_socket_screw | hex_bolt | hex_nut | washer | set_screw | dowel_pin | bearing | hex_bolt_gost | socket_head_cap_screw_gost | set_screw_gost | hex_nut_gost | hex_nut_thin_gost | washer_gost | washer_large_gost | dowel_pin_gost | hex_cap_screw_inch | hex_nut_inch | washer_sae | washer_uss); size (&quot;M6&quot;, &quot;608&quot; for bearings, &quot;1/2-13 UNC&quot; for inch screws and nuts, &quot;1/2&quot; for inch washers); length? (mm, inch parts too; screws, bolts, set screws, pins; default a standard length near 2.5 d); at?: [x,y,z] on a hole&#x27;s rim or wall (the part seats on the hole&#x27;s face with a rigid joint, head on the picked face and shank into the hole, whichever way the face points) or on a flat face (seated at that point, head out of the face), or a list of them (one component, placed and seated once per pick) | point?: [x,y,z] with direction?: [x,y,z] (no joint: the part&#x27;s seating plane, under a head or the bottom of a nut, washer or bearing, the top of a set screw, pin or countersunk head, goes to point, and direction is its +z, from the shank&#x27;s tip toward the head; default [0,0,1], head up, shank down -z); flip?: bool (default false: turned over, head into the material with at, +z against direction with point); name? → component, occurrence, joint?, directions (each placement&#x27;s head direction in the world, the one chosen), and with at: occurrences, joints (one per pick, in pick order)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;fastener&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/parts.insert.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Insert a standard part as a new component: seated in holes with a rigid joint each (`at`),\nplaced at a point (`point`), or at the origin. One undo step.&quot;,
+  &quot;properties&quot;: {
+    &quot;at&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            },
+            {
+              &quot;items&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+              },
+              &quot;maxItems&quot;: 1000,
+              &quot;prefixItems&quot;: [
+                {
+                  &quot;allOf&quot;: [
+                    {
+                      &quot;type&quot;: &quot;array&quot;
+                    },
+                    {
+                      &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+                    }
+                  ]
+                }
+              ],
+              &quot;type&quot;: &quot;array&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;A point on a hole&#x27;s rim or wall, or a list of them (one per hole, at most 1000): the part seats on each hole&#x27;s face with a rigid joint.&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;direction&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;With `point`: the direction the part&#x27;s +Z turns to (default +Z), a non-zero `[x, y, z]`.&quot;
+    },
+    &quot;family&quot;: {
+      &quot;description&quot;: &quot;The family, as `parts.library` lists it: socket_head_cap_screw, button_head_cap_screw,\ncountersunk_socket_screw, hex_bolt, hex_nut, washer, set_screw, dowel_pin, bearing, hex_bolt_gost,\nsocket_head_cap_screw_gost, set_screw_gost, hex_nut_gost, hex_nut_thin_gost, washer_gost,\nwasher_large_gost, dowel_pin_gost, hex_cap_screw_inch, hex_nut_inch, washer_sae or washer_uss.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;flip&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Turn the part over from the way it is placed: with `at`, head into the material and shank\nout of the face; with `point`, its +Z against `direction` (default false).&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;length&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;For screws, bolts, set screws and pins: the length in mm, inch parts too (default: a standard length near 2.5 diameters).&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;maximum&quot;: 2000,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The component&#x27;s name (default: the part&#x27;s, such as `Socket Head Cap Screw M6x20`).&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;point&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Without `at`: where the part&#x27;s origin goes, with no joint.&quot;
+    },
+    &quot;size&quot;: {
+      &quot;description&quot;: &quot;The size, as `parts.library` lists it: `M6`, `608` for a bearing, `1/2-13 UNC` for an\ninch screw or nut, `1/2` for an inch washer.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;family&quot;,
+    &quot;size&quot;
+  ],
+  &quot;title&quot;: &quot;PartsInsertParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `parts.insert` and `parts.fastener` return.&quot;,
+  &quot;properties&quot;: {
+    &quot;component&quot;: {
+      &quot;description&quot;: &quot;The new component&#x27;s id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;directions&quot;: {
+      &quot;description&quot;: &quot;The way each placement&#x27;s head points (its +Z, from the shank&#x27;s tip toward the head), in\nworld coordinates and in pick order: the direction that was chosen.&quot;,
+      &quot;items&quot;: {
+        &quot;items&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;maxItems&quot;: 3,
+        &quot;minItems&quot;: 3,
+        &quot;type&quot;: &quot;array&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;joint&quot;: {
+      &quot;description&quot;: &quot;With `at`: the first hole&#x27;s joint.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;joints&quot;: {
+      &quot;description&quot;: &quot;With `at`: a joint per hole, in pick order.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;uint64&quot;,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The component&#x27;s name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;occurrence&quot;: {
+      &quot;description&quot;: &quot;Its first occurrence&#x27;s id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;occurrences&quot;: {
+      &quot;description&quot;: &quot;With `at`: an occurrence per hole, in pick order.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;uint64&quot;,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;component&quot;,
+    &quot;occurrence&quot;,
+    &quot;name&quot;
+  ],
+  &quot;title&quot;: &quot;InsertedPart&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/parts.insert.html">0.42.0</a></li><li><a href="../../0.43.0/commands/parts.insert.html">0.43.0</a></li><li><a href="../../0.45.0/commands/parts.insert.html">0.45.0</a></li><li><a href="../../0.49.0/commands/parts.insert.html">0.49.0</a></li><li><a href="../../0.50.0/commands/parts.insert.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

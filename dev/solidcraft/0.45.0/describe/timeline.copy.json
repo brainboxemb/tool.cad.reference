@@ -1,0 +1,74 @@
+[
+  {
+    "id": "timeline.copy",
+    "input": {
+      "$defs": {
+        "FeatureKeys": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                ]
+              },
+              "maxItems": 1000,
+              "minItems": 1,
+              "type": "array"
+            }
+          ],
+          "description": "Features by name or id: one name, or a list of names and ids in any mix."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Copy features to the session's clipboard, and a snapshot of them for pasting into another\ndesign. The features stay where they are; the clipboard replaces what was copied before. Not an\nundo step.",
+      "properties": {
+        "features": {
+          "$ref": "#/$defs/FeatureKeys",
+          "description": "The features to copy, by name or id: one name, or 1 to 1000 names and ids. Pasted in\ntimeline order whatever the order given."
+        }
+      },
+      "required": [
+        "features"
+      ],
+      "title": "CopyParams",
+      "type": "object"
+    },
+    "label": "Copy Features",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `timeline.copy` returns.",
+      "properties": {
+        "copied": {
+          "description": "The names of the features copied, in timeline order.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "copied"
+      ],
+      "title": "CopyResult",
+      "type": "object"
+    },
+    "params": "features: [ids or names] (in timeline order on paste)"
+  }
+]

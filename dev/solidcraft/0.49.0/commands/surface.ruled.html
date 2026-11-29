@@ -5,4 +5,420 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="surface.ruled.json">Raw command JSON</a></nav><h1>Ruled Surface</h1><p><code>surface.ruled</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>body; edges: [[x,y,z]] (points on a chain of its edges, open or closed); distance: expr (how far the strip reaches); mode?: normal|tangent|angle|direction (default normal: along the normal of the face beside each edge; tangent: continuing it); angle?: expr (angle mode: from `direction`, else from the face&#x27;s normal, turned away from the face; 90 deg from the normal is tangent); direction?: [x,y,z] (direction mode: the rulings; angle mode: the reference, e.g. a pull direction for a draft); face?: [x,y,z] (a point on the face the directions come from; default: the face beside the most picked edges); flip?: bool (the other side); corners?: mitre|round (sharp corners of the chain; inside corners are always cut back); far?: [null|[[x,y,z]]] (per chain edge, the interior control points of a free strip&#x27;s far curve, as the default curve&#x27;s handles list them; null: the default). A constant ruling, or one keeping its angle to an arc&#x27;s axis, gives an exact plane, cylinder or cone; where the rulings turn freely along an edge, the strip is the exact ruled surface to a far curve of its own (from corner to corner, fair, near the rulings&#x27; ends). A new surface body</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;surface_ruled&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;CREATE&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SURFACE&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/surface.ruled.html">0.42.0</a></li><li><a href="../../0.43.0/commands/surface.ruled.html">0.43.0</a></li><li><a href="../../0.45.0/commands/surface.ruled.html">0.45.0</a></li><li><a href="../../0.48.1/commands/surface.ruled.html">0.48.1</a></li><li><a href="../../0.50.0/commands/surface.ruled.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="surface.ruled.json">Raw command JSON</a></nav><h1>Ruled Surface</h1><p><code>surface.ruled</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>body; edges: [[x,y,z]] (points on a chain of its edges, open or closed); distance: expr (how far the strip reaches); mode?: normal|tangent|angle|direction (default normal: along the normal of the face beside each edge; tangent: continuing it); angle?: expr (angle mode: from `direction`, else from the face&#x27;s normal, turned away from the face; 90 deg from the normal is tangent); direction?: [x,y,z] (direction mode: the rulings; angle mode: the reference, e.g. a pull direction for a draft); face?: [x,y,z] (a point on the face the directions come from; default: the face beside the most picked edges); flip?: bool (the other side); corners?: mitre|round (sharp corners of the chain; inside corners are always cut back); far?: [null|[[x,y,z]]] (per chain edge, the interior control points of a free strip&#x27;s far curve, as the default curve&#x27;s handles list them; null: the default). A constant ruling, or one keeping its angle to an arc&#x27;s axis, gives an exact plane, cylinder or cone; where the rulings turn freely along an edge, the strip is the exact ruled surface to a far curve of its own (from corner to corner, fair, near the rulings&#x27; ends). A new surface body</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;surface_ruled&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;CREATE&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SURFACE&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/surface.ruled.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;AngleExpr&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;maxLength&quot;: 4096,
+          &quot;minLength&quot;: 1,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;An angle: a number of degrees, or an expression such as \&quot;30 deg\&quot; or \&quot;a / 2\&quot;.&quot;
+    },
+    &quot;LengthExpr&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;maxLength&quot;: 4096,
+          &quot;minLength&quot;: 1,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A length: a number in the design&#x27;s length unit, or an expression such as \&quot;w / 2\&quot; or \&quot;30 mm\&quot;.&quot;
+    },
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    },
+    &quot;RuledCornersParam&quot;: {
+      &quot;description&quot;: &quot;How the strip turns the chain&#x27;s sharp corners: mitre (the default; miter is an alias) or round. Inside corners are always cut back. Matching ignores case.&quot;,
+      &quot;enum&quot;: [
+        &quot;mitre&quot;,
+        &quot;miter&quot;,
+        &quot;round&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;RuledEdges&quot;: {
+      &quot;description&quot;: &quot;Points in mm on a chain of the body&#x27;s edges, open or closed: 1 to 10,000.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+      },
+      &quot;maxItems&quot;: 10000,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;RuledFar&quot;: {
+      &quot;description&quot;: &quot;A free strip&#x27;s far-curve handles, per chain edge in order: null for the default curve, or the interior control points in mm, as the default curve&#x27;s handles list them.&quot;,
+      &quot;items&quot;: {
+        &quot;anyOf&quot;: [
+          {
+            &quot;type&quot;: &quot;null&quot;
+          },
+          {
+            &quot;items&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            },
+            &quot;maxItems&quot;: 100000,
+            &quot;type&quot;: &quot;array&quot;
+          }
+        ]
+      },
+      &quot;maxItems&quot;: 10000,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;RuledModeParam&quot;: {
+      &quot;description&quot;: &quot;Which way the rulings run from each edge: normal (the default: along the normal of the face beside the edge), tangent (continuing that face), angle (`angle` from `direction`, else from the face&#x27;s normal, turned away from the face) or direction (along `direction`). Matching ignores case.&quot;,
+      &quot;enum&quot;: [
+        &quot;normal&quot;,
+        &quot;tangent&quot;,
+        &quot;angle&quot;,
+        &quot;direction&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;StringList&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A name, or a list of names.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Make a surface body: a strip that reaches `distance` out from a chain of a body&#x27;s edges, along\nrulings set by `mode`. A constant ruling, or one keeping its angle to an arc&#x27;s axis, gives an\nexact plane, cylinder or cone; where the rulings turn freely along an edge, the strip is the\nexact ruled surface to a far curve of its own.&quot;,
+  &quot;properties&quot;: {
+    &quot;angle&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/AngleExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Angle mode: the rulings&#x27; angle from `direction`, else from the face&#x27;s normal, turned away\nfrom the face (90 deg from the normal is tangent). Required in angle mode; read in no\nother.&quot;
+    },
+    &quot;body&quot;: {
+      &quot;description&quot;: &quot;The body whose edges the strip starts from, by name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;body_name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The new body&#x27;s name.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;body_names&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Names for the new bodies, in order.&quot;
+    },
+    &quot;corners&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/RuledCornersParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;direction&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Point3&quot;,
+          &quot;description&quot;: &quot;Direction mode: the rulings&#x27; direction; angle mode: the reference the angle is measured from (a pull direction for a draft). Not zero. Required in direction mode; read in no other mode but angle.&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;distance&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;,
+      &quot;description&quot;: &quot;How far the strip reaches from the edges.&quot;
+    },
+    &quot;edges&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/RuledEdges&quot;
+    },
+    &quot;face&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Point3&quot;,
+          &quot;description&quot;: &quot;A point in mm on the face the rulings&#x27; directions come from. Default: the face beside the most picked edges.&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;far&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/RuledFar&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;flip&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Make the strip on the other side. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;mode&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/RuledModeParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The feature&#x27;s name in the timeline.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;participants&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The bodies taking part, each an existing body or `*`; what that changes depends on the\nfeature.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;body&quot;,
+    &quot;edges&quot;,
+    &quot;distance&quot;
+  ],
+  &quot;title&quot;: &quot;SurfaceRuledParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;FeatureNotice&quot;: {
+      &quot;description&quot;: &quot;Something a feature&#x27;s result tells the user without stopping them, with an action to take.&quot;,
+      &quot;properties&quot;: {
+        &quot;action&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/NoticeAction&quot;,
+          &quot;description&quot;: &quot;The command that changes the feature as the notice offers.&quot;
+        },
+        &quot;contact&quot;: {
+          &quot;description&quot;: &quot;How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don&#x27;t hold).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;message&quot;: {
+          &quot;description&quot;: &quot;The text to show.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;message&quot;,
+        &quot;contact&quot;,
+        &quot;action&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;NoticeAction&quot;: {
+      &quot;description&quot;: &quot;A command a notice offers to run.&quot;,
+      &quot;properties&quot;: {
+        &quot;command&quot;: {
+          &quot;description&quot;: &quot;The command&#x27;s id.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;label&quot;: {
+          &quot;description&quot;: &quot;The action&#x27;s label.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;params&quot;: {
+          &quot;description&quot;: &quot;Its parameters.&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;label&quot;,
+        &quot;command&quot;,
+        &quot;params&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What a feature command returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;bodies&quot;: {
+      &quot;description&quot;: &quot;Every body after the feature.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;changed_bodies&quot;: {
+      &quot;description&quot;: &quot;Bodies that were there before and now have other geometry.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;created_bodies&quot;: {
+      &quot;description&quot;: &quot;The bodies the feature made.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;feature&quot;: {
+      &quot;description&quot;: &quot;The new feature&#x27;s id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;ms&quot;: {
+      &quot;description&quot;: &quot;How long the feature took to evaluate, in milliseconds.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The new feature&#x27;s name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;notice&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/FeatureNotice&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body.&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;removed_bodies&quot;: {
+      &quot;description&quot;: &quot;Bodies that are gone.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;warning&quot;: {
+      &quot;description&quot;: &quot;A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;feature&quot;,
+    &quot;name&quot;,
+    &quot;bodies&quot;,
+    &quot;created_bodies&quot;,
+    &quot;changed_bodies&quot;,
+    &quot;removed_bodies&quot;,
+    &quot;warning&quot;,
+    &quot;ms&quot;
+  ],
+  &quot;title&quot;: &quot;FeatureResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/surface.ruled.html">0.42.0</a></li><li><a href="../../0.43.0/commands/surface.ruled.html">0.43.0</a></li><li><a href="../../0.45.0/commands/surface.ruled.html">0.45.0</a></li><li><a href="../../0.48.1/commands/surface.ruled.html">0.48.1</a></li><li><a href="../../0.50.0/commands/surface.ruled.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

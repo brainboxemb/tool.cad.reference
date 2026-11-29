@@ -5,4 +5,128 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.result.view.json">Raw command JSON</a></nav><h1>View Render Image</h1><p><code>render.result.view</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>view: model|image|fit|actual|denoise_mask. Guide-mask view requires a selected completed result captured with denoising diagnostics. Validated result canvas request; headless echo only, never starts a job.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;render_image&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/render.result.view.html">0.43.0</a></li><li><a href="../../0.45.0/commands/render.result.view.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.result.view.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.result.view.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.result.view.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.result.view.json">Raw command JSON</a></nav><h1>View Render Image</h1><p><code>render.result.view</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>view: model|image|fit|actual|denoise_mask. Guide-mask view requires a selected completed result captured with denoising diagnostics. Validated result canvas request; headless echo only, never starts a job.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;render_image&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/render.result.view.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;ResultViewName&quot;: {
+      &quot;description&quot;: &quot;Which view of a retained render result the Render workspace shows. `render.result.view` names\none; `render.result.close` is the Escape key&#x27;s way back to [`ResultViewName::Model`].&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;const&quot;: &quot;model&quot;,
+          &quot;description&quot;: &quot;The model preview: no render result is shown, and any comparison is left.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;image&quot;,
+          &quot;description&quot;: &quot;The selected result&#x27;s image, as the canvas already shows it.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;fit&quot;,
+          &quot;description&quot;: &quot;The selected result&#x27;s image, scaled to fit the canvas.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;actual&quot;,
+          &quot;description&quot;: &quot;The selected result&#x27;s image, one image pixel to one screen pixel.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;denoise_mask&quot;,
+          &quot;description&quot;: &quot;The denoising guide mask of the selected result, which only a result captured with\ndenoising diagnostics has.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;`render.result.view`: which view of the render result to show. The name is read as text and\nlooked up by [`ResultViewName::parse`] in the handler, so a name that is not one of the five is\nrefused the same way with the parameter check off and in strict. A value that is not text is\nserde&#x27;s to refuse: the handler gives its message, the check its own (`view` must be text).&quot;,
+  &quot;properties&quot;: {
+    &quot;view&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ResultViewName&quot;,
+      &quot;description&quot;: &quot;One of `model`, `image`, `fit`, `actual`, `denoise_mask`. `denoise_mask` needs a selected\ncompleted result that was captured with denoising diagnostics.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;view&quot;
+  ],
+  &quot;title&quot;: &quot;ResultViewParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;RenderJob&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;A render job, exactly as `render.start` returned it. It belongs to the open design: a job of another design, or of this one before it was opened again, is refused.&quot;,
+      &quot;properties&quot;: {
+        &quot;generation&quot;: {
+          &quot;description&quot;: &quot;The job&#x27;s render generation.&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;serial&quot;: {
+          &quot;description&quot;: &quot;The job&#x27;s number among that design&#x27;s jobs.&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;session&quot;: {
+          &quot;description&quot;: &quot;The open design&#x27;s render identity.&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;session&quot;,
+        &quot;serial&quot;,
+        &quot;generation&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ResultViewName&quot;: {
+      &quot;description&quot;: &quot;Which view of a retained render result the Render workspace shows. `render.result.view` names\none; `render.result.close` is the Escape key&#x27;s way back to [`ResultViewName::Model`].&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;const&quot;: &quot;model&quot;,
+          &quot;description&quot;: &quot;The model preview: no render result is shown, and any comparison is left.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;image&quot;,
+          &quot;description&quot;: &quot;The selected result&#x27;s image, as the canvas already shows it.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;fit&quot;,
+          &quot;description&quot;: &quot;The selected result&#x27;s image, scaled to fit the canvas.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;actual&quot;,
+          &quot;description&quot;: &quot;The selected result&#x27;s image, one image pixel to one screen pixel.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;denoise_mask&quot;,
+          &quot;description&quot;: &quot;The denoising guide mask of the selected result, which only a result captured with\ndenoising diagnostics has.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `render.result.view` and `render.result.close` answer with: the view the workspace shows\nnow. The same JSON the handlers built by hand before they built their reply from this type.&quot;,
+  &quot;properties&quot;: {
+    &quot;job&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/RenderJob&quot;,
+      &quot;description&quot;: &quot;The retained result whose guide mask is shown. Only with `view: denoise_mask`, which is\nrefused when the selected result has no guide mask. The key is absent, never null, without it.&quot;
+    },
+    &quot;view&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ResultViewName&quot;,
+      &quot;description&quot;: &quot;The view the workspace shows now.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;view&quot;
+  ],
+  &quot;title&quot;: &quot;ResultViewResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/render.result.view.html">0.43.0</a></li><li><a href="../../0.45.0/commands/render.result.view.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.result.view.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.result.view.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.result.view.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

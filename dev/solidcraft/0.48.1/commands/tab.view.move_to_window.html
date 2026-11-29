@@ -5,4 +5,545 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="tab.view.move_to_window.json">Raw command JSON</a></nav><h1>Move View to Window</h1><p><code>tab.view.move_to_window</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>view: an open view id; window?: id or new (default); existing only: index?: insertion position (0 first); new only: display?: name or index, x?, y?, w?, h?: logical points, level?: views_only → view, window, created, from, closed_source, placement</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;panel_popout&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>&quot;Ctrl+Alt+W&quot;</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.49.0/commands/tab.view.move_to_window.html">0.49.0</a></li><li><a href="../../0.50.0/commands/tab.view.move_to_window.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="tab.view.move_to_window.json">Raw command JSON</a></nav><h1>Move View to Window</h1><p><code>tab.view.move_to_window</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>view: an open view id; window?: id or new (default); existing only: index?: insertion position (0 first); new only: display?: name or index, x?, y?, w?, h?: logical points, level?: views_only → view, window, created, from, closed_source, placement</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;panel_popout&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>&quot;Ctrl+Alt+W&quot;</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/tab.view.move_to_window.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;TabNewWindowLevel&quot;: {
+      &quot;description&quot;: &quot;The supported level of a new pop-out.&quot;,
+      &quot;enum&quot;: [
+        &quot;views_only&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;TabViewEdge&quot;: {
+      &quot;description&quot;: &quot;Which side of the active view another view is shown on.&quot;,
+      &quot;enum&quot;: [
+        &quot;left&quot;,
+        &quot;right&quot;,
+        &quot;top&quot;,
+        &quot;bottom&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;TabViewPlacement&quot;: {
+      &quot;description&quot;: &quot;The destination of a view within the window showing the design.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;An empty cell, numbered from zero in reading order.&quot;,
+          &quot;properties&quot;: {
+            &quot;index&quot;: {
+              &quot;format&quot;: &quot;uint&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;empty&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;index&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;Replace the view in this cell or swap positions if both views are shown.&quot;,
+          &quot;properties&quot;: {
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;replace&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;target&quot;: {
+              &quot;format&quot;: &quot;uint64&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;target&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;Split this cell and place the view on the given edge.&quot;,
+          &quot;properties&quot;: {
+            &quot;edge&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/TabViewEdge&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;split&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;target&quot;: {
+              &quot;format&quot;: &quot;uint64&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;target&quot;,
+            &quot;edge&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;TabWindowDisplay&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A display by name or zero-based index.&quot;
+    },
+    &quot;TabWindowTarget&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;enum&quot;: [
+            &quot;new&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The destination can be a new pop-out or the id of an open window.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Move a view to another window of its design.&quot;,
+  &quot;properties&quot;: {
+    &quot;display&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/TabWindowDisplay&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;h&quot;: {
+      &quot;description&quot;: &quot;Height in logical points.&quot;,
+      &quot;format&quot;: &quot;float&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;index&quot;: {
+      &quot;description&quot;: &quot;Zero-based insertion position in an existing strip, after removing the view if it was there.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;level&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/TabNewWindowLevel&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The chrome level of a new window. Defaults to Views only.&quot;
+    },
+    &quot;placement&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/TabViewPlacement&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A tile placement in an existing destination window.&quot;
+    },
+    &quot;view&quot;: {
+      &quot;description&quot;: &quot;The open view&#x27;s id, as reported by `tab.view.list`.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;w&quot;: {
+      &quot;description&quot;: &quot;Width in logical points.&quot;,
+      &quot;format&quot;: &quot;float&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;window&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/TabWindowTarget&quot;,
+      &quot;default&quot;: &quot;new&quot;,
+      &quot;description&quot;: &quot;Open a new window by default, or move to an existing window (main is 0).&quot;
+    },
+    &quot;x&quot;: {
+      &quot;description&quot;: &quot;Horizontal position in logical points relative to the selected display.&quot;,
+      &quot;format&quot;: &quot;float&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;y&quot;: {
+      &quot;description&quot;: &quot;Vertical position in logical points relative to the selected display.&quot;,
+      &quot;format&quot;: &quot;float&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;view&quot;
+  ],
+  &quot;title&quot;: &quot;TabViewMoveToWindowParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;TabNewWindowLevel&quot;: {
+      &quot;description&quot;: &quot;The supported level of a new pop-out.&quot;,
+      &quot;enum&quot;: [
+        &quot;views_only&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;TabViewEdge&quot;: {
+      &quot;description&quot;: &quot;Which side of the active view another view is shown on.&quot;,
+      &quot;enum&quot;: [
+        &quot;left&quot;,
+        &quot;right&quot;,
+        &quot;top&quot;,
+        &quot;bottom&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;TabViewMoveToWindowParams&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;Move a view to another window of its design.&quot;,
+      &quot;properties&quot;: {
+        &quot;display&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/TabWindowDisplay&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ]
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;h&quot;: {
+          &quot;description&quot;: &quot;Height in logical points.&quot;,
+          &quot;format&quot;: &quot;float&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;index&quot;: {
+          &quot;description&quot;: &quot;Zero-based insertion position in an existing strip, after removing the view if it was there.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: [
+            &quot;integer&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;level&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/TabNewWindowLevel&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The chrome level of a new window. Defaults to Views only.&quot;
+        },
+        &quot;placement&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/TabViewPlacement&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;A tile placement in an existing destination window.&quot;
+        },
+        &quot;view&quot;: {
+          &quot;description&quot;: &quot;The open view&#x27;s id, as reported by `tab.view.list`.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;w&quot;: {
+          &quot;description&quot;: &quot;Width in logical points.&quot;,
+          &quot;format&quot;: &quot;float&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;window&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/TabWindowTarget&quot;,
+          &quot;default&quot;: &quot;new&quot;,
+          &quot;description&quot;: &quot;Open a new window by default, or move to an existing window (main is 0).&quot;
+        },
+        &quot;x&quot;: {
+          &quot;description&quot;: &quot;Horizontal position in logical points relative to the selected display.&quot;,
+          &quot;format&quot;: &quot;float&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;y&quot;: {
+          &quot;description&quot;: &quot;Vertical position in logical points relative to the selected display.&quot;,
+          &quot;format&quot;: &quot;float&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;view&quot;,
+        &quot;window&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;TabViewPlacement&quot;: {
+      &quot;description&quot;: &quot;The destination of a view within the window showing the design.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;An empty cell, numbered from zero in reading order.&quot;,
+          &quot;properties&quot;: {
+            &quot;finished_sketch&quot;: {
+              &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;index&quot;: {
+              &quot;format&quot;: &quot;uint&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;empty&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;index&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;Replace the view in this cell or swap positions if both views are shown.&quot;,
+          &quot;properties&quot;: {
+            &quot;finished_sketch&quot;: {
+              &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;replace&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;target&quot;: {
+              &quot;format&quot;: &quot;uint64&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;target&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;Split this cell and place the view on the given edge.&quot;,
+          &quot;properties&quot;: {
+            &quot;edge&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/TabViewEdge&quot;
+            },
+            &quot;finished_sketch&quot;: {
+              &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;split&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;target&quot;: {
+              &quot;format&quot;: &quot;uint64&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;target&quot;,
+            &quot;edge&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;TabWindowDisplay&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A display by name or zero-based index.&quot;
+    },
+    &quot;TabWindowGeometry&quot;: {
+      &quot;description&quot;: &quot;The geometry of a native window in logical points.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;fullscreen&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;h&quot;: {
+          &quot;format&quot;: &quot;float&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;maximised&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;w&quot;: {
+          &quot;format&quot;: &quot;float&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;x&quot;: {
+          &quot;format&quot;: &quot;float&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;y&quot;: {
+          &quot;format&quot;: &quot;float&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;x&quot;,
+        &quot;y&quot;,
+        &quot;w&quot;,
+        &quot;h&quot;,
+        &quot;maximised&quot;,
+        &quot;fullscreen&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;TabWindowMoveResult&quot;: {
+      &quot;description&quot;: &quot;The result of moving a view in a host with design tabs.&quot;,
+      &quot;properties&quot;: {
+        &quot;closed_source&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;created&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;from&quot;: {
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;placement&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/TabWindowGeometry&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ]
+        },
+        &quot;view&quot;: {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;window&quot;: {
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;view&quot;,
+        &quot;window&quot;,
+        &quot;created&quot;,
+        &quot;from&quot;,
+        &quot;closed_source&quot;,
+        &quot;placement&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;TabWindowTarget&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;enum&quot;: [
+            &quot;new&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The destination can be a new pop-out or the id of an open window.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;anyOf&quot;: [
+    {
+      &quot;$ref&quot;: &quot;#/$defs/TabWindowMoveResult&quot;
+    },
+    {
+      &quot;$ref&quot;: &quot;#/$defs/TabViewMoveToWindowParams&quot;
+    }
+  ],
+  &quot;description&quot;: &quot;The checked request from the engine or the completed move from its host.&quot;,
+  &quot;title&quot;: &quot;TabWindowMoveReply&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.49.0/commands/tab.view.move_to_window.html">0.49.0</a></li><li><a href="../../0.50.0/commands/tab.view.move_to_window.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

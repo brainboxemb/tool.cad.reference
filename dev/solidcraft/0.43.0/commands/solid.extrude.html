@@ -5,4 +5,838 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="solid.extrude.json">Raw command JSON</a></nav><h1>Extrude</h1><p><code>solid.extrude</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>distance: expr (or through_all: true); taper?: angle expr (positive: outward, so the far end is larger along the extrusion direction; negative: inward, so the far end is smaller); corner?: preserve_curvature|tangent|round (how a taper closes a sharp corner its offset opens: each wall continues as itself, a line&#x27;s plane or an arc&#x27;s cone, until it meets its neighbour; each continues straight along its end tangent; or an arc about the corner. Without it, each profile preserves curvature where every curve is a line or an arc and takes tangent where another curve has a corner, and the feature&#x27;s warning says so; a corner rule given is kept, and refused where the kernel cannot build it); sketch?: id|name (default: active or last sketch); profiles?: all | [index] | [{curves: [ids]}] (the profile whose outer loop is made of exactly these curves, or pieces of them; found again on every recompute, so it follows parameter changes; islands inside are its holes; an error when no profile or several match) | [{point:[x,y]}] (index and point picks are stored by their curves when that finds the same profile; a pick on a drawn profile that reference geometry, such as the projected outline of the face the sketch is on, cuts into regions takes the whole drawn profile); exact_regions?: bool (each index or point pick is exactly the region it names, as the dialogs send); default: every drawn profile, except that a loop inside another is its hole and a loop inside that hole is material again; face?: [x,y,z] (extrude a planar body face instead of a sketch profile); faces?: [[x,y,z],…] (coplanar faces of one body); face_body?: name (whose face, where faces of several bodies meet at the point); fixed?: true (with face or faces: start on the face&#x27;s plane as a fixed plane, which won&#x27;t follow later changes to the face; for a face whose history can&#x27;t keep an attachment, such as a converted mesh&#x27;s); direction?: positive|negative|symmetric (distance is total thickness, split evenly around the start plane); convention?: total_distance|legacy_per_side (how a symmetric distance is read; default total_distance, split evenly around the start plane; legacy_per_side: the distance on each side, as older symmetric extrudes keep); distance2?: expr (Two Sides: a second distance on the side direction leaves free, the first side may be through_all or to; with direction: negative the first side goes against the normal and distance2 along it; a negative distance only turns its own side over); start_offset?: expr (along the sketch normal, also with direction: negative); to?: [x,y,z] (To Object: a face, vertex or point; to_offset?: expr past it); from?: [x,y,z] (From Object: start at that face or point); operation?: new|join|cut|intersect|auto (cut into a body, otherwise join existing solids; new in an empty component); touching?: separate|one_body (what a join makes of pieces that share no face: separate, the default, makes each piece that touches another only along an edge or at a point a body of its own and keeps pieces that touch nothing in one body; one_body keeps every piece in one body); targets?: [body] (Join from a face, or from a sketch on a body&#x27;s face, defaults to that face&#x27;s body; explicit targets or participants override); name?; body_name?; thin?: true (Thin: a wall along sketch curves instead of the profiles) with curves?: [curve ids] (open chains and closed loops, joined where they meet end to end; default: every drawn curve of the sketch), thickness: expr, side?: center|inside|outside|two_sides (a closed loop&#x27;s inside is the area it encloses, an open chain&#x27;s the side it bends toward, a straight line&#x27;s the left of its first curve as drawn; default center), thickness2?: expr (two_sides: the thickness outside); corners are mitred, crossing walls are one</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;extrude&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;CREATE&quot;</code></td></tr><tr><th>shortcut</th><td><code>&quot;E&quot;</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/solid.extrude.html">0.42.0</a></li><li><a href="../../0.45.0/commands/solid.extrude.html">0.45.0</a></li><li><a href="../../0.48.1/commands/solid.extrude.html">0.48.1</a></li><li><a href="../../0.49.0/commands/solid.extrude.html">0.49.0</a></li><li><a href="../../0.50.0/commands/solid.extrude.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="solid.extrude.json">Raw command JSON</a></nav><h1>Extrude</h1><p><code>solid.extrude</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>distance: expr (or through_all: true); taper?: angle expr (positive: outward, so the far end is larger along the extrusion direction; negative: inward, so the far end is smaller); corner?: preserve_curvature|tangent|round (how a taper closes a sharp corner its offset opens: each wall continues as itself, a line&#x27;s plane or an arc&#x27;s cone, until it meets its neighbour; each continues straight along its end tangent; or an arc about the corner. Without it, each profile preserves curvature where every curve is a line or an arc and takes tangent where another curve has a corner, and the feature&#x27;s warning says so; a corner rule given is kept, and refused where the kernel cannot build it); sketch?: id|name (default: active or last sketch); profiles?: all | [index] | [{curves: [ids]}] (the profile whose outer loop is made of exactly these curves, or pieces of them; found again on every recompute, so it follows parameter changes; islands inside are its holes; an error when no profile or several match) | [{point:[x,y]}] (index and point picks are stored by their curves when that finds the same profile; a pick on a drawn profile that reference geometry, such as the projected outline of the face the sketch is on, cuts into regions takes the whole drawn profile); exact_regions?: bool (each index or point pick is exactly the region it names, as the dialogs send); default: every drawn profile, except that a loop inside another is its hole and a loop inside that hole is material again; face?: [x,y,z] (extrude a planar body face instead of a sketch profile); faces?: [[x,y,z],…] (coplanar faces of one body); face_body?: name (whose face, where faces of several bodies meet at the point); fixed?: true (with face or faces: start on the face&#x27;s plane as a fixed plane, which won&#x27;t follow later changes to the face; for a face whose history can&#x27;t keep an attachment, such as a converted mesh&#x27;s); direction?: positive|negative|symmetric (distance is total thickness, split evenly around the start plane); convention?: total_distance|legacy_per_side (how a symmetric distance is read; default total_distance, split evenly around the start plane; legacy_per_side: the distance on each side, as older symmetric extrudes keep); distance2?: expr (Two Sides: a second distance on the side direction leaves free, the first side may be through_all or to; with direction: negative the first side goes against the normal and distance2 along it; a negative distance only turns its own side over); start_offset?: expr (along the sketch normal, also with direction: negative); to?: [x,y,z] (To Object: a face, vertex or point; to_offset?: expr past it); from?: [x,y,z] (From Object: start at that face or point); operation?: new|join|cut|intersect|auto (cut into a body, otherwise join existing solids; new in an empty component); touching?: separate|one_body (what a join makes of pieces that share no face: separate, the default, makes each piece that touches another only along an edge or at a point a body of its own and keeps pieces that touch nothing in one body; one_body keeps every piece in one body); targets?: [body] (Join from a face, or from a sketch on a body&#x27;s face, defaults to that face&#x27;s body; explicit targets or participants override); name?; body_name?; thin?: true (Thin: a wall along sketch curves instead of the profiles) with curves?: [curve ids] (open chains and closed loops, joined where they meet end to end; default: every drawn curve of the sketch), thickness: expr, side?: center|inside|outside|two_sides (a closed loop&#x27;s inside is the area it encloses, an open chain&#x27;s the side it bends toward, a straight line&#x27;s the left of its first curve as drawn; default center), thickness2?: expr (two_sides: the thickness outside); corners are mitred, crossing walls are one</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;extrude&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;CREATE&quot;</code></td></tr><tr><th>shortcut</th><td><code>&quot;E&quot;</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/solid.extrude.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;AngleExpr&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;maxLength&quot;: 4096,
+          &quot;minLength&quot;: 1,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;An angle: a number of degrees, or an expression such as \&quot;30 deg\&quot; or \&quot;a / 2\&quot;.&quot;
+    },
+    &quot;Direction&quot;: {
+      &quot;description&quot;: &quot;Which way to extrude: positive (the default), negative, or symmetric (the distance is the total thickness, split evenly around the start plane). one_side is an alias of positive; reverse and flip of negative. Matching ignores case.&quot;,
+      &quot;enum&quot;: [
+        &quot;positive&quot;,
+        &quot;negative&quot;,
+        &quot;symmetric&quot;,
+        &quot;one_side&quot;,
+        &quot;reverse&quot;,
+        &quot;flip&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;ExtentKeyword&quot;: {
+      &quot;description&quot;: &quot;\&quot;through_all\&quot; (any case) is the same as through_all: true.&quot;,
+      &quot;enum&quot;: [
+        &quot;through_all&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;ExtrudeConvention&quot;: {
+      &quot;description&quot;: &quot;total_distance (the default): a symmetric distance is the total thickness. legacy_per_side keeps older designs&#x27; per-side meaning.&quot;,
+      &quot;enum&quot;: [
+        &quot;total_distance&quot;,
+        &quot;legacy_per_side&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;ExtrudeOperation&quot;: {
+      &quot;description&quot;: &quot;How the extrusion combines with existing bodies: auto (cut into a body, otherwise join; new in an empty component), new, join, cut or intersect. The others are aliases. Matching ignores case, spaces, &#x27;_&#x27; and &#x27;-&#x27; (only case for auto).&quot;,
+      &quot;enum&quot;: [
+        &quot;auto&quot;,
+        &quot;new&quot;,
+        &quot;join&quot;,
+        &quot;cut&quot;,
+        &quot;intersect&quot;,
+        &quot;new_body&quot;,
+        &quot;newbody&quot;,
+        &quot;new_component&quot;,
+        &quot;newcomponent&quot;,
+        &quot;union&quot;,
+        &quot;add&quot;,
+        &quot;subtract&quot;,
+        &quot;difference&quot;,
+        &quot;intersection&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;Faces&quot;: {
+      &quot;description&quot;: &quot;Points in mm, one on each of the coplanar faces of one body to extrude together.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+      },
+      &quot;maxItems&quot;: 1024,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;IdOrName&quot;: {
+      &quot;description&quot;: &quot;A feature&#x27;s id (a number) or its name.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;LengthExpr&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;maxLength&quot;: 4096,
+          &quot;minLength&quot;: 1,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A length: a number in the design&#x27;s length unit, or an expression such as \&quot;w / 2\&quot; or \&quot;30 mm\&quot;.&quot;
+    },
+    &quot;Point2&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A sketch point in mm: [x, y] or {\&quot;x\&quot;, \&quot;y\&quot;}.&quot;
+    },
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    },
+    &quot;Profiles&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^[Aa][Ll][Ll]$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;maximum&quot;: 18446744073709551615,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;maximum&quot;: 18446744073709551615,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;minItems&quot;: 1,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;properties&quot;: {
+              &quot;point&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/Point2&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;point&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;minItems&quot;: 1,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;items&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;minItems&quot;: 1,
+                &quot;type&quot;: &quot;array&quot;
+              },
+              {
+                &quot;properties&quot;: {
+                  &quot;curves&quot;: {
+                    &quot;anyOf&quot;: [
+                      {
+                        &quot;type&quot;: &quot;string&quot;
+                      },
+                      {
+                        &quot;items&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;minItems&quot;: 1,
+                        &quot;type&quot;: &quot;array&quot;
+                      }
+                    ]
+                  }
+                },
+                &quot;required&quot;: [
+                  &quot;curves&quot;
+                ],
+                &quot;type&quot;: &quot;object&quot;
+              },
+              {
+                &quot;not&quot;: {
+                  &quot;required&quot;: [
+                    &quot;curves&quot;
+                  ]
+                },
+                &quot;properties&quot;: {
+                  &quot;loops&quot;: {
+                    &quot;items&quot;: {
+                      &quot;properties&quot;: {
+                        &quot;curves&quot;: {
+                          &quot;anyOf&quot;: [
+                            {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            {
+                              &quot;items&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              },
+                              &quot;minItems&quot;: 1,
+                              &quot;type&quot;: &quot;array&quot;
+                            }
+                          ]
+                        },
+                        &quot;outer&quot;: {
+                          &quot;type&quot;: &quot;boolean&quot;
+                        }
+                      },
+                      &quot;required&quot;: [
+                        &quot;curves&quot;
+                      ],
+                      &quot;type&quot;: &quot;object&quot;
+                    },
+                    &quot;minItems&quot;: 1,
+                    &quot;type&quot;: &quot;array&quot;
+                  }
+                },
+                &quot;required&quot;: [
+                  &quot;loops&quot;
+                ],
+                &quot;type&quot;: &quot;object&quot;
+              }
+            ]
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;minItems&quot;: 1,
+          &quot;not&quot;: {
+            &quot;items&quot;: {
+              &quot;required&quot;: [
+                &quot;point&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;anyOf&quot;: [
+            {
+              &quot;properties&quot;: {
+                &quot;type&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;whole_boundaries&quot;
+                  ]
+                }
+              },
+              &quot;required&quot;: [
+                &quot;type&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            {
+              &quot;not&quot;: {
+                &quot;properties&quot;: {
+                  &quot;type&quot;: {
+                    &quot;enum&quot;: [
+                      &quot;whole_boundaries&quot;
+                    ]
+                  }
+                },
+                &quot;required&quot;: [
+                  &quot;type&quot;
+                ]
+              },
+              &quot;properties&quot;: {
+                &quot;offset_boundaries&quot;: {
+                  &quot;items&quot;: {
+                    &quot;maxLength&quot;: 512,
+                    &quot;minLength&quot;: 1,
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 128,
+                  &quot;minItems&quot;: 1,
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;uniqueItems&quot;: true
+                }
+              },
+              &quot;required&quot;: [
+                &quot;offset_boundaries&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            {
+              &quot;not&quot;: {
+                &quot;required&quot;: [
+                  &quot;offset_boundaries&quot;
+                ]
+              },
+              &quot;properties&quot;: {
+                &quot;associations&quot;: {
+                  &quot;items&quot;: {
+                    &quot;maxLength&quot;: 512,
+                    &quot;minLength&quot;: 1,
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 128,
+                  &quot;minItems&quot;: 1,
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;uniqueItems&quot;: true
+                },
+                &quot;type&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;offset_boundaries&quot;
+                  ]
+                }
+              },
+              &quot;required&quot;: [
+                &quot;type&quot;,
+                &quot;associations&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;Internal selections written by the app.&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Which sketch profiles to use: \&quot;all\&quot; (the default, any case), an index, or a list of indices, of {\&quot;point\&quot;: [x, y]} inside a profile, or of curve selections (a list of curve ids, {\&quot;curves\&quot;: [ids]} or {\&quot;loops\&quot;: [...]}). Picks by index or point are stored by the curves around the profile.&quot;
+    },
+    &quot;StringList&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A name, or a list of names.&quot;
+    },
+    &quot;ThinSide&quot;: {
+      &quot;description&quot;: &quot;Which side of the curves the wall lies on: center (the default), inside, outside or two_sides. The others are aliases. Matching ignores case and surrounding spaces, and reads &#x27; &#x27; and &#x27;-&#x27; as &#x27;_&#x27;.&quot;,
+      &quot;enum&quot;: [
+        &quot;center&quot;,
+        &quot;inside&quot;,
+        &quot;outside&quot;,
+        &quot;two_sides&quot;,
+        &quot;centre&quot;,
+        &quot;centered&quot;,
+        &quot;centred&quot;,
+        &quot;symmetric&quot;,
+        &quot;side1&quot;,
+        &quot;side_1&quot;,
+        &quot;side2&quot;,
+        &quot;side_2&quot;,
+        &quot;both&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;Touching&quot;: {
+      &quot;description&quot;: &quot;What a join makes of pieces that share no face: separate (the default) makes each piece that touches another only along an edge or at a point a body of its own and keeps pieces that touch nothing in one body; one_body keeps every piece in one body.&quot;,
+      &quot;enum&quot;: [
+        &quot;separate&quot;,
+        &quot;one_body&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Extrude sketch profiles (or a planar body face) into a solid.&quot;,
+  &quot;properties&quot;: {
+    &quot;body&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;With `face`, among placed instances: the body whose placement `face` is read in (read by\nthe engine&#x27;s frame mapping, before the command runs). Default: `face_body`, else the\nbody nearest the point.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;body_name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The new body&#x27;s name.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;body_names&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Names for the new bodies, in order.&quot;
+    },
+    &quot;convention&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ExtrudeConvention&quot;,
+      &quot;description&quot;: &quot;How a symmetric distance is read. Default: total_distance.&quot;
+    },
+    &quot;curves&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;With `thin`: the curves the wall follows. Default: every drawn curve of the sketch.&quot;
+    },
+    &quot;direction&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Direction&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Which way to extrude. Default: positive.&quot;
+    },
+    &quot;distance&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;How far: the length one way; with `direction: symmetric`, the total thickness (per side\nwith `convention: legacy_per_side`); with `distance2`, the first side&#x27;s length. Required\nunless `through_all` or `to` is given.&quot;
+    },
+    &quot;distance2&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Two Sides: a second distance on the side `direction` leaves free; the first side may be\n`through_all` or `to`. With `direction: negative` the first side goes against the normal\nand `distance2` along it. A negative distance only turns its own side over.&quot;
+    },
+    &quot;exact_regions&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Each index or point pick is exactly the region it names. Without it, a pick on a drawn\nprofile that reference geometry (a face&#x27;s projected outline) cuts into regions takes the\nwhole drawn profile. The dialogs send `true`: they highlight the regions they pick.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;extent&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/ExtentKeyword&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;`\&quot;through_all\&quot;`, the same as `through_all: true`.&quot;
+    },
+    &quot;face&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point on a planar body face to extrude instead of a sketch profile.&quot;
+    },
+    &quot;face_body&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The body whose face to use, where faces of several bodies meet at `face` (or `faces`).&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;faces&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Faces&quot;,
+      &quot;description&quot;: &quot;Several coplanar faces of one body to extrude together, by a point on each. Not with\n`face`, `sketch` or `profiles`.&quot;
+    },
+    &quot;fixed&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;With `face` or `faces`: start on the face&#x27;s plane as a fixed plane, which won&#x27;t follow later\nchanges to the face (for a face whose history can&#x27;t keep an attachment, such as a converted\nmesh&#x27;s).&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;from&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Point3&quot;,
+      &quot;description&quot;: &quot;Start at this face or point (From Object).&quot;
+    },
+    &quot;name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The feature&#x27;s name in the timeline.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;operation&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/ExtrudeOperation&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;How the extrusion combines with existing bodies. Default: new.&quot;
+    },
+    &quot;participants&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The bodies taking part; overrides the default scope.&quot;
+    },
+    &quot;profiles&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Profiles&quot;,
+      &quot;description&quot;: &quot;Which of the sketch&#x27;s profiles to extrude. Default: all of them. Ignored when `face` is\ngiven; not allowed with `thin`.&quot;
+    },
+    &quot;side&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/ThinSide&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;With `thin`: which side of the curves the wall lies on. Default: center.&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/IdOrName&quot;,
+      &quot;description&quot;: &quot;The sketch to extrude, by id or name. Default: the active sketch, else the last one.\nIgnored when `face` is given.&quot;
+    },
+    &quot;start_offset&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Start this far from the sketch plane, along its normal.&quot;
+    },
+    &quot;taper&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/AngleExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Draft angle of the side walls (positive: outward, so the far end is larger along the\nextrusion direction; negative: inward, so the far end is smaller).&quot;
+    },
+    &quot;targets&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The bodies a join, cut or intersect works on. Default for a join from a body&#x27;s face:\nthat body.&quot;
+    },
+    &quot;thickness&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;With `thin`: the wall&#x27;s thickness.&quot;
+    },
+    &quot;thickness2&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;With `thin` and `side: two_sides`: the thickness outside.&quot;
+    },
+    &quot;thin&quot;: {
+      &quot;description&quot;: &quot;A thin wall along sketch curves instead of solid profiles.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;through_all&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Extrude through everything in the way.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;to&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Point3&quot;,
+      &quot;description&quot;: &quot;Extrude up to this face, vertex or point (To Object).&quot;
+    },
+    &quot;to_offset&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;How far past `to` to go.&quot;
+    },
+    &quot;touching&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Touching&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;What a join makes of pieces that share no face. Default: separate.&quot;
+    }
+  },
+  &quot;title&quot;: &quot;ExtrudeParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;FeatureNotice&quot;: {
+      &quot;description&quot;: &quot;Something a feature&#x27;s result tells the user without stopping them, with an action to take.&quot;,
+      &quot;properties&quot;: {
+        &quot;action&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/NoticeAction&quot;,
+          &quot;description&quot;: &quot;The command that changes the feature as the notice offers.&quot;
+        },
+        &quot;contact&quot;: {
+          &quot;description&quot;: &quot;How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don&#x27;t hold).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;message&quot;: {
+          &quot;description&quot;: &quot;The text to show.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;message&quot;,
+        &quot;contact&quot;,
+        &quot;action&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;NoticeAction&quot;: {
+      &quot;description&quot;: &quot;A command a notice offers to run.&quot;,
+      &quot;properties&quot;: {
+        &quot;command&quot;: {
+          &quot;description&quot;: &quot;The command&#x27;s id.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;label&quot;: {
+          &quot;description&quot;: &quot;The action&#x27;s label.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;params&quot;: {
+          &quot;description&quot;: &quot;Its parameters.&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;label&quot;,
+        &quot;command&quot;,
+        &quot;params&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What a feature command returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;bodies&quot;: {
+      &quot;description&quot;: &quot;Every body after the feature.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;changed_bodies&quot;: {
+      &quot;description&quot;: &quot;Bodies that were there before and now have other geometry.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;created_bodies&quot;: {
+      &quot;description&quot;: &quot;The bodies the feature made.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;feature&quot;: {
+      &quot;description&quot;: &quot;The new feature&#x27;s id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;ms&quot;: {
+      &quot;description&quot;: &quot;How long the feature took to evaluate, in milliseconds.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The new feature&#x27;s name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;notice&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/FeatureNotice&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body.&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;removed_bodies&quot;: {
+      &quot;description&quot;: &quot;Bodies that are gone.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;warning&quot;: {
+      &quot;description&quot;: &quot;A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;feature&quot;,
+    &quot;name&quot;,
+    &quot;bodies&quot;,
+    &quot;created_bodies&quot;,
+    &quot;changed_bodies&quot;,
+    &quot;removed_bodies&quot;,
+    &quot;warning&quot;,
+    &quot;ms&quot;
+  ],
+  &quot;title&quot;: &quot;FeatureResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/solid.extrude.html">0.42.0</a></li><li><a href="../../0.45.0/commands/solid.extrude.html">0.45.0</a></li><li><a href="../../0.48.1/commands/solid.extrude.html">0.48.1</a></li><li><a href="../../0.49.0/commands/solid.extrude.html">0.49.0</a></li><li><a href="../../0.50.0/commands/solid.extrude.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

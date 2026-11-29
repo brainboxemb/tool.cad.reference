@@ -5,4 +5,139 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.constraint.horizontal_vertical.json">Raw command JSON</a></nav><h1>Horizontal/Vertical</h1><p><code>sketch.constraint.horizontal_vertical</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>line: id | points: [a, b] (point ids or {midpoint: line_id}; accepted midpoints reuse or create a point with a Midpoint constraint); mode?: horizontal|vertical</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;c_hv&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;CONSTRAINTS&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.constraint.horizontal_vertical.html">0.42.0</a></li><li><a href="../../0.45.0/commands/sketch.constraint.horizontal_vertical.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.constraint.horizontal_vertical.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.constraint.horizontal_vertical.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.constraint.horizontal_vertical.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.constraint.horizontal_vertical.json">Raw command JSON</a></nav><h1>Horizontal/Vertical</h1><p><code>sketch.constraint.horizontal_vertical</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>line: id | points: [a, b] (point ids or {midpoint: line_id}; accepted midpoints reuse or create a point with a Midpoint constraint); mode?: horizontal|vertical</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;c_hv&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;CONSTRAINTS&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/sketch.constraint.horizontal_vertical.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;AlignPoint&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;midpoint&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;midpoint&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A sketch point by its id, or a line&#x27;s middle {\&quot;midpoint\&quot;: line_id} (it reuses the point a Midpoint constraint ties there, or makes one).&quot;
+    },
+    &quot;SketchKey&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A sketch&#x27;s feature id (a whole number, 0 or more) or its name.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;anyOf&quot;: [
+    {
+      &quot;required&quot;: [
+        &quot;line&quot;
+      ]
+    },
+    {
+      &quot;required&quot;: [
+        &quot;points&quot;
+      ]
+    }
+  ],
+  &quot;description&quot;: &quot;Make a line horizontal or vertical, or two points level (same height) or plumb (one above the\nother), by `line` or by `points`.&quot;,
+  &quot;properties&quot;: {
+    &quot;if_redundant&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;`refuse` (in any case) refuses the call when the sketch already determines the new\nconstraint, instead of keeping it as a redundant one (any other text keeps it). Read\nonly when the constraint turns out redundant.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;line&quot;: {
+      &quot;description&quot;: &quot;A line&#x27;s id. Read when `points` is not a list; ignored when it is.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;mode&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;`horizontal` or `vertical` (in any case). Default, and for any other text: horizontal when\nthe line or the two points are further apart across than up, else vertical.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;points&quot;: {
+      &quot;description&quot;: &quot;Exactly two points: ids, or a line&#x27;s middle as `{midpoint: line_id}`. When it is a list,\n`line` is ignored; anything else is ignored, as if the key were left out.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/AlignPoint&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/SketchKey&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch (default: the one being edited).&quot;
+    }
+  },
+  &quot;title&quot;: &quot;HorizontalVerticalParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `sketch.constraint.horizontal_vertical`, `parallel`, `perpendicular`, `collinear`,\n`concentric` and `midpoint` return.&quot;,
+  &quot;properties&quot;: {
+    &quot;constraint&quot;: {
+      &quot;description&quot;: &quot;The new constraint&#x27;s id.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;determined_by&quot;: {
+      &quot;description&quot;: &quot;With `redundant`: the constraints that determine it, as \&quot;id (Name)\&quot;.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;redundant&quot;: {
+      &quot;description&quot;: &quot;`true` when other constraints already determined it: it is kept, shown as redundant (not\nwhen `if_redundant` is `refuse`, which refuses the call instead). Absent otherwise.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch&#x27;s solve: `{solved, dof}`.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;constraint&quot;,
+    &quot;sketch&quot;
+  ],
+  &quot;title&quot;: &quot;ConstraintResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.constraint.horizontal_vertical.html">0.42.0</a></li><li><a href="../../0.45.0/commands/sketch.constraint.horizontal_vertical.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.constraint.horizontal_vertical.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.constraint.horizontal_vertical.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.constraint.horizontal_vertical.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

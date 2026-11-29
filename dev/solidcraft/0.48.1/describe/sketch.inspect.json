@@ -1,0 +1,1000 @@
+[
+  {
+    "id": "sketch.inspect",
+    "input": {
+      "$defs": {
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "A sketch's feature id (a number, never a name) or its name."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Read a sketch: its curves, points, constraints, profiles, links and 3D curves, with what is\ndetermined and what is not. Read-only.",
+      "properties": {
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch. Default (also `null`): the one being edited."
+        }
+      },
+      "title": "SketchInspectParams",
+      "type": "object"
+    },
+    "label": "Inspect Sketch",
+    "output": {
+      "$defs": {
+        "PointFixedBy": {
+          "description": "The expressions that place a point, over the design's parameters.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "x": {
+              "description": "The x coordinate's expression; absent when x is a plain number.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "y": {
+              "description": "The y coordinate's expression; absent when y is a plain number.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "SketchConstraint": {
+          "additionalProperties": true,
+          "description": "A constraint or dimension: its id, its kind's name and the kind's own fields (`type`, then\nthe points and curves it ties, a value\u2026), as saved.",
+          "properties": {
+            "expression": {
+              "description": "With `param`: the parameter's expression; `null` when the design has no such parameter.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "description": "The kind in short, such as `Horizontal`.",
+              "type": "string"
+            },
+            "param": {
+              "description": "For a dimension: the parameter that drives it.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "type": "object"
+        },
+        "SketchCurve": {
+          "description": "A curve of a sketch: its id, what it is and how it is held.",
+          "oneOf": [
+            {
+              "properties": {
+                "end": {
+                  "type": "string"
+                },
+                "end_at": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "start_at": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "type": {
+                  "const": "line",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "start",
+                "end",
+                "start_at",
+                "end_at"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "center": {
+                  "type": "string"
+                },
+                "center_at": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "radius": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "type": {
+                  "const": "circle",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "center",
+                "center_at",
+                "radius"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "center": {
+                  "type": "string"
+                },
+                "center_at": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "end": {
+                  "type": "string"
+                },
+                "end_at": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "radius": {
+                  "format": "double",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "start": {
+                  "type": "string"
+                },
+                "start_at": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "type": {
+                  "const": "arc",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "center",
+                "start",
+                "end",
+                "center_at",
+                "start_at",
+                "end_at",
+                "radius"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "center": {
+                  "type": "string"
+                },
+                "center_at": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "major": {
+                  "description": "The end of the major axis.",
+                  "type": "string"
+                },
+                "major_at": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "minor_radius": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "type": {
+                  "const": "ellipse",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "center",
+                "major",
+                "center_at",
+                "major_at",
+                "minor_radius"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "control": {
+                  "description": "Whether `points` are control points of a B-spline, not fit points.",
+                  "type": "boolean"
+                },
+                "degree": {
+                  "format": "uint8",
+                  "maximum": 255,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "knots": {
+                  "description": "A control spline with its own knots (a projected free-form edge).",
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "periodic": {
+                  "type": "boolean"
+                },
+                "points": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "points_at": {
+                  "items": {
+                    "items": {
+                      "format": "double",
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "type": "array"
+                },
+                "tangent_handles": {
+                  "description": "A fit spline's tangent handles: the end of each handle and the construction line to it.",
+                  "items": {
+                    "$ref": "#/$defs/SplineTangentHandle"
+                  },
+                  "type": "array"
+                },
+                "type": {
+                  "const": "spline",
+                  "type": "string"
+                },
+                "weights": {
+                  "description": "Its weights, when it has any.",
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "points",
+                "points_at",
+                "control",
+                "degree",
+                "periodic",
+                "tangent_handles"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "apex": {
+                  "type": "string"
+                },
+                "apex_at": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "end": {
+                  "type": "string"
+                },
+                "end_at": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "finished_sketch": {
+                  "description": "Name of the sketch finished before this edit started.",
+                  "type": "string"
+                },
+                "rho": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "start_at": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "type": {
+                  "const": "conic",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "start",
+                "end",
+                "apex",
+                "start_at",
+                "end_at",
+                "apex_at",
+                "rho"
+              ],
+              "type": "object"
+            }
+          ],
+          "properties": {
+            "construction": {
+              "type": "boolean"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "fixed": {
+              "description": "Whether it is locked (fixed, or linked).",
+              "type": "boolean"
+            },
+            "fully_constrained": {
+              "description": "Whether everything that defines it is determined by constraints.",
+              "type": "boolean"
+            },
+            "id": {
+              "type": "string"
+            },
+            "link": {
+              "description": "For a linked curve: the link that owns it.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "construction",
+            "fixed",
+            "fully_constrained"
+          ],
+          "type": "object"
+        },
+        "SketchPlaneReply": {
+          "description": "A sketch plane: its origin and orthonormal axes. Its normal is `x_dir` crossed with `y_dir`.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "origin": {
+              "description": "The sketch origin, in mm.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "x_dir": {
+              "description": "Sketch X, a unit direction.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "y_dir": {
+              "description": "Sketch Y, a unit direction perpendicular to X.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "origin",
+            "x_dir",
+            "y_dir"
+          ],
+          "type": "object"
+        },
+        "SketchPoint": {
+          "description": "A point of a sketch.",
+          "properties": {
+            "at": {
+              "description": "Its position `[x, y]` in the sketch's plane (mm).",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "fixed": {
+              "description": "Whether it is locked (fixed, or linked).",
+              "type": "boolean"
+            },
+            "fixed_by": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/PointFixedBy"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "For a point placed by parameters: the expressions that place it (a coordinate without one\nis the number in `at`). Such a point is `fixed` and follows them; release it with\n`sketch.constraint.fix` and `fixed: false`. Absent otherwise."
+            },
+            "fully_constrained": {
+              "type": "boolean"
+            },
+            "id": {
+              "type": "string"
+            },
+            "link": {
+              "description": "For a linked point: the link that owns it; `null` otherwise.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "world": {
+              "description": "Where that is in the design (mm).",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "at",
+            "world",
+            "fixed",
+            "link",
+            "fully_constrained"
+          ],
+          "type": "object"
+        },
+        "SketchProfile": {
+          "description": "A region the sketch closes.",
+          "properties": {
+            "area_mm2": {
+              "format": "double",
+              "type": "number"
+            },
+            "centroid_sketch": {
+              "description": "Its centroid `[x, y]` in the sketch's plane.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "curves": {
+              "description": "The curves of its outer loop, each once, in loop order.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "holes": {
+              "description": "The curves of each hole's loop.",
+              "items": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "index": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "index",
+            "area_mm2",
+            "centroid_sketch",
+            "curves",
+            "holes"
+          ],
+          "type": "object"
+        },
+        "SketchStatus": {
+          "description": "Whether a sketch's constraints solved.",
+          "enum": [
+            "solved",
+            "failed"
+          ],
+          "type": "string"
+        },
+        "SketchWire": {
+          "description": "A 3D curve a sketch carries.",
+          "properties": {
+            "arc": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/WireArcInfo"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "For an exact circular arc: its geometry; `null` otherwise."
+            },
+            "end": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            },
+            "link": {
+              "description": "For a linked curve: the link that owns it; `null` otherwise.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "points": {
+              "description": "How many points its polyline has.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "start": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "points",
+            "start",
+            "end",
+            "link",
+            "arc"
+          ],
+          "type": "object"
+        },
+        "SplineTangentHandle": {
+          "description": "A fit spline's tangent handle (#6502).",
+          "properties": {
+            "at": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "curve": {
+              "description": "The construction line from its fit point to the handle's end.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "point": {
+              "description": "The handle's end point.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "point",
+            "at",
+            "curve"
+          ],
+          "type": "object"
+        },
+        "WireArcInfo": {
+          "description": "An exact circular arc of a 3D curve.",
+          "properties": {
+            "center": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "end": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "radius": {
+              "format": "double",
+              "type": "number"
+            },
+            "start": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "sweep_deg": {
+              "description": "Its sweep (degrees).",
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "center",
+            "radius",
+            "start",
+            "end",
+            "sweep_deg"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.inspect` returns.",
+      "properties": {
+        "constraints": {
+          "items": {
+            "$ref": "#/$defs/SketchConstraint"
+          },
+          "type": "array"
+        },
+        "curves": {
+          "items": {
+            "$ref": "#/$defs/SketchCurve"
+          },
+          "type": "array"
+        },
+        "dof": {
+          "description": "Its remaining degrees of freedom (0: fully constrained).",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "failing": {
+          "description": "The constraints still violated after a failed solve.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "fully_constrained": {
+          "type": "boolean"
+        },
+        "id": {
+          "description": "The sketch's feature id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "links": {
+          "description": "Links to geometry outside the sketch (projections, intersections, includes), as saved.",
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "planar_dof": {
+          "description": "The planar sketch's own degrees of freedom, its drawn 3D curves' left out (#10608).",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "plane": {
+          "$ref": "#/$defs/SketchPlaneReply",
+          "description": "The evaluated plane in its component's coordinates, including resolved face attachments."
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/SketchPoint"
+          },
+          "type": "array"
+        },
+        "profiles": {
+          "items": {
+            "$ref": "#/$defs/SketchProfile"
+          },
+          "type": "array"
+        },
+        "profiles_3d": {
+          "description": "Planar closed loops the 3D sketch curves take part in, in planes of their own (#741):\neach has `index`, `area_mm2`, `plane` (origin and unit normal), `centroid`, `curves`, `holes`.",
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/SketchStatus"
+        },
+        "visible": {
+          "description": "Whether it is shown.",
+          "type": "boolean"
+        },
+        "wire_constraints": {
+          "description": "The 3D constraints and dimensions, as saved.",
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "wires": {
+          "description": "Its 3D curves.",
+          "items": {
+            "$ref": "#/$defs/SketchWire"
+          },
+          "type": "array"
+        },
+        "wires_solve": {
+          "additionalProperties": true,
+          "description": "The 3D constraints' solve (#10608): `{ok, dof, failing, ...}`, or null for a sketch with\nno drawn 3D curves. Its freedoms are counted in `dof`.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "world_plane": {
+          "$ref": "#/$defs/SketchPlaneReply",
+          "description": "The frame used by `points[].world`, including pending moves and the active authoring path.\nWithout an explicit authoring path for the sketch's component, uses its first placement.\nIf the placed model has no copy of the sketch, uses the component-local `plane`, as the points do."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "plane",
+        "world_plane",
+        "status",
+        "dof",
+        "fully_constrained",
+        "planar_dof",
+        "failing",
+        "wires_solve",
+        "wire_constraints",
+        "curves",
+        "points",
+        "constraints",
+        "profiles",
+        "profiles_3d",
+        "links",
+        "wires",
+        "visible"
+      ],
+      "title": "SketchInspected",
+      "type": "object"
+    },
+    "params": "sketch?: id|name (default active)"
+  }
+]

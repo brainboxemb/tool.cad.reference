@@ -5,4 +5,580 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="solid.fillet.json">Raw command JSON</a></nav><h1>Fillet</h1><p><code>solid.fillet</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>edges: [[x,y,z] point on edge | {body, index}] ; radius: expr; tangent_chain?: bool (default true: each picked edge&#x27;s tangent chain is rounded with it; false: exactly the picked edges); body?: the body the edges are on (without it, each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them); type?: constant|curvature (alias g2: curvature-continuous quintic between planar faces along straight edges, one planar end face at each end (including sloped ends); radius sets the equivalent circular setback, not constant curvature; exact fit only)|chord (radius is the width across)|variable (radius at the end nearest start, radius2 at the other; one end may be 0, where the round closes to the corner)|spline (the radius along the edge is a clamped B-spline from the end nearest start: radius is its first control radius, radii the rest, knots its knot vector from 0 to 1; one end may be 0); radius2?; start?: [x,y,z]; radii?: [expr, …]; knots?: [number, …]; mid?: [[position 0…1 from start, radius expr], …] (variable radii between the ends); smooth?: bool (smooth instead of straight between the radii); corner?: rolling|g2 (rolling, the default: the corners where three blended edges meet are pieces of the rolling ball&#x27;s sphere, tangent to each blend; a curvature round&#x27;s corners are always g2 patches, between its own sections; g2: each corner where three or more rounded edges meet, and every edge there is rounded, is set back (1.5 × the radius along each edge unless `setbacks` names it) and filled with a patch meeting the rounds and the faces round it to the second order (curvature-continuous seams, clear of the points where a round&#x27;s section ends on a face), constant-radius exact fillets only, refused where it cannot be built); setbacks?: [{vertex: [x,y,z], distance: expr}, …] (corner setbacks: the corner at the vertex nearest `vertex`, where every edge meeting it is rounded, starts its patch `distance` along each of those edges from the vertex, past where the rounds would meet (past the radius at a square corner), so the rounds blend through a larger patch; one distance for all of a corner&#x27;s edges; constant-radius exact fillets only; with `corner: g2`, the G2 patch&#x27;s corners); turn?: mitre|swept (where two rounds turn round a sharp, straight, convex side edge square to both on a plane, such as the rounds along a boss&#x27;s base at its upright edges: mitre, the default, runs them on to meet in a mitre; swept ends them at the side edge and fills the corner with their section revolved about it, a torus; swept takes type: constant, corner: rolling, no setbacks and fit: exact or reduce, and is refused with the reason where the rounds are unequal or the side edge is concave, curved or tangent); fit?: exact|reduce|taper (exact, the default: a radius too large for the geometry around the edges is refused, naming the largest that fits; reduce: where it doesn&#x27;t fit it is reduced to the largest that does, one radius for edges sharing a face; the smallest used is returned as `radius_applied`, each edge&#x27;s as `radii_applied: [{edge: [x,y,z], radius}]`, and noted in the feature&#x27;s warning; taper: along each straight edge between planar faces where it doesn&#x27;t fit, the radius follows the room there as a smooth spline, down to 0 where a face closes to a point, noted in the feature&#x27;s warning)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;fillet&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;MODIFY&quot;</code></td></tr><tr><th>shortcut</th><td><code>&quot;F&quot;</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/solid.fillet.html">0.42.0</a></li><li><a href="../../0.43.0/commands/solid.fillet.html">0.43.0</a></li><li><a href="../../0.45.0/commands/solid.fillet.html">0.45.0</a></li><li><a href="../../0.49.0/commands/solid.fillet.html">0.49.0</a></li><li><a href="../../0.50.0/commands/solid.fillet.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="solid.fillet.json">Raw command JSON</a></nav><h1>Fillet</h1><p><code>solid.fillet</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>edges: [[x,y,z] point on edge | {body, index}] ; radius: expr; tangent_chain?: bool (default true: each picked edge&#x27;s tangent chain is rounded with it; false: exactly the picked edges); body?: the body the edges are on (without it, each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them); type?: constant|curvature (alias g2: curvature-continuous quintic between planar faces along straight edges, one planar end face at each end (including sloped ends); radius sets the equivalent circular setback, not constant curvature; exact fit only)|chord (radius is the width across)|variable (radius at the end nearest start, radius2 at the other; one end may be 0, where the round closes to the corner)|spline (the radius along the edge is a clamped B-spline from the end nearest start: radius is its first control radius, radii the rest, knots its knot vector from 0 to 1; one end may be 0); radius2?; start?: [x,y,z]; radii?: [expr, …]; knots?: [number, …]; mid?: [[position 0…1 from start, radius expr], …] (variable radii between the ends); smooth?: bool (smooth instead of straight between the radii); corner?: rolling|g2 (rolling, the default: the corners where three blended edges meet are pieces of the rolling ball&#x27;s sphere, tangent to each blend; a curvature round&#x27;s corners are always g2 patches, between its own sections; g2: each corner where three or more rounded edges meet, and every edge there is rounded, is set back (1.5 × the radius along each edge unless `setbacks` names it) and filled with a patch meeting the rounds and the faces round it to the second order (curvature-continuous seams, clear of the points where a round&#x27;s section ends on a face), constant-radius exact fillets only, refused where it cannot be built); setbacks?: [{vertex: [x,y,z], distance: expr}, …] (corner setbacks: the corner at the vertex nearest `vertex`, where every edge meeting it is rounded, starts its patch `distance` along each of those edges from the vertex, past where the rounds would meet (past the radius at a square corner), so the rounds blend through a larger patch; one distance for all of a corner&#x27;s edges; constant-radius exact fillets only; with `corner: g2`, the G2 patch&#x27;s corners); turn?: mitre|swept (where two rounds turn round a sharp, straight, convex side edge square to both on a plane, such as the rounds along a boss&#x27;s base at its upright edges: mitre, the default, runs them on to meet in a mitre; swept ends them at the side edge and fills the corner with their section revolved about it, a torus; swept takes type: constant, corner: rolling, no setbacks and fit: exact or reduce, and is refused with the reason where the rounds are unequal or the side edge is concave, curved or tangent); fit?: exact|reduce|taper (exact, the default: a radius too large for the geometry around the edges is refused, naming the largest that fits; reduce: where it doesn&#x27;t fit it is reduced to the largest that does, one radius for edges sharing a face; the smallest used is returned as `radius_applied`, each edge&#x27;s as `radii_applied: [{edge: [x,y,z], radius}]`, and noted in the feature&#x27;s warning; taper: along each straight edge between planar faces where it doesn&#x27;t fit, the radius follows the room there as a smooth spline, down to 0 where a face closes to a point, noted in the feature&#x27;s warning)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;fillet&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;MODIFY&quot;</code></td></tr><tr><th>shortcut</th><td><code>&quot;F&quot;</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/solid.fillet.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;EdgeRef&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;point&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;point&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;body&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;index&quot;: {
+              &quot;maximum&quot;: 18446744073709551615,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;body&quot;,
+            &quot;index&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;An edge: a point in mm on it ([x, y, z], {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;} or {\&quot;point\&quot;: [x, y, z]}), or {\&quot;body\&quot;, \&quot;index\&quot;} in the body&#x27;s edge order (an index written without a fraction).&quot;
+    },
+    &quot;EdgeRefs&quot;: {
+      &quot;description&quot;: &quot;The edges, 1 to 1000.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/EdgeRef&quot;
+      },
+      &quot;maxItems&quot;: 1000,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;FilletCornerParam&quot;: {
+      &quot;description&quot;: &quot;What fills a corner where three rounded edges meet: rolling (the default), the rolling ball&#x27;s sphere, or g2, a set-back patch meeting the rounds to the second order (type: constant, fit: exact only). Matching ignores case.&quot;,
+      &quot;enum&quot;: [
+        &quot;rolling&quot;,
+        &quot;g2&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;FilletFitParam&quot;: {
+      &quot;description&quot;: &quot;What a radius too large for the geometry around the edges does: exact (the default) refuses it naming the largest that fits, reduce reduces it where it doesn&#x27;t fit, taper follows the room along straight edges between planar faces. reduce and taper take type: constant. Matching ignores case.&quot;,
+      &quot;enum&quot;: [
+        &quot;exact&quot;,
+        &quot;reduce&quot;,
+        &quot;taper&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;FilletTurnParam&quot;: {
+      &quot;description&quot;: &quot;How two rounds turn round a sharp, straight, convex side edge square to both on a plane (the rounds along a boss&#x27;s base, at its upright edges): mitre (the default) runs them on to meet in a mitre; swept ends them at the side edge and fills the corner with their section revolved about it, a torus. swept takes type: constant, corner: rolling, no setbacks and fit: exact or reduce, and is refused with the reason where the rounds are unequal or the side edge is concave, curved or tangent. Matching ignores case.&quot;,
+      &quot;enum&quot;: [
+        &quot;mitre&quot;,
+        &quot;swept&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;FilletTypeParam&quot;: {
+      &quot;description&quot;: &quot;The round&#x27;s section: constant (the default; rolling_ball is an alias), chord (`radius` is the width across; alias chord_length), curvature (alias g2: curvature-continuous between planar faces along straight edges, `radius` the equivalent circular setback), variable (`radius` at the end nearest `start`, `radius2` at the other) or spline (the radius a clamped B-spline from `start`: `radius`, then `radii`, over `knots`). Matching ignores case.&quot;,
+      &quot;enum&quot;: [
+        &quot;constant&quot;,
+        &quot;rolling_ball&quot;,
+        &quot;chord&quot;,
+        &quot;chord_length&quot;,
+        &quot;curvature&quot;,
+        &quot;g2&quot;,
+        &quot;variable&quot;,
+        &quot;spline&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;LengthExpr&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;maxLength&quot;: 4096,
+          &quot;minLength&quot;: 1,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A length: a number in the design&#x27;s length unit, or an expression such as \&quot;w / 2\&quot; or \&quot;30 mm\&quot;.&quot;
+    },
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    },
+    &quot;SetbackParam&quot;: {
+      &quot;description&quot;: &quot;A fillet corner set back.&quot;,
+      &quot;properties&quot;: {
+        &quot;distance&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;,
+          &quot;description&quot;: &quot;How far along each edge there the corner&#x27;s patch starts.&quot;
+        },
+        &quot;vertex&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Point3&quot;,
+          &quot;description&quot;: &quot;A point at the corner&#x27;s vertex.&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;vertex&quot;,
+        &quot;distance&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;StringList&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A name, or a list of names.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Round edges of a body: a constant radius by default, or a chord, a curvature-continuous\nsection or a radius varying along each edge (`type`).&quot;,
+  &quot;properties&quot;: {
+    &quot;body&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The body whose edges the points pick. Default: each point is looked up on every placed\nbody, shown or hidden, and a point on edges of 2 bodies is refused, naming them.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;body_name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The new body&#x27;s name.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;body_names&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Names for the new bodies, in order.&quot;
+    },
+    &quot;corner&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/FilletCornerParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;edge_radii&quot;: {
+      &quot;description&quot;: &quot;Each picked edge&#x27;s own radius, one per edge in the order of `edges`, all rounded in one\nfillet (`radius` is then the nominal one, usually the first). Takes a constant, exact, rolling-corner,\nmitred round with `tangent_chain: false`.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;edges&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/EdgeRefs&quot;,
+      &quot;description&quot;: &quot;The edges to round: a point on each, or `{body, index}`.&quot;
+    },
+    &quot;fit&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/FilletFitParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;knots&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;`type: spline`: the knot vector from 0 to 1, as many knots as all control radii, the\ndegree (1 to 3) and one more.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;double&quot;,
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;mid&quot;: {
+      &quot;description&quot;: &quot;`type: variable`: radii between the ends, each `[position, radius]`, the position between 0\nand 1 from the start end. At most 100 are read.&quot;,
+      &quot;items&quot;: {
+        &quot;maxItems&quot;: 2,
+        &quot;minItems&quot;: 2,
+        &quot;prefixItems&quot;: [
+          {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          {
+            &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+          }
+        ],
+        &quot;type&quot;: &quot;array&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The feature&#x27;s name in the timeline.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;participants&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The bodies taking part, each an existing body or `*`; what that changes depends on the\nfeature.&quot;
+    },
+    &quot;radii&quot;: {
+      &quot;description&quot;: &quot;`type: spline`: the control radii after `radius`. At most 100 are read.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;radius&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;,
+      &quot;description&quot;: &quot;The radius; the chord&#x27;s width with `type: chord`, the equivalent circular setback with\n`type: curvature`, the start radius with `type: variable` or `spline`.&quot;
+    },
+    &quot;radius2&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;`type: variable`: the radius at the end away from `start`; it or `radius` may be 0, where\nthe round closes to the corner.&quot;
+    },
+    &quot;setbacks&quot;: {
+      &quot;description&quot;: &quot;Corner setbacks: the corner at the vertex nearest each `vertex`, where every edge meeting it\nis rounded, starts its patch `distance` along each of those edges from the vertex, past\nwhere the rounds would meet. Constant-radius exact fillets only.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/SetbackParam&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;smooth&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;`type: variable`: smooth instead of straight between the radii. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;start&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;`type: variable` or `spline`: a point near the end the radius starts from.&quot;
+    },
+    &quot;tangent_chain&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Round each picked edge&#x27;s tangent chain with it. Default: true; false rounds exactly the\npicked edges.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;turn&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/FilletTurnParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;type&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/FilletTypeParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;edges&quot;,
+    &quot;radius&quot;
+  ],
+  &quot;title&quot;: &quot;FilletParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;AppliedRadius&quot;: {
+      &quot;description&quot;: &quot;The radius `fit: reduce` gave one edge.&quot;,
+      &quot;properties&quot;: {
+        &quot;edge&quot;: {
+          &quot;description&quot;: &quot;A point on the edge.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;radius&quot;: {
+          &quot;description&quot;: &quot;The radius it was rounded at.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;edge&quot;,
+        &quot;radius&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;FeatureNotice&quot;: {
+      &quot;description&quot;: &quot;Something a feature&#x27;s result tells the user without stopping them, with an action to take.&quot;,
+      &quot;properties&quot;: {
+        &quot;action&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/NoticeAction&quot;,
+          &quot;description&quot;: &quot;The command that changes the feature as the notice offers.&quot;
+        },
+        &quot;contact&quot;: {
+          &quot;description&quot;: &quot;How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don&#x27;t hold).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;message&quot;: {
+          &quot;description&quot;: &quot;The text to show.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;message&quot;,
+        &quot;contact&quot;,
+        &quot;action&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;NoticeAction&quot;: {
+      &quot;description&quot;: &quot;A command a notice offers to run.&quot;,
+      &quot;properties&quot;: {
+        &quot;command&quot;: {
+          &quot;description&quot;: &quot;The command&#x27;s id.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;label&quot;: {
+          &quot;description&quot;: &quot;The action&#x27;s label.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;params&quot;: {
+          &quot;description&quot;: &quot;Its parameters.&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;label&quot;,
+        &quot;command&quot;,
+        &quot;params&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `solid.fillet` returns: a feature command&#x27;s reply, with the radii `fit: reduce` used.&quot;,
+  &quot;properties&quot;: {
+    &quot;bodies&quot;: {
+      &quot;description&quot;: &quot;Every body after the feature.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;changed_bodies&quot;: {
+      &quot;description&quot;: &quot;Bodies that were there before and now have other geometry.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;created_bodies&quot;: {
+      &quot;description&quot;: &quot;The bodies the feature made.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;feature&quot;: {
+      &quot;description&quot;: &quot;The new feature&#x27;s id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;ms&quot;: {
+      &quot;description&quot;: &quot;How long the feature took to evaluate, in milliseconds.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The new feature&#x27;s name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;notice&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/FeatureNotice&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body.&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;radii_applied&quot;: {
+      &quot;description&quot;: &quot;With `fit: reduce` where it reduced the radius: each edge&#x27;s radius.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/AppliedRadius&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;radius_applied&quot;: {
+      &quot;description&quot;: &quot;With `fit: reduce` where it reduced the radius: the smallest radius used.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;removed_bodies&quot;: {
+      &quot;description&quot;: &quot;Bodies that are gone.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;warning&quot;: {
+      &quot;description&quot;: &quot;A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;feature&quot;,
+    &quot;name&quot;,
+    &quot;bodies&quot;,
+    &quot;created_bodies&quot;,
+    &quot;changed_bodies&quot;,
+    &quot;removed_bodies&quot;,
+    &quot;warning&quot;,
+    &quot;ms&quot;
+  ],
+  &quot;title&quot;: &quot;FilletResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/solid.fillet.html">0.42.0</a></li><li><a href="../../0.43.0/commands/solid.fillet.html">0.43.0</a></li><li><a href="../../0.45.0/commands/solid.fillet.html">0.45.0</a></li><li><a href="../../0.49.0/commands/solid.fillet.html">0.49.0</a></li><li><a href="../../0.50.0/commands/solid.fillet.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

@@ -8,4 +8,374 @@ pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-
 </style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.dimension.inspect.json">Raw command JSON</a></nav><h1>Inspect Drawing Dimension</h1><p><code>drawing.dimension.inspect</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>dimension: its id → {dimension, view, record: as saved, status: ok, overridden, ambiguous, suppressed, failed, lost or unmeasurable, why?, value? (model mm, or degrees for an angle; a chain&#x27;s overall, a set&#x27;s farthest target), foreshortened?, text? 
              (none for a chain or a set; its text with {value} filled in), measured_text?: its number as it reads with no text of its own, 
              members?: a chain&#x27;s [{value, text}] from its first point, or a set&#x27;s for each target, last_good? (the value it last read, kept when the design 
-             is saved, when it has none now), exact, candidates?: [{edge: {body, index}}, {corner: [x, y, z]} or {face: {body, index}}]: what an ambiguous name finds, or a lost one&#x27;s leads; one of a slot&#x27;s kind passes back to drawing.dimension.repair as it stands, warnings?: its view edited since to leave out a part it measures, layout?: where it sits on its view&#x27;s sheet now, in paper mm from the sheet&#x27;s lower-left corner, its lines before an arrowhead stops one: {extension_lines, dimension_lines: [[[x, y], ..]], arrows: [{tip, points: the unit direction}], text_boxes: [[4 corners]]: start and end on the line&#x27;s side, then end and start on the far side} (none when it isn&#x27;t drawn; one the sheet leaves out for its limits, or on a view whose lines fail, still has one, and drawing.scene&#x27;s drawn says; none while its text waits for a font, which is never waited for here), layout_why?: why it has no layout, or no box for its text, when status doesn&#x27;t say}. Read-only; no model is evaluated.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/drawing.dimension.inspect.html">0.45.0</a></li><li><a href="../../0.48.1/commands/drawing.dimension.inspect.html">0.48.1</a></li><li><a href="../../0.50.0/commands/drawing.dimension.inspect.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+             is saved, when it has none now), exact, candidates?: [{edge: {body, index}}, {corner: [x, y, z]} or {face: {body, index}}]: what an ambiguous name finds, or a lost one&#x27;s leads; one of a slot&#x27;s kind passes back to drawing.dimension.repair as it stands, warnings?: its view edited since to leave out a part it measures, layout?: where it sits on its view&#x27;s sheet now, in paper mm from the sheet&#x27;s lower-left corner, its lines before an arrowhead stops one: {extension_lines, dimension_lines: [[[x, y], ..]], arrows: [{tip, points: the unit direction}], text_boxes: [[4 corners]]: start and end on the line&#x27;s side, then end and start on the far side} (none when it isn&#x27;t drawn; one the sheet leaves out for its limits, or on a view whose lines fail, still has one, and drawing.scene&#x27;s drawn says; none while its text waits for a font, which is never waited for here), layout_why?: why it has no layout, or no box for its text, when status doesn&#x27;t say}. Read-only; no model is evaluated.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/drawing.dimension.inspect.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;DrawingDimensionId&quot;: {
+      &quot;description&quot;: &quot;A dimension&#x27;s id: 13 characters of lowercase Crockford base32.&quot;,
+      &quot;pattern&quot;: &quot;^[0-9a-hjkmnp-tv-z]{13}$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;What `drawing.dimension.inspect` takes.&quot;,
+  &quot;properties&quot;: {
+    &quot;dimension&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionId&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;dimension&quot;
+  ],
+  &quot;title&quot;: &quot;InspectParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;ArrowResult&quot;: {
+      &quot;description&quot;: &quot;An arrowhead of a dimension on its sheet.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;points&quot;: {
+          &quot;description&quot;: &quot;The unit direction it points in.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;tip&quot;: {
+          &quot;description&quot;: &quot;Its tip: paper millimetres from the sheet&#x27;s lower-left corner.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;tip&quot;,
+        &quot;points&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;CandidateResult&quot;: {
+      &quot;description&quot;: &quot;One of the things an ambiguous reference&#x27;s name finds, or a lead a lost one lists: as it stands,\na repair&#x27;s pick.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;An edge, as `{body, index}` names it.&quot;,
+          &quot;properties&quot;: {
+            &quot;edge&quot;: {
+              &quot;properties&quot;: {
+                &quot;body&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;index&quot;: {
+                  &quot;format&quot;: &quot;uint&quot;,
+                  &quot;minimum&quot;: 0,
+                  &quot;type&quot;: &quot;integer&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;body&quot;,
+                &quot;index&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;finished_sketch&quot;: {
+              &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;edge&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;A point where the named edges meet, in the design&#x27;s frame.&quot;,
+          &quot;properties&quot;: {
+            &quot;corner&quot;: {
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;finished_sketch&quot;: {
+              &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;corner&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;A face, as `{body, index}` names it.&quot;,
+          &quot;properties&quot;: {
+            &quot;face&quot;: {
+              &quot;properties&quot;: {
+                &quot;body&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;index&quot;: {
+                  &quot;format&quot;: &quot;uint&quot;,
+                  &quot;minimum&quot;: 0,
+                  &quot;type&quot;: &quot;integer&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;body&quot;,
+                &quot;index&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;finished_sketch&quot;: {
+              &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;face&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;DimensionLayoutResult&quot;: {
+      &quot;description&quot;: &quot;Where a dimension&#x27;s parts sit on its view&#x27;s sheet, in paper millimetres from the sheet&#x27;s lower-left\ncorner (the frame of `drawing.scene`): its lines as laid out, before an arrowhead stops one at its\nbase. The ink, a descender included, is in `drawing.scene`&#x27;s `objects[].bounds_mm`.&quot;,
+      &quot;properties&quot;: {
+        &quot;arrows&quot;: {
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/ArrowResult&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;dimension_lines&quot;: {
+          &quot;description&quot;: &quot;Lines and arcs from arrow tip to arrow tip, with any run-on to a text outside.&quot;,
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;extension_lines&quot;: {
+          &quot;description&quot;: &quot;Each from near what it measures to past the dimension line; a chain&#x27;s shared one once.&quot;,
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;text_boxes&quot;: {
+          &quot;description&quot;: &quot;Each set text&#x27;s box, as the arrows fit by (its cap height and measured width): start and end on\nthe line&#x27;s side, then end and start on the far side, so it reads from its first corner to its\nsecond. A chain has one for each member, from its first point.&quot;,
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;maxItems&quot;: 4,
+            &quot;minItems&quot;: 4,
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;extension_lines&quot;,
+        &quot;dimension_lines&quot;,
+        &quot;arrows&quot;,
+        &quot;text_boxes&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;MemberResult&quot;: {
+      &quot;description&quot;: &quot;One of a chain&#x27;s or a set&#x27;s members as the model has it now.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;text&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;value&quot;: {
+          &quot;description&quot;: &quot;Model millimetres.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;value&quot;,
+        &quot;text&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;A dimension as the model has it now.&quot;,
+  &quot;properties&quot;: {
+    &quot;candidates&quot;: {
+      &quot;description&quot;: &quot;What its name finds when ambiguous, or the leads when lost: never taken but by a repair.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/CandidateResult&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;dimension&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;dry_run&quot;: {
+      &quot;description&quot;: &quot;`true` for a dry run of `drawing.dimension.add`, which added nothing; left out otherwise.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;exact&quot;: {
+      &quot;description&quot;: &quot;Every name it measures was found by exact history.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;foreshortened&quot;: {
+      &quot;description&quot;: &quot;Whether a measured line leaves the view&#x27;s plane, so the view shows it shorter.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;last_good&quot;: {
+      &quot;description&quot;: &quot;When it has no value now: the last one it read, kept when the design is saved, as `value` gives it.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;layout&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/DimensionLayoutResult&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Where it sits on its view&#x27;s sheet now, the model read as it is now; none when it isn&#x27;t drawn.&quot;
+    },
+    &quot;layout_why&quot;: {
+      &quot;description&quot;: &quot;Why it has no layout, or no box for its text, when `status` doesn&#x27;t already say it.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;measured_text&quot;: {
+      &quot;description&quot;: &quot;Its measured number as it reads with no text of its own, whenever it is measured: what a\ndimension whose text hides it would show again.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;members&quot;: {
+      &quot;description&quot;: &quot;A chain&#x27;s members, from its first point to its last, or a set&#x27;s, one for each target in its order.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/MemberResult&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;record&quot;: {
+      &quot;description&quot;: &quot;The record, as the drawing saves it.&quot;
+    },
+    &quot;status&quot;: {
+      &quot;description&quot;: &quot;`ok`, `overridden`, `ambiguous`, `suppressed`, `failed`, `lost` or `unmeasurable`.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;text&quot;: {
+      &quot;description&quot;: &quot;What it shows: its text with `{value}` filled in, else the number in the drawing&#x27;s units;\nnone for a chain or a set, which show their members&#x27;.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;value&quot;: {
+      &quot;description&quot;: &quot;What it reads: model millimetres, or degrees for an angle; a chain&#x27;s overall, a set&#x27;s farthest target.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;view&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;warnings&quot;: {
+      &quot;description&quot;: &quot;What to know about it: a view edited since to leave out what it points at.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;why&quot;: {
+      &quot;description&quot;: &quot;Why it failed, is lost or is unmeasurable.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;dimension&quot;,
+    &quot;view&quot;,
+    &quot;record&quot;,
+    &quot;status&quot;,
+    &quot;exact&quot;
+  ],
+  &quot;title&quot;: &quot;DimensionResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/drawing.dimension.inspect.html">0.45.0</a></li><li><a href="../../0.48.1/commands/drawing.dimension.inspect.html">0.48.1</a></li><li><a href="../../0.50.0/commands/drawing.dimension.inspect.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

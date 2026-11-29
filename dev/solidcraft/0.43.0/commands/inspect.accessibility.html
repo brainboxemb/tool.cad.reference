@@ -5,4 +5,201 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="inspect.accessibility.json">Raw command JSON</a></nav><h1>Accessibility Analysis</h1><p><code>inspect.accessibility</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>direction?: [x,y,z] the tool comes from (default Z, from above); clear?: true turns the analysis off</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;accessibility&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSPECT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/inspect.accessibility.html">0.42.0</a></li><li><a href="../../0.45.0/commands/inspect.accessibility.html">0.45.0</a></li><li><a href="../../0.48.1/commands/inspect.accessibility.html">0.48.1</a></li><li><a href="../../0.49.0/commands/inspect.accessibility.html">0.49.0</a></li><li><a href="../../0.50.0/commands/inspect.accessibility.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="inspect.accessibility.json">Raw command JSON</a></nav><h1>Accessibility Analysis</h1><p><code>inspect.accessibility</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>direction?: [x,y,z] the tool comes from (default Z, from above); clear?: true turns the analysis off</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;accessibility&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSPECT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/inspect.accessibility.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;AxisDir&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*[XYZxyz][\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;An axis: X, Y or Z (any case), or a direction [x, y, z] that isn&#x27;t zero.&quot;
+    },
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;clear&quot;: {
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;direction&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/AxisDir&quot;,
+      &quot;description&quot;: &quot;Nonzero direction the tool comes from. Default +Z.&quot;
+    }
+  },
+  &quot;title&quot;: &quot;AccessibilityParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Analysis&quot;: {
+      &quot;oneOf&quot;: [
+        {
+          &quot;properties&quot;: {
+            &quot;stripes&quot;: {
+              &quot;format&quot;: &quot;double&quot;,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;type&quot;: {
+              &quot;const&quot;: &quot;zebra&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;type&quot;,
+            &quot;stripes&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;angle&quot;: {
+              &quot;format&quot;: &quot;double&quot;,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;pull&quot;: {
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;type&quot;: {
+              &quot;const&quot;: &quot;draft&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;type&quot;,
+            &quot;pull&quot;,
+            &quot;angle&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;radius&quot;: {
+              &quot;format&quot;: &quot;double&quot;,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;type&quot;: {
+              &quot;const&quot;: &quot;curvature&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;type&quot;,
+            &quot;radius&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;type&quot;: {
+              &quot;const&quot;: &quot;environment&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;type&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;dir&quot;: {
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;type&quot;: {
+              &quot;const&quot;: &quot;access&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;type&quot;,
+            &quot;dir&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;properties&quot;: {
+    &quot;analysis&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Analysis&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;param_warnings&quot;: {
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;analysis&quot;
+  ],
+  &quot;title&quot;: &quot;AnalysisResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/inspect.accessibility.html">0.42.0</a></li><li><a href="../../0.45.0/commands/inspect.accessibility.html">0.45.0</a></li><li><a href="../../0.48.1/commands/inspect.accessibility.html">0.48.1</a></li><li><a href="../../0.49.0/commands/inspect.accessibility.html">0.49.0</a></li><li><a href="../../0.50.0/commands/inspect.accessibility.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

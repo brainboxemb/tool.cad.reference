@@ -5,4 +5,64 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="component.cycle_color.json">Raw command JSON</a></nav><h1>Cycle Component Color</h1><p><code>component.cycle_color</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>component: id or name; saves the next identification colour and turns Component Colors on; shared by every instance, separate from appearances</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;colored_components&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/component.cycle_color.html">0.42.0</a></li><li><a href="../../0.43.0/commands/component.cycle_color.html">0.43.0</a></li><li><a href="../../0.48.1/commands/component.cycle_color.html">0.48.1</a></li><li><a href="../../0.49.0/commands/component.cycle_color.html">0.49.0</a></li><li><a href="../../0.50.0/commands/component.cycle_color.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="component.cycle_color.json">Raw command JSON</a></nav><h1>Cycle Component Color</h1><p><code>component.cycle_color</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>component: id or name; saves the next identification colour and turns Component Colors on; shared by every instance, separate from appearances</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;colored_components&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/component.cycle_color.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;ComponentRef&quot;: {
+      &quot;description&quot;: &quot;A component&#x27;s id (a number) or its name.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Give a component the next colour of the Component Colors palette (`component.cycle_color`). The\ncolour is shared by every instance of the component and is separate from its appearances.&quot;,
+  &quot;properties&quot;: {
+    &quot;component&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ComponentRef&quot;,
+      &quot;description&quot;: &quot;The component, by id or name.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;component&quot;
+  ],
+  &quot;title&quot;: &quot;CycleColorParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `component.cycle_color` returns: the component it changed and the colour it has now.&quot;,
+  &quot;properties&quot;: {
+    &quot;color&quot;: {
+      &quot;description&quot;: &quot;Its identification colour now, as red, green and blue.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;uint8&quot;,
+        &quot;maximum&quot;: 255,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;maxItems&quot;: 3,
+      &quot;minItems&quot;: 3,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;component&quot;: {
+      &quot;description&quot;: &quot;The component, by id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;component&quot;,
+    &quot;color&quot;
+  ],
+  &quot;title&quot;: &quot;CycleColorResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/component.cycle_color.html">0.42.0</a></li><li><a href="../../0.43.0/commands/component.cycle_color.html">0.43.0</a></li><li><a href="../../0.48.1/commands/component.cycle_color.html">0.48.1</a></li><li><a href="../../0.49.0/commands/component.cycle_color.html">0.49.0</a></li><li><a href="../../0.50.0/commands/component.cycle_color.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

@@ -5,4 +5,110 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="diagnostics.crash_report.json">Raw command JSON</a></nav><h1>Crash Report</h1><p><code>diagnostics.crash_report</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>id: report id. The whole report: message, location, backtrace, app version and commit, system, the command that crashed and the recent ones, notes, and design_path / replay_path when the crash can be replayed (`solidcraft-cli run &lt;replay_path&gt; --in &lt;design_path&gt;`)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;bug_report&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/diagnostics.crash_report.html">0.43.0</a></li><li><a href="../../0.45.0/commands/diagnostics.crash_report.html">0.45.0</a></li><li><a href="../../0.48.1/commands/diagnostics.crash_report.html">0.48.1</a></li><li><a href="../../0.49.0/commands/diagnostics.crash_report.html">0.49.0</a></li><li><a href="../../0.50.0/commands/diagnostics.crash_report.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="diagnostics.crash_report.json">Raw command JSON</a></nav><h1>Crash Report</h1><p><code>diagnostics.crash_report</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>id: report id. The whole report: message, location, backtrace, app version and commit, system, the command that crashed and the recent ones, notes, and design_path / replay_path when the crash can be replayed (`solidcraft-cli run &lt;replay_path&gt; --in &lt;design_path&gt;`)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;bug_report&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/diagnostics.crash_report.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Read one crash report: the whole report as it was saved, with the paths of its files.&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;description&quot;: &quot;The report&#x27;s id, as `diagnostics.crash_reports` lists it.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;id&quot;
+  ],
+  &quot;title&quot;: &quot;CrashReportParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;A crash report as saved, with where its files are. A report from an earlier release may lack some fields, and a report can carry more.&quot;,
+  &quot;properties&quot;: {
+    &quot;app&quot;: {
+      &quot;description&quot;: &quot;The app&#x27;s version, commit and build date.&quot;
+    },
+    &quot;backtrace&quot;: {
+      &quot;description&quot;: &quot;The stack, one frame `symbol (file:line)` each.&quot;
+    },
+    &quot;base&quot;: {
+      &quot;description&quot;: &quot;What the replay starts from.&quot;
+    },
+    &quot;command&quot;: {
+      &quot;description&quot;: &quot;The command running when it happened, with its parameters, if one was.&quot;
+    },
+    &quot;count&quot;: {
+      &quot;description&quot;: &quot;How many times it happened.&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;design_path&quot;: {
+      &quot;description&quot;: &quot;Where the report&#x27;s design is on this computer; only when it has one.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;files&quot;: {
+      &quot;description&quot;: &quot;The files saved with the report, by what they are.&quot;
+    },
+    &quot;first_seen&quot;: {
+      &quot;description&quot;: &quot;When it was first recorded (UTC). An unclean exit is recorded at a later launch.&quot;
+    },
+    &quot;id&quot;: {
+      &quot;description&quot;: &quot;The report&#x27;s id.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;kind&quot;: {
+      &quot;description&quot;: &quot;command_panic, panic, kernel_panic_recovered or unclean_exit.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;last_seen&quot;: {
+      &quot;description&quot;: &quot;When it was last recorded (UTC).&quot;
+    },
+    &quot;location&quot;: {
+      &quot;description&quot;: &quot;Where in the code it happened.&quot;
+    },
+    &quot;message&quot;: {
+      &quot;description&quot;: &quot;The internal error&#x27;s message.&quot;
+    },
+    &quot;minidump_path&quot;: {
+      &quot;description&quot;: &quot;Where the report&#x27;s minidump is on this computer; only when it has one.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;notes&quot;: {
+      &quot;description&quot;: &quot;What the report could not record, and why.&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;The report&#x27;s folder on this computer.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;recent_commands&quot;: {
+      &quot;description&quot;: &quot;The commands run before it.&quot;
+    },
+    &quot;replay_path&quot;: {
+      &quot;description&quot;: &quot;Where the report&#x27;s replay (`solidcraft-cli run &lt;replay_path&gt; --in &lt;design_path&gt;`) is on this computer; only when it has one.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;reproduce&quot;: {
+      &quot;description&quot;: &quot;The command line that replays the crash, when it can be.&quot;
+    },
+    &quot;session&quot;: {
+      &quot;description&quot;: &quot;How long the app had been running.&quot;
+    },
+    &quot;signature&quot;: {
+      &quot;description&quot;: &quot;What tells this crash apart from others, so a repeat counts against the same report.&quot;
+    },
+    &quot;system&quot;: {
+      &quot;description&quot;: &quot;The operating system, architecture and graphics environment.&quot;
+    },
+    &quot;thread&quot;: {
+      &quot;description&quot;: &quot;The thread it happened on.&quot;
+    }
+  },
+  &quot;title&quot;: &quot;CrashReport&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/diagnostics.crash_report.html">0.43.0</a></li><li><a href="../../0.45.0/commands/diagnostics.crash_report.html">0.45.0</a></li><li><a href="../../0.48.1/commands/diagnostics.crash_report.html">0.48.1</a></li><li><a href="../../0.49.0/commands/diagnostics.crash_report.html">0.49.0</a></li><li><a href="../../0.50.0/commands/diagnostics.crash_report.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

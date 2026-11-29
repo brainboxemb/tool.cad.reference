@@ -1,0 +1,91 @@
+[
+  {
+    "id": "view.graphics_preset",
+    "input": {
+      "$defs": {
+        "GraphicsPreset": {
+          "description": "A graphics preset.",
+          "enum": [
+            "performance",
+            "quality"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "`view.graphics_preset`: one preset for ambient occlusion, tessellation and supersampling.\nQuality: ambient occlusion on, Fine, adaptive 2x supersampling. Performance: no ambient\nocclusion, Normal, no supersampling. MSAA stays independent. A display setting the app keeps;\nthe design is not changed.",
+      "properties": {
+        "preset": {
+          "$ref": "#/$defs/GraphicsPreset",
+          "description": "`performance` or `quality`."
+        }
+      },
+      "required": [
+        "preset"
+      ],
+      "title": "GraphicsPresetParams",
+      "type": "object"
+    },
+    "label": "Graphics Preset",
+    "output": {
+      "$defs": {
+        "GraphicsPreset": {
+          "description": "A graphics preset.",
+          "enum": [
+            "performance",
+            "quality"
+          ],
+          "type": "string"
+        },
+        "PresetQuality": {
+          "description": "The tessellation a graphics preset asks for.",
+          "enum": [
+            "fine",
+            "normal"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `view.graphics_preset` returns: the preset and the settings it stands for.",
+      "properties": {
+        "display_quality": {
+          "$ref": "#/$defs/PresetQuality"
+        },
+        "enabled": {
+          "description": "Ambient occlusion on or off.",
+          "type": "boolean"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "preset": {
+          "$ref": "#/$defs/GraphicsPreset"
+        },
+        "supersampling": {
+          "description": "The supersampling factor: 2 for Quality, 1 for Performance.",
+          "format": "double",
+          "type": "number"
+        },
+        "supersampling_adaptive": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "preset",
+        "enabled",
+        "display_quality",
+        "supersampling",
+        "supersampling_adaptive"
+      ],
+      "title": "GraphicsPresetResult",
+      "type": "object"
+    },
+    "params": "preset: performance|quality \u2192 preset, enabled, display_quality, supersampling, supersampling_adaptive; Quality: AO, Fine, adaptive 2x SSAA; Performance: no AO, Normal, no SSAA"
+  }
+]

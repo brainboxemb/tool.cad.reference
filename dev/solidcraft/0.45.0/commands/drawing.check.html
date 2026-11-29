@@ -5,4 +5,322 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.check.json">Raw command JSON</a></nav><h1>Check Drawing</h1><p><code>drawing.check</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>sheet?: id or name (default: every sheet) → {sheet?, findings: [{kind, sheet, object: {kind: view|sketch|fill|dimension|balloon|note|table|image|title_block|view_label|revision_tag, id}, cell?, field?, item?, why}], counts: [{kind, count}], coverage: [{feature, name, state, by?: [{kind: dimension|note, id}], why?}], coverage_counts: [{state, count}]}: what makes the drawing wrong or incomplete, in sheet order, then by the record each names. kind is one of a closed list: lost, ambiguous, unmeasurable, suppressed, failed (a dimension, balloon or note whose reference isn&#x27;t found as one thing, can&#x27;t be measured, or depends on a suppressed or failed feature; failed is also a view that can&#x27;t be drawn), overridden (a dimension whose text is typed over its value, or a title block cell whose typed text hides a value), out_of_date (a view, a dimension, balloon or note on a view, or a sketch or fill on the sheet, that a deferred drawing shows as it last was), nothing_shown (a view with nothing to measure), empty_field (a title block field with no value, as source.key; a revision field only once the drawing has a revision row; a cell whose typed text fills it is none), not_ballooned (a row of a parts list on the sheet that no balloon points at, by item), outside_sheet (a view outside its sheet&#x27;s drawing space or over its title block; a dimension, balloon, image or table off the paper). coverage lists each feature of the design in timeline order, apart from the findings: covered (a dimension or note points at a face it made: an edge covers the latest feature among the faces it separates, a corner the latest among its edges&#x27; faces, a pattern&#x27;s copy the pattern; by lists them), not_covered (a view draws a face it made, named from exact history, and nothing points at it), unknown (the faces a view draws of it aren&#x27;t named from exact history), not_applicable (it is suppressed or rolled back, only reference parts draw it, or no view draws a face it made: a sketch, a plane). Coverage says a dimension or a note points at a feature, not that it is fully dimensioned. With sheet, the findings and the coverage are of that sheet only, and sheet echoes its id. The sheet is read as an export reads it: a deferred drawing is checked as it shows the model, with what it shows as it last was listed. Read-only: nothing is drawn or saved, and the same drawing always gives the same answer.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.48.1/commands/drawing.check.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.check.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.check.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.check.json">Raw command JSON</a></nav><h1>Check Drawing</h1><p><code>drawing.check</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>sheet?: id or name (default: every sheet) → {sheet?, findings: [{kind, sheet, object: {kind: view|sketch|fill|dimension|balloon|note|table|image|title_block|view_label|revision_tag, id}, cell?, field?, item?, why}], counts: [{kind, count}], coverage: [{feature, name, state, by?: [{kind: dimension|note, id}], why?}], coverage_counts: [{state, count}]}: what makes the drawing wrong or incomplete, in sheet order, then by the record each names. kind is one of a closed list: lost, ambiguous, unmeasurable, suppressed, failed (a dimension, balloon or note whose reference isn&#x27;t found as one thing, can&#x27;t be measured, or depends on a suppressed or failed feature; failed is also a view that can&#x27;t be drawn), overridden (a dimension whose text is typed over its value, or a title block cell whose typed text hides a value), out_of_date (a view, a dimension, balloon or note on a view, or a sketch or fill on the sheet, that a deferred drawing shows as it last was), nothing_shown (a view with nothing to measure), empty_field (a title block field with no value, as source.key; a revision field only once the drawing has a revision row; a cell whose typed text fills it is none), not_ballooned (a row of a parts list on the sheet that no balloon points at, by item), outside_sheet (a view outside its sheet&#x27;s drawing space or over its title block; a dimension, balloon, image or table off the paper). coverage lists each feature of the design in timeline order, apart from the findings: covered (a dimension or note points at a face it made: an edge covers the latest feature among the faces it separates, a corner the latest among its edges&#x27; faces, a pattern&#x27;s copy the pattern; by lists them), not_covered (a view draws a face it made, named from exact history, and nothing points at it), unknown (the faces a view draws of it aren&#x27;t named from exact history), not_applicable (it is suppressed or rolled back, only reference parts draw it, or no view draws a face it made: a sketch, a plane). Coverage says a dimension or a note points at a feature, not that it is fully dimensioned. With sheet, the findings and the coverage are of that sheet only, and sheet echoes its id. The sheet is read as an export reads it: a deferred drawing is checked as it shows the model, with what it shows as it last was listed. Read-only: nothing is drawn or saved, and the same drawing always gives the same answer.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/drawing.check.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Check the open drawing, or one of its sheets. Read-only.&quot;,
+  &quot;properties&quot;: {
+    &quot;sheet&quot;: {
+      &quot;description&quot;: &quot;The sheet, by id or name (default: every sheet).&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;title&quot;: &quot;CheckParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;CheckedKind&quot;: {
+      &quot;description&quot;: &quot;What kind of record a finding names.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;enum&quot;: [
+            &quot;view&quot;,
+            &quot;sketch&quot;,
+            &quot;fill&quot;,
+            &quot;dimension&quot;,
+            &quot;balloon&quot;,
+            &quot;note&quot;,
+            &quot;table&quot;,
+            &quot;image&quot;,
+            &quot;revision_tag&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;title_block&quot;,
+          &quot;description&quot;: &quot;A sheet&#x27;s title block: its id is the sheet&#x27;s.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;view_label&quot;,
+          &quot;description&quot;: &quot;A view&#x27;s label: its id is the view&#x27;s.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    },
+    &quot;CheckedObject&quot;: {
+      &quot;description&quot;: &quot;The record a finding names.&quot;,
+      &quot;properties&quot;: {
+        &quot;id&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;kind&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/CheckedKind&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;kind&quot;,
+        &quot;id&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;Coverage&quot;: {
+      &quot;description&quot;: &quot;One feature of the design, and whether the drawing dimensions or notes it. This is coverage:\na dimension or a note points at it, not that it is fully dimensioned.&quot;,
+      &quot;properties&quot;: {
+        &quot;by&quot;: {
+          &quot;description&quot;: &quot;The dimensions and notes that point at a face it made.&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/CheckedObject&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;feature&quot;: {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;Its name in the timeline.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;state&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/CoverageState&quot;
+        },
+        &quot;why&quot;: {
+          &quot;description&quot;: &quot;Why it is unknown or not applicable, in words.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;feature&quot;,
+        &quot;name&quot;,
+        &quot;state&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;CoverageState&quot;: {
+      &quot;description&quot;: &quot;Whether the drawing dimensions or notes a feature. A closed list, as [`FindingKind`] is.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;const&quot;: &quot;covered&quot;,
+          &quot;description&quot;: &quot;A dimension or note points at a face it made.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;not_covered&quot;,
+          &quot;description&quot;: &quot;It made a face a view draws, named from exact history, and nothing points at one.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;unknown&quot;,
+          &quot;description&quot;: &quot;The faces it made that a view draws aren&#x27;t named from exact history.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;not_applicable&quot;,
+          &quot;description&quot;: &quot;It makes no face a view draws, or it is suppressed or rolled back.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    },
+    &quot;Finding&quot;: {
+      &quot;description&quot;: &quot;One thing that makes the drawing wrong or incomplete.&quot;,
+      &quot;properties&quot;: {
+        &quot;cell&quot;: {
+          &quot;description&quot;: &quot;A title block finding&#x27;s cell, by name.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;field&quot;: {
+          &quot;description&quot;: &quot;An empty field, as `source.key` (`component.part_number`).&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;item&quot;: {
+          &quot;description&quot;: &quot;A parts list row, by item (`1.2`).&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;kind&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/FindingKind&quot;
+        },
+        &quot;object&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/CheckedObject&quot;
+        },
+        &quot;sheet&quot;: {
+          &quot;description&quot;: &quot;The sheet it is on, by id.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;why&quot;: {
+          &quot;description&quot;: &quot;Why, in words.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;kind&quot;,
+        &quot;sheet&quot;,
+        &quot;object&quot;,
+        &quot;why&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;FindingKind&quot;: {
+      &quot;description&quot;: &quot;What a finding is. A closed list: a new kind is a change of this schema, so a script can rely\non the set.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;const&quot;: &quot;lost&quot;,
+          &quot;description&quot;: &quot;A dimension, balloon or note whose reference isn&#x27;t found.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;ambiguous&quot;,
+          &quot;description&quot;: &quot;One whose reference is found more than once.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;unmeasurable&quot;,
+          &quot;description&quot;: &quot;A dimension whose references are found but can&#x27;t be measured.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;suppressed&quot;,
+          &quot;description&quot;: &quot;One whose reference is on a suppressed feature.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;failed&quot;,
+          &quot;description&quot;: &quot;A dimension or a view that can&#x27;t be worked out.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;overridden&quot;,
+          &quot;description&quot;: &quot;A dimension whose text hides its value, or a title block cell whose typed text hides one.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;out_of_date&quot;,
+          &quot;description&quot;: &quot;A view or dimension the sheet shows as it last was.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;nothing_shown&quot;,
+          &quot;description&quot;: &quot;A view with nothing to measure.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;empty_field&quot;,
+          &quot;description&quot;: &quot;A title block field with no value.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;not_ballooned&quot;,
+          &quot;description&quot;: &quot;A parts list row no balloon points at.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;outside_sheet&quot;,
+          &quot;description&quot;: &quot;A view outside its sheet&#x27;s drawing space or over its title block, or another object off the\npaper.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    },
+    &quot;KindCount&quot;: {
+      &quot;description&quot;: &quot;How many findings there are of one kind.&quot;,
+      &quot;properties&quot;: {
+        &quot;count&quot;: {
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;kind&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/FindingKind&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;kind&quot;,
+        &quot;count&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;StateCount&quot;: {
+      &quot;description&quot;: &quot;How many features are in one state.&quot;,
+      &quot;properties&quot;: {
+        &quot;count&quot;: {
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;state&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/CoverageState&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;state&quot;,
+        &quot;count&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `drawing.check` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;counts&quot;: {
+      &quot;description&quot;: &quot;Each kind found, with how many, in the schema&#x27;s order.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/KindCount&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;coverage&quot;: {
+      &quot;description&quot;: &quot;Each feature of the design, in timeline order. Not findings: a script reads the two apart.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Coverage&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;coverage_counts&quot;: {
+      &quot;description&quot;: &quot;Each state found, with how many, in the schema&#x27;s order.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/StateCount&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;findings&quot;: {
+      &quot;description&quot;: &quot;In sheet order, then by the record each names.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Finding&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sheet&quot;: {
+      &quot;description&quot;: &quot;The sheet checked, by id, when the request named one.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;findings&quot;,
+    &quot;counts&quot;,
+    &quot;coverage&quot;,
+    &quot;coverage_counts&quot;
+  ],
+  &quot;title&quot;: &quot;CheckResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.48.1/commands/drawing.check.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.check.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.check.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

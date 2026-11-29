@@ -5,4 +5,1449 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.view.snapshot.json">Raw command JSON</a></nav><h1>Drawing View Snapshot</h1><p><code>drawing.view.snapshot</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>view?: front (default), back, top, bottom, left, right, iso (= iso_front_right), iso_front_left, iso_back_right, iso_back_left, or {direction, up, origin?}; scale?: &quot;paper:model&quot; such as &quot;1:2&quot; (default: the largest ISO 5455 scale that fits the sheet&#x27;s drawing area); position_mm?: [x, y] for the view&#x27;s centre on the sheet (default the sheet&#x27;s centre); sheet?: {size: {standard: a3} or {custom: {sides_mm: [w, h]}}, orientation?: landscape|portrait, dpi?: 25..2400} (default A3 landscape, 300 dpi); visual_style?, reference_style?: visible (default), visible_hidden or shaded (drawn as a picture, without its own lines, and not with scene; shaded_visible and shaded_visible_hidden aren&#x27;t supported yet); reference_hides_model?: false; reference_shown_percent?: 0..100, how far the box grows from the model&#x27;s towards holding its reference parts, each side on its own (0, the default: the model&#x27;s box; 100: holds them all); tangent_edges?: hide (default) or show; chord_mm?: 0.001..1 paper mm the lines are sampled at (default 0.01); max_error_mm?: the accuracy the lines must certify on paper (refused while a piece is sampled, as the mesh&#x27;s are, or bounded past it); scene?: true adds the lines as a paper scene of the sheet, hidden lines dashed under the visible ones; source?: {occurrences: [[ids…]]}, the occurrence subtrees drawn ([] the design&#x27;s own bodies; default every body); hide?: [[ids…]], subtrees left out; at most 1000 paths in each and 4096 ids in all. measure?: up to 100 values to read on the view, each {linear: {along: x|y, from, to}}, {aligned: {from, to}} (model points), {angle: {edge: [a, b], from: horizontal|vertical|[c, d]}} or {radius: {edge}} (an edge as drawing.dimension.add takes it, which the view must see face on), with units?: mm|cm|m|in|ft (default the design&#x27;s) and decimals?: 0..6 (default 2) for their labels; the reply then has measurements: [{kind, value_mm and paper_mm, or value_rad, label, meaning: projected, foreshortened, status: exact|approximate}]. Every body the design places, whatever the browser shows. Returns {view, scale: {text, factor, fitted}, position_mm, sheet, extents (model mm on the view&#x27;s plane), boundary_mm (on the sheet), lines: [{occurrence, body, reference, source: {kind: edge, edge, tangent} or {kind: silhouette, face}, pieces: [{visibility, path: [paper mm lines, and arcs for circles facing the view], accuracy}]}], status: {lines: exact|approximate, provenance: hidden_lines|mesh_projection|hidden_lines_and_mesh_projection, chord_mm, model_chord_mm, uncertain_pieces, covered_pieces}, stats, scene (with scene: true: {size_mm, groups: [{object: 0, kind: view, items: [{kind: stroke, path, closed, width_mm}]}]}), picture? ({pixels: [w, h], dpi, rect_mm} when something is shaded: the boundary&#x27;s pixel grid at sheet.dpi or 1200, the lower, which dpi gives), source}. Read-only: saves nothing.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;export&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.48.1/commands/drawing.view.snapshot.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.view.snapshot.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.view.snapshot.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.view.snapshot.json">Raw command JSON</a></nav><h1>Drawing View Snapshot</h1><p><code>drawing.view.snapshot</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>view?: front (default), back, top, bottom, left, right, iso (= iso_front_right), iso_front_left, iso_back_right, iso_back_left, or {direction, up, origin?}; scale?: &quot;paper:model&quot; such as &quot;1:2&quot; (default: the largest ISO 5455 scale that fits the sheet&#x27;s drawing area); position_mm?: [x, y] for the view&#x27;s centre on the sheet (default the sheet&#x27;s centre); sheet?: {size: {standard: a3} or {custom: {sides_mm: [w, h]}}, orientation?: landscape|portrait, dpi?: 25..2400} (default A3 landscape, 300 dpi); visual_style?, reference_style?: visible (default), visible_hidden or shaded (drawn as a picture, without its own lines, and not with scene; shaded_visible and shaded_visible_hidden aren&#x27;t supported yet); reference_hides_model?: false; reference_shown_percent?: 0..100, how far the box grows from the model&#x27;s towards holding its reference parts, each side on its own (0, the default: the model&#x27;s box; 100: holds them all); tangent_edges?: hide (default) or show; chord_mm?: 0.001..1 paper mm the lines are sampled at (default 0.01); max_error_mm?: the accuracy the lines must certify on paper (refused while a piece is sampled, as the mesh&#x27;s are, or bounded past it); scene?: true adds the lines as a paper scene of the sheet, hidden lines dashed under the visible ones; source?: {occurrences: [[ids…]]}, the occurrence subtrees drawn ([] the design&#x27;s own bodies; default every body); hide?: [[ids…]], subtrees left out; at most 1000 paths in each and 4096 ids in all. measure?: up to 100 values to read on the view, each {linear: {along: x|y, from, to}}, {aligned: {from, to}} (model points), {angle: {edge: [a, b], from: horizontal|vertical|[c, d]}} or {radius: {edge}} (an edge as drawing.dimension.add takes it, which the view must see face on), with units?: mm|cm|m|in|ft (default the design&#x27;s) and decimals?: 0..6 (default 2) for their labels; the reply then has measurements: [{kind, value_mm and paper_mm, or value_rad, label, meaning: projected, foreshortened, status: exact|approximate}]. Every body the design places, whatever the browser shows. Returns {view, scale: {text, factor, fitted}, position_mm, sheet, extents (model mm on the view&#x27;s plane), boundary_mm (on the sheet), lines: [{occurrence, body, reference, source: {kind: edge, edge, tangent} or {kind: silhouette, face}, pieces: [{visibility, path: [paper mm lines, and arcs for circles facing the view], accuracy}]}], status: {lines: exact|approximate, provenance: hidden_lines|mesh_projection|hidden_lines_and_mesh_projection, chord_mm, model_chord_mm, uncertain_pieces, covered_pieces}, stats, scene (with scene: true: {size_mm, groups: [{object: 0, kind: view, items: [{kind: stroke, path, closed, width_mm}]}]}), picture? ({pixels: [w, h], dpi, rect_mm} when something is shaded: the boundary&#x27;s pixel grid at sheet.dpi or 1200, the lower, which dpi gives), source}. Read-only: saves nothing.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;export&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/drawing.view.snapshot.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;AlongParam&quot;: {
+      &quot;description&quot;: &quot;Which way a linear measurement reads.&quot;,
+      &quot;enum&quot;: [
+        &quot;x&quot;,
+        &quot;y&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;AngleFromParam&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/ViewLineParam&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The line an angle is read from: the view&#x27;s own, or a line through two model points.&quot;
+    },
+    &quot;DrawingDimensionEdge&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;An edge: a point on it [x, y, z] in the design&#x27;s frame, or {point} or {body, index} (its index among the body&#x27;s edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top.&quot;
+    },
+    &quot;DrawingScale&quot;: {
+      &quot;description&quot;: &quot;The scale as paper:model text, such as \&quot;1:2\&quot; or \&quot;5:1\&quot;, from 1:100000 to 1000:1. When not given, the largest ISO 5455 scale at which the view fits the sheet&#x27;s drawing area.&quot;,
+      &quot;pattern&quot;: &quot;^[0-9]+(\\.[0-9]+)?:[0-9]+(\\.[0-9]+)?$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;DrawingView&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;enum&quot;: [
+            &quot;front&quot;,
+            &quot;back&quot;,
+            &quot;top&quot;,
+            &quot;bottom&quot;,
+            &quot;left&quot;,
+            &quot;right&quot;,
+            &quot;iso_front_right&quot;,
+            &quot;iso_front_left&quot;,
+            &quot;iso_back_right&quot;,
+            &quot;iso_back_left&quot;,
+            &quot;iso&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;direction&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;origin&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;up&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;direction&quot;,
+            &quot;up&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Which way the view looks: a named view (front when not given; iso is iso_front_right), or {direction, up, origin?}: the line of sight, the way up the paper (not along the direction) and the point the view&#x27;s plane passes through (the world origin when not given).&quot;
+    },
+    &quot;MeasureParam&quot;: {
+      &quot;description&quot;: &quot;A value to read on a view, from model points in the design&#x27;s frame.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;How far apart two points are along the view&#x27;s x or y.&quot;,
+          &quot;properties&quot;: {
+            &quot;linear&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;along&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/AlongParam&quot;
+                },
+                &quot;from&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+                },
+                &quot;to&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;along&quot;,
+                &quot;from&quot;,
+                &quot;to&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;linear&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;How far apart two points are as the view shows them.&quot;,
+          &quot;properties&quot;: {
+            &quot;aligned&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;from&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+                },
+                &quot;to&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;from&quot;,
+                &quot;to&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;aligned&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;The angle of the line `edge` runs, from its first point, as the view shows it.&quot;,
+          &quot;properties&quot;: {
+            &quot;angle&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;edge&quot;: {
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+                  },
+                  &quot;maxItems&quot;: 2,
+                  &quot;minItems&quot;: 2,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;from&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/AngleFromParam&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;edge&quot;,
+                &quot;from&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;angle&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;A circle&#x27;s or an arc&#x27;s radius: the view must see it face on.&quot;,
+          &quot;properties&quot;: {
+            &quot;radius&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;edge&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionEdge&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;edge&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;radius&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;Point2&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A sketch point in mm: [x, y] or {\&quot;x\&quot;, \&quot;y\&quot;}.&quot;
+    },
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    },
+    &quot;SnapshotSheet&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The page the view fits and centres on (A3 landscape at 300 dpi when not given).&quot;,
+      &quot;properties&quot;: {
+        &quot;dpi&quot;: {
+          &quot;maximum&quot;: 2400.0,
+          &quot;minimum&quot;: 25.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;orientation&quot;: {
+          &quot;enum&quot;: [
+            &quot;landscape&quot;,
+            &quot;portrait&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;size&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;standard&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;a0&quot;,
+                    &quot;a1&quot;,
+                    &quot;a2&quot;,
+                    &quot;a3&quot;,
+                    &quot;a4&quot;,
+                    &quot;a5&quot;,
+                    &quot;letter&quot;,
+                    &quot;legal&quot;,
+                    &quot;ansi_a&quot;,
+                    &quot;ansi_b&quot;,
+                    &quot;ansi_c&quot;,
+                    &quot;ansi_d&quot;,
+                    &quot;ansi_e&quot;,
+                    &quot;ansi_f&quot;,
+                    &quot;arch_a&quot;,
+                    &quot;arch_b&quot;,
+                    &quot;arch_c&quot;,
+                    &quot;arch_d&quot;,
+                    &quot;arch_e&quot;,
+                    &quot;arch_e1&quot;
+                  ],
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;standard&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;custom&quot;: {
+                  &quot;additionalProperties&quot;: false,
+                  &quot;properties&quot;: {
+                    &quot;sides_mm&quot;: {
+                      &quot;items&quot;: {
+                        &quot;exclusiveMinimum&quot;: 0,
+                        &quot;type&quot;: &quot;number&quot;
+                      },
+                      &quot;maxItems&quot;: 2,
+                      &quot;minItems&quot;: 2,
+                      &quot;type&quot;: &quot;array&quot;
+                    }
+                  },
+                  &quot;required&quot;: [
+                    &quot;sides_mm&quot;
+                  ],
+                  &quot;type&quot;: &quot;object&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;custom&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          ]
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;SourceParam&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;What a view draws: occurrence paths from the design&#x27;s root, each the subtree it places, with\n`[]` for the design&#x27;s own bodies.&quot;,
+      &quot;properties&quot;: {
+        &quot;occurrences&quot;: {
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;format&quot;: &quot;uint64&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;occurrences&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;TangentEdges&quot;: {
+      &quot;description&quot;: &quot;Edges where faces meet smoothly: hide (the default) or show.&quot;,
+      &quot;enum&quot;: [
+        &quot;hide&quot;,
+        &quot;show&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;ViewChord&quot;: {
+      &quot;description&quot;: &quot;The chord, in paper millimetres, of the meshes a view&#x27;s lines are sampled from (0.01 when not given): a sampling setting, never an accuracy promise.&quot;,
+      &quot;maximum&quot;: 1.0,
+      &quot;minimum&quot;: 0.001,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;ViewLineParam&quot;: {
+      &quot;description&quot;: &quot;One of the view&#x27;s own lines.&quot;,
+      &quot;enum&quot;: [
+        &quot;horizontal&quot;,
+        &quot;vertical&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;VisualStyle&quot;: {
+      &quot;description&quot;: &quot;How the model draws: visible (the default), visible_hidden, shaded, shaded_visible or shaded_visible_hidden.&quot;,
+      &quot;enum&quot;: [
+        &quot;visible&quot;,
+        &quot;visible_hidden&quot;,
+        &quot;shaded&quot;,
+        &quot;shaded_visible&quot;,
+        &quot;shaded_visible_hidden&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;What `drawing.view.snapshot` takes: the view&#x27;s settings, the page it fits on, and where its\ncentre goes.&quot;,
+  &quot;properties&quot;: {
+    &quot;chord_mm&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ViewChord&quot;
+    },
+    &quot;decimals&quot;: {
+      &quot;description&quot;: &quot;The decimals of the labels, 0 to 6 (2 when not given).&quot;,
+      &quot;format&quot;: &quot;uint8&quot;,
+      &quot;maximum&quot;: 255,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;hide&quot;: {
+      &quot;default&quot;: [],
+      &quot;description&quot;: &quot;Occurrence paths left out of this view, with everything under them (none when not given).&quot;,
+      &quot;items&quot;: {
+        &quot;items&quot;: {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;type&quot;: &quot;array&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;max_error_mm&quot;: {
+      &quot;description&quot;: &quot;The accuracy the lines must certify, in paper millimetres: a check, never a setting. When\nnot given, the reply says what they achieved.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;measure&quot;: {
+      &quot;description&quot;: &quot;Values to read on the view, as it shows them, with their labels: at most 100.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/MeasureParam&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;position_mm&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Point2&quot;,
+      &quot;description&quot;: &quot;Where the view&#x27;s centre goes on the sheet, in paper millimetres from its lower-left\ncorner (the sheet&#x27;s centre when not given).&quot;
+    },
+    &quot;reference_hides_model&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Whether reference parts hide the model&#x27;s lines behind them (false when not given).&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;reference_shown_percent&quot;: {
+      &quot;default&quot;: 0.0,
+      &quot;description&quot;: &quot;How far the view&#x27;s boundary grows from the model&#x27;s box towards the box that also holds its\nreference parts, each side on its own: 0 to 100 (0 when not given).&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;reference_style&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/VisualStyle&quot;
+    },
+    &quot;scale&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/DrawingScale&quot;
+    },
+    &quot;scene&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Whether the reply carries the view&#x27;s lines as a paper scene of the sheet (`scene`), the\nstrokes the sheet writers draw (false when not given).&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;sheet&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/SnapshotSheet&quot;,
+      &quot;default&quot;: {
+        &quot;dpi&quot;: 300.0,
+        &quot;orientation&quot;: &quot;landscape&quot;,
+        &quot;size&quot;: {
+          &quot;standard&quot;: &quot;a3&quot;
+        }
+      }
+    },
+    &quot;source&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/SourceParam&quot;,
+      &quot;description&quot;: &quot;The occurrence subtrees the view draws (every body the design places when not given).&quot;
+    },
+    &quot;tangent_edges&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/TangentEdges&quot;
+    },
+    &quot;units&quot;: {
+      &quot;description&quot;: &quot;The length unit of the labels, `mm`, `cm`, `m`, `in` or `ft` (the design&#x27;s when not given).&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;view&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/DrawingView&quot;
+    },
+    &quot;visual_style&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/VisualStyle&quot;
+    }
+  },
+  &quot;title&quot;: &quot;SnapshotParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;BoxResult&quot;: {
+      &quot;description&quot;: &quot;A box on the sheet, in paper millimetres.&quot;,
+      &quot;properties&quot;: {
+        &quot;max&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;min&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;min&quot;,
+        &quot;max&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;CurveAccuracy&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;analytic&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;bounded&quot;
+            },
+            &quot;max_deviation_mm&quot;: {
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;max_deviation_mm&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;sampled&quot;
+            },
+            &quot;max_sample_deviation_mm&quot;: {
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;max_sample_deviation_mm&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;ExtentsResult&quot;: {
+      &quot;description&quot;: &quot;A view&#x27;s extents on its own plane, in model millimetres.&quot;,
+      &quot;properties&quot;: {
+        &quot;error_mm&quot;: {
+          &quot;description&quot;: &quot;How far the display mesh may lie inside a curved face: the largest display tolerance.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;max&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;min&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;provenance&quot;: {
+          &quot;description&quot;: &quot;`display_mesh` or `flat_pattern`; with a placeholder, why: `past_walk_limit`, `no_bodies`,\n`not_placed`, `nothing_chosen` or `no_flat`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;status&quot;: {
+          &quot;description&quot;: &quot;`approximate`: measured on the display mesh; `exact`: a flat pattern view&#x27;s flat; `placeholder`:\nnothing to measure, so the box is the placeholder&#x27;s.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;min&quot;,
+        &quot;max&quot;,
+        &quot;error_mm&quot;,
+        &quot;status&quot;,
+        &quot;provenance&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;LineResult&quot;: {
+      &quot;description&quot;: &quot;One source&#x27;s lines in a view: a placed body&#x27;s edge or silhouette.&quot;,
+      &quot;properties&quot;: {
+        &quot;body&quot;: {
+          &quot;description&quot;: &quot;Its body&#x27;s name in its definition.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;occurrence&quot;: {
+          &quot;description&quot;: &quot;The occurrences that place its body, from the design&#x27;s root.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;uint64&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;pieces&quot;: {
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/PieceResult&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;reference&quot;: {
+          &quot;description&quot;: &quot;Whether the body is a reference part: an occurrence on its path counts as reference.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;source&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/LineSourceResult&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;occurrence&quot;,
+        &quot;body&quot;,
+        &quot;reference&quot;,
+        &quot;source&quot;,
+        &quot;pieces&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;LineSourceResult&quot;: {
+      &quot;description&quot;: &quot;What drew a line: an edge of the body (as `model.edges` numbers them), or a silhouette across\none of its faces.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;properties&quot;: {
+            &quot;edge&quot;: {
+              &quot;format&quot;: &quot;uint&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;edge&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;tangent&quot;: {
+              &quot;type&quot;: &quot;boolean&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;edge&quot;,
+            &quot;tangent&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;face&quot;: {
+              &quot;format&quot;: &quot;uint&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;silhouette&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;face&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;LinesStatsResult&quot;: {
+      &quot;description&quot;: &quot;What working out the lines cost, as the view DXF reports it.&quot;,
+      &quot;properties&quot;: {
+        &quot;bodies&quot;: {
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;occlusion_ms&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;prepare_ms&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;projection_ms&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;segments&quot;: {
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;shared_meshes&quot;: {
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;triangles&quot;: {
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;bodies&quot;,
+        &quot;shared_meshes&quot;,
+        &quot;triangles&quot;,
+        &quot;segments&quot;,
+        &quot;prepare_ms&quot;,
+        &quot;projection_ms&quot;,
+        &quot;occlusion_ms&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;LinesStatusResult&quot;: {
+      &quot;description&quot;: &quot;What a view&#x27;s lines are and how they were made.&quot;,
+      &quot;properties&quot;: {
+        &quot;chord_mm&quot;: {
+          &quot;description&quot;: &quot;The chord asked for on paper, and of the meshes in model millimetres.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;covered_pieces&quot;: {
+          &quot;description&quot;: &quot;Pieces drawn where another source lay too.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;lines&quot;: {
+          &quot;description&quot;: &quot;`exact` when no piece is sampled (analytic, or within a proven bound), else `approximate`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;model_chord_mm&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;provenance&quot;: {
+          &quot;description&quot;: &quot;`hidden_lines` (every body drawn from its exact curves and surfaces), `mesh_projection` (every\nbody from its mesh) or `hidden_lines_and_mesh_projection`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;uncertain_pieces&quot;: {
+          &quot;description&quot;: &quot;Exact pieces whose visibility couldn&#x27;t be told, drawn as visible (none from the meshes).&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;lines&quot;,
+        &quot;provenance&quot;,
+        &quot;chord_mm&quot;,
+        &quot;model_chord_mm&quot;,
+        &quot;uncertain_pieces&quot;,
+        &quot;covered_pieces&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;MeasurementResult&quot;: {
+      &quot;description&quot;: &quot;A value read on a view.&quot;,
+      &quot;properties&quot;: {
+        &quot;foreshortened&quot;: {
+          &quot;description&quot;: &quot;A measured line isn&#x27;t parallel to the view&#x27;s plane, so the model&#x27;s value differs.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;kind&quot;: {
+          &quot;description&quot;: &quot;`linear`, `aligned`, `angle` or `radius`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;label&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;meaning&quot;: {
+          &quot;description&quot;: &quot;Always `projected`: as the view shows it.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;paper_mm&quot;: {
+          &quot;description&quot;: &quot;That length on paper, at the view&#x27;s scale.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;status&quot;: {
+          &quot;description&quot;: &quot;`exact`, or `approximate` for an edge found again only by its pieces.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;value_mm&quot;: {
+          &quot;description&quot;: &quot;A length, in model millimetres.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;value_rad&quot;: {
+          &quot;description&quot;: &quot;An angle, in radians.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;kind&quot;,
+        &quot;label&quot;,
+        &quot;meaning&quot;,
+        &quot;foreshortened&quot;,
+        &quot;status&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;PaperSegment&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;a&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;b&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;type&quot;: {
+              &quot;const&quot;: &quot;line&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;type&quot;,
+            &quot;a&quot;,
+            &quot;b&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;center&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;radius&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;start&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;sweep&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;type&quot;: {
+              &quot;const&quot;: &quot;arc&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;type&quot;,
+            &quot;center&quot;,
+            &quot;radius&quot;,
+            &quot;start&quot;,
+            &quot;sweep&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;PictureResult&quot;: {
+      &quot;description&quot;: &quot;A view&#x27;s picture: the pixel grid of its boundary at the sheet&#x27;s dpi, rounded outward.&quot;,
+      &quot;properties&quot;: {
+        &quot;dpi&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;pixels&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;uint32&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;rect_mm&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/BoxResult&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;pixels&quot;,
+        &quot;dpi&quot;,
+        &quot;rect_mm&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;PieceResult&quot;: {
+      &quot;description&quot;: &quot;A run of a line at one visibility, on the sheet.&quot;,
+      &quot;properties&quot;: {
+        &quot;accuracy&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/CurveAccuracy&quot;
+        },
+        &quot;path&quot;: {
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/PaperSegment&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;visibility&quot;: {
+          &quot;description&quot;: &quot;`visible` or `hidden`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;visibility&quot;,
+        &quot;path&quot;,
+        &quot;accuracy&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ScaleResult&quot;: {
+      &quot;description&quot;: &quot;The scale the view was drawn at.&quot;,
+      &quot;properties&quot;: {
+        &quot;factor&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;fitted&quot;: {
+          &quot;description&quot;: &quot;Whether the scale was worked out to fit the sheet rather than given.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;text&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;text&quot;,
+        &quot;factor&quot;,
+        &quot;fitted&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;SnapshotSheet&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The page the view fits and centres on (A3 landscape at 300 dpi when not given).&quot;,
+      &quot;properties&quot;: {
+        &quot;dpi&quot;: {
+          &quot;maximum&quot;: 2400.0,
+          &quot;minimum&quot;: 25.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;orientation&quot;: {
+          &quot;enum&quot;: [
+            &quot;landscape&quot;,
+            &quot;portrait&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;size&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;standard&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;a0&quot;,
+                    &quot;a1&quot;,
+                    &quot;a2&quot;,
+                    &quot;a3&quot;,
+                    &quot;a4&quot;,
+                    &quot;a5&quot;,
+                    &quot;letter&quot;,
+                    &quot;legal&quot;,
+                    &quot;ansi_a&quot;,
+                    &quot;ansi_b&quot;,
+                    &quot;ansi_c&quot;,
+                    &quot;ansi_d&quot;,
+                    &quot;ansi_e&quot;,
+                    &quot;ansi_f&quot;,
+                    &quot;arch_a&quot;,
+                    &quot;arch_b&quot;,
+                    &quot;arch_c&quot;,
+                    &quot;arch_d&quot;,
+                    &quot;arch_e&quot;,
+                    &quot;arch_e1&quot;
+                  ],
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;standard&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;custom&quot;: {
+                  &quot;additionalProperties&quot;: false,
+                  &quot;properties&quot;: {
+                    &quot;sides_mm&quot;: {
+                      &quot;items&quot;: {
+                        &quot;exclusiveMinimum&quot;: 0,
+                        &quot;type&quot;: &quot;number&quot;
+                      },
+                      &quot;maxItems&quot;: 2,
+                      &quot;minItems&quot;: 2,
+                      &quot;type&quot;: &quot;array&quot;
+                    }
+                  },
+                  &quot;required&quot;: [
+                    &quot;sides_mm&quot;
+                  ],
+                  &quot;type&quot;: &quot;object&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;custom&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          ]
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;SourceResult&quot;: {
+      &quot;description&quot;: &quot;What the view was drawn from.&quot;,
+      &quot;properties&quot;: {
+        &quot;bodies&quot;: {
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;timeline_at_end&quot;: {
+          &quot;description&quot;: &quot;Whether the timeline marker is at the end; otherwise the view shows the rolled-back model.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;bodies&quot;,
+        &quot;timeline_at_end&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ThreadPieceResult&quot;: {
+      &quot;description&quot;: &quot;A run of a thread line at one visibility, in paper millimetres.&quot;,
+      &quot;properties&quot;: {
+        &quot;path&quot;: {
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/PaperSegment&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;stroke&quot;: {
+          &quot;description&quot;: &quot;`root`: the root diameter&#x27;s line, drawn thin (a three-quarter arc seen end on); `limit`: the\nline across where the thread stops inside its face.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;visibility&quot;: {
+          &quot;description&quot;: &quot;`visible` or `hidden`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;stroke&quot;,
+        &quot;visibility&quot;,
+        &quot;path&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ThreadResult&quot;: {
+      &quot;description&quot;: &quot;One cosmetic thread&#x27;s lines in a view.&quot;,
+      &quot;properties&quot;: {
+        &quot;body&quot;: {
+          &quot;description&quot;: &quot;Its body&#x27;s name in its definition.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;occurrence&quot;: {
+          &quot;description&quot;: &quot;The occurrences that place its body, from the design&#x27;s root.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;uint64&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;pieces&quot;: {
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/ThreadPieceResult&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;reference&quot;: {
+          &quot;description&quot;: &quot;Whether the body is a reference part.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;occurrence&quot;,
+        &quot;body&quot;,
+        &quot;reference&quot;,
+        &quot;pieces&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ViewPaperScene&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;groups&quot;: {
+          &quot;items&quot;: {
+            &quot;additionalProperties&quot;: false,
+            &quot;properties&quot;: {
+              &quot;items&quot;: {
+                &quot;items&quot;: {
+                  &quot;additionalProperties&quot;: false,
+                  &quot;properties&quot;: {
+                    &quot;closed&quot;: {
+                      &quot;type&quot;: &quot;boolean&quot;
+                    },
+                    &quot;kind&quot;: {
+                      &quot;const&quot;: &quot;stroke&quot;
+                    },
+                    &quot;path&quot;: {
+                      &quot;items&quot;: {
+                        &quot;$ref&quot;: &quot;#/$defs/PaperSegment&quot;
+                      },
+                      &quot;type&quot;: &quot;array&quot;
+                    },
+                    &quot;pattern&quot;: {
+                      &quot;additionalProperties&quot;: false,
+                      &quot;properties&quot;: {
+                        &quot;lengths_mm&quot;: {
+                          &quot;items&quot;: {
+                            &quot;exclusiveMinimum&quot;: 0,
+                            &quot;maximum&quot;: 1000.0,
+                            &quot;type&quot;: &quot;number&quot;
+                          },
+                          &quot;maxItems&quot;: 12,
+                          &quot;minItems&quot;: 2,
+                          &quot;type&quot;: &quot;array&quot;
+                        },
+                        &quot;phase_mm&quot;: {
+                          &quot;minimum&quot;: 0,
+                          &quot;type&quot;: &quot;number&quot;
+                        }
+                      },
+                      &quot;required&quot;: [
+                        &quot;lengths_mm&quot;,
+                        &quot;phase_mm&quot;
+                      ],
+                      &quot;type&quot;: &quot;object&quot;
+                    },
+                    &quot;width_mm&quot;: {
+                      &quot;exclusiveMinimum&quot;: 0,
+                      &quot;type&quot;: &quot;number&quot;
+                    }
+                  },
+                  &quot;required&quot;: [
+                    &quot;kind&quot;,
+                    &quot;path&quot;,
+                    &quot;closed&quot;,
+                    &quot;width_mm&quot;
+                  ],
+                  &quot;type&quot;: &quot;object&quot;
+                },
+                &quot;type&quot;: &quot;array&quot;
+              },
+              &quot;kind&quot;: {
+                &quot;enum&quot;: [
+                  &quot;view&quot;
+                ]
+              },
+              &quot;object&quot;: {
+                &quot;minimum&quot;: 0,
+                &quot;type&quot;: &quot;integer&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;object&quot;,
+              &quot;kind&quot;,
+              &quot;items&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;size_mm&quot;: {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;size_mm&quot;,
+        &quot;groups&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ViewResult&quot;: {
+      &quot;description&quot;: &quot;The view&#x27;s basis as resolved: its name when it has one, the line of sight and the paper axes.&quot;,
+      &quot;properties&quot;: {
+        &quot;direction&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;named&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;origin&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;x&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;y&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;direction&quot;,
+        &quot;x&quot;,
+        &quot;y&quot;,
+        &quot;origin&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `drawing.view.snapshot` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;boundary_mm&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/BoxResult&quot;,
+      &quot;description&quot;: &quot;The view&#x27;s box on the sheet: `position_mm` at its centre, the extents at the scale.&quot;
+    },
+    &quot;extents&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ExtentsResult&quot;
+    },
+    &quot;lines&quot;: {
+      &quot;description&quot;: &quot;Each placed source&#x27;s lines, in placement order, then edges before silhouettes.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/LineResult&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;measurements&quot;: {
+      &quot;description&quot;: &quot;What `measure` asked for, in its order.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/MeasurementResult&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;picture&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/PictureResult&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The view&#x27;s picture, when something in it is shaded.&quot;
+    },
+    &quot;position_mm&quot;: {
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;double&quot;,
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;reference_style&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;scale&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ScaleResult&quot;
+    },
+    &quot;scene&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/ViewPaperScene&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;With `scene: true`: the lines as a paper scene of the sheet.&quot;
+    },
+    &quot;sheet&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/SnapshotSheet&quot;,
+      &quot;description&quot;: &quot;The sheet the view is placed on, its defaults filled in.&quot;
+    },
+    &quot;source&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/SourceResult&quot;
+    },
+    &quot;stats&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/LinesStatsResult&quot;
+    },
+    &quot;status&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/LinesStatusResult&quot;
+    },
+    &quot;threads&quot;: {
+      &quot;description&quot;: &quot;Each cosmetic thread&#x27;s lines, in placement order: drawn by ISO 6410&#x27;s convention where the\nview drew the thread&#x27;s crest, and seen where that crest is seen.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/ThreadResult&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;view&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ViewResult&quot;
+    },
+    &quot;visual_style&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;view&quot;,
+    &quot;scale&quot;,
+    &quot;position_mm&quot;,
+    &quot;sheet&quot;,
+    &quot;visual_style&quot;,
+    &quot;reference_style&quot;,
+    &quot;extents&quot;,
+    &quot;boundary_mm&quot;,
+    &quot;lines&quot;,
+    &quot;threads&quot;,
+    &quot;status&quot;,
+    &quot;stats&quot;,
+    &quot;source&quot;
+  ],
+  &quot;title&quot;: &quot;SnapshotResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.48.1/commands/drawing.view.snapshot.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.view.snapshot.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.view.snapshot.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

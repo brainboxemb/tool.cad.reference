@@ -12,4 +12,857 @@ pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-
              (instead of offset_mm and text; not a set&#x27;s yet); decimals?: 0..6 (default 2); override_text?: its text, in which 
              {value} is its measured number as it reads alone (Ø12.00), so `2× {value} THRU` follows the model, and {{ and }} are a brace each (not a 
              chain&#x27;s or a set&#x27;s); dry_run?: true to answer what it would add, adding nothing (no id is taken, no undo step) → what 
-             drawing.dimension.inspect answers for it. Saved by the edges&#x27; names, never the points picked; one the view can&#x27;t measure, or on a part it doesn&#x27;t draw, is refused. This is the way to dimension a view, never a free line or text note; drawing.dimension.from_model brings the model&#x27;s own dimensions in. One undo step; no model is evaluated.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;dimension&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/drawing.dimension.add.html">0.45.0</a></li><li><a href="../../0.48.1/commands/drawing.dimension.add.html">0.48.1</a></li><li><a href="../../0.50.0/commands/drawing.dimension.add.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+             drawing.dimension.inspect answers for it. Saved by the edges&#x27; names, never the points picked; one the view can&#x27;t measure, or on a part it doesn&#x27;t draw, is refused. This is the way to dimension a view, never a free line or text note; drawing.dimension.from_model brings the model&#x27;s own dimensions in. One undo step; no model is evaluated.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;dimension&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/drawing.dimension.add.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;DrawingDimensionCorner&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A corner: a point [x, y, z] in the design&#x27;s frame, or {point} or {edges: [2 to 16 edges that meet there]}, or {centre: an edge that is a circle or an arc} for its centre (a hole&#x27;s), with path? as an edge&#x27;s.&quot;
+    },
+    &quot;DrawingDimensionEdge&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;An edge: a point on it [x, y, z] in the design&#x27;s frame, or {point} or {body, index} (its index among the body&#x27;s edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top.&quot;
+    },
+    &quot;DrawingDimensionFace&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A face: a point on it [x, y, z] in the design&#x27;s frame, or {point} or {body, index} (its index among the body&#x27;s faces as the model lists them), with path? as an edge&#x27;s.&quot;
+    },
+    &quot;DrawingViewId&quot;: {
+      &quot;description&quot;: &quot;A view&#x27;s id: 13 characters of lowercase Crockford base32.&quot;,
+      &quot;pattern&quot;: &quot;^[0-9a-hjkmnp-tv-z]{13}$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;KindParam&quot;: {
+      &quot;description&quot;: &quot;What a dimension measures, as `drawing.dimension.add` takes it: the saved record&#x27;s kinds, with\npicks for its names.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;The distance between two corners.&quot;,
+          &quot;properties&quot;: {
+            &quot;linear&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;a&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionCorner&quot;
+                },
+                &quot;b&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionCorner&quot;
+                },
+                &quot;direction&quot;: {
+                  &quot;description&quot;: &quot;`aligned` (the default), `horizontal`, `vertical` or `{along: [x, y]}` on the view.&quot;
+                },
+                &quot;reading&quot;: {
+                  &quot;description&quot;: &quot;`projected` (the default) or `true` (measured aligned).&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;a&quot;,
+                &quot;b&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;linear&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;A straight edge&#x27;s length, or the length of the line a round edge the view sees edge-on draws.&quot;,
+          &quot;properties&quot;: {
+            &quot;length&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;direction&quot;: true,
+                &quot;edge&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionEdge&quot;
+                },
+                &quot;reading&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;edge&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;length&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;The angle between two straight edges&#x27; lines.&quot;,
+          &quot;properties&quot;: {
+            &quot;angle&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;a&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionEdge&quot;
+                },
+                &quot;b&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionEdge&quot;
+                },
+                &quot;other_side&quot;: {
+                  &quot;default&quot;: false,
+                  &quot;description&quot;: &quot;π minus the smaller angle.&quot;,
+                  &quot;type&quot;: &quot;boolean&quot;
+                },
+                &quot;reading&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;a&quot;,
+                &quot;b&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;angle&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;A circle&#x27;s or an arc&#x27;s radius, on a view that sees it face on.&quot;,
+          &quot;properties&quot;: {
+            &quot;radial&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;diameter&quot;: {
+                  &quot;description&quot;: &quot;Its diameter instead. By default, for a whole circle or an arc of half a turn or more.&quot;,
+                  &quot;type&quot;: &quot;boolean&quot;
+                },
+                &quot;edge&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionEdge&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;edge&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;radial&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;A whole cylinder&#x27;s diameter between its two silhouettes, on a view that doesn&#x27;t look along\nits axis.&quot;,
+          &quot;properties&quot;: {
+            &quot;cylinder&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;face&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionFace&quot;,
+                  &quot;description&quot;: &quot;A face on the cylinder.&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;face&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;cylinder&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;A sphere&#x27;s size, on any view: SØ when the body&#x27;s faces on it are the whole sphere, else SR\non the arc of its outline in the view that is on them.&quot;,
+          &quot;properties&quot;: {
+            &quot;sphere&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;face&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionFace&quot;,
+                  &quot;description&quot;: &quot;A face on the sphere.&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;face&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;sphere&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;A cone&#x27;s included angle between its two silhouettes, on a view that doesn&#x27;t look along its\naxis; foreshortened unless the view&#x27;s plane holds the axis.&quot;,
+          &quot;properties&quot;: {
+            &quot;cone&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;face&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionFace&quot;,
+                  &quot;description&quot;: &quot;A face on the cone.&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;face&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;cone&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;The distance between a silhouette of one cylinder and a silhouette of another, as the view\nshows them; two of one cylinder make its `cylinder` dimension.&quot;,
+          &quot;properties&quot;: {
+            &quot;silhouettes&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;a&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/SilhouetteParam&quot;
+                },
+                &quot;b&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/SilhouetteParam&quot;
+                },
+                &quot;direction&quot;: {
+                  &quot;description&quot;: &quot;As a linear dimension&#x27;s; `aligned` (the default) is square to the silhouettes.&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;a&quot;,
+                &quot;b&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;silhouettes&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;The distance between two flat, parallel faces, on a view that sees both edge-on.&quot;,
+          &quot;properties&quot;: {
+            &quot;faces&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;a&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionFace&quot;
+                },
+                &quot;b&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionFace&quot;
+                },
+                &quot;direction&quot;: {
+                  &quot;description&quot;: &quot;As a linear dimension&#x27;s; `aligned` (the default) is square to the faces.&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;a&quot;,
+                &quot;b&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;faces&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;The distances from each point to the next, in order along one line as the view shows them.&quot;,
+          &quot;properties&quot;: {
+            &quot;chain&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;direction&quot;: {
+                  &quot;description&quot;: &quot;As a linear dimension&#x27;s; `aligned` (the default) is from the first point to the last.&quot;
+                },
+                &quot;points&quot;: {
+                  &quot;description&quot;: &quot;3 to 64 corners.&quot;,
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionCorner&quot;
+                  },
+                  &quot;type&quot;: &quot;array&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;points&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;chain&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;The distances from one origin to each target, in any order, along one line as the view shows\nthem: a dimension each, stacked.&quot;,
+          &quot;properties&quot;: {
+            &quot;baseline&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;direction&quot;: {
+                  &quot;description&quot;: &quot;As a linear dimension&#x27;s; `aligned` (the default) is from the origin to the last target.&quot;
+                },
+                &quot;origin&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionCorner&quot;,
+                  &quot;description&quot;: &quot;A corner or a hole&#x27;s centre to measure from.&quot;
+                },
+                &quot;targets&quot;: {
+                  &quot;description&quot;: &quot;2 to 64 corners.&quot;,
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionCorner&quot;
+                  },
+                  &quot;type&quot;: &quot;array&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;origin&quot;,
+                &quot;targets&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;baseline&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;A baseline set&#x27;s distances, each shown at the end of a leader from its target, the origin&#x27;s\nas 0.&quot;,
+          &quot;properties&quot;: {
+            &quot;ordinate&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;direction&quot;: {
+                  &quot;description&quot;: &quot;As a linear dimension&#x27;s; `aligned` (the default) is from the origin to the last target.&quot;
+                },
+                &quot;origin&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionCorner&quot;,
+                  &quot;description&quot;: &quot;A corner or a hole&#x27;s centre to measure from.&quot;
+                },
+                &quot;targets&quot;: {
+                  &quot;description&quot;: &quot;1 to 64 corners.&quot;,
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionCorner&quot;
+                  },
+                  &quot;type&quot;: &quot;array&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;origin&quot;,
+                &quot;targets&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;ordinate&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;Point2&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A sketch point in mm: [x, y] or {\&quot;x\&quot;, \&quot;y\&quot;}.&quot;
+    },
+    &quot;SilhouetteParam&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;One of a cylinder&#x27;s silhouettes to measure from: a face on the cylinder, and which silhouette.&quot;,
+      &quot;properties&quot;: {
+        &quot;face&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/DrawingDimensionFace&quot;
+        },
+        &quot;side&quot;: {
+          &quot;description&quot;: &quot;`near` (the one nearer the other cylinder on the view) or `far`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;face&quot;,
+        &quot;side&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;What `drawing.dimension.add` takes.&quot;,
+  &quot;properties&quot;: {
+    &quot;decimals&quot;: {
+      &quot;description&quot;: &quot;0 to 6.&quot;,
+      &quot;format&quot;: &quot;uint8&quot;,
+      &quot;maximum&quot;: 255,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;dry_run&quot;: {
+      &quot;description&quot;: &quot;True to answer what it would add, adding nothing: no id is taken and no undo step made.\nDefault: false.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;kind&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/KindParam&quot;
+    },
+    &quot;line_through_mm&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Point2&quot;,
+      &quot;description&quot;: &quot;A point its dimension line, arc or leader passes through, as `text_to_mm` and as edit&#x27;s drag\ntakes it: it sets `offset_mm`, or a radial one&#x27;s `text`.&quot;
+    },
+    &quot;offset_mm&quot;: {
+      &quot;description&quot;: &quot;The dimension line&#x27;s distance on paper from what it measures, in millimetres; the sign says\non which side.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;override_text&quot;: {
+      &quot;description&quot;: &quot;Shown instead of the number, which is still worked out.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;text&quot;: {
+      &quot;description&quot;: &quot;`centred` on the dimension line (the default), or `{at: [x, y]}` on paper from the view&#x27;s\ncentre.&quot;
+    },
+    &quot;text_to_mm&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Point2&quot;,
+      &quot;description&quot;: &quot;Where its text&#x27;s centre goes, in paper mm from the sheet&#x27;s lower-left corner, as edit&#x27;s drag\ntakes it: it sets `offset_mm` and `text`, so the Dimension tool places a new one where the\npointer is.&quot;
+    },
+    &quot;view&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/DrawingViewId&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;view&quot;,
+    &quot;kind&quot;
+  ],
+  &quot;title&quot;: &quot;AddParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;ArrowResult&quot;: {
+      &quot;description&quot;: &quot;An arrowhead of a dimension on its sheet.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;points&quot;: {
+          &quot;description&quot;: &quot;The unit direction it points in.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;tip&quot;: {
+          &quot;description&quot;: &quot;Its tip: paper millimetres from the sheet&#x27;s lower-left corner.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;tip&quot;,
+        &quot;points&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;CandidateResult&quot;: {
+      &quot;description&quot;: &quot;One of the things an ambiguous reference&#x27;s name finds, or a lead a lost one lists: as it stands,\na repair&#x27;s pick.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;An edge, as `{body, index}` names it.&quot;,
+          &quot;properties&quot;: {
+            &quot;edge&quot;: {
+              &quot;properties&quot;: {
+                &quot;body&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;index&quot;: {
+                  &quot;format&quot;: &quot;uint&quot;,
+                  &quot;minimum&quot;: 0,
+                  &quot;type&quot;: &quot;integer&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;body&quot;,
+                &quot;index&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;finished_sketch&quot;: {
+              &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;edge&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;A point where the named edges meet, in the design&#x27;s frame.&quot;,
+          &quot;properties&quot;: {
+            &quot;corner&quot;: {
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;finished_sketch&quot;: {
+              &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;corner&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;A face, as `{body, index}` names it.&quot;,
+          &quot;properties&quot;: {
+            &quot;face&quot;: {
+              &quot;properties&quot;: {
+                &quot;body&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;index&quot;: {
+                  &quot;format&quot;: &quot;uint&quot;,
+                  &quot;minimum&quot;: 0,
+                  &quot;type&quot;: &quot;integer&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;body&quot;,
+                &quot;index&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;finished_sketch&quot;: {
+              &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;face&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;DimensionLayoutResult&quot;: {
+      &quot;description&quot;: &quot;Where a dimension&#x27;s parts sit on its view&#x27;s sheet, in paper millimetres from the sheet&#x27;s lower-left\ncorner (the frame of `drawing.scene`): its lines as laid out, before an arrowhead stops one at its\nbase. The ink, a descender included, is in `drawing.scene`&#x27;s `objects[].bounds_mm`.&quot;,
+      &quot;properties&quot;: {
+        &quot;arrows&quot;: {
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/ArrowResult&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;dimension_lines&quot;: {
+          &quot;description&quot;: &quot;Lines and arcs from arrow tip to arrow tip, with any run-on to a text outside.&quot;,
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;extension_lines&quot;: {
+          &quot;description&quot;: &quot;Each from near what it measures to past the dimension line; a chain&#x27;s shared one once.&quot;,
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;text_boxes&quot;: {
+          &quot;description&quot;: &quot;Each set text&#x27;s box, as the arrows fit by (its cap height and measured width): start and end on\nthe line&#x27;s side, then end and start on the far side, so it reads from its first corner to its\nsecond. A chain has one for each member, from its first point.&quot;,
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;maxItems&quot;: 4,
+            &quot;minItems&quot;: 4,
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;extension_lines&quot;,
+        &quot;dimension_lines&quot;,
+        &quot;arrows&quot;,
+        &quot;text_boxes&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;MemberResult&quot;: {
+      &quot;description&quot;: &quot;One of a chain&#x27;s or a set&#x27;s members as the model has it now.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;text&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;value&quot;: {
+          &quot;description&quot;: &quot;Model millimetres.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;value&quot;,
+        &quot;text&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;A dimension as the model has it now.&quot;,
+  &quot;properties&quot;: {
+    &quot;candidates&quot;: {
+      &quot;description&quot;: &quot;What its name finds when ambiguous, or the leads when lost: never taken but by a repair.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/CandidateResult&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;dimension&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;dry_run&quot;: {
+      &quot;description&quot;: &quot;`true` for a dry run of `drawing.dimension.add`, which added nothing; left out otherwise.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;exact&quot;: {
+      &quot;description&quot;: &quot;Every name it measures was found by exact history.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;foreshortened&quot;: {
+      &quot;description&quot;: &quot;Whether a measured line leaves the view&#x27;s plane, so the view shows it shorter.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;last_good&quot;: {
+      &quot;description&quot;: &quot;When it has no value now: the last one it read, kept when the design is saved, as `value` gives it.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;layout&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/DimensionLayoutResult&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Where it sits on its view&#x27;s sheet now, the model read as it is now; none when it isn&#x27;t drawn.&quot;
+    },
+    &quot;layout_why&quot;: {
+      &quot;description&quot;: &quot;Why it has no layout, or no box for its text, when `status` doesn&#x27;t already say it.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;measured_text&quot;: {
+      &quot;description&quot;: &quot;Its measured number as it reads with no text of its own, whenever it is measured: what a\ndimension whose text hides it would show again.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;members&quot;: {
+      &quot;description&quot;: &quot;A chain&#x27;s members, from its first point to its last, or a set&#x27;s, one for each target in its order.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/MemberResult&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;record&quot;: {
+      &quot;description&quot;: &quot;The record, as the drawing saves it.&quot;
+    },
+    &quot;status&quot;: {
+      &quot;description&quot;: &quot;`ok`, `overridden`, `ambiguous`, `suppressed`, `failed`, `lost` or `unmeasurable`.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;text&quot;: {
+      &quot;description&quot;: &quot;What it shows: its text with `{value}` filled in, else the number in the drawing&#x27;s units;\nnone for a chain or a set, which show their members&#x27;.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;value&quot;: {
+      &quot;description&quot;: &quot;What it reads: model millimetres, or degrees for an angle; a chain&#x27;s overall, a set&#x27;s farthest target.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;view&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;warnings&quot;: {
+      &quot;description&quot;: &quot;What to know about it: a view edited since to leave out what it points at.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;why&quot;: {
+      &quot;description&quot;: &quot;Why it failed, is lost or is unmeasurable.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;dimension&quot;,
+    &quot;view&quot;,
+    &quot;record&quot;,
+    &quot;status&quot;,
+    &quot;exact&quot;
+  ],
+  &quot;title&quot;: &quot;DimensionResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/drawing.dimension.add.html">0.45.0</a></li><li><a href="../../0.48.1/commands/drawing.dimension.add.html">0.48.1</a></li><li><a href="../../0.50.0/commands/drawing.dimension.add.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

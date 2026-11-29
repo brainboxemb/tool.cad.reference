@@ -5,4 +5,682 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="surface.patch.json">Raw command JSON</a></nav><h1>Patch</h1><p><code>surface.patch</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>sketch?: id|name and profiles? (planar patches of sketch regions) or profiles_3d: [indices] (the sketch&#x27;s planar 3D-sketch loops, each patched in its own plane, as listed by sketch.inspect) | edges: [[x,y,z]] (points on a closed loop of a body&#x27;s edges: one face on them, planar when the loop is, else a smooth B-spline surface) and body?; continuity?: g0|g1|g2|g3|g4 (edges only, default g0: how the patch meets the faces beside the loop — g1 their tangent planes, g2 also their curvature across the edges, g3 also its rate of change, g4 the change of that rate) or [{edge: [x,y,z], g: g0|g1|g2|g3|g4}] (those edges so, the rest g0) or {all, edges}; points?: [[x,y,z]] (edges only, up to 64: points the patch passes through); crown?: number −0.9…3 (default 0: only a fitted patch, whose middle becomes fuller by this many times the loop&#x27;s size — the bump vanishes on the loop, so the face still meets the picked edges and the continuity across them; a loop that is planar and g0 is the exact plane whatever the crown; with points, crown needs a g1 or higher edge); name?, body_name?</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;surface_patch&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;CREATE&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SURFACE&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/surface.patch.html">0.42.0</a></li><li><a href="../../0.43.0/commands/surface.patch.html">0.43.0</a></li><li><a href="../../0.48.1/commands/surface.patch.html">0.48.1</a></li><li><a href="../../0.49.0/commands/surface.patch.html">0.49.0</a></li><li><a href="../../0.50.0/commands/surface.patch.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="surface.patch.json">Raw command JSON</a></nav><h1>Patch</h1><p><code>surface.patch</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>sketch?: id|name and profiles? (planar patches of sketch regions) or profiles_3d: [indices] (the sketch&#x27;s planar 3D-sketch loops, each patched in its own plane, as listed by sketch.inspect) | edges: [[x,y,z]] (points on a closed loop of a body&#x27;s edges: one face on them, planar when the loop is, else a smooth B-spline surface) and body?; continuity?: g0|g1|g2|g3|g4 (edges only, default g0: how the patch meets the faces beside the loop — g1 their tangent planes, g2 also their curvature across the edges, g3 also its rate of change, g4 the change of that rate) or [{edge: [x,y,z], g: g0|g1|g2|g3|g4}] (those edges so, the rest g0) or {all, edges}; points?: [[x,y,z]] (edges only, up to 64: points the patch passes through); crown?: number −0.9…3 (default 0: only a fitted patch, whose middle becomes fuller by this many times the loop&#x27;s size — the bump vanishes on the loop, so the face still meets the picked edges and the continuity across them; a loop that is planar and g0 is the exact plane whatever the crown; with points, crown needs a g1 or higher edge); name?, body_name?</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;surface_patch&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;CREATE&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SURFACE&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/surface.patch.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;IdOrName&quot;: {
+      &quot;description&quot;: &quot;A feature&#x27;s id (a number) or its name.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;Point2&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A sketch point in mm: [x, y] or {\&quot;x\&quot;, \&quot;y\&quot;}.&quot;
+    },
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    },
+    &quot;Profiles&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^[Aa][Ll][Ll]$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;maximum&quot;: 18446744073709551615,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;maximum&quot;: 18446744073709551615,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;minItems&quot;: 1,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;properties&quot;: {
+              &quot;point&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/Point2&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;point&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;minItems&quot;: 1,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;items&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;minItems&quot;: 1,
+                &quot;type&quot;: &quot;array&quot;
+              },
+              {
+                &quot;properties&quot;: {
+                  &quot;curves&quot;: {
+                    &quot;anyOf&quot;: [
+                      {
+                        &quot;type&quot;: &quot;string&quot;
+                      },
+                      {
+                        &quot;items&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;minItems&quot;: 1,
+                        &quot;type&quot;: &quot;array&quot;
+                      }
+                    ]
+                  }
+                },
+                &quot;required&quot;: [
+                  &quot;curves&quot;
+                ],
+                &quot;type&quot;: &quot;object&quot;
+              },
+              {
+                &quot;not&quot;: {
+                  &quot;required&quot;: [
+                    &quot;curves&quot;
+                  ]
+                },
+                &quot;properties&quot;: {
+                  &quot;loops&quot;: {
+                    &quot;items&quot;: {
+                      &quot;properties&quot;: {
+                        &quot;curves&quot;: {
+                          &quot;anyOf&quot;: [
+                            {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            {
+                              &quot;items&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              },
+                              &quot;minItems&quot;: 1,
+                              &quot;type&quot;: &quot;array&quot;
+                            }
+                          ]
+                        },
+                        &quot;outer&quot;: {
+                          &quot;type&quot;: &quot;boolean&quot;
+                        }
+                      },
+                      &quot;required&quot;: [
+                        &quot;curves&quot;
+                      ],
+                      &quot;type&quot;: &quot;object&quot;
+                    },
+                    &quot;minItems&quot;: 1,
+                    &quot;type&quot;: &quot;array&quot;
+                  }
+                },
+                &quot;required&quot;: [
+                  &quot;loops&quot;
+                ],
+                &quot;type&quot;: &quot;object&quot;
+              }
+            ]
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;minItems&quot;: 1,
+          &quot;not&quot;: {
+            &quot;items&quot;: {
+              &quot;required&quot;: [
+                &quot;point&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;anyOf&quot;: [
+            {
+              &quot;properties&quot;: {
+                &quot;type&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;whole_boundaries&quot;
+                  ]
+                }
+              },
+              &quot;required&quot;: [
+                &quot;type&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            {
+              &quot;not&quot;: {
+                &quot;properties&quot;: {
+                  &quot;type&quot;: {
+                    &quot;enum&quot;: [
+                      &quot;whole_boundaries&quot;
+                    ]
+                  }
+                },
+                &quot;required&quot;: [
+                  &quot;type&quot;
+                ]
+              },
+              &quot;properties&quot;: {
+                &quot;offset_boundaries&quot;: {
+                  &quot;items&quot;: {
+                    &quot;maxLength&quot;: 512,
+                    &quot;minLength&quot;: 1,
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 128,
+                  &quot;minItems&quot;: 1,
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;uniqueItems&quot;: true
+                }
+              },
+              &quot;required&quot;: [
+                &quot;offset_boundaries&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            {
+              &quot;not&quot;: {
+                &quot;required&quot;: [
+                  &quot;offset_boundaries&quot;
+                ]
+              },
+              &quot;properties&quot;: {
+                &quot;associations&quot;: {
+                  &quot;items&quot;: {
+                    &quot;maxLength&quot;: 512,
+                    &quot;minLength&quot;: 1,
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 128,
+                  &quot;minItems&quot;: 1,
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;uniqueItems&quot;: true
+                },
+                &quot;type&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;offset_boundaries&quot;
+                  ]
+                }
+              },
+              &quot;required&quot;: [
+                &quot;type&quot;,
+                &quot;associations&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;Internal selections written by the app.&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Which sketch profiles to use: \&quot;all\&quot; (the default, any case), an index, or a list of indices, of {\&quot;point\&quot;: [x, y]} inside a profile, or of curve selections (a list of curve ids, {\&quot;curves\&quot;: [ids]} or {\&quot;loops\&quot;: [...]}). Picks by index or point are stored by the curves around the profile.&quot;
+    },
+    &quot;StringList&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A name, or a list of names.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;A planar face on a sketch&#x27;s regions or on its planar 3D-sketch loops, or one face on a closed\nloop of a body&#x27;s edges. One undo step.&quot;,
+  &quot;properties&quot;: {
+    &quot;body&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The body whose edges `edges` picks. Default: the only body, else the last one.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;body_name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The new body&#x27;s name.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;body_names&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Names for the new bodies, in order.&quot;
+    },
+    &quot;continuity&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^\\s*[gG][0-4]\\s*$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;additionalProperties&quot;: false,
+            &quot;properties&quot;: {
+              &quot;edge&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+              },
+              &quot;g&quot;: {
+                &quot;pattern&quot;: &quot;^\\s*[gG][0-4]\\s*$&quot;,
+                &quot;type&quot;: &quot;string&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;edge&quot;,
+              &quot;g&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;all&quot;: {
+              &quot;pattern&quot;: &quot;^\\s*[gG][0-4]\\s*$&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;edges&quot;: {
+              &quot;items&quot;: {
+                &quot;additionalProperties&quot;: false,
+                &quot;properties&quot;: {
+                  &quot;edge&quot;: {
+                    &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+                  },
+                  &quot;g&quot;: {
+                    &quot;pattern&quot;: &quot;^\\s*[gG][0-4]\\s*$&quot;,
+                    &quot;type&quot;: &quot;string&quot;
+                  }
+                },
+                &quot;required&quot;: [
+                  &quot;edge&quot;,
+                  &quot;g&quot;
+                ],
+                &quot;type&quot;: &quot;object&quot;
+              },
+              &quot;maxItems&quot;: 10000,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;How the patch meets the faces beside the loop (a patch on a loop of edges only): one word for every edge — g0 (the default), g1 their tangent planes, g2 also their curvature, g3 also its rate of change, g4 the change of that rate —, a list of {\&quot;edge\&quot;: a point on it, \&quot;g\&quot;: the word} for those edges (the rest g0), or {\&quot;all\&quot;: the word, \&quot;edges\&quot;: that list}.&quot;
+    },
+    &quot;crown&quot;: {
+      &quot;description&quot;: &quot;How much fuller a fitted patch&#x27;s middle is made, -0.9 flattest to 3 fullest (a patch on a loop of edges only). The bump vanishes on the loop. Default: 0.&quot;,
+      &quot;maximum&quot;: 3.0,
+      &quot;minimum&quot;: -0.9,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;edges&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Points on a closed loop of a body&#x27;s edges: one face on them, planar when the loop is, else a smooth B-spline surface. Up to 10 000. With `edges`, `sketch`, `profiles` and `profiles_3d` do nothing.&quot;
+    },
+    &quot;name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The feature&#x27;s name in the timeline.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;participants&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The bodies taking part, each an existing body or `*`; what that changes depends on the\nfeature.&quot;
+    },
+    &quot;points&quot;: {
+      &quot;description&quot;: &quot;Points the patch passes through: at most 64 (a patch on a loop of edges only).&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+      },
+      &quot;maxItems&quot;: 64,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;profiles&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Profiles&quot;,
+      &quot;description&quot;: &quot;Which of the sketch&#x27;s planar regions to patch. Default: all of them — unless `profiles_3d`\nis given without `profiles`, which leaves the sketch&#x27;s own-plane profiles untouched.&quot;
+    },
+    &quot;profiles_3d&quot;: {
+      &quot;description&quot;: &quot;Indices of the sketch&#x27;s planar 3D-sketch loops to patch, each in its own plane, as `sketch.inspect` lists them under `profiles_3d`: 1 to 128. Without `profiles`, the sketch&#x27;s own-plane profiles stay untouched.&quot;,
+      &quot;items&quot;: {
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;maxItems&quot;: 128,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/IdOrName&quot;,
+      &quot;description&quot;: &quot;The sketch to patch, by id or name. Default: the active sketch, else the last sketch.\nIgnored when `edges` is given.&quot;
+    }
+  },
+  &quot;title&quot;: &quot;PatchParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;FeatureNotice&quot;: {
+      &quot;description&quot;: &quot;Something a feature&#x27;s result tells the user without stopping them, with an action to take.&quot;,
+      &quot;properties&quot;: {
+        &quot;action&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/NoticeAction&quot;,
+          &quot;description&quot;: &quot;The command that changes the feature as the notice offers.&quot;
+        },
+        &quot;contact&quot;: {
+          &quot;description&quot;: &quot;How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don&#x27;t hold).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;message&quot;: {
+          &quot;description&quot;: &quot;The text to show.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;message&quot;,
+        &quot;contact&quot;,
+        &quot;action&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;NoticeAction&quot;: {
+      &quot;description&quot;: &quot;A command a notice offers to run.&quot;,
+      &quot;properties&quot;: {
+        &quot;command&quot;: {
+          &quot;description&quot;: &quot;The command&#x27;s id.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;label&quot;: {
+          &quot;description&quot;: &quot;The action&#x27;s label.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;params&quot;: {
+          &quot;description&quot;: &quot;Its parameters.&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;label&quot;,
+        &quot;command&quot;,
+        &quot;params&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `surface.patch` returns: [`FeatureResult`]&#x27;s fields, plus the crown and continuity the\npatch was built with.&quot;,
+  &quot;properties&quot;: {
+    &quot;bodies&quot;: {
+      &quot;description&quot;: &quot;Every body after the feature.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;changed_bodies&quot;: {
+      &quot;description&quot;: &quot;Bodies that were there before and now have other geometry.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;continuity&quot;: {
+      &quot;description&quot;: &quot;How the patch meets the faces beside its loop: `all` when it is not g0, and the edges\npicked with their own `g`; `{}` when every edge is g0.&quot;,
+      &quot;properties&quot;: {
+        &quot;all&quot;: {
+          &quot;pattern&quot;: &quot;^\\s*[gG][0-4]\\s*$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;edges&quot;: {
+          &quot;items&quot;: {
+            &quot;properties&quot;: {
+              &quot;edge&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+              },
+              &quot;g&quot;: {
+                &quot;pattern&quot;: &quot;^\\s*[gG][0-4]\\s*$&quot;,
+                &quot;type&quot;: &quot;string&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;edge&quot;,
+              &quot;g&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;created_bodies&quot;: {
+      &quot;description&quot;: &quot;The bodies the feature made.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;crown&quot;: {
+      &quot;description&quot;: &quot;How much fuller a fitted patch&#x27;s middle was made (the call&#x27;s `crown`, 0 by default).&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;feature&quot;: {
+      &quot;description&quot;: &quot;The new feature&#x27;s id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;ms&quot;: {
+      &quot;description&quot;: &quot;How long the feature took to evaluate, in milliseconds.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The new feature&#x27;s name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;notice&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/FeatureNotice&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body.&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;removed_bodies&quot;: {
+      &quot;description&quot;: &quot;Bodies that are gone.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;warning&quot;: {
+      &quot;description&quot;: &quot;A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;feature&quot;,
+    &quot;name&quot;,
+    &quot;bodies&quot;,
+    &quot;created_bodies&quot;,
+    &quot;changed_bodies&quot;,
+    &quot;removed_bodies&quot;,
+    &quot;warning&quot;,
+    &quot;ms&quot;,
+    &quot;crown&quot;,
+    &quot;continuity&quot;
+  ],
+  &quot;title&quot;: &quot;PatchResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/surface.patch.html">0.42.0</a></li><li><a href="../../0.43.0/commands/surface.patch.html">0.43.0</a></li><li><a href="../../0.48.1/commands/surface.patch.html">0.48.1</a></li><li><a href="../../0.49.0/commands/surface.patch.html">0.49.0</a></li><li><a href="../../0.50.0/commands/surface.patch.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

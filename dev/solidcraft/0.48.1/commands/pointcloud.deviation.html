@@ -5,4 +5,394 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="pointcloud.deviation.json">Raw command JSON</a></nav><h1>Point Cloud Deviation</h1><p><code>pointcloud.deviation</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>cloud: id or name; body: body name (not a mesh body); faces?: [face index] (default every face; a face set is always unsigned); tolerance?: mm (0.0001 to 1000, default 0.1); max_samples? (1 to 2000000, default 100000: a larger cloud is sampled at every n-th point); signed?: bool (positive outside the material, negative inside, zero on the boundary; default true for a body that encloses a volume measured on all its faces, refused for any other); worst? (0 to 1000, default 10); per_point?: bool → cloud, body, faces, signed, sign_convention, tolerance_mm, cloud_points, sample_step, sampled, measured, failed, mean_abs_mm, mean_signed_mm, rms_mm, max_abs_mm, within_tolerance, within_tolerance_fraction, outside, inside, on_boundary, worst: [{index, point, closest, distance_mm}], failures: [{index, reason}], distances (with per_point), body_tolerance_mm, point_precision_mm, warnings. Distances are measured on the exact faces, edges and vertices of the body as placed now, from the cloud as placed now; nothing changes. Statistics count each measured point once and are null when no point was measured. The maximum is a sampled maximum, and points far from a part of the body say nothing about that part</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;compare&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/pointcloud.deviation.html">0.45.0</a></li><li><a href="../../0.49.0/commands/pointcloud.deviation.html">0.49.0</a></li><li><a href="../../0.50.0/commands/pointcloud.deviation.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="pointcloud.deviation.json">Raw command JSON</a></nav><h1>Point Cloud Deviation</h1><p><code>pointcloud.deviation</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>cloud: id or name; body: body name (not a mesh body); faces?: [face index] (default every face; a face set is always unsigned); tolerance?: mm (0.0001 to 1000, default 0.1); max_samples? (1 to 2000000, default 100000: a larger cloud is sampled at every n-th point); signed?: bool (positive outside the material, negative inside, zero on the boundary; default true for a body that encloses a volume measured on all its faces, refused for any other); worst? (0 to 1000, default 10); per_point?: bool → cloud, body, faces, signed, sign_convention, tolerance_mm, cloud_points, sample_step, sampled, measured, failed, mean_abs_mm, mean_signed_mm, rms_mm, max_abs_mm, within_tolerance, within_tolerance_fraction, outside, inside, on_boundary, worst: [{index, point, closest, distance_mm}], failures: [{index, reason}], distances (with per_point), body_tolerance_mm, point_precision_mm, warnings. Distances are measured on the exact faces, edges and vertices of the body as placed now, from the cloud as placed now; nothing changes. Statistics count each measured point once and are null when no point was measured. The maximum is a sampled maximum, and points far from a part of the body say nothing about that part</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;compare&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/pointcloud.deviation.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;IdOrName&quot;: {
+      &quot;description&quot;: &quot;A feature&#x27;s id (a number) or its name.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Measure how far each point of a point cloud lies from a body, on the body&#x27;s exact faces as\nthey are trimmed (their edges and vertices included), never on a mesh. The cloud and the body\nare measured where they are placed now; nothing in the design changes. Distances are sampled\nat the points only: they say nothing about parts of the body that no point lies near.&quot;,
+  &quot;properties&quot;: {
+    &quot;body&quot;: {
+      &quot;description&quot;: &quot;The body to measure against, by name. A mesh body is refused: its triangles are not\nexact faces.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;cloud&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/IdOrName&quot;,
+      &quot;description&quot;: &quot;The point cloud, by id or name.&quot;
+    },
+    &quot;faces&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Measure against only these faces of the body, by index as `model.faces` lists them.\nDefault: every face. Distances to a face set are always unsigned.&quot;,
+      &quot;items&quot;: {
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;maxItems&quot;: 100000,
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;max_samples&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The most points measured: 1 to 2000000 (default 100000). A cloud with more points is\nsampled at every n-th point, with n the smallest whole number that keeps the count within\nthis limit, starting at the first point.&quot;,
+      &quot;maximum&quot;: 2000000.0,
+      &quot;minimum&quot;: 1.0,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;per_point&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;`true` adds `distances`: one entry per measured point, in the order the points were\nmeasured. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;signed&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;`true` gives each distance a sign: positive outside the body&#x27;s material, negative inside\nit, zero on its boundary. Only a body that encloses a volume, measured on all its faces,\nhas an inside; `true` is refused for any other. Default: `true` when the body encloses a\nvolume and `faces` is not given, else `false`.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;tolerance&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;A point within this distance of the body counts as within tolerance, in mm: 0.0001 to\n1000 (default 0.1).&quot;,
+      &quot;maximum&quot;: 1000.0,
+      &quot;minimum&quot;: 0.0001,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;worst&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;How many of the farthest points to list in `worst`: 0 to 1000 (default 10).&quot;,
+      &quot;maximum&quot;: 1000.0,
+      &quot;minimum&quot;: 0.0,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cloud&quot;,
+    &quot;body&quot;
+  ],
+  &quot;title&quot;: &quot;PointCloudDeviationParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;DeviationFailure&quot;: {
+      &quot;description&quot;: &quot;A point that could not be measured.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;index&quot;: {
+          &quot;description&quot;: &quot;The point&#x27;s index in the cloud.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;reason&quot;: {
+          &quot;description&quot;: &quot;Why the point has no distance.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;index&quot;,
+        &quot;reason&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;DeviationPoint&quot;: {
+      &quot;description&quot;: &quot;One measured point.&quot;,
+      &quot;properties&quot;: {
+        &quot;closest&quot;: {
+          &quot;description&quot;: &quot;The closest point on the body&#x27;s faces (mm).&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;distance_mm&quot;: {
+          &quot;description&quot;: &quot;The distance from `point` to `closest` (mm), with the sign of `sign_convention` when the\nresult is signed.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;index&quot;: {
+          &quot;description&quot;: &quot;The point&#x27;s index in the cloud.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;point&quot;: {
+          &quot;description&quot;: &quot;The point in the design (mm).&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;index&quot;,
+        &quot;point&quot;,
+        &quot;closest&quot;,
+        &quot;distance_mm&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `pointcloud.deviation` returns. The statistics cover the measured points only, each\npoint counted once (not weighted by area). Each is `null` when no point was measured, never 0.&quot;,
+  &quot;properties&quot;: {
+    &quot;body&quot;: {
+      &quot;description&quot;: &quot;The body, by name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;body_tolerance_mm&quot;: {
+      &quot;description&quot;: &quot;The body&#x27;s own tolerance (mm): the kernel solves each distance on the exact geometry,\nand a point within this distance of a face counts as on it.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;cloud&quot;: {
+      &quot;description&quot;: &quot;The cloud, by id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;cloud_points&quot;: {
+      &quot;description&quot;: &quot;How many points the cloud has.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;distances&quot;: {
+      &quot;description&quot;: &quot;With `per_point`: one distance per sampled point, in order (mm, signed as `signed` says),\n`null` for a point that could not be measured. Otherwise absent.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;double&quot;,
+        &quot;type&quot;: [
+          &quot;number&quot;,
+          &quot;null&quot;
+        ]
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;faces&quot;: {
+      &quot;description&quot;: &quot;The faces measured against, or `null` for every face.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;uint64&quot;,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;failed&quot;: {
+      &quot;description&quot;: &quot;How many of them could not be measured: `sampled` = `measured` + `failed`.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;failures&quot;: {
+      &quot;description&quot;: &quot;The first points that could not be measured (at most 100), with the reason.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/DeviationFailure&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;inside&quot;: {
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;max_abs_mm&quot;: {
+      &quot;description&quot;: &quot;The largest distance without its sign among the measured points (mm). It is a sampled\nmaximum: a point not in the cloud, or not sampled, may lie farther.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;mean_abs_mm&quot;: {
+      &quot;description&quot;: &quot;The mean of the distances without their sign (mm).&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;mean_signed_mm&quot;: {
+      &quot;description&quot;: &quot;The mean of the signed distances (mm), or `null` when unsigned.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;measured&quot;: {
+      &quot;description&quot;: &quot;How many of them were measured.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;on_boundary&quot;: {
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;outside&quot;: {
+      &quot;description&quot;: &quot;With a signed result: how many measured points lie outside the material, inside it and on\nits boundary. `null` when unsigned.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;point_precision_mm&quot;: {
+      &quot;description&quot;: &quot;How exactly the cloud stores its points (mm): its coordinates are 32-bit floats, so a\npoint may lie this far from the value in its file.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;rms_mm&quot;: {
+      &quot;description&quot;: &quot;The root mean square of the distances (mm).&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;sample_step&quot;: {
+      &quot;description&quot;: &quot;Every n-th point was taken: 1 when every point was.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;sampled&quot;: {
+      &quot;description&quot;: &quot;How many points were taken to measure.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;sign_convention&quot;: {
+      &quot;description&quot;: &quot;What the sign means, or `null` for unsigned distances.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;signed&quot;: {
+      &quot;description&quot;: &quot;Whether the distances carry a sign.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;tolerance_mm&quot;: {
+      &quot;description&quot;: &quot;The tolerance used (mm).&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;warnings&quot;: {
+      &quot;description&quot;: &quot;What makes the result less certain or less complete.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;within_tolerance&quot;: {
+      &quot;description&quot;: &quot;How many measured points lie within `tolerance_mm` of the body.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;within_tolerance_fraction&quot;: {
+      &quot;description&quot;: &quot;`within_tolerance` / `measured`.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;worst&quot;: {
+      &quot;description&quot;: &quot;The farthest measured points, farthest first.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/DeviationPoint&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;cloud&quot;,
+    &quot;body&quot;,
+    &quot;faces&quot;,
+    &quot;signed&quot;,
+    &quot;sign_convention&quot;,
+    &quot;tolerance_mm&quot;,
+    &quot;cloud_points&quot;,
+    &quot;sample_step&quot;,
+    &quot;sampled&quot;,
+    &quot;measured&quot;,
+    &quot;failed&quot;,
+    &quot;mean_abs_mm&quot;,
+    &quot;mean_signed_mm&quot;,
+    &quot;rms_mm&quot;,
+    &quot;max_abs_mm&quot;,
+    &quot;within_tolerance&quot;,
+    &quot;within_tolerance_fraction&quot;,
+    &quot;outside&quot;,
+    &quot;inside&quot;,
+    &quot;on_boundary&quot;,
+    &quot;worst&quot;,
+    &quot;failures&quot;,
+    &quot;body_tolerance_mm&quot;,
+    &quot;point_precision_mm&quot;,
+    &quot;warnings&quot;
+  ],
+  &quot;title&quot;: &quot;PointCloudDeviationResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/pointcloud.deviation.html">0.45.0</a></li><li><a href="../../0.49.0/commands/pointcloud.deviation.html">0.49.0</a></li><li><a href="../../0.50.0/commands/pointcloud.deviation.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

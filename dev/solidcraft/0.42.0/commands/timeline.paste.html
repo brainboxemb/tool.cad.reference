@@ -5,4 +5,173 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="timeline.paste.json">Raw command JSON</a></nav><h1>Paste Features</h1><p><code>timeline.paste</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>translate?: [x,y,z] (moves the copies&#x27; geometry); component?: where the copies go (default: the active one), component_path?: its placement (default: the active one, else its only one); the copies go at the marker, each where its original is in the world (copies into their own component keep its coordinates); body transfers are left out; from_design?: true to paste sketch features from the host&#x27;s cross-design clipboard snapshot</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;paste&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/timeline.paste.html">0.43.0</a></li><li><a href="../../0.45.0/commands/timeline.paste.html">0.45.0</a></li><li><a href="../../0.48.1/commands/timeline.paste.html">0.48.1</a></li><li><a href="../../0.49.0/commands/timeline.paste.html">0.49.0</a></li><li><a href="../../0.50.0/commands/timeline.paste.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="timeline.paste.json">Raw command JSON</a></nav><h1>Paste Features</h1><p><code>timeline.paste</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>translate?: [x,y,z] (moves the copies&#x27; geometry); component?: where the copies go (default: the active one), component_path?: its placement (default: the active one, else its only one); the copies go at the marker, each where its original is in the world (copies into their own component keep its coordinates); body transfers are left out; from_design?: true to paste sketch features from the host&#x27;s cross-design clipboard snapshot</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;paste&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/timeline.paste.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;ComponentRef&quot;: {
+      &quot;description&quot;: &quot;A component&#x27;s id (a number) or its name.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;PastePath&quot;: {
+      &quot;description&quot;: &quot;The occurrence ids from the top of the design down to a placement.&quot;,
+      &quot;items&quot;: {
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;maxItems&quot;: 64,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;PasteTranslation&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A distance in mm, as [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Paste the copied features as independent copies at the timeline marker: sketches get their own\ndimension parameters, features their own names, and references inside the copied set point at\nthe copies. Body transfers are left out. One undo step. With `from_design`, only sketch\nfeatures are pasted, from the snapshot another design&#x27;s copy left. Every key reads the same\neither way.&quot;,
+  &quot;properties&quot;: {
+    &quot;component&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ComponentRef&quot;,
+      &quot;description&quot;: &quot;The component the copies go into, by id or name. Default: the active one.&quot;
+    },
+    &quot;component_path&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/PastePath&quot;,
+      &quot;description&quot;: &quot;The placement of that component the copies are authored in, as occurrence ids. Default: the\nactive placement for the active component, else the component&#x27;s only placement.&quot;
+    },
+    &quot;from_design&quot;: {
+      &quot;description&quot;: &quot;True pastes the sketch features of the clipboard snapshot of another design, with their\nparameters. Default: false, the features copied in this design.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;translate&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/PasteTranslation&quot;,
+      &quot;description&quot;: &quot;Move the copies&#x27; geometry by this much, in mm. Default: not moved.&quot;
+    }
+  },
+  &quot;title&quot;: &quot;PasteParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;PasteError&quot;: {
+      &quot;description&quot;: &quot;A pasted feature that did not rebuild.&quot;,
+      &quot;properties&quot;: {
+        &quot;error&quot;: {
+          &quot;description&quot;: &quot;Why it did not rebuild.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;feature&quot;: {
+          &quot;description&quot;: &quot;The pasted feature, by id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;feature&quot;,
+        &quot;error&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;Pasted&quot;: {
+      &quot;description&quot;: &quot;A feature a paste made.&quot;,
+      &quot;properties&quot;: {
+        &quot;from&quot;: {
+          &quot;description&quot;: &quot;The name of the feature it is a copy of.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;id&quot;: {
+          &quot;description&quot;: &quot;The new feature, by id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;Its name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;from&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `timeline.paste` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;errors&quot;: {
+      &quot;description&quot;: &quot;The pasted features that did not rebuild.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/PasteError&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;notices&quot;: {
+      &quot;description&quot;: &quot;What the paste left out or kept (body transfers, external face attachments).&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;pasted&quot;: {
+      &quot;description&quot;: &quot;The features made, in timeline order.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Pasted&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;pasted&quot;,
+    &quot;errors&quot;,
+    &quot;notices&quot;
+  ],
+  &quot;title&quot;: &quot;PasteResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/timeline.paste.html">0.43.0</a></li><li><a href="../../0.45.0/commands/timeline.paste.html">0.45.0</a></li><li><a href="../../0.48.1/commands/timeline.paste.html">0.48.1</a></li><li><a href="../../0.49.0/commands/timeline.paste.html">0.49.0</a></li><li><a href="../../0.50.0/commands/timeline.paste.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

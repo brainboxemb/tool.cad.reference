@@ -5,4 +5,273 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="motion.interference.json">Raw command JSON</a></nav><h1>Motion Interference</h1><p><code>motion.interference</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>study: id|name; occurrences?: [ids or names] (two or more, checked against each other; default every occurrence), with against?: [ids or names] (then each of `occurrences` is checked only against these, such as an arm against the parts it must miss), or contact_sets?: true (the pairs of the design&#x27;s contact sets); exclude_pairs?: [[a, b]] (occurrences by id or name: pairs of bodies under a and b are not checked); samples? (2…1000, default the study&#x27;s steps + 1); budget_s?: seconds (above 0, at most 86400; default a fixed work budget): the time the check may take instead, looked at between samples, for a mechanism such as a gear train that needs longer → collisions: [{a, b, first_step, last_step, steps: [[from, to]…] (the step ranges where they overlap), volume_mm3 (the most volume they share at a sample, worked out exactly from the bodies), deepest_step (the first sample sharing that volume), not_measured (null, or why the volume was not worked out at every sample they overlap, such as a budget it ran past: then volume_mm3 and deepest_step are null, never an estimate), depth_mm (how far into each other at most: an estimate from points of the bodies&#x27; contact meshes, not exact)}], clear (every sample checked and none collide; never while truncated), pairs (checked), samples (taken), truncated (the work budget, or budget_s, ran out; checked_to: the last step checked), budget_s (when given), stopped_at, stopped_by_loop. The study plays as motion.play plays it but contact sets do not stop it, on a copy (the design is not changed). Parts are tested at the samples only: one that passes wholly through another between two samples is missed</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;interference&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/motion.interference.html">0.43.0</a></li><li><a href="../../0.45.0/commands/motion.interference.html">0.45.0</a></li><li><a href="../../0.48.1/commands/motion.interference.html">0.48.1</a></li><li><a href="../../0.49.0/commands/motion.interference.html">0.49.0</a></li><li><a href="../../0.50.0/commands/motion.interference.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="motion.interference.json">Raw command JSON</a></nav><h1>Motion Interference</h1><p><code>motion.interference</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>study: id|name; occurrences?: [ids or names] (two or more, checked against each other; default every occurrence), with against?: [ids or names] (then each of `occurrences` is checked only against these, such as an arm against the parts it must miss), or contact_sets?: true (the pairs of the design&#x27;s contact sets); exclude_pairs?: [[a, b]] (occurrences by id or name: pairs of bodies under a and b are not checked); samples? (2…1000, default the study&#x27;s steps + 1); budget_s?: seconds (above 0, at most 86400; default a fixed work budget): the time the check may take instead, looked at between samples, for a mechanism such as a gear train that needs longer → collisions: [{a, b, first_step, last_step, steps: [[from, to]…] (the step ranges where they overlap), volume_mm3 (the most volume they share at a sample, worked out exactly from the bodies), deepest_step (the first sample sharing that volume), not_measured (null, or why the volume was not worked out at every sample they overlap, such as a budget it ran past: then volume_mm3 and deepest_step are null, never an estimate), depth_mm (how far into each other at most: an estimate from points of the bodies&#x27; contact meshes, not exact)}], clear (every sample checked and none collide; never while truncated), pairs (checked), samples (taken), truncated (the work budget, or budget_s, ran out; checked_to: the last step checked), budget_s (when given), stopped_at, stopped_by_loop. The study plays as motion.play plays it but contact sets do not stop it, on a copy (the design is not changed). Parts are tested at the samples only: one that passes wholly through another between two samples is missed</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;interference&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/motion.interference.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;PartList&quot;: {
+      &quot;description&quot;: &quot;Occurrences, each by id (a number) or name; not the root.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: [
+          &quot;number&quot;,
+          &quot;string&quot;
+        ]
+      },
+      &quot;maxItems&quot;: 10000,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;PartRef&quot;: {
+      &quot;description&quot;: &quot;An occurrence&#x27;s id (a number) or its name.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Play a motion study on a copy of the design and find the pairs of parts that pass into each\nother along it, with the steps where they overlap. Contact sets don&#x27;t stop it. Parts are\ntested at the samples only: one that passes wholly through another between two samples is\nmissed. The design is not changed.&quot;,
+  &quot;properties&quot;: {
+    &quot;against&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/PartList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The parts that must be missed: each of `occurrences` is checked only against these.\nDefault (or `null`): none.&quot;
+    },
+    &quot;budget_s&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The seconds the check may take (above 0, at most 86400), looked at between samples, for\na mechanism that needs longer than the fixed work budget. Default (or `null`): that\nbudget.&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;maximum&quot;: 86400.0,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;contact_sets&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Check the pairs of the design&#x27;s contact sets instead (not with `occurrences`).&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;exclude_pairs&quot;: {
+      &quot;description&quot;: &quot;Pairs left out, such as a pin in its hole: `[a, b]`, each an occurrence&#x27;s id or name; a\npair of bodies is left out when one is under `a` and the other under `b`. Default: none.&quot;,
+      &quot;items&quot;: {
+        &quot;items&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/PartRef&quot;
+        },
+        &quot;maxItems&quot;: 2,
+        &quot;minItems&quot;: 2,
+        &quot;type&quot;: &quot;array&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;occurrences&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/PartList&quot;,
+      &quot;description&quot;: &quot;The parts checked against each other (two or more, or one with `against`). Default:\nevery occurrence.&quot;
+    },
+    &quot;samples&quot;: {
+      &quot;description&quot;: &quot;How many samples, from 2 to 1000 (rounded). Default: the study&#x27;s steps + 1.&quot;,
+      &quot;maximum&quot;: 1000.0,
+      &quot;minimum&quot;: 2.0,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;study&quot;: {
+      &quot;description&quot;: &quot;The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;study&quot;
+  ],
+  &quot;title&quot;: &quot;InterferenceParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;CollidingPair&quot;: {
+      &quot;description&quot;: &quot;One pair of parts that pass into each other along the study.&quot;,
+      &quot;properties&quot;: {
+        &quot;a&quot;: {
+          &quot;description&quot;: &quot;The two parts, the older occurrence first.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;b&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;deepest_step&quot;: {
+          &quot;description&quot;: &quot;The first step where they share the most volume, or `null` with `not_measured`.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;depth_mm&quot;: {
+          &quot;description&quot;: &quot;How far into each other they go at most, in mm: an estimate from points of the bodies&#x27;\ncontact meshes, not exact.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;first_step&quot;: {
+          &quot;description&quot;: &quot;The first and last study steps where they overlap.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;last_step&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;not_measured&quot;: {
+          &quot;description&quot;: &quot;Why the volume wasn&#x27;t worked out at every sample they overlap, or `null`.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;steps&quot;: {
+          &quot;description&quot;: &quot;The step ranges where they overlap, [from, to].&quot;,
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;format&quot;: &quot;double&quot;,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;maxItems&quot;: 2,
+            &quot;minItems&quot;: 2,
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;volume_mm3&quot;: {
+          &quot;description&quot;: &quot;The most volume they share at a sample, in mm³, worked out exactly from the bodies, or\n`null` with `not_measured` (never an estimate).&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;a&quot;,
+        &quot;b&quot;,
+        &quot;first_step&quot;,
+        &quot;last_step&quot;,
+        &quot;steps&quot;,
+        &quot;depth_mm&quot;,
+        &quot;deepest_step&quot;,
+        &quot;volume_mm3&quot;,
+        &quot;not_measured&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `motion.interference` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;budget_s&quot;: {
+      &quot;description&quot;: &quot;The `budget_s` given.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;checked_to&quot;: {
+      &quot;description&quot;: &quot;When `truncated`: the last step checked.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;clear&quot;: {
+      &quot;description&quot;: &quot;Every sample was checked and no two parts collide. Never true when `truncated`.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;collisions&quot;: {
+      &quot;description&quot;: &quot;In the order they first collide.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/CollidingPair&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;pairs&quot;: {
+      &quot;description&quot;: &quot;How many pairs of parts were checked.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;samples&quot;: {
+      &quot;description&quot;: &quot;How many samples were checked.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;steps&quot;: {
+      &quot;description&quot;: &quot;Its steps.&quot;,
+      &quot;format&quot;: &quot;uint32&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;stopped_at&quot;: {
+      &quot;description&quot;: &quot;The sample it stopped at, or `null` when it played to the end.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;stopped_by_loop&quot;: {
+      &quot;additionalProperties&quot;: true,
+      &quot;description&quot;: &quot;The joint whose closed loop could no longer close (`{joint}`), or `null`.&quot;,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;study&quot;: {
+      &quot;description&quot;: &quot;The study&#x27;s name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;truncated&quot;: {
+      &quot;description&quot;: &quot;The work budget, or `budget_s`, ran out before the last sample.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;study&quot;,
+    &quot;steps&quot;,
+    &quot;clear&quot;,
+    &quot;collisions&quot;,
+    &quot;pairs&quot;,
+    &quot;samples&quot;,
+    &quot;truncated&quot;,
+    &quot;stopped_at&quot;,
+    &quot;stopped_by_loop&quot;
+  ],
+  &quot;title&quot;: &quot;MotionInterference&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/motion.interference.html">0.43.0</a></li><li><a href="../../0.45.0/commands/motion.interference.html">0.45.0</a></li><li><a href="../../0.48.1/commands/motion.interference.html">0.48.1</a></li><li><a href="../../0.49.0/commands/motion.interference.html">0.49.0</a></li><li><a href="../../0.50.0/commands/motion.interference.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

@@ -5,4 +5,104 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="view.history_layout.json">Raw command JSON</a></nav><h1>History layout</h1><p><code>view.history_layout</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>width?: 1..1000000; dock?: bottom|left|under_browser|browser (browser: the history in the browser, no timeline); collapsed?: bool → validated layout request; display only, never opens a dialog</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;settings&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/view.history_layout.html">0.42.0</a></li><li><a href="../../0.45.0/commands/view.history_layout.html">0.45.0</a></li><li><a href="../../0.48.1/commands/view.history_layout.html">0.48.1</a></li><li><a href="../../0.49.0/commands/view.history_layout.html">0.49.0</a></li><li><a href="../../0.50.0/commands/view.history_layout.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="view.history_layout.json">Raw command JSON</a></nav><h1>History layout</h1><p><code>view.history_layout</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>width?: 1..1000000; dock?: bottom|left|under_browser|browser (browser: the history in the browser, no timeline); collapsed?: bool → validated layout request; display only, never opens a dialog</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;settings&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/view.history_layout.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;HistoryDock&quot;: {
+      &quot;description&quot;: &quot;Where the history sits.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;enum&quot;: [
+            &quot;bottom&quot;,
+            &quot;left&quot;,
+            &quot;under_browser&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;browser&quot;,
+          &quot;description&quot;: &quot;The history in the browser, with no timeline.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;`view.history_layout`: the history&#x27;s width, dock and whether it is collapsed; each given\nkey is checked and echoed, and a key left out stays as it is. A display preference the app\nkeeps; the design is not changed and it never opens a dialog.&quot;,
+  &quot;properties&quot;: {
+    &quot;collapsed&quot;: {
+      &quot;description&quot;: &quot;True collapses the history, false opens it.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;dock&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/HistoryDock&quot;,
+      &quot;description&quot;: &quot;Where the history sits.&quot;
+    },
+    &quot;width&quot;: {
+      &quot;description&quot;: &quot;The history&#x27;s width, 1 to 1000000.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;maximum&quot;: 1000000.0,
+      &quot;minimum&quot;: 1.0,
+      &quot;type&quot;: &quot;number&quot;
+    }
+  },
+  &quot;title&quot;: &quot;HistoryLayoutParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;HistoryDock&quot;: {
+      &quot;description&quot;: &quot;Where the history sits.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;enum&quot;: [
+            &quot;bottom&quot;,
+            &quot;left&quot;,
+            &quot;under_browser&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;browser&quot;,
+          &quot;description&quot;: &quot;The history in the browser, with no timeline.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `view.history_layout` returns: the keys given, checked.&quot;,
+  &quot;properties&quot;: {
+    &quot;collapsed&quot;: {
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;dock&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/HistoryDock&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;width&quot;: {
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;title&quot;: &quot;HistoryLayoutResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/view.history_layout.html">0.42.0</a></li><li><a href="../../0.45.0/commands/view.history_layout.html">0.45.0</a></li><li><a href="../../0.48.1/commands/view.history_layout.html">0.48.1</a></li><li><a href="../../0.49.0/commands/view.history_layout.html">0.49.0</a></li><li><a href="../../0.50.0/commands/view.history_layout.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

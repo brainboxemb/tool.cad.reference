@@ -5,4 +5,203 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.library.environment.apply.json">Raw command JSON</a></nav><h1>Apply Built-in HDR Environment</h1><p><code>render.library.environment.apply</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>id: HDR-*; name: saved setup; set?: typed CPU/GPU setup patch; rotation_rad?: authored rotation (native origin offset is explicit in the reply); intensity?:1; samples?:16 for CPU; replace_environment?:false. Hash-verifies and embeds original bytes, saves one atomic undo without external files or a render device. An HDR-owned sun cannot duplicate an analytic sun.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;settings&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.library.environment.apply.html">0.42.0</a></li><li><a href="../../0.43.0/commands/render.library.environment.apply.html">0.43.0</a></li><li><a href="../../0.48.1/commands/render.library.environment.apply.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.library.environment.apply.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.library.environment.apply.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.library.environment.apply.json">Raw command JSON</a></nav><h1>Apply Built-in HDR Environment</h1><p><code>render.library.environment.apply</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>id: HDR-*; name: saved setup; set?: typed CPU/GPU setup patch; rotation_rad?: authored rotation (native origin offset is explicit in the reply); intensity?:1; samples?:16 for CPU; replace_environment?:false. Hash-verifies and embeds original bytes, saves one atomic undo without external files or a render device. An HDR-owned sun cannot duplicate an analytic sun.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;settings&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/render.library.environment.apply.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Save a built-in HDR environment (a library `HDR-…`) in a CPU raytrace or GPU path setup, in\none undo step. The image&#x27;s original bytes are checked against their hash and kept in the\ndesign, so it reopens without the library. The setup&#x27;s existing environment is replaced only\nwith `replace_environment`. An HDR that carries the sun cannot be used beside an analytic sun.&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;description&quot;: &quot;The HDR, as `render.library.list` gives its id (`HDR-…`).&quot;,
+      &quot;pattern&quot;: &quot;^[A-Za-z0-9_-]{1,128}$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;intensity&quot;: {
+      &quot;default&quot;: 1.0,
+      &quot;description&quot;: &quot;The environment&#x27;s brightness, linear: 0 to 64 for a CPU setup, 0 to 100 for a GPU one.\nDefault: 1.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;maximum&quot;: 100.0,
+      &quot;minimum&quot;: 0.0,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The render setup, saved or new: trimmed, 1 to 128 bytes, without control characters.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;replace_environment&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Replace an environment the setup already has: an HDR, a sky or a constant one. Without\nit, such a setup is refused. Default: false.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;rotation_rad&quot;: {
+      &quot;default&quot;: 0.0,
+      &quot;description&quot;: &quot;The image&#x27;s rotation as authored, in radians: finite, within ±1000000. The reply gives the\nrotation the renderers use, which has the image&#x27;s origin offset by π. Default: 0.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;maximum&quot;: 1000000.0,
+      &quot;minimum&quot;: -1000000.0,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;samples&quot;: {
+      &quot;default&quot;: 16,
+      &quot;description&quot;: &quot;A CPU setup&#x27;s samples per lighting estimate: 1, 4, 16 or 64. A GPU setup reads it and\nignores it. Default: 16.&quot;,
+      &quot;format&quot;: &quot;uint32&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;set&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;default&quot;: {},
+      &quot;description&quot;: &quot;Changes to the setup before the HDR is added, as `render.settings.set` takes them: an\nobject of at most 15 of the setup&#x27;s fields. The setup must render with the CPU raytracer\nor the GPU path tracer. Default: none.&quot;,
+      &quot;maxProperties&quot;: 15,
+      &quot;properties&quot;: {
+        &quot;backend&quot;: {},
+        &quot;background&quot;: {},
+        &quot;camera&quot;: {},
+        &quot;coats&quot;: {},
+        &quot;environment_intensity&quot;: {},
+        &quot;environment_rotation&quot;: {},
+        &quot;exposure_ev&quot;: {},
+        &quot;format&quot;: {},
+        &quot;height&quot;: {},
+        &quot;job&quot;: {},
+        &quot;mode&quot;: {},
+        &quot;optics&quot;: {},
+        &quot;stage&quot;: {},
+        &quot;surfaces&quot;: {},
+        &quot;width&quot;: {}
+      },
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;id&quot;,
+    &quot;name&quot;
+  ],
+  &quot;title&quot;: &quot;EnvironmentApplyParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `render.library.environment.apply` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;author_rotation_rad&quot;: {
+      &quot;description&quot;: &quot;The rotation as given, in radians.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;id&quot;: {
+      &quot;description&quot;: &quot;The HDR&#x27;s id.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The render setup.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;native_rotation_rad&quot;: {
+      &quot;description&quot;: &quot;The rotation the setup keeps: the authored one plus `orientation_offset_rad`, within 0 to\n2π.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;orientation_offset_rad&quot;: {
+      &quot;description&quot;: &quot;Always π: where the image&#x27;s origin sits in the renderers.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;resource&quot;: {
+      &quot;description&quot;: &quot;The image&#x27;s SHA-256 in hex, the id the design keeps its bytes under.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;self_contained&quot;: {
+      &quot;description&quot;: &quot;Always true: the design keeps the image&#x27;s bytes.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;setup&quot;: {
+      &quot;description&quot;: &quot;The setup as saved, as the render settings commands give it.&quot;,
+      &quot;properties&quot;: {
+        &quot;backend&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;background&quot;: {
+          &quot;items&quot;: {
+            &quot;maximum&quot;: 255,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;camera&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;coats&quot;: {},
+        &quot;environment_intensity&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;environment_rotation&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;exposure_ev&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;format&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;height&quot;: {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;job&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;mode&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;optics&quot;: {},
+        &quot;stage&quot;: {
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;surfaces&quot;: {},
+        &quot;width&quot;: {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;backend&quot;,
+        &quot;mode&quot;,
+        &quot;camera&quot;,
+        &quot;width&quot;,
+        &quot;height&quot;,
+        &quot;format&quot;,
+        &quot;exposure_ev&quot;,
+        &quot;environment_rotation&quot;,
+        &quot;environment_intensity&quot;,
+        &quot;background&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;source_sha256&quot;: {
+      &quot;description&quot;: &quot;The SHA-256 the library records for the image, in hex: the same as `resource`.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;id&quot;,
+    &quot;name&quot;,
+    &quot;setup&quot;,
+    &quot;resource&quot;,
+    &quot;author_rotation_rad&quot;,
+    &quot;native_rotation_rad&quot;,
+    &quot;orientation_offset_rad&quot;,
+    &quot;self_contained&quot;,
+    &quot;source_sha256&quot;
+  ],
+  &quot;title&quot;: &quot;EnvironmentApplied&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.library.environment.apply.html">0.42.0</a></li><li><a href="../../0.43.0/commands/render.library.environment.apply.html">0.43.0</a></li><li><a href="../../0.48.1/commands/render.library.environment.apply.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.library.environment.apply.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.library.environment.apply.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

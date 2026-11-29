@@ -1,0 +1,262 @@
+[
+  {
+    "id": "sketch.options",
+    "input": {
+      "$defs": {
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Show or hide what a sketch's palette shows, and read the options. Without any option, only\nreads them. Changing an option is one undo step.",
+      "properties": {
+        "grid": {
+          "description": "Show the grid.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "show_constraints": {
+          "description": "Show the constraint marks.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "show_construction": {
+          "description": "Show construction geometry.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "show_dimensions": {
+          "description": "Show the dimensions.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "show_points": {
+          "description": "Show the points.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "show_profile": {
+          "description": "Show the profiles (the filled regions).",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "show_projected": {
+          "description": "Show projected geometry.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch. Default: the one being edited."
+        },
+        "sketch_3d": {
+          "description": "Make it a 3D sketch: drawing may leave the sketch plane.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "slice": {
+          "description": "Cut away the model in front of the sketch plane while editing.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "snap": {
+          "description": "Clicks snap to the grid.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "title": "OptionsParams",
+      "type": "object"
+    },
+    "label": "Sketch Palette Options",
+    "output": {
+      "$defs": {
+        "SketchOptions": {
+          "description": "A sketch's palette options: true is shown (or on).",
+          "properties": {
+            "grid": {
+              "description": "The grid is shown.",
+              "type": "boolean"
+            },
+            "show_constraints": {
+              "description": "The constraint marks are shown.",
+              "type": "boolean"
+            },
+            "show_construction": {
+              "description": "Construction geometry is shown.",
+              "type": "boolean"
+            },
+            "show_dimensions": {
+              "description": "The dimensions are shown.",
+              "type": "boolean"
+            },
+            "show_points": {
+              "description": "The points are shown.",
+              "type": "boolean"
+            },
+            "show_profile": {
+              "description": "The profiles are shown.",
+              "type": "boolean"
+            },
+            "show_projected": {
+              "description": "Projected geometry is shown.",
+              "type": "boolean"
+            },
+            "sketch_3d": {
+              "description": "It is a 3D sketch: drawing may leave the sketch plane.",
+              "type": "boolean"
+            },
+            "slice": {
+              "description": "The model in front of the sketch plane is cut away while editing.",
+              "type": "boolean"
+            },
+            "snap": {
+              "description": "Clicks snap to the grid.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "show_profile",
+            "show_points",
+            "show_dimensions",
+            "show_constraints",
+            "show_projected",
+            "show_construction",
+            "grid",
+            "snap",
+            "slice",
+            "sketch_3d"
+          ],
+          "type": "object"
+        },
+        "SketchSolve": {
+          "description": "The sketch's solve after an edit.",
+          "properties": {
+            "dof": {
+              "description": "The degrees of freedom left, a sketch's drawn 3D curves' included (#10608).",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "planar_dof": {
+              "description": "For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom.",
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "solved": {
+              "description": "Whether the constraints solved, keeping the sketch's orientation.",
+              "type": "boolean"
+            },
+            "wires_solved": {
+              "description": "For a sketch with drawn 3D curves: whether its 3D constraints hold.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "solved",
+            "dof"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "anyOf": [
+        {
+          "description": "No option was given: only read.",
+          "properties": {
+            "options": {
+              "$ref": "#/$defs/SketchOptions",
+              "description": "All the options."
+            }
+          },
+          "required": [
+            "options"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Options were given: set.",
+          "properties": {
+            "options": {
+              "$ref": "#/$defs/SketchOptions",
+              "description": "All the options, after the change."
+            },
+            "sketch": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/SketchSolve"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The sketch's solve; null when it was not solved again."
+            }
+          },
+          "required": [
+            "options",
+            "sketch"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "What `sketch.options` returns.",
+      "properties": {
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "OptionsResult",
+      "type": "object"
+    },
+    "params": "sketch?: id|name (default active); any of show_profile, show_points, show_dimensions, show_constraints, show_projected, show_construction, grid, snap, slice, sketch_3d: bool. Returns them all"
+  }
+]

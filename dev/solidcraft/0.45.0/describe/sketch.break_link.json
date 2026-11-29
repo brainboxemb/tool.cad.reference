@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sketch.break_link",
+    "input": {
+      "$defs": {
+        "EntityIds": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10000,
+              "type": "array"
+            }
+          ],
+          "description": "The id of a curve or point, or a list of ids (at most 10000)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "link"
+          ]
+        },
+        {
+          "required": [
+            "entities"
+          ]
+        }
+      ],
+      "description": "Turn linked sketch geometry into normal sketch geometry, by its link or by any of its curves\nand points. Give `link` or `entities`. One undo step.",
+      "properties": {
+        "entities": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EntityIds"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The ids of linked curves or points: each one's whole link is broken. Default: none."
+        },
+        "link": {
+          "default": null,
+          "description": "A link's id (`j1`). Text only; anything else is read as left out.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "title": "SketchBreakLinkParams",
+      "type": "object"
+    },
+    "label": "Break Link",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.break_link` returns.",
+      "properties": {
+        "broken": {
+          "description": "The ids of the links that were broken.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "created": {
+          "description": "What the command added to the sketch, as every sketch command reports it (the engine adds\nit): `{points, curves, constraints, dimensions}`, and `wires` when there are any."
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "broken"
+      ],
+      "title": "SketchBreakLinkResult",
+      "type": "object"
+    },
+    "params": "link?: link id (j1) | entities?: [curve or point ids]: linked geometry becomes normal sketch geometry"
+  }
+]

@@ -5,4 +5,165 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.create.json">Raw command JSON</a></nav><h1>Create Drawing</h1><p><code>drawing.create</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>name?: the drawing&#x27;s name (default: the design&#x27;s); template?: a built-in&#x27;s name (drawing.template.list; default iso-a3-part for a part, iso-a2-assembly for an assembly, a design that places components) or a .json or .scdwg template file (drawing.template.save); first_sheet_name?: override the first sheet&#x27;s name; first_sheet_paper?: override its {size, orientation, dpi}; omit_first_sheet_title_block?: true to start the first sheet without its template title block; standard_views?: true to place the front, top, right and isometric views at a fitted scale on the first sheet; language?: the drawing&#x27;s content language, a BCP 47 tag (default: the template&#x27;s, en for the built-ins); units?: &quot;follow_model&quot; or one length unit such as &quot;mm&quot; (default: the template&#x27;s); projection?: first or third (angle) (default: the template&#x27;s, third for the built-ins); font?: the font family its text is set in, by name (default: the template&#x27;s, the built-in font for the built-ins); line_group?: the ISO 128 line group its lines are drawn in, by its wide line, one of 0.25, 0.35, 0.5, 0.7, 1, 1.4 or 2 (default: the template&#x27;s, 0.5 for the built-ins); source?: another design file to draw instead of this design, which may then be empty: a design file&#x27;s path of at most 4096 bytes, kept relative to this design&#x27;s folder when saved. Adds a drawing of this design (or of the file) made from the template, with ids of its own, and opens it (one undo step of the model) → as drawing.inspect</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;new&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/drawing.create.html">0.45.0</a></li><li><a href="../../0.48.1/commands/drawing.create.html">0.48.1</a></li><li><a href="../../0.50.0/commands/drawing.create.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.create.json">Raw command JSON</a></nav><h1>Create Drawing</h1><p><code>drawing.create</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>name?: the drawing&#x27;s name (default: the design&#x27;s); template?: a built-in&#x27;s name (drawing.template.list; default iso-a3-part for a part, iso-a2-assembly for an assembly, a design that places components) or a .json or .scdwg template file (drawing.template.save); first_sheet_name?: override the first sheet&#x27;s name; first_sheet_paper?: override its {size, orientation, dpi}; omit_first_sheet_title_block?: true to start the first sheet without its template title block; standard_views?: true to place the front, top, right and isometric views at a fitted scale on the first sheet; language?: the drawing&#x27;s content language, a BCP 47 tag (default: the template&#x27;s, en for the built-ins); units?: &quot;follow_model&quot; or one length unit such as &quot;mm&quot; (default: the template&#x27;s); projection?: first or third (angle) (default: the template&#x27;s, third for the built-ins); font?: the font family its text is set in, by name (default: the template&#x27;s, the built-in font for the built-ins); line_group?: the ISO 128 line group its lines are drawn in, by its wide line, one of 0.25, 0.35, 0.5, 0.7, 1, 1.4 or 2 (default: the template&#x27;s, 0.5 for the built-ins); source?: another design file to draw instead of this design, which may then be empty: a design file&#x27;s path of at most 4096 bytes, kept relative to this design&#x27;s folder when saved. Adds a drawing of this design (or of the file) made from the template, with ids of its own, and opens it (one undo step of the model) → as drawing.inspect</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;new&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/drawing.create.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;LineGroup&quot;: {
+      &quot;description&quot;: &quot;An ISO 128 line group, by its wide line in millimetres.&quot;,
+      &quot;enum&quot;: [
+        &quot;0.25&quot;,
+        &quot;0.35&quot;,
+        &quot;0.5&quot;,
+        &quot;0.7&quot;,
+        &quot;1&quot;,
+        &quot;1.4&quot;,
+        &quot;2&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;SnapshotSheet&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The page the view fits and centres on (A3 landscape at 300 dpi when not given).&quot;,
+      &quot;properties&quot;: {
+        &quot;dpi&quot;: {
+          &quot;maximum&quot;: 2400.0,
+          &quot;minimum&quot;: 25.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;orientation&quot;: {
+          &quot;enum&quot;: [
+            &quot;landscape&quot;,
+            &quot;portrait&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;size&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;standard&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;a0&quot;,
+                    &quot;a1&quot;,
+                    &quot;a2&quot;,
+                    &quot;a3&quot;,
+                    &quot;a4&quot;,
+                    &quot;a5&quot;,
+                    &quot;letter&quot;,
+                    &quot;legal&quot;,
+                    &quot;ansi_a&quot;,
+                    &quot;ansi_b&quot;,
+                    &quot;ansi_c&quot;,
+                    &quot;ansi_d&quot;,
+                    &quot;ansi_e&quot;,
+                    &quot;ansi_f&quot;,
+                    &quot;arch_a&quot;,
+                    &quot;arch_b&quot;,
+                    &quot;arch_c&quot;,
+                    &quot;arch_d&quot;,
+                    &quot;arch_e&quot;,
+                    &quot;arch_e1&quot;
+                  ],
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;standard&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;custom&quot;: {
+                  &quot;additionalProperties&quot;: false,
+                  &quot;properties&quot;: {
+                    &quot;sides_mm&quot;: {
+                      &quot;items&quot;: {
+                        &quot;exclusiveMinimum&quot;: 0,
+                        &quot;type&quot;: &quot;number&quot;
+                      },
+                      &quot;maxItems&quot;: 2,
+                      &quot;minItems&quot;: 2,
+                      &quot;type&quot;: &quot;array&quot;
+                    }
+                  },
+                  &quot;required&quot;: [
+                    &quot;sides_mm&quot;
+                  ],
+                  &quot;type&quot;: &quot;object&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;custom&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          ]
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Make a drawing of the design from a template, with ids of its own, and open it.&quot;,
+  &quot;properties&quot;: {
+    &quot;first_sheet_name&quot;: {
+      &quot;description&quot;: &quot;The first sheet&#x27;s name, overriding the template&#x27;s name when supplied.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;first_sheet_paper&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/SnapshotSheet&quot;,
+      &quot;description&quot;: &quot;The first sheet&#x27;s paper size, orientation and DPI when supplied.&quot;
+    },
+    &quot;font&quot;: {
+      &quot;description&quot;: &quot;The font family its text is set in, by name, never a file (\&quot;\&quot;: the built-in font).&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;language&quot;: {
+      &quot;description&quot;: &quot;Its content language, a BCP 47 tag (the template&#x27;s when not given).&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;line_group&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/LineGroup&quot;,
+      &quot;description&quot;: &quot;The ISO 128 line group its lines are drawn in (the template&#x27;s when not given).&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The drawing&#x27;s name (the design&#x27;s when not given).&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;omit_first_sheet_title_block&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Starts the first sheet without a title block when true.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;projection&quot;: {
+      &quot;description&quot;: &quot;First or third angle projection.&quot;,
+      &quot;enum&quot;: [
+        &quot;first&quot;,
+        &quot;third&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;source&quot;: {
+      &quot;description&quot;: &quot;Another design file to draw instead of this design, which may then be empty: a design\nfile&#x27;s path, at most 4096 bytes.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;standard_views&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Place front, top, right and isometric views on the first sheet at a fitted scale.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;template&quot;: {
+      &quot;description&quot;: &quot;A built-in&#x27;s name (`drawing.template.list`) or a .json or .scdwg template file\n(`drawing.template.save`): the design&#x27;s kind&#x27;s built-in when not given.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;units&quot;: {
+      &quot;description&quot;: &quot;\&quot;follow_model\&quot; (the model&#x27;s unit), or one length unit such as \&quot;mm\&quot;.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;title&quot;: &quot;DrawingCreateParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><p>Upstream returned null: no typed schema is published for this field.</p><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/drawing.create.html">0.45.0</a></li><li><a href="../../0.48.1/commands/drawing.create.html">0.48.1</a></li><li><a href="../../0.50.0/commands/drawing.create.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

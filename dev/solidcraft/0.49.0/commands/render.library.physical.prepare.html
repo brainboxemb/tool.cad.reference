@@ -5,4 +5,209 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.library.physical.prepare.json">Raw command JSON</a></nav><h1>Prepare Physical Reference</h1><p><code>render.library.physical.prepare</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>id: named built-in physical profile, name: proposed new material label, acknowledge_reference:true. Read-only loss-aware creation plan using native ValidatedCard admission and one point density; returns source receipts, extended fields and omissions. Does not execute material.create, assign bodies or infer effective-part physics.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.library.physical.prepare.html">0.42.0</a></li><li><a href="../../0.43.0/commands/render.library.physical.prepare.html">0.43.0</a></li><li><a href="../../0.45.0/commands/render.library.physical.prepare.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.library.physical.prepare.html">0.48.1</a></li><li><a href="../../0.50.0/commands/render.library.physical.prepare.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.library.physical.prepare.json">Raw command JSON</a></nav><h1>Prepare Physical Reference</h1><p><code>render.library.physical.prepare</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>id: named built-in physical profile, name: proposed new material label, acknowledge_reference:true. Read-only loss-aware creation plan using native ValidatedCard admission and one point density; returns source receipts, extended fields and omissions. Does not execute material.create, assign bodies or infer effective-part physics.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/render.library.physical.prepare.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Plan a material from a built-in physical reference profile, without making it: a\n`material.create` call that carries the profile&#x27;s density and its native card, the receipts\nof the sources it came from, and what the card leaves out. Nothing is created or assigned.\nA profile with no single supported density is refused: nothing is guessed.&quot;,
+  &quot;properties&quot;: {
+    &quot;acknowledge_reference&quot;: {
+      &quot;const&quot;: true,
+      &quot;description&quot;: &quot;Must be true: the profile is a reference to review, not a grade to rely on.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;id&quot;: {
+      &quot;description&quot;: &quot;The physical profile, as `render.library.list` gives it with `kind` `physical_profiles`.&quot;,
+      &quot;pattern&quot;: &quot;^[A-Za-z0-9_-]{1,128}$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The name for the material: trimmed, 1 to 128 bytes, without control characters.&quot;,
+      &quot;maxLength&quot;: 128,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;id&quot;,
+    &quot;name&quot;,
+    &quot;acknowledge_reference&quot;
+  ],
+  &quot;title&quot;: &quot;PhysicalPrepareParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;PlannedCommand&quot;: {
+      &quot;description&quot;: &quot;A command to run, not run yet.&quot;,
+      &quot;properties&quot;: {
+        &quot;command&quot;: {
+          &quot;description&quot;: &quot;Always `material.create`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;params&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/PlannedMaterial&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;command&quot;,
+        &quot;params&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;PlannedMaterial&quot;: {
+      &quot;description&quot;: &quot;`material.create`&#x27;s parameters, as planned.&quot;,
+      &quot;properties&quot;: {
+        &quot;density_g_cm3&quot;: {
+          &quot;description&quot;: &quot;The profile&#x27;s density, in g/cm³.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;The name asked for.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;physical_card&quot;: {
+          &quot;description&quot;: &quot;The profile&#x27;s native physical material card.&quot;,
+          &quot;properties&quot;: {
+            &quot;designation&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;family&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;properties&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;object&quot;
+              },
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;schema_version&quot;: {
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;sources&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;object&quot;
+              },
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;schema_version&quot;,
+            &quot;designation&quot;,
+            &quot;family&quot;,
+            &quot;properties&quot;,
+            &quot;sources&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;name&quot;,
+        &quot;density_g_cm3&quot;,
+        &quot;physical_card&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ProfileReceipts&quot;: {
+      &quot;description&quot;: &quot;The SHA-256 digests of the physical profile data read.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;native_cards_sha256&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;profiles_sha256&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;profiles_sha256&quot;,
+        &quot;native_cards_sha256&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `render.library.physical.prepare` returns: a plan, not a change.&quot;,
+  &quot;properties&quot;: {
+    &quot;assigned_bodies&quot;: {
+      &quot;description&quot;: &quot;Always empty: no body is assigned.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;command&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/PlannedCommand&quot;,
+      &quot;description&quot;: &quot;The `material.create` call that would make the material.&quot;
+    },
+    &quot;document_changed&quot;: {
+      &quot;description&quot;: &quot;Always false.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;extended_profile&quot;: {
+      &quot;additionalProperties&quot;: true,
+      &quot;description&quot;: &quot;The profile as its catalog holds it, unchanged.&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;native_validation&quot;: {
+      &quot;description&quot;: &quot;The native card&#x27;s check.&quot;
+    },
+    &quot;not_projected&quot;: {
+      &quot;description&quot;: &quot;The profile&#x27;s properties the card leaves out, each with why.&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;profile_id&quot;: {
+      &quot;description&quot;: &quot;The profile&#x27;s id.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;receipts&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ProfileReceipts&quot;,
+      &quot;description&quot;: &quot;The SHA-256 digests of the profiles and cards read.&quot;
+    },
+    &quot;requirements&quot;: {
+      &quot;description&quot;: &quot;What to do before running it.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;status&quot;: {
+      &quot;description&quot;: &quot;Always `plan_only_not_executed`.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;status&quot;,
+    &quot;profile_id&quot;,
+    &quot;receipts&quot;,
+    &quot;native_validation&quot;,
+    &quot;not_projected&quot;,
+    &quot;extended_profile&quot;,
+    &quot;document_changed&quot;,
+    &quot;assigned_bodies&quot;,
+    &quot;command&quot;,
+    &quot;requirements&quot;
+  ],
+  &quot;title&quot;: &quot;PhysicalPlan&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.library.physical.prepare.html">0.42.0</a></li><li><a href="../../0.43.0/commands/render.library.physical.prepare.html">0.43.0</a></li><li><a href="../../0.45.0/commands/render.library.physical.prepare.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.library.physical.prepare.html">0.48.1</a></li><li><a href="../../0.50.0/commands/render.library.physical.prepare.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

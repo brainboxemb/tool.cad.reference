@@ -5,4 +5,110 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.replace.json">Raw command JSON</a></nav><h1>Replace Sketch</h1><p><code>sketch.replace</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>sketch?: the sketch to replace (default: the active sketch); from: the sketch whose contents take its place (id or name); file?: a design file `from` is in (default: this design). The sketch keeps its plane, place in the timeline and the features built on it; its curves, points, constraints, dimensions and texts become a copy of `from`&#x27;s, at the same sketch coordinates (one undo step)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;sketch&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/sketch.replace.html">0.43.0</a></li><li><a href="../../0.45.0/commands/sketch.replace.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.replace.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.replace.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.replace.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.replace.json">Raw command JSON</a></nav><h1>Replace Sketch</h1><p><code>sketch.replace</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>sketch?: the sketch to replace (default: the active sketch); from: the sketch whose contents take its place (id or name); file?: a design file `from` is in (default: this design). The sketch keeps its plane, place in the timeline and the features built on it; its curves, points, constraints, dimensions and texts become a copy of `from`&#x27;s, at the same sketch coordinates (one undo step)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;sketch&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/sketch.replace.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;SketchRef&quot;: {
+      &quot;description&quot;: &quot;A sketch&#x27;s feature id (a number) or its name.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Replace the contents of a sketch with a copy of another sketch&#x27;s, in one undo step. The sketch\nkeeps its plane, its place in the timeline and the features built on it.&quot;,
+  &quot;properties&quot;: {
+    &quot;file&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;A design file `from` is in (default: this design).&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;from&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/SketchRef&quot;,
+      &quot;description&quot;: &quot;The sketch whose curves, points, constraints, dimensions and texts take its place.&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/SketchRef&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch to replace (default: the one being edited).&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;from&quot;
+  ],
+  &quot;title&quot;: &quot;ReplaceParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `sketch.replace` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;constraints&quot;: {
+      &quot;description&quot;: &quot;Its new constraints&#x27; and dimensions&#x27; ids.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;curves&quot;: {
+      &quot;description&quot;: &quot;The sketch&#x27;s new curves&#x27; ids.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;file&quot;: {
+      &quot;description&quot;: &quot;The design file it is in, when not this design.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;from&quot;: {
+      &quot;description&quot;: &quot;The sketch the contents came from.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;points&quot;: {
+      &quot;description&quot;: &quot;Its new lone points&#x27; ids.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch&#x27;s solve: `{solved, dof}`.&quot;
+    },
+    &quot;sketch_id&quot;: {
+      &quot;description&quot;: &quot;The replaced sketch&#x27;s feature id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;sketch_id&quot;,
+    &quot;from&quot;,
+    &quot;curves&quot;,
+    &quot;points&quot;,
+    &quot;constraints&quot;,
+    &quot;sketch&quot;
+  ],
+  &quot;title&quot;: &quot;Replaced&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/sketch.replace.html">0.43.0</a></li><li><a href="../../0.45.0/commands/sketch.replace.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.replace.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.replace.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.replace.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

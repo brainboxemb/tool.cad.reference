@@ -5,4 +5,276 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.library.surface.prepare.json">Raw command JSON</a></nav><h1>Prepare Authored Surface Maps</h1><p><code>render.library.surface.prepare</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>id: SURF-*; body_index and body_name from render.scene; origin?:[0,0,0]; plane?:xy/yz/zx; scale?:1; rotation_rad?:0 (positive around the plane normal). Returns an explicit GPU temporary planar binding and a source usable by saved CPU/GPU surface.bind, with source hashes, original millimetre scale, image-up normal orientation and absolute base-color semantics. No document change; height/displacement and true anisotropy are not included.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;appearance&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.library.surface.prepare.html">0.42.0</a></li><li><a href="../../0.45.0/commands/render.library.surface.prepare.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.library.surface.prepare.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.library.surface.prepare.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.library.surface.prepare.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.library.surface.prepare.json">Raw command JSON</a></nav><h1>Prepare Authored Surface Maps</h1><p><code>render.library.surface.prepare</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>id: SURF-*; body_index and body_name from render.scene; origin?:[0,0,0]; plane?:xy/yz/zx; scale?:1; rotation_rad?:0 (positive around the plane normal). Returns an explicit GPU temporary planar binding and a source usable by saved CPU/GPU surface.bind, with source hashes, original millimetre scale, image-up normal orientation and absolute base-color semantics. No document change; height/displacement and true anisotropy are not included.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;appearance&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/render.library.surface.prepare.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Plane&quot;: {
+      &quot;description&quot;: &quot;Which plane a surface&#x27;s maps lie in.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;const&quot;: &quot;xy&quot;,
+          &quot;description&quot;: &quot;The XY plane, repeating along X and Y.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;yz&quot;,
+          &quot;description&quot;: &quot;The YZ plane.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;zx&quot;,
+          &quot;description&quot;: &quot;The ZX plane.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Prepare a library surface&#x27;s original maps as a temporary planar binding on a body, for the\nGPU path tracer, and as the source `render.library.surface.bind` saves. Nothing in the design\nchanges. Height and displacement maps and true anisotropy are not included. The body must be\nopaque.&quot;,
+  &quot;properties&quot;: {
+    &quot;body_index&quot;: {
+      &quot;description&quot;: &quot;The body&#x27;s place in the render scene, as `render.library.targets` gives it, from 0.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;body_name&quot;: {
+      &quot;description&quot;: &quot;The body&#x27;s exact name, which must be the one at `body_index`.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;id&quot;: {
+      &quot;description&quot;: &quot;The surface, as `render.library.list` gives its id (`SURF-…`).&quot;,
+      &quot;pattern&quot;: &quot;^[A-Za-z0-9_-]{1,128}$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;origin&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;maximum&quot;: 1.7976931348623157e+308,
+            &quot;minimum&quot;: -1.7976931348623157e+308,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The point the maps start from, in mm. Default: the centre of the body&#x27;s bounds.&quot;
+    },
+    &quot;plane&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Plane&quot;,
+      &quot;default&quot;: &quot;xy&quot;,
+      &quot;description&quot;: &quot;The plane the maps lie in. Default: xy.&quot;
+    },
+    &quot;rotation_rad&quot;: {
+      &quot;default&quot;: 0.0,
+      &quot;description&quot;: &quot;The grain&#x27;s rotation about the plane&#x27;s normal, in radians, positive around the normal:\nfinite, within ±1000000. Default: 0.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;maximum&quot;: 1000000.0,
+      &quot;minimum&quot;: -1000000.0,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;scale&quot;: {
+      &quot;default&quot;: 1.0,
+      &quot;description&quot;: &quot;The repeat scale: 0.001 to 1000. Default: 1.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;maximum&quot;: 1000.0,
+      &quot;minimum&quot;: 0.001,
+      &quot;type&quot;: &quot;number&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;id&quot;,
+    &quot;body_index&quot;,
+    &quot;body_name&quot;
+  ],
+  &quot;title&quot;: &quot;SurfacePrepareParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;PreparedTexture&quot;: {
+      &quot;description&quot;: &quot;A planar binding of a surface&#x27;s maps to a body.&quot;,
+      &quot;properties&quot;: {
+        &quot;base_color_mode&quot;: {
+          &quot;description&quot;: &quot;Always `replace`: the map is the base colour.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;base_color_srgb&quot;: {
+          &quot;description&quot;: &quot;The base-colour map, by its built-in address.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;body_index&quot;: {
+          &quot;description&quot;: &quot;The body&#x27;s place in the render scene.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;body_name&quot;: {
+          &quot;description&quot;: &quot;The body&#x27;s name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;flip_v&quot;: {
+          &quot;description&quot;: &quot;Always true: image v increases downward.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;frame&quot;: {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;The maps&#x27; origin and the two repeat vectors, in world mm.&quot;,
+          &quot;properties&quot;: {
+            &quot;origin&quot;: {
+              &quot;items&quot;: {
+                &quot;maximum&quot;: 1.7976931348623157e+308,
+                &quot;minimum&quot;: -1.7976931348623157e+308,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;u&quot;: {
+              &quot;items&quot;: {
+                &quot;maximum&quot;: 1.7976931348623157e+308,
+                &quot;minimum&quot;: -1.7976931348623157e+308,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;v&quot;: {
+              &quot;items&quot;: {
+                &quot;maximum&quot;: 1.7976931348623157e+308,
+                &quot;minimum&quot;: -1.7976931348623157e+308,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;origin&quot;,
+            &quot;u&quot;,
+            &quot;v&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;metallic_linear&quot;: {
+          &quot;description&quot;: &quot;The metallic map, linear.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;normal_opengl&quot;: {
+          &quot;description&quot;: &quot;The normal map, OpenGL convention.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;normal_strength&quot;: {
+          &quot;description&quot;: &quot;Always 1.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;roughness_linear&quot;: {
+          &quot;description&quot;: &quot;The roughness map, linear.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;body_index&quot;,
+        &quot;body_name&quot;,
+        &quot;frame&quot;,
+        &quot;normal_strength&quot;,
+        &quot;flip_v&quot;,
+        &quot;base_color_mode&quot;,
+        &quot;base_color_srgb&quot;,
+        &quot;normal_opengl&quot;,
+        &quot;roughness_linear&quot;,
+        &quot;metallic_linear&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `render.library.surface.prepare` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;compatible_saved_methods&quot;: {
+      &quot;description&quot;: &quot;The setups the maps can be saved in: both in a build with the bundled render library, none\nwithout.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;cpu_maps&quot;: {
+      &quot;description&quot;: &quot;What a saved CPU setup does with the maps.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;dielectric_ior&quot;: {
+      &quot;description&quot;: &quot;Always `captured_body_value`: the body&#x27;s own refractive index is used.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;executor&quot;: {
+      &quot;description&quot;: &quot;Always `gpu-path`.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;id&quot;: {
+      &quot;description&quot;: &quot;The surface&#x27;s id.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;omitted&quot;: {
+      &quot;description&quot;: &quot;What the binding leaves out.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;persistence&quot;: {
+      &quot;description&quot;: &quot;Always says the binding is a request&#x27;s, not saved.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;revision&quot;: {
+      &quot;description&quot;: &quot;The design&#x27;s revision the body was read at.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;source_maps&quot;: {
+      &quot;additionalProperties&quot;: {
+        &quot;type&quot;: &quot;object&quot;
+      },
+      &quot;description&quot;: &quot;The surface&#x27;s source maps by role (`base_color`, `normal_open_gl`, `roughness`,\n`metallic`, `height`): the file, size, encoding and hashes the library records.&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;texture&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/PreparedTexture&quot;,
+      &quot;description&quot;: &quot;The binding, as `render.library.surface.bind` and the GPU render take it.&quot;
+    },
+    &quot;variant&quot;: {
+      &quot;description&quot;: &quot;Always `gpu_planar_maps`.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;id&quot;,
+    &quot;revision&quot;,
+    &quot;executor&quot;,
+    &quot;variant&quot;,
+    &quot;texture&quot;,
+    &quot;source_maps&quot;,
+    &quot;omitted&quot;,
+    &quot;dielectric_ior&quot;,
+    &quot;persistence&quot;,
+    &quot;compatible_saved_methods&quot;,
+    &quot;cpu_maps&quot;
+  ],
+  &quot;title&quot;: &quot;SurfacePrepared&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.library.surface.prepare.html">0.42.0</a></li><li><a href="../../0.45.0/commands/render.library.surface.prepare.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.library.surface.prepare.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.library.surface.prepare.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.library.surface.prepare.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

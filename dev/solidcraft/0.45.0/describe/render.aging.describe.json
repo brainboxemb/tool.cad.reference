@@ -1,0 +1,87 @@
+[
+  {
+    "id": "render.aging.describe",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "No parameters: an empty object, as the handlers take it.",
+      "title": "NoParams",
+      "type": "object"
+    },
+    "label": "Layered Surface Aging",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `render.aging.describe` returns: the surface aging presets and what aging does.",
+      "properties": {
+        "airborne": {
+          "description": "What to use for dust in the air instead.",
+          "type": "string"
+        },
+        "coordinate_space": {
+          "description": "The space the aging patterns are laid out in.",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "maximum_layers": {
+          "description": "The most aging layers one job stacks.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "order": {
+          "description": "The order the layers apply in.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "preserves": {
+          "description": "What aging never changes.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "presets": {
+          "description": "One preset layer for each kind of aging.",
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "storage": {
+          "description": "Where a render job keeps its aging stack.",
+          "type": "string"
+        },
+        "target": {
+          "description": "Which bodies a layer may apply to.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "maximum_layers",
+        "storage",
+        "order",
+        "presets",
+        "target",
+        "coordinate_space",
+        "preserves",
+        "limitations",
+        "airborne"
+      ],
+      "title": "AgingDescription",
+      "type": "object"
+    },
+    "params": "Empty object. Read-only original Rust/patina/dust/grime/scratch/chip/fading presets and exact GPU aging contract. UI activation opens the shared Aging tab; edits remain a saved render draft, never engineering geometry or material-property mutation."
+  }
+]

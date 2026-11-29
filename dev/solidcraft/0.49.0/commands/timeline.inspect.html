@@ -5,4 +5,304 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="timeline.inspect.json">Raw command JSON</a></nav><h1>Inspect Feature</h1><p><code>timeline.inspect</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>group: folder id → group, name, parent, features, joints; or feature: id|name → type, definition (the fields timeline.edit&#x27;s set changes, with their current values), inputs: [{label, param, expression, unit}] (named inputs parameters.change can also set), error, warning</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/timeline.inspect.html">0.42.0</a></li><li><a href="../../0.43.0/commands/timeline.inspect.html">0.43.0</a></li><li><a href="../../0.45.0/commands/timeline.inspect.html">0.45.0</a></li><li><a href="../../0.48.1/commands/timeline.inspect.html">0.48.1</a></li><li><a href="../../0.50.0/commands/timeline.inspect.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="timeline.inspect.json">Raw command JSON</a></nav><h1>Inspect Feature</h1><p><code>timeline.inspect</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>group: folder id → group, name, parent, features, joints; or feature: id|name → type, definition (the fields timeline.edit&#x27;s set changes, with their current values), inputs: [{label, param, expression, unit}] (named inputs parameters.change can also set), error, warning</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/timeline.inspect.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;FeatureRef&quot;: {
+      &quot;description&quot;: &quot;A feature by id (a whole number) or by name.&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;FolderId&quot;: {
+      &quot;description&quot;: &quot;A timeline folder, by id.&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;anyOf&quot;: [
+    {
+      &quot;required&quot;: [
+        &quot;group&quot;
+      ]
+    },
+    {
+      &quot;required&quot;: [
+        &quot;feature&quot;
+      ]
+    }
+  ],
+  &quot;description&quot;: &quot;Describe a timeline folder (`group`), or a feature (`feature`): its definition, the fields\n`timeline.edit` changes with their values, and its named inputs. Nothing is changed.&quot;,
+  &quot;properties&quot;: {
+    &quot;feature&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/FeatureRef&quot;,
+      &quot;description&quot;: &quot;A feature, by id or name. Without `group`, needed; `null` is refused.&quot;
+    },
+    &quot;group&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/FolderId&quot;,
+      &quot;description&quot;: &quot;A timeline folder, by id. When the key is given (`null` too, which is refused),\n`feature` is ignored.&quot;
+    }
+  },
+  &quot;title&quot;: &quot;TimelineInspectParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;ErrorCodeReply&quot;: {
+      &quot;description&quot;: &quot;A failed kernel call&#x27;s stable code: equal for two failures of one kind at one place in the\nkernel, whatever the design, its numbers or its names, so failures are grouped by it.&quot;,
+      &quot;properties&quot;: {
+        &quot;call&quot;: {
+          &quot;description&quot;: &quot;The kernel call that failed, such as `blend`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;kind&quot;: {
+          &quot;description&quot;: &quot;The kernel&#x27;s number for the kind of failure, never reused; 0 for one the kernel&#x27;s\noperations library decided itself.&quot;,
+          &quot;format&quot;: &quot;uint16&quot;,
+          &quot;maximum&quot;: 65535,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;operation&quot;: {
+          &quot;description&quot;: &quot;The kernel routine that failed (a module path), or for kind 0 the library&#x27;s name of the\nerror.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;call&quot;,
+        &quot;kind&quot;,
+        &quot;operation&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;FeatureInfo&quot;: {
+      &quot;description&quot;: &quot;A feature as `timeline.inspect` describes it.&quot;,
+      &quot;properties&quot;: {
+        &quot;definition&quot;: {
+          &quot;description&quot;: &quot;The fields `timeline.edit`&#x27;s `set` changes, with their values now.&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;error&quot;: {
+          &quot;description&quot;: &quot;Why the feature fails to build; null when it doesn&#x27;t.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;error_code&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/ErrorCodeReply&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The stable code of the kernel call it fails with; present only when it fails with one.&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;id&quot;: {
+          &quot;description&quot;: &quot;The feature&#x27;s id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;inputs&quot;: {
+          &quot;description&quot;: &quot;The named inputs `parameters.change` can also set.&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/FeatureInput&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;name&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;omitted&quot;: {
+          &quot;description&quot;: &quot;Fields left out of `definition` for their size, with what each holds.&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/OmittedField&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;rolled_back&quot;: {
+          &quot;description&quot;: &quot;Whether the feature is after the history marker, so it is not built.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;suppressed&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;type&quot;: {
+          &quot;description&quot;: &quot;The feature&#x27;s type key (as the command that made it names it).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;type_name&quot;: {
+          &quot;description&quot;: &quot;The type, in words.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;warning&quot;: {
+          &quot;description&quot;: &quot;A warning the feature built with; null when there is none.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;type&quot;,
+        &quot;type_name&quot;,
+        &quot;suppressed&quot;,
+        &quot;rolled_back&quot;,
+        &quot;definition&quot;,
+        &quot;omitted&quot;,
+        &quot;inputs&quot;,
+        &quot;error&quot;,
+        &quot;warning&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;FeatureInput&quot;: {
+      &quot;description&quot;: &quot;One input of a feature.&quot;,
+      &quot;properties&quot;: {
+        &quot;expression&quot;: {
+          &quot;description&quot;: &quot;Its expression.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;label&quot;: {
+          &quot;description&quot;: &quot;What the input is, in words.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;param&quot;: {
+          &quot;description&quot;: &quot;The parameter it is bound to; null when none.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;unit&quot;: {
+          &quot;description&quot;: &quot;The unit its number is read in.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;label&quot;,
+        &quot;param&quot;,
+        &quot;expression&quot;,
+        &quot;unit&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;OmittedField&quot;: {
+      &quot;description&quot;: &quot;A field `timeline.inspect` left out of a definition.&quot;,
+      &quot;properties&quot;: {
+        &quot;field&quot;: {
+          &quot;description&quot;: &quot;The field&#x27;s name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;what&quot;: {
+          &quot;description&quot;: &quot;What it holds.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;field&quot;,
+        &quot;what&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;anyOf&quot;: [
+    {
+      &quot;description&quot;: &quot;A timeline folder, for `group`.&quot;,
+      &quot;properties&quot;: {
+        &quot;features&quot;: {
+          &quot;description&quot;: &quot;Its features, by id.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;uint64&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;group&quot;: {
+          &quot;description&quot;: &quot;The folder, by id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;joints&quot;: {
+          &quot;description&quot;: &quot;Its joints, by id.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;uint64&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;Its name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;parent&quot;: {
+          &quot;description&quot;: &quot;The folder that holds it; null at the timeline root.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: [
+            &quot;integer&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;group&quot;,
+        &quot;name&quot;,
+        &quot;parent&quot;,
+        &quot;features&quot;,
+        &quot;joints&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    {
+      &quot;$ref&quot;: &quot;#/$defs/FeatureInfo&quot;,
+      &quot;description&quot;: &quot;A feature, for `feature`.&quot;
+    }
+  ],
+  &quot;description&quot;: &quot;What `timeline.inspect` returns: a folder, or a feature.&quot;,
+  &quot;properties&quot;: {
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;title&quot;: &quot;TimelineInspectResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/timeline.inspect.html">0.42.0</a></li><li><a href="../../0.43.0/commands/timeline.inspect.html">0.43.0</a></li><li><a href="../../0.45.0/commands/timeline.inspect.html">0.45.0</a></li><li><a href="../../0.48.1/commands/timeline.inspect.html">0.48.1</a></li><li><a href="../../0.50.0/commands/timeline.inspect.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

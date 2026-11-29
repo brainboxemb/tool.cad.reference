@@ -5,4 +5,70 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.toggle_diameter.json">Raw command JSON</a></nav><h1>Toggle Radius / Diameter</h1><p><code>sketch.toggle_diameter</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>constraint: a circle&#x27;s or an arc&#x27;s radius or diameter dimension id; diameter?: bool (default: the other one); sketch?: id|name (default: the one being edited). The circle stays the same size: its parameter is halved or doubled (a plain value is rewritten, an expression becomes `(e) / 2` or `2 * (e)`); refused when anything else uses that parameter</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;dimension&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.toggle_diameter.html">0.42.0</a></li><li><a href="../../0.45.0/commands/sketch.toggle_diameter.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.toggle_diameter.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.toggle_diameter.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.toggle_diameter.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.toggle_diameter.json">Raw command JSON</a></nav><h1>Toggle Radius / Diameter</h1><p><code>sketch.toggle_diameter</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>constraint: a circle&#x27;s or an arc&#x27;s radius or diameter dimension id; diameter?: bool (default: the other one); sketch?: id|name (default: the one being edited). The circle stays the same size: its parameter is halved or doubled (a plain value is rewritten, an expression becomes `(e) / 2` or `2 * (e)`); refused when anything else uses that parameter</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;dimension&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/sketch.toggle_diameter.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;SketchRef&quot;: {
+      &quot;description&quot;: &quot;A sketch&#x27;s feature id (a number) or its name.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Switch a circle&#x27;s or an arc&#x27;s dimension between its radius and its diameter.&quot;,
+  &quot;properties&quot;: {
+    &quot;constraint&quot;: {
+      &quot;description&quot;: &quot;The radius or diameter dimension&#x27;s constraint id.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;diameter&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;`true` for a diameter, `false` for a radius (default: the other one).&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;sketch&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/SketchRef&quot;,
+      &quot;description&quot;: &quot;The sketch (default: the one being edited).&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;constraint&quot;
+  ],
+  &quot;title&quot;: &quot;ToggleDiameterParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `sketch.toggle_diameter` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;constraint&quot;: {
+      &quot;description&quot;: &quot;The dimension&#x27;s constraint id (unchanged).&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;diameter&quot;: {
+      &quot;description&quot;: &quot;Whether it now holds the diameter.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch&#x27;s solve: `{solved, dof}`.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;constraint&quot;,
+    &quot;diameter&quot;,
+    &quot;sketch&quot;
+  ],
+  &quot;title&quot;: &quot;ToggleDiameterResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.toggle_diameter.html">0.42.0</a></li><li><a href="../../0.45.0/commands/sketch.toggle_diameter.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.toggle_diameter.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.toggle_diameter.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.toggle_diameter.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

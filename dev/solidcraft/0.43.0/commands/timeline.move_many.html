@@ -5,4 +5,148 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="timeline.move_many.json">Raw command JSON</a></nav><h1>Move Timeline Items</h1><p><code>timeline.move_many</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>features?: [id|name], groups?: [folder ids], group?: folder id, position: insertion slot, active?: bool (true = the moved contents end up before the history marker, false = behind it; other features keep their state); atomically changes folder membership and moves all selected contents as one block</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;reorder&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/timeline.move_many.html">0.42.0</a></li><li><a href="../../0.45.0/commands/timeline.move_many.html">0.45.0</a></li><li><a href="../../0.48.1/commands/timeline.move_many.html">0.48.1</a></li><li><a href="../../0.49.0/commands/timeline.move_many.html">0.49.0</a></li><li><a href="../../0.50.0/commands/timeline.move_many.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="timeline.move_many.json">Raw command JSON</a></nav><h1>Move Timeline Items</h1><p><code>timeline.move_many</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>features?: [id|name], groups?: [folder ids], group?: folder id, position: insertion slot, active?: bool (true = the moved contents end up before the history marker, false = behind it; other features keep their state); atomically changes folder membership and moves all selected contents as one block</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;reorder&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/timeline.move_many.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;FeatureList&quot;: {
+      &quot;description&quot;: &quot;Features, each by id or name.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/FeatureRef&quot;
+      },
+      &quot;maxItems&quot;: 10000,
+      &quot;minItems&quot;: 0,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;FeatureRef&quot;: {
+      &quot;description&quot;: &quot;A feature by id (a whole number) or by name.&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;FolderId&quot;: {
+      &quot;description&quot;: &quot;A timeline folder, by id.&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;FolderIds&quot;: {
+      &quot;description&quot;: &quot;Timeline folder ids.&quot;,
+      &quot;items&quot;: {
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;maxItems&quot;: 10000,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;SlotNumber&quot;: {
+      &quot;exclusiveMaximum&quot;: 1000000000.0,
+      &quot;exclusiveMinimum&quot;: -1000000000.0,
+      &quot;type&quot;: &quot;number&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;anyOf&quot;: [
+    {
+      &quot;required&quot;: [
+        &quot;features&quot;
+      ]
+    },
+    {
+      &quot;required&quot;: [
+        &quot;groups&quot;
+      ]
+    }
+  ],
+  &quot;description&quot;: &quot;Move features and folders (with everything in them) to a place in the timeline and into a\nfolder, together, as one block and one undo step. The block keeps the order its features had.\nGive at least one of `features` and `groups`. Refused when a feature that worked would fail.&quot;,
+  &quot;properties&quot;: {
+    &quot;active&quot;: {
+      &quot;description&quot;: &quot;True: the moved features end up before the history marker. False: behind it. Other\nfeatures keep their state. Default: the marker stays where it is. `null` is read as\nabsent.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;features&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/FeatureList&quot;,
+      &quot;description&quot;: &quot;Features to move, by id or name. Default: none.&quot;
+    },
+    &quot;group&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/FolderId&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The folder to move them into, by id. Default: the top level, also when `null`.&quot;
+    },
+    &quot;groups&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/FolderIds&quot;,
+      &quot;description&quot;: &quot;Folders to move, by id, with their features and nested folders. A folder can&#x27;t go into\nitself or one of its own folders. Default: none.&quot;
+    },
+    &quot;position&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/SlotNumber&quot;,
+      &quot;description&quot;: &quot;Where the block goes: the insertion slot among the timeline&#x27;s features, counted before\nthe block is taken out. A number below 0 is 0, a fraction is cut to a whole number, and a\nnumber past the end is the end.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;position&quot;
+  ],
+  &quot;title&quot;: &quot;TimelineMoveManyParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `timeline.move_many` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;features&quot;: {
+      &quot;description&quot;: &quot;The features moved, by id, in the order they now have: those given and those of the\nfolders, each once.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;uint64&quot;,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;group&quot;: {
+      &quot;description&quot;: &quot;The folder they are in now, by id; `null` at the top level.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;groups&quot;: {
+      &quot;description&quot;: &quot;The folders moved, by id.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;uint64&quot;,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;position&quot;: {
+      &quot;description&quot;: &quot;The slot asked for, as a whole number of at least 0.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;features&quot;,
+    &quot;groups&quot;,
+    &quot;group&quot;,
+    &quot;position&quot;
+  ],
+  &quot;title&quot;: &quot;TimelineMoved&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/timeline.move_many.html">0.42.0</a></li><li><a href="../../0.45.0/commands/timeline.move_many.html">0.45.0</a></li><li><a href="../../0.48.1/commands/timeline.move_many.html">0.48.1</a></li><li><a href="../../0.49.0/commands/timeline.move_many.html">0.49.0</a></li><li><a href="../../0.50.0/commands/timeline.move_many.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

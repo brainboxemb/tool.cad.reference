@@ -1,0 +1,51 @@
+[
+  {
+    "id": "view.delete",
+    "input": {
+      "$defs": {
+        "ViewKey": {
+          "description": "A named view's name.",
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Delete a named view. One undo step.",
+      "properties": {
+        "view": {
+          "$ref": "#/$defs/ViewKey",
+          "description": "The view to delete, by name."
+        }
+      },
+      "required": [
+        "view"
+      ],
+      "title": "ViewDeleteParams",
+      "type": "object"
+    },
+    "label": "Delete Named View",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `view.delete` returns.",
+      "properties": {
+        "deleted": {
+          "description": "The name of the view that is gone.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "deleted"
+      ],
+      "title": "ViewDeleted",
+      "type": "object"
+    },
+    "params": "view: name"
+  }
+]

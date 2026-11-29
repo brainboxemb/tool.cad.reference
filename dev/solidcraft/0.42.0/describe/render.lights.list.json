@@ -1,0 +1,259 @@
+[
+  {
+    "id": "render.lights.list",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "settings": {
+          "additionalProperties": true,
+          "description": "Complete RenderSetup snapshot, including an optional typed job. Never saved or applied.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "setup": {
+          "description": "Saved setup name. Mutually exclusive with settings. Neither selects the default setup.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "title": "ListParams",
+      "type": "object"
+    },
+    "label": "List Render Lights",
+    "output": {
+      "$defs": {
+        "Light": {
+          "oneOf": [
+            {
+              "properties": {
+                "angular_radius_rad": {
+                  "description": "Present for a finite-disk Sun, in radians. CPU requires explicit Path transport.",
+                  "format": "double",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "direction": {
+                  "description": "World direction towards the source, as stored; need not be unit length.",
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "kind": {
+                  "const": "directional",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "direction"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "kind": {
+                  "const": "point",
+                  "type": "string"
+                },
+                "minimum_distance_mm": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "position_mm": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "reference_distance_mm": {
+                  "format": "double",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "kind",
+                "position_mm",
+                "reference_distance_mm",
+                "minimum_distance_mm"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "emitted_axis": {
+                  "description": "World emission direction FROM the source.",
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "inner_half_angle_radians": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "kind": {
+                  "const": "spot",
+                  "type": "string"
+                },
+                "minimum_distance_mm": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "outer_half_angle_radians": {
+                  "format": "double",
+                  "type": "number"
+                },
+                "position_mm": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "reference_distance_mm": {
+                  "format": "double",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "kind",
+                "position_mm",
+                "reference_distance_mm",
+                "minimum_distance_mm",
+                "emitted_axis",
+                "inner_half_angle_radians",
+                "outer_half_angle_radians"
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "edge_u_mm": {
+                  "description": "Full world-space side vectors; U cross V is the emitting side.",
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "edge_v_mm": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "kind": {
+                  "const": "area",
+                  "type": "string"
+                },
+                "position_mm": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "kind",
+                "position_mm",
+                "edge_u_mm",
+                "edge_v_mm"
+              ],
+              "type": "object"
+            }
+          ],
+          "properties": {
+            "colour": {
+              "description": "Linear RGB, independent of display exposure and tone mapping.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "id": {
+              "description": "Family and zero-based source slot: directional:N, point:N, spot:N or area:N.\nPoint and spot share their punctual-list index. Stable across numerical edits,\nnot across family changes, list reordering, removal or rig replacement.",
+              "type": "string"
+            },
+            "implicit": {
+              "description": "Renderer-provided default/preset light, rather than an explicit saved source.",
+              "type": "boolean"
+            },
+            "intensity": {
+              "description": "Relative linear intensity. For GPU radiance this is its largest RGB channel;\ncolour * intensity reconstructs radiance. This is not a watts or Kelvin value.",
+              "format": "double",
+              "type": "number"
+            },
+            "name": {
+              "description": "English fallback for an unnamed light; clients translate name_key with number.",
+              "type": "string"
+            },
+            "name_key": {
+              "type": "string"
+            },
+            "number": {
+              "description": "One-based position in this list, for the Light {number} fallback.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "name_key",
+            "number",
+            "implicit",
+            "intensity",
+            "colour"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "lights": {
+          "items": {
+            "$ref": "#/$defs/Light"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "lights"
+      ],
+      "title": "ListResult",
+      "type": "object"
+    },
+    "params": "setup?: saved setup name OR settings?: complete RenderSetup snapshot; neither uses defaults. Returns {lights:[{id,kind,name,name_key,number,implicit,intensity,colour,...spatial fields}]}. IDs are kind:zero-based-source-slot, stable across numerical edits but not family changes/reordering/removal/rig replacement; point and spot share punctual slots. Includes implicit default/preset lights. GPU RGB radiance is factored as colour * intensity; area edges are full world-mm vectors. Read-only, no host, camera change, save, render, model evaluation or undo. See docs/render-settings.md."
+  }
+]

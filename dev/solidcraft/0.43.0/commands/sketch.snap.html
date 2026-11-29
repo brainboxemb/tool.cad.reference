@@ -5,4 +5,248 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.snap.json">Raw command JSON</a></nav><h1>Snap Inference</h1><p><code>sketch.snap</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>at: [x,y], from?: [x,y] (previous click), radius?: mm (snap distance, default 1): what a click there would snap to and infer</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;snap&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.snap.html">0.42.0</a></li><li><a href="../../0.45.0/commands/sketch.snap.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.snap.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.snap.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.snap.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.snap.json">Raw command JSON</a></nav><h1>Snap Inference</h1><p><code>sketch.snap</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>at: [x,y], from?: [x,y] (previous click), radius?: mm (snap distance, default 1): what a click there would snap to and infer</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;snap&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/sketch.snap.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Point2&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A sketch point in mm: [x, y] or {\&quot;x\&quot;, \&quot;y\&quot;}.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;What a click at a point in the sketch being edited would snap to or infer, best first: a\npoint, a line&#x27;s midpoint, a point on a curve, and horizontal or vertical alignment with the\nprevious click. Changes nothing.&quot;,
+  &quot;properties&quot;: {
+    &quot;at&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Point2&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The click, [x, y] in the sketch&#x27;s coordinates, in mm.&quot;
+    },
+    &quot;from&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Point2&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The previous click, [x, y]: horizontal and vertical alignment with it is offered. Default:\nnone.&quot;
+    },
+    &quot;radius&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The snap distance in mm (a number of 0 or less, or of 1e9 or more, is read as the\ndefault). Default: 1.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;at&quot;
+  ],
+  &quot;title&quot;: &quot;SnapParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Snap&quot;: {
+      &quot;description&quot;: &quot;One thing a click would snap to or infer.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;description&quot;: &quot;An existing point (an end point, a centre, the origin): the click is made coincident.&quot;,
+          &quot;properties&quot;: {
+            &quot;at&quot;: {
+              &quot;description&quot;: &quot;Where it is, [x, y].&quot;,
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;point&quot;: {
+              &quot;description&quot;: &quot;The point&#x27;s id.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;type&quot;: {
+              &quot;const&quot;: &quot;coincident&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;type&quot;,
+            &quot;point&quot;,
+            &quot;at&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;description&quot;: &quot;The middle of a line.&quot;,
+          &quot;properties&quot;: {
+            &quot;at&quot;: {
+              &quot;description&quot;: &quot;The middle, [x, y].&quot;,
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;curve&quot;: {
+              &quot;description&quot;: &quot;The line&#x27;s id.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;type&quot;: {
+              &quot;const&quot;: &quot;midpoint&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;type&quot;,
+            &quot;curve&quot;,
+            &quot;at&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;description&quot;: &quot;The nearest place on a curve.&quot;,
+          &quot;properties&quot;: {
+            &quot;at&quot;: {
+              &quot;description&quot;: &quot;That place, [x, y].&quot;,
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;curve&quot;: {
+              &quot;description&quot;: &quot;The curve&#x27;s id.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;type&quot;: {
+              &quot;const&quot;: &quot;on_curve&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;type&quot;,
+            &quot;curve&quot;,
+            &quot;at&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;description&quot;: &quot;Level with the previous click (`from`).&quot;,
+          &quot;properties&quot;: {
+            &quot;at&quot;: {
+              &quot;description&quot;: &quot;The click moved to that level, [x, y].&quot;,
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;type&quot;: {
+              &quot;const&quot;: &quot;horizontal&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;type&quot;,
+            &quot;at&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;description&quot;: &quot;Straight above or below the previous click (`from`).&quot;,
+          &quot;properties&quot;: {
+            &quot;at&quot;: {
+              &quot;description&quot;: &quot;The click moved to that line, [x, y].&quot;,
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;type&quot;: {
+              &quot;const&quot;: &quot;vertical&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;type&quot;,
+            &quot;at&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `sketch.snap` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;snaps&quot;: {
+      &quot;description&quot;: &quot;At most eight, best first: the first is what a click would use.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Snap&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;snaps&quot;
+  ],
+  &quot;title&quot;: &quot;SnapResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.snap.html">0.42.0</a></li><li><a href="../../0.45.0/commands/sketch.snap.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.snap.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.snap.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.snap.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

@@ -5,4 +5,595 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.view.edit.json">Raw command JSON</a></nav><h1>Edit Drawing View</h1><p><code>drawing.view.edit</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>view: a saved view&#x27;s id; set: {scale?, visual_style?, reference_style?, reference_hides_model?, tangent_edges?, line_group?: an ISO 128 line group by its wide line (0.25, 0.35, 0.5, 0.7, 1, 1.4 or 2), source?: {occurrences: [[ids…]]}, hide?: [[ids…]] as drawing.view.snapshot&#x27;s, exploded?, pose?, configuration?: as drawing.view.base&#x27;s: each a value, or null to follow the parent (a base view keeps a scale; a base view&#x27;s line group follows its sheet&#x27;s, then its drawing&#x27;s); reference_shown_percent?; view?: a base view&#x27;s direction; place?: {at: [x, y]} or {aligned: n}; linked?: a projected view&#x27;s display settings all following its parent (true) or all its own, as they are now (false)} → {view, changed: [fields], followers: [the views projected from it whose settings changed with it], outside?: [it and the views lined up with it, when it moved or changed size and their boundary leaves the sheet&#x27;s drawing space or lies over its title block, none moved back in]}. One undo step; no model is evaluated, but to check a new source or hide, a view of another configuration evaluates a copy of the design; the design is unchanged.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;edit&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/drawing.view.edit.html">0.45.0</a></li><li><a href="../../0.49.0/commands/drawing.view.edit.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.view.edit.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.view.edit.json">Raw command JSON</a></nav><h1>Edit Drawing View</h1><p><code>drawing.view.edit</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>view: a saved view&#x27;s id; set: {scale?, visual_style?, reference_style?, reference_hides_model?, tangent_edges?, line_group?: an ISO 128 line group by its wide line (0.25, 0.35, 0.5, 0.7, 1, 1.4 or 2), source?: {occurrences: [[ids…]]}, hide?: [[ids…]] as drawing.view.snapshot&#x27;s, exploded?, pose?, configuration?: as drawing.view.base&#x27;s: each a value, or null to follow the parent (a base view keeps a scale; a base view&#x27;s line group follows its sheet&#x27;s, then its drawing&#x27;s); reference_shown_percent?; view?: a base view&#x27;s direction; place?: {at: [x, y]} or {aligned: n}; linked?: a projected view&#x27;s display settings all following its parent (true) or all its own, as they are now (false)} → {view, changed: [fields], followers: [the views projected from it whose settings changed with it], outside?: [it and the views lined up with it, when it moved or changed size and their boundary leaves the sheet&#x27;s drawing space or lies over its title block, none moved back in]}. One undo step; no model is evaluated, but to check a new source or hide, a view of another configuration evaluates a copy of the design; the design is unchanged.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;edit&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/drawing.view.edit.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;DrawingScale&quot;: {
+      &quot;description&quot;: &quot;The scale as paper:model text, such as \&quot;1:2\&quot; or \&quot;5:1\&quot;, from 1:100000 to 1000:1; spaces round each number are ignored. When not given, the largest ISO 5455 scale at which the view fits the sheet&#x27;s drawing area.&quot;,
+      &quot;pattern&quot;: &quot;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*[0-9]+(\\.[0-9]+)?[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*:[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*[0-9]+(\\.[0-9]+)?[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;DrawingView&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;enum&quot;: [
+            &quot;front&quot;,
+            &quot;back&quot;,
+            &quot;top&quot;,
+            &quot;bottom&quot;,
+            &quot;left&quot;,
+            &quot;right&quot;,
+            &quot;iso_front_right&quot;,
+            &quot;iso_front_left&quot;,
+            &quot;iso_back_right&quot;,
+            &quot;iso_back_left&quot;,
+            &quot;iso&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;direction&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;origin&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;up&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;direction&quot;,
+            &quot;up&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Which way the view looks: a named view (front when not given; iso is iso_front_right), or {direction, up, origin?}: the line of sight, the way up the paper (not along the direction) and the point the view&#x27;s plane passes through (the world origin when not given).&quot;
+    },
+    &quot;DrawingViewId&quot;: {
+      &quot;description&quot;: &quot;A view&#x27;s id: 13 characters of lowercase Crockford base32.&quot;,
+      &quot;pattern&quot;: &quot;^[0-9a-hjkmnp-tv-z]{13}$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;LabelSet&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The parts of a view&#x27;s label `drawing.view.edit` changes, each only when given (#13044).&quot;,
+      &quot;properties&quot;: {
+        &quot;letter&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;Its letter: one to three capitals, one no other view of the drawing holds.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;name&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;A name under its letter&#x27;s line; \&quot;\&quot; for none.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;offset&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;Where its middle sits from the view&#x27;s centre, in paper millimetres; null puts it back above the view.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;scale_words&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;The words before its scale (`SCALE`).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;show_letter&quot;: {
+          &quot;default&quot;: null,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;show_scale&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;Its scale, shown when it isn&#x27;t its sheet&#x27;s.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;shown&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;Whether it is drawn at all: false takes it off the sheet, and the view keeps its letter.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;words&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;The words before its letter (`VIEW`); \&quot;\&quot; for the letter alone.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;LineGroup&quot;: {
+      &quot;description&quot;: &quot;An ISO 128 line group, by its wide line in millimetres.&quot;,
+      &quot;enum&quot;: [
+        &quot;0.25&quot;,
+        &quot;0.35&quot;,
+        &quot;0.5&quot;,
+        &quot;0.7&quot;,
+        &quot;1&quot;,
+        &quot;1.4&quot;,
+        &quot;2&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;PlaceParam&quot;: {
+      &quot;description&quot;: &quot;Where a saved view&#x27;s centre sits on its sheet, in paper millimetres.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;At this point of the sheet, from its lower-left corner.&quot;,
+          &quot;properties&quot;: {
+            &quot;at&quot;: {
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;at&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;Lined up with its parent, this far along the free axis (a projected view only).&quot;,
+          &quot;properties&quot;: {
+            &quot;aligned&quot;: {
+              &quot;format&quot;: &quot;double&quot;,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;aligned&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;SourceParam&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;What a view draws: occurrence paths from the design&#x27;s root, each the subtree it places, with\n`[]` for the design&#x27;s own bodies.&quot;,
+      &quot;properties&quot;: {
+        &quot;occurrences&quot;: {
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;format&quot;: &quot;uint64&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;occurrences&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;TangentEdges&quot;: {
+      &quot;description&quot;: &quot;Edges where faces meet smoothly: hide (the default) or show.&quot;,
+      &quot;enum&quot;: [
+        &quot;hide&quot;,
+        &quot;show&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;ViewConfiguration&quot;: {
+      &quot;description&quot;: &quot;Which configuration of the design the view draws: \&quot;active\&quot; (the design&#x27;s active configuration, as the design is now), or a row of its configuration table by its id (a number, as config.table lists it) or its name (text). \&quot;active\&quot; in any case is the active configuration: choose a row of that name by its id. The view saves the row&#x27;s id, so a rename keeps it. The design never changes.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      ]
+    },
+    &quot;ViewExploded&quot;: {
+      &quot;description&quot;: &quot;Which state of the assembly the view draws: \&quot;assembled\&quot; (as the design places its parts), or one of the design&#x27;s exploded views by its name or id. \&quot;assembled\&quot; in any case is the assembly: choose an exploded view of that name by its id. The design never changes.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      ]
+    },
+    &quot;ViewPose&quot;: {
+      &quot;description&quot;: &quot;The position of its assembly the view draws: \&quot;designed\&quot; (as the design places its parts), some of the design&#x27;s joints at values of their own, driven as `joint.drive` drives them (limits, closed loops and motion links alike), or a step of one of its motion studies, driven as `motion.play` drives it. A study step follows the study when it changes. The design never changes.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;enum&quot;: [
+            &quot;designed&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;additionalProperties&quot;: false,
+            &quot;properties&quot;: {
+              &quot;joint&quot;: {
+                &quot;description&quot;: &quot;The joint, by its id or name.&quot;,
+                &quot;oneOf&quot;: [
+                  {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  {
+                    &quot;minimum&quot;: 0,
+                    &quot;type&quot;: &quot;integer&quot;
+                  }
+                ]
+              },
+              &quot;values&quot;: {
+                &quot;description&quot;: &quot;Its values in the order `joint.drive` takes them: degrees and millimetres, numbers or expressions.&quot;,
+                &quot;items&quot;: {
+                  &quot;oneOf&quot;: [
+                    {
+                      &quot;type&quot;: &quot;number&quot;
+                    },
+                    {
+                      &quot;type&quot;: &quot;string&quot;
+                    }
+                  ]
+                },
+                &quot;maxItems&quot;: 6,
+                &quot;minItems&quot;: 1,
+                &quot;type&quot;: &quot;array&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;joint&quot;,
+              &quot;values&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;maxItems&quot;: 64,
+          &quot;minItems&quot;: 1,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;step&quot;: {
+              &quot;description&quot;: &quot;A whole step of its timeline, 0 to its steps.&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;study&quot;: {
+              &quot;description&quot;: &quot;The motion study, by its id or name.&quot;,
+              &quot;oneOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                {
+                  &quot;minimum&quot;: 0,
+                  &quot;type&quot;: &quot;integer&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;study&quot;,
+            &quot;step&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;ViewSet&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The settings `drawing.view.edit` changes, each only when given. For the eight that can follow\nthe view&#x27;s parent, `null` means follow it (a base view&#x27;s scale can&#x27;t: it has no parent; a base\nview&#x27;s line group follows its sheet&#x27;s, then its drawing&#x27;s).&quot;,
+      &quot;properties&quot;: {
+        &quot;configuration&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/ViewConfiguration&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The configuration of the design it draws.&quot;
+        },
+        &quot;exploded&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/ViewExploded&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The state of the assembly it draws.&quot;
+        },
+        &quot;hide&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;Occurrence paths it leaves out, with everything under them.&quot;,
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;format&quot;: &quot;uint64&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;label&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/LabelSet&quot;,
+          &quot;description&quot;: &quot;Its label&#x27;s parts (a view placed apart from its projection place has one).&quot;
+        },
+        &quot;line_group&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/LineGroup&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The line group its lines and dimensions are drawn in.&quot;
+        },
+        &quot;linked&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;A projected view&#x27;s display settings (styles, reference parts, tangent edges, line group) all following\nits parent (true), or all its own, at the values they have now (false).&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;place&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/PlaceParam&quot;,
+          &quot;default&quot;: null
+        },
+        &quot;pose&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/ViewPose&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The position of its assembly it draws.&quot;
+        },
+        &quot;reference_hides_model&quot;: {
+          &quot;default&quot;: null,
+          &quot;type&quot;: [
+            &quot;boolean&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;reference_shown_percent&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;How far the view&#x27;s boundary grows from the model&#x27;s box towards the box that also holds its\nreference parts, each side on its own: 0 to 100.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;reference_style&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/VisualStyle&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ]
+        },
+        &quot;scale&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/DrawingScale&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ]
+        },
+        &quot;source&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/SourceParam&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The occurrence subtrees it draws.&quot;
+        },
+        &quot;tangent_edges&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/TangentEdges&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ]
+        },
+        &quot;view&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/DrawingView&quot;,
+          &quot;description&quot;: &quot;A base view&#x27;s direction.&quot;
+        },
+        &quot;visual_style&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/VisualStyle&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ]
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;VisualStyle&quot;: {
+      &quot;description&quot;: &quot;How the model draws: visible (the default), visible_hidden, shaded, shaded_visible or shaded_visible_hidden.&quot;,
+      &quot;enum&quot;: [
+        &quot;visible&quot;,
+        &quot;visible_hidden&quot;,
+        &quot;shaded&quot;,
+        &quot;shaded_visible&quot;,
+        &quot;shaded_visible_hidden&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;What `drawing.view.edit` takes: the view, and what to change.&quot;,
+  &quot;properties&quot;: {
+    &quot;set&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ViewSet&quot;
+    },
+    &quot;view&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/DrawingViewId&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;view&quot;,
+    &quot;set&quot;
+  ],
+  &quot;title&quot;: &quot;EditParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;BoxResult&quot;: {
+      &quot;description&quot;: &quot;A box on the sheet, in paper millimetres.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;max&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;min&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;min&quot;,
+        &quot;max&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;OutsideResult&quot;: {
+      &quot;description&quot;: &quot;A view whose boundary leaves its sheet&#x27;s drawing space, and where it sits.&quot;,
+      &quot;properties&quot;: {
+        &quot;boundary_mm&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/BoxResult&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;unmeasured&quot;: {
+          &quot;description&quot;: &quot;With nothing to measure, why its boundary is the placeholder&#x27;s, as `extents.provenance`\nnames it in `drawing.view.inspect`.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;view&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;view&quot;,
+        &quot;boundary_mm&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `drawing.view.edit` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;changed&quot;: {
+      &quot;description&quot;: &quot;The fields the edit changed.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;followers&quot;: {
+      &quot;description&quot;: &quot;The other views whose resolved settings changed with it: the views projected from it.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;outside&quot;: {
+      &quot;description&quot;: &quot;It and the views lined up with it, when the edit moved it or changed its size and their\nboundary leaves the sheet&#x27;s drawing space or lies over its title block; none is moved back in.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/OutsideResult&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;view&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;view&quot;,
+    &quot;changed&quot;,
+    &quot;followers&quot;
+  ],
+  &quot;title&quot;: &quot;EditResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/drawing.view.edit.html">0.45.0</a></li><li><a href="../../0.49.0/commands/drawing.view.edit.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.view.edit.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

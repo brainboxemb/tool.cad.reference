@@ -5,4 +5,241 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.chamfer.distance_angle.json">Raw command JSON</a></nav><h1>Distance and Angle Chamfer</h1><p><code>sketch.chamfer.distance_angle</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>point | points: [corners] (every corner cut alike; a corner is a point reference or {a, b}, and a point&#x27;s `a` is the first of its two lines in curve order) | a, b: a corner of two lines (two that share no end are first brought to where they meet, as in sketch.fillet); distance: along a, angle: deg from a. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;sketch_chamfer_angle&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;MODIFY&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/sketch.chamfer.distance_angle.html">0.43.0</a></li><li><a href="../../0.45.0/commands/sketch.chamfer.distance_angle.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.chamfer.distance_angle.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.chamfer.distance_angle.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.chamfer.distance_angle.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.chamfer.distance_angle.json">Raw command JSON</a></nav><h1>Distance and Angle Chamfer</h1><p><code>sketch.chamfer.distance_angle</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>point | points: [corners] (every corner cut alike; a corner is a point reference or {a, b}, and a point&#x27;s `a` is the first of its two lines in curve order) | a, b: a corner of two lines (two that share no end are first brought to where they meet, as in sketch.fillet); distance: along a, angle: deg from a. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;sketch_chamfer_angle&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;MODIFY&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/sketch.chamfer.distance_angle.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;SketchCorner&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;point&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;point&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;a&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;b&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;a&quot;,
+            &quot;b&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A corner: its point&#x27;s reference (\&quot;l1.end\&quot;), or {\&quot;point\&quot;}, or {\&quot;a\&quot;, \&quot;b\&quot;}, the two curves that meet there.&quot;
+    },
+    &quot;SketchTarget&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch: its feature id or its name (default: the one being edited).&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;anyOf&quot;: [
+    {
+      &quot;required&quot;: [
+        &quot;point&quot;
+      ]
+    },
+    {
+      &quot;required&quot;: [
+        &quot;a&quot;,
+        &quot;b&quot;
+      ]
+    },
+    {
+      &quot;required&quot;: [
+        &quot;points&quot;
+      ]
+    }
+  ],
+  &quot;description&quot;: &quot;Cut one or several corners of two lines with a straight line that is `distance` back along\n`a` and meets `b` at `angle` from `a`. A point&#x27;s `a` is the first of its two lines in curve\norder. Two lines that share no end are first brought to where they meet, as in\n`sketch.fillet`. Every corner is cut alike, in one undo step, and a corner that cannot be\ncut refuses them all.&quot;,
+  &quot;properties&quot;: {
+    &quot;a&quot;: {
+      &quot;description&quot;: &quot;One of the two curves that meet at the corner (used when `point` is not text). Two lines\nthat share no end are first brought to where they meet.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;angle&quot;: {
+      &quot;description&quot;: &quot;The angle of the cut from `a`, in degrees (a number). It must leave room to meet the\nother line.&quot;,
+      &quot;exclusiveMaximum&quot;: 1000000000.0,
+      &quot;exclusiveMinimum&quot;: -1000000000.0,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;b&quot;: {
+      &quot;description&quot;: &quot;The other curve of the corner (see `a`).&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;distance&quot;: {
+      &quot;description&quot;: &quot;How far back from the corner along `a`, in mm (a number).&quot;,
+      &quot;exclusiveMaximum&quot;: 1000000000.0,
+      &quot;exclusiveMinimum&quot;: -1000000000.0,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;point&quot;: {
+      &quot;description&quot;: &quot;A corner&#x27;s point reference (`l1.end`): the point two curves share. Used when `points` is\nnot a list; it takes the place of `a` and `b` when it is text.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;points&quot;: {
+      &quot;description&quot;: &quot;Several corners in one go, 1 to 500, all cut alike: each a point reference or `{a, b}`\n(an object with `point`, `a` or `b`). When it is a list, `point`, `a` and `b` are not\nused.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/SketchCorner&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;sketch&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/SketchTarget&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch (default: the one being edited).&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;distance&quot;,
+    &quot;angle&quot;
+  ],
+  &quot;title&quot;: &quot;ChamferDistanceAngleParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Created&quot;: {
+      &quot;description&quot;: &quot;What a command added to its sketch: the ids that the sketch has now and did not before.&quot;,
+      &quot;properties&quot;: {
+        &quot;constraints&quot;: {
+          &quot;description&quot;: &quot;Constraint ids, dimensions not among them.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;curves&quot;: {
+          &quot;description&quot;: &quot;Curve ids.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;dimensions&quot;: {
+          &quot;description&quot;: &quot;Dimension ids.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;points&quot;: {
+          &quot;description&quot;: &quot;Point ids.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;wires&quot;: {
+          &quot;description&quot;: &quot;The ids of 3D curves, when the command made any.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;points&quot;,
+        &quot;curves&quot;,
+        &quot;constraints&quot;,
+        &quot;dimensions&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What the `sketch.chamfer.*` commands return.&quot;,
+  &quot;properties&quot;: {
+    &quot;created&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Created&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Everything the call added to the sketch: `{points, curves, constraints, dimensions}`.&quot;
+    },
+    &quot;curves&quot;: {
+      &quot;description&quot;: &quot;The lines made, one per corner, in order.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;moved_to_virtual_corner&quot;: {
+      &quot;description&quot;: &quot;The constraints and dimensions that moved to a virtual corner.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;offset_released&quot;: {
+      &quot;description&quot;: &quot;The offsets whose corners were cut, released into ordinary curves: their curve ids.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch&#x27;s solve: `{solved, dof}`.&quot;
+    },
+    &quot;virtual_corners&quot;: {
+      &quot;description&quot;: &quot;The points of corners kept as virtual sharp corners.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;curves&quot;,
+    &quot;virtual_corners&quot;,
+    &quot;moved_to_virtual_corner&quot;,
+    &quot;sketch&quot;
+  ],
+  &quot;title&quot;: &quot;ChamferResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/sketch.chamfer.distance_angle.html">0.43.0</a></li><li><a href="../../0.45.0/commands/sketch.chamfer.distance_angle.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.chamfer.distance_angle.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.chamfer.distance_angle.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.chamfer.distance_angle.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

@@ -5,4 +5,415 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.insert_svg.json">Raw command JSON</a></nav><h1>Insert SVG</h1><p><code>sketch.insert_svg</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>path | text: SVG; at?: [x,y] offset, scale? | width? | height?: mm, the drawing&#x27;s size before rotation, aspect kept (win over scale); size_from?: &quot;geometry&quot; (default: width and height are the bounds of the drawn geometry) | &quot;viewbox&quot; (the SVG sheet: its viewBox, else its width and height; a drawing smaller than its sheet then comes out smaller than width or height say); angle?: degrees, about the drawing&#x27;s origin (or its centre); align?: &quot;origin&quot; (default: `at` is where the file&#x27;s origin goes) | &quot;center&quot; (`at` is where the drawing&#x27;s (or sheet&#x27;s) middle goes and it turns and scales about it); tolerance?: mm within which ends join (default 0.0001); fixed?: bool (every point it adds gets a Fix constraint, so the drawing stays where it is put); plane?: (when no sketch is active, a new sketch on it; default XY). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;svg&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSERT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.insert_svg.html">0.42.0</a></li><li><a href="../../0.43.0/commands/sketch.insert_svg.html">0.43.0</a></li><li><a href="../../0.45.0/commands/sketch.insert_svg.html">0.45.0</a></li><li><a href="../../0.49.0/commands/sketch.insert_svg.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.insert_svg.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.insert_svg.json">Raw command JSON</a></nav><h1>Insert SVG</h1><p><code>sketch.insert_svg</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>path | text: SVG; at?: [x,y] offset, scale? | width? | height?: mm, the drawing&#x27;s size before rotation, aspect kept (win over scale); size_from?: &quot;geometry&quot; (default: width and height are the bounds of the drawn geometry) | &quot;viewbox&quot; (the SVG sheet: its viewBox, else its width and height; a drawing smaller than its sheet then comes out smaller than width or height say); angle?: degrees, about the drawing&#x27;s origin (or its centre); align?: &quot;origin&quot; (default: `at` is where the file&#x27;s origin goes) | &quot;center&quot; (`at` is where the drawing&#x27;s (or sheet&#x27;s) middle goes and it turns and scales about it); tolerance?: mm within which ends join (default 0.0001); fixed?: bool (every point it adds gets a Fix constraint, so the drawing stays where it is put); plane?: (when no sketch is active, a new sketch on it; default XY). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;svg&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSERT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/sketch.insert_svg.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;AngleDegrees&quot;: {
+      &quot;description&quot;: &quot;An angle in degrees.&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;DrawingAlign&quot;: {
+      &quot;description&quot;: &quot;What `at` places: \&quot;origin\&quot; (the file&#x27;s origin goes there) or \&quot;center\&quot; (the drawing&#x27;s middle goes there, and it turns and scales about it). Lower case only.&quot;,
+      &quot;enum&quot;: [
+        &quot;origin&quot;,
+        &quot;center&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;DrawingSizeFrom&quot;: {
+      &quot;description&quot;: &quot;What `width` and `height` size: \&quot;geometry\&quot; (the bounds of the drawn geometry) or \&quot;viewbox\&quot; (the SVG sheet: its viewBox, else its width and height). Lower case only.&quot;,
+      &quot;enum&quot;: [
+        &quot;geometry&quot;,
+        &quot;viewbox&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;DrawingText&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;Point2&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A sketch point in mm: [x, y] or {\&quot;x\&quot;, \&quot;y\&quot;}.&quot;
+    },
+    &quot;PositiveMm&quot;: {
+      &quot;description&quot;: &quot;A size in mm, above 0.&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;SketchTarget&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch: its feature id or its name (default: the one being edited).&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;allOf&quot;: [
+    {
+      &quot;anyOf&quot;: [
+        {
+          &quot;required&quot;: [
+            &quot;width&quot;
+          ]
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;height&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/PositiveMm&quot;,
+              &quot;description&quot;: &quot;The drawing&#x27;s height in mm after sizing, before rotation; the aspect ratio is kept. Wins\nover `scale`; ignored when `width` is given. The drawing must have a height.&quot;
+            }
+          }
+        }
+      ]
+    },
+    {
+      &quot;anyOf&quot;: [
+        {
+          &quot;required&quot;: [
+            &quot;width&quot;
+          ]
+        },
+        {
+          &quot;required&quot;: [
+            &quot;height&quot;
+          ]
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;scale&quot;: {
+              &quot;default&quot;: null,
+              &quot;description&quot;: &quot;A size factor, 1e-9 to 1e6 (a value outside is read as 1). Default: 1. Used only when\nneither `width` nor `height` is given.&quot;,
+              &quot;format&quot;: &quot;double&quot;,
+              &quot;type&quot;: [
+                &quot;number&quot;,
+                &quot;null&quot;
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  &quot;anyOf&quot;: [
+    {
+      &quot;required&quot;: [
+        &quot;text&quot;
+      ]
+    },
+    {
+      &quot;properties&quot;: {
+        &quot;path&quot;: {
+          &quot;maxLength&quot;: 4095,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;path&quot;
+      ]
+    }
+  ],
+  &quot;description&quot;: &quot;Insert an SVG drawing into a sketch as curves: the active sketch, or a new one when none is being edited. Give the drawing as `path` or as `text`. It can be sized, turned and placed. Text in the drawing becomes sketch text. One undo step.&quot;,
+  &quot;properties&quot;: {
+    &quot;align&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/DrawingAlign&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;What `at` places: the file&#x27;s origin (\&quot;origin\&quot;) or the drawing&#x27;s middle (\&quot;center\&quot;, which it\nthen also turns and scales about). Default: origin.&quot;
+    },
+    &quot;angle&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/AngleDegrees&quot;,
+      &quot;description&quot;: &quot;A turn in degrees, about the drawing&#x27;s origin (with `align` \&quot;center\&quot;: about its middle).\nDefault: 0.&quot;
+    },
+    &quot;at&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Point2&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;An offset, in mm, [x, y]. Default: [0, 0]. With `align` \&quot;origin\&quot; it is where the file&#x27;s\norigin goes; with \&quot;center\&quot;, where the drawing&#x27;s middle goes.&quot;
+    },
+    &quot;fixed&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;`true` puts a Fix constraint on every point the drawing adds (as `sketch.constraint.fix`\ndoes), so it stays where it is put; a circle&#x27;s or ellipse&#x27;s radius stays free, and text and\nthe points the sketch already had are not touched. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;height&quot;: {
+      &quot;description&quot;: &quot;The drawing&#x27;s height in mm after sizing, before rotation; the aspect ratio is kept. Wins\nover `scale`; ignored when `width` is given. The drawing must have a height.&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;Read only when no sketch is being edited: the new sketch&#x27;s name. Ignored (and not checked)\nwhile a sketch is being edited.&quot;
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;The drawing file to read (not blank, fewer than 4096 UTF-8 bytes). Used when `text` is\nnot given; ignored when it is.&quot;
+    },
+    &quot;plane&quot;: {
+      &quot;description&quot;: &quot;Read only when no sketch is being edited: the plane of the new sketch, as `sketch.create`\ntakes it. Default: XY. Ignored (and not checked) while a sketch is being edited.&quot;
+    },
+    &quot;scale&quot;: {
+      &quot;description&quot;: &quot;A size factor, 1e-9 to 1e6 (a value outside is read as 1). Default: 1. Used only when\nneither `width` nor `height` is given.&quot;
+    },
+    &quot;size_from&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/DrawingSizeFrom&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;What `width`, `height` and the middle of `align` \&quot;center\&quot; refer to: the bounds of the\ndrawn geometry (\&quot;geometry\&quot;) or the SVG sheet (\&quot;viewbox\&quot;: its viewBox, else its width and\nheight). Default: geometry. \&quot;viewbox\&quot; is for SVG drawings that have a sheet; a DXF has none.&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/SketchTarget&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch to insert into: its feature id or its name. Default: the one being edited (a\nnew one when none is).&quot;
+    },
+    &quot;text&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/DrawingText&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The drawing itself, as text. Wins over `path`. At most 16 MiB (`MAX_DRAWING_BYTES`).&quot;
+    },
+    &quot;tolerance&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The distance in mm within which ends join into one point, 1e-9 to 10 (a value outside is\nbrought inside; one that is not above 0 reads as the default). Default: 0.0001.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;width&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/PositiveMm&quot;,
+      &quot;description&quot;: &quot;The drawing&#x27;s width in mm after sizing, before rotation; the aspect ratio is kept. Wins\nover `height` and `scale`. The drawing must have a width.&quot;
+    }
+  },
+  &quot;title&quot;: &quot;InsertSvgParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Created&quot;: {
+      &quot;description&quot;: &quot;What a command added to its sketch: the ids that the sketch has now and did not before.&quot;,
+      &quot;properties&quot;: {
+        &quot;constraints&quot;: {
+          &quot;description&quot;: &quot;Constraint ids, dimensions not among them.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;curves&quot;: {
+          &quot;description&quot;: &quot;Curve ids.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;dimensions&quot;: {
+          &quot;description&quot;: &quot;Dimension ids.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;points&quot;: {
+          &quot;description&quot;: &quot;Point ids.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;wires&quot;: {
+          &quot;description&quot;: &quot;The ids of 3D curves, when the command made any.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;points&quot;,
+        &quot;curves&quot;,
+        &quot;constraints&quot;,
+        &quot;dimensions&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;SketchSolve&quot;: {
+      &quot;description&quot;: &quot;A sketch&#x27;s solve, as the sketch commands report it.&quot;,
+      &quot;properties&quot;: {
+        &quot;dof&quot;: {
+          &quot;description&quot;: &quot;The degrees of freedom left (0 = fully constrained).&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;solved&quot;: {
+          &quot;description&quot;: &quot;Whether the solve kept the sketch&#x27;s orientation.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;solved&quot;,
+        &quot;dof&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `sketch.insert_dxf` and `sketch.insert_svg` return.&quot;,
+  &quot;properties&quot;: {
+    &quot;created&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Created&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Everything the call added to the sketch: `{points, curves, constraints, dimensions}`.&quot;
+    },
+    &quot;created_sketch&quot;: {
+      &quot;description&quot;: &quot;The new sketch&#x27;s id when no sketch was being edited and one was made; else null.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;curves&quot;: {
+      &quot;description&quot;: &quot;How many curves were added.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;fixed&quot;: {
+      &quot;description&quot;: &quot;With `fixed: true`: how many points got a Fix constraint. Left out otherwise.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;info&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/SketchSolve&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch&#x27;s solve afterwards; null when it was not solved.&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch the drawing went into, by feature id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;texts&quot;: {
+      &quot;description&quot;: &quot;How many sketch texts were added.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;warnings&quot;: {
+      &quot;description&quot;: &quot;What the reading kept as drawn but warns about: each SVG curve SolidCraft&#x27;s curve check\nrefuses, by its number in the drawing and its ends, so a body made from it would fail.\nLeft out when there is none.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;sketch&quot;,
+    &quot;created_sketch&quot;,
+    &quot;curves&quot;,
+    &quot;texts&quot;,
+    &quot;info&quot;
+  ],
+  &quot;title&quot;: &quot;DrawingInserted&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.insert_svg.html">0.42.0</a></li><li><a href="../../0.43.0/commands/sketch.insert_svg.html">0.43.0</a></li><li><a href="../../0.45.0/commands/sketch.insert_svg.html">0.45.0</a></li><li><a href="../../0.49.0/commands/sketch.insert_svg.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.insert_svg.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

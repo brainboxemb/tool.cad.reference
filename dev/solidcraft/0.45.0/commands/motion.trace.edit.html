@@ -5,4 +5,115 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="motion.trace.edit.json">Raw command JSON</a></nav><h1>Edit Motion Trace</h1><p><code>motion.trace.edit</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>sketch: id|name; joint? with from and to, or study?; index?; samples? (2…500); auto_update?: false to detach. Edits a saved associative trace&#x27;s driving conditions in one undo step</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;trace&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/motion.trace.edit.html">0.42.0</a></li><li><a href="../../0.43.0/commands/motion.trace.edit.html">0.43.0</a></li><li><a href="../../0.48.1/commands/motion.trace.edit.html">0.48.1</a></li><li><a href="../../0.49.0/commands/motion.trace.edit.html">0.49.0</a></li><li><a href="../../0.50.0/commands/motion.trace.edit.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="motion.trace.edit.json">Raw command JSON</a></nav><h1>Edit Motion Trace</h1><p><code>motion.trace.edit</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>sketch: id|name; joint? with from and to, or study?; index?; samples? (2…500); auto_update?: false to detach. Edits a saved associative trace&#x27;s driving conditions in one undo step</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;trace&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/motion.trace.edit.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;JointRef&quot;: {
+      &quot;description&quot;: &quot;A joint&#x27;s id (a number) or its name.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;JointValue&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A number (degrees for an angle, mm for a distance; below 1e9 in size), or an expression (text) over the design&#x27;s parameters, such as \&quot;width / 2\&quot; or \&quot;30 deg\&quot;.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Change a kept associative trace&#x27;s motion or sample count, or detach it, in one undo step.\n`study` or `joint` replaces the motion; `from`, `to` and `index` alone change a joint motion&#x27;s.&quot;,
+  &quot;properties&quot;: {
+    &quot;auto_update&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;False: the trace stops following, and its spline stays a fixed curve. Default: true.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;from&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/JointValue&quot;,
+      &quot;description&quot;: &quot;With `joint`: the value the motion starts at.&quot;
+    },
+    &quot;index&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;With `joint`: which of its values is driven (0 for a revolute&#x27;s angle), below the joint&#x27;s\nvalue count. Default: 0.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;joint&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/JointRef&quot;,
+      &quot;description&quot;: &quot;The joint to drive, with `from` and `to`.&quot;
+    },
+    &quot;samples&quot;: {
+      &quot;description&quot;: &quot;How many points the motion is sampled at: 2 to 500 (a fraction rounds). Default: the study&#x27;s steps + 1, or 100 for a joint.&quot;,
+      &quot;maximum&quot;: 500.0,
+      &quot;minimum&quot;: 2,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch Keep Motion Trace made, by id (a number) or name, which must still have its associative trace.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;study&quot;: {
+      &quot;description&quot;: &quot;The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;to&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/JointValue&quot;,
+      &quot;description&quot;: &quot;With `joint`: the value the motion ends at.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;sketch&quot;
+  ],
+  &quot;title&quot;: &quot;EditTraceParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `motion.trace.edit` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;auto_update&quot;: {
+      &quot;description&quot;: &quot;Whether the trace still follows: false once it was detached.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The trace&#x27;s sketch, by id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;sketch&quot;,
+    &quot;auto_update&quot;
+  ],
+  &quot;title&quot;: &quot;MotionTraceEdited&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/motion.trace.edit.html">0.42.0</a></li><li><a href="../../0.43.0/commands/motion.trace.edit.html">0.43.0</a></li><li><a href="../../0.48.1/commands/motion.trace.edit.html">0.48.1</a></li><li><a href="../../0.49.0/commands/motion.trace.edit.html">0.49.0</a></li><li><a href="../../0.50.0/commands/motion.trace.edit.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

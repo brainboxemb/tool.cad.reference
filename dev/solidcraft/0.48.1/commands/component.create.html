@@ -5,4 +5,129 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="component.create.json">Raw command JSON</a></nav><h1>New Component</h1><p><code>component.create</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>name?, parent?: component id or name (default: the active one); parent_path?: exact parent placement; activate?: bool (default true); grounded?: bool (default: true for the design&#x27;s first part, false otherwise); bom_quantity?: what one placement means in a bill of materials (component.metadata.set&#x27;s); virtual?: true, a component with no geometry (grease, paint, a label): listed in bills of materials with its quantity, never active (default activate false; true is refused), and nothing can be put in it</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;component&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;ASSEMBLE&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/component.create.html">0.42.0</a></li><li><a href="../../0.43.0/commands/component.create.html">0.43.0</a></li><li><a href="../../0.45.0/commands/component.create.html">0.45.0</a></li><li><a href="../../0.49.0/commands/component.create.html">0.49.0</a></li><li><a href="../../0.50.0/commands/component.create.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="component.create.json">Raw command JSON</a></nav><h1>New Component</h1><p><code>component.create</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>name?, parent?: component id or name (default: the active one); parent_path?: exact parent placement; activate?: bool (default true); grounded?: bool (default: true for the design&#x27;s first part, false otherwise); bom_quantity?: what one placement means in a bill of materials (component.metadata.set&#x27;s); virtual?: true, a component with no geometry (grease, paint, a label): listed in bills of materials with its quantity, never active (default activate false; true is refused), and nothing can be put in it</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;component&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;ASSEMBLE&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/component.create.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;ComponentRef&quot;: {
+      &quot;description&quot;: &quot;A component&#x27;s id (a number) or its name.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;ParentPath&quot;: {
+      &quot;description&quot;: &quot;An exact placement path: up to 63 occurrence ids from the root down; empty for the design itself.&quot;,
+      &quot;items&quot;: {
+        &quot;maximum&quot;: 18446744073709551615,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;maxItems&quot;: 63,
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Make a new component, in the active component unless `parent` says another, and make it the\nactive one unless `activate` is false. The design&#x27;s first part is grounded; the others are\nnot. Bodies are not moved here (`component.move_bodies`, `component.from_bodies`).&quot;,
+  &quot;properties&quot;: {
+    &quot;activate&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Make it the active component. Default: `true`.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;bom_quantity&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;What one placement means in a bill of materials, as an expression (`component.metadata.set`&#x27;s\n`bom_quantity`). Default: one.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;grounded&quot;: {
+      &quot;description&quot;: &quot;Ground its placement. Default: `true` for the design&#x27;s first part, `false` otherwise.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The new component&#x27;s name. Default: a name made from the design&#x27;s naming.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;parent&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ComponentRef&quot;,
+      &quot;description&quot;: &quot;The component to put it in, by id or name. Default: the active one.&quot;
+    },
+    &quot;parent_path&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ParentPath&quot;,
+      &quot;description&quot;: &quot;The exact placement of the parent to place it by, as occurrence ids from the top of the\ndesign (up to 63; none is the design itself). It must belong to the parent. Default: the\nactive placement when the parent is the active component, else the parent&#x27;s first.&quot;
+    },
+    &quot;virtual&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;A component with no geometry (grease, paint, a label): listed in bills of materials with\nits quantity, never active, and nothing can be put in it. Only `true`. Default: not virtual.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;title&quot;: &quot;CreateParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `component.create` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;component&quot;: {
+      &quot;description&quot;: &quot;The new component, by id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;grounded&quot;: {
+      &quot;description&quot;: &quot;Whether its placement is grounded.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;Its name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;occurrence&quot;: {
+      &quot;description&quot;: &quot;Its placement, by id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;parent&quot;: {
+      &quot;description&quot;: &quot;The component it is in, by id (0 is the design).&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;component&quot;,
+    &quot;name&quot;,
+    &quot;parent&quot;,
+    &quot;occurrence&quot;,
+    &quot;grounded&quot;
+  ],
+  &quot;title&quot;: &quot;CreateResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/component.create.html">0.42.0</a></li><li><a href="../../0.43.0/commands/component.create.html">0.43.0</a></li><li><a href="../../0.45.0/commands/component.create.html">0.45.0</a></li><li><a href="../../0.49.0/commands/component.create.html">0.49.0</a></li><li><a href="../../0.50.0/commands/component.create.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

@@ -5,4 +5,176 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="model.threads.json">Raw command JSON</a></nav><h1>List Threads</h1><p><code>model.threads</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre></pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/model.threads.html">0.42.0</a></li><li><a href="../../0.43.0/commands/model.threads.html">0.43.0</a></li><li><a href="../../0.45.0/commands/model.threads.html">0.45.0</a></li><li><a href="../../0.49.0/commands/model.threads.html">0.49.0</a></li><li><a href="../../0.50.0/commands/model.threads.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="model.threads.json">Raw command JSON</a></nav><h1>List Threads</h1><p><code>model.threads</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre></pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/model.threads.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;List the design&#x27;s cosmetic threads.&quot;,
+  &quot;title&quot;: &quot;ModelThreadsParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;ModelThread&quot;: {
+      &quot;description&quot;: &quot;A cosmetic thread: on which cylinder, its size, and the threaded part of the axis.&quot;,
+      &quot;properties&quot;: {
+        &quot;axis&quot;: {
+          &quot;description&quot;: &quot;The axis direction, a unit vector.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;axis_point&quot;: {
+          &quot;description&quot;: &quot;A point on the axis, which `start` and `end` are measured from.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;body&quot;: {
+          &quot;description&quot;: &quot;The body it is on.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;designation&quot;: {
+          &quot;description&quot;: &quot;Its size, such as `M6x1`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;end&quot;: {
+          &quot;description&quot;: &quot;Where it ends (mm).&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;feature&quot;: {
+          &quot;description&quot;: &quot;The id of the thread feature.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;form&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/ThreadForm&quot;,
+          &quot;description&quot;: &quot;Its form.&quot;
+        },
+        &quot;hand&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/ThreadHand&quot;,
+          &quot;description&quot;: &quot;Which way it turns.&quot;
+        },
+        &quot;internal&quot;: {
+          &quot;description&quot;: &quot;Whether it is cut into a hole rather than on a shaft.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;major_diameter&quot;: {
+          &quot;description&quot;: &quot;Its major diameter (mm).&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;pitch&quot;: {
+          &quot;description&quot;: &quot;Its pitch (mm).&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;radius&quot;: {
+          &quot;description&quot;: &quot;The radius of the cylindrical face it is on (mm).&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;start&quot;: {
+          &quot;description&quot;: &quot;Where the threaded part starts along the axis from `axis_point` (mm).&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;starts&quot;: {
+          &quot;description&quot;: &quot;How many starts it has.&quot;,
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;feature&quot;,
+        &quot;body&quot;,
+        &quot;designation&quot;,
+        &quot;major_diameter&quot;,
+        &quot;radius&quot;,
+        &quot;pitch&quot;,
+        &quot;internal&quot;,
+        &quot;form&quot;,
+        &quot;hand&quot;,
+        &quot;starts&quot;,
+        &quot;axis_point&quot;,
+        &quot;axis&quot;,
+        &quot;start&quot;,
+        &quot;end&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ThreadForm&quot;: {
+      &quot;description&quot;: &quot;A thread form: ISO metric 60°, metric trapezoidal 30°, Acme 29°, metric buttress 3°/30°,\nbuttress inch 7°/45°, square, and the 55° and 60° pipe threads.&quot;,
+      &quot;enum&quot;: [
+        &quot;metric&quot;,
+        &quot;trapezoidal&quot;,
+        &quot;acme&quot;,
+        &quot;buttress&quot;,
+        &quot;buttress_asme&quot;,
+        &quot;square&quot;,
+        &quot;bspp&quot;,
+        &quot;rp&quot;,
+        &quot;bspt&quot;,
+        &quot;npt&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;ThreadHand&quot;: {
+      &quot;description&quot;: &quot;Which way a thread turns.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;enum&quot;: [
+            &quot;right&quot;,
+            &quot;left&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;both&quot;,
+          &quot;description&quot;: &quot;A right- and a left-handed groove crossing on one face (a reversing screw).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `model.threads` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;threads&quot;: {
+      &quot;description&quot;: &quot;The cosmetic threads, in timeline order.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/ModelThread&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;threads&quot;
+  ],
+  &quot;title&quot;: &quot;ModelThreads&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/model.threads.html">0.42.0</a></li><li><a href="../../0.43.0/commands/model.threads.html">0.43.0</a></li><li><a href="../../0.45.0/commands/model.threads.html">0.45.0</a></li><li><a href="../../0.49.0/commands/model.threads.html">0.49.0</a></li><li><a href="../../0.50.0/commands/model.threads.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

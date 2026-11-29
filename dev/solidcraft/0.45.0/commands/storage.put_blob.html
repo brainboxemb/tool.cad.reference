@@ -5,4 +5,58 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="storage.put_blob.json">Raw command JSON</a></nav><h1>Write Plugin File</h1><p><code>storage.put_blob</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>name: plain relative path, data: base64 bytes, cache?: bool (a file the plugin can make again), append?: bool (add to the end) → writes one of the running plugin&#x27;s files in the design (256 MiB in all); only from a plugin&#x27;s own run; one undoable edit</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;edit&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="storage.put_blob.json">Raw command JSON</a></nav><h1>Write Plugin File</h1><p><code>storage.put_blob</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>name: plain relative path, data: base64 bytes, cache?: bool (a file the plugin can make again), append?: bool (add to the end) → writes one of the running plugin&#x27;s files in the design (256 MiB in all); only from a plugin&#x27;s own run; one undoable edit</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;edit&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/storage.put_blob.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Write one of the calling plugin&#x27;s files: one undoable edit.&quot;,
+  &quot;properties&quot;: {
+    &quot;append&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Add the bytes to the end of the file instead of replacing it, to write a large file in parts.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;cache&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;A file the plugin can make again (a cached toolpath): a save may drop it.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;data&quot;: {
+      &quot;description&quot;: &quot;The bytes, base64.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;A relative path of plain names (letters, digits, `.`, `_`, `-`; none starting with `.`).&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;name&quot;,
+    &quot;data&quot;
+  ],
+  &quot;title&quot;: &quot;StoragePutBlobParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `storage.put_blob` left.&quot;,
+  &quot;properties&quot;: {
+    &quot;bytes&quot;: {
+      &quot;description&quot;: &quot;The file&#x27;s size now.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;cache&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;name&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;name&quot;,
+    &quot;cache&quot;,
+    &quot;bytes&quot;
+  ],
+  &quot;title&quot;: &quot;BlobWritten&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

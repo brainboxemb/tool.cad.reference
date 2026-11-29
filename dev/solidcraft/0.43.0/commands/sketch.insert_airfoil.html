@@ -5,4 +5,363 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.insert_airfoil.json">Raw command JSON</a></nav><h1>Insert Airfoil</h1><p><code>sketch.insert_airfoil</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>path | text: airfoil coordinates (.dat, Selig or Lednicer, told apart by content; format?: &quot;selig&quot; | &quot;lednicer&quot; overrides); chord: mm (&gt; 0); pivot?: share of the chord that `at` places and `angle` turns about (0 leading edge, 0.25 quarter chord, 1 trailing edge; default 0); at?: [x,y] mm (default [0,0]); angle?: degrees, counter-clockwise about the pivot; flip?: bool, mirror across the chord line; tolerance?: mm within which points join (default 0.0001; a trailing edge within it is closed, else a line closes it); plane?: (when no sketch is active, a new sketch on it; default XY); name?: the new sketch&#x27;s name. One fit point spline through every point; replies with the point count, the trailing edge&#x27;s gap, the largest deviation of merged points and the largest bulge of the spline between points. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;airfoil&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSERT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.insert_airfoil.html">0.42.0</a></li><li><a href="../../0.45.0/commands/sketch.insert_airfoil.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.insert_airfoil.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.insert_airfoil.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.insert_airfoil.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.insert_airfoil.json">Raw command JSON</a></nav><h1>Insert Airfoil</h1><p><code>sketch.insert_airfoil</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>path | text: airfoil coordinates (.dat, Selig or Lednicer, told apart by content; format?: &quot;selig&quot; | &quot;lednicer&quot; overrides); chord: mm (&gt; 0); pivot?: share of the chord that `at` places and `angle` turns about (0 leading edge, 0.25 quarter chord, 1 trailing edge; default 0); at?: [x,y] mm (default [0,0]); angle?: degrees, counter-clockwise about the pivot; flip?: bool, mirror across the chord line; tolerance?: mm within which points join (default 0.0001; a trailing edge within it is closed, else a line closes it); plane?: (when no sketch is active, a new sketch on it; default XY); name?: the new sketch&#x27;s name. One fit point spline through every point; replies with the point count, the trailing edge&#x27;s gap, the largest deviation of merged points and the largest bulge of the spline between points. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;airfoil&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSERT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/sketch.insert_airfoil.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;AirfoilFormat&quot;: {
+      &quot;description&quot;: &quot;The file&#x27;s layout: \&quot;selig\&quot; (one loop from the trailing edge) or \&quot;lednicer\&quot; (point counts, then each side from the leading edge), in any case.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;AirfoilText&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;AngleDegrees&quot;: {
+      &quot;description&quot;: &quot;An angle in degrees.&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;ChordShare&quot;: {
+      &quot;description&quot;: &quot;A share of the chord: 0 is the leading edge, 1 the trailing edge.&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;Point2&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A sketch point in mm: [x, y] or {\&quot;x\&quot;, \&quot;y\&quot;}.&quot;
+    },
+    &quot;PositiveMm&quot;: {
+      &quot;description&quot;: &quot;A size in mm, above 0.&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;SketchTarget&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch: its feature id or its name (default: the one being edited).&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;anyOf&quot;: [
+    {
+      &quot;required&quot;: [
+        &quot;text&quot;
+      ]
+    },
+    {
+      &quot;properties&quot;: {
+        &quot;path&quot;: {
+          &quot;maxLength&quot;: 4095,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;path&quot;
+      ]
+    }
+  ],
+  &quot;description&quot;: &quot;Insert an airfoil coordinate file (.dat, Selig or Lednicer) into a sketch as one fit point spline through every point of the file, at the chord given, with a line across an open trailing edge: the active sketch, or a new one when none is being edited. Give the file as `path` or as `text`. One undo step.&quot;,
+  &quot;properties&quot;: {
+    &quot;angle&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/AngleDegrees&quot;,
+      &quot;description&quot;: &quot;A turn in degrees about the pivot, counter-clockwise in the sketch. Default: 0.&quot;
+    },
+    &quot;at&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Point2&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch point, in mm, [x, y], where the pivot goes. Default: [0, 0].&quot;
+    },
+    &quot;chord&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/PositiveMm&quot;,
+      &quot;description&quot;: &quot;The chord in mm, above 0: the file&#x27;s `x` from 0 to 1 becomes 0 to `chord`.&quot;
+    },
+    &quot;flip&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;`true` mirrors the section across its chord line (the upper side goes to negative y),\nbefore the turn. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;format&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/AirfoilFormat&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The file&#x27;s layout, when the content should not decide: \&quot;selig\&quot; or \&quot;lednicer\&quot;, any case.\nDefault: told apart by the content.&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;Read only when no sketch is being edited: the new sketch&#x27;s name. Ignored (and not checked)\nwhile a sketch is being edited.&quot;
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;The file to read (not blank, fewer than 4096 UTF-8 bytes). Used when `text` is not given;\nignored when it is.&quot;
+    },
+    &quot;pivot&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ChordShare&quot;,
+      &quot;description&quot;: &quot;Where along the chord the section is placed and turned, as a share of the chord: 0 is the\nleading edge, 0.25 the quarter-chord point, 1 the trailing edge. Default: 0.&quot;
+    },
+    &quot;plane&quot;: {
+      &quot;description&quot;: &quot;Read only when no sketch is being edited: the plane of the new sketch, as `sketch.create`\ntakes it. Default: XY. Ignored (and not checked) while a sketch is being edited.&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/SketchTarget&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch to insert into: its feature id or its name. Default: the one being edited (a\nnew one when none is).&quot;
+    },
+    &quot;text&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/AirfoilText&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The file itself, as text. Wins over `path`. At most 1 MiB (`MAX_AIRFOIL_BYTES`).&quot;
+    },
+    &quot;tolerance&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The distance in mm within which points of the file become one sketch point, 1e-9 to 10 (a\nvalue outside is brought inside; one that is not above 0 reads as the default). Within it\nthe trailing edge counts as closed. Default: 0.0001.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;chord&quot;
+  ],
+  &quot;title&quot;: &quot;InsertAirfoilParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Created&quot;: {
+      &quot;description&quot;: &quot;What a command added to its sketch: the ids that the sketch has now and did not before.&quot;,
+      &quot;properties&quot;: {
+        &quot;constraints&quot;: {
+          &quot;description&quot;: &quot;Constraint ids, dimensions not among them.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;curves&quot;: {
+          &quot;description&quot;: &quot;Curve ids.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;dimensions&quot;: {
+          &quot;description&quot;: &quot;Dimension ids.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;points&quot;: {
+          &quot;description&quot;: &quot;Point ids.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;wires&quot;: {
+          &quot;description&quot;: &quot;The ids of 3D curves, when the command made any.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;points&quot;,
+        &quot;curves&quot;,
+        &quot;constraints&quot;,
+        &quot;dimensions&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;SketchSolve&quot;: {
+      &quot;description&quot;: &quot;A sketch&#x27;s solve, as the sketch commands report it.&quot;,
+      &quot;properties&quot;: {
+        &quot;dof&quot;: {
+          &quot;description&quot;: &quot;The degrees of freedom left (0 = fully constrained).&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;solved&quot;: {
+          &quot;description&quot;: &quot;Whether the solve kept the sketch&#x27;s orientation.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;solved&quot;,
+        &quot;dof&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `sketch.insert_airfoil` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;bulge&quot;: {
+      &quot;description&quot;: &quot;How far, at most, in mm the spline strays from the straight lines between the file&#x27;s\npoints, at the chord given: the kernel&#x27;s certified bound of how far the curve bows\nbetween points, most at the nose.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;created&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Created&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Everything the call added to the sketch: `{points, curves, constraints, dimensions}`.&quot;
+    },
+    &quot;created_sketch&quot;: {
+      &quot;description&quot;: &quot;The new sketch&#x27;s id when no sketch was being edited and one was made; else null.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;curves&quot;: {
+      &quot;description&quot;: &quot;How many curves were added: the spline, and a line across an open trailing edge.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;deviation&quot;: {
+      &quot;description&quot;: &quot;How far, at most, in mm a merged point (or the last point of a trailing edge closed within\n`tolerance`) is from the spline point that stands for it, at the chord given: the kernel&#x27;s\ncertified bound, 0 when no point was merged.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;format&quot;: {
+      &quot;description&quot;: &quot;The layout the file was read as: \&quot;selig\&quot; or \&quot;lednicer\&quot;.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;info&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/SketchSolve&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch&#x27;s solve afterwards; null when it was not solved.&quot;
+    },
+    &quot;merged&quot;: {
+      &quot;description&quot;: &quot;How many of those became one sketch point with the point before them (within\n`tolerance`), so the spline passes near, not through, them.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The name line of the file (empty when it has none).&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;points&quot;: {
+      &quot;description&quot;: &quot;How many points the file gave, a point written twice in a row counted once.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch the section went into, by feature id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;te_gap&quot;: {
+      &quot;description&quot;: &quot;The distance in mm between the first and the last point, at the chord given.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;trailing_edge&quot;: {
+      &quot;description&quot;: &quot;\&quot;closed\&quot; when the first and the last point are within `tolerance` of each other (the\nspline ends where it starts, sharp), else \&quot;open\&quot; (a line across the gap closes the profile).&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;sketch&quot;,
+    &quot;created_sketch&quot;,
+    &quot;curves&quot;,
+    &quot;name&quot;,
+    &quot;format&quot;,
+    &quot;points&quot;,
+    &quot;merged&quot;,
+    &quot;trailing_edge&quot;,
+    &quot;te_gap&quot;,
+    &quot;deviation&quot;,
+    &quot;bulge&quot;,
+    &quot;info&quot;
+  ],
+  &quot;title&quot;: &quot;AirfoilInserted&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.insert_airfoil.html">0.42.0</a></li><li><a href="../../0.45.0/commands/sketch.insert_airfoil.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.insert_airfoil.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.insert_airfoil.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.insert_airfoil.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

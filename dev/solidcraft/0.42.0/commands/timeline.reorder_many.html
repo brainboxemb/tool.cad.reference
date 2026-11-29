@@ -5,4 +5,125 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="timeline.reorder_many.json">Raw command JSON</a></nav><h1>Reorder Features</h1><p><code>timeline.reorder_many</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>features: [id|name], position: insertion slot in the current history; selected features keep their relative order; active?: bool (as timeline.reorder&#x27;s); refused when a feature that worked would fail, unless allow_errors?: bool (default false): then made, and broken: [{feature, error}] lists the features it broke</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;reorder&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/timeline.reorder_many.html">0.43.0</a></li><li><a href="../../0.45.0/commands/timeline.reorder_many.html">0.45.0</a></li><li><a href="../../0.48.1/commands/timeline.reorder_many.html">0.48.1</a></li><li><a href="../../0.49.0/commands/timeline.reorder_many.html">0.49.0</a></li><li><a href="../../0.50.0/commands/timeline.reorder_many.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="timeline.reorder_many.json">Raw command JSON</a></nav><h1>Reorder Features</h1><p><code>timeline.reorder_many</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>features: [id|name], position: insertion slot in the current history; selected features keep their relative order; active?: bool (as timeline.reorder&#x27;s); refused when a feature that worked would fail, unless allow_errors?: bool (default false): then made, and broken: [{feature, error}] lists the features it broke</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;reorder&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/timeline.reorder_many.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;FeatureListNonEmpty&quot;: {
+      &quot;description&quot;: &quot;Features, each by id or name.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/FeatureRef&quot;
+      },
+      &quot;maxItems&quot;: 10000,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;FeatureRef&quot;: {
+      &quot;description&quot;: &quot;A feature by id (a whole number) or by name.&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;SlotNumber&quot;: {
+      &quot;exclusiveMaximum&quot;: 1000000000.0,
+      &quot;exclusiveMinimum&quot;: -1000000000.0,
+      &quot;type&quot;: &quot;number&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Move several features together to one place in the timeline, as one block that keeps the\norder the features have there. Refused when a feature that worked would fail, unless\n`allow_errors` is true.&quot;,
+  &quot;properties&quot;: {
+    &quot;active&quot;: {
+      &quot;description&quot;: &quot;True: the moved features end up before the history marker. False: behind it. Other\nfeatures keep their state. Default: the marker stays where it is. `null` is read as\nabsent.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;allow_errors&quot;: {
+      &quot;description&quot;: &quot;True: make the move even when it breaks features that worked; they are listed in `broken`.\nDefault: false, the move is refused. `null` is read as absent.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;features&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/FeatureListNonEmpty&quot;,
+      &quot;description&quot;: &quot;The features to move, by id or name: at least one.&quot;
+    },
+    &quot;position&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/SlotNumber&quot;,
+      &quot;description&quot;: &quot;Where the block goes: the insertion slot among the timeline&#x27;s features, counted before the\nblock is taken out. A number below 0 is 0, a fraction is cut to a whole number, and a\nnumber past the end is the end.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;features&quot;,
+    &quot;position&quot;
+  ],
+  &quot;title&quot;: &quot;TimelineReorderManyParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;BrokenFeature&quot;: {
+      &quot;description&quot;: &quot;A feature a move broke, which worked before.&quot;,
+      &quot;properties&quot;: {
+        &quot;error&quot;: {
+          &quot;description&quot;: &quot;Why it fails now.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;feature&quot;: {
+          &quot;description&quot;: &quot;The feature&#x27;s name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;feature&quot;,
+        &quot;error&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `timeline.reorder_many` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;broken&quot;: {
+      &quot;description&quot;: &quot;With `allow_errors`: the features the move broke; empty when it broke none. Absent\notherwise.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/BrokenFeature&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;features&quot;: {
+      &quot;description&quot;: &quot;The features moved, by id, in the order they now have.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;uint64&quot;,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;position&quot;: {
+      &quot;description&quot;: &quot;The slot asked for, at most the number of features the timeline holds.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;features&quot;,
+    &quot;position&quot;
+  ],
+  &quot;title&quot;: &quot;TimelineReorderedMany&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/timeline.reorder_many.html">0.43.0</a></li><li><a href="../../0.45.0/commands/timeline.reorder_many.html">0.45.0</a></li><li><a href="../../0.48.1/commands/timeline.reorder_many.html">0.48.1</a></li><li><a href="../../0.49.0/commands/timeline.reorder_many.html">0.49.0</a></li><li><a href="../../0.50.0/commands/timeline.reorder_many.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

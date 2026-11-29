@@ -5,4 +5,297 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.include_3d.json">Raw command JSON</a></nav><h1>Include 3D Geometry</h1><p><code>sketch.include_3d</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>refs: like Project (edges, vertices, sketch curves and points); curves out of the sketch plane are flattened onto it; construction?: bool (default the session&#x27;s preference, off: the created curves are construction geometry). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;include&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;CREATE&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.include_3d.html">0.42.0</a></li><li><a href="../../0.43.0/commands/sketch.include_3d.html">0.43.0</a></li><li><a href="../../0.45.0/commands/sketch.include_3d.html">0.45.0</a></li><li><a href="../../0.49.0/commands/sketch.include_3d.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.include_3d.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.include_3d.json">Raw command JSON</a></nav><h1>Include 3D Geometry</h1><p><code>sketch.include_3d</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>refs: like Project (edges, vertices, sketch curves and points); curves out of the sketch plane are flattened onto it; construction?: bool (default the session&#x27;s preference, off: the created curves are construction geometry). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;include&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;CREATE&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/sketch.include_3d.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    },
+    &quot;ProjectRef&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;body&quot;: {
+              &quot;description&quot;: &quot;The body&#x27;s name. Default: any body. Text only: the handler reads anything else as left out, which the schema does not take.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;edge&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;edge&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;body&quot;: {
+              &quot;description&quot;: &quot;The body&#x27;s name. Default: any body. Text only: the handler reads anything else as left out, which the schema does not take.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;face&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;face&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;body&quot;: {
+              &quot;description&quot;: &quot;The body&#x27;s name. Default: any body. Text only: the handler reads anything else as left out, which the schema does not take.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;vertex&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;vertex&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;curve&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;sketch&quot;: {
+              &quot;type&quot;: [
+                &quot;number&quot;,
+                &quot;string&quot;
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;sketch&quot;,
+            &quot;curve&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;point&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;sketch&quot;: {
+              &quot;type&quot;: [
+                &quot;number&quot;,
+                &quot;string&quot;
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;sketch&quot;,
+            &quot;point&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;body&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;body&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;axis&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;axis&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;plane&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;plane&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;required&quot;: [
+            &quot;origin&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;a reference: `{\&quot;edge\&quot;: [x, y, z], \&quot;body\&quot;?}` (the edge through that point), `{\&quot;face\&quot;: [x, y, z], \&quot;body\&quot;?}` (the edges of the face), `{\&quot;vertex\&quot;: [x, y, z], \&quot;body\&quot;?}`, `{\&quot;body\&quot;: name}` (its silhouette or outline), `{\&quot;sketch\&quot;: id or name, \&quot;curve\&quot;: id}` or `{\&quot;sketch\&quot;: id or name, \&quot;point\&quot;: id}` (a curve or point of another sketch), `\&quot;origin\&quot;` or `{\&quot;origin\&quot;: …}`, `{\&quot;axis\&quot;: \&quot;X\&quot;|\&quot;Y\&quot;|\&quot;Z\&quot;|a construction axis&#x27;s name|a component&#x27;s origin axis, \&quot;o:&lt;ids&gt;/origin/X\&quot;}`, `{\&quot;plane\&quot;: \&quot;XY\&quot;|\&quot;XZ\&quot;|\&quot;YZ\&quot;|a plane&#x27;s name}`; text alone is `origin`, X, Y, Z (any case) or a body&#x27;s name&quot;
+    },
+    &quot;ProjectRefs&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/ProjectRef&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/ProjectRef&quot;
+          },
+          &quot;minItems&quot;: 1,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;One reference or a non-empty list of them (the first 1000 count).&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;anyOf&quot;: [
+    {
+      &quot;required&quot;: [
+        &quot;refs&quot;
+      ]
+    },
+    {
+      &quot;required&quot;: [
+        &quot;ref&quot;
+      ]
+    }
+  ],
+  &quot;description&quot;: &quot;Include model edges, vertices, and other sketches&#x27; curves and points in the active sketch as\nlinked geometry; curves out of the sketch plane are flattened onto it. Takes the references of\n`sketch.project`, and always keeps the link. One undo step.&quot;,
+  &quot;properties&quot;: {
+    &quot;construction&quot;: {
+      &quot;description&quot;: &quot;Make the created curves construction geometry (dashed, left out of profiles; they stay\nlinked). Default: the \&quot;Project references as construction geometry\&quot; preference, off.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;ref&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ProjectRefs&quot;,
+      &quot;description&quot;: &quot;The same as `refs`, used only when `refs` is not given.&quot;
+    },
+    &quot;refs&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ProjectRefs&quot;,
+      &quot;description&quot;: &quot;What to include: one reference or a list.&quot;
+    }
+  },
+  &quot;title&quot;: &quot;Include3dParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;ProjectedLink&quot;: {
+      &quot;description&quot;: &quot;One link a projection made, and what it brought into the sketch.&quot;,
+      &quot;properties&quot;: {
+        &quot;curves&quot;: {
+          &quot;description&quot;: &quot;The ids of the curves it made.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;link&quot;: {
+          &quot;description&quot;: &quot;The link&#x27;s id (`j1`); null when `projection_link` was false: the geometry is normal sketch\ngeometry then.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;points&quot;: {
+          &quot;description&quot;: &quot;The ids of the points it made.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;link&quot;,
+        &quot;curves&quot;,
+        &quot;points&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `sketch.project`, `sketch.intersect` and `sketch.include_3d` return.&quot;,
+  &quot;properties&quot;: {
+    &quot;already_projected&quot;: {
+      &quot;description&quot;: &quot;What was left out because the sketch shows it already (`sketch.project` only).&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;created&quot;: {
+      &quot;description&quot;: &quot;What the command added to the sketch, as every sketch command reports it (the engine adds\nit): `{points, curves, constraints, dimensions}`, and `wires` when there are any.&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;links&quot;: {
+      &quot;description&quot;: &quot;One entry for each reference that added something, in order.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/ProjectedLink&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;links&quot;
+  ],
+  &quot;title&quot;: &quot;ProjectResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.include_3d.html">0.42.0</a></li><li><a href="../../0.43.0/commands/sketch.include_3d.html">0.43.0</a></li><li><a href="../../0.45.0/commands/sketch.include_3d.html">0.45.0</a></li><li><a href="../../0.49.0/commands/sketch.include_3d.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.include_3d.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

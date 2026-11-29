@@ -5,4 +5,196 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="expr.evaluate.json">Raw command JSON</a></nav><h1>Evaluate Expression</h1><p><code>expr.evaluate</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>expression, kind?: length|angle|unitless (or unit?: mm|in|deg…; text: the text a text parameter would hold, as `text`) → ok, value (mm/rad), display_value, references, error</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;params&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/expr.evaluate.html">0.42.0</a></li><li><a href="../../0.43.0/commands/expr.evaluate.html">0.43.0</a></li><li><a href="../../0.45.0/commands/expr.evaluate.html">0.45.0</a></li><li><a href="../../0.48.1/commands/expr.evaluate.html">0.48.1</a></li><li><a href="../../0.50.0/commands/expr.evaluate.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="expr.evaluate.json">Raw command JSON</a></nav><h1>Evaluate Expression</h1><p><code>expr.evaluate</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>expression, kind?: length|angle|unitless (or unit?: mm|in|deg…; text: the text a text parameter would hold, as `text`) → ok, value (mm/rad), display_value, references, error</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;params&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/expr.evaluate.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;ExpressionText&quot;: {
+      &quot;description&quot;: &quot;An expression as text, or a number.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;What `expr.evaluate` takes, as the handler reads it: see [`ExprEvaluateParams`].&quot;,
+  &quot;properties&quot;: {
+    &quot;expression&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ExpressionText&quot;,
+      &quot;description&quot;: &quot;The expression: text (`25 mm`, `W / 2`, `name = 3 * W`) or a number. With unit `text`, the\ntext a text parameter would hold.&quot;
+    },
+    &quot;kind&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;What it must evaluate to: `length`, `angle` or `unitless` (`number` too). Default: the\nunit&#x27;s kind, or what the expression is. Not read when `unit` is `text`.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;unit&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The unit the answer is shown in, and what bare numbers mean: `mm`, `cm`, `m`, `in`, `ft`,\n`deg`, `rad`, `\&quot;\&quot;` (none) or `text` (a text parameter&#x27;s text). Default: none; bare numbers\nfollow the design&#x27;s length unit.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;expression&quot;
+  ],
+  &quot;title&quot;: &quot;ExprEvaluateParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;EvalKind&quot;: {
+      &quot;description&quot;: &quot;What an evaluated expression is.&quot;,
+      &quot;enum&quot;: [
+        &quot;length&quot;,
+        &quot;angle&quot;,
+        &quot;unitless&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;anyOf&quot;: [
+    {
+      &quot;description&quot;: &quot;With unit `text`: the text a text parameter would hold.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;kind&quot;: {
+          &quot;description&quot;: &quot;Always `text`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;ok&quot;: {
+          &quot;description&quot;: &quot;Always true.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;references&quot;: {
+          &quot;description&quot;: &quot;Always empty.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;text&quot;: {
+          &quot;description&quot;: &quot;The text, without the quotes round it.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;ok&quot;,
+        &quot;kind&quot;,
+        &quot;text&quot;,
+        &quot;references&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    {
+      &quot;description&quot;: &quot;The expression evaluated.&quot;,
+      &quot;properties&quot;: {
+        &quot;defines&quot;: {
+          &quot;description&quot;: &quot;For `name = expression`: the name it would define.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;display_value&quot;: {
+          &quot;description&quot;: &quot;Its value in the unit asked for; with none, degrees for an angle and the value itself\notherwise.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;kind&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/EvalKind&quot;,
+          &quot;description&quot;: &quot;What it is.&quot;
+        },
+        &quot;ok&quot;: {
+          &quot;description&quot;: &quot;Always true.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;references&quot;: {
+          &quot;description&quot;: &quot;The parameters it names.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;value&quot;: {
+          &quot;description&quot;: &quot;Its value: mm for a length, radians for an angle.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;ok&quot;,
+        &quot;value&quot;,
+        &quot;kind&quot;,
+        &quot;display_value&quot;,
+        &quot;references&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    {
+      &quot;description&quot;: &quot;The expression didn&#x27;t evaluate.&quot;,
+      &quot;properties&quot;: {
+        &quot;defines&quot;: {
+          &quot;description&quot;: &quot;For `name = expression`: the name it would define.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;error&quot;: {
+          &quot;description&quot;: &quot;Why.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;ok&quot;: {
+          &quot;description&quot;: &quot;Always false.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;references&quot;: {
+          &quot;description&quot;: &quot;The parameters it names.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;ok&quot;,
+        &quot;error&quot;,
+        &quot;references&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  ],
+  &quot;description&quot;: &quot;What `expr.evaluate` returns: one of three shapes.&quot;,
+  &quot;properties&quot;: {
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;title&quot;: &quot;ExprEvaluated&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/expr.evaluate.html">0.42.0</a></li><li><a href="../../0.43.0/commands/expr.evaluate.html">0.43.0</a></li><li><a href="../../0.45.0/commands/expr.evaluate.html">0.45.0</a></li><li><a href="../../0.48.1/commands/expr.evaluate.html">0.48.1</a></li><li><a href="../../0.50.0/commands/expr.evaluate.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

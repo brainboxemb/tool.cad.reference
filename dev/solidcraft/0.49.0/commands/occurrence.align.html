@@ -5,4 +5,353 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="occurrence.align.json">Raw command JSON</a></nav><h1>Align Occurrence</h1><p><code>occurrence.align</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>occurrence?, occurrences?, path?, paths?: placements to move together; from | from_face | from_plane; to | to_face | to_plane; flip?: bool; capture?: bool (default true); move_grounded?: bool (default false). Moves only the chosen occurrence placements in world coordinates without changing shared component geometry; a placement inside a component placed more than once moves in every placement of it, and the reply&#x27;s `shared` lists those paths</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;align&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/occurrence.align.html">0.42.0</a></li><li><a href="../../0.43.0/commands/occurrence.align.html">0.43.0</a></li><li><a href="../../0.45.0/commands/occurrence.align.html">0.45.0</a></li><li><a href="../../0.48.1/commands/occurrence.align.html">0.48.1</a></li><li><a href="../../0.50.0/commands/occurrence.align.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="occurrence.align.json">Raw command JSON</a></nav><h1>Align Occurrence</h1><p><code>occurrence.align</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>occurrence?, occurrences?, path?, paths?: placements to move together; from | from_face | from_plane; to | to_face | to_plane; flip?: bool; capture?: bool (default true); move_grounded?: bool (default false). Moves only the chosen occurrence placements in world coordinates without changing shared component geometry; a placement inside a component placed more than once moves in every placement of it, and the reply&#x27;s `shared` lists those paths</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;align&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/occurrence.align.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;AlignPick&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+        },
+        {
+          &quot;pattern&quot;: &quot;^[Oo][Rr][Ii][Gg][Ii][Nn]$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;at&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            },
+            &quot;snap&quot;: {
+              &quot;enum&quot;: [
+                &quot;vertex&quot;,
+                &quot;edge_mid&quot;,
+                &quot;face_center&quot;,
+                &quot;circle_center&quot;
+              ],
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;at&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A world point [x, y, z], \&quot;origin\&quot;, or a snap point {\&quot;snap\&quot;: \&quot;vertex\&quot;|\&quot;edge_mid\&quot;|\&quot;face_center\&quot;|\&quot;circle_center\&quot;, \&quot;at\&quot;: [x, y, z]}.&quot;
+    },
+    &quot;AlignPlane&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;maxLength&quot;: 4096,
+          &quot;minLength&quot;: 1,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;maximum&quot;: 18446744073709551615,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;normal&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            },
+            &quot;origin&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/PointExpr3&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;normal&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;origin&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/PointExpr3&quot;
+            },
+            &quot;x_dir&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            },
+            &quot;y_dir&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x_dir&quot;,
+            &quot;y_dir&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;XY, XZ, YZ, a construction plane name or feature id, or an explicit plane {origin?, normal} / {origin?, x_dir, y_dir}.&quot;
+    },
+    &quot;IdOrName&quot;: {
+      &quot;description&quot;: &quot;A feature&#x27;s id (a number) or its name.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;LengthExpr&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;maxLength&quot;: 4096,
+          &quot;minLength&quot;: 1,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A length: a number in the design&#x27;s length unit, or an expression such as \&quot;w / 2\&quot; or \&quot;30 mm\&quot;.&quot;
+    },
+    &quot;OccurrenceList&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/IdOrName&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/IdOrName&quot;
+          },
+          &quot;maxItems&quot;: 64,
+          &quot;minItems&quot;: 1,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;An occurrence id/name, or 1 to 64 occurrence ids/names.&quot;
+    },
+    &quot;OccurrencePath&quot;: {
+      &quot;description&quot;: &quot;An exact placement path: 1 to 64 occurrence ids from the root down.&quot;,
+      &quot;items&quot;: {
+        &quot;maximum&quot;: 18446744073709551615,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;maxItems&quot;: 64,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;OccurrencePaths&quot;: {
+      &quot;description&quot;: &quot;1 to 64 exact occurrence placement paths.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/OccurrencePath&quot;
+      },
+      &quot;maxItems&quot;: 64,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    },
+    &quot;PointExpr3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+            },
+            &quot;y&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+            },
+            &quot;z&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}, each a number in mm or a length expression.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Align one or more component occurrence placements in world coordinates without modifying\nshared component geometry.&quot;,
+  &quot;properties&quot;: {
+    &quot;capture&quot;: {
+      &quot;description&quot;: &quot;Capture the aligned position immediately (default: `true`); `false` leaves it pending.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;flip&quot;: {
+      &quot;description&quot;: &quot;Flip face/plane normal alignment so normals point the same way instead of meeting opposite.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;from&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/AlignPick&quot;,
+      &quot;description&quot;: &quot;Source point (`[x, y, z]`, `\&quot;origin\&quot;`, or `{snap, at}`).&quot;
+    },
+    &quot;from_face&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Point3&quot;,
+      &quot;description&quot;: &quot;Point on a planar source face in world coordinates (turns to meet `to_face` or `to_plane`).&quot;
+    },
+    &quot;from_plane&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/AlignPlane&quot;,
+      &quot;description&quot;: &quot;Source plane (`XY`, `XZ`, `YZ`, a construction plane, or `{origin, normal}`).&quot;
+    },
+    &quot;move_grounded&quot;: {
+      &quot;description&quot;: &quot;Allow aligning a grounded occurrence while keeping it grounded (default: `false`).&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;occurrence&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/IdOrName&quot;,
+      &quot;description&quot;: &quot;A single occurrence to align, by id or name (optionally disambiguated by `path`).&quot;
+    },
+    &quot;occurrences&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/OccurrenceList&quot;,
+      &quot;description&quot;: &quot;One or more occurrences to align together, by id or name.&quot;
+    },
+    &quot;path&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/OccurrencePath&quot;,
+      &quot;description&quot;: &quot;Exact placement path `[occ_id, ...]` of a single occurrence.&quot;
+    },
+    &quot;paths&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/OccurrencePaths&quot;,
+      &quot;description&quot;: &quot;Exact placement paths `[[occ_id, ...], ...]` of one or more occurrences to align together.&quot;
+    },
+    &quot;to&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/AlignPick&quot;,
+      &quot;description&quot;: &quot;Destination point (`[x, y, z]`, `\&quot;origin\&quot;`, or `{snap, at}`).&quot;
+    },
+    &quot;to_face&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Point3&quot;,
+      &quot;description&quot;: &quot;Point on a planar destination face in world coordinates.&quot;
+    },
+    &quot;to_plane&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/AlignPlane&quot;,
+      &quot;description&quot;: &quot;Destination plane (`XY`, `XZ`, `YZ`, a construction plane, or `{origin, normal}`).&quot;
+    }
+  },
+  &quot;title&quot;: &quot;OccurrenceAlignParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;Result of `occurrence.align`.&quot;,
+  &quot;properties&quot;: {
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;occurrences&quot;: {
+      &quot;description&quot;: &quot;Occurrence ids whose placements were updated, in order.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;uint64&quot;,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;paths&quot;: {
+      &quot;description&quot;: &quot;Exact placement paths aligned, in order.&quot;,
+      &quot;items&quot;: {
+        &quot;items&quot;: {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;type&quot;: &quot;array&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;pending&quot;: {
+      &quot;description&quot;: &quot;True when `capture: false` kept the aligned positions as pending moves.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;shared&quot;: {
+      &quot;description&quot;: &quot;Aligned paths that sit inside a component placed more than once: they moved in every\nplacement of it. Left out when there are none.&quot;,
+      &quot;items&quot;: {
+        &quot;items&quot;: {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;type&quot;: &quot;array&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;world_transform&quot;: {
+      &quot;description&quot;: &quot;World-space rigid transform applied (column-major 4×4 matrix).&quot;,
+      &quot;items&quot;: {
+        &quot;items&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;maxItems&quot;: 4,
+        &quot;minItems&quot;: 4,
+        &quot;type&quot;: &quot;array&quot;
+      },
+      &quot;maxItems&quot;: 4,
+      &quot;minItems&quot;: 4,
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;occurrences&quot;,
+    &quot;paths&quot;,
+    &quot;world_transform&quot;,
+    &quot;pending&quot;
+  ],
+  &quot;title&quot;: &quot;OccurrenceAlignResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/occurrence.align.html">0.42.0</a></li><li><a href="../../0.43.0/commands/occurrence.align.html">0.43.0</a></li><li><a href="../../0.45.0/commands/occurrence.align.html">0.45.0</a></li><li><a href="../../0.48.1/commands/occurrence.align.html">0.48.1</a></li><li><a href="../../0.50.0/commands/occurrence.align.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

@@ -1,0 +1,150 @@
+[
+  {
+    "id": "sketch.construction",
+    "input": {
+      "$defs": {
+        "SketchEntityIds": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10000,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "Ids, as a list of text (at least one, at most 10000) or a single id."
+        },
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Switch curves between normal and construction. The selection switches together (a slot or\npolygon as a whole): to construction unless all of it already is. Projected curves may\nswitch too. A centerline that becomes construction stops being a centerline, and a normal\nline is a finite one. One undo step.",
+      "properties": {
+        "curves": {
+          "$ref": "#/$defs/SketchEntityIds",
+          "description": "The curves, by id."
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch. Default: the one being edited."
+        },
+        "value": {
+          "description": "True makes them construction, false makes them normal. Default: construction unless all of\nthem already are.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "curves"
+      ],
+      "title": "ConstructionParams",
+      "type": "object"
+    },
+    "label": "Normal/Construction",
+    "output": {
+      "$defs": {
+        "SketchSolve": {
+          "description": "The sketch's solve after an edit.",
+          "properties": {
+            "dof": {
+              "description": "The degrees of freedom left, a sketch's drawn 3D curves' included (#10608).",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "planar_dof": {
+              "description": "For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom.",
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "solved": {
+              "description": "Whether the constraints solved, keeping the sketch's orientation.",
+              "type": "boolean"
+            },
+            "wires_solved": {
+              "description": "For a sketch with drawn 3D curves: whether its 3D constraints hold.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "solved",
+            "dof"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.construction` returns.",
+      "properties": {
+        "changed": {
+          "description": "How many curves changed.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "construction": {
+          "description": "Whether they are construction now.",
+          "type": "boolean"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchSolve"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch's solve; null when it was not solved again."
+        }
+      },
+      "required": [
+        "changed",
+        "construction",
+        "sketch"
+      ],
+      "title": "ConstructionResult",
+      "type": "object"
+    },
+    "params": "curves: [ids], value?: bool (default: construction unless all of them already are)"
+  }
+]

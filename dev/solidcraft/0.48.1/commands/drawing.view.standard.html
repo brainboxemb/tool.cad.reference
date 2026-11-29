@@ -5,4 +5,242 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.view.standard.json">Raw command JSON</a></nav><h1>Standard Views</h1><p><code>drawing.view.standard</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>sheet: id or name; view?: the main view&#x27;s direction, as drawing.view.base takes it (front by default); scale?: &quot;paper:model&quot; for all of them (default: the largest ISO 5455 preset at which every one lies inside the sheet&#x27;s drawing space and off its title block); gap_mm?: the paper gap between neighbouring views, 0 to 1000 (default 20); iso?: an isometric view in the fourth corner (default true) → {view, top, right, iso?, sheet, scale: {text, factor, fitted}, outside?: [those that leave the sheet&#x27;s drawing space or lie over its title block at a given scale]}. The main view as a base view, its top and right views projected from it and lined up with it on the sides the drawing&#x27;s projection puts them (above and right in third angle, below and left in first), and an isometric base view in the corner between them, laid out together. One undo step; no model is evaluated.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;new&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/drawing.view.standard.html">0.45.0</a></li><li><a href="../../0.49.0/commands/drawing.view.standard.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.view.standard.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.view.standard.json">Raw command JSON</a></nav><h1>Standard Views</h1><p><code>drawing.view.standard</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>sheet: id or name; view?: the main view&#x27;s direction, as drawing.view.base takes it (front by default); scale?: &quot;paper:model&quot; for all of them (default: the largest ISO 5455 preset at which every one lies inside the sheet&#x27;s drawing space and off its title block); gap_mm?: the paper gap between neighbouring views, 0 to 1000 (default 20); iso?: an isometric view in the fourth corner (default true) → {view, top, right, iso?, sheet, scale: {text, factor, fitted}, outside?: [those that leave the sheet&#x27;s drawing space or lie over its title block at a given scale]}. The main view as a base view, its top and right views projected from it and lined up with it on the sides the drawing&#x27;s projection puts them (above and right in third angle, below and left in first), and an isometric base view in the corner between them, laid out together. One undo step; no model is evaluated.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;new&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/drawing.view.standard.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;DrawingScale&quot;: {
+      &quot;description&quot;: &quot;The scale as paper:model text, such as \&quot;1:2\&quot; or \&quot;5:1\&quot;, from 1:100000 to 1000:1; spaces round each number are ignored. When not given, the largest ISO 5455 scale at which the view fits the sheet&#x27;s drawing area.&quot;,
+      &quot;pattern&quot;: &quot;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*[0-9]+(\\.[0-9]+)?[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*:[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*[0-9]+(\\.[0-9]+)?[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;DrawingView&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;enum&quot;: [
+            &quot;front&quot;,
+            &quot;back&quot;,
+            &quot;top&quot;,
+            &quot;bottom&quot;,
+            &quot;left&quot;,
+            &quot;right&quot;,
+            &quot;iso_front_right&quot;,
+            &quot;iso_front_left&quot;,
+            &quot;iso_back_right&quot;,
+            &quot;iso_back_left&quot;,
+            &quot;iso&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;direction&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;origin&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;up&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;direction&quot;,
+            &quot;up&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Which way the view looks: a named view (front when not given; iso is iso_front_right), or {direction, up, origin?}: the line of sight, the way up the paper (not along the direction) and the point the view&#x27;s plane passes through (the world origin when not given).&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;What `drawing.view.standard` takes: the sheet, and how its standard views are drawn and spaced.&quot;,
+  &quot;properties&quot;: {
+    &quot;gap_mm&quot;: {
+      &quot;description&quot;: &quot;The paper gap between neighbouring views, 0 to 1000 mm (20 when not given).&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;iso&quot;: {
+      &quot;description&quot;: &quot;Whether an isometric view goes in the fourth corner (true when not given).&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;scale&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/DrawingScale&quot;,
+      &quot;description&quot;: &quot;The scale they are all drawn at (when not given, the largest preset at which all of them lie\ninside the sheet&#x27;s drawing space and off its title block); saved either way.&quot;
+    },
+    &quot;sheet&quot;: {
+      &quot;description&quot;: &quot;The sheet, by id or name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;view&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/DrawingView&quot;,
+      &quot;description&quot;: &quot;Which way the main view looks (front when not given); the other two are projected from it.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;sheet&quot;
+  ],
+  &quot;title&quot;: &quot;StandardParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;BoxResult&quot;: {
+      &quot;description&quot;: &quot;A box on the sheet, in paper millimetres.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;max&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;min&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;min&quot;,
+        &quot;max&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;OutsideResult&quot;: {
+      &quot;description&quot;: &quot;A view whose boundary leaves its sheet&#x27;s drawing space, and where it sits.&quot;,
+      &quot;properties&quot;: {
+        &quot;boundary_mm&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/BoxResult&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;unmeasured&quot;: {
+          &quot;description&quot;: &quot;With nothing to measure, why its boundary is the placeholder&#x27;s, as `extents.provenance`\nnames it in `drawing.view.inspect`.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;view&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;view&quot;,
+        &quot;boundary_mm&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ScaleResult&quot;: {
+      &quot;description&quot;: &quot;The scale the view was drawn at.&quot;,
+      &quot;properties&quot;: {
+        &quot;factor&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;fitted&quot;: {
+          &quot;description&quot;: &quot;Whether the scale was worked out to fit the sheet rather than given.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;text&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;text&quot;,
+        &quot;factor&quot;,
+        &quot;fitted&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `drawing.view.standard` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;iso&quot;: {
+      &quot;description&quot;: &quot;The isometric view, a base view of its own, when one was asked for.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;outside&quot;: {
+      &quot;description&quot;: &quot;Those whose boundary leaves the sheet&#x27;s drawing space or lies over its title block, at a\ngiven scale that doesn&#x27;t fit; none is moved back in.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/OutsideResult&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;right&quot;: {
+      &quot;description&quot;: &quot;The view beside it, lined up with it: its right view in the drawing&#x27;s projection.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;scale&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ScaleResult&quot;,
+      &quot;description&quot;: &quot;The scale they all draw at.&quot;
+    },
+    &quot;sheet&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;top&quot;: {
+      &quot;description&quot;: &quot;The view above or below it, lined up with it: its top view in the drawing&#x27;s projection.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;view&quot;: {
+      &quot;description&quot;: &quot;The main view, a base view.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;view&quot;,
+    &quot;top&quot;,
+    &quot;right&quot;,
+    &quot;sheet&quot;,
+    &quot;scale&quot;
+  ],
+  &quot;title&quot;: &quot;StandardResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/drawing.view.standard.html">0.45.0</a></li><li><a href="../../0.49.0/commands/drawing.view.standard.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.view.standard.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

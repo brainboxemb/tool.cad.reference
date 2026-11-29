@@ -5,4 +5,891 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.start.json">Raw command JSON</a></nav><h1>Render Image</h1><p><code>render.start</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>Same request as render.preflight. Captures an immutable product scene and queues a bounded image job. Returns its session-scoped job identity, captured scene_generation and progress. Does not change the design. See docs/render-jobs.md</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;render_image&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;IMAGE&quot;</code></td></tr><tr><th>shortcut</th><td><code>&quot;R&quot;</code></td></tr><tr><th>tab</th><td><code>&quot;RENDER&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/render.start.html">0.43.0</a></li><li><a href="../../0.45.0/commands/render.start.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.start.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.start.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.start.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.start.json">Raw command JSON</a></nav><h1>Render Image</h1><p><code>render.start</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>Same request as render.preflight. Captures an immutable product scene and queues a bounded image job. Returns its session-scoped job identity, captured scene_generation and progress. Does not change the design. See docs/render-jobs.md</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;render_image&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;IMAGE&quot;</code></td></tr><tr><th>shortcut</th><td><code>&quot;R&quot;</code></td></tr><tr><th>tab</th><td><code>&quot;RENDER&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/render.start.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;anyOf&quot;: [
+    {
+      &quot;not&quot;: {
+        &quot;anyOf&quot;: [
+          {
+            &quot;required&quot;: [
+              &quot;adaptive&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          {
+            &quot;required&quot;: [
+              &quot;backdrop&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          {
+            &quot;required&quot;: [
+              &quot;caustics&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          {
+            &quot;required&quot;: [
+              &quot;denoise_diagnostics&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          {
+            &quot;required&quot;: [
+              &quot;denoise_settings&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          {
+            &quot;required&quot;: [
+              &quot;finishing&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          {
+            &quot;required&quot;: [
+              &quot;lens&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          {
+            &quot;required&quot;: [
+              &quot;lighting&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          {
+            &quot;required&quot;: [
+              &quot;linear_exr&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          {
+            &quot;required&quot;: [
+              &quot;metal_energy_compensation&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          {
+            &quot;required&quot;: [
+              &quot;nested_media&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          {
+            &quot;required&quot;: [
+              &quot;supersampling&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          {
+            &quot;required&quot;: [
+              &quot;texture_filtering&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          {
+            &quot;required&quot;: [
+              &quot;tone_map&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          {
+            &quot;required&quot;: [
+              &quot;transmission_samples&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          {
+            &quot;required&quot;: [
+              &quot;volume&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          }
+        ]
+      },
+      &quot;properties&quot;: {
+        &quot;clamp_indirect&quot;: {
+          &quot;type&quot;: &quot;null&quot;
+        },
+        &quot;denoise&quot;: {
+          &quot;enum&quot;: [
+            false
+          ]
+        },
+        &quot;environment&quot;: {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;expected_sha256&quot;: {
+              &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;,
+              &quot;type&quot;: [
+                &quot;string&quot;,
+                &quot;null&quot;
+              ]
+            },
+            &quot;intensity&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;path&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;resource&quot;: {
+              &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;,
+              &quot;type&quot;: [
+                &quot;string&quot;,
+                &quot;null&quot;
+              ]
+            },
+            &quot;rotation_radians&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;samples&quot;: {
+              &quot;maximum&quot;: 4294967295,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            }
+          },
+          &quot;type&quot;: [
+            &quot;object&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;max_depth&quot;: {
+          &quot;type&quot;: &quot;null&quot;
+        },
+        &quot;progressive&quot;: {
+          &quot;enum&quot;: [
+            false
+          ]
+        },
+        &quot;raytrace&quot;: {
+          &quot;not&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;required&quot;: [
+                  &quot;clear_coats&quot;
+                ],
+                &quot;type&quot;: &quot;object&quot;
+              },
+              {
+                &quot;required&quot;: [
+                  &quot;textures&quot;
+                ],
+                &quot;type&quot;: &quot;object&quot;
+              }
+            ]
+          }
+        },
+        &quot;samples&quot;: {
+          &quot;type&quot;: &quot;null&quot;
+        },
+        &quot;seed&quot;: {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      }
+    },
+    {
+      &quot;not&quot;: {
+        &quot;anyOf&quot;: [
+          {
+            &quot;required&quot;: [
+              &quot;led_samples&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          {
+            &quot;required&quot;: [
+              &quot;led_strip&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          }
+        ]
+      },
+      &quot;properties&quot;: {
+        &quot;environment&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;type&quot;: &quot;null&quot;
+            },
+            {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;id&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;intensity&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;kind&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;builtin_hdr&quot;
+                  ],
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;rotation_rad&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;kind&quot;,
+                &quot;id&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;assume_linear_srgb&quot;: {
+                  &quot;type&quot;: &quot;boolean&quot;
+                },
+                &quot;expected_sha256&quot;: {
+                  &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;,
+                  &quot;type&quot;: [
+                    &quot;string&quot;,
+                    &quot;null&quot;
+                  ]
+                },
+                &quot;intensity&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;kind&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;hdr&quot;
+                  ],
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;path&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;rotation_rad&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;kind&quot;,
+                &quot;path&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;assume_linear_srgb&quot;: {
+                  &quot;type&quot;: &quot;boolean&quot;
+                },
+                &quot;intensity&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;kind&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;embedded_hdr&quot;
+                  ],
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;resource&quot;: {
+                  &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;rotation_rad&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;kind&quot;,
+                &quot;resource&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;gradient&quot;: {
+                  &quot;additionalProperties&quot;: false,
+                  &quot;properties&quot;: {
+                    &quot;ground&quot;: {
+                      &quot;items&quot;: {
+                        &quot;type&quot;: &quot;number&quot;
+                      },
+                      &quot;maxItems&quot;: 3,
+                      &quot;minItems&quot;: 3,
+                      &quot;type&quot;: &quot;array&quot;
+                    },
+                    &quot;horizon&quot;: {
+                      &quot;items&quot;: {
+                        &quot;type&quot;: &quot;number&quot;
+                      },
+                      &quot;maxItems&quot;: 3,
+                      &quot;minItems&quot;: 3,
+                      &quot;type&quot;: &quot;array&quot;
+                    },
+                    &quot;zenith&quot;: {
+                      &quot;items&quot;: {
+                        &quot;type&quot;: &quot;number&quot;
+                      },
+                      &quot;maxItems&quot;: 3,
+                      &quot;minItems&quot;: 3,
+                      &quot;type&quot;: &quot;array&quot;
+                    }
+                  },
+                  &quot;type&quot;: &quot;object&quot;
+                },
+                &quot;intensity&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;kind&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;sky&quot;
+                  ],
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;rotation_rad&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;kind&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          ]
+        },
+        &quot;integrator&quot;: {
+          &quot;enum&quot;: [
+            &quot;raster&quot;
+          ]
+        },
+        &quot;progressive&quot;: {
+          &quot;enum&quot;: [
+            true
+          ]
+        },
+        &quot;raytrace&quot;: {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;clear_coats&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;dielectrics&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;textures&quot;: {
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;type&quot;: &quot;object&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;progressive&quot;
+      ]
+    }
+  ],
+  &quot;description&quot;: &quot;An image request. With `progressive: true` it is the GPU form, without it the runtime form; each refuses the other form&#x27;s keys. Render Image captures the product and queues a job; Check Render Request checks the request and estimates its cost without queuing anything. Neither changes the design.&quot;,
+  &quot;not&quot;: {
+    &quot;properties&quot;: {
+      &quot;settings&quot;: {
+        &quot;not&quot;: {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      },
+      &quot;setup&quot;: {
+        &quot;not&quot;: {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      }
+    },
+    &quot;required&quot;: [
+      &quot;setup&quot;,
+      &quot;settings&quot;
+    ]
+  },
+  &quot;properties&quot;: {
+    &quot;adaptive&quot;: {
+      &quot;description&quot;: &quot;GPU: adaptive sampling: `pilot_samples`, `min_samples`, `relative_error`, `absolute_error` and `coverage_error`. Default: none, the same samples for every pixel.&quot;,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;aging&quot;: {
+      &quot;description&quot;: &quot;Aging layers for the bodies, at most 8: with `integrator: raytrace` on the CPU, or on the GPU with `progressive: true`; the raster executor refuses them. Default: none.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;
+      },
+      &quot;maxItems&quot;: 8,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;backdrop&quot;: {
+      &quot;description&quot;: &quot;GPU: a gradient behind the product, as Regrade Linear Master&#x27;s `presentation` takes it. Default: none.&quot;,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;caustics&quot;: {
+      &quot;description&quot;: &quot;GPU: photon caustics: `photons`, `radius_mm`, `max_depth`, `seed` and the optional `area_lights`, `environment`, `guided_emission` and `refresh_per_pass`. Default: none.&quot;,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;clamp_indirect&quot;: {
+      &quot;description&quot;: &quot;GPU: cap each contribution from the first bounce on at this value, from 0.000001 to 1000000, keeping its hue. Biased. Without `progressive: true`, only `null`. Default: none.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;denoise&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;GPU: denoise the image. Without `progressive: true`, only `false`. Default: false.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;denoise_diagnostics&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;GPU: keep the denoiser&#x27;s guide mask, for `render.export` with `format: denoise_mask`. Default: false.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;denoise_settings&quot;: {
+      &quot;description&quot;: &quot;GPU: the denoiser&#x27;s `passes` (1 to 3), `strength` (0 to 1), `firefly_suppression` and `optical_filter`.&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;environment&quot;: {
+      &quot;description&quot;: &quot;Without `progressive`: a CPU HDR environment, with `integrator: raytrace`: `{path, expected_sha256?, rotation_radians?, intensity?, samples?}` for a file or `{resource, rotation_radians?, intensity?, samples?}` for an HDR saved in the design. With `progressive: true`: a GPU environment, by `kind`: `{kind: builtin_hdr, id, rotation_rad?, intensity?}`, `{kind: hdr, path, expected_sha256?, rotation_rad?, intensity?, assume_linear_srgb?}`, `{kind: embedded_hdr, resource, rotation_rad?, intensity?, assume_linear_srgb?}` or `{kind: sky, gradient?, rotation_rad?, intensity?}`. An HDR&#x27;s `resource` and `expected_sha256` are its SHA-256, 64 lowercase hex digits. Default: none.&quot;,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;finishing&quot;: {
+      &quot;description&quot;: &quot;GPU: creative finishing, as Regrade Linear Master&#x27;s `presentation` takes it: `looks`, `photographic`, `bloom`, `rgb_gain`, `contrast`, `saturation` and `vignette`. Default: none.&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;integrator&quot;: {
+      &quot;default&quot;: &quot;raster&quot;,
+      &quot;description&quot;: &quot;`raster` or `raytrace` (CPU ray tracing, in a build with it). With `progressive: true`, only `raster`. Default: raster.&quot;,
+      &quot;enum&quot;: [
+        &quot;raster&quot;,
+        &quot;raytrace&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;led_samples&quot;: {
+      &quot;description&quot;: &quot;CPU only: the samples for the whole LED strip: 1, 4, 16 or 64. Needs `led_strip`. Default: 16.&quot;,
+      &quot;maximum&quot;: 4294967295,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;led_strip&quot;: {
+      &quot;description&quot;: &quot;CPU only, with `integrator: raytrace`: a continuous LED strip, a rectangle in world mm (`center_mm`, `length_mm`, `width_mm`, `length_axis`, `width_axis`, `color`, `intensity`), lit as area lights.&quot;,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;lens&quot;: {
+      &quot;description&quot;: &quot;GPU: a thin lens, `{aperture_radius_mm, focus_distance_mm}`. Default: none, a pinhole camera.&quot;,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;lighting&quot;: {
+      &quot;description&quot;: &quot;GPU: studio lighting in place of the implicit studio. Default: none.&quot;,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;linear_exr&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;GPU: keep the raw linear FLOAT32 master, for `render.export` with `format: exr`. Default: false.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;max_depth&quot;: {
+      &quot;description&quot;: &quot;GPU: the most bounces, from 1 to 64. Without `progressive: true`, only `null`.&quot;,
+      &quot;maximum&quot;: 4294967295,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;metal_energy_compensation&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;GPU: restore the energy rough isotropic metals lose. Default: false.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;nested_media&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;GPU: trace strictly nested solids (glass in glass, an air bubble) as nested media. Default: false.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;progressive&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;`true`: the GPU form, rendered progressively by the GPU path tracer; the keys marked GPU apply. `false` or left out: the runtime form, for the raster executor or, with `integrator: raytrace`, the CPU ray tracer. Default: false.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;raytrace&quot;: {
+      &quot;description&quot;: &quot;Without `progressive`: the CPU ray tracer&#x27;s options (lights, reflections, `path`, `progressive` sampling, `output`, `budget` and others; see docs/render-jobs.md), with `integrator: raytrace`. With `progressive: true`: the GPU&#x27;s `dielectrics`, `clear_coats` and `textures` overrides, each a list.&quot;,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;replace&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Render Image: cancel the design&#x27;s active and waiting render jobs before this one starts. Check Render Request ignores it. Default: false.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;samples&quot;: {
+      &quot;description&quot;: &quot;GPU: samples per pixel, from 1 to 65536. Without `progressive: true`, only `null`.&quot;,
+      &quot;maximum&quot;: 4294967295,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;seed&quot;: {
+      &quot;description&quot;: &quot;GPU: the random seed. Without `progressive: true`, only `null`.&quot;,
+      &quot;maximum&quot;: 4294967295,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;settings&quot;: {
+      &quot;description&quot;: &quot;A whole render setup, as `render.settings.get` gives one, used without saving it; a setup with a `job` as for `setup`. Not with `setup`. Without either: the default setup, seen from the current camera or fitted to the product.&quot;,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;setup&quot;: {
+      &quot;description&quot;: &quot;A saved render setup, by name. A setup with a saved `job` decides the method and its options, and only `replace` and `studio_weights` may come with it (`studio_weights` only where its method takes them). Not with `settings`.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;studio_weights&quot;: {
+      &quot;description&quot;: &quot;Three visibility weights, each from 0 to 1, for the studio&#x27;s sources: with the raster executor, or on the GPU with its implicit studio (no `lighting` and no environment). Never saved.&quot;,
+      &quot;items&quot;: {
+        &quot;maximum&quot;: 1,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 3,
+      &quot;minItems&quot;: 3,
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;supersampling&quot;: {
+      &quot;description&quot;: &quot;GPU: 1 or 2. At 2 the image is traced at twice the width and height and averaged down. Default: 1.&quot;,
+      &quot;maximum&quot;: 4294967295,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;texture_filtering&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;GPU: filter surface maps by the ray&#x27;s footprint (mip levels and bounded anisotropy). Default: false, which samples the finest level bilinearly.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;tone_map&quot;: {
+      &quot;description&quot;: &quot;GPU: the tone response, `reinhard` or `aces_fitted`. Default: reinhard.&quot;,
+      &quot;enum&quot;: [
+        &quot;reinhard&quot;,
+        &quot;aces_fitted&quot;,
+        null
+      ],
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;transmission_samples&quot;: {
+      &quot;description&quot;: &quot;GPU: 1, 2 or 4 strata for the first Fresnel branch. Default: 1.&quot;,
+      &quot;maximum&quot;: 4294967295,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;transparent_background&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Leave the background transparent. Default: false.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;volume&quot;: {
+      &quot;description&quot;: &quot;GPU: one homogeneous medium: `min_mm`, `max_mm`, `extinction_per_mm` (0 to 1000), `scattering_albedo` [r, g, b] and `anisotropy` (-0.95 to 0.95). Default: none.&quot;,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;title&quot;: &quot;RenderRequest&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Frame&quot;: {
+      &quot;description&quot;: &quot;A finished image.&quot;,
+      &quot;properties&quot;: {
+        &quot;alpha&quot;: {
+          &quot;description&quot;: &quot;Its PNG&#x27;s alpha: `straight`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;backend&quot;: {
+          &quot;description&quot;: &quot;The render backend and executor that made it (`builtin`, `cpu-raytrace`, …).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;encoding&quot;: {
+          &quot;description&quot;: &quot;Its PNG&#x27;s colour encoding: `srgb`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;executor&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;height&quot;: {
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;job&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/RenderJob&quot;,
+          &quot;description&quot;: &quot;The job that made it.&quot;
+        },
+        &quot;png_bytes&quot;: {
+          &quot;description&quot;: &quot;The length of its PNG, in bytes.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;png_sha256&quot;: {
+          &quot;description&quot;: &quot;The SHA-256 of its PNG, in lowercase hex.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;scene_generation&quot;: {
+          &quot;description&quot;: &quot;The design revision its scene was captured from.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;width&quot;: {
+          &quot;description&quot;: &quot;Its size, in pixels.&quot;,
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;job&quot;,
+        &quot;scene_generation&quot;,
+        &quot;backend&quot;,
+        &quot;executor&quot;,
+        &quot;width&quot;,
+        &quot;height&quot;,
+        &quot;encoding&quot;,
+        &quot;alpha&quot;,
+        &quot;png_bytes&quot;,
+        &quot;png_sha256&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;JobFailure&quot;: {
+      &quot;description&quot;: &quot;Why a job failed.&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;description&quot;: &quot;The kind of failure, in snake_case: `invalid_request`, `limit_exceeded`, `cancelled`,\n`not_completed` and others.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;message&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;code&quot;,
+        &quot;message&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;JobPhase&quot;: {
+      &quot;description&quot;: &quot;Where a job is. It has finished once `cancelled`, `completed` (its image is done) or\n`failed` (see `error`).&quot;,
+      &quot;enum&quot;: [
+        &quot;queued&quot;,
+        &quot;preparing&quot;,
+        &quot;running&quot;,
+        &quot;encoding&quot;,
+        &quot;cancelling&quot;,
+        &quot;cancelled&quot;,
+        &quot;completed&quot;,
+        &quot;failed&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;JobProgress&quot;: {
+      &quot;description&quot;: &quot;A job&#x27;s progress.&quot;,
+      &quot;properties&quot;: {
+        &quot;done&quot;: {
+          &quot;description&quot;: &quot;The work done, of `total`, in the job&#x27;s own units (passes or tiles).&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;phase&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/JobPhase&quot;
+        },
+        &quot;total&quot;: {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;phase&quot;,
+        &quot;done&quot;,
+        &quot;total&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;RenderJob&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;A render job, exactly as `render.start` returned it. It belongs to the open design: a job of another design, or of this one before it was opened again, is refused.&quot;,
+      &quot;properties&quot;: {
+        &quot;generation&quot;: {
+          &quot;description&quot;: &quot;The job&#x27;s render generation.&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;serial&quot;: {
+          &quot;description&quot;: &quot;The job&#x27;s number among that design&#x27;s jobs.&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;session&quot;: {
+          &quot;description&quot;: &quot;The open design&#x27;s render identity.&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;session&quot;,
+        &quot;serial&quot;,
+        &quot;generation&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: true,
+  &quot;description&quot;: &quot;What Render Image (`render.start`) returns: the queued job&#x27;s status, as Render Progress gives\nit for a job, without the shot queue.&quot;,
+  &quot;properties&quot;: {
+    &quot;error&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/JobFailure&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Why it failed, or `null`.&quot;
+    },
+    &quot;frame&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Frame&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Its finished image, or `null` until it completes.&quot;
+    },
+    &quot;ignored_controls&quot;: {
+      &quot;description&quot;: &quot;For a runtime request: the setup&#x27;s controls the raster image executor leaves out\n(`exposure_ev`, `environment_rotation`, `environment_intensity`, those not at their neutral\nvalue), as in Check Render Request. Left out for a GPU request.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;job&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/RenderJob&quot;
+    },
+    &quot;options&quot;: {
+      &quot;additionalProperties&quot;: true,
+      &quot;description&quot;: &quot;Its options, as the render crate gives them.&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;preview_retention_skips&quot;: {
+      &quot;description&quot;: &quot;Preview passes left out because both preview images were still in use. The final image\nis complete all the same.&quot;,
+      &quot;format&quot;: &quot;uint32&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;progress&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/JobProgress&quot;
+    },
+    &quot;request&quot;: {
+      &quot;additionalProperties&quot;: true,
+      &quot;description&quot;: &quot;The image request it runs, as the render crate gives it.&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;resolved&quot;: {
+      &quot;additionalProperties&quot;: true,
+      &quot;description&quot;: &quot;The backend and executor the request resolved to, and their limits.&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;scene_generation&quot;: {
+      &quot;description&quot;: &quot;The design revision its scene was captured from.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;textures&quot;: {
+      &quot;additionalProperties&quot;: true,
+      &quot;description&quot;: &quot;The textures it uploaded, or `null`.&quot;,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;job&quot;,
+    &quot;scene_generation&quot;,
+    &quot;progress&quot;,
+    &quot;error&quot;,
+    &quot;frame&quot;,
+    &quot;request&quot;,
+    &quot;resolved&quot;,
+    &quot;options&quot;,
+    &quot;textures&quot;,
+    &quot;preview_retention_skips&quot;
+  ],
+  &quot;title&quot;: &quot;RenderStarted&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/render.start.html">0.43.0</a></li><li><a href="../../0.45.0/commands/render.start.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.start.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.start.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.start.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

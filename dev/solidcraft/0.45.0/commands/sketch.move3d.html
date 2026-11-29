@@ -5,4 +5,195 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.move3d.json">Raw command JSON</a></nav><h1>Move 3D Point</h1><p><code>sketch.move3d</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>wire: drawn 3D curve or point id, index?: fit point (default 0) | point: a point on the sketch plane (`l1.end`, `p3`: a line&#x27;s end, a fit point of a spline, a lone point; needs 3D Sketch on); to: [x,y,z] | by: [dx,dy,dz] (world); points joined to it move too, and the sketch&#x27;s 3D constraints are solved with the moved point held where it was put (refused when they cannot hold it there, or when it is fixed). A `point` on the plane first turns the lines and fit-point splines through it (or the lone point) into drawn 3D curves through the same places, which `curves` lists (`wire` and `index` say where the point is now); their constraints and dimensions go. Arcs, circles, ellipses, conics and control-point or closed splines through it are refused</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;sketch_move&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.move3d.html">0.42.0</a></li><li><a href="../../0.43.0/commands/sketch.move3d.html">0.43.0</a></li><li><a href="../../0.48.1/commands/sketch.move3d.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.move3d.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.move3d.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.move3d.json">Raw command JSON</a></nav><h1>Move 3D Point</h1><p><code>sketch.move3d</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>wire: drawn 3D curve or point id, index?: fit point (default 0) | point: a point on the sketch plane (`l1.end`, `p3`: a line&#x27;s end, a fit point of a spline, a lone point; needs 3D Sketch on); to: [x,y,z] | by: [dx,dy,dz] (world); points joined to it move too, and the sketch&#x27;s 3D constraints are solved with the moved point held where it was put (refused when they cannot hold it there, or when it is fixed). A `point` on the plane first turns the lines and fit-point splines through it (or the lone point) into drawn 3D curves through the same places, which `curves` lists (`wire` and `index` say where the point is now); their constraints and dimensions go. Arcs, circles, ellipses, conics and control-point or closed splines through it are refused</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;sketch_move&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/sketch.move3d.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    },
+    &quot;SketchTarget&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch: its feature id or its name (default: the one being edited).&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;allOf&quot;: [
+    {
+      &quot;anyOf&quot;: [
+        {
+          &quot;required&quot;: [
+            &quot;wire&quot;
+          ]
+        },
+        {
+          &quot;required&quot;: [
+            &quot;point&quot;
+          ]
+        }
+      ]
+    },
+    {
+      &quot;not&quot;: {
+        &quot;required&quot;: [
+          &quot;wire&quot;,
+          &quot;point&quot;
+        ]
+      }
+    },
+    {
+      &quot;not&quot;: {
+        &quot;required&quot;: [
+          &quot;point&quot;,
+          &quot;index&quot;
+        ]
+      }
+    },
+    {
+      &quot;anyOf&quot;: [
+        {
+          &quot;required&quot;: [
+            &quot;to&quot;
+          ]
+        },
+        {
+          &quot;required&quot;: [
+            &quot;by&quot;
+          ]
+        }
+      ]
+    }
+  ],
+  &quot;description&quot;: &quot;Move one fit point of a drawn 3D curve or point, or a point on the sketch plane, to a world\npoint or by a world offset. The points joined to it move too. One undo step.&quot;,
+  &quot;properties&quot;: {
+    &quot;by&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Point3&quot;,
+      &quot;description&quot;: &quot;How far the fit point moves, as a world offset [dx, dy, dz] in mm. Used when `to` is not\ngiven.&quot;
+    },
+    &quot;index&quot;: {
+      &quot;description&quot;: &quot;Which fit point of the curve (0 is the first), below 500. Default: 0.&quot;,
+      &quot;maximum&quot;: 499,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;point&quot;: {
+      &quot;description&quot;: &quot;Instead of `wire`: a point on the sketch plane (`l1.end`, `p3`: a line&#x27;s end, a fit point\nof a spline, a lone point). The lines and fit-point splines through it, or the lone\npoint, become drawn 3D curves through the same places first; their constraints and\ndimensions go. Needs 3D Sketch on.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/SketchTarget&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch the curve is in: its feature id or its name. Default: the one being edited.&quot;
+    },
+    &quot;to&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Point3&quot;,
+      &quot;description&quot;: &quot;Where the fit point goes, as a world point [x, y, z] in mm. Wins over `by`. The schema\nrequires `to` or `by`; the handler refuses a call with neither.&quot;
+    },
+    &quot;wire&quot;: {
+      &quot;description&quot;: &quot;The drawn 3D curve or point to move, by id.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;title&quot;: &quot;Move3dParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `sketch.move3d` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;curves&quot;: {
+      &quot;description&quot;: &quot;With `point`: the drawn 3D curves the plane geometry through it became.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;index&quot;: {
+      &quot;description&quot;: &quot;With `point`: which fit point of `wire` it is, for moving it again with `wire` and `index`.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;moved&quot;: {
+      &quot;description&quot;: &quot;How many fit points moved: the one asked for and the points joined to it.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch&#x27;s solve: `{solved, dof}`.&quot;
+    },
+    &quot;wire&quot;: {
+      &quot;description&quot;: &quot;With `point`: the drawn curve the moved point is on now (the first of `curves`).&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;moved&quot;,
+    &quot;sketch&quot;
+  ],
+  &quot;title&quot;: &quot;Move3dResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.move3d.html">0.42.0</a></li><li><a href="../../0.43.0/commands/sketch.move3d.html">0.43.0</a></li><li><a href="../../0.48.1/commands/sketch.move3d.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.move3d.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.move3d.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
