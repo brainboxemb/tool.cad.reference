@@ -48,6 +48,9 @@ def render_scope(source, target, lane):
             registry = catalog(records)
             if (base / "commands.json").is_file():
                 registry = '<p><a href="commands.json">Full command registry (JSON)</a></p>' + registry
+            if "describe" in item:
+                coverage = item["describe"]
+                registry = (f'<p>Describe coverage: {coverage["command_count"]} commands; {coverage["input_schema_count"]} input and {coverage["output_schema_count"]} output schemas. <a href="DESCRIBE_SOURCE.json">Capture provenance</a>.</p>' + registry)
             changes = ""
             if "compared_to" in item:
                 old = item["compared_to"]

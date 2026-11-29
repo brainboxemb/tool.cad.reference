@@ -16,3 +16,7 @@ The removed noncanonical 0.43.0 migration is deliberately not recreated. Existin
 Reproduce the two historical captures from the repository root with `python -m scripts.capture_historical`. Existing captures are verified, never overwritten.
 
 Both missing registries were captured and independently re-read for equality in [CI run 46243920906](https://github.com/brainboxemb/tool.cad.reference/actions/runs/46243920906).
+
+## Full typed contracts
+
+0.50.0 now includes 930 independently re-read `engine.describe` responses (864 input and 862 output schemas; null means the native runtime does not expose a typed contract for that field). See [capture provenance](versions/0.50.0/DESCRIBE_SOURCE.json). Reproduce with `python -m cad_reference.describe --version 0.50.0 --image ghcr.io/brainboxemb/cad-solidcraft:v0.3.8 --version-dir reference/solidcraft/versions/0.50.0`. Accepted targeted captures are preserved unchanged. Historical full-contract capture and contract diffs remain follow-ups.

@@ -2,15 +2,18 @@ name: Pages
 on:
   workflow_dispatch:
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 concurrency:
   group: reference-pages
   cancel-in-progress: false
 jobs:
   assemble:
+    permissions:
+      contents: write
+      pages: read
     runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.mode.outputs.value }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,20 +31,48 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python -m cad_reference.pages --build prepared-build --out generated-site --publish
-      - name: Check whether Pages is enabled
-        id: enabled
+      - name: Resolve configured Pages source
+        id: mode
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          echo "value=$(gh api repos/$GITHUB_REPOSITORY --jq .has_pages)" >> "$GITHUB_OUTPUT"
+          enabled=$(gh api repos/$GITHUB_REPOSITORY --jq .has_pages)
+          if [ "$enabled" != "true" ]; then
+            echo "value=disabled" >> "$GITHUB_OUTPUT"
+            echo "::notice::gh-pages is ready; enable Pages in repository settings."
+            exit 0
+          fi
+          mode=$(gh api repos/$GITHUB_REPOSITORY/pages --jq .build_type)
+          case "$mode" in
+            legacy)
+              branch=$(gh api repos/$GITHUB_REPOSITORY/pages --jq .source.branch)
+              path=$(gh api repos/$GITHUB_REPOSITORY/pages --jq .source.path)
+              if [ "$branch" != "gh-pages" ] || [ "$path" != "/" ]; then
+                echo "::error::Select gh-pages and / (root) for branch deployment."
+                exit 1
+              fi
+              echo "::notice::Using GitHub branch deployment from gh-pages; no duplicate deployment."
+              ;;
+            workflow) ;;
+            *) echo "::error::Unexpected Pages build type: $mode"; exit 1 ;;
+          esac
+          echo "value=$mode" >> "$GITHUB_OUTPUT"
       - name: Upload Pages artifact
-        if: steps.enabled.outputs.value == 'true'
+        if: steps.mode.outputs.value == 'workflow'
         uses: actions/upload-pages-artifact@v3
         with:
           path: generated-site
+  deploy:
+    needs: assemble
+    if: needs.assemble.outputs.mode == 'workflow'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy GitHub Pages
-        if: steps.enabled.outputs.value == 'true'
+        id: deployment
         uses: actions/deploy-pages@v4
-      - name: Explain Pages setup
-        if: steps.enabled.outputs.value != 'true'
-        run: echo "::notice::Generated gh-pages successfully. Enable Settings > Pages > Source > GitHub Actions to deploy the website."

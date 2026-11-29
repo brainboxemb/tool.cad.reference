@@ -1,0 +1,138 @@
+[
+  {
+    "id": "timeline.reorder_many",
+    "input": {
+      "$defs": {
+        "FeatureListNonEmpty": {
+          "description": "Features, each by id or name.",
+          "items": {
+            "$ref": "#/$defs/FeatureRef"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "type": "array"
+        },
+        "FeatureRef": {
+          "description": "A feature by id (a whole number) or by name.",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "SlotNumber": {
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Move several features together to one place in the timeline, as one block that keeps the\norder the features have there. Refused when a feature that worked would fail, unless\n`allow_errors` is true.",
+      "properties": {
+        "active": {
+          "description": "True: the moved features end up before the history marker. False: behind it. Other\nfeatures keep their state. Default: the marker stays where it is. `null` is read as\nabsent.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "allow_errors": {
+          "description": "True: make the move even when it breaks features that worked; they are listed in `broken`.\nDefault: false, the move is refused. `null` is read as absent.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "features": {
+          "$ref": "#/$defs/FeatureListNonEmpty",
+          "description": "The features to move, by id or name: at least one."
+        },
+        "position": {
+          "$ref": "#/$defs/SlotNumber",
+          "description": "Where the block goes: the insertion slot among the timeline's features, counted before the\nblock is taken out. A number below 0 is 0, a fraction is cut to a whole number, and a\nnumber past the end is the end."
+        }
+      },
+      "required": [
+        "features",
+        "position"
+      ],
+      "title": "TimelineReorderManyParams",
+      "type": "object"
+    },
+    "label": "Reorder Features",
+    "output": {
+      "$defs": {
+        "BrokenFeature": {
+          "description": "A feature a move broke, which worked before.",
+          "properties": {
+            "error": {
+              "description": "Why it fails now.",
+              "type": "string"
+            },
+            "feature": {
+              "description": "The feature's name.",
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "feature",
+            "error"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `timeline.reorder_many` returns.",
+      "properties": {
+        "broken": {
+          "description": "With `allow_errors`: the features the move broke; empty when it broke none. Absent\notherwise.",
+          "items": {
+            "$ref": "#/$defs/BrokenFeature"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "features": {
+          "description": "The features moved, by id, in the order they now have.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "position": {
+          "description": "The slot asked for, at most the number of features the timeline holds.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "features",
+        "position"
+      ],
+      "title": "TimelineReorderedMany",
+      "type": "object"
+    },
+    "params": "features: [id|name], position: insertion slot in the current history; selected features keep their relative order; active?: bool (as timeline.reorder's); refused when a feature that worked would fail, unless allow_errors?: bool (default false): then made, and broken: [{feature, error}] lists the features it broke"
+  }
+]
