@@ -1,5 +1,6 @@
 """Human-readable schema projection; exact native contracts remain authoritative."""
 import json
+import re
 from .markdown import text, code, fence, table
 
 
@@ -21,23 +22,59 @@ def type_text(schema):
     return kind or ("enum" if "enum" in schema else "not specified")
 
 
+def local_references(schema, title):
+    """Only direct local definition pointers get links; never infer shared types."""
+    if not isinstance(schema, dict):
+        return {}
+    prefix = title.lower().replace(" ", "-") + "-type-"
+    refs = {}
+    seen = set()
+    for keyword in ("$defs", "definitions"):
+        for name in sorted(schema.get(keyword, {})):
+            # Use ordinary Markdown heading slugs for GitHub and Goldmark.
+            if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+                continue
+            anchor = prefix + name.lower()
+            if anchor in seen:
+                return {}  # ambiguous heading names: retain plain type names
+            seen.add(anchor)
+            pointer = "#/" + keyword + "/" + name.replace("~", "~0").replace("/", "~1")
+            refs[pointer] = anchor
+    return refs
+
+
+def type_markdown(schema, refs):
+    if isinstance(schema, dict):
+        pointer = schema.get("$ref")
+        if pointer in refs:
+            return "[" + code(type_text(schema)) + "](#" + refs[pointer] + ")"
+        for keyword in ("anyOf", "oneOf", "allOf"):
+            if keyword in schema:
+                separator = " & " if keyword == "allOf" else r" \| "
+                return separator.join(type_markdown(child, refs) for child in schema[keyword])
+        if schema.get("type") == "array" and isinstance(schema.get("items"), dict):
+            return code("array<") + type_markdown(schema["items"], refs) + code(">")
+    return code(type_text(schema))
+
+
 def description(schema):
     if not isinstance(schema, dict):
         return ""
     notes = []
-    if schema.get("description"):
-        notes.append(text(schema["description"]))
+    prose = text(schema.get("description", ""))
     for key in ("default", "enum", "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "minLength", "maxLength", "minItems", "maxItems", "format", "pattern"):
         if key in schema:
             notes.append(f"{key}: " + code(json.dumps(schema[key], ensure_ascii=False)))
-    return "; ".join(notes)
+    if not notes:
+        return prose
+    return (prose + (" " if prose.endswith((".", "!", "?")) else "; ") if prose else "") + "; ".join(notes)
 
 
-def field_table(schema):
+def field_table(schema, refs=None):
     if not isinstance(schema, dict) or not isinstance(schema.get("properties"), dict):
         return []
     required = set(schema.get("required", []))
-    rows = [(code(name), code(type_text(field)), "Yes" if name in required else "No", description(field))
+    rows = [(code(name), type_markdown(field, refs or {}), "Yes" if name in required else "No", description(field))
             for name, field in sorted(schema["properties"].items(), key=lambda row: (row[0] not in required, row[0]))]
     return table(("Field", "Type", "Required here", "Description / constraints"), rows) if rows else []
 
@@ -61,7 +98,7 @@ def children(schema):
             yield f"{keyword} {i}", child, False
 
 
-def structure(schema, depth=0):
+def structure(schema, depth=0, refs=None):
     nodes = list(children(schema))
     if not nodes:
         return []
@@ -70,13 +107,13 @@ def structure(schema, depth=0):
         return [prefix + "- Further nesting: see exact JSON Schema."]
     result = []
     for name, child, required in nodes:
-        line = prefix + "- " + code(name) + " — " + code(type_text(child))
+        line = prefix + "- " + code(name) + " — " + type_markdown(child, refs or {})
         if required:
             line += " (required in this object)"
         if description(child):
             line += ": " + description(child)
         result.append(line)
-        result.extend(structure(child, depth + 1))
+        result.extend(structure(child, depth + 1, refs))
     return result
 
 
@@ -87,19 +124,20 @@ def schema_markdown(schema, title):
     if isinstance(schema, dict):
         if schema.get("description"):
             lines.extend([text(schema["description"]), ""])
-        fields = field_table(schema)
-        lines.extend(fields or structure(schema))
+        refs = local_references(schema, title)
+        fields = field_table(schema, refs)
+        lines.extend(fields or structure(schema, refs=refs))
         lines.append("")
-        nested = [(name, structure(child)) for name, child in sorted(schema.get("properties", {}).items())]
+        nested = [(name, structure(child, refs=refs)) for name, child in sorted(schema.get("properties", {}).items())]
         for name, rows in nested:
             if rows:
                 lines.extend(["### Structure: " + code(name), "", *rows, ""])
-        definitions = schema.get("$defs", schema.get("definitions", {}))
+        definitions = [(name, child) for keyword in ("$defs", "definitions") for name, child in sorted(schema.get(keyword, {}).items())]
         if definitions:
             lines.extend(["### Referenced types", ""])
-            for name, child in sorted(definitions.items()):
-                lines.extend(["#### " + code(name), "", code(type_text(child)), "", description(child), ""])
-                lines.extend(field_table(child) or structure(child))
+            for name, child in definitions:
+                lines.extend(["#### " + title + " type " + text(name), "", type_markdown(child, refs), "", description(child), ""])
+                lines.extend(field_table(child, refs) or structure(child, refs=refs))
                 lines.append("")
         if schema.get("examples"):
             lines.extend(["### Upstream examples (not replay-verified)", "", fence(schema["examples"]), ""])

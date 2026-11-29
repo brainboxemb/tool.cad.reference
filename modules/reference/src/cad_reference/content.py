@@ -45,17 +45,22 @@ def solidcraft_content(out, content, item, history):
         doc = prefix / "commands" / f"{key}.md"
         raw = prefix / "commands" / f"{key}.json"
         describe = prefix / "describe" / f"{key}.json"
-        lines = [text(record.get("label", key)), "", link("Registry JSON", native_link(doc, raw)), ""]
+        sources = [link("Registry JSON", native_link(doc, raw))]
+        lines = []
         if (out / describe).is_file():
             matches = [row for row in read(out / describe) if row.get("id") == key]
             if len(matches) != 1:
                 raise ValueError(f"Incorrect describe evidence: {key}")
-            lines.extend([link("Exact engine.describe JSON", native_link(doc, describe)), ""])
+            sources.append(link("Exact engine.describe JSON", native_link(doc, describe)))
+            schema = matches[0].get("input")
+            if not isinstance(schema, dict) or not schema.get("description"):
+                lines.extend([text(record.get("label", key)), ""])
             for field in ("input", "output"):
                 if field in matches[0]:
                     lines.extend(schema_markdown(matches[0][field], f"{field.title()} JSON Schema"))
         else:
-            lines.extend(["Typed schema not captured for this version and command.", ""])
+            lines.extend([text(record.get("label", key)), "", "Typed schema not captured for this version and command.", ""])
+        lines[:0] = [" · ".join(sources), ""]
         lines.extend(["## Registry metadata", "", "Native parameter summary:", "", fence(str(record.get("params", "")), "text"), "", fence(record), "", *schema_history(history.get(key, []), version, key)])
         write_page(content, doc, key, lines, referenceBackend="solidcraft", referenceVersion=version, referenceCategory=group, referenceKind="command")
     lines = [f"{len(ids)} registered commands.", "", link("Full registry JSON", native_link(relative, prefix / "commands.json")), "",

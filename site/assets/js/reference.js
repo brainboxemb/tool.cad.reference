@@ -4,6 +4,30 @@
   const body = root?.querySelector('.reference-markdown');
   if (!body) return;
 
+  // Without JS the native disclosure stays usable at every viewport.
+  const sidebar = document.querySelector('.reference-sidebar > details');
+  const desktop = matchMedia('(min-width: 901px)');
+  const setSidebar = () => { if (sidebar) sidebar.open = desktop.matches; };
+  setSidebar();
+  desktop.addEventListener('change', setSidebar);
+
+  function revealAnchor() {
+    if (!location.hash) return;
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+    const target = document.getElementById(id);
+    if (!target || !body.contains(target)) return;
+    for (let node = target; node && node !== body; node = node.parentElement) {
+      if (node.tagName === 'DETAILS') node.open = true;
+    }
+    requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
+  }
+  window.addEventListener('hashchange', revealAnchor);
+  body.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash === location.hash) revealAnchor();
+  });
+
   function groupHeading(heading, tag, className) {
     const group = document.createElement(tag);
     group.className = className;
@@ -130,4 +154,5 @@
       body.prepend(nav);
     }
   }
+  revealAnchor();
 })();

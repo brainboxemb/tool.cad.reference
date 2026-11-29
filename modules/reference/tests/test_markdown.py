@@ -24,3 +24,18 @@ class MarkdownTests(unittest.TestCase):
         self.assertIn(r"\|", code("number | null"))
         self.assertTrue(fence("a ``` b").startswith("````json"))
         self.assertIn("Upstream returned null", "\n".join(schema_markdown(None, "Input")))
+
+    def test_scoped_type_links_and_prose(self):
+        schema = {
+            "properties": {"length": {"$ref": "#/$defs/LengthExpr", "description": "Length.", "default": 1},
+                           "other": {"$ref": "external.json#/$defs/LengthExpr"}},
+            "$defs": {"LengthExpr": {"type": "number"}}
+        }
+        body = "\n".join(schema_markdown(schema, "Input JSON Schema"))
+        self.assertIn("[` LengthExpr `](#input-json-schema-type-lengthexpr)", body)
+        self.assertIn("#### Input JSON Schema type LengthExpr", body)
+        self.assertEqual(body.count("](#input-json-schema-type-lengthexpr)"), 1)
+        self.assertIn("Length. default:", body)
+        self.assertNotIn("Length.;", body)
+        output = "\n".join(schema_markdown(schema, "Output JSON Schema"))
+        self.assertIn("#output-json-schema-type-lengthexpr", output)
