@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.42.0/commands/solid.pattern.path.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/solid.pattern.path.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/solid.pattern.path.json)
+
 Pattern on Path
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/solid.pattern.path.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/solid.pattern.path.json)
 
 ## Input JSON Schema
 

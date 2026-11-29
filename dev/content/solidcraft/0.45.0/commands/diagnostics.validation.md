@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/diagnostics.validation.html"
 }
 
-Validation
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/diagnostics.validation.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/diagnostics.validation.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/diagnostics.validation.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/diagnostics.validation.json)
 
 ## Input JSON Schema
 
@@ -20,19 +16,19 @@ Read, or set, when SMLib's full check runs on the features computed from now on.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` mode ` | ` ValidationMode \| null ` | No | The mode to compute features under from now on. Default: leave it as it is. The results already there stand until their features are computed again (\`timeline.compute\_all\`).; default: ` null ` |
+| ` mode ` | [` ValidationMode `](#input-json-schema-type-validationmode) \| ` null ` | No | The mode to compute features under from now on. Default: leave it as it is. The results already there stand until their features are computed again (\`timeline.compute\_all\`). default: ` null ` |
 
 
 ### Structure: ` mode `
 
-- ` anyOf 1 ` — ` ValidationMode `
+- ` anyOf 1 ` — [` ValidationMode `](#input-json-schema-type-validationmode)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` ValidationMode `
+#### Input JSON Schema type ValidationMode
 
-` "each_step" \| "each_feature" \| "off" `
+` "each_step" ` \| ` "each_feature" ` \| ` "off" `
 
 When SMLib's full check runs while features are computed.
 
@@ -96,15 +92,15 @@ The reply of \`diagnostics.validation\`.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` mode ` | ` ValidationMode ` | Yes | The mode features are computed under now. |
-| ` previous ` | ` ValidationMode ` | Yes | The mode before this call. |
+| ` mode ` | [` ValidationMode `](#output-json-schema-type-validationmode) | Yes | The mode features are computed under now. |
+| ` previous ` | [` ValidationMode `](#output-json-schema-type-validationmode) | Yes | The mode before this call. |
 
 
 ### Referenced types
 
-#### ` ValidationMode `
+#### Output JSON Schema type ValidationMode
 
-` "each_step" \| "each_feature" \| "off" `
+` "each_step" ` \| ` "each_feature" ` \| ` "off" `
 
 When SMLib's full check runs while features are computed.
 

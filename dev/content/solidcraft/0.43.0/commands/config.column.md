@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/config.column.html"
 }
 
-Configuration Column
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/config.column.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/config.column.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/config.column.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/config.column.json)
 
 ## Input JSON Schema
 
@@ -21,9 +17,9 @@ Add a column to the configuration table, or delete one: give exactly one of \`pa
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` appearance ` | ` string ` | No | A body, by name: its look in each row. |
-| ` component_appearance ` | ` ComponentKey ` | No | A component, by name or id, or an occurrence by name (its component): its look in each row. |
-| ` delete ` | ` boolean \| null ` | No | Delete the column instead of adding it. Default: false.; default: ` null ` |
-| ` face_appearance ` | ` not specified \| not specified \| string ` | No | A face, whose look each row sets; to delete its column (with \`delete\`), the column's key as \`config.table\` lists it. |
+| ` component_appearance ` | [` ComponentKey `](#input-json-schema-type-componentkey) | No | A component, by name or id, or an occurrence by name (its component): its look in each row. |
+| ` delete ` | ` boolean \| null ` | No | Delete the column instead of adding it. Default: false. default: ` null ` |
+| ` face_appearance ` | ` not specified ` \| ` not specified ` \| ` string ` | No | A face, whose look each row sets; to delete its column (with \`delete\`), the column's key as \`config.table\` lists it. |
 | ` feature ` | ` string ` | No | A feature, by name: whether each row suppresses it. |
 | ` material ` | ` string ` | No | A body, by name: its material in each row. |
 | ` param ` | ` string ` | No | A parameter, by name: its value in each row. |
@@ -31,9 +27,9 @@ Add a column to the configuration table, or delete one: give exactly one of \`pa
 
 ### Structure: ` face_appearance `
 
-- ` anyOf 1 ` — ` not specified \| not specified `: A face: \`\{body, point\}\` picks the face of the body (by name) at the point \[x, y, z\] (world, mm), which must be on a solid's face; or \`\{target\}\` gives a face column's target as \`config.table\` lists it.
+- ` anyOf 1 ` — ` not specified ` \| ` not specified `: A face: \`\{body, point\}\` picks the face of the body (by name) at the point \[x, y, z\] (world, mm), which must be on a solid's face; or \`\{target\}\` gives a face column's target as \`config.table\` lists it.
     - ` body ` — ` string `
-    - ` point ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` point ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
     - ` target ` — ` object `
     - ` anyOf 1 ` — ` not specified `
@@ -42,9 +38,9 @@ Add a column to the configuration table, or delete one: give exactly one of \`pa
 
 ### Referenced types
 
-#### ` ComponentKey `
+#### Input JSON Schema type ComponentKey
 
-` string \| integer `
+` string ` \| ` integer `
 
 A component's name or id, or an occurrence's name (its component).
 
@@ -189,14 +185,14 @@ What \`config.table\` and \`config.rules\` return.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` active ` | ` string \| null ` | Yes | The active row's name, or \`null\`. |
-| ` columns ` | ` array<string> ` | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
+| ` columns ` | ` array< `` string `` > ` | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
 | ` matches ` | ` boolean ` | Yes | Whether the design still has the active row's values. |
-| ` rows ` | ` array<ConfigTableRow> ` | Yes | The rows, in order. |
+| ` rows ` | ` array< `[` ConfigTableRow `](#output-json-schema-type-configtablerow)` > ` | Yes | The rows, in order. |
 | ` rules ` | ` array<any> ` | Yes | The rules, in the order they run: \`\{id, name, enabled, condition, effect\}\` each. |
 | ` style_error ` | ` string \| null ` | Yes | Why the style columns' state couldn't be worked out. |
 | ` style_status ` | ` array \| null ` | Yes | Each style column's state, when it could be worked out. |
-| ` targets ` | ` array<ConfigTarget> ` | Yes | Each column: its key, a label to show, and what it drives. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` targets ` | ` array< `[` ConfigTarget `](#output-json-schema-type-configtarget)` > ` | Yes | Each column: its key, a label to show, and what it drives. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` columns `
@@ -209,7 +205,7 @@ What \`config.table\` and \`config.rules\` return.
 
 ### Structure: ` rows `
 
-- ` Array item ` — ` ConfigTableRow `
+- ` Array item ` — [` ConfigTableRow `](#output-json-schema-type-configtablerow)
 
 ### Structure: ` rules `
 
@@ -221,11 +217,11 @@ What \`config.table\` and \`config.rules\` return.
 
 ### Structure: ` targets `
 
-- ` Array item ` — ` ConfigTarget `
+- ` Array item ` — [` ConfigTarget `](#output-json-schema-type-configtarget)
 
 ### Referenced types
 
-#### ` ConfigTableRow `
+#### Output JSON Schema type ConfigTableRow
 
 ` object `
 
@@ -233,12 +229,12 @@ One row of the table.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` id ` | ` integer ` | Yes | Its fixed id: a rename keeps it.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` id ` | ` integer ` | Yes | Its fixed id: a rename keeps it. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
 | ` values ` | ` object ` | Yes | Its cell for each column, by column key. |
 
 
-#### ` ConfigTarget `
+#### Output JSON Schema type ConfigTarget
 
 ` object `
 

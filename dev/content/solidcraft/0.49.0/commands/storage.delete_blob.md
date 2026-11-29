@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/storage.delete_blob.html"
 }
 
-Delete Plugin File
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/storage.delete_blob.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/storage.delete_blob.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/storage.delete_blob.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/storage.delete_blob.json)
 
 ## Input JSON Schema
 

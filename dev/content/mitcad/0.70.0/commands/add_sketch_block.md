@@ -23,10 +23,10 @@ Create Block: a sketch's points and curves become a named block of the design an
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "add_sketch_block" ` | Yes |  |
-| ` items ` | ` array<string> ` | Yes | Its points and curves (p3, c4) |
+| ` items ` | ` array< `` string `` > ` | Yes | Its points and curves (p3, c4) |
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` angle ` | ` number ` | No | Its base direction from the sketch's x axis, radians; default: ` 0 ` |
-| ` base ` | ` array<number> ` | No | Its base point, \[x, y\] in the sketch; the first item's first point when left out; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` base ` | ` array< `` number `` > ` | No | Its base point, \[x, y\] in the sketch; the first item's first point when left out; minItems: ` 2 `; maxItems: ` 2 ` |
 | ` name ` | ` string ` | No | Its name; Block\<n\> when left out |
 
 

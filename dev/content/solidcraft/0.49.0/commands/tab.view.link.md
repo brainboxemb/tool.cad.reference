@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/tab.view.link.html"
 }
 
-Link Cameras Between Views
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/tab.view.link.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/tab.view.link.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/tab.view.link.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/tab.view.link.json)
 
 ## Input JSON Schema
 
@@ -20,17 +16,17 @@ Link Cameras Between Views
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` mode ` | ` TabViewLinkMode ` | Yes |  |
-| ` window ` | ` integer \| null ` | No | The target window. Defaults to the last focused window.; minimum: ` 0 `; format: ` "uint32" ` |
+| ` mode ` | [` TabViewLinkMode `](#input-json-schema-type-tabviewlinkmode) | Yes |  |
+| ` window ` | ` integer \| null ` | No | The target window. Defaults to the last focused window. minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Referenced types
 
-#### ` TabViewLinkMode `
+#### Input JSON Schema type TabViewLinkMode
 
 ` string `
 
-Which camera components are linked across the visible Model views.; enum: ` ["off", "orientation", "zoom", "both"] `
+Which camera components are linked across the visible Model views. enum: ` ["off", "orientation", "zoom", "both"] `
 
 
 ### Exact Input JSON Schema
@@ -82,18 +78,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` mode ` | ` TabViewLinkMode ` | Yes |  |
+| ` mode ` | [` TabViewLinkMode `](#output-json-schema-type-tabviewlinkmode) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` window ` | ` integer \| null ` | No | The target window. Defaults to the last focused window.; minimum: ` 0 `; format: ` "uint32" ` |
+| ` window ` | ` integer \| null ` | No | The target window. Defaults to the last focused window. minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Referenced types
 
-#### ` TabViewLinkMode `
+#### Output JSON Schema type TabViewLinkMode
 
 ` string `
 
-Which camera components are linked across the visible Model views.; enum: ` ["off", "orientation", "zoom", "both"] `
+Which camera components are linked across the visible Model views. enum: ` ["off", "orientation", "zoom", "both"] `
 
 
 ### Exact Output JSON Schema

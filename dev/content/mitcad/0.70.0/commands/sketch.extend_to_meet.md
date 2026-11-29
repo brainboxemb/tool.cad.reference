@@ -23,8 +23,8 @@ Extend to Meet: two curves (line + line, line + arc, arc + arc) extended or shor
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` a ` | ` string ` | Yes | The first curve (c\<n\>), a line or an arc |
-| ` at_a ` | ` array<number> ` | Yes | The pick on the first curve: the part that stays: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` at_b ` | ` array<number> ` | Yes | The pick on the second curve: the part that stays: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at_a ` | ` array< `` number `` > ` | Yes | The pick on the first curve: the part that stays: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at_b ` | ` array< `` number `` > ` | Yes | The pick on the second curve: the part that stays: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
 | ` b ` | ` string ` | Yes | The second curve (c\<n\>) |
 | ` cmd ` | ` "sketch.extend_to_meet" ` | Yes |  |
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |

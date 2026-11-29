@@ -25,7 +25,7 @@ Changes an equal spacing. Its reference: model\_reference \{"command": "sketch.e
 | ` cmd ` | ` "sketch.edit_equal_spacing" ` | Yes |  |
 | ` constraint ` | ` string ` | Yes | The equal spacing (k\<n\>) |
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` anchors ` | ` array<string> ` | No | Its anchors |
+| ` anchors ` | ` array< `` string `` > ` | No | Its anchors |
 | ` direction ` | ` string ` | No | along: the line (c\<n\>) |
 | ` keep_order ` | ` boolean ` | No | Keep the anchors' order; default: ` false ` |
 | ` mode ` | ` string ` | No | What the intervals measure; enum: ` ["horizontal", "vertical", "along", "point_to_point"] ` |

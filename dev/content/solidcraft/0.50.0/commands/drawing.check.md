@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/drawing.check.html"
 }
 
-Check Drawing
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.check.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.check.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.check.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.check.json)
 
 ## Input JSON Schema
 
@@ -49,30 +45,30 @@ What \`drawing.check\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` counts ` | ` array<KindCount> ` | Yes | Each kind found, with how many, in the schema's order. |
-| ` coverage ` | ` array<Coverage> ` | Yes | Each feature of the design, in timeline order. Not findings: a script reads the two apart. |
-| ` coverage_counts ` | ` array<StateCount> ` | Yes | Each state found, with how many, in the schema's order. |
-| ` findings ` | ` array<Finding> ` | Yes | In sheet order, then by the record each names. |
+| ` counts ` | ` array< `[` KindCount `](#output-json-schema-type-kindcount)` > ` | Yes | Each kind found, with how many, in the schema's order. |
+| ` coverage ` | ` array< `[` Coverage `](#output-json-schema-type-coverage)` > ` | Yes | Each feature of the design, in timeline order. Not findings: a script reads the two apart. |
+| ` coverage_counts ` | ` array< `[` StateCount `](#output-json-schema-type-statecount)` > ` | Yes | Each state found, with how many, in the schema's order. |
+| ` findings ` | ` array< `[` Finding `](#output-json-schema-type-finding)` > ` | Yes | In sheet order, then by the record each names. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 | ` sheet ` | ` string \| null ` | No | The sheet checked, by id, when the request named one. |
 
 
 ### Structure: ` counts `
 
-- ` Array item ` — ` KindCount `
+- ` Array item ` — [` KindCount `](#output-json-schema-type-kindcount)
 
 ### Structure: ` coverage `
 
-- ` Array item ` — ` Coverage `
+- ` Array item ` — [` Coverage `](#output-json-schema-type-coverage)
 
 ### Structure: ` coverage_counts `
 
-- ` Array item ` — ` StateCount `
+- ` Array item ` — [` StateCount `](#output-json-schema-type-statecount)
 
 ### Structure: ` findings `
 
-- ` Array item ` — ` Finding `
+- ` Array item ` — [` Finding `](#output-json-schema-type-finding)
 
 ### Structure: ` param_warnings `
 
@@ -80,9 +76,9 @@ What \`drawing.check\` returns.
 
 ### Referenced types
 
-#### ` CheckedKind `
+#### Output JSON Schema type CheckedKind
 
-` string \| "title_block" \| "view_label" `
+` string ` \| ` "title_block" ` \| ` "view_label" `
 
 What kind of record a finding names.
 
@@ -90,7 +86,7 @@ What kind of record a finding names.
 - ` oneOf 2 ` — ` "title_block" `: A sheet's title block: its id is the sheet's.
 - ` oneOf 3 ` — ` "view_label" `: A view's label: its id is the view's.
 
-#### ` CheckedObject `
+#### Output JSON Schema type CheckedObject
 
 ` object `
 
@@ -99,11 +95,11 @@ The record a finding names.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` id ` | ` string ` | Yes |  |
-| ` kind ` | ` CheckedKind ` | Yes |  |
+| ` kind ` | [` CheckedKind `](#output-json-schema-type-checkedkind) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Coverage `
+#### Output JSON Schema type Coverage
 
 ` object `
 
@@ -113,15 +109,15 @@ One feature of the design, and whether the drawing dimensions or notes it. This 
 | --- | --- | --- | --- |
 | ` feature ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | Its name in the timeline. |
-| ` state ` | ` CoverageState ` | Yes |  |
-| ` by ` | ` array<CheckedObject> ` | No | The dimensions and notes that point at a face it made. |
+| ` state ` | [` CoverageState `](#output-json-schema-type-coveragestate) | Yes |  |
+| ` by ` | ` array< `[` CheckedObject `](#output-json-schema-type-checkedobject)` > ` | No | The dimensions and notes that point at a face it made. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` why ` | ` string \| null ` | No | Why it is unknown or not applicable, in words. |
 
 
-#### ` CoverageState `
+#### Output JSON Schema type CoverageState
 
-` "covered" \| "not_covered" \| "unknown" \| "not_applicable" `
+` "covered" ` \| ` "not_covered" ` \| ` "unknown" ` \| ` "not_applicable" `
 
 Whether the drawing dimensions or notes a feature. A closed list, as \[\`FindingKind\`\] is.
 
@@ -130,7 +126,7 @@ Whether the drawing dimensions or notes a feature. A closed list, as \[\`Finding
 - ` oneOf 3 ` — ` "unknown" `: The faces it made that a view draws aren't named from exact history.
 - ` oneOf 4 ` — ` "not_applicable" `: It makes no face a view draws, or it is suppressed or rolled back.
 
-#### ` Finding `
+#### Output JSON Schema type Finding
 
 ` object `
 
@@ -138,8 +134,8 @@ One thing that makes the drawing wrong or incomplete.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` kind ` | ` FindingKind ` | Yes |  |
-| ` object ` | ` CheckedObject ` | Yes |  |
+| ` kind ` | [` FindingKind `](#output-json-schema-type-findingkind) | Yes |  |
+| ` object ` | [` CheckedObject `](#output-json-schema-type-checkedobject) | Yes |  |
 | ` sheet ` | ` string ` | Yes | The sheet it is on, by id. |
 | ` why ` | ` string ` | Yes | Why, in words. |
 | ` cell ` | ` string \| null ` | No | A title block finding's cell, by name. |
@@ -148,9 +144,9 @@ One thing that makes the drawing wrong or incomplete.
 | ` item ` | ` string \| null ` | No | A parts list row, by item (\`1.2\`). |
 
 
-#### ` FindingKind `
+#### Output JSON Schema type FindingKind
 
-` "lost" \| "ambiguous" \| "unmeasurable" \| "suppressed" \| "failed" \| "overridden" \| "out_of_date" \| "nothing_shown" \| "empty_field" \| "not_ballooned" \| "outside_sheet" `
+` "lost" ` \| ` "ambiguous" ` \| ` "unmeasurable" ` \| ` "suppressed" ` \| ` "failed" ` \| ` "overridden" ` \| ` "out_of_date" ` \| ` "nothing_shown" ` \| ` "empty_field" ` \| ` "not_ballooned" ` \| ` "outside_sheet" `
 
 What a finding is. A closed list: a new kind is a change of this schema, so a script can rely on the set.
 
@@ -166,7 +162,7 @@ What a finding is. A closed list: a new kind is a change of this schema, so a sc
 - ` oneOf 10 ` — ` "not_ballooned" `: A parts list row no balloon points at.
 - ` oneOf 11 ` — ` "outside_sheet" `: A view outside its sheet's drawing space or over its title block, or another object off the paper.
 
-#### ` KindCount `
+#### Output JSON Schema type KindCount
 
 ` object `
 
@@ -175,11 +171,11 @@ How many findings there are of one kind.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` count ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` kind ` | ` FindingKind ` | Yes |  |
+| ` kind ` | [` FindingKind `](#output-json-schema-type-findingkind) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` StateCount `
+#### Output JSON Schema type StateCount
 
 ` object `
 
@@ -188,7 +184,7 @@ How many features are in one state.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` count ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` state ` | ` CoverageState ` | Yes |  |
+| ` state ` | [` CoverageState `](#output-json-schema-type-coveragestate) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

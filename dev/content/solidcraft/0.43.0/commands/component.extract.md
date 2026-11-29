@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/component.extract.html"
 }
 
-Extract to File
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/component.extract.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/component.extract.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/component.extract.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/component.extract.json)
 
 ## Input JSON Schema
 
@@ -20,13 +16,13 @@ Move a component's history, subcomponents and their joints into a design file of
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` ComponentRef ` | Yes | The component to extract, by id or name. |
-| ` path ` | ` string ` | Yes | The design file to write, a \`.sc\`.; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component to extract, by id or name. |
+| ` path ` | ` string ` | Yes | The design file to write, a \`.sc\`. maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
 
 
 ### Referenced types
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
@@ -78,15 +74,15 @@ What \`component.extract\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | The component's bodies, by name. |
-| ` component ` | ` integer ` | Yes | The component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` copies ` | ` array<CopyInfo> ` | Yes | Components that build the same bodies (see \`component.replace\_with\_link\`). |
-| ` feature ` | ` integer ` | Yes | The Import feature that now holds its bodies, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` bodies ` | ` array< `` string `` > ` | Yes | The component's bodies, by name. |
+| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` copies ` | ` array< `[` CopyInfo `](#output-json-schema-type-copyinfo)` > ` | Yes | Components that build the same bodies (see \`component.replace\_with\_link\`). |
+| ` feature ` | ` integer ` | Yes | The Import feature that now holds its bodies, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` file ` | ` string ` | Yes | The file written. |
-| ` notices ` | ` array<string> ` | Yes | What stays behind in this design. |
+| ` notices ` | ` array< `` string `` > ` | Yes | What stays behind in this design. |
 | ` path ` | ` string ` | Yes | The file as the link stores it. |
-| ` warnings ` | ` array<string> ` | Yes | Joints to check. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` warnings ` | ` array< `` string `` > ` | Yes | Joints to check. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -95,7 +91,7 @@ What \`component.extract\` returns.
 
 ### Structure: ` copies `
 
-- ` Array item ` — ` CopyInfo `
+- ` Array item ` — [` CopyInfo `](#output-json-schema-type-copyinfo)
 
 ### Structure: ` notices `
 
@@ -111,7 +107,7 @@ What \`component.extract\` returns.
 
 ### Referenced types
 
-#### ` CopyInfo `
+#### Output JSON Schema type CopyInfo
 
 ` object `
 
@@ -119,7 +115,7 @@ A component, by id and name.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string \| null ` | Yes |  |
 
 

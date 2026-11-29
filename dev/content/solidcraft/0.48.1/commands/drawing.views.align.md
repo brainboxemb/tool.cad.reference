@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/drawing.views.align.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.views.align.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.views.align.json)
+
 Align Views
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.views.align.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.views.align.json)
 
 ## Input JSON Schema
 

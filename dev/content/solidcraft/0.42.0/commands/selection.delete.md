@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/selection.delete.html"
 }
 
-Delete
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/selection.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/selection.delete.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/selection.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/selection.delete.json)
 
 ## Input JSON Schema
 
@@ -20,76 +16,76 @@ Delete what is selected, in one undo step: sketch entities (while sketching), ti
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` canvases ` | ` IdList \| null ` | No | Canvases and decals to delete, by id or name. Only the first 10000 are read. |
-| ` components ` | ` IdList \| null ` | No | Components to delete, by id or name (not the design itself). Only the first 10000 are read. |
-| ` dry_run ` | ` boolean \| null ` | No | Only report what would be deleted and what would fail, and change nothing. Default: false.; default: ` null ` |
-| ` items ` | ` SelectionItems \| null ` | No | What to delete, as selection items: \`\{"type": "feature", "id": 3\}\`, \`\{"type": "body", "name": "Body1"\}\`, \`\{"type": "sketch\_curve", "id": "c1"\}\` and so on. At most 10000. Items that can't be deleted (an origin plane, an edge or vertex, a profile outside the sketch being edited) are named in \`skipped\`. |
-| ` joints ` | ` JointList \| null ` | No | Joints to delete, by id or name (at most 10000). |
-| ` occurrences ` | ` IdList \| null ` | No | Occurrences to delete, by id or name. One goes alone while its component has others; the last one takes the component. Only the first 10000 are read. |
-| ` point_clouds ` | ` IdList \| null ` | No | Point clouds to delete, by id or name. Only the first 10000 are read. |
+| ` canvases ` | [` IdList `](#input-json-schema-type-idlist) \| ` null ` | No | Canvases and decals to delete, by id or name. Only the first 10000 are read. |
+| ` components ` | [` IdList `](#input-json-schema-type-idlist) \| ` null ` | No | Components to delete, by id or name (not the design itself). Only the first 10000 are read. |
+| ` dry_run ` | ` boolean \| null ` | No | Only report what would be deleted and what would fail, and change nothing. Default: false. default: ` null ` |
+| ` items ` | [` SelectionItems `](#input-json-schema-type-selectionitems) \| ` null ` | No | What to delete, as selection items: \`\{"type": "feature", "id": 3\}\`, \`\{"type": "body", "name": "Body1"\}\`, \`\{"type": "sketch\_curve", "id": "c1"\}\` and so on. At most 10000. Items that can't be deleted (an origin plane, an edge or vertex, a profile outside the sketch being edited) are named in \`skipped\`. |
+| ` joints ` | [` JointList `](#input-json-schema-type-jointlist) \| ` null ` | No | Joints to delete, by id or name (at most 10000). |
+| ` occurrences ` | [` IdList `](#input-json-schema-type-idlist) \| ` null ` | No | Occurrences to delete, by id or name. One goes alone while its component has others; the last one takes the component. Only the first 10000 are read. |
+| ` point_clouds ` | [` IdList `](#input-json-schema-type-idlist) \| ` null ` | No | Point clouds to delete, by id or name. Only the first 10000 are read. |
 
 
 ### Structure: ` canvases `
 
-- ` anyOf 1 ` — ` IdList `
+- ` anyOf 1 ` — [` IdList `](#input-json-schema-type-idlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` components `
 
-- ` anyOf 1 ` — ` IdList `
+- ` anyOf 1 ` — [` IdList `](#input-json-schema-type-idlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` items `
 
-- ` anyOf 1 ` — ` SelectionItems `
+- ` anyOf 1 ` — [` SelectionItems `](#input-json-schema-type-selectionitems)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` joints `
 
-- ` anyOf 1 ` — ` JointList `
+- ` anyOf 1 ` — [` JointList `](#input-json-schema-type-jointlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` occurrences `
 
-- ` anyOf 1 ` — ` IdList `
+- ` anyOf 1 ` — [` IdList `](#input-json-schema-type-idlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` point_clouds `
 
-- ` anyOf 1 ` — ` IdList `
+- ` anyOf 1 ` — [` IdList `](#input-json-schema-type-idlist)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` IdList `
+#### Input JSON Schema type IdList
 
-` array<string \| integer> `
+` array< `` string ` \| ` integer `` > `
 
 Ids (numbers) or names. Anything else is ignored.
 
-- ` Array item ` — ` string \| integer `
+- ` Array item ` — ` string ` \| ` integer `
     - ` anyOf 1 ` — ` string `
     - ` anyOf 2 ` — ` integer `: minimum: ` 0 `
 
-#### ` JointList `
+#### Input JSON Schema type JointList
 
-` array<string \| integer> `
+` array< `` string ` \| ` integer `` > `
 
-Joint ids (numbers) or names.; maxItems: ` 10000 `
+Joint ids (numbers) or names. maxItems: ` 10000 `
 
-- ` Array item ` — ` string \| integer `
+- ` Array item ` — ` string ` \| ` integer `
     - ` anyOf 1 ` — ` string `
     - ` anyOf 2 ` — ` integer `: minimum: ` 0 `
 
-#### ` SelectionItems `
+#### Input JSON Schema type SelectionItems
 
-` array<object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object> `
+` array< `` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `` > `
 
-Selection items: objects with a \`type\` and the keys that type needs.; maxItems: ` 10000 `
+Selection items: objects with a \`type\` and the keys that type needs. maxItems: ` 10000 `
 
-- ` Array item ` — ` object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object `
+- ` Array item ` — ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
     - ` anyOf 1 ` — ` object `
-        - ` path ` — ` array<integer> ` (required in this object)
+        - ` path ` — ` array< `` integer `` > ` (required in this object)
             - ` Array item ` — ` integer `: minimum: ` 0 `
         - ` type ` — ` string ` (required in this object): enum: ` ["occurrence"] `
     - ` anyOf 2 ` — ` object `
@@ -98,13 +94,13 @@ Selection items: objects with a \`type\` and the keys that type needs.; maxItems
     - ` anyOf 3 ` — ` object `
         - ` body ` — ` string ` (required in this object)
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `
-        - ` point ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` point ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` type ` — ` string ` (required in this object): enum: ` ["edge"] `
     - ` anyOf 4 ` — ` object `
         - ` body ` — ` string ` (required in this object)
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `
-        - ` point ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` point ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` type ` — ` string ` (required in this object): enum: ` ["face"] `
     - ` anyOf 5 ` — ` object `
@@ -146,7 +142,7 @@ Selection items: objects with a \`type\` and the keys that type needs.; maxItems
         - ` type ` — ` string ` (required in this object): enum: ` ["axis"] `
     - ` anyOf 16 ` — ` object `
         - ` body ` — ` string ` (required in this object)
-        - ` point ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` point ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` type ` — ` string ` (required in this object): enum: ` ["vertex"] `
 
@@ -638,12 +634,12 @@ What \`selection.delete\` returns. With \`dry\_run\` it says what would happen.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | The bodies still there that got a Remove feature, by name. |
-| ` deleted ` | ` array<string> ` | Yes | The names of the timeline features that went (or would go), the selected ones and those that depended on them. |
-| ` deleted_joints ` | ` array<integer> ` | Yes | The ids of the joints that went (or would go): the ones asked for, and those on an occurrence deleted. |
-| ` skipped ` | ` array<string> ` | Yes | Why some items were not deleted (an origin plane, an edge or vertex, …), each reason once. |
-| ` would_fail ` | ` array<string> ` | Yes | The names of the features that would fail (or now fail) to rebuild without what went, also those after a rolled-back marker. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` bodies ` | ` array< `` string `` > ` | Yes | The bodies still there that got a Remove feature, by name. |
+| ` deleted ` | ` array< `` string `` > ` | Yes | The names of the timeline features that went (or would go), the selected ones and those that depended on them. |
+| ` deleted_joints ` | ` array< `` integer `` > ` | Yes | The ids of the joints that went (or would go): the ones asked for, and those on an occurrence deleted. |
+| ` skipped ` | ` array< `` string `` > ` | Yes | Why some items were not deleted (an origin plane, an edge or vertex, …), each reason once. |
+| ` would_fail ` | ` array< `` string `` > ` | Yes | The names of the features that would fail (or now fail) to rebuild without what went, also those after a rolled-back marker. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

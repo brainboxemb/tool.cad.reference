@@ -25,7 +25,7 @@ Pastes copied sketch geometry (a sketch\_fragment answer's fragment, of a 3D or 
 | ` cmd ` | ` "sketch3d.paste" ` | Yes |  |
 | ` fragment ` | ` object ` | Yes | The fragment |
 | ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` at ` | ` array<number> ` | No | Where the copy's base point goes: \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 ` |
+| ` at ` | ` array< `` number `` > ` | No | Where the copy's base point goes: \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 ` |
 | ` plane ` | ` string ` | No | The frame plane a planar copy lies on, through at; enum: ` ["xy", "yz", "zx"] ` |
 
 

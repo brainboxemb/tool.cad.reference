@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/view.history_layout.html"
 }
 
-History layout
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/view.history_layout.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/view.history_layout.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/view.history_layout.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/view.history_layout.json)
 
 ## Input JSON Schema
 
@@ -21,15 +17,15 @@ History layout
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` collapsed ` | ` boolean ` | No | True collapses the history, false opens it. |
-| ` dock ` | ` HistoryDock ` | No | Where the history sits. |
-| ` width ` | ` number ` | No | The history's width, 1 to 1000000.; minimum: ` 1.0 `; maximum: ` 1000000.0 `; format: ` "double" ` |
+| ` dock ` | [` HistoryDock `](#input-json-schema-type-historydock) | No | Where the history sits. |
+| ` width ` | ` number ` | No | The history's width, 1 to 1000000. minimum: ` 1.0 `; maximum: ` 1000000.0 `; format: ` "double" ` |
 
 
 ### Referenced types
 
-#### ` HistoryDock `
+#### Input JSON Schema type HistoryDock
 
-` string \| "browser" `
+` string ` \| ` "browser" `
 
 Where the history sits.
 
@@ -94,14 +90,14 @@ What \`view.history\_layout\` returns: the keys given, checked.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` collapsed ` | ` boolean \| null ` | No |  |
-| ` dock ` | ` HistoryDock \| null ` | No |  |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` dock ` | [` HistoryDock `](#output-json-schema-type-historydock) \| ` null ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` width ` | ` number \| null ` | No | format: ` "double" ` |
 
 
 ### Structure: ` dock `
 
-- ` anyOf 1 ` — ` HistoryDock `
+- ` anyOf 1 ` — [` HistoryDock `](#output-json-schema-type-historydock)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -110,9 +106,9 @@ What \`view.history\_layout\` returns: the keys given, checked.
 
 ### Referenced types
 
-#### ` HistoryDock `
+#### Output JSON Schema type HistoryDock
 
-` string \| "browser" `
+` string ` \| ` "browser" `
 
 Where the history sits.
 

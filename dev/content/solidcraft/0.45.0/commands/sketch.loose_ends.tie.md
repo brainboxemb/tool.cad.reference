@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/sketch.loose_ends.tie.html"
 }
 
-Tie Loose Ends
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.loose_ends.tie.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.loose_ends.tie.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.loose_ends.tie.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.loose_ends.tie.json)
 
 ## Input JSON Schema
 
@@ -20,33 +16,33 @@ Tie each untied end to what it touches: coincident with another curve's end, or 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` points ` | ` PointIds \| null ` | No | The untied ends to tie, by point id (default: every untied end). An id that isn't an untied end is left as it is. |
-| ` sketch ` | ` SketchTarget \| null ` | No |  |
+| ` points ` | [` PointIds `](#input-json-schema-type-pointids) \| ` null ` | No | The untied ends to tie, by point id (default: every untied end). An id that isn't an untied end is left as it is. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No |  |
 
 
 ### Structure: ` points `
 
-- ` anyOf 1 ` — ` PointIds `
+- ` anyOf 1 ` — [` PointIds `](#input-json-schema-type-pointids)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` PointIds `
+#### Input JSON Schema type PointIds
 
-` array<string> `
+` array< `` string `` > `
 
-Point ids, such as \`p3\`.; maxItems: ` 10000 `
+Point ids, such as \`p3\`. maxItems: ` 10000 `
 
 - ` Array item ` — ` string `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -118,10 +114,10 @@ What \`sketch.loose\_ends.tie\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints added, one per end tied. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | The ids of the constraints added, one per end tied. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` untied ` | ` array<UntiedEnd> ` | Yes | The untied ends left. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` untied ` | ` array< `[` UntiedEnd `](#output-json-schema-type-untiedend)` > ` | Yes | The untied ends left. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `
@@ -134,13 +130,13 @@ What \`sketch.loose\_ends.tie\` returns.
 
 ### Structure: ` untied `
 
-- ` Array item ` — ` UntiedEnd `
+- ` Array item ` — [` UntiedEnd `](#output-json-schema-type-untiedend)
 
 ### Referenced types
 
-#### ` Touches `
+#### Output JSON Schema type Touches
 
-` object \| object `
+` object ` \| ` object `
 
 What an untied end touches.
 
@@ -149,7 +145,7 @@ What an untied end touches.
 - ` oneOf 2 ` — ` object `: A curve, by id.
     - ` curve ` — ` string \| null ` (required in this object)
 
-#### ` UntiedEnd `
+#### Output JSON Schema type UntiedEnd
 
 ` object `
 
@@ -157,10 +153,10 @@ An end that touches another curve only by position.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array \| null ` | Yes | Where it is, in sketch coordinates.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array \| null ` | Yes | Where it is, in sketch coordinates. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` curve ` | ` string \| null ` | Yes | The curve it ends. |
 | ` point ` | ` string \| null ` | Yes | The end's point id. |
-| ` touches ` | ` Touches ` | Yes | What it touches: another curve's end, or a curve. |
+| ` touches ` | [` Touches `](#output-json-schema-type-touches) | Yes | What it touches: another curve's end, or a curve. |
 
 
 ### Exact Output JSON Schema

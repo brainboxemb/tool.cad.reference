@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/sketch.break_link.html"
 }
 
-Break Link
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.break_link.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.break_link.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.break_link.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.break_link.json)
 
 ## Input JSON Schema
 
@@ -20,25 +16,25 @@ Turn linked sketch geometry into normal sketch geometry, by its link or by any o
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` entities ` | ` EntityIds \| null ` | No | The ids of linked curves or points: each one's whole link is broken. Default: none. |
-| ` link ` | ` string \| null ` | No | A link's id (\`j1\`). Text only; anything else is read as left out.; default: ` null ` |
+| ` entities ` | [` EntityIds `](#input-json-schema-type-entityids) \| ` null ` | No | The ids of linked curves or points: each one's whole link is broken. Default: none. |
+| ` link ` | ` string \| null ` | No | A link's id (\`j1\`). Text only; anything else is read as left out. default: ` null ` |
 
 
 ### Structure: ` entities `
 
-- ` anyOf 1 ` — ` EntityIds `
+- ` anyOf 1 ` — [` EntityIds `](#input-json-schema-type-entityids)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` EntityIds `
+#### Input JSON Schema type EntityIds
 
-` string \| array<string> `
+` string ` \| ` array< `` string `` > `
 
 The id of a curve or point, or a list of ids (at most 10000).
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -111,10 +107,10 @@ What \`sketch.break\_link\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` broken ` | ` array<string> ` | Yes | The ids of the links that were broken. |
+| ` broken ` | ` array< `` string `` > ` | Yes | The ids of the links that were broken. |
 | ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` broken `

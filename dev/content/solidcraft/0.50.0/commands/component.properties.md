@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/component.properties.html"
 }
 
-Component Physical Properties
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/component.properties.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/component.properties.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/component.properties.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/component.properties.json)
 
 ## Input JSON Schema
 
@@ -20,32 +16,32 @@ Measure a component where its first placement puts it (every placement for the d
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` about ` | ` Point3 \| null ` | No | A point in mm, also given the total inertia about it (\`total.inertia\_about\`). |
-| ` component ` | ` ComponentRef ` | No | The component, by id or name. Default: the active component. |
+| ` about ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | A point in mm, also given the total inertia about it (\`total.inertia\_about\`). |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The component, by id or name. Default: the active component. |
 | ` descendants ` | ` boolean ` | No | Include the components and placements inside it. Default: \`true\`. |
 
 
 ### Structure: ` about `
 
-- ` anyOf 1 ` — ` Point3 `
+- ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
 A component's id (a number) or its name.
 
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -142,23 +138,23 @@ What \`component.properties\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<BodyProperties> ` | Yes |  |
+| ` bodies ` | ` array< `[` BodyProperties `](#output-json-schema-type-bodyproperties)` > ` | Yes |  |
 | ` body_count ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` component ` | ` integer ` | Yes | The component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` coordinate_frame ` | ` string ` | Yes | Always \`world\`. |
 | ` descendants ` | ` boolean ` | Yes | Whether what is inside the placement is included. |
 | ` name ` | ` string ` | Yes |  |
-| ` path ` | ` array<integer> ` | Yes | The placement measured, as occurrence ids from the top; empty for the design. |
+| ` path ` | ` array< `` integer `` > ` | Yes | The placement measured, as occurrence ids from the top; empty for the design. |
 | ` placement_count ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` total ` | ` TotalProperties ` | Yes |  |
+| ` total ` | [` TotalProperties `](#output-json-schema-type-totalproperties) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` physical_override ` | ` PhysicalOverrideSaved \| null ` | No | What robot exports use instead of the measured values (\`component.physical\_override\`), when one is saved. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` physical_override ` | [` PhysicalOverrideSaved `](#output-json-schema-type-physicaloverridesaved) \| ` null ` | No | What robot exports use instead of the measured values (\`component.physical\_override\`), when one is saved. |
 
 
 ### Structure: ` bodies `
 
-- ` Array item ` — ` BodyProperties `
+- ` Array item ` — [` BodyProperties `](#output-json-schema-type-bodyproperties)
 
 ### Structure: ` param_warnings `
 
@@ -170,12 +166,12 @@ What \`component.properties\` returns.
 
 ### Structure: ` physical_override `
 
-- ` anyOf 1 ` — ` PhysicalOverrideSaved `
+- ` anyOf 1 ` — [` PhysicalOverrideSaved `](#output-json-schema-type-physicaloverridesaved)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` BodyProperties `
+#### Output JSON Schema type BodyProperties
 
 ` object `
 
@@ -184,21 +180,21 @@ One body's measurements at one placement. Volume, density, mass, centre of mass 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` area_mm2 ` | ` number ` | Yes | format: ` "double" ` |
-| ` bbox ` | ` BoundingBox ` | Yes |  |
-| ` center_of_mass ` | ` array \| null ` | Yes | Its centre of mass, in world coordinates (mm).; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` bbox ` | [` BoundingBox `](#output-json-schema-type-boundingbox) | Yes |  |
+| ` center_of_mass ` | ` array \| null ` | Yes | Its centre of mass, in world coordinates (mm). minItems: ` 3 `; maxItems: ` 3 ` |
 | ` closed ` | ` boolean ` | Yes | Whether it is closed and consistently oriented. |
-| ` component ` | ` integer ` | Yes | The component it belongs to, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer ` | Yes | The component it belongs to, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` density_g_cm3 ` | ` number \| null ` | Yes | format: ` "double" ` |
-| ` inertia_g_mm2 ` | ` array \| null ` | Yes | The inertia tensor about its centre of mass, in world axes (g·mm²).; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` inertia_g_mm2 ` | ` array \| null ` | Yes | The inertia tensor about its centre of mass, in world axes (g·mm²). minItems: ` 3 `; maxItems: ` 3 ` |
 | ` mass_g ` | ` number \| null ` | Yes | format: ` "double" ` |
 | ` material ` | ` string ` | Yes | Its material's name. |
 | ` name ` | ` string ` | Yes |  |
-| ` path ` | ` array<integer> ` | Yes | The placement it is measured at, as occurrence ids from the top. |
+| ` path ` | ` array< `` integer `` > ` | Yes | The placement it is measured at, as occurrence ids from the top. |
 | ` volume_mm3 ` | ` number \| null ` | Yes | format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` BoundingBox `
+#### Output JSON Schema type BoundingBox
 
 ` object `
 
@@ -206,12 +202,12 @@ A body's box, in world coordinates (mm).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` min ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` InertiaAbout `
+#### Output JSON Schema type InertiaAbout
 
 ` object `
 
@@ -219,12 +215,12 @@ The inertia about the point \`about\` asked for.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` inertia_g_mm2 ` | ` array \| null ` | Yes | The total inertia tensor about it (g·mm²); null when it is not known.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` point ` | ` array<number> ` | Yes | The point, in mm.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` inertia_g_mm2 ` | ` array \| null ` | Yes | The total inertia tensor about it (g·mm²); null when it is not known. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array< `` number `` > ` | Yes | The point, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` PhysicalOverrideSaved `
+#### Output JSON Schema type PhysicalOverrideSaved
 
 ` object `
 
@@ -232,13 +228,13 @@ A component's saved physical override (\`component.physical\_override\`).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` mass ` | ` number ` | Yes | The mass, in kg.; format: ` "double" ` |
-| ` com ` | ` array \| null ` | No | The centre of mass in the component's frame, in mm; left out for the measured one.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` mass ` | ` number ` | Yes | The mass, in kg. format: ` "double" ` |
+| ` com ` | ` array \| null ` | No | The centre of mass in the component's frame, in mm; left out for the measured one. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` inertia ` | ` array \| null ` | No | The inertia \[xx, yy, zz, xy, xz, yz\] about the centre of mass along the component's axes, in kg m²; left out for the measured one scaled to the mass.; minItems: ` 6 `; maxItems: ` 6 ` |
+| ` inertia ` | ` array \| null ` | No | The inertia \[xx, yy, zz, xy, xz, yz\] about the centre of mass along the component's axes, in kg m²; left out for the measured one scaled to the mass. minItems: ` 6 `; maxItems: ` 6 ` |
 
 
-#### ` TotalProperties `
+#### Output JSON Schema type TotalProperties
 
 ` object `
 
@@ -246,21 +242,21 @@ The totals of a physical-properties measurement, over the closed bodies unless s
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` area_mm2 ` | ` number ` | Yes | The area of all bodies, closed or not.; format: ` "double" ` |
-| ` bbox ` | ` BoundingBox \| null ` | Yes | The box around all bodies; null when there are none. |
-| ` center_of_mass ` | ` array \| null ` | Yes | The centre of mass (mm); null when the mass is zero.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` area_mm2 ` | ` number ` | Yes | The area of all bodies, closed or not. format: ` "double" ` |
+| ` bbox ` | [` BoundingBox `](#output-json-schema-type-boundingbox) \| ` null ` | Yes | The box around all bodies; null when there are none. |
+| ` center_of_mass ` | ` array \| null ` | Yes | The centre of mass (mm); null when the mass is zero. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` edges ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` faces ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` first_moment_g_mm ` | ` array<number> ` | Yes | Mass times centre of mass (g·mm).; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` inertia_g_mm2 ` | ` array \| null ` | Yes | The inertia tensor about the centre of mass, in world axes (g·mm²); null when it is not known.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` first_moment_g_mm ` | ` array< `` number `` > ` | Yes | Mass times centre of mass (g·mm). minItems: ` 3 `; maxItems: ` 3 ` |
+| ` inertia_g_mm2 ` | ` array \| null ` | Yes | The inertia tensor about the centre of mass, in world axes (g·mm²); null when it is not known. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` mass_g ` | ` number ` | Yes | format: ` "double" ` |
-| ` open_bodies_skipped ` | ` integer ` | Yes | How many open bodies are left out of the volume and mass totals.; minimum: ` 0 `; format: ` "uint" ` |
-| ` principal_axes ` | ` array \| null ` | Yes | The principal axes: unit vectors, right-handed.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` principal_moments_g_mm2 ` | ` array \| null ` | Yes | The principal moments, smallest first (g·mm²).; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` open_bodies_skipped ` | ` integer ` | Yes | How many open bodies are left out of the volume and mass totals. minimum: ` 0 `; format: ` "uint" ` |
+| ` principal_axes ` | ` array \| null ` | Yes | The principal axes: unit vectors, right-handed. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` principal_moments_g_mm2 ` | ` array \| null ` | Yes | The principal moments, smallest first (g·mm²). minItems: ` 3 `; maxItems: ` 3 ` |
 | ` vertices ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` volume_mm3 ` | ` number ` | Yes | format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` inertia_about ` | ` InertiaAbout \| null ` | No | With \`about\`: the inertia about that point. |
+| ` inertia_about ` | [` InertiaAbout `](#output-json-schema-type-inertiaabout) \| ` null ` | No | With \`about\`: the inertia about that point. |
 
 
 ### Exact Output JSON Schema

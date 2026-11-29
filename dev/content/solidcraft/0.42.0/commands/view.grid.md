@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/view.grid.html"
 }
 
-Grid
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/view.grid.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/view.grid.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/view.grid.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/view.grid.json)
 
 ## Input JSON Schema
 
@@ -50,7 +46,7 @@ What the viewport display toggles answer: the flag they were given, and nothing 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` on ` | ` boolean \| null ` | No |  |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

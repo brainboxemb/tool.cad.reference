@@ -8,20 +8,18 @@
   "url": "/solidcraft/0.45.0/commands/view.render_browser.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/view.render_browser.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.render_browser.json)
+
 Render Browser
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/view.render_browser.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.render_browser.json)
 
 ## Input JSON Schema
 
-- ` anyOf 1 ` — ` RenderBrowser `
-- ` anyOf 2 ` — ` RenderBrowserControls `
+- ` anyOf 1 ` — [` RenderBrowser `](#input-json-schema-type-renderbrowser)
+- ` anyOf 2 ` — [` RenderBrowserControls `](#input-json-schema-type-renderbrowsercontrols)
 
 ### Referenced types
 
-#### ` RenderBrowser `
+#### Input JSON Schema type RenderBrowser
 
 ` object `
 
@@ -32,7 +30,7 @@ Render Browser
 | ` open ` | ` boolean ` | Yes | Open the floating Browser card in a narrow Render window. |
 
 
-#### ` RenderBrowserControls `
+#### Input JSON Schema type RenderBrowserControls
 
 ` object `
 
@@ -105,12 +103,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-- ` anyOf 1 ` — ` RenderBrowser `
-- ` anyOf 2 ` — ` RenderBrowserControls `
+- ` anyOf 1 ` — [` RenderBrowser `](#output-json-schema-type-renderbrowser)
+- ` anyOf 2 ` — [` RenderBrowserControls `](#output-json-schema-type-renderbrowsercontrols)
 
 ### Referenced types
 
-#### ` RenderBrowser `
+#### Output JSON Schema type RenderBrowser
 
 ` object `
 
@@ -121,7 +119,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` open ` | ` boolean ` | Yes | Open the floating Browser card in a narrow Render window. |
 
 
-#### ` RenderBrowserControls `
+#### Output JSON Schema type RenderBrowserControls
 
 ` object `
 

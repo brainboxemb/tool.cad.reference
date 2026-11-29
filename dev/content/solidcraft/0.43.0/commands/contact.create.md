@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/contact.create.html"
 }
 
-New Contact Set
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/contact.create.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/contact.create.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/contact.create.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/contact.create.json)
 
 ## Input JSON Schema
 
@@ -20,17 +16,17 @@ Make a contact set: occurrences whose bodies may touch but not pass through each
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` occurrences ` | ` OccurrenceKeys ` | Yes |  |
-| ` name ` | ` string \| null ` | No | The set's name. Default: "Contact Set" and the first number no set's name has.; default: ` null ` |
+| ` occurrences ` | [` OccurrenceKeys `](#input-json-schema-type-occurrencekeys) | Yes |  |
+| ` name ` | ` string \| null ` | No | The set's name. Default: "Contact Set" and the first number no set's name has. default: ` null ` |
 
 
 ### Referenced types
 
-#### ` OccurrenceKeys `
+#### Input JSON Schema type OccurrenceKeys
 
-` array<number \| string> `
+` array< `` number \| string `` > `
 
-Two or more occurrences, each by id (a number) or name; not the root.; minItems: ` 2 `; maxItems: ` 10000 `
+Two or more occurrences, each by id (a number) or name; not the root. minItems: ` 2 `; maxItems: ` 10000 `
 
 - ` Array item ` — ` number \| string `
 
@@ -85,8 +81,8 @@ What \`contact.create\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes |  |
-| ` set ` | ` integer ` | Yes | The new set's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` set ` | ` integer ` | Yes | The new set's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

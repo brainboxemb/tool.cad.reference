@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/file.export_urdf.html"
 }
 
-Export URDF
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/file.export_urdf.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/file.export_urdf.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/file.export_urdf.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/file.export_urdf.json)
 
 ## Input JSON Schema
 
@@ -21,12 +17,12 @@ Export the whole assembly as a robot description (URDF), with an STL mesh for ea
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` path ` | ` string ` | Yes | The \`.urdf\` file to write; the meshes go in its folder unless \`mesh\_prefix\` names another. |
-| ` effort ` | ` number \| null ` | No | The effort limit of joints with none saved (\`joint.dynamics\`), a positive number. Default: 1000.; default: ` null `; format: ` "double" ` |
-| ` images ` | ` boolean \| null ` | No | Also write each picture shown on the model (Canvas or Decal) as a textured COLLADA quad and its image, in one more \`\<visual\>\` of its part's link. Default: false.; default: ` null ` |
-| ` mesh_prefix ` | ` string \| null ` | No | Put before each mesh file name in the URDF, such as \`meshes/\` or \`package://robot/meshes/\`; a folder in it is where the meshes are written, made if missing. Default: none.; default: ` null ` |
-| ` mimic ` | ` boolean \| null ` | No | Write motion links as \`\<mimic\>\`. Default: false (each joint free).; default: ` null ` |
-| ` place_meshes ` | ` boolean \| null ` | No | Write the meshes where \`mesh\_prefix\` points, making its folder if missing; false keeps every mesh next to the \`.urdf\` whatever the prefix says. Default: false.; default: ` null ` |
-| ` velocity ` | ` number \| null ` | No | The velocity limit of joints with none saved (\`joint.dynamics\`), a positive number. Default: 10.; default: ` null `; format: ` "double" ` |
+| ` effort ` | ` number \| null ` | No | The effort limit of joints with none saved (\`joint.dynamics\`), a positive number. Default: 1000. default: ` null `; format: ` "double" ` |
+| ` images ` | ` boolean \| null ` | No | Also write each picture shown on the model (Canvas or Decal) as a textured COLLADA quad and its image, in one more \`\<visual\>\` of its part's link. Default: false. default: ` null ` |
+| ` mesh_prefix ` | ` string \| null ` | No | Put before each mesh file name in the URDF, such as \`meshes/\` or \`package://robot/meshes/\`; a folder in it is where the meshes are written, made if missing. Default: none. default: ` null ` |
+| ` mimic ` | ` boolean \| null ` | No | Write motion links as \`\<mimic\>\`. Default: false (each joint free). default: ` null ` |
+| ` place_meshes ` | ` boolean \| null ` | No | Write the meshes where \`mesh\_prefix\` points, making its folder if missing; false keeps every mesh next to the \`.urdf\` whatever the prefix says. Default: false. default: ` null ` |
+| ` velocity ` | ` number \| null ` | No | The velocity limit of joints with none saved (\`joint.dynamics\`), a positive number. Default: 10. default: ` null `; format: ` "double" ` |
 
 
 ### Exact Input JSON Schema
@@ -108,14 +104,14 @@ What \`file.export\_urdf\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` files ` | ` array<string> ` | Yes | Every file written, the meshes first and the \`.urdf\` last. |
+| ` files ` | ` array< `` string `` > ` | Yes | Every file written, the meshes first and the \`.urdf\` last. |
 | ` format ` | ` string ` | Yes | Always Urdf. |
-| ` joints ` | ` integer ` | Yes | How many joints the robot has.; minimum: ` 0 `; format: ` "uint" ` |
-| ` links ` | ` integer ` | Yes | How many links the robot has.; minimum: ` 0 `; format: ` "uint" ` |
+| ` joints ` | ` integer ` | Yes | How many joints the robot has. minimum: ` 0 `; format: ` "uint" ` |
+| ` links ` | ` integer ` | Yes | How many links the robot has. minimum: ` 0 `; format: ` "uint" ` |
 | ` path ` | ` string ` | Yes | The \`.urdf\` file written. |
-| ` warnings ` | ` array<string> ` | Yes | What the export could not carry over as it is in the design. |
+| ` warnings ` | ` array< `` string `` > ` | Yes | What the export could not carry over as it is in the design. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` files `

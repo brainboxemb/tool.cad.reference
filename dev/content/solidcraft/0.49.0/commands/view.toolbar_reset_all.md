@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/view.toolbar_reset_all.html"
 }
 
-Reset All Toolbar Tabs
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/view.toolbar_reset_all.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/view.toolbar_reset_all.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/view.toolbar_reset_all.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/view.toolbar_reset_all.json)
 
 ## Input JSON Schema
 
@@ -40,7 +36,7 @@ What \`view.toolbar\_reset\_all\` returns: nothing to report. The window resets 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

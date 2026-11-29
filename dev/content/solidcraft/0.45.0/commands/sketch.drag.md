@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/sketch.drag.html"
 }
 
-Drag Sketch Geometry
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.drag.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.drag.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.drag.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.drag.json)
 
 ## Input JSON Schema
 
@@ -21,53 +17,53 @@ Drag a sketch point or curve from where it was grabbed to a position: points and
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` entity ` | ` string ` | Yes | The point or curve to drag, by id. |
-| ` to ` | ` Point2 ` | Yes | Where it is dragged to, in sketch coordinates (mm). |
-| ` from ` | ` Point2 \| null ` | No | Where it was grabbed, in sketch coordinates (mm). Default: \`to\`. |
+| ` to ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Where it is dragged to, in sketch coordinates (mm). |
+| ` from ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | Where it was grabbed, in sketch coordinates (mm). Default: \`to\`. |
 | ` live ` | ` boolean \| null ` | No | One frame of an interactive drag: the sketch is solved and shown, and the features after it stay as they were until \`sketch.drag\_end\`. Default: false. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch. Default: the one being edited. |
-| ` with ` | ` DragWith \| null ` | No | Other points and curves that move with the entity, as one translation (circles keep their radii). |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |
+| ` with ` | [` DragWith `](#input-json-schema-type-dragwith) \| ` null ` | No | Other points and curves that move with the entity, as one translation (circles keep their radii). |
 
 
 ### Structure: ` from `
 
-- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` with `
 
-- ` anyOf 1 ` — ` DragWith `
+- ` anyOf 1 ` — [` DragWith `](#input-json-schema-type-dragwith)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` DragWith `
+#### Input JSON Schema type DragWith
 
-` array<string> `
+` array< `` string `` > `
 
 Point and curve ids, as a list. No more than the sketch has points and curves together.
 
 - ` Array item ` — ` string `
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -203,11 +199,11 @@ What \`sketch.drag\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array<number> ` | Yes | Where the grabbed position is now, for the next frame: \[x, y\].; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` reached ` | ` number ` | Yes | How far the drag got: progress projected onto the requested move, 0 to 1.; format: ` "double" ` |
+| ` at ` | ` array< `` number `` > ` | Yes | Where the grabbed position is now, for the next frame: \[x, y\]. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` reached ` | ` number ` | Yes | How far the drag got: progress projected onto the requested move, 0 to 1. format: ` "double" ` |
 | ` retry ` | ` boolean ` | Yes | Whether work stopped at its budget after making progress: another frame can continue. |
-| ` sketch ` | ` SketchSolve \| null ` | Yes | The sketch's solve; null when it was not solved again. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` at `
@@ -220,12 +216,12 @@ What \`sketch.drag\` returns.
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchSolve `
+- ` anyOf 1 ` — [` SketchSolve `](#output-json-schema-type-sketchsolve)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchSolve `
+#### Output JSON Schema type SketchSolve
 
 ` object `
 
@@ -233,9 +229,9 @@ The sketch's solve after an edit.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608).; minimum: ` 0 `; format: ` "uint" ` |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608). minimum: ` 0 `; format: ` "uint" ` |
 | ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
-| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
+| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
 | ` wires_solved ` | ` boolean \| null ` | No | For a sketch with drawn 3D curves: whether its 3D constraints hold. |
 
 

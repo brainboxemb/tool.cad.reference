@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/solid.combine.html"
 }
 
-Combine
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/solid.combine.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/solid.combine.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/solid.combine.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/solid.combine.json)
 
 ## Input JSON Schema
 
@@ -21,140 +17,140 @@ Combine bodies: join the tool bodies to the target, cut them from it, or keep on
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` target ` | ` string ` | Yes | The body the tools combine with, by name. |
-| ` tools ` | ` string \| array<string> ` | Yes | The bodies combined with the target, by name: a name, or a list of one or more names (at most 10000). |
-| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
-| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
-| ` component_name ` | ` string \| null ` | No | With \`new\_component\`: the new component's name. Default: the target's name and " Combined".; default: ` null ` |
-| ` keep_tools ` | ` boolean \| null ` | No | Keep the tool bodies as they are. Default: false (the combine uses them up).; default: ` null ` |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
-| ` new_component ` | ` boolean \| null ` | No | Move the result into a new component, made for it. Default: false.; default: ` null ` |
-| ` offset ` | ` LengthExpr \| null ` | No | A cut only: how far each tool is grown along its faces' outward normals before it cuts (negative: shrunk, for a press fit), so the cut leaves that clearance round it. The tool bodies themselves are not changed. Default: 0. |
-| ` offset_edges ` | ` OffsetEdges \| null ` | No | With \`offset\`: what the grown tool's convex edges become. Default: sharp. |
-| ` offset_faces ` | ` ToolFaces \| null ` | No | With \`offset\`: points on the tool faces that move; the other faces, and tools with none of them, cut as they are. Default: every face of every tool. |
-| ` offset_radius ` | ` LengthExpr \| null ` | No | With \`offset\_edges: round\`: the radius of the rounds. Default: the offset's size. |
-| ` operation ` | ` CombineOperation \| null ` | No | What the tools do to the target. Default: join. |
-| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` touching ` | ` Touching \| null ` | No | What a join makes of pieces that share no face. Default: separate. |
+| ` tools ` | ` string ` \| ` array< `` string `` > ` | Yes | The bodies combined with the target, by name: a name, or a list of one or more names (at most 10000). |
+| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
+| ` component_name ` | ` string \| null ` | No | With \`new\_component\`: the new component's name. Default: the target's name and " Combined". default: ` null ` |
+| ` keep_tools ` | ` boolean \| null ` | No | Keep the tool bodies as they are. Default: false (the combine uses them up). default: ` null ` |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
+| ` new_component ` | ` boolean \| null ` | No | Move the result into a new component, made for it. Default: false. default: ` null ` |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | A cut only: how far each tool is grown along its faces' outward normals before it cuts (negative: shrunk, for a press fit), so the cut leaves that clearance round it. The tool bodies themselves are not changed. Default: 0. |
+| ` offset_edges ` | [` OffsetEdges `](#input-json-schema-type-offsetedges) \| ` null ` | No | With \`offset\`: what the grown tool's convex edges become. Default: sharp. |
+| ` offset_faces ` | [` ToolFaces `](#input-json-schema-type-toolfaces) \| ` null ` | No | With \`offset\`: points on the tool faces that move; the other faces, and tools with none of them, cut as they are. Default: every face of every tool. |
+| ` offset_radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | With \`offset\_edges: round\`: the radius of the rounds. Default: the offset's size. |
+| ` operation ` | [` CombineOperation `](#input-json-schema-type-combineoperation) \| ` null ` | No | What the tools do to the target. Default: join. |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` touching ` | [` Touching `](#input-json-schema-type-touching) \| ` null ` | No | What a join makes of pieces that share no face. Default: separate. |
 
 
 ### Structure: ` body_names `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` offset `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` offset_edges `
 
-- ` anyOf 1 ` — ` OffsetEdges `
+- ` anyOf 1 ` — [` OffsetEdges `](#input-json-schema-type-offsetedges)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` offset_faces `
 
-- ` anyOf 1 ` — ` ToolFaces `
+- ` anyOf 1 ` — [` ToolFaces `](#input-json-schema-type-toolfaces)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` offset_radius `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` operation `
 
-- ` anyOf 1 ` — ` CombineOperation `
+- ` anyOf 1 ` — [` CombineOperation `](#input-json-schema-type-combineoperation)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` participants `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` tools `
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Structure: ` touching `
 
-- ` anyOf 1 ` — ` Touching `
+- ` anyOf 1 ` — [` Touching `](#input-json-schema-type-touching)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` CombineOperation `
+#### Input JSON Schema type CombineOperation
 
 ` string `
 
-What the tools do to the target: join (the default), cut or intersect. The others are aliases. Matching ignores case, spaces, '\_' and '-'.; enum: ` ["join", "cut", "intersect", "union", "add", "subtract", "difference", "intersection"] `
+What the tools do to the target: join (the default), cut or intersect. The others are aliases. Matching ignores case, spaces, '\_' and '-'. enum: ` ["join", "cut", "intersect", "union", "add", "subtract", "difference", "intersection"] `
 
 
-#### ` FaceRef `
+#### Input JSON Schema type FaceRef
 
-` Point3 \| object \| string `
+[` Point3 `](#input-json-schema-type-point3) \| ` object ` \| ` string `
 
 A face: a point in mm on it (\[x, y, z\], \{"x", "y", "z"\} or \{"point": \[x, y, z\]\}), or its name as model.faces lists it (at most 512 bytes of UTF-8).
 
-- ` anyOf 1 ` — ` Point3 `
+- ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
 - ` anyOf 2 ` — ` object `
-    - ` point ` — ` Point3 ` (required in this object)
+    - ` point ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 - ` anyOf 3 ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` OffsetEdges `
+#### Input JSON Schema type OffsetEdges
 
 ` string `
 
-What a grown tool's convex edges become: sharp (the default) extends the grown faces until they meet; round rounds each convex edge with the offset as its radius.; enum: ` ["sharp", "round"] `
+What a grown tool's convex edges become: sharp (the default) extends the grown faces until they meet; round rounds each convex edge with the offset as its radius. enum: ` ["sharp", "round"] `
 
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array< `` string `` > `
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
-#### ` ToolFaces `
+#### Input JSON Schema type ToolFaces
 
-` array<FaceRef> `
+` array< `[` FaceRef `](#input-json-schema-type-faceref)` > `
 
-The tool faces that move, one entry on each: a point on the face or its name.; minItems: ` 1 `; maxItems: ` 1000 `
+The tool faces that move, one entry on each: a point on the face or its name. minItems: ` 1 `; maxItems: ` 1000 `
 
-- ` Array item ` — ` FaceRef `
+- ` Array item ` — [` FaceRef `](#input-json-schema-type-faceref)
 
-#### ` Touching `
+#### Input JSON Schema type Touching
 
 ` string `
 
-What a join makes of pieces that share no face: separate (the default) makes each piece that touches another only along an edge or at a point a body of its own and keeps pieces that touch nothing in one body; one\_body keeps every piece in one body.; enum: ` ["separate", "one_body"] `
+What a join makes of pieces that share no face: separate (the default) makes each piece that touches another only along an edge or at a point a body of its own and keeps pieces that touch nothing in one body; one\_body keeps every piece in one body. enum: ` ["separate", "one_body"] `
 
 
 ### Exact Input JSON Schema
@@ -467,18 +463,18 @@ What \`solid.combine\` returns: a feature command's reply, with the new componen
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` bodies ` | ` array< `` string `` > ` | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array< `` string `` > ` | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` component ` | ` integer \| null ` | No | With \`new\_component\`: the id of the component the result went into.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer \| null ` | No | With \`new\_component\`: the id of the component the result went into. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -495,7 +491,7 @@ What \`solid.combine\` returns: a feature command's reply, with the new componen
 
 ### Structure: ` notice `
 
-- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 1 ` — [` FeatureNotice `](#output-json-schema-type-featurenotice)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -508,7 +504,7 @@ What \`solid.combine\` returns: a feature command's reply, with the new componen
 
 ### Referenced types
 
-#### ` FeatureNotice `
+#### Output JSON Schema type FeatureNotice
 
 ` object `
 
@@ -516,13 +512,13 @@ Something a feature's result tells the user without stopping them, with an actio
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
 | ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
 | ` message ` | ` string ` | Yes | The text to show. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` NoticeAction `
+#### Output JSON Schema type NoticeAction
 
 ` object `
 

@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.42.0/commands/solid.loft.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/solid.loft.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/solid.loft.json)
+
 Loft
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/solid.loft.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/solid.loft.json)
 
 ## Input JSON Schema
 

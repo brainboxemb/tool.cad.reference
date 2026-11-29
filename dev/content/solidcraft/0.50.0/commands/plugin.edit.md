@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.50.0/commands/plugin.edit.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/plugin.edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/plugin.edit.json)
+
 Edit Plugin Operation
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/plugin.edit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/plugin.edit.json)
 
 ## Input JSON Schema
 
@@ -57,26 +55,26 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` result ` | ` any ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` form_validation ` | ` FormValidation \| null ` | No |  |
-| ` forms ` | ` array<FormRequest> ` | No |  |
-| ` messages ` | ` array<PluginMessage> ` | No |  |
-| ` param_warnings ` | ` array<string> ` | No |  |
-| ` sketch_exits ` | ` array<integer \| null> ` | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |
-| ` view ` | ` PluginView \| null ` | No | The last view command the plugin called. The window moves the camera from this after the run is accepted. Omitted when the plugin called none. |
+| ` form_validation ` | [` FormValidation `](#output-json-schema-type-formvalidation) \| ` null ` | No |  |
+| ` forms ` | ` array< `[` FormRequest `](#output-json-schema-type-formrequest)` > ` | No |  |
+| ` messages ` | ` array< `[` PluginMessage `](#output-json-schema-type-pluginmessage)` > ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` sketch_exits ` | ` array< `` integer \| null `` > ` | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |
+| ` view ` | [` PluginView `](#output-json-schema-type-pluginview) \| ` null ` | No | The last view command the plugin called. The window moves the camera from this after the run is accepted. Omitted when the plugin called none. |
 
 
 ### Structure: ` form_validation `
 
-- ` anyOf 1 ` — ` FormValidation `
+- ` anyOf 1 ` — [` FormValidation `](#output-json-schema-type-formvalidation)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` forms `
 
-- ` Array item ` — ` FormRequest `
+- ` Array item ` — [` FormRequest `](#output-json-schema-type-formrequest)
 
 ### Structure: ` messages `
 
-- ` Array item ` — ` PluginMessage `
+- ` Array item ` — [` PluginMessage `](#output-json-schema-type-pluginmessage)
 
 ### Structure: ` param_warnings `
 
@@ -88,14 +86,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` view `
 
-- ` anyOf 1 ` — ` PluginView `
+- ` anyOf 1 ` — [` PluginView `](#output-json-schema-type-pluginview)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` FormFieldError `
+#### Output JSON Schema type FormFieldError
 
-` object \| object `
+` object ` \| ` object `
 
 
 
@@ -107,7 +105,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` kind ` — ` "missing_pick" ` (required in this object)
 
-#### ` FormRequest `
+#### Output JSON Schema type FormRequest
 
 ` object `
 
@@ -121,7 +119,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` FormValidation `
+#### Output JSON Schema type FormValidation
 
 ` object `
 
@@ -135,14 +133,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` LogLevel `
+#### Output JSON Schema type LogLevel
 
 ` string `
 
-The severity level of a message logged by a plugin guest.; enum: ` ["debug", "info", "warn", "error"] `
+The severity level of a message logged by a plugin guest. enum: ` ["debug", "info", "warn", "error"] `
 
 
-#### ` PluginMessage `
+#### Output JSON Schema type PluginMessage
 
 ` object `
 
@@ -150,14 +148,14 @@ The severity level of a message logged by a plugin guest.; enum: ` ["debug", "in
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` level ` | ` LogLevel ` | Yes |  |
+| ` level ` | [` LogLevel `](#output-json-schema-type-loglevel) | Yes |  |
 | ` message ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` PluginView `
+#### Output JSON Schema type PluginView
 
-` object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object `
 
 A view command a plugin called, for the window to apply after the run lands. The last one in call order is the only one kept.
 

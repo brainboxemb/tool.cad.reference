@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/component.activate.html"
 }
 
-Activate Component
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/component.activate.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/component.activate.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/component.activate.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/component.activate.json)
 
 ## Input JSON Schema
 
@@ -20,29 +16,29 @@ Make a component the active one: new sketches and features go into it, authored 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` ComponentRef ` | Yes | The component to make active, by id or name (0 or \`"root"\` for the design). |
-| ` occurrence ` | ` OccurrenceRef ` | No | The placement the component is authored in, by id or name, for a component placed more than once. Needed when \`path\` is given. |
-| ` path ` | ` OccurrencePath ` | No | The occurrence's exact placement, as occurrence ids from the top of the design (1 to 64), ending in \`occurrence\`, and a placement of the component. Default: the occurrence's first placement. |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component to make active, by id or name (0 or \`"root"\` for the design). |
+| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | No | The placement the component is authored in, by id or name, for a component placed more than once. Needed when \`path\` is given. |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The occurrence's exact placement, as occurrence ids from the top of the design (1 to 64), ending in \`occurrence\`, and a placement of the component. Default: the occurrence's first placement. |
 
 
 ### Referenced types
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
 A component's id (a number) or its name.
 
 
-#### ` OccurrencePath `
+#### Input JSON Schema type OccurrencePath
 
-` array<integer> `
+` array< `` integer `` > `
 
-An exact placement path: 1 to 64 occurrence ids from the root down.; minItems: ` 1 `; maxItems: ` 64 `
+An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 
-#### ` OccurrenceRef `
+#### Input JSON Schema type OccurrenceRef
 
 ` number \| string `
 
@@ -118,8 +114,8 @@ What \`component.activate\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` active ` | ` integer ` | Yes | The active component now, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` active ` | ` integer ` | Yes | The active component now, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

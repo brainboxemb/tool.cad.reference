@@ -25,7 +25,7 @@ Changes the hanging item's pins, length or damping (one or more of them); change
 | ` cmd ` | ` "flex.hang_set" ` | Yes |  |
 | ` damping ` | ` number ` | No | How strongly the air holds it back, 0 to 1; minimum: ` 0 `; maximum: ` 1 ` |
 | ` length ` | ` number ` | No | The item's length, mm; exclusiveMinimum: ` 0 ` |
-| ` pins ` | ` array<string> ` | No | The nodes pinned; the others are let go |
+| ` pins ` | ` array< `` string `` > ` | No | The nodes pinned; the others are let go |
 
 
 ### Structure: ` pins `

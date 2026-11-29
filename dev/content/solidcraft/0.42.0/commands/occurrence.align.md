@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/occurrence.align.html"
 }
 
-Align Occurrence
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/occurrence.align.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/occurrence.align.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/occurrence.align.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/occurrence.align.json)
 
 ## Input JSON Schema
 
@@ -22,116 +18,116 @@ Align one or more component occurrence placements in world coordinates without m
 | --- | --- | --- | --- |
 | ` capture ` | ` boolean ` | No | Capture the aligned position immediately (default: \`true\`); \`false\` leaves it pending. |
 | ` flip ` | ` boolean ` | No | Flip face/plane normal alignment so normals point the same way instead of meeting opposite. |
-| ` from ` | ` AlignPick ` | No | Source point (\`\[x, y, z\]\`, \`"origin"\`, or \`\{snap, at\}\`). |
-| ` from_face ` | ` Point3 ` | No | Point on a planar source face in world coordinates (turns to meet \`to\_face\` or \`to\_plane\`). |
-| ` from_plane ` | ` AlignPlane ` | No | Source plane (\`XY\`, \`XZ\`, \`YZ\`, a construction plane, or \`\{origin, normal\}\`). |
+| ` from ` | [` AlignPick `](#input-json-schema-type-alignpick) | No | Source point (\`\[x, y, z\]\`, \`"origin"\`, or \`\{snap, at\}\`). |
+| ` from_face ` | [` Point3 `](#input-json-schema-type-point3) | No | Point on a planar source face in world coordinates (turns to meet \`to\_face\` or \`to\_plane\`). |
+| ` from_plane ` | [` AlignPlane `](#input-json-schema-type-alignplane) | No | Source plane (\`XY\`, \`XZ\`, \`YZ\`, a construction plane, or \`\{origin, normal\}\`). |
 | ` move_grounded ` | ` boolean ` | No | Allow aligning a grounded occurrence while keeping it grounded (default: \`false\`). |
-| ` occurrence ` | ` IdOrName ` | No | A single occurrence to align, by id or name (optionally disambiguated by \`path\`). |
-| ` occurrences ` | ` OccurrenceList ` | No | One or more occurrences to align together, by id or name. |
-| ` path ` | ` OccurrencePath ` | No | Exact placement path \`\[occ\_id, ...\]\` of a single occurrence. |
-| ` paths ` | ` OccurrencePaths ` | No | Exact placement paths \`\[\[occ\_id, ...\], ...\]\` of one or more occurrences to align together. |
-| ` to ` | ` AlignPick ` | No | Destination point (\`\[x, y, z\]\`, \`"origin"\`, or \`\{snap, at\}\`). |
-| ` to_face ` | ` Point3 ` | No | Point on a planar destination face in world coordinates. |
-| ` to_plane ` | ` AlignPlane ` | No | Destination plane (\`XY\`, \`XZ\`, \`YZ\`, a construction plane, or \`\{origin, normal\}\`). |
+| ` occurrence ` | [` IdOrName `](#input-json-schema-type-idorname) | No | A single occurrence to align, by id or name (optionally disambiguated by \`path\`). |
+| ` occurrences ` | [` OccurrenceList `](#input-json-schema-type-occurrencelist) | No | One or more occurrences to align together, by id or name. |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | Exact placement path \`\[occ\_id, ...\]\` of a single occurrence. |
+| ` paths ` | [` OccurrencePaths `](#input-json-schema-type-occurrencepaths) | No | Exact placement paths \`\[\[occ\_id, ...\], ...\]\` of one or more occurrences to align together. |
+| ` to ` | [` AlignPick `](#input-json-schema-type-alignpick) | No | Destination point (\`\[x, y, z\]\`, \`"origin"\`, or \`\{snap, at\}\`). |
+| ` to_face ` | [` Point3 `](#input-json-schema-type-point3) | No | Point on a planar destination face in world coordinates. |
+| ` to_plane ` | [` AlignPlane `](#input-json-schema-type-alignplane) | No | Destination plane (\`XY\`, \`XZ\`, \`YZ\`, a construction plane, or \`\{origin, normal\}\`). |
 
 
 ### Referenced types
 
-#### ` AlignPick `
+#### Input JSON Schema type AlignPick
 
-` Point3 \| string \| object `
+[` Point3 `](#input-json-schema-type-point3) \| ` string ` \| ` object `
 
 A world point \[x, y, z\], "origin", or a snap point \{"snap": "vertex"\|"edge\_mid"\|"face\_center"\|"circle\_center", "at": \[x, y, z\]\}.
 
-- ` anyOf 1 ` — ` Point3 `
+- ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
 - ` anyOf 2 ` — ` string `: pattern: ` "^[Oo][Rr][Ii][Gg][Ii][Nn]$" `
 - ` anyOf 3 ` — ` object `
-    - ` at ` — ` Point3 ` (required in this object)
+    - ` at ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
     - ` snap ` — ` string `: enum: ` ["vertex", "edge_mid", "face_center", "circle_center"] `
 
-#### ` AlignPlane `
+#### Input JSON Schema type AlignPlane
 
-` string \| integer \| object \| object `
+` string ` \| ` integer ` \| ` object ` \| ` object `
 
 XY, XZ, YZ, a construction plane name or feature id, or an explicit plane \{origin?, normal\} / \{origin?, x\_dir, y\_dir\}.
 
 - ` anyOf 1 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 - ` anyOf 3 ` — ` object `
-    - ` normal ` — ` Point3 ` (required in this object)
-    - ` origin ` — ` PointExpr3 `
+    - ` normal ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
+    - ` origin ` — [` PointExpr3 `](#input-json-schema-type-pointexpr3)
 - ` anyOf 4 ` — ` object `
-    - ` origin ` — ` PointExpr3 `
-    - ` x_dir ` — ` Point3 ` (required in this object)
-    - ` y_dir ` — ` Point3 ` (required in this object)
+    - ` origin ` — [` PointExpr3 `](#input-json-schema-type-pointexpr3)
+    - ` x_dir ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
+    - ` y_dir ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
 A feature's id (a number) or its name.
 
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` OccurrenceList `
+#### Input JSON Schema type OccurrenceList
 
-` IdOrName \| array<IdOrName> `
+[` IdOrName `](#input-json-schema-type-idorname) \| ` array< `[` IdOrName `](#input-json-schema-type-idorname)` > `
 
 An occurrence id/name, or 1 to 64 occurrence ids/names.
 
-- ` anyOf 1 ` — ` IdOrName `
-- ` anyOf 2 ` — ` array<IdOrName> `: minItems: ` 1 `; maxItems: ` 64 `
-    - ` Array item ` — ` IdOrName `
+- ` anyOf 1 ` — [` IdOrName `](#input-json-schema-type-idorname)
+- ` anyOf 2 ` — ` array< `[` IdOrName `](#input-json-schema-type-idorname)` > `: minItems: ` 1 `; maxItems: ` 64 `
+    - ` Array item ` — [` IdOrName `](#input-json-schema-type-idorname)
 
-#### ` OccurrencePath `
+#### Input JSON Schema type OccurrencePath
 
-` array<integer> `
+` array< `` integer `` > `
 
-An exact placement path: 1 to 64 occurrence ids from the root down.; minItems: ` 1 `; maxItems: ` 64 `
+An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 
-#### ` OccurrencePaths `
+#### Input JSON Schema type OccurrencePaths
 
-` array<OccurrencePath> `
+` array< `[` OccurrencePath `](#input-json-schema-type-occurrencepath)` > `
 
-1 to 64 exact occurrence placement paths.; minItems: ` 1 `; maxItems: ` 64 `
+1 to 64 exact occurrence placement paths. minItems: ` 1 `; maxItems: ` 64 `
 
-- ` Array item ` — ` OccurrencePath `
+- ` Array item ` — [` OccurrencePath `](#input-json-schema-type-occurrencepath)
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` PointExpr3 `
+#### Input JSON Schema type PointExpr3
 
-` array<LengthExpr> \| object `
+` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > ` \| ` object `
 
 A point: \[x, y, z\] or \{"x", "y", "z"\}, each a number in mm or a length expression.
 
-- ` anyOf 1 ` — ` array<LengthExpr> `: minItems: ` 3 `; maxItems: ` 3 `
-    - ` Array item ` — ` LengthExpr `
+- ` anyOf 1 ` — ` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` object `
-    - ` x ` — ` LengthExpr ` (required in this object)
-    - ` y ` — ` LengthExpr ` (required in this object)
-    - ` z ` — ` LengthExpr ` (required in this object)
+    - ` x ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
+    - ` y ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
+    - ` z ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
 
 ### Exact Input JSON Schema
 
@@ -420,12 +416,12 @@ Result of \`occurrence.align\`.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` occurrences ` | ` array<integer> ` | Yes | Occurrence ids whose placements were updated, in order. |
-| ` paths ` | ` array<array<integer>> ` | Yes | Exact placement paths aligned, in order. |
+| ` occurrences ` | ` array< `` integer `` > ` | Yes | Occurrence ids whose placements were updated, in order. |
+| ` paths ` | ` array< `` array< `` integer `` > `` > ` | Yes | Exact placement paths aligned, in order. |
 | ` pending ` | ` boolean ` | Yes | True when \`capture: false\` kept the aligned positions as pending moves. |
-| ` world_transform ` | ` array<array<number>> ` | Yes | World-space rigid transform applied (column-major 4×4 matrix).; minItems: ` 4 `; maxItems: ` 4 ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` shared ` | ` array<array<integer>> ` | No | Aligned paths that sit inside a component placed more than once: they moved in every placement of it. Left out when there are none. |
+| ` world_transform ` | ` array< `` array< `` number `` > `` > ` | Yes | World-space rigid transform applied (column-major 4×4 matrix). minItems: ` 4 `; maxItems: ` 4 ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` shared ` | ` array< `` array< `` integer `` > `` > ` | No | Aligned paths that sit inside a component placed more than once: they moved in every placement of it. Left out when there are none. |
 
 
 ### Structure: ` occurrences `
@@ -438,17 +434,17 @@ Result of \`occurrence.align\`.
 
 ### Structure: ` paths `
 
-- ` Array item ` — ` array<integer> `
+- ` Array item ` — ` array< `` integer `` > `
     - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
 
 ### Structure: ` shared `
 
-- ` Array item ` — ` array<integer> `
+- ` Array item ` — ` array< `` integer `` > `
     - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
 
 ### Structure: ` world_transform `
 
-- ` Array item ` — ` array<number> `: minItems: ` 4 `; maxItems: ` 4 `
+- ` Array item ` — ` array< `` number `` > `: minItems: ` 4 `; maxItems: ` 4 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 ### Exact Output JSON Schema

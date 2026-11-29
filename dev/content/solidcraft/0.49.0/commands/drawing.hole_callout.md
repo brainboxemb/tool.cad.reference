@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.49.0/commands/drawing.hole_callout.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.hole_callout.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.hole_callout.json)
+
 Hole Callout
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.hole_callout.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.hole_callout.json)
 
 ## Input JSON Schema
 

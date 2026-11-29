@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/parameters.users.html"
 }
 
-Parameter Users
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/parameters.users.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/parameters.users.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/parameters.users.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/parameters.users.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ List what uses a parameter: other parameters, feature inputs, sketch dimensions,
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The parameter, by name: a user parameter, a dimension or a feature's named input.; minLength: ` 1 ` |
+| ` name ` | ` string ` | Yes | The parameter, by name: a user parameter, a dimension or a feature's named input. minLength: ` 1 ` |
 
 
 ### Exact Input JSON Schema
@@ -53,16 +49,16 @@ What \`parameters.users\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` drives ` | ` array<DrivenFeature> ` | Yes | The features it drives, directly or through other parameters. |
+| ` drives ` | ` array< `[` DrivenFeature `](#output-json-schema-type-drivenfeature)` > ` | Yes | The features it drives, directly or through other parameters. |
 | ` name ` | ` string ` | Yes | The parameter's name, spaces at either end dropped. |
-| ` users ` | ` array<ParameterUser> ` | Yes | What uses it directly. |
+| ` users ` | ` array< `[` ParameterUser `](#output-json-schema-type-parameteruser)` > ` | Yes | What uses it directly. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` drives `
 
-- ` Array item ` — ` DrivenFeature `
+- ` Array item ` — [` DrivenFeature `](#output-json-schema-type-drivenfeature)
 
 ### Structure: ` param_warnings `
 
@@ -70,11 +66,11 @@ What \`parameters.users\` returns.
 
 ### Structure: ` users `
 
-- ` Array item ` — ` ParameterUser `
+- ` Array item ` — [` ParameterUser `](#output-json-schema-type-parameteruser)
 
 ### Referenced types
 
-#### ` DrivenFeature `
+#### Output JSON Schema type DrivenFeature
 
 ` object `
 
@@ -82,14 +78,14 @@ A feature a parameter drives.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` id ` | ` integer ` | Yes | The feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` id ` | ` integer ` | Yes | The feature's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` ParameterUser `
+#### Output JSON Schema type ParameterUser
 
-` object \| object \| object \| object \| object \| object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 Something that uses a parameter.
 

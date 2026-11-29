@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/file.new.html"
 }
 
-New Design
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/file.new.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/file.new.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/file.new.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/file.new.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Start a new, empty design and make it the current one, replacing the design that
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` string \| null ` | No | The design's name. Default: "Untitled". A name other than "Untitled" (and not blank) is the user's own, so Save As offers it as the file name.; default: ` null ` |
+| ` name ` | ` string \| null ` | No | The design's name. Default: "Untitled". A name other than "Untitled" (and not blank) is the user's own, so Save As offers it as the file name. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -54,7 +50,7 @@ What \`file.new\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The new design's name: the \`name\` given, else "Untitled". |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

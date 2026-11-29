@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/sketch.spline3d.html"
 }
 
-3D Spline
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.spline3d.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.spline3d.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.spline3d.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.spline3d.json)
 
 ## Input JSON Schema
 
@@ -20,41 +16,41 @@ Draw a smooth 3D curve through world fit points. Needs 3D Sketch on for the sket
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` points ` | ` DrawnPoints ` | Yes | The world fit points \[x, y, z\] in mm, 2 to 500, which the curve passes through. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch to draw in: its feature id or its name. Default: the one being edited. |
+| ` points ` | [` DrawnPoints `](#input-json-schema-type-drawnpoints) | Yes | The world fit points \[x, y, z\] in mm, 2 to 500, which the curve passes through. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or its name. Default: the one being edited. |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` DrawnPoints `
+#### Input JSON Schema type DrawnPoints
 
-` array<Point3> `
+` array< `[` Point3 `](#input-json-schema-type-point3)` > `
 
-World points \[x, y, z\] in mm, 2 to 500.; minItems: ` 2 `; maxItems: ` 500 `
+World points \[x, y, z\] in mm, 2 to 500. minItems: ` 2 `; maxItems: ` 500 `
 
-- ` Array item ` — ` Point3 `
+- ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -164,15 +160,15 @@ What \`sketch.line3d\`, \`sketch.spline3d\` and \`sketch.arc3d\` return.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array<string> ` | Yes | The ids of the curves drawn: one per segment for a line, one for a spline or an arc. |
+| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the curves drawn: one per segment for a line, one for a spline or an arc. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` created `
 
-- ` anyOf 1 ` — ` Created `
+- ` anyOf 1 ` — [` Created `](#output-json-schema-type-created)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
@@ -185,7 +181,7 @@ What \`sketch.line3d\`, \`sketch.spline3d\` and \`sketch.arc3d\` return.
 
 ### Referenced types
 
-#### ` Created `
+#### Output JSON Schema type Created
 
 ` object `
 
@@ -193,11 +189,11 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array<string> ` | Yes | Curve ids. |
-| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
-| ` points ` | ` array<string> ` | Yes | Point ids. |
-| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array< `` string `` > ` | Yes | Curve ids. |
+| ` dimensions ` | ` array< `` string `` > ` | Yes | Dimension ids. |
+| ` points ` | ` array< `` string `` > ` | Yes | Point ids. |
+| ` wires ` | ` array< `` string `` > ` | No | The ids of 3D curves, when the command made any. |
 
 
 ### Exact Output JSON Schema

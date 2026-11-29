@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/sketch.fit_curves_to_section.html"
 }
 
-Fit Curves to Mesh Section
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.fit_curves_to_section.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.fit_curves_to_section.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.fit_curves_to_section.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.fit_curves_to_section.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ Fit lines and arcs to the section of a mesh or solid body with the sketch plane,
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` body ` | ` BodyName ` | Yes | The body to cut with the sketch plane. |
+| ` body ` | [` BodyName `](#input-json-schema-type-bodyname) | Yes | The body to cut with the sketch plane. |
 
 
 ### Referenced types
 
-#### ` BodyName `
+#### Input JSON Schema type BodyName
 
 ` string `
 
@@ -67,10 +63,10 @@ What \`sketch.fit\_curves\_to\_section\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array<string> ` | Yes | The ids of the curves added. |
+| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the curves added. |
 | ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` curves `

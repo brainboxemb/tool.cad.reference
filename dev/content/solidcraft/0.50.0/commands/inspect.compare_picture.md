@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.50.0/commands/inspect.compare_picture.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/inspect.compare_picture.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/inspect.compare_picture.json)
+
 Compare Picture
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/inspect.compare_picture.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/inspect.compare_picture.json)
 
 ## Input JSON Schema
 

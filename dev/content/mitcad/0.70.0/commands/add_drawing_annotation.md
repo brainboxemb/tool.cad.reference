@@ -26,7 +26,7 @@ Adds an annotation on a view (a dimension, centre mark, datum, frame, finish, ta
 | ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
 | ` type ` | ` string ` | Yes | Its type: linear, angle, radius, diameter, ordinate, center\_mark, centerline, note, datum, frame, finish, hole\_table, parts\_list, balloon, center\_pattern, edge\_extension, hole\_callout, dimension (its picks choose the type), text, line or arc |
 | ` along ` | ` string ` | No | A linear dimension's direction; enum: ` ["horizontal", "vertical", "aligned"] ` |
-| ` at ` | ` array<number> ` | No | Where its dimension line or text goes; a text note's place: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array< `` number `` > ` | No | Where its dimension line or text goes; a text note's place: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
 | ` balloons ` | ` boolean ` | No | A parts list's balloons, one on each row's bodies the view shows; default: ` false ` |
 | ` finish ` | ` object ` | No | A surface finish symbol (model\_reference \{"section": "Annotations on drawing views"\}) |
 | ` format ` | ` object ` | No | Its value's format: prefix, decimals, own text, fit (model\_reference \{"section": "Annotations on drawing views"\}) |
@@ -35,8 +35,8 @@ Adds an annotation on a view (a dimension, centre mark, datum, frame, finish, ta
 | ` letter ` | ` string ` | No | A datum label's letter |
 | ` pattern ` | ` string ` | No | A line's or an arc's pattern (over pen); enum: ` ["continuous", "dashed", "chain", "phantom"] ` |
 | ` pen ` | ` string ` | No | A line's or an arc's pen by its older name; enum: ` ["thin", "thick", "extra_thick", "hidden", "chain"] ` |
-| ` picks ` | ` array<object \| array> ` | No | What it is attached to: picks of model topology seen in the view (\{"body", "occurrence", "edge" or "face", "point": start\|end\|center, ...\}, as the drawing\_pick query answers), or sheet points \[x, y\] (mm) where the nearest pick of the view is found |
-| ` points ` | ` array<array<number>> ` | No | A line's two ends, an arc's centre, start and end, sheet mm |
+| ` picks ` | ` array< `` object \| array `` > ` | No | What it is attached to: picks of model topology seen in the view (\{"body", "occurrence", "edge" or "face", "point": start\|end\|center, ...\}, as the drawing\_pick query answers), or sheet points \[x, y\] (mm) where the nearest pick of the view is found |
+| ` points ` | ` array< `` array< `` number `` > `` > ` | No | A line's two ends, an arc's centre, start and end, sheet mm |
 | ` series ` | ` string ` | No | Linear dimensions made at once: from the first pick to each other one (baseline) or from each to the next (chain); enum: ` ["baseline", "chain"] ` |
 | ` sheet ` | ` integer ` | No | A text note's, a line's or an arc's sheet, from 0 (default 0); minimum: ` 0 ` |
 | ` table ` | ` object ` | No | A hole table's or a parts list's settings (at: its place) (model\_reference \{"section": "Tables on drawing views"\}) |
@@ -57,7 +57,7 @@ Adds an annotation on a view (a dimension, centre mark, datum, frame, finish, ta
 
 ### Structure: ` points `
 
-- ` Array item ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `
 
 ### Upstream examples (not replay-verified)

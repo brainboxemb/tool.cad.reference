@@ -8,20 +8,18 @@
   "url": "/solidcraft/0.43.0/commands/render.compare.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.43.0/commands/render.compare.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.compare.json)
+
 Compare Images
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/render.compare.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.compare.json)
 
 ## Input JSON Schema
 
-- ` anyOf 1 ` — ` CompareOff `
-- ` anyOf 2 ` — ` ComparePair `
+- ` anyOf 1 ` — [` CompareOff `](#input-json-schema-type-compareoff)
+- ` anyOf 2 ` — [` ComparePair `](#input-json-schema-type-comparepair)
 
 ### Referenced types
 
-#### ` CompareOff `
+#### Input JSON Schema type CompareOff
 
 ` object `
 
@@ -32,7 +30,7 @@ Compare Images
 | ` off ` | ` boolean ` | Yes | Must be true. Leave comparison without changing retained results. |
 
 
-#### ` ComparePair `
+#### Input JSON Schema type ComparePair
 
 ` object `
 
@@ -40,20 +38,20 @@ Compare Images
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` left ` | ` CompareSide ` | Yes |  |
-| ` right ` | ` CompareSide ` | Yes |  |
+| ` left ` | [` CompareSide `](#input-json-schema-type-compareside) | Yes |  |
+| ` right ` | [` CompareSide `](#input-json-schema-type-compareside) | Yes |  |
 
 
-#### ` CompareSide `
+#### Input JSON Schema type CompareSide
 
-` LiveSide \| integer `
+[` LiveSide `](#input-json-schema-type-liveside) \| ` integer `
 
 A live product view or a retained result's zero-based index (oldest first).
 
-- ` anyOf 1 ` — ` LiveSide `
+- ` anyOf 1 ` — [` LiveSide `](#input-json-schema-type-liveside)
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 7 `; format: ` "uint32" `
 
-#### ` LiveSide `
+#### Input JSON Schema type LiveSide
 
 ` string `
 
@@ -132,12 +130,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-- ` anyOf 1 ` — ` CompareOff `
-- ` anyOf 2 ` — ` ComparePair `
+- ` anyOf 1 ` — [` CompareOff `](#output-json-schema-type-compareoff)
+- ` anyOf 2 ` — [` ComparePair `](#output-json-schema-type-comparepair)
 
 ### Referenced types
 
-#### ` CompareOff `
+#### Output JSON Schema type CompareOff
 
 ` object `
 
@@ -148,7 +146,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` off ` | ` boolean ` | Yes | Must be true. Leave comparison without changing retained results. |
 
 
-#### ` ComparePair `
+#### Output JSON Schema type ComparePair
 
 ` object `
 
@@ -156,20 +154,20 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` left ` | ` CompareSide ` | Yes |  |
-| ` right ` | ` CompareSide ` | Yes |  |
+| ` left ` | [` CompareSide `](#output-json-schema-type-compareside) | Yes |  |
+| ` right ` | [` CompareSide `](#output-json-schema-type-compareside) | Yes |  |
 
 
-#### ` CompareSide `
+#### Output JSON Schema type CompareSide
 
-` LiveSide \| integer `
+[` LiveSide `](#output-json-schema-type-liveside) \| ` integer `
 
 A live product view or a retained result's zero-based index (oldest first).
 
-- ` anyOf 1 ` — ` LiveSide `
+- ` anyOf 1 ` — [` LiveSide `](#output-json-schema-type-liveside)
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 7 `; format: ` "uint32" `
 
-#### ` LiveSide `
+#### Output JSON Schema type LiveSide
 
 ` string `
 

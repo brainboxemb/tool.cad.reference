@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/render.library.studio.apply.html"
 }
 
-Apply Authored Studio Lights
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/render.library.studio.apply.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.library.studio.apply.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/render.library.studio.apply.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.library.studio.apply.json)
 
 ## Input JSON Schema
 
@@ -22,11 +18,11 @@ Save an authored lighting rig in a CPU raytrace or GPU path setup for a subject,
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The render setup, saved or new. |
 | ` replace_lighting_and_environment ` | ` true ` | Yes | Must be true: the rig replaces the setup's lighting and environment, so that one thing owns the energy. |
-| ` rig ` | ` RigInput ` | Yes | The rig and the subject it is scaled to. |
-| ` enable_indirect ` | ` boolean ` | No | Adopt the indirect lighting a CPU sun rig needs, as \`render.library.studio.prepare\` reports it. Without it, such a rig is refused. Default: false.; default: ` false ` |
-| ` expected_revision ` | ` integer \| null ` | No | The design's revision when the caller last read it, as \`render.library.studio.prepare\` gives it. If the design changed since, the call is refused. Default: not checked.; minimum: ` 0 ` |
-| ` replace_stage ` | ` boolean ` | No | Replace a stage the setup already has. Without it, such a setup is refused. Default: false.; default: ` false ` |
-| ` set ` | ` object ` | No | Changes to the setup before the rig is added, as \`render.settings.set\` takes them: an object of at most 15 of the setup's fields. The setup must render with the CPU raytracer or the GPU path tracer. Default: none.; default: ` {} ` |
+| ` rig ` | [` RigInput `](#input-json-schema-type-riginput) | Yes | The rig and the subject it is scaled to. |
+| ` enable_indirect ` | ` boolean ` | No | Adopt the indirect lighting a CPU sun rig needs, as \`render.library.studio.prepare\` reports it. Without it, such a rig is refused. Default: false. default: ` false ` |
+| ` expected_revision ` | ` integer \| null ` | No | The design's revision when the caller last read it, as \`render.library.studio.prepare\` gives it. If the design changed since, the call is refused. Default: not checked. minimum: ` 0 ` |
+| ` replace_stage ` | ` boolean ` | No | Replace a stage the setup already has. Without it, such a setup is refused. Default: false. default: ` false ` |
+| ` set ` | ` object ` | No | Changes to the setup before the rig is added, as \`render.settings.set\` takes them: an object of at most 15 of the setup's fields. The setup must render with the CPU raytracer or the GPU path tracer. Default: none. default: ` {} ` |
 
 
 ### Structure: ` set `
@@ -49,7 +45,7 @@ Save an authored lighting rig in a CPU raytrace or GPU path setup for a subject,
 
 ### Referenced types
 
-#### ` RigInput `
+#### Input JSON Schema type RigInput
 
 ` object `
 
@@ -57,10 +53,10 @@ A rig as the studio commands take it: which authored rig, how much of it, and wh
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` center_mm ` | ` array<number> ` | Yes | The subject's centre, in mm: each within ±1e12.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` id ` | ` string ` | Yes | The rig, as \`render.library.list\` gives its id with \`kind\` \`rigs\` (\`RIG-…\`).; pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
-| ` subject_extent_mm ` | ` number ` | Yes | The subject's largest size, in mm: 0.001 to 1000000. The rig scales to it.; minimum: ` 0.001 `; maximum: ` 1000000.0 `; format: ` "double" ` |
-| ` variant ` | ` string ` | Yes | \`complete\` for every rig, \`emitters\_only\` for a rig with passive cards, which it leaves out.; enum: ` ["complete", "emitters_only"] ` |
+| ` center_mm ` | ` array< `` number `` > ` | Yes | The subject's centre, in mm: each within ±1e12. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` id ` | ` string ` | Yes | The rig, as \`render.library.list\` gives its id with \`kind\` \`rigs\` (\`RIG-…\`). pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
+| ` subject_extent_mm ` | ` number ` | Yes | The subject's largest size, in mm: 0.001 to 1000000. The rig scales to it. minimum: ` 0.001 `; maximum: ` 1000000.0 `; format: ` "double" ` |
+| ` variant ` | ` string ` | Yes | \`complete\` for every rig, \`emitters\_only\` for a rig with passive cards, which it leaves out. enum: ` ["complete", "emitters_only"] ` |
 
 
 ### Exact Input JSON Schema
@@ -193,9 +189,9 @@ What \`render.library.studio.apply\` returns.
 | --- | --- | --- | --- |
 | ` clearance ` | ` string ` | Yes | Says the clearance was checked against bounding boxes, not exact geometry. |
 | ` name ` | ` string ` | Yes | The render setup. |
-| ` projection ` | ` RigProjection ` | Yes | What the rig was scaled to. |
+| ` projection ` | [` RigProjection `](#output-json-schema-type-rigprojection) | Yes | What the rig was scaled to. |
 | ` setup ` | ` object ` | Yes | The setup as saved, as the render settings commands give it. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -205,7 +201,7 @@ What \`render.library.studio.apply\` returns.
 ### Structure: ` setup `
 
 - ` backend ` — ` string ` (required in this object)
-- ` background ` — ` array<integer> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+- ` background ` — ` array< `` integer `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 255 `
 - ` camera ` — ` object ` (required in this object)
 - ` coats ` — ` not specified `
@@ -223,7 +219,7 @@ What \`render.library.studio.apply\` returns.
 
 ### Referenced types
 
-#### ` RigProjection `
+#### Output JSON Schema type RigProjection
 
 ` object `
 
@@ -232,11 +228,11 @@ What a rig was scaled to.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` id ` | ` string ` | Yes | The rig. |
-| ` passive_cards_included ` | ` integer ` | Yes | The passive cards in the stage: all of them for \`complete\`.; minimum: ` 0 `; format: ` "uint" ` |
-| ` passive_cards_omitted ` | ` integer ` | Yes | The passive cards left out: all of them for \`emitters\_only\`.; minimum: ` 0 `; format: ` "uint" ` |
+| ` passive_cards_included ` | ` integer ` | Yes | The passive cards in the stage: all of them for \`complete\`. minimum: ` 0 `; format: ` "uint" ` |
+| ` passive_cards_omitted ` | ` integer ` | Yes | The passive cards left out: all of them for \`emitters\_only\`. minimum: ` 0 `; format: ` "uint" ` |
 | ` physical_units ` | ` string ` | Yes | Always says the lengths are world millimetres and the radiance is relative linear sRGB. |
 | ` reference_calibration_not_remeasured ` | ` boolean ` | Yes | Always true: the rig's calibration is as authored. |
-| ` scale ` | ` number ` | Yes | The rig's size in mm divided by 1000.; format: ` "double" ` |
+| ` scale ` | ` number ` | Yes | The rig's size in mm divided by 1000. format: ` "double" ` |
 | ` variant ` | ` string ` | Yes | The variant asked for. |
 
 

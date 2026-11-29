@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/pointcloud.edit.html"
 }
 
-Edit Point Cloud
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/pointcloud.edit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/pointcloud.edit.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/pointcloud.edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/pointcloud.edit.json)
 
 ## Input JSON Schema
 
@@ -20,140 +16,140 @@ Edit a point cloud: its name, whether it is drawn, the size of its points, how t
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` cloud ` | ` IdOrName ` | Yes | The point cloud, by id or name. |
-| ` color ` | ` CloudColor \| null ` | No | The one colour of every point. Given on its own it colours the points with it; \`null\` means the file's colours. |
-| ` color_by ` | ` CloudColorBy \| null ` | No | How the points are coloured. |
-| ` color_range ` | ` CloudRange \| null ` | No | The range the colour ramp runs between. \`null\` works the range out. |
-| ` filters ` | ` CloudFilters ` | No | Which elements are shown: only what every filter keeps. \`null\` removes the cloud's filters. |
-| ` height_range ` | ` CloudRange \| null ` | No | The same as \`color\_range\`, which is read first when both are given. |
-| ` matrix ` | ` MoveMatrix \| null ` | No | Where the cloud sits: a rigid row-major 3×4 or 4×4 matrix, as \`occurrence.move\` takes it. \`null\` leaves the placement as it is. |
-| ` name ` | ` string \| null ` | No | Its new name. Another cloud may not already have it.; default: ` null ` |
-| ` point_size ` | ` CloudPointSize \| null ` | No | The size of a point on screen, in pixels. |
-| ` tolerance ` | ` MatrixTolerance \| null ` | No | With \`matrix\`: the largest accepted \|RᵀR − I\| per entry. Default: 1e-9. Read only with it. |
-| ` units ` | ` CloudUnits \| null ` | No | The file's length unit: the points are scaled from the unit they were read as to this one. |
-| ` visible ` | ` boolean \| null ` | No | Whether it is drawn.; default: ` null ` |
+| ` cloud ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The point cloud, by id or name. |
+| ` color ` | [` CloudColor `](#input-json-schema-type-cloudcolor) \| ` null ` | No | The one colour of every point. Given on its own it colours the points with it; \`null\` means the file's colours. |
+| ` color_by ` | [` CloudColorBy `](#input-json-schema-type-cloudcolorby) \| ` null ` | No | How the points are coloured. |
+| ` color_range ` | [` CloudRange `](#input-json-schema-type-cloudrange) \| ` null ` | No | The range the colour ramp runs between. \`null\` works the range out. |
+| ` filters ` | [` CloudFilters `](#input-json-schema-type-cloudfilters) | No | Which elements are shown: only what every filter keeps. \`null\` removes the cloud's filters. |
+| ` height_range ` | [` CloudRange `](#input-json-schema-type-cloudrange) \| ` null ` | No | The same as \`color\_range\`, which is read first when both are given. |
+| ` matrix ` | [` MoveMatrix `](#input-json-schema-type-movematrix) \| ` null ` | No | Where the cloud sits: a rigid row-major 3×4 or 4×4 matrix, as \`occurrence.move\` takes it. \`null\` leaves the placement as it is. |
+| ` name ` | ` string \| null ` | No | Its new name. Another cloud may not already have it. default: ` null ` |
+| ` point_size ` | [` CloudPointSize `](#input-json-schema-type-cloudpointsize) \| ` null ` | No | The size of a point on screen, in pixels. |
+| ` tolerance ` | [` MatrixTolerance `](#input-json-schema-type-matrixtolerance) \| ` null ` | No | With \`matrix\`: the largest accepted \|RᵀR − I\| per entry. Default: 1e-9. Read only with it. |
+| ` units ` | [` CloudUnits `](#input-json-schema-type-cloudunits) \| ` null ` | No | The file's length unit: the points are scaled from the unit they were read as to this one. |
+| ` visible ` | ` boolean \| null ` | No | Whether it is drawn. default: ` null ` |
 
 
 ### Structure: ` color `
 
-- ` anyOf 1 ` — ` CloudColor `
+- ` anyOf 1 ` — [` CloudColor `](#input-json-schema-type-cloudcolor)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` color_by `
 
-- ` anyOf 1 ` — ` CloudColorBy `
+- ` anyOf 1 ` — [` CloudColorBy `](#input-json-schema-type-cloudcolorby)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` color_range `
 
-- ` anyOf 1 ` — ` CloudRange `
+- ` anyOf 1 ` — [` CloudRange `](#input-json-schema-type-cloudrange)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` height_range `
 
-- ` anyOf 1 ` — ` CloudRange `
+- ` anyOf 1 ` — [` CloudRange `](#input-json-schema-type-cloudrange)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` matrix `
 
-- ` anyOf 1 ` — ` MoveMatrix `
+- ` anyOf 1 ` — [` MoveMatrix `](#input-json-schema-type-movematrix)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` point_size `
 
-- ` anyOf 1 ` — ` CloudPointSize `
+- ` anyOf 1 ` — [` CloudPointSize `](#input-json-schema-type-cloudpointsize)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` tolerance `
 
-- ` anyOf 1 ` — ` MatrixTolerance `
+- ` anyOf 1 ` — [` MatrixTolerance `](#input-json-schema-type-matrixtolerance)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` units `
 
-- ` anyOf 1 ` — ` CloudUnits `
+- ` anyOf 1 ` — [` CloudUnits `](#input-json-schema-type-cloudunits)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` CloudColor `
+#### Input JSON Schema type CloudColor
 
-` array<number> `
+` array< `` number `` > `
 
-A colour as \[r, g, b\], each from 0 to 1.; minItems: ` 3 `; maxItems: ` 3 `
+A colour as \[r, g, b\], each from 0 to 1. minItems: ` 3 `; maxItems: ` 3 `
 
 - ` Array item ` — ` number `: minimum: ` 0 `; maximum: ` 1 `
 
-#### ` CloudColorBy `
+#### Input JSON Schema type CloudColorBy
 
 ` string `
 
 \`file\` (the file's colours), \`single\` (one colour), \`height\` (a ramp by height, blue low to red high) or a property's name (a ramp over its values, or a palette for whole numbers). Any other text is a property's name; the cloud must have it.
 
 
-#### ` CloudFilters `
+#### Input JSON Schema type CloudFilters
 
-` array<PointCloudFilter> \| null `
+` array< `[` PointCloudFilter `](#input-json-schema-type-pointcloudfilter)` > ` \| ` null `
 
 At most 8 filters, each \{property, range: \[low, high\]\} (both ends included) or \{property, values: \[whole numbers\]\} for a property with named values, at most 256 of them. The cloud must have the property. \`null\` means no filters.
 
-- ` anyOf 1 ` — ` array<PointCloudFilter> `: maxItems: ` 8 `
-    - ` Array item ` — ` PointCloudFilter `
+- ` anyOf 1 ` — ` array< `[` PointCloudFilter `](#input-json-schema-type-pointcloudfilter)` > `: maxItems: ` 8 `
+    - ` Array item ` — [` PointCloudFilter `](#input-json-schema-type-pointcloudfilter)
 - ` anyOf 2 ` — ` null `
 
-#### ` CloudPointSize `
+#### Input JSON Schema type CloudPointSize
 
 ` number `
 
-A point's size on screen, in pixels.; minimum: ` 0.5 `; maximum: ` 16.0 `
+A point's size on screen, in pixels. minimum: ` 0.5 `; maximum: ` 16.0 `
 
 
-#### ` CloudRange `
+#### Input JSON Schema type CloudRange
 
-` array<number> `
+` array< `` number `` > `
 
-A range as \[low, high\], lowest first, each end a finite coordinate within 1e9.; minItems: ` 2 `; maxItems: ` 2 `
+A range as \[low, high\], lowest first, each end a finite coordinate within 1e9. minItems: ` 2 `; maxItems: ` 2 `
 
 - ` Array item ` — ` number `
 
-#### ` CloudUnits `
+#### Input JSON Schema type CloudUnits
 
 ` string `
 
-The file's length unit. Matching ignores case.; enum: ` ["mm", "cm", "m", "in", "ft"] `
+The file's length unit. Matching ignores case. enum: ` ["mm", "cm", "m", "in", "ft"] `
 
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
 A feature's id (a number) or its name.
 
 
-#### ` MatrixTolerance `
+#### Input JSON Schema type MatrixTolerance
 
 ` number `
 
-A number above 0 and at most 0.001.; maximum: ` 0.001 `; exclusiveMinimum: ` 0 `
+A number above 0 and at most 0.001. maximum: ` 0.001 `; exclusiveMinimum: ` 0 `
 
 
-#### ` MoveMatrix `
+#### Input JSON Schema type MoveMatrix
 
-` array<number> \| array<number> \| array<array<number>> `
+` array< `` number `` > ` \| ` array< `` number `` > ` \| ` array< `` array< `` number `` > `` > `
 
 A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 12 `; maxItems: ` 12 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 12 `; maxItems: ` 12 `
     - ` Array item ` — ` number `
-- ` anyOf 2 ` — ` array<number> `: minItems: ` 16 `; maxItems: ` 16 `
+- ` anyOf 2 ` — ` array< `` number `` > `: minItems: ` 16 `; maxItems: ` 16 `
     - ` Array item ` — ` number `
-- ` anyOf 3 ` — ` array<array<number>> `: minItems: ` 3 `; maxItems: ` 4 `
-    - ` Array item ` — ` array<number> `: minItems: ` 4 `; maxItems: ` 4 `
+- ` anyOf 3 ` — ` array< `` array< `` number `` > `` > `: minItems: ` 3 `; maxItems: ` 4 `
+    - ` Array item ` — ` array< `` number `` > `: minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` number `
 
-#### ` PointCloudFilter `
+#### Input JSON Schema type PointCloudFilter
 
-` object \| object `
+` object ` \| ` object `
 
 A filter on one of a point cloud's properties.
 
@@ -453,9 +449,9 @@ What \`pointcloud.edit\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` cloud ` | ` integer ` | Yes | The cloud that was edited, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` cloud ` | ` integer ` | Yes | The cloud that was edited, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/component.metadata.set.html"
 }
 
-Change Part Properties
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/component.metadata.set.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/component.metadata.set.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/component.metadata.set.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/component.metadata.set.json)
 
 ## Input JSON Schema
 
@@ -131,12 +127,12 @@ What \`component.metadata.set\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` changed ` | ` array<string> ` | Yes | What changed: the keys whose value changed, and \`properties.\<name\>\` for each free property. Empty when nothing did (and then nothing was added to undo). |
-| ` component ` | ` integer ` | Yes | The component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` changed ` | ` array< `` string `` > ` | Yes | What changed: the keys whose value changed, and \`properties.\<name\>\` for each free property. Empty when nothing did (and then nothing was added to undo). |
+| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` metadata ` | ` object ` | Yes | Its metadata object after the change. |
 | ` properties ` | ` object ` | Yes | Its free properties after the change. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` changed `

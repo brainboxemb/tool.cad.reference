@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/drawing.note.add.html"
 }
 
-Add Note
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.note.add.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.note.add.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.note.add.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.note.add.json)
 
 ## Input JSON Schema
 
@@ -20,11 +16,11 @@ What \`drawing.note.add\` takes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` anchor ` | ` AnchorParam ` | Yes |  |
-| ` at ` | ` array<number> ` | Yes | Where it sits on paper, in millimetres from its sheet's lower-left corner, or from its view's centre.; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` content ` | ` NoteContent ` | Yes |  |
-| ` branches ` | ` array<BranchParam> ` | No | More leaders, for a note on a view: 16 leaders in all, its anchor's included. |
-| ` cap_mm ` | ` number ` | No | The height of its capitals on paper, in millimetres: 0.5 to 100.; format: ` "double" ` |
+| ` anchor ` | [` AnchorParam `](#input-json-schema-type-anchorparam) | Yes |  |
+| ` at ` | ` array< `` number `` > ` | Yes | Where it sits on paper, in millimetres from its sheet's lower-left corner, or from its view's centre. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` content ` | [` NoteContent `](#input-json-schema-type-notecontent) | Yes |  |
+| ` branches ` | ` array< `[` BranchParam `](#input-json-schema-type-branchparam)` > ` | No | More leaders, for a note on a view: 16 leaders in all, its anchor's included. |
+| ` cap_mm ` | ` number ` | No | The height of its capitals on paper, in millimetres: 0.5 to 100. format: ` "double" ` |
 
 
 ### Structure: ` at `
@@ -33,70 +29,70 @@ What \`drawing.note.add\` takes.
 
 ### Structure: ` branches `
 
-- ` Array item ` — ` BranchParam `
+- ` Array item ` — [` BranchParam `](#input-json-schema-type-branchparam)
 
 ### Referenced types
 
-#### ` AnchorParam `
+#### Input JSON Schema type AnchorParam
 
-` object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object `
 
 What a note belongs to.
 
 - ` oneOf 1 ` — ` object `: A sheet, by id or name.
     - ` sheet ` — ` string ` (required in this object)
 - ` oneOf 2 ` — ` object `
-    - ` view ` — ` DrawingViewId ` (required in this object)
+    - ` view ` — [` DrawingViewId `](#input-json-schema-type-drawingviewid) (required in this object)
 - ` oneOf 3 ` — ` object `: An edge of the view's model: its leader ends on the edge's middle.
     - ` edge ` — ` object ` (required in this object)
-        - ` edge ` — ` DrawingDimensionEdge ` (required in this object)
-        - ` view ` — ` DrawingViewId ` (required in this object)
+        - ` edge ` — [` DrawingDimensionEdge `](#input-json-schema-type-drawingdimensionedge) (required in this object)
+        - ` view ` — [` DrawingViewId `](#input-json-schema-type-drawingviewid) (required in this object)
 - ` oneOf 4 ` — ` object `: A corner or a centre of the view's model: its leader ends there.
     - ` corner ` — ` object ` (required in this object)
-        - ` corner ` — ` DrawingDimensionCorner ` (required in this object)
-        - ` view ` — ` DrawingViewId ` (required in this object)
+        - ` corner ` — [` DrawingDimensionCorner `](#input-json-schema-type-drawingdimensioncorner) (required in this object)
+        - ` view ` — [` DrawingViewId `](#input-json-schema-type-drawingviewid) (required in this object)
 
-#### ` BranchParam `
+#### Input JSON Schema type BranchParam
 
-` object \| object `
+` object ` \| ` object `
 
 Another leader of a note on a view, picked as its anchor's edge or corner is.
 
 - ` oneOf 1 ` — ` object `: Its leader ends on the edge's middle.
-    - ` edge ` — ` DrawingDimensionEdge ` (required in this object)
+    - ` edge ` — [` DrawingDimensionEdge `](#input-json-schema-type-drawingdimensionedge) (required in this object)
 - ` oneOf 2 ` — ` object `: Its leader ends on the corner or the centre.
-    - ` corner ` — ` DrawingDimensionCorner ` (required in this object)
+    - ` corner ` — [` DrawingDimensionCorner `](#input-json-schema-type-drawingdimensioncorner) (required in this object)
 
-#### ` DrawingDimensionCorner `
+#### Input JSON Schema type DrawingDimensionCorner
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A corner: a point \[x, y, z\] in the design's frame, or \{point\} or \{edges: \[2 to 16 edges that meet there\]\}, or \{centre: an edge that is a circle or an arc\} for its centre (a hole's), with path? as an edge's.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
-#### ` DrawingDimensionEdge `
+#### Input JSON Schema type DrawingDimensionEdge
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 An edge: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
-#### ` DrawingViewId `
+#### Input JSON Schema type DrawingViewId
 
 ` string `
 
-A view's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A view's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
-#### ` NoteContent `
+#### Input JSON Schema type NoteContent
 
-` string \| array<not specified> `
+` string ` \| ` array<not specified> `
 
 What a note says: plain text, or a list of \{text\} and \{field: \{source: component\|drawing\|sheet\|revision, key, format?\}\}.
 
@@ -326,26 +322,26 @@ A note as the model has it now.
 | ` record ` | ` not specified ` | Yes | The record, as the drawing saves it. |
 | ` status ` | ` string ` | Yes | \`ok\`, \`ambiguous\`, \`suppressed\` or \`lost\`. A note that points at nothing is always \`ok\`. |
 | ` text ` | ` string ` | Yes | What it says now, each field read for its sheet: a field with no value says nothing. |
-| ` branches ` | ` array<BranchResult> ` | No | Each branch, in order, as the model has it now: one lost loses only its own leader. |
-| ` candidates ` | ` array<CandidateResult> ` | No |  |
-| ` fields ` | ` array<FieldResult> ` | No | Each field it reads, in order, as its sheet reads it now. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` warnings ` | ` array<string> ` | No | What to know about it: a view edited since to leave out what its leader points at. |
+| ` branches ` | ` array< `[` BranchResult `](#output-json-schema-type-branchresult)` > ` | No | Each branch, in order, as the model has it now: one lost loses only its own leader. |
+| ` candidates ` | ` array< `[` CandidateResult `](#output-json-schema-type-candidateresult)` > ` | No |  |
+| ` fields ` | ` array< `[` FieldResult `](#output-json-schema-type-fieldresult)` > ` | No | Each field it reads, in order, as its sheet reads it now. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` warnings ` | ` array< `` string `` > ` | No | What to know about it: a view edited since to leave out what its leader points at. |
 | ` why ` | ` string \| null ` | No | Why it is lost. |
 
 
 ### Structure: ` branches `
 
-- ` Array item ` — ` BranchResult `
+- ` Array item ` — [` BranchResult `](#output-json-schema-type-branchresult)
 
 ### Structure: ` candidates `
 
-- ` Array item ` — ` CandidateResult `
+- ` Array item ` — [` CandidateResult `](#output-json-schema-type-candidateresult)
 
 ### Structure: ` fields `
 
-- ` Array item ` — ` FieldResult `
+- ` Array item ` — [` FieldResult `](#output-json-schema-type-fieldresult)
 
 ### Structure: ` param_warnings `
 
@@ -361,7 +357,7 @@ A note as the model has it now.
 
 ### Referenced types
 
-#### ` BranchResult `
+#### Output JSON Schema type BranchResult
 
 ` object `
 
@@ -371,14 +367,14 @@ One branch of a note, as the model has it now.
 | --- | --- | --- | --- |
 | ` exact ` | ` boolean ` | Yes | What it points at was found by exact history. |
 | ` status ` | ` string ` | Yes | \`ok\`, \`ambiguous\`, \`suppressed\` or \`lost\`. |
-| ` candidates ` | ` array<CandidateResult> ` | No |  |
-| ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` candidates ` | ` array< `[` CandidateResult `](#output-json-schema-type-candidateresult)` > ` | No |  |
+| ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` why ` | ` string \| null ` | No | Why it is lost. |
 
 
-#### ` CandidateResult `
+#### Output JSON Schema type CandidateResult
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 One of the things an ambiguous reference's name finds, or a lead a lost one lists: as it stands, a repair's pick.
 
@@ -387,14 +383,14 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
         - ` body ` — ` string ` (required in this object)
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
 - ` oneOf 2 ` — ` object `: A point where the named edges meet, in the design's frame.
-    - ` corner ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` corner ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
 - ` oneOf 3 ` — ` object `: A face, as \`\{body, index\}\` names it.
     - ` face ` — ` object ` (required in this object)
         - ` body ` — ` string ` (required in this object)
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
 
-#### ` FieldResult `
+#### Output JSON Schema type FieldResult
 
 ` object `
 

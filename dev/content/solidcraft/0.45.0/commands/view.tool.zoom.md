@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/view.tool.zoom.html"
 }
 
-Drag to Zoom
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/view.tool.zoom.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.tool.zoom.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/view.tool.zoom.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.tool.zoom.json)
 
 ## Input JSON Schema
 

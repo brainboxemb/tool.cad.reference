@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/component.from_bodies.html"
 }
 
-Create Components from Bodies
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/component.from_bodies.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/component.from_bodies.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/component.from_bodies.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/component.from_bodies.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ Make one new component per body, in the active component and named after the bod
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` DefinitionBodies ` | Yes | The bodies, by name. |
+| ` bodies ` | [` DefinitionBodies `](#input-json-schema-type-definitionbodies) | Yes | The bodies, by name. |
 
 
 ### Referenced types
 
-#### ` DefinitionBodies `
+#### Input JSON Schema type DefinitionBodies
 
-` array<string> `
+` array< `` string `` > `
 
-1 to 1000 different body names.; minItems: ` 1 `; maxItems: ` 1000 `
+1 to 1000 different body names. minItems: ` 1 `; maxItems: ` 1000 `
 
 - ` Array item ` — ` string `
 
@@ -74,13 +70,13 @@ What \`component.from\_bodies\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` components ` | ` array<BodyComponent> ` | Yes | The new components, in the order of \`bodies\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` components ` | ` array< `[` BodyComponent `](#output-json-schema-type-bodycomponent)` > ` | Yes | The new components, in the order of \`bodies\`. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` components `
 
-- ` Array item ` — ` BodyComponent `
+- ` Array item ` — [` BodyComponent `](#output-json-schema-type-bodycomponent)
 
 ### Structure: ` param_warnings `
 
@@ -88,7 +84,7 @@ What \`component.from\_bodies\` returns.
 
 ### Referenced types
 
-#### ` BodyComponent `
+#### Output JSON Schema type BodyComponent
 
 ` object `
 
@@ -97,8 +93,8 @@ One component \`component.from\_bodies\` made.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body it holds, by name. |
-| ` component ` | ` integer ` | Yes | The new component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` feature ` | ` integer ` | Yes | The Body Transfer feature that moved the body, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer ` | Yes | The new component, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` feature ` | ` integer ` | Yes | The Body Transfer feature that moved the body, by id. minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Exact Output JSON Schema

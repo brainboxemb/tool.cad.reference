@@ -22,17 +22,17 @@ A plane-bound text. Its reference: model\_reference \{"command": "sketch3d.add\_
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array<number> ` | Yes | Its anchor (a text has no point there): \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 ` |
+| ` at ` | ` array< `` number `` > ` | Yes | Its anchor (a text has no point there): \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 ` |
 | ` cmd ` | ` "sketch3d.add_text" ` | Yes |  |
 | ` height ` | ` number ` | Yes | Its height, mm |
-| ` plane ` | ` string \| object ` | Yes | The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane \{"x": \[x, y, z\], "normal": \[x, y, z\]\} |
+| ` plane ` | ` string ` \| ` object ` | Yes | The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane \{"x": \[x, y, z\], "normal": \[x, y, z\]\} |
 | ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` text ` | ` string ` | Yes | The text |
 | ` align ` | ` string ` | No | Horizontal alignment; enum: ` ["left", "center", "right"] ` |
 | ` angle ` | ` number ` | No | Its angle, radians |
 | ` bold ` | ` boolean ` | No | Bold; default: ` false ` |
 | ` font ` | ` string ` | No | An installed font's family |
-| ` frame ` | ` array<number> ` | No | The frame's opposite corner: a text in a frame: \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 ` |
+| ` frame ` | ` array< `` number `` > ` | No | The frame's opposite corner: a text in a frame: \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 ` |
 | ` italic ` | ` boolean ` | No | Italic; default: ` false ` |
 | ` valign ` | ` string ` | No | Vertical alignment; enum: ` ["baseline", "bottom", "middle", "top"] ` |
 

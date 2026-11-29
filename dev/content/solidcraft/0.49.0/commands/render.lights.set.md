@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.49.0/commands/render.lights.set.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.49.0/commands/render.lights.set.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.lights.set.json)
+
 Set Render Light
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/render.lights.set.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.lights.set.json)
 
 ## Input JSON Schema
 
@@ -21,18 +19,18 @@ Set Render Light
 | ` name ` | ` string ` | Yes |  |
 | ` expected_revision ` | ` integer \| null ` | No | minimum: ` 0 `; format: ` "uint64" ` |
 | ` id ` | ` string \| null ` | No |  |
-| ` set ` | ` LightPatch \| null ` | No |  |
+| ` set ` | [` LightPatch `](#input-json-schema-type-lightpatch) \| ` null ` | No |  |
 | ` settings ` | ` object \| null ` | No | Complete unsaved setup, used as the edit's starting point without losing other controls. |
 
 
 ### Structure: ` set `
 
-- ` anyOf 1 ` — ` LightPatch `
+- ` anyOf 1 ` — [` LightPatch `](#input-json-schema-type-lightpatch)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` LightPatch `
+#### Input JSON Schema type LightPatch
 
 ` object `
 
@@ -48,20 +46,20 @@ Set Render Light
 | ` edge_u_mm ` | ` array \| null ` | No | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` edge_v_mm ` | ` array \| null ` | No | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` elevation_deg ` | ` number \| null ` | No | format: ` "double" ` |
-| ` emitted_axis ` | ` array \| null ` | No | Spot-only world emission direction FROM the light. Conflicts with aim\_at.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` emitted_axis ` | ` array \| null ` | No | Spot-only world emission direction FROM the light. Conflicts with aim\_at. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` height_mm ` | ` number \| null ` | No | format: ` "double" ` |
-| ` inner_half_angle_radians ` | ` number \| null ` | No | Spot half cones in radians; require 0 \<= inner \< outer \<= pi/2.; format: ` "double" ` |
+| ` inner_half_angle_radians ` | ` number \| null ` | No | Spot half cones in radians; require 0 \<= inner \< outer \<= pi/2. format: ` "double" ` |
 | ` intensity_ev ` | ` number \| null ` | No | format: ` "double" ` |
 | ` kind ` | ` string \| null ` | No |  |
 | ` minimum_distance_mm ` | ` number \| null ` | No | format: ` "double" ` |
 | ` outer_half_angle_radians ` | ` number \| null ` | No | format: ` "double" ` |
-| ` position_mm ` | ` array \| null ` | No | World-space fields, lowered to the existing renderer parameters.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` position_mm ` | ` array \| null ` | No | World-space fields, lowered to the existing renderer parameters. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` radiance ` | ` array \| null ` | No | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` reference_distance_mm ` | ` number \| null ` | No | format: ` "double" ` |
 | ` size_mm ` | ` number \| null ` | No | format: ` "double" ` |
 | ` softness ` | ` number \| null ` | No | format: ` "double" ` |
 | ` temperature_k ` | ` number \| null ` | No | format: ` "double" ` |
-| ` width_mm ` | ` number \| null ` | No | Full side lengths, preserving each existing edge's orientation.; format: ` "double" ` |
+| ` width_mm ` | ` number \| null ` | No | Full side lengths, preserving each existing edge's orientation. format: ` "double" ` |
 
 
 ### Exact Input JSON Schema
@@ -327,7 +325,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` id ` | ` string \| null ` | Yes |  |
-| ` id_remap ` | ` array<LightIdRemap> ` | Yes | maxItems: ` 20 ` |
+| ` id_remap ` | ` array< `[` LightIdRemap `](#output-json-schema-type-lightidremap)` > ` | Yes | maxItems: ` 20 ` |
 | ` name ` | ` string ` | Yes |  |
 | ` setup ` | ` any ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
@@ -335,29 +333,29 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` id_remap `
 
-- ` Array item ` — ` LightIdRemap `
+- ` Array item ` — [` LightIdRemap `](#output-json-schema-type-lightidremap)
 
 ### Referenced types
 
-#### ` Light `
+#### Output JSON Schema type Light
 
-` object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object `
 
 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` colour ` | ` array<number> ` | Yes | Linear RGB, independent of display exposure and tone mapping.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` colour ` | ` array< `` number `` > ` | Yes | Linear RGB, independent of display exposure and tone mapping. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` id ` | ` string ` | Yes | Family and zero-based source slot: directional:N, point:N, spot:N or area:N. Point and spot share their punctual-list index. Stable across numerical edits, not across family changes, list reordering, removal or rig replacement. |
 | ` implicit ` | ` boolean ` | Yes | Renderer-provided default/preset light, rather than an explicit saved source. |
-| ` intensity ` | ` number ` | Yes | Relative linear intensity. For GPU radiance this is its largest RGB channel; colour \* intensity reconstructs radiance. This is not a watts or Kelvin value.; format: ` "double" ` |
+| ` intensity ` | ` number ` | Yes | Relative linear intensity. For GPU radiance this is its largest RGB channel; colour \* intensity reconstructs radiance. This is not a watts or Kelvin value. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | English fallback for an unnamed light; clients translate name\_key with number. |
 | ` name_key ` | ` string ` | Yes |  |
-| ` number ` | ` integer ` | Yes | One-based position in this list, for the Light \{number\} fallback.; minimum: ` 0 `; format: ` "uint" ` |
+| ` number ` | ` integer ` | Yes | One-based position in this list, for the Light \{number\} fallback. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` LightIdRemap `
+#### Output JSON Schema type LightIdRemap
 
 ` object `
 
@@ -366,7 +364,7 @@ A surviving source's address before and after this exact structural edit. \`befo
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` after_id ` | ` string ` | Yes |  |
-| ` before ` | ` Light ` | Yes |  |
+| ` before ` | [` Light `](#output-json-schema-type-light) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

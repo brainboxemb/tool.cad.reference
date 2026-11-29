@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/edit.checkpoint.html"
 }
 
-Checkpoint
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/edit.checkpoint.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/edit.checkpoint.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/edit.checkpoint.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/edit.checkpoint.json)
 
 ## Input JSON Schema
 
@@ -39,8 +35,8 @@ What \`edit.checkpoint\` and \`edit.restore\_checkpoint\` return.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` checkpoint ` | ` integer ` | Yes | The checkpoint's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` checkpoint ` | ` integer ` | Yes | The checkpoint's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` restored ` | ` boolean \| null ` | No | \`edit.restore\_checkpoint\` only: true when the design went back to it, false when it was dropped (\`forget\`). |
 
 

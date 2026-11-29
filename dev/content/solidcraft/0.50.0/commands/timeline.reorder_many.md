@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/timeline.reorder_many.html"
 }
 
-Reorder Features
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/timeline.reorder_many.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/timeline.reorder_many.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/timeline.reorder_many.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/timeline.reorder_many.json)
 
 ## Input JSON Schema
 
@@ -20,30 +16,30 @@ Move several features together to one place in the timeline, as one block that k
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` features ` | ` FeatureListNonEmpty ` | Yes | The features to move, by id or name: at least one. |
-| ` position ` | ` SlotNumber ` | Yes | Where the block goes: the insertion slot among the timeline's features, counted before the block is taken out. A number below 0 is 0, a fraction is cut to a whole number, and a number past the end is the end. |
+| ` features ` | [` FeatureListNonEmpty `](#input-json-schema-type-featurelistnonempty) | Yes | The features to move, by id or name: at least one. |
+| ` position ` | [` SlotNumber `](#input-json-schema-type-slotnumber) | Yes | Where the block goes: the insertion slot among the timeline's features, counted before the block is taken out. A number below 0 is 0, a fraction is cut to a whole number, and a number past the end is the end. |
 | ` active ` | ` boolean \| null ` | No | True: the moved features end up before the history marker. False: behind it. Other features keep their state. Default: the marker stays where it is. \`null\` is read as absent. |
 | ` allow_errors ` | ` boolean \| null ` | No | True: make the move even when it breaks features that worked; they are listed in \`broken\`. Default: false, the move is refused. \`null\` is read as absent. |
 
 
 ### Referenced types
 
-#### ` FeatureListNonEmpty `
+#### Input JSON Schema type FeatureListNonEmpty
 
-` array<FeatureRef> `
+` array< `[` FeatureRef `](#input-json-schema-type-featureref)` > `
 
-Features, each by id or name.; minItems: ` 1 `; maxItems: ` 10000 `
+Features, each by id or name. minItems: ` 1 `; maxItems: ` 10000 `
 
-- ` Array item ` — ` FeatureRef `
+- ` Array item ` — [` FeatureRef `](#input-json-schema-type-featureref)
 
-#### ` FeatureRef `
+#### Input JSON Schema type FeatureRef
 
 ` integer \| string `
 
-A feature by id (a whole number) or by name.; minimum: ` 0 `
+A feature by id (a whole number) or by name. minimum: ` 0 `
 
 
-#### ` SlotNumber `
+#### Input JSON Schema type SlotNumber
 
 ` number `
 
@@ -122,16 +118,16 @@ What \`timeline.reorder\_many\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` features ` | ` array<integer> ` | Yes | The features moved, by id, in the order they now have. |
-| ` position ` | ` integer ` | Yes | The slot asked for, at most the number of features the timeline holds.; minimum: ` 0 `; format: ` "uint" ` |
+| ` features ` | ` array< `` integer `` > ` | Yes | The features moved, by id, in the order they now have. |
+| ` position ` | ` integer ` | Yes | The slot asked for, at most the number of features the timeline holds. minimum: ` 0 `; format: ` "uint" ` |
 | ` broken ` | ` array \| null ` | No | With \`allow\_errors\`: the features the move broke; empty when it broke none. Absent otherwise. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` broken `
 
-- ` Array item ` — ` BrokenFeature `
+- ` Array item ` — [` BrokenFeature `](#output-json-schema-type-brokenfeature)
 
 ### Structure: ` features `
 
@@ -143,7 +139,7 @@ What \`timeline.reorder\_many\` returns.
 
 ### Referenced types
 
-#### ` BrokenFeature `
+#### Output JSON Schema type BrokenFeature
 
 ` object `
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.export_svg.html"
 }
 
-Save As SVG
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.export_svg.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.export_svg.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.export_svg.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.export_svg.json)
 
 ## Input JSON Schema
 
@@ -20,21 +16,21 @@ Save a sketch as an SVG drawing at its real size: to the file \`path\`, or, with
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` path ` | ` string \| null ` | No | The file to write. Default (also when blank): none, and the SVG text is returned.; default: ` null ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch: its feature id or its name. Default: the one being edited. |
-| ` units ` | ` string \| null ` | No | The drawing's unit (any case): \`mm\`, \`cm\`, or \`in\` or \`inch\`. Default: mm.; default: ` null ` |
+| ` path ` | ` string \| null ` | No | The file to write. Default (also when blank): none, and the SVG text is returned. default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch: its feature id or its name. Default: the one being edited. |
+| ` units ` | ` string \| null ` | No | The drawing's unit (any case): \`mm\`, \`cm\`, or \`in\` or \`inch\`. Default: mm. default: ` null ` |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -105,7 +101,7 @@ What \`sketch.export\_svg\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

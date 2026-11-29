@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.50.0/commands/plugin.run.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/plugin.run.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/plugin.run.json)
+
 Run Plugin
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/plugin.run.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/plugin.run.json)
 
 ## Input JSON Schema
 
@@ -21,31 +19,31 @@ Run Plugin
 | ` approval ` | ` string ` | Yes | Exact approval hash returned by plugin.inspect, after permission review. |
 | ` entry ` | ` string ` | Yes |  |
 | ` path ` | ` string ` | Yes |  |
-| ` expected_design ` | ` DesignToken \| null ` | No | Refuse an edit unless this is still the design state the caller computed against.; default: ` null ` |
-| ` form_guard ` | ` FormGuard \| null ` | No | Populated forms require explicit acknowledgement of this document revision.; default: ` null ` |
-| ` named ` | ` boolean ` | No | Called by name (\`\<plugin\>.\<entry\>\`, as a tool): a missing grant or a read entry's refusal comes back naming the plugin, the grant and how to approve it, or the refused import.; default: ` false ` |
+| ` expected_design ` | [` DesignToken `](#input-json-schema-type-designtoken) \| ` null ` | No | Refuse an edit unless this is still the design state the caller computed against. default: ` null ` |
+| ` form_guard ` | [` FormGuard `](#input-json-schema-type-formguard) \| ` null ` | No | Populated forms require explicit acknowledgement of this document revision. default: ` null ` |
+| ` named ` | ` boolean ` | No | Called by name (\`\<plugin\>.\<entry\>\`, as a tool): a missing grant or a read entry's refusal comes back naming the plugin, the grant and how to approve it, or the refused import. default: ` false ` |
 | ` params ` | ` not specified ` | No | default: ` {} ` |
-| ` ui_event ` | ` UiEvent \| null ` | No | Explicit panel action notification, separate from the entry's ordinary arguments.; default: ` null ` |
+| ` ui_event ` | [` UiEvent `](#input-json-schema-type-uievent) \| ` null ` | No | Explicit panel action notification, separate from the entry's ordinary arguments. default: ` null ` |
 
 
 ### Structure: ` expected_design `
 
-- ` anyOf 1 ` — ` DesignToken `
+- ` anyOf 1 ` — [` DesignToken `](#input-json-schema-type-designtoken)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` form_guard `
 
-- ` anyOf 1 ` — ` FormGuard `
+- ` anyOf 1 ` — [` FormGuard `](#input-json-schema-type-formguard)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` ui_event `
 
-- ` anyOf 1 ` — ` UiEvent `
+- ` anyOf 1 ` — [` UiEvent `](#input-json-schema-type-uievent)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` DesignToken `
+#### Input JSON Schema type DesignToken
 
 ` object `
 
@@ -57,14 +55,14 @@ An open document session and its committed history state, kept outside authored 
 | ` revision ` | ` string ` | Yes | minLength: ` 1 `; maxLength: ` 128 ` |
 
 
-#### ` EventKind `
+#### Input JSON Schema type EventKind
 
 ` string `
 
 enum: ` ["press", "select", "edit", "change", "enter", "exit"] `
 
 
-#### ` FormGuard `
+#### Input JSON Schema type FormGuard
 
 ` object `
 
@@ -76,7 +74,7 @@ enum: ` ["press", "select", "edit", "change", "enter", "exit"] `
 | ` revision ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 
 
-#### ` UiEvent `
+#### Input JSON Schema type UiEvent
 
 ` object `
 
@@ -84,16 +82,16 @@ enum: ` ["press", "select", "edit", "change", "enter", "exit"] `
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` event ` | ` EventKind ` | Yes |  |
+| ` event ` | [` EventKind `](#input-json-schema-type-eventkind) | Yes |  |
 | ` panel ` | ` string ` | Yes |  |
 | ` path ` | ` string ` | Yes |  |
 | ` row ` | ` string \| null ` | No | An opaque row id, separate from the slash path; it may itself contain slashes. |
-| ` value ` | ` UiValue \| null ` | No |  |
+| ` value ` | [` UiValue `](#input-json-schema-type-uivalue) \| ` null ` | No |  |
 
 
-#### ` UiValue `
+#### Input JSON Schema type UiValue
 
-` string \| object \| object \| object \| object \| object `
+` string ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 
 
@@ -350,26 +348,26 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` result ` | ` any ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` form_validation ` | ` FormValidation \| null ` | No |  |
-| ` forms ` | ` array<FormRequest> ` | No |  |
-| ` messages ` | ` array<PluginMessage> ` | No |  |
-| ` param_warnings ` | ` array<string> ` | No |  |
-| ` sketch_exits ` | ` array<integer \| null> ` | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |
-| ` view ` | ` PluginView \| null ` | No | The last view command the plugin called. The window moves the camera from this after the run is accepted. Omitted when the plugin called none. |
+| ` form_validation ` | [` FormValidation `](#output-json-schema-type-formvalidation) \| ` null ` | No |  |
+| ` forms ` | ` array< `[` FormRequest `](#output-json-schema-type-formrequest)` > ` | No |  |
+| ` messages ` | ` array< `[` PluginMessage `](#output-json-schema-type-pluginmessage)` > ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` sketch_exits ` | ` array< `` integer \| null `` > ` | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |
+| ` view ` | [` PluginView `](#output-json-schema-type-pluginview) \| ` null ` | No | The last view command the plugin called. The window moves the camera from this after the run is accepted. Omitted when the plugin called none. |
 
 
 ### Structure: ` form_validation `
 
-- ` anyOf 1 ` — ` FormValidation `
+- ` anyOf 1 ` — [` FormValidation `](#output-json-schema-type-formvalidation)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` forms `
 
-- ` Array item ` — ` FormRequest `
+- ` Array item ` — [` FormRequest `](#output-json-schema-type-formrequest)
 
 ### Structure: ` messages `
 
-- ` Array item ` — ` PluginMessage `
+- ` Array item ` — [` PluginMessage `](#output-json-schema-type-pluginmessage)
 
 ### Structure: ` param_warnings `
 
@@ -381,14 +379,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` view `
 
-- ` anyOf 1 ` — ` PluginView `
+- ` anyOf 1 ` — [` PluginView `](#output-json-schema-type-pluginview)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` FormFieldError `
+#### Output JSON Schema type FormFieldError
 
-` object \| object `
+` object ` \| ` object `
 
 
 
@@ -400,7 +398,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` kind ` — ` "missing_pick" ` (required in this object)
 
-#### ` FormRequest `
+#### Output JSON Schema type FormRequest
 
 ` object `
 
@@ -414,7 +412,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` FormValidation `
+#### Output JSON Schema type FormValidation
 
 ` object `
 
@@ -428,14 +426,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` LogLevel `
+#### Output JSON Schema type LogLevel
 
 ` string `
 
-The severity level of a message logged by a plugin guest.; enum: ` ["debug", "info", "warn", "error"] `
+The severity level of a message logged by a plugin guest. enum: ` ["debug", "info", "warn", "error"] `
 
 
-#### ` PluginMessage `
+#### Output JSON Schema type PluginMessage
 
 ` object `
 
@@ -443,14 +441,14 @@ The severity level of a message logged by a plugin guest.; enum: ` ["debug", "in
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` level ` | ` LogLevel ` | Yes |  |
+| ` level ` | [` LogLevel `](#output-json-schema-type-loglevel) | Yes |  |
 | ` message ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` PluginView `
+#### Output JSON Schema type PluginView
 
-` object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object `
 
 A view command a plugin called, for the window to apply after the run lands. The last one in call order is the only one kept.
 

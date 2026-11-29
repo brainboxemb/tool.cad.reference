@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/render.camera.fit.html"
 }
 
-Frame Render Subject
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/render.camera.fit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/render.camera.fit.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/render.camera.fit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/render.camera.fit.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Fit the camera in the view to the visible product, keeping its direction: for a 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` aspect ` | ` number ` | No | The picture's width over its height: 0.000001 to 1000000. Default: 1.; default: ` 1.0 `; minimum: ` 1e-06 `; maximum: ` 1000000.0 ` |
+| ` aspect ` | ` number ` | No | The picture's width over its height: 0.000001 to 1000000. Default: 1. default: ` 1.0 `; minimum: ` 1e-06 `; maximum: ` 1000000.0 ` |
 
 
 ### Exact Input JSON Schema
@@ -52,11 +48,11 @@ What \`render.camera.fit\` returns: the fitted camera, now in the view.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` camera ` | ` RenderCamera ` | Yes |  |
+| ` camera ` | [` RenderCamera `](#output-json-schema-type-rendercamera) | Yes |  |
 | ` document_changed ` | ` boolean ` | Yes | Always false: the design doesn't change. |
 | ` empty ` | ` boolean ` | Yes | Whether nothing visible was there to frame. The camera then isn't moved: it stays the one set in the view, or the default camera when none was. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -65,7 +61,7 @@ What \`render.camera.fit\` returns: the fitted camera, now in the view.
 
 ### Referenced types
 
-#### ` RenderCamera `
+#### Output JSON Schema type RenderCamera
 
 ` object `
 
@@ -73,14 +69,14 @@ A render camera orbiting a target point. Lengths are in mm and angles in radians
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` distance ` | ` number ` | Yes | From the target to the eye, in mm.; exclusiveMinimum: ` 0 ` |
-| ` fov ` | ` number ` | Yes | Vertical field of view; 0 is orthographic.; minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
+| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. exclusiveMinimum: ` 0 ` |
+| ` fov ` | ` number ` | Yes | Vertical field of view; 0 is orthographic. minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
 | ` pitch ` | ` number ` | Yes | Elevation above the ground plane: π/2 looks straight down. |
-| ` target ` | ` array<number> ` | Yes | The point the camera looks at, in mm: \[x, y, z\].; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` target ` | ` array< `` number `` > ` | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` yaw ` | ` number ` | Yes | Turn about the up axis; 0 looks along +Y, from the front. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0.; default: ` 0.0 ` |
-| ` up ` | ` enum ` | No | The world's up axis. Default: z.; default: ` "z" `; enum: ` ["z", "y"] ` |
+| ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0. default: ` 0.0 ` |
+| ` up ` | ` enum ` | No | The world's up axis. Default: z. default: ` "z" `; enum: ` ["z", "y"] ` |
 
 
 ### Exact Output JSON Schema

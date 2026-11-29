@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/sketch.intersection_curve.html"
 }
 
-Intersection Curve
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.intersection_curve.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.intersection_curve.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.intersection_curve.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.intersection_curve.json)
 
 ## Input JSON Schema
 
@@ -20,31 +16,15 @@ Add where two pieces of model geometry meet to the active sketch, as a linked 3D
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` a ` | ` IntersectionSideA ` | Yes | The first side: a body, a face or a curve of another sketch. |
-| ` b ` | ` IntersectionSideB ` | Yes | The second side, of the same forms. |
+| ` a ` | [` IntersectionSideA `](#input-json-schema-type-intersectionsidea) | Yes | The first side: a body, a face or a curve of another sketch. |
+| ` b ` | [` IntersectionSideB `](#input-json-schema-type-intersectionsideb) | Yes | The second side, of the same forms. |
 
 
 ### Referenced types
 
-#### ` IntersectionSideA `
+#### Input JSON Schema type IntersectionSideA
 
-` string \| object \| object \| object `
-
-A body \`\{"body": name\}\` (or its name as text), a face \`\{"face": \[x, y, z\], "body"?\}\` (the face through that point), or a curve of another sketch \`\{"sketch": id or name, "curve": id\}\`, which stands for its extrusion along that sketch's normal.
-
-- ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` object `
-    - ` body ` — ` string ` (required in this object)
-- ` anyOf 3 ` — ` object `
-    - ` body ` — ` string `
-    - ` face ` — ` Point3 ` (required in this object)
-- ` anyOf 4 ` — ` object `
-    - ` curve ` — ` string ` (required in this object)
-    - ` sketch ` — ` number \| string ` (required in this object)
-
-#### ` IntersectionSideB `
-
-` string \| object \| object \| object `
+` string ` \| ` object ` \| ` object ` \| ` object `
 
 A body \`\{"body": name\}\` (or its name as text), a face \`\{"face": \[x, y, z\], "body"?\}\` (the face through that point), or a curve of another sketch \`\{"sketch": id or name, "curve": id\}\`, which stands for its extrusion along that sketch's normal.
 
@@ -53,18 +33,34 @@ A body \`\{"body": name\}\` (or its name as text), a face \`\{"face": \[x, y, z\
     - ` body ` — ` string ` (required in this object)
 - ` anyOf 3 ` — ` object `
     - ` body ` — ` string `
-    - ` face ` — ` Point3 ` (required in this object)
+    - ` face ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 - ` anyOf 4 ` — ` object `
     - ` curve ` — ` string ` (required in this object)
     - ` sketch ` — ` number \| string ` (required in this object)
 
-#### ` Point3 `
+#### Input JSON Schema type IntersectionSideB
 
-` array<number> \| object `
+` string ` \| ` object ` \| ` object ` \| ` object `
+
+A body \`\{"body": name\}\` (or its name as text), a face \`\{"face": \[x, y, z\], "body"?\}\` (the face through that point), or a curve of another sketch \`\{"sketch": id or name, "curve": id\}\`, which stands for its extrusion along that sketch's normal.
+
+- ` anyOf 1 ` — ` string `
+- ` anyOf 2 ` — ` object `
+    - ` body ` — ` string ` (required in this object)
+- ` anyOf 3 ` — ` object `
+    - ` body ` — ` string `
+    - ` face ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
+- ` anyOf 4 ` — ` object `
+    - ` curve ` — ` string ` (required in this object)
+    - ` sketch ` — ` number \| string ` (required in this object)
+
+#### Input JSON Schema type Point3
+
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -249,12 +245,12 @@ What \`sketch.intersection\_curve\`, \`sketch.spun\_profile\` and \`sketch.isopa
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array<string> ` | Yes | The ids of the curves it made. |
+| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the curves it made. |
 | ` link ` | ` string ` | Yes | The link's id (\`j1\`). |
-| ` points ` | ` array<string> ` | Yes | The ids of the points it made. |
-| ` wires ` | ` array<string> ` | Yes | The ids of the wires it made. |
+| ` points ` | ` array< `` string `` > ` | Yes | The ids of the points it made. |
+| ` wires ` | ` array< `` string `` > ` | Yes | The ids of the wires it made. |
 | ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` curves `

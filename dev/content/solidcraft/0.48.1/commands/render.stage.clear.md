@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/render.stage.clear.html"
 }
 
-Remove Render Stage
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/render.stage.clear.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/render.stage.clear.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/render.stage.clear.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/render.stage.clear.json)
 
 ## Input JSON Schema
 
@@ -21,7 +17,7 @@ Remove the stage from a render setup in one undo step. The design's geometry and
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The render setup, saved or new. |
-| ` set ` | ` object ` | No | Changes to the setup made with the removal, as \`render.settings.set\` takes them: an object of at most 13 setup fields. Default: none.; default: ` {} ` |
+| ` set ` | ` object ` | No | Changes to the setup made with the removal, as \`render.settings.set\` takes them: an object of at most 13 setup fields. Default: none. default: ` {} ` |
 
 
 ### Exact Input JSON Schema
@@ -69,7 +65,7 @@ What \`render.stage.ground\`, \`render.stage.backdrop\` and \`render.stage.clear
 | ` geometry_kind ` | ` string \| null ` | No | A backdrop's shape: \`finite\_floor\_and\_wall\` or \`24\_segment\_polygonal\_cyclorama\`. |
 | ` light_transport ` | ` string \| null ` | No | A backdrop's part in the lighting. |
 | ` limitations ` | ` array \| null ` | No | A backdrop's limits, in sentences. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` limitations `

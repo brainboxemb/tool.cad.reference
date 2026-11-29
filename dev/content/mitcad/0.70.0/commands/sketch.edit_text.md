@@ -27,7 +27,7 @@ Changes a text; the fields left out stay. Its reference: model\_reference \{"com
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` align ` | ` string ` | No | Horizontal alignment; enum: ` ["left", "center", "right"] ` |
 | ` angle ` | ` number ` | No | Its angle, radians |
-| ` at ` | ` array<number> ` | No | Where it starts: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array< `` number `` > ` | No | Where it starts: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
 | ` bold ` | ` boolean ` | No |  |
 | ` cap_height ` | ` boolean ` | No |  |
 | ` flip_x ` | ` boolean ` | No |  |

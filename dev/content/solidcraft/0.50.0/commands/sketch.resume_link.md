@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.resume_link.html"
 }
 
-Resume Link
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.resume_link.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.resume_link.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.resume_link.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.resume_link.json)
 
 ## Input JSON Schema
 
@@ -20,28 +16,28 @@ The links a link command works on, in the sketch being edited or the one named. 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` entities ` | ` IdList ` | No | Curves or points (or 3D curves) of links: the links they belong to. |
-| ` link ` | ` string \| null ` | No | One link, by id.; default: ` null ` |
-| ` links ` | ` IdList ` | No | Links, by id. |
-| ` sketch ` | ` SketchKey \| null ` | No | The sketch. Default: the sketch being edited. |
+| ` entities ` | [` IdList `](#input-json-schema-type-idlist) | No | Curves or points (or 3D curves) of links: the links they belong to. |
+| ` link ` | ` string \| null ` | No | One link, by id. default: ` null ` |
+| ` links ` | [` IdList `](#input-json-schema-type-idlist) | No | Links, by id. |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch. Default: the sketch being edited. |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchKey `
+- ` anyOf 1 ` — [` SketchKey `](#input-json-schema-type-sketchkey)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` IdList `
+#### Input JSON Schema type IdList
 
-` array<string> `
+` array< `` string `` > `
 
 A list of ids (only the first 10 000 are read).
 
 - ` Array item ` — ` string `
 
-#### ` SketchKey `
+#### Input JSON Schema type SketchKey
 
 ` number \| string `
 
@@ -113,10 +109,10 @@ What \`sketch.resume\_link\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` resumed ` | ` array<string> ` | Yes | The links resumed. |
-| ` warnings ` | ` array<string> ` | Yes | What reading them where their sources are now reported. |
+| ` resumed ` | ` array< `` string `` > ` | Yes | The links resumed. |
+| ` warnings ` | ` array< `` string `` > ` | Yes | What reading them where their sources are now reported. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

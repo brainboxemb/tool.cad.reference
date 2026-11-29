@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/drawing.delete.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.delete.json)
+
 Delete Drawing
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.delete.json)
 
 ## Input JSON Schema
 

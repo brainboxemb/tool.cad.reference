@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/drawing.image.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.image.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.image.json)
+
 Insert Image
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.image.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.image.json)
 
 ## Input JSON Schema
 

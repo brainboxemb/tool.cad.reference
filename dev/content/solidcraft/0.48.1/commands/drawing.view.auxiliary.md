@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/drawing.view.auxiliary.html"
 }
 
-Auxiliary View
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.view.auxiliary.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.view.auxiliary.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.view.auxiliary.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.view.auxiliary.json)
 
 ## Input JSON Schema
 
@@ -20,11 +16,11 @@ What \`drawing.view.auxiliary\` takes: its parent, the edge or the face it looks
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` parent ` | ` DrawingViewId ` | Yes |  |
-| ` edge ` | ` DrawingDimensionEdge ` | No | A straight edge the parent shows as a line: the view looks square to it, so it shows at its true length. |
-| ` face ` | ` DrawingDimensionFace ` | No | A flat face the parent shows edge-on: the view looks along its normal, so it shows at its true shape. |
-| ` place ` | ` PlaceParam ` | No | Where its centre goes: \`\{at: \[x, y\]\}\` only (when not given, lined up with its parent, its boundary a gap past the parent's). |
-| ` toward ` | ` array<number> ` | No | The side of its parent it sits on, a direction on paper \`\[dx, dy\]\` (when not given, the side away from the middle of what the parent shows).; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` parent ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
+| ` edge ` | [` DrawingDimensionEdge `](#input-json-schema-type-drawingdimensionedge) | No | A straight edge the parent shows as a line: the view looks square to it, so it shows at its true length. |
+| ` face ` | [` DrawingDimensionFace `](#input-json-schema-type-drawingdimensionface) | No | A flat face the parent shows edge-on: the view looks along its normal, so it shows at its true shape. |
+| ` place ` | [` PlaceParam `](#input-json-schema-type-placeparam) | No | Where its centre goes: \`\{at: \[x, y\]\}\` only (when not given, lined up with its parent, its boundary a gap past the parent's). |
+| ` toward ` | ` array< `` number `` > ` | No | The side of its parent it sits on, a direction on paper \`\[dx, dy\]\` (when not given, the side away from the middle of what the parent shows). minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` toward `
@@ -33,41 +29,41 @@ What \`drawing.view.auxiliary\` takes: its parent, the edge or the face it looks
 
 ### Referenced types
 
-#### ` DrawingDimensionEdge `
+#### Input JSON Schema type DrawingDimensionEdge
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 An edge: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
-#### ` DrawingDimensionFace `
+#### Input JSON Schema type DrawingDimensionFace
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A face: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's faces as the model lists them), with path? as an edge's.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
-#### ` DrawingViewId `
+#### Input JSON Schema type DrawingViewId
 
 ` string `
 
-A view's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A view's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
-#### ` PlaceParam `
+#### Input JSON Schema type PlaceParam
 
-` object \| object `
+` object ` \| ` object `
 
 Where a saved view's centre sits on its sheet, in paper millimetres.
 
 - ` oneOf 1 ` — ` object `: At this point of the sheet, from its lower-left corner.
-    - ` at ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` at ` — ` array< `` number `` > ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
 - ` oneOf 2 ` — ` object `: Lined up with its parent, this far along the free axis (a projected view only).
     - ` aligned ` — ` number ` (required in this object): format: ` "double" `
@@ -199,19 +195,19 @@ What \`drawing.view.base\`, \`drawing.view.projected\`, \`drawing.view.auxiliary
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` boundary_mm ` | ` BoxResult ` | Yes |  |
-| ` scale ` | ` ScaleResult ` | Yes | The scale it draws at: given or fitted for a base or flat pattern view, its parent's for a projected one. |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
+| ` scale ` | [` ScaleResult `](#output-json-schema-type-scaleresult) | Yes | The scale it draws at: given or fitted for a base or flat pattern view, its parent's for a projected one. |
 | ` sheet ` | ` string ` | Yes |  |
 | ` view ` | ` string ` | Yes | The new view. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` letter ` | ` string \| null ` | No | The letter it was given, placed apart from its projection place. |
-| ` outside ` | ` array<OutsideResult> ` | No | It, when its boundary leaves the sheet's drawing space; it isn't moved back in. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` outside ` | ` array< `[` OutsideResult `](#output-json-schema-type-outsideresult)` > ` | No | It, when its boundary leaves the sheet's drawing space; it isn't moved back in. |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` outside `
 
-- ` Array item ` — ` OutsideResult `
+- ` Array item ` — [` OutsideResult `](#output-json-schema-type-outsideresult)
 
 ### Structure: ` param_warnings `
 
@@ -219,7 +215,7 @@ What \`drawing.view.base\`, \`drawing.view.projected\`, \`drawing.view.auxiliary
 
 ### Referenced types
 
-#### ` BoxResult `
+#### Output JSON Schema type BoxResult
 
 ` object `
 
@@ -227,12 +223,12 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` OutsideResult `
+#### Output JSON Schema type OutsideResult
 
 ` object `
 
@@ -240,13 +236,13 @@ A view whose boundary leaves its sheet's drawing space, and where it sits.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` boundary_mm ` | ` BoxResult ` | Yes |  |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
 | ` view ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |
 
 
-#### ` ScaleResult `
+#### Output JSON Schema type ScaleResult
 
 ` object `
 

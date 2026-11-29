@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/settings.profile.list.html"
 }
 
-Settings Profiles
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/settings.profile.list.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/settings.profile.list.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/settings.profile.list.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/settings.profile.list.json)
 
 ## Input JSON Schema
 
@@ -40,7 +36,7 @@ What \`settings.profile.list\` returns: the echo, which is empty. The app answer
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

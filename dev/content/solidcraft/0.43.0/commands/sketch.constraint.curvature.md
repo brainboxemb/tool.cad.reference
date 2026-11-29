@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/sketch.constraint.curvature.html"
 }
 
-Curvature
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.constraint.curvature.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.constraint.curvature.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.constraint.curvature.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.constraint.curvature.json)
 
 ## Input JSON Schema
 
@@ -20,39 +16,39 @@ Make two curves meet with curvature continuity (G2): they must share an end poin
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` a ` | ` CurveId \| null ` | Yes | The first curve's id. |
-| ` b ` | ` CurveId \| null ` | Yes | The second curve's id. |
-| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (any case) refuses the constraint when the others already determine it. Anything else keeps it, shown dimmed as redundant. Read only then.; default: ` null ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` a ` | [` CurveId `](#input-json-schema-type-curveid) \| ` null ` | Yes | The first curve's id. |
+| ` b ` | [` CurveId `](#input-json-schema-type-curveid) \| ` null ` | Yes | The second curve's id. |
+| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (any case) refuses the constraint when the others already determine it. Anything else keeps it, shown dimmed as redundant. Read only then. default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` a `
 
-- ` anyOf 1 ` — ` CurveId `
+- ` anyOf 1 ` — [` CurveId `](#input-json-schema-type-curveid)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` b `
 
-- ` anyOf 1 ` — ` CurveId `
+- ` anyOf 1 ` — [` CurveId `](#input-json-schema-type-curveid)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` CurveId `
+#### Input JSON Schema type CurveId
 
 ` string `
 
 A curve's id in the sketch, such as \`c3\`.
 
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -148,7 +144,7 @@ What the curvature constraint returns.
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What the command added to its sketch, \`\{points, curves, constraints, dimensions\}\` (lists of ids): the session adds it to the reply of a sketch command, so the handler leaves it out. |
 | ` determined_by ` | ` array \| null ` | No | The constraints that already determine it, as "id (Name)" (present only when redundant). |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` redundant ` | ` boolean ` | No | \`true\` when the other constraints already determine it (present only then). |
 
 

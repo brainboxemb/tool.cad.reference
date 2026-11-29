@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/sketch.chain.html"
 }
 
-Chain
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.chain.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.chain.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.chain.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.chain.json)
 
 ## Input JSON Schema
 
@@ -21,19 +17,19 @@ The curves joined end to end to a curve, as a double-click selects them. The des
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` curve ` | ` string ` | Yes | The curve, by id. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch. Default: the one being edited. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -94,8 +90,8 @@ What \`sketch.chain\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array<string> ` | Yes | The chain's curves, by id, the given one included. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` curves ` | ` array< `` string `` > ` | Yes | The chain's curves, by id, the given one included. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` curves `

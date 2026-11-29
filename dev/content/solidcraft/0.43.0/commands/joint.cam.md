@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/joint.cam.html"
 }
 
-Cam
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/joint.cam.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/joint.cam.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/joint.cam.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/joint.cam.json)
 
 ## Input JSON Schema
 
@@ -20,27 +16,27 @@ Drive a follower from a cam: the cam's turn sets the follower's travel (a slider
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` a ` | ` JointKey ` | Yes | The cam's joint, a revolute one, by id or name. |
-| ` b ` | ` JointKey ` | Yes | The follower's joint, by id or name: a slider (a translating follower) or a revolute (an oscillating one). Driven by \`a\`. |
-| ` profile ` | ` CamProfile ` | Yes | The cam's outline: \{sketch, index?\} or \{edges, occurrence?\}. |
-| ` flip ` | ` boolean \| null ` | No | Ride the cam from the other side than the one the follower is on now. Default: false.; default: ` null ` |
-| ` follower ` | ` CamFollower \| null ` | No | The follower's kind: knife, roller or flat (a face square to a slider's line). Default: knife.; default: ` null ` |
-| ` link ` | ` integer ` | No | Replace that motion link (its index in \`joint.list\`'s \`links\`) instead of adding one.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false.; default: ` null ` |
-| ` radius ` | ` CouplingSize ` | No | The roller's radius: mm, an expression, or the roller's round face (which is its tip too). Read only for a roller, which needs it. |
-| ` tip ` | ` JointOriginArg ` | No | A joint origin where the follower touches: its knife's point or its roller's centre, such as \{circle: \[x, y, z\]\} on the roller. An oscillating follower needs it (unless its roller's \`radius\` is a round face); a translating follower's line runs through it, by default along its slider's axis. |
+| ` a ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The cam's joint, a revolute one, by id or name. |
+| ` b ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The follower's joint, by id or name: a slider (a translating follower) or a revolute (an oscillating one). Driven by \`a\`. |
+| ` profile ` | [` CamProfile `](#input-json-schema-type-camprofile) | Yes | The cam's outline: \{sketch, index?\} or \{edges, occurrence?\}. |
+| ` flip ` | ` boolean \| null ` | No | Ride the cam from the other side than the one the follower is on now. Default: false. default: ` null ` |
+| ` follower ` | [` CamFollower `](#input-json-schema-type-camfollower) \| ` null ` | No | The follower's kind: knife, roller or flat (a face square to a slider's line). Default: knife. default: ` null ` |
+| ` link ` | ` integer ` | No | Replace that motion link (its index in \`joint.list\`'s \`links\`) instead of adding one. minimum: ` 0 `; format: ` "uint64" ` |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. default: ` null ` |
+| ` radius ` | [` CouplingSize `](#input-json-schema-type-couplingsize) | No | The roller's radius: mm, an expression, or the roller's round face (which is its tip too). Read only for a roller, which needs it. |
+| ` tip ` | [` JointOriginArg `](#input-json-schema-type-jointoriginarg) | No | A joint origin where the follower touches: its knife's point or its roller's centre, such as \{circle: \[x, y, z\]\} on the roller. An oscillating follower needs it (unless its roller's \`radius\` is a round face); a translating follower's line runs through it, by default along its slider's axis. |
 
 
 ### Structure: ` follower `
 
-- ` anyOf 1 ` — ` CamFollower `
+- ` anyOf 1 ` — [` CamFollower `](#input-json-schema-type-camfollower)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` CamFollower `
+#### Input JSON Schema type CamFollower
 
-` "knife" \| "roller" \| "flat" `
+` "knife" ` \| ` "roller" ` \| ` "flat" `
 
 Which follower a cam drives.
 
@@ -48,142 +44,142 @@ Which follower a cam drives.
 - ` oneOf 2 ` — ` "roller" `: A roller of the given \`radius\`.
 - ` oneOf 3 ` — ` "flat" `: A flat face, square to a slider's line.
 
-#### ` CamProfile `
+#### Input JSON Schema type CamProfile
 
-` object \| object `
+` object ` \| ` object `
 
 The cam's outline, in a plane square to its axis, read again whenever the design changes: \{sketch, index?\}, a closed profile of a sketch; or \{edges, occurrence?\}, points on edges of the cam's bodies that form one closed loop. A call with \`sketch\` is the first form, whatever else it has.
 
 - ` anyOf 1 ` — ` object `
-    - ` index ` — ` integer `: Which closed profile of the sketch, counted from zero. Default: the largest.; minimum: ` 0 `
+    - ` index ` — ` integer `: Which closed profile of the sketch, counted from zero. Default: the largest. minimum: ` 0 `
     - ` sketch ` — ` number \| string ` (required in this object): The sketch, by id or name.
 - ` anyOf 2 ` — ` object `
-    - ` edges ` — ` array<WorldPoint> ` (required in this object): Points on edges of the cam's bodies (world coordinates), 1 to 64, which form one closed loop.; minItems: ` 1 `; maxItems: ` 64 `
-        - ` Array item ` — ` WorldPoint `
-    - ` occurrence ` — ` OccurrenceKey `
+    - ` edges ` — ` array< `[` WorldPoint `](#input-json-schema-type-worldpoint)` > ` (required in this object): Points on edges of the cam's bodies (world coordinates), 1 to 64, which form one closed loop. minItems: ` 1 `; maxItems: ` 64 `
+        - ` Array item ` — [` WorldPoint `](#input-json-schema-type-worldpoint)
+    - ` occurrence ` — [` OccurrenceKey `](#input-json-schema-type-occurrencekey)
 
-#### ` CouplingSize `
+#### Input JSON Schema type CouplingSize
 
-` number \| string \| object `
+` number ` \| ` string ` \| ` object `
 
 A length: a number (mm), an expression (text of at most 1000 bytes, kept as typed so it follows the design's parameters), or \{circle: \[x, y, z\], occurrence?\}, the round face there, by its radius, read again whenever the design changes. The circle is a point on the round face (not its centre), or the face's name as model.faces lists it.
 
 - ` anyOf 1 ` — ` number `
 - ` anyOf 2 ` — ` string `
 - ` anyOf 3 ` — ` object `
-    - ` circle ` — ` WorldPoint \| string ` (required in this object): A point on the round face, in world coordinates, or its name.
-        - ` anyOf 1 ` — ` WorldPoint `
+    - ` circle ` — [` WorldPoint `](#input-json-schema-type-worldpoint) \| ` string ` (required in this object): A point on the round face, in world coordinates, or its name.
+        - ` anyOf 1 ` — [` WorldPoint `](#input-json-schema-type-worldpoint)
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `
     - ` occurrence ` — ` number \| string `: The occurrence the face is on, by id or name. Default: found from the point, or the named face's component.
 
-#### ` JointKey `
+#### Input JSON Schema type JointKey
 
 ` number \| string `
 
 A joint's id (a number) or its name.
 
 
-#### ` JointOriginArg `
+#### Input JSON Schema type JointOriginArg
 
-` string \| object `
+` string ` \| ` object `
 
 A joint origin: the name of a joint origin made with joint.origin, or an object that says where it is, in world coordinates. Give one of face, circle, edge, point, plane or axis (a point \[x, y, z\]; for face and circle also a face's name; a plane or axis by name or definition object), or a frame \{origin, z, x?\}.
 
 - ` anyOf 1 ` — ` string `: The name of a joint origin.
 - ` anyOf 2 ` — ` object `
-    - ` axis ` — ` string \| object `: The axis to sit on: "X", "Y" or "Z", "o:\<ids\>/origin/\<item\>" (a placement's origin axis), a construction axis's name, or an axis definition object.
+    - ` axis ` — ` string ` \| ` object `: The axis to sit on: "X", "Y" or "Z", "o:\<ids\>/origin/\<item\>" (a placement's origin axis), a construction axis's name, or an axis definition object.
         - ` anyOf 1 ` — ` string `: minLength: ` 1 `
         - ` anyOf 2 ` — ` object `
     - ` body ` — ` string `: The body a face name is on.
-    - ` circle ` — ` array<number> \| object \| string `: The centre of a round end: a point \[x, y, z\] on its wall, rim or centre, or the round face's name.
-        - ` anyOf 1 ` — ` array<number> \| object `
-            - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` circle ` — ` array< `` number `` > ` \| ` object ` \| ` string `: The centre of a round end: a point \[x, y, z\] on its wall, rim or centre, or the round face's name.
+        - ` anyOf 1 ` — ` array< `` number `` > ` \| ` object `
+            - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
                 - Further nesting: see exact JSON Schema.
             - ` anyOf 2 ` — ` object `
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 2 ` — ` string `
-    - ` corner ` — ` array<number> \| object `: An edge origin: a point near one end of the edge, for the corner there.
-        - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` corner ` — ` array< `` number `` > ` \| ` object `: An edge origin: a point near one end of the edge, for the corner there.
+        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
             - ` y ` — ` number ` (required in this object)
             - ` z ` — ` number ` (required in this object)
-    - ` edge ` — ` array<number> \| object `: A point \[x, y, z\] on an edge of a planar face.
-        - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` edge ` — ` array< `` number `` > ` \| ` object `: A point \[x, y, z\] on an edge of a planar face.
+        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
             - ` y ` — ` number ` (required in this object)
             - ` z ` — ` number ` (required in this object)
     - ` end ` — ` string `: A circle's end: the name of the face across its rim there.
-    - ` face ` — ` array<number> \| object \| string `: The centre of a planar face: a point on it \[x, y, z\], or its name.
-        - ` anyOf 1 ` — ` array<number> \| object `
-            - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` face ` — ` array< `` number `` > ` \| ` object ` \| ` string `: The centre of a planar face: a point on it \[x, y, z\], or its name.
+        - ` anyOf 1 ` — ` array< `` number `` > ` \| ` object `
+            - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
                 - Further nesting: see exact JSON Schema.
             - ` anyOf 2 ` — ` object `
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 2 ` — ` string `
     - ` frame ` — ` object `: An explicit frame \{origin: \[x, y, z\], z: \[x, y, z\], x?: \[x, y, z\]\}.
     - ` occurrence ` — ` number \| string `: The occurrence the origin is on, by id or name. Default: found from the point, or the named face's component.
-    - ` on ` — ` array<number> \| object `: An edge origin: a point on the face to use.
-        - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` on ` — ` array< `` number `` > ` \| ` object `: An edge origin: a point on the face to use.
+        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
             - ` y ` — ` number ` (required in this object)
             - ` z ` — ` number ` (required in this object)
-    - ` path ` — ` OccurrencePath \| null `: The placement picked, as occurrence ids from the top of the assembly down to occurrence: says which copy of a sub-assembly placed more than once.
-        - ` anyOf 1 ` — ` OccurrencePath `
+    - ` path ` — [` OccurrencePath `](#input-json-schema-type-occurrencepath) \| ` null `: The placement picked, as occurrence ids from the top of the assembly down to occurrence: says which copy of a sub-assembly placed more than once.
+        - ` anyOf 1 ` — [` OccurrencePath `](#input-json-schema-type-occurrencepath)
         - ` anyOf 2 ` — ` null `
-    - ` plane ` — ` string \| object `: The plane to sit on: "XY", "XZ" or "YZ" (the design's own), "o:\<ids\>/origin/\<item\>" (a placement's origin plane), a construction plane's name, or a plane definition object.
+    - ` plane ` — ` string ` \| ` object `: The plane to sit on: "XY", "XZ" or "YZ" (the design's own), "o:\<ids\>/origin/\<item\>" (a placement's origin plane), a construction plane's name, or a plane definition object.
         - ` anyOf 1 ` — ` string `: minLength: ` 1 `
         - ` anyOf 2 ` — ` object `
-    - ` point ` — ` array<number> \| object `: A point \[x, y, z\].
-        - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` point ` — ` array< `` number `` > ` \| ` object `: A point \[x, y, z\].
+        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
             - ` y ` — ` number ` (required in this object)
             - ` z ` — ` number ` (required in this object)
-    - ` x ` — ` array<number> \| object \| string \| object `: The frame's turn about z: a direction \[x, y, z\], a face's name or \{face: \[x, y, z\]\}.
-        - ` anyOf 1 ` — ` array<number> \| object `
-            - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` x ` — ` array< `` number `` > ` \| ` object ` \| ` string ` \| ` object `: The frame's turn about z: a direction \[x, y, z\], a face's name or \{face: \[x, y, z\]\}.
+        - ` anyOf 1 ` — ` array< `` number `` > ` \| ` object `
+            - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
                 - Further nesting: see exact JSON Schema.
             - ` anyOf 2 ` — ` object `
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 2 ` — ` string `
         - ` anyOf 3 ` — ` object `
-    - ` z ` — ` array<number> \| object `: The frame's z axis, a direction \[x, y, z\], where it is not the face's normal.
-        - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` z ` — ` array< `` number `` > ` \| ` object `: The frame's z axis, a direction \[x, y, z\], where it is not the face's normal.
+        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
             - ` y ` — ` number ` (required in this object)
             - ` z ` — ` number ` (required in this object)
 
-#### ` OccurrenceKey `
+#### Input JSON Schema type OccurrenceKey
 
 ` number \| string `
 
 An occurrence by id or name (0 or \`root\`: the root), or the name of a component: its first occurrence.
 
 
-#### ` OccurrencePath `
+#### Input JSON Schema type OccurrencePath
 
-` array<integer> `
+` array< `` integer `` > `
 
-An exact placement path: 1 to 64 occurrence ids from the root down.; minItems: ` 1 `; maxItems: ` 64 `
+An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 
-#### ` WorldPoint `
+#### Input JSON Schema type WorldPoint
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point \[x, y, z\] in mm, or \{x, y, z\}, each number below 1e9 in size.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object)
@@ -801,28 +797,28 @@ What \`joint.cam\` returns: the solve, then the motion link made and the followe
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` conflicts ` | ` array<JointProblem> ` | Yes | The joints that disagree with the placement found through others. |
-| ` errors ` | ` array<JointProblem> ` | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
-| ` lift ` | ` CamLift \| null ` | Yes | The follower's travel over one turn of the cam; \`null\` when the link's table is not whole. |
-| ` link ` | ` integer ` | Yes | The motion link made (or replaced), by its index in \`joint.list\`'s \`links\`.; minimum: ` 0 `; format: ` "uint" ` |
+| ` conflicts ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes | The joints that disagree with the placement found through others. |
+| ` errors ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
+| ` lift ` | [` CamLift `](#output-json-schema-type-camlift) \| ` null ` | Yes | The follower's travel over one turn of the cam; \`null\` when the link's table is not whole. |
+| ` link ` | ` integer ` | Yes | The motion link made (or replaced), by its index in \`joint.list\`'s \`links\`. minimum: ` 0 `; format: ` "uint" ` |
 | ` reverse ` | ` boolean ` | Yes | Whether the follower rides the cam from the side \`flip\` chose, which the cam's direction of turn decides. |
 | ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
 | ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
-| ` follower_offset ` | ` number \| null ` | No | For a translating follower: how far its line passes from the cam's axis, in mm. Left out for an oscillating one.; format: ` "double" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` follower_offset ` | ` number \| null ` | No | For a translating follower: how far its line passes from the cam's axis, in mm. Left out for an oscillating one. format: ` "double" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` conflicts `
 
-- ` Array item ` — ` JointProblem `
+- ` Array item ` — [` JointProblem `](#output-json-schema-type-jointproblem)
 
 ### Structure: ` dof `
 
-- ` Array item ` — ` OccurrenceDof `
+- ` Array item ` — [` OccurrenceDof `](#output-json-schema-type-occurrencedof)
 
 ### Structure: ` errors `
 
-- ` Array item ` — ` JointProblem `
+- ` Array item ` — [` JointProblem `](#output-json-schema-type-jointproblem)
 
 ### Structure: ` fixed `
 
@@ -830,7 +826,7 @@ What \`joint.cam\` returns: the solve, then the motion link made and the followe
 
 ### Structure: ` lift `
 
-- ` anyOf 1 ` — ` CamLift `
+- ` anyOf 1 ` — [` CamLift `](#output-json-schema-type-camlift)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -839,7 +835,7 @@ What \`joint.cam\` returns: the solve, then the motion link made and the followe
 
 ### Referenced types
 
-#### ` CamLift `
+#### Output JSON Schema type CamLift
 
 ` object `
 
@@ -847,13 +843,13 @@ A cam's follower travel over one turn of the cam.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` number ` | Yes | Its highest value.; format: ` "double" ` |
-| ` min ` | ` number ` | Yes | The follower's lowest value, in \`unit\`.; format: ` "double" ` |
-| ` rise ` | ` number ` | Yes | \`max\` less \`min\`.; format: ` "double" ` |
-| ` unit ` | ` ValueUnit ` | Yes | \`deg\` for an oscillating follower, \`mm\` for a translating one. |
+| ` max ` | ` number ` | Yes | Its highest value. format: ` "double" ` |
+| ` min ` | ` number ` | Yes | The follower's lowest value, in \`unit\`. format: ` "double" ` |
+| ` rise ` | ` number ` | Yes | \`max\` less \`min\`. format: ` "double" ` |
+| ` unit ` | [` ValueUnit `](#output-json-schema-type-valueunit) | Yes | \`deg\` for an oscillating follower, \`mm\` for a translating one. |
 
 
-#### ` JointProblem `
+#### Output JSON Schema type JointProblem
 
 ` object `
 
@@ -861,12 +857,12 @@ A joint the solve reports: its id, name and why.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The joint's name. |
 | ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
 
 
-#### ` OccurrenceDof `
+#### Output JSON Schema type OccurrenceDof
 
 ` object `
 
@@ -874,13 +870,13 @@ The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root).; minimum: ` 0 `; format: ` "uint64" ` |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
 
 
-#### ` ValueUnit `
+#### Output JSON Schema type ValueUnit
 
-` "deg" \| "mm" `
+` "deg" ` \| ` "mm" `
 
 The unit of a joint value.
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/drawing.view.projection_for.html"
 }
 
-Projected View at Point
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.view.projection_for.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.view.projection_for.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.view.projection_for.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.view.projection_for.json)
 
 ## Input JSON Schema
 
@@ -20,8 +16,8 @@ What \`drawing.view.projection\_for\` takes: the parent, and a point by its offs
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` offset_mm ` | ` array<number> ` | Yes | The point, in paper millimetres from the parent's centre: \`\[dx, dy\]\`, each at most 10000 either way.; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` parent ` | ` DrawingViewId ` | Yes |  |
+| ` offset_mm ` | ` array< `` number `` > ` | Yes | The point, in paper millimetres from the parent's centre: \`\[dx, dy\]\`, each at most 10000 either way. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` parent ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
 
 
 ### Structure: ` offset_mm `
@@ -30,11 +26,11 @@ What \`drawing.view.projection\_for\` takes: the parent, and a point by its offs
 
 ### Referenced types
 
-#### ` DrawingViewId `
+#### Input JSON Schema type DrawingViewId
 
 ` string `
 
-A view's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A view's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
 ### Exact Input JSON Schema
@@ -86,25 +82,25 @@ What \`drawing.view.projection\_for\` returns: the view \`drawing.view.projected
 | ` kind ` | ` string ` | Yes | \`orthographic\` (a projected view, lined up), \`pictorial\` (an isometric view, placed apart) or \`none\`. |
 | ` lined_up ` | ` boolean ` | Yes | Whether it would be lined up with its parent. |
 | ` projection ` | ` string ` | Yes | The drawing's projection, \`first\` or \`third\`. |
-| ` direction ` | ` ViewResult \| null ` | No | Which way it would look, as \`drawing.view.inspect\` gives it. |
-| ` scale ` | ` ScaleResult \| null ` | No | The scale it would draw at: its parent's. |
+| ` direction ` | [` ViewResult `](#output-json-schema-type-viewresult) \| ` null ` | No | Which way it would look, as \`drawing.view.inspect\` gives it. |
+| ` scale ` | [` ScaleResult `](#output-json-schema-type-scaleresult) \| ` null ` | No | The scale it would draw at: its parent's. |
 | ` side ` | ` string \| null ` | No | Where it would sit, as \`drawing.view.projected\`'s \`side\` takes it. |
 | ` why ` | ` string \| null ` | No | For \`none\`: on the parent's centre, or why no view is made from the parent. |
 
 
 ### Structure: ` direction `
 
-- ` anyOf 1 ` — ` ViewResult `
+- ` anyOf 1 ` — [` ViewResult `](#output-json-schema-type-viewresult)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` scale `
 
-- ` anyOf 1 ` — ` ScaleResult `
+- ` anyOf 1 ` — [` ScaleResult `](#output-json-schema-type-scaleresult)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` ScaleResult `
+#### Output JSON Schema type ScaleResult
 
 ` object `
 
@@ -117,7 +113,7 @@ The scale the view was drawn at.
 | ` text ` | ` string ` | Yes |  |
 
 
-#### ` ViewResult `
+#### Output JSON Schema type ViewResult
 
 ` object `
 
@@ -125,10 +121,10 @@ The view's basis as resolved: its name when it has one, the line of sight and th
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` direction ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` y ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` direction ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` y ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` named ` | ` string \| null ` | No |  |
 
 

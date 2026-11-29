@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/render.library.targets.html"
 }
 
-Find Render Library Targets
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/render.library.targets.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/render.library.targets.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/render.library.targets.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/render.library.targets.json)
 
 ## Input JSON Schema
 
@@ -20,9 +16,9 @@ List a page of the bodies a render would show, with their place in the render sc
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` limit ` | ` integer ` | No | The most bodies on the page: 1 to 128. Default: 128.; default: ` 128 `; minimum: ` 1 `; maximum: ` 128 `; format: ` "uint" ` |
-| ` offset ` | ` integer ` | No | How many matching bodies to skip: at most 262 144. Default: 0.; default: ` 0 `; minimum: ` 0 `; maximum: ` 262144 `; format: ` "uint" ` |
-| ` query ` | ` string ` | No | Text to look for in a body's name, ignoring case: at most 256 bytes, without control characters. Default: every body.; default: ` "" ` |
+| ` limit ` | ` integer ` | No | The most bodies on the page: 1 to 128. Default: 128. default: ` 128 `; minimum: ` 1 `; maximum: ` 128 `; format: ` "uint" ` |
+| ` offset ` | ` integer ` | No | How many matching bodies to skip: at most 262 144. Default: 0. default: ` 0 `; minimum: ` 0 `; maximum: ` 262144 `; format: ` "uint" ` |
+| ` query ` | ` string ` | No | Text to look for in a body's name, ignoring case: at most 256 bytes, without control characters. Default: every body. default: ` "" ` |
 
 
 ### Exact Input JSON Schema
@@ -68,23 +64,23 @@ What \`render.library.targets\` returns: a page of the bodies a render would sho
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bounds ` | ` SceneBounds \| null ` | Yes | The box around every body shown (mm); \`null\` when none is. |
-| ` items ` | ` array<RenderTarget> ` | Yes |  |
-| ` next_offset ` | ` integer \| null ` | Yes | The \`offset\` of the next page; \`null\` on the last page.; minimum: ` 0 `; format: ` "uint" ` |
-| ` offset ` | ` integer ` | Yes | How many matching bodies come before this page.; minimum: ` 0 `; format: ` "uint" ` |
-| ` revision ` | ` integer ` | Yes | The design's revision the bodies were read at.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` total ` | ` integer ` | Yes | How many bodies match, on all pages together.; minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` bounds ` | [` SceneBounds `](#output-json-schema-type-scenebounds) \| ` null ` | Yes | The box around every body shown (mm); \`null\` when none is. |
+| ` items ` | ` array< `[` RenderTarget `](#output-json-schema-type-rendertarget)` > ` | Yes |  |
+| ` next_offset ` | ` integer \| null ` | Yes | The \`offset\` of the next page; \`null\` on the last page. minimum: ` 0 `; format: ` "uint" ` |
+| ` offset ` | ` integer ` | Yes | How many matching bodies come before this page. minimum: ` 0 `; format: ` "uint" ` |
+| ` revision ` | ` integer ` | Yes | The design's revision the bodies were read at. minimum: ` 0 `; format: ` "uint64" ` |
+| ` total ` | ` integer ` | Yes | How many bodies match, on all pages together. minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bounds `
 
-- ` anyOf 1 ` — ` SceneBounds `
+- ` anyOf 1 ` — [` SceneBounds `](#output-json-schema-type-scenebounds)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` items `
 
-- ` Array item ` — ` RenderTarget `
+- ` Array item ` — [` RenderTarget `](#output-json-schema-type-rendertarget)
 
 ### Structure: ` param_warnings `
 
@@ -92,7 +88,7 @@ What \`render.library.targets\` returns: a page of the bodies a render would sho
 
 ### Referenced types
 
-#### ` Pbr `
+#### Output JSON Schema type Pbr
 
 ` object `
 
@@ -105,7 +101,7 @@ A body's PBR look.
 | ` roughness ` | ` number ` | Yes | format: ` "double" ` |
 
 
-#### ` RenderTarget `
+#### Output JSON Schema type RenderTarget
 
 ` object `
 
@@ -113,15 +109,15 @@ A body a render would show.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` color ` | ` array<integer> ` | Yes | Its colour: red, green and blue, 0 to 255.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` color ` | ` array< `` integer `` > ` | Yes | Its colour: red, green and blue, 0 to 255. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` name ` | ` string ` | Yes | Its name, with its component's path when it is in one. |
-| ` opacity ` | ` number ` | Yes | How opaque it is: 1 is solid.; format: ` "double" ` |
-| ` ordinal ` | ` integer ` | Yes | Its place in the render scene, from 0, among all bodies shown.; minimum: ` 0 `; format: ` "uint" ` |
-| ` pbr ` | ` Pbr \| null ` | Yes | Its PBR look; \`null\` when it has none. |
-| ` stable_target ` | ` StableRenderTarget \| null ` | Yes | Its saved definition, feature and occurrence identity; \`null\` when no stable target exists. |
+| ` opacity ` | ` number ` | Yes | How opaque it is: 1 is solid. format: ` "double" ` |
+| ` ordinal ` | ` integer ` | Yes | Its place in the render scene, from 0, among all bodies shown. minimum: ` 0 `; format: ` "uint" ` |
+| ` pbr ` | [` Pbr `](#output-json-schema-type-pbr) \| ` null ` | Yes | Its PBR look; \`null\` when it has none. |
+| ` stable_target ` | [` StableRenderTarget `](#output-json-schema-type-stablerendertarget) \| ` null ` | Yes | Its saved definition, feature and occurrence identity; \`null\` when no stable target exists. |
 
 
-#### ` SceneBounds `
+#### Output JSON Schema type SceneBounds
 
 ` object `
 
@@ -129,11 +125,11 @@ A box, by its corners (mm).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` min ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
-#### ` StableRenderTarget `
+#### Output JSON Schema type StableRenderTarget
 
 ` object `
 
@@ -141,10 +137,10 @@ A stable body identity accepted by saved surface, optical and clear-coat binding
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The owning component, or 0 for the root definition.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer ` | Yes | The owning component, or 0 for the root definition. minimum: ` 0 `; format: ` "uint64" ` |
 | ` definition ` | ` string ` | Yes | The saved body definition's name. |
-| ` feature ` | ` integer ` | Yes | The feature that produced the body.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` occurrence_path ` | ` array<integer> ` | Yes | The ordered occurrence ids from the root; empty for a root definition. |
+| ` feature ` | ` integer ` | Yes | The feature that produced the body. minimum: ` 0 `; format: ` "uint64" ` |
+| ` occurrence_path ` | ` array< `` integer `` > ` | Yes | The ordered occurrence ids from the root; empty for a root definition. |
 
 
 ### Exact Output JSON Schema

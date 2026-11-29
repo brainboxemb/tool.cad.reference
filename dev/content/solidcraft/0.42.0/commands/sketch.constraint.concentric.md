@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/sketch.constraint.concentric.html"
 }
 
-Concentric
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.constraint.concentric.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.constraint.concentric.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.constraint.concentric.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.constraint.concentric.json)
 
 ## Input JSON Schema
 
@@ -20,52 +16,52 @@ Give two circles or arcs one centre, or put a circle's or an arc's centre on a s
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` a ` | ` SketchOperand ` | Yes | A circle's or arc's id, or a sketch point's id, or a model edge or vertex. |
-| ` b ` | ` SketchOperand ` | Yes | The other circle or arc, or the sketch point, as \`a\`. |
-| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only when the constraint turns out redundant.; default: ` null ` |
-| ` sketch ` | ` SketchKey \| null ` | No | The sketch (default: the one being edited). |
+| ` a ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | A circle's or arc's id, or a sketch point's id, or a model edge or vertex. |
+| ` b ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | The other circle or arc, or the sketch point, as \`a\`. |
+| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only when the constraint turns out redundant. default: ` null ` |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchKey `
+- ` anyOf 1 ` — [` SketchKey `](#input-json-schema-type-sketchkey)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchKey `
+#### Input JSON Schema type SketchKey
 
-` integer \| string `
+` integer ` \| ` string `
 
 A sketch's feature id (a whole number, 0 or more) or its name.
 
 - ` anyOf 1 ` — ` integer `: minimum: ` 0 `
 - ` anyOf 2 ` — ` string `
 
-#### ` SketchOperand `
+#### Input JSON Schema type SketchOperand
 
-` string \| not specified \| not specified `
+` string ` \| ` not specified ` \| ` not specified `
 
 A sketch point or curve by its id, or a model edge \{"edge": \[x, y, z\], "body"?\} or vertex \{"vertex": \[x, y, z\], "body"?\}, projected into the sketch first.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` not specified \| not specified `
+- ` anyOf 2 ` — ` not specified ` \| ` not specified `
     - ` body ` — ` string `
-    - ` edge ` — ` Point3 `
-    - ` vertex ` — ` Point3 `
+    - ` edge ` — [` Point3 `](#input-json-schema-type-point3)
+    - ` vertex ` — [` Point3 `](#input-json-schema-type-point3)
     - ` anyOf 1 ` — ` not specified `
     - ` anyOf 2 ` — ` not specified `
 
@@ -213,7 +209,7 @@ What \`sketch.constraint.horizontal\_vertical\`, \`parallel\`, \`perpendicular\`
 | ` constraint ` | ` string ` | Yes | The new constraint's id. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` redundant ` | ` boolean \| null ` | No | \`true\` when other constraints already determined it: it is kept, shown as redundant (not when \`if\_redundant\` is \`refuse\`, which refuses the call instead). Absent otherwise. |
 
 

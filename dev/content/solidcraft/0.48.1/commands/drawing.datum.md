@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/drawing.datum.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.datum.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.datum.json)
+
 Datum
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.datum.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.datum.json)
 
 ## Input JSON Schema
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/library.apply.html"
 }
 
-Apply Local Library Entry
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/library.apply.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/library.apply.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/library.apply.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/library.apply.json)
 
 ## Input JSON Schema
 
@@ -24,12 +20,12 @@ Copy one library entry, at an exact revision, into this design in one undo step:
 | ` path ` | ` string ` | Yes | The library file. |
 | ` revision ` | ` string ` | Yes | The entry's revision, as \`library.inspect\` lists it: the SHA-256 of its content, 64 hex digits. An entry whose content has changed since is refused. |
 | ` name ` | ` string \| null ` | No | For a physical material: the name to give it in this design (1 to 128 bytes). Default: the entry's name. A material of that name already in the design is reused if it is the same, and refused if it differs. An appearance entry refuses it. |
-| ` targets ` | ` LibraryTargets ` | No | What to copy it onto. An appearance needs at least one target; a physical material takes bodies only, and with none it is only added to the design.; default: ` {"bodies": [], "components": [], "faces": []} ` |
+| ` targets ` | [` LibraryTargets `](#input-json-schema-type-librarytargets) | No | What to copy it onto. An appearance needs at least one target; a physical material takes bodies only, and with none it is only added to the design. default: ` {"bodies": [], "components": [], "faces": []} ` |
 
 
 ### Referenced types
 
-#### ` LibraryFace `
+#### Input JSON Schema type LibraryFace
 
 ` object `
 
@@ -38,10 +34,10 @@ A face, by its body and a point on it.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body's name. |
-| ` point ` | ` array<number> ` | Yes | A point on the face.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array< `` number `` > ` | Yes | A point on the face. minItems: ` 3 `; maxItems: ` 3 ` |
 
 
-#### ` LibraryTargets `
+#### Input JSON Schema type LibraryTargets
 
 ` object `
 
@@ -49,9 +45,9 @@ What a library entry is copied onto: at most 1024 targets in all.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | No | Bodies, by name.; default: ` [] ` |
-| ` components ` | ` array<string> ` | No | Components, by name.; default: ` [] ` |
-| ` faces ` | ` array<LibraryFace> ` | No | Faces, each by its body and a point on it (each coordinate finite and under 1e9 in size).; default: ` [] ` |
+| ` bodies ` | ` array< `` string `` > ` | No | Bodies, by name. default: ` [] ` |
+| ` components ` | ` array< `` string `` > ` | No | Components, by name. default: ` [] ` |
+| ` faces ` | ` array< `[` LibraryFace `](#input-json-schema-type-libraryface)` > ` | No | Faces, each by its body and a point on it (each coordinate finite and under 1e9 in size). default: ` [] ` |
 
 
 ### Exact Input JSON Schema
@@ -169,9 +165,9 @@ What \`library.apply\` returns.
 | --- | --- | --- | --- |
 | ` copied ` | ` boolean ` | Yes | Always true: the entry's values were copied into the design, which keeps no link to the file. |
 | ` entry ` | ` string ` | Yes | The entry copied. |
-| ` result ` | ` object \| object ` | Yes | What was done with it. |
+| ` result ` | ` object ` \| ` object ` | Yes | What was done with it. |
 | ` revision ` | ` string ` | Yes | Its revision. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -182,17 +178,17 @@ What \`library.apply\` returns.
 
 - ` anyOf 1 ` — ` object `: An appearance: what appearance.assign assigned it to, and the look.
     - ` appearance ` — ` object \| null ` (required in this object): The look assigned: name, colour (\`#rrggbb\`), opacity and pbr when it has one.
-    - ` bodies ` — ` array<string> ` (required in this object): The bodies.
+    - ` bodies ` — ` array< `` string `` > ` (required in this object): The bodies.
         - ` Array item ` — ` string `
-    - ` components ` — ` array<string> ` (required in this object): The components.
+    - ` components ` — ` array< `` string `` > ` (required in this object): The components.
         - ` Array item ` — ` string `
-    - ` faces ` — ` array<object> ` (required in this object): The faces, each by its body and the point given.
+    - ` faces ` — ` array< `` object `` > ` (required in this object): The faces, each by its body and the point given.
         - ` Array item ` — ` object `
             - ` body ` — ` string `
-            - ` point ` — ` array<number> `
+            - ` point ` — ` array< `` number `` > `
                 - Further nesting: see exact JSON Schema.
 - ` anyOf 2 ` — ` object `: A physical material: its name in this design, whether one already there was reused, and the bodies it was assigned to.
-    - ` bodies ` — ` array<string> ` (required in this object): The bodies.
+    - ` bodies ` — ` array< `` string `` > ` (required in this object): The bodies.
         - ` Array item ` — ` string `
     - ` material ` — ` string ` (required in this object)
     - ` reused ` — ` boolean ` (required in this object)

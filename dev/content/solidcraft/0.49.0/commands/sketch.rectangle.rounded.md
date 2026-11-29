@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/sketch.rectangle.rounded.html"
 }
 
-Rounded Rectangle
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.rectangle.rounded.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.rectangle.rounded.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.rectangle.rounded.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.rectangle.rounded.json)
 
 ## Input JSON Schema
 
@@ -20,55 +16,55 @@ Draw an axis-aligned rectangle from two opposite corners, its four corners round
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` p0 ` | ` CornerPoint ` | Yes | One corner of the rectangle before rounding. A coordinate typed as an expression holds the corner where the parameters put it. A snap is not taken. |
-| ` p1 ` | ` CornerPoint ` | Yes | The opposite corner. It must differ from \`p0\` in both x and y. |
-| ` radius ` | ` LengthExpr ` | Yes | The corner radius, in mm: a number or an expression over the design's parameters. Positive and less than half the shorter side. One radius dimension holds it; the other arcs are equal to it. |
-| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true.; default: ` null ` |
-| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false.; default: ` null ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
+| ` p0 ` | [` CornerPoint `](#input-json-schema-type-cornerpoint) | Yes | One corner of the rectangle before rounding. A coordinate typed as an expression holds the corner where the parameters put it. A snap is not taken. |
+| ` p1 ` | [` CornerPoint `](#input-json-schema-type-cornerpoint) | Yes | The opposite corner. It must differ from \`p0\` in both x and y. |
+| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The corner radius, in mm: a number or an expression over the design's parameters. Positive and less than half the shorter side. One radius dimension holds it; the other arcs are equal to it. |
+| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. default: ` null ` |
+| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false. default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` CornerPoint `
+#### Input JSON Schema type CornerPoint
 
-` Point2 \| array<LengthExpr> `
+[` Point2 `](#input-json-schema-type-point2) \| ` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > `
 
 A corner: \[x, y\] or \{x, y\} in mm, or \[x, y\] where a coordinate is an expression over the design's parameters and the sketch's other points ("p1.x"), such as \["w / 2", 5\]: the corner is then fixed and follows the parameters; text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the corner. Not a point's id or a snap.
 
-- ` anyOf 1 ` — ` Point2 `
-- ` anyOf 2 ` — ` array<LengthExpr> `: minItems: ` 2 `; maxItems: ` 2 `
-    - ` Array item ` — ` LengthExpr `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
+- ` anyOf 2 ` — ` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -221,18 +217,18 @@ What \`sketch.rectangle.rounded\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` arcs ` | ` array<string> ` | Yes | The corner arcs: bottom-left, bottom-right, top-right, top-left. |
+| ` arcs ` | ` array< `` string `` > ` | Yes | The corner arcs: bottom-left, bottom-right, top-right, top-left. |
 | ` centre ` | ` string \| null ` | Yes | The point held at the midpoint of the construction diagonal. |
-| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints added: the rectangle's, then the fillet's (tangencies and the arcs equal to the first). |
-| ` curves ` | ` array<string> ` | Yes | The ids of the four sides, then the four corner arcs. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | The ids of the constraints added: the rectangle's, then the fillet's (tangencies and the arcs equal to the first). |
+| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the four sides, then the four corner arcs. |
 | ` diagonal ` | ` string \| null ` | Yes | The construction diagonal between opposite corner-arc centres. |
 | ` param ` | ` string \| null ` | Yes | The parameter that holds the corner radius. |
-| ` sides ` | ` RectSides ` | Yes | The sides by place. They end at the arcs now; there are no sharp corners to name. |
+| ` sides ` | [` RectSides `](#output-json-schema-type-rectsides) | Yes | The sides by place. They end at the arcs now; there are no sharp corners to name. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve after the rounding: \`\{solved, dof\}\`. |
-| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
 | ` expression ` | ` string \| null ` | No | A sheet sketch keeps its radius expression without making a model parameter. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` arcs `
@@ -245,7 +241,7 @@ What \`sketch.rectangle.rounded\` returns.
 
 ### Structure: ` created `
 
-- ` anyOf 1 ` — ` Created `
+- ` anyOf 1 ` — [` Created `](#output-json-schema-type-created)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
@@ -258,7 +254,7 @@ What \`sketch.rectangle.rounded\` returns.
 
 ### Referenced types
 
-#### ` Created `
+#### Output JSON Schema type Created
 
 ` object `
 
@@ -266,15 +262,15 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array<string> ` | Yes | Curve ids. |
-| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
-| ` points ` | ` array<string> ` | Yes | Point ids. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array< `` string `` > ` | Yes | Curve ids. |
+| ` dimensions ` | ` array< `` string `` > ` | Yes | Dimension ids. |
+| ` points ` | ` array< `` string `` > ` | Yes | Point ids. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+| ` wires ` | ` array< `` string `` > ` | No | The ids of 3D curves, when the command made any. |
 
 
-#### ` RectSides `
+#### Output JSON Schema type RectSides
 
 ` object `
 

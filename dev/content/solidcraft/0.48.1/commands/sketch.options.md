@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/sketch.options.html"
 }
 
-Sketch Palette Options
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.options.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.options.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.options.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.options.json)
 
 ## Input JSON Schema
 
@@ -27,7 +23,7 @@ Show or hide what a sketch's palette shows, and read the options. Without any op
 | ` show_points ` | ` boolean \| null ` | No | Show the points. |
 | ` show_profile ` | ` boolean \| null ` | No | Show the profiles (the filled regions). |
 | ` show_projected ` | ` boolean \| null ` | No | Show projected geometry. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch. Default: the one being edited. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |
 | ` sketch_3d ` | ` boolean \| null ` | No | Make it a 3D sketch: drawing may leave the sketch plane. |
 | ` slice ` | ` boolean \| null ` | No | Cut away the model in front of the sketch plane while editing. |
 | ` snap ` | ` boolean \| null ` | No | Clicks snap to the grid. |
@@ -35,14 +31,14 @@ Show or hide what a sketch's palette shows, and read the options. Without any op
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -167,7 +163,7 @@ What \`sketch.options\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -176,7 +172,7 @@ What \`sketch.options\` returns.
 
 ### Referenced types
 
-#### ` SketchOptions `
+#### Output JSON Schema type SketchOptions
 
 ` object `
 
@@ -197,7 +193,7 @@ A sketch's palette options: true is shown (or on).
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` SketchSolve `
+#### Output JSON Schema type SketchSolve
 
 ` object `
 
@@ -205,10 +201,10 @@ The sketch's solve after an edit.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608).; minimum: ` 0 `; format: ` "uint" ` |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608). minimum: ` 0 `; format: ` "uint" ` |
 | ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
+| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
 | ` wires_solved ` | ` boolean \| null ` | No | For a sketch with drawn 3D curves: whether its 3D constraints hold. |
 
 

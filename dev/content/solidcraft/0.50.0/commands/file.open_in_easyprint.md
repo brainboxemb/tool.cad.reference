@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.50.0/commands/file.open_in_easyprint.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/file.open_in_easyprint.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/file.open_in_easyprint.json)
+
 Open with EasyPrint
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/file.open_in_easyprint.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/file.open_in_easyprint.json)
 
 ## Input JSON Schema
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/sketch.line.html"
 }
 
-Line
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.line.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.line.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.line.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.line.json)
 
 ## Input JSON Schema
 
@@ -20,106 +16,106 @@ Draw a line through two or more points, or a closed polyline.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` points ` | ` LinePoints ` | Yes | The points to run through, in order: one segment between each two. A point that is an existing point's id (or \`\{ref\}\`) shares that point, so the line starts or ends there. |
-| ` closed ` | ` boolean \| null ` | No | Close the line with a segment from the last point back to the first. Default: false.; default: ` null ` |
-| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true.; default: ` null ` |
-| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false.; default: ` null ` |
-| ` ids ` | ` DrawIds \| null ` | No | Ids for the segments, in order. Default: ids of the sketch's own. |
-| ` infer ` | ` boolean \| null ` | No | Add a horizontal or vertical constraint to a segment that is drawn exactly so, and a tangent to the arc or a perpendicular to the line that it starts from. Default: false.; default: ` null ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
+| ` points ` | [` LinePoints `](#input-json-schema-type-linepoints) | Yes | The points to run through, in order: one segment between each two. A point that is an existing point's id (or \`\{ref\}\`) shares that point, so the line starts or ends there. |
+| ` closed ` | ` boolean \| null ` | No | Close the line with a segment from the last point back to the first. Default: false. default: ` null ` |
+| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. default: ` null ` |
+| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false. default: ` null ` |
+| ` ids ` | [` DrawIds `](#input-json-schema-type-drawids) \| ` null ` | No | Ids for the segments, in order. Default: ids of the sketch's own. |
+| ` infer ` | ` boolean \| null ` | No | Add a horizontal or vertical constraint to a segment that is drawn exactly so, and a tangent to the arc or a perpendicular to the line that it starts from. Default: false. default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
 
 
 ### Structure: ` ids `
 
-- ` anyOf 1 ` — ` DrawIds `
+- ` anyOf 1 ` — [` DrawIds `](#input-json-schema-type-drawids)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` DrawIds `
+#### Input JSON Schema type DrawIds
 
-` string \| array<string> `
+` string ` \| ` array< `` string `` > `
 
 Ids for the lines, in order: the first for the first segment and so on. One id is a list of one. Segments past the end of the list get an id of the sketch's own. An id may not hold \`\|\`, \`,\`, \`~\`, \`#\` or \`\]\`.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` LinePoints `
+#### Input JSON Schema type LinePoints
 
-` array<SnapPoint> `
+` array< `[` SnapPoint `](#input-json-schema-type-snappoint)` > `
 
-The points the line runs through, in order: 2 to 10 000. Each is a SnapPoint.; minItems: ` 2 `; maxItems: ` 10000 `
+The points the line runs through, in order: 2 to 10 000. Each is a SnapPoint. minItems: ` 2 `; maxItems: ` 10000 `
 
-- ` Array item ` — ` SnapPoint `
+- ` Array item ` — [` SnapPoint `](#input-json-schema-type-snappoint)
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
 - ` anyOf 1 ` — ` integer `: minimum: ` 0 `
 - ` anyOf 2 ` — ` string `
 
-#### ` SnapPoint `
+#### Input JSON Schema type SnapPoint
 
-` Point2 \| array<LengthExpr> \| string \| object \| object \| object \| object `
+[` Point2 `](#input-json-schema-type-point2) \| ` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > ` \| ` string ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 A sketch point: \[x, y\] in mm (a coordinate may be an expression), an existing point's id ("l1.end"), \{ref\} or \{at\}, a snap as text ("mid:\<line\>", "on:\<curve\>:x,y", "x:\<a\>+\<b\>:x,y", "vertex:x,y,z"), or a model \{vertex\} or \{on\_edge\}.
 
-- ` anyOf 1 ` — ` Point2 `
-- ` anyOf 2 ` — ` array<LengthExpr> `: \[x, y\] where a coordinate may be an expression over the design's parameters, such as \["w / 2", 5\]: a point that follows the parameters and is fixed; text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point.; minItems: ` 2 `; maxItems: ` 2 `
-    - ` Array item ` — ` LengthExpr `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
+- ` anyOf 2 ` — ` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > `: \[x, y\] where a coordinate may be an expression over the design's parameters, such as \["w / 2", 5\]: a point that follows the parameters and is fixed; text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point. minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 3 ` — ` string `: An existing point's id such as "l1.end" or "p3", or a snap such as "mid:l1".
 - ` anyOf 4 ` — ` object `: An existing point by id.
     - ` ref ` — ` string ` (required in this object)
 - ` anyOf 5 ` — ` object `: A point by place.
-    - ` at ` — ` Point2 ` (required in this object)
+    - ` at ` — [` Point2 `](#input-json-schema-type-point2) (required in this object)
 - ` anyOf 6 ` — ` object `: A model vertex \[x, y, z\] in mm, projected into the sketch.
-    - ` vertex ` — ` Point3 ` (required in this object)
+    - ` vertex ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 - ` anyOf 7 ` — ` object `: A point on a model edge \[x, y, z\] in mm, projected into the sketch.
-    - ` on_edge ` — ` Point3 ` (required in this object)
+    - ` on_edge ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 
 ### Exact Input JSON Schema
 
@@ -401,11 +397,11 @@ What a drawing command returns for a line, a circle, an arc or a slot.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |
-| ` curves ` | ` array<string> ` | Yes | The ids of the curves drawn, in order. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |
+| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the curves drawn, in order. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `
@@ -414,7 +410,7 @@ What a drawing command returns for a line, a circle, an arc or a slot.
 
 ### Structure: ` created `
 
-- ` anyOf 1 ` — ` Created `
+- ` anyOf 1 ` — [` Created `](#output-json-schema-type-created)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
@@ -427,7 +423,7 @@ What a drawing command returns for a line, a circle, an arc or a slot.
 
 ### Referenced types
 
-#### ` Created `
+#### Output JSON Schema type Created
 
 ` object `
 
@@ -435,11 +431,11 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array<string> ` | Yes | Curve ids. |
-| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
-| ` points ` | ` array<string> ` | Yes | Point ids. |
-| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array< `` string `` > ` | Yes | Curve ids. |
+| ` dimensions ` | ` array< `` string `` > ` | Yes | Dimension ids. |
+| ` points ` | ` array< `` string `` > ` | Yes | Point ids. |
+| ` wires ` | ` array< `` string `` > ` | No | The ids of 3D curves, when the command made any. |
 
 
 ### Exact Output JSON Schema

@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.43.0/commands/render.aging.describe.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.43.0/commands/render.aging.describe.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.aging.describe.json)
+
 Layered Surface Aging
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/render.aging.describe.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.aging.describe.json)
 
 ## Input JSON Schema
 

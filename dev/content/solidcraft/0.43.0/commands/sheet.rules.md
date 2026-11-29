@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/sheet.rules.html"
 }
 
-List Sheet Metal Rules
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/sheet.rules.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sheet.rules.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sheet.rules.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sheet.rules.json)
 
 ## Input JSON Schema
 
@@ -40,8 +36,8 @@ The rule list and effective active name.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` active ` | ` string ` | Yes |  |
-| ` rules ` | ` array<ListedRule> ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` rules ` | ` array< `[` ListedRule `](#output-json-schema-type-listedrule)` > ` | Yes |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` param_warnings `
@@ -50,11 +46,11 @@ The rule list and effective active name.
 
 ### Structure: ` rules `
 
-- ` Array item ` — ` ListedRule `
+- ` Array item ` — [` ListedRule `](#output-json-schema-type-listedrule)
 
 ### Referenced types
 
-#### ` ListedRule `
+#### Output JSON Schema type ListedRule
 
 ` object `
 
@@ -62,11 +58,11 @@ A rule and its evaluated values, or null values if its expressions no longer eva
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` rule ` | ` RuleReply ` | Yes |  |
-| ` values ` | ` RuleValuesReply \| null ` | Yes |  |
+| ` rule ` | [` RuleReply `](#output-json-schema-type-rulereply) | Yes |  |
+| ` values ` | [` RuleValuesReply `](#output-json-schema-type-rulevaluesreply) \| ` null ` | Yes |  |
 
 
-#### ` RuleReply `
+#### Output JSON Schema type RuleReply
 
 ` object `
 
@@ -87,7 +83,7 @@ A saved rule's expressions, including the default bend-angle display which the s
 | ` thickness ` | ` string ` | Yes |  |
 
 
-#### ` RuleValuesReply `
+#### Output JSON Schema type RuleValuesReply
 
 ` object `
 

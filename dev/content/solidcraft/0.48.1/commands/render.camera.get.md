@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/render.camera.get.html"
 }
 
-Inspect Render Camera
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/render.camera.get.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/render.camera.get.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/render.camera.get.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/render.camera.get.json)
 
 ## Input JSON Schema
 
@@ -39,16 +35,16 @@ What \`render.camera.get\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` camera ` | ` RenderCamera \| null ` | Yes | The camera set in the view, or \`null\` when none is. |
+| ` camera ` | [` RenderCamera `](#output-json-schema-type-rendercamera) \| ` null ` | Yes | The camera set in the view, or \`null\` when none is. |
 | ` document_changed ` | ` boolean ` | Yes | Always false: the design doesn't change. |
 | ` explicit_view ` | ` boolean ` | Yes | Whether a camera is set in the view. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` camera `
 
-- ` anyOf 1 ` — ` RenderCamera `
+- ` anyOf 1 ` — [` RenderCamera `](#output-json-schema-type-rendercamera)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -57,7 +53,7 @@ What \`render.camera.get\` returns.
 
 ### Referenced types
 
-#### ` RenderCamera `
+#### Output JSON Schema type RenderCamera
 
 ` object `
 
@@ -65,14 +61,14 @@ A render camera orbiting a target point. Lengths are in mm and angles in radians
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` distance ` | ` number ` | Yes | From the target to the eye, in mm.; exclusiveMinimum: ` 0 ` |
-| ` fov ` | ` number ` | Yes | Vertical field of view; 0 is orthographic.; minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
+| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. exclusiveMinimum: ` 0 ` |
+| ` fov ` | ` number ` | Yes | Vertical field of view; 0 is orthographic. minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
 | ` pitch ` | ` number ` | Yes | Elevation above the ground plane: π/2 looks straight down. |
-| ` target ` | ` array<number> ` | Yes | The point the camera looks at, in mm: \[x, y, z\].; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` target ` | ` array< `` number `` > ` | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` yaw ` | ` number ` | Yes | Turn about the up axis; 0 looks along +Y, from the front. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0.; default: ` 0.0 ` |
-| ` up ` | ` enum ` | No | The world's up axis. Default: z.; default: ` "z" `; enum: ` ["z", "y"] ` |
+| ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0. default: ` 0.0 ` |
+| ` up ` | ` enum ` | No | The world's up axis. Default: z. default: ` "z" `; enum: ` ["z", "y"] ` |
 
 
 ### Exact Output JSON Schema

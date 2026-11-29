@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.spline.handles.html"
 }
 
-Add Tangent Handles
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.spline.handles.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.spline.handles.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.spline.handles.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.spline.handles.json)
 
 ## Input JSON Schema
 
@@ -21,12 +17,12 @@ Give a fit point spline a tangent handle at each fit point, where the curve alre
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` curve ` | ` string ` | Yes | The spline's curve id. |
-| ` sketch ` | ` SketchRef ` | No | The sketch (default: the one being edited). |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
 
 
 ### Referenced types
 
-#### ` SketchRef `
+#### Input JSON Schema type SketchRef
 
 ` number \| string `
 
@@ -76,10 +72,10 @@ What \`sketch.spline.handles\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` curve ` | ` string ` | Yes | The spline's curve id (unchanged). |
-| ` handles ` | ` array<string> ` | Yes | The handle point ids, in fit point order. |
+| ` handles ` | ` array< `` string `` > ` | Yes | The handle point ids, in fit point order. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` handles `

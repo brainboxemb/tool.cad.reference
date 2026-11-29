@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/view.scale_bar.html"
 }
 
-Scale Bar
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/view.scale_bar.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/view.scale_bar.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/view.scale_bar.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/view.scale_bar.json)
 
 ## Input JSON Schema
 
@@ -54,7 +50,7 @@ The accepted scale bar setting, applied by the app.
 | --- | --- | --- | --- |
 | ` enabled ` | ` boolean ` | Yes | Whether the scale bar is shown now. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

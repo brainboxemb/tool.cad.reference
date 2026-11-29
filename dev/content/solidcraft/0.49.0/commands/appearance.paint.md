@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/appearance.paint.html"
 }
 
-Paint Appearance
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/appearance.paint.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/appearance.paint.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/appearance.paint.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/appearance.paint.json)
 
 ## Input JSON Schema
 
@@ -20,49 +16,49 @@ Paint Appearance
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` appearance ` | ` string \| null ` | No | A library appearance's name or a starter recipe's name or stable \`starter.\*\` id (see \`appearance.library\`). With \`color\` too, that colour under this name.; default: ` null ` |
-| ` color ` | ` Color \| null ` | No | The colour, \`"#rrggbb"\` or \`\[r, g, b\]\` (0–255); with \`appearance\`, it replaces the recipe's colour. |
-| ` done ` | ` boolean \| null ` | No | \`true\` ends the UI's paint tool; no look is read.; default: ` null ` |
-| ` name ` | ` LookLabel \| null ` | No | A label for the look: needs \`color\`, not with \`appearance\`. |
-| ` opacity ` | ` number \| null ` | No | 0 (clear) to 1 (opaque). Default: 1, or the appearance's own.; default: ` null `; format: ` "double" ` |
-| ` pbr ` | ` PbrParameters \| null ` | No | The opaque PBR response (needs \`color\` or \`appearance\`, and opacity 1). |
+| ` appearance ` | ` string \| null ` | No | A library appearance's name or a starter recipe's name or stable \`starter.\*\` id (see \`appearance.library\`). With \`color\` too, that colour under this name. default: ` null ` |
+| ` color ` | [` Color `](#input-json-schema-type-color) \| ` null ` | No | The colour, \`"#rrggbb"\` or \`\[r, g, b\]\` (0–255); with \`appearance\`, it replaces the recipe's colour. |
+| ` done ` | ` boolean \| null ` | No | \`true\` ends the UI's paint tool; no look is read. default: ` null ` |
+| ` name ` | [` LookLabel `](#input-json-schema-type-looklabel) \| ` null ` | No | A label for the look: needs \`color\`, not with \`appearance\`. |
+| ` opacity ` | ` number \| null ` | No | 0 (clear) to 1 (opaque). Default: 1, or the appearance's own. default: ` null `; format: ` "double" ` |
+| ` pbr ` | [` PbrParameters `](#input-json-schema-type-pbrparameters) \| ` null ` | No | The opaque PBR response (needs \`color\` or \`appearance\`, and opacity 1). |
 
 
 ### Structure: ` color `
 
-- ` anyOf 1 ` — ` Color `
+- ` anyOf 1 ` — [` Color `](#input-json-schema-type-color)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` name `
 
-- ` anyOf 1 ` — ` LookLabel `
+- ` anyOf 1 ` — [` LookLabel `](#input-json-schema-type-looklabel)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` pbr `
 
-- ` anyOf 1 ` — ` PbrParameters `
+- ` anyOf 1 ` — [` PbrParameters `](#input-json-schema-type-pbrparameters)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Color `
+#### Input JSON Schema type Color
 
-` string \| array<number> `
+` string ` \| ` array< `` number `` > `
 
 A colour: "#rrggbb" or \[r, g, b\] with values 0–255.
 
 - ` anyOf 1 ` — ` string `: pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*#*(?:[0-9A-Fa-f]{2}\|\\+[0-9A-Fa-f]){3}[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
-- ` anyOf 2 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 2 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: minimum: ` 0 `; maximum: ` 255 `
 
-#### ` LookLabel `
+#### Input JSON Schema type LookLabel
 
 ` string `
 
-A label for a copied look, without control characters.; minLength: ` 1 `; maxLength: ` 128 `
+A label for a copied look, without control characters. minLength: ` 1 `; maxLength: ` 128 `
 
 
-#### ` PbrParameters `
+#### Input JSON Schema type PbrParameters
 
 ` object `
 
@@ -211,13 +207,13 @@ What a paint request answers: one of the two objects the handler returns.
 | --- | --- | --- | --- |
 | ` done ` | ` boolean \| null ` | No | \`true\` when \`done: true\` ended the tool. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` look ` | ` LookReply \| null ` | No | The look to paint with, when the call gave one. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` look ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | No | The look to paint with, when the call gave one. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` look `
 
-- ` anyOf 1 ` — ` LookReply `
+- ` anyOf 1 ` — [` LookReply `](#output-json-schema-type-lookreply)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -226,7 +222,7 @@ What a paint request answers: one of the two objects the handler returns.
 
 ### Referenced types
 
-#### ` LookReply `
+#### Output JSON Schema type LookReply
 
 ` object `
 
@@ -236,12 +232,12 @@ A look, as the appearance commands report it.
 | --- | --- | --- | --- |
 | ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
 | ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
-| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque).; format: ` "double" ` |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` pbr ` | ` PbrReply \| null ` | No | Its opaque PBR response, when it has one. |
+| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |
 
 
-#### ` PbrReply `
+#### Output JSON Schema type PbrReply
 
 ` object `
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/sketch.circle.two_point.html"
 }
 
-2-Point Circle
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.circle.two_point.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.circle.two_point.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.circle.two_point.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.circle.two_point.json)
 
 ## Input JSON Schema
 
@@ -20,35 +16,35 @@ Draw a circle from the two ends of a diameter.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` p0 ` | ` Point2 ` | Yes | One end of the diameter, as \[x, y\] or \{x, y\} in mm. An expression, a point's id or a snap is not taken. |
-| ` p1 ` | ` Point2 ` | Yes | The other end of the diameter. Not the same point as \`p0\`. |
-| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true.; default: ` null ` |
-| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false.; default: ` null ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
+| ` p0 ` | [` Point2 `](#input-json-schema-type-point2) | Yes | One end of the diameter, as \[x, y\] or \{x, y\} in mm. An expression, a point's id or a snap is not taken. |
+| ` p1 ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The other end of the diameter. Not the same point as \`p0\`. |
+| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. default: ` null ` |
+| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false. default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -164,12 +160,12 @@ What a drawing command returns for a line, a circle, an arc or a slot.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |
-| ` curves ` | ` array<string> ` | Yes | The ids of the curves drawn, in order. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |
+| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the curves drawn, in order. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `
@@ -178,7 +174,7 @@ What a drawing command returns for a line, a circle, an arc or a slot.
 
 ### Structure: ` created `
 
-- ` anyOf 1 ` — ` Created `
+- ` anyOf 1 ` — [` Created `](#output-json-schema-type-created)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
@@ -191,7 +187,7 @@ What a drawing command returns for a line, a circle, an arc or a slot.
 
 ### Referenced types
 
-#### ` Created `
+#### Output JSON Schema type Created
 
 ` object `
 
@@ -199,12 +195,12 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array<string> ` | Yes | Curve ids. |
-| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
-| ` points ` | ` array<string> ` | Yes | Point ids. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array< `` string `` > ` | Yes | Curve ids. |
+| ` dimensions ` | ` array< `` string `` > ` | Yes | Dimension ids. |
+| ` points ` | ` array< `` string `` > ` | Yes | Point ids. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+| ` wires ` | ` array< `` string `` > ` | No | The ids of 3D curves, when the command made any. |
 
 
 ### Exact Output JSON Schema

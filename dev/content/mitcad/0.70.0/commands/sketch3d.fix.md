@@ -23,7 +23,7 @@ Fixes points where they are, or removes their Fix. Its reference: model\_referen
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch3d.fix" ` | Yes |  |
-| ` points ` | ` array<string> ` | Yes | The points (p\<n\>) |
+| ` points ` | ` array< `` string `` > ` | Yes | The points (p\<n\>) |
 | ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` fixed ` | ` boolean ` | No | Fixed; default: ` true ` |
 

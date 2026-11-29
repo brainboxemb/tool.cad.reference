@@ -23,7 +23,7 @@ Adds a motion study: joints' motions keyed at steps. Result: name. Its reference
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "add_motion_study" ` | Yes |  |
-| ` keys ` | ` array<object> ` | No | Its keys; default: ` [] ` |
+| ` keys ` | ` array< `` object `` > ` | No | Its keys; default: ` [] ` |
 | ` name ` | ` string ` | No | Its name, unique; default Study\<n\> |
 | ` steps ` | ` integer ` | No | Its number of steps; default the standard count; minimum: ` 1 ` |
 
@@ -33,7 +33,7 @@ Adds a motion study: joints' motions keyed at steps. Result: name. Its reference
 - ` Array item ` — ` object `
     - ` joint ` — ` string ` (required in this object): A joint by its uid or name
     - ` motion ` — ` string ` (required in this object): The joint's motion; enum: ` ["tx", "ty", "tz", "rx", "ry", "rz"] `
-    - ` points ` — ` array<array<not specified>> ` (required in this object): \[step, value\] points: the value (mm or radians, or an expression) at that step
+    - ` points ` — ` array< `` array<not specified> `` > ` (required in this object): \[step, value\] points: the value (mm or radians, or an expression) at that step
         - ` Array item ` — ` array<not specified> `: minItems: ` 2 `; maxItems: ` 2 `
             - ` Item 1 ` — ` number `
             - ` Item 2 ` — ` number \| string `

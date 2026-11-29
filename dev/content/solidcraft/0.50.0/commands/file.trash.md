@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/file.trash.html"
 }
 
-Move Design File to Trash
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/file.trash.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/file.trash.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/file.trash.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/file.trash.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Move a saved design file to the system Trash, as \`file.trash\` reads its parame
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | The saved design file to move to the system Trash.; minLength: ` 1 `; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` path ` | ` string ` | Yes | The saved design file to move to the system Trash. minLength: ` 1 `; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
 
 
 ### Exact Input JSON Schema
@@ -58,7 +54,7 @@ What \`file.trash\` returns.
 | ` path ` | ` string ` | Yes | The design file that was moved to the system Trash. |
 | ` trashed ` | ` boolean ` | Yes | Always true: the file is in the system Trash, where the operating system can put it back. SolidCraft never deletes a design file for good. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

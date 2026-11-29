@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/parameters.complete.html"
 }
 
-Complete Expression
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/parameters.complete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/parameters.complete.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/parameters.complete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/parameters.complete.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Suggest completions for the word at the end of some expression text: parameters 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` prefix ` | ` string \| null ` | No | The text before the cursor; the word being typed is its trailing letters, digits and underscores. Default: empty, which lists every parameter, function and constant.; default: ` null ` |
+| ` prefix ` | ` string \| null ` | No | The text before the cursor; the word being typed is its trailing letters, digits and underscores. Default: empty, which lists every parameter, function and constant. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -53,10 +49,10 @@ What \`parameters.complete\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` suggestions ` | ` array<Completion> ` | Yes | Parameters first (names that start with the word, then the rest; favourites and user parameters first, at most 200), then functions, the constant \`pi\` and units. |
+| ` suggestions ` | ` array< `[` Completion `](#output-json-schema-type-completion)` > ` | Yes | Parameters first (names that start with the word, then the rest; favourites and user parameters first, at most 200), then functions, the constant \`pi\` and units. |
 | ` word ` | ` string ` | Yes | The word being completed; empty when the text ends in something else. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -65,11 +61,11 @@ What \`parameters.complete\` returns.
 
 ### Structure: ` suggestions `
 
-- ` Array item ` — ` Completion `
+- ` Array item ` — [` Completion `](#output-json-schema-type-completion)
 
 ### Referenced types
 
-#### ` Completion `
+#### Output JSON Schema type Completion
 
 ` object `
 
@@ -78,16 +74,16 @@ One suggestion.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` detail ` | ` string ` | Yes | A parameter's expression and value, a function's signature, or a unit's kind. |
-| ` kind ` | ` CompletionKind ` | Yes |  |
+| ` kind ` | [` CompletionKind `](#output-json-schema-type-completionkind) | Yes |  |
 | ` text ` | ` string ` | Yes | The text to insert: a parameter's name, a function's name and \`(\`, a constant or a unit. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` CompletionKind `
+#### Output JSON Schema type CompletionKind
 
 ` string `
 
-What a completion is.; enum: ` ["parameter", "function", "unit", "constant"] `
+What a completion is. enum: ` ["parameter", "function", "unit", "constant"] `
 
 
 ### Exact Output JSON Schema

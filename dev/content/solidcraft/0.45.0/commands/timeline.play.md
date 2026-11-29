@@ -8,26 +8,24 @@
   "url": "/solidcraft/0.45.0/commands/timeline.play.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/timeline.play.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/timeline.play.json)
+
 Play History
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/timeline.play.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/timeline.play.json)
 
 ## Input JSON Schema
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` PlaybackAction ` | No | Omit to toggle; explicit play/stop requests are idempotent.; default: ` "toggle" ` |
+| ` action ` | [` PlaybackAction `](#input-json-schema-type-playbackaction) | No | Omit to toggle; explicit play/stop requests are idempotent. default: ` "toggle" ` |
 
 
 ### Referenced types
 
-#### ` PlaybackAction `
+#### Input JSON Schema type PlaybackAction
 
 ` string `
 
-Display-only timeline playback requests. The connected UI owns the animation clock.; enum: ` ["toggle", "play", "stop"] `
+Display-only timeline playback requests. The connected UI owns the animation clock. enum: ` ["toggle", "play", "stop"] `
 
 
 ### Exact Input JSON Schema
@@ -65,16 +63,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` PlaybackAction ` | Yes | Validated display request. A connected UI applies it; a headless engine has no clock. |
+| ` action ` | [` PlaybackAction `](#output-json-schema-type-playbackaction) | Yes | Validated display request. A connected UI applies it; a headless engine has no clock. |
 
 
 ### Referenced types
 
-#### ` PlaybackAction `
+#### Output JSON Schema type PlaybackAction
 
 ` string `
 
-Display-only timeline playback requests. The connected UI owns the animation clock.; enum: ` ["toggle", "play", "stop"] `
+Display-only timeline playback requests. The connected UI owns the animation clock. enum: ` ["toggle", "play", "stop"] `
 
 
 ### Exact Output JSON Schema

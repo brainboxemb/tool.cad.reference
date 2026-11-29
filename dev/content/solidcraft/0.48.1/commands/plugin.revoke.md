@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/plugin.revoke.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/plugin.revoke.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/plugin.revoke.json)
+
 Revoke Plugin Approvals
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/plugin.revoke.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/plugin.revoke.json)
 
 ## Input JSON Schema
 
@@ -49,7 +47,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` id ` | ` string ` | Yes |  |
 | ` revoked ` | ` boolean ` | Yes | Whether anything was approved for it. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` param_warnings `

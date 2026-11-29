@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/motion.export.html"
 }
 
-Export Motion Study
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/motion.export.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/motion.export.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/motion.export.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/motion.export.json)
 
 ## Input JSON Schema
 
@@ -21,8 +17,8 @@ Export the occurrences' positions at evenly spaced steps of a motion study, as t
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` study ` | ` number \| string ` | Yes | The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. |
-| ` path ` | ` string \| null ` | No | A file to write the samples to: CSV when it ends in \`.csv\` (one row per occurrence per sample), JSON otherwise. The reply then gives the path and the number of samples. Blank text is read as no path. Default: the reply carries the samples.; default: ` null ` |
-| ` samples ` | ` number ` | No | How many samples, evenly spaced from the first step to the last: 2 to 10 000 (a fraction is cut to a whole number). Default: one per step, at most 10 000.; minimum: ` 2 `; maximum: ` 10000.0 ` |
+| ` path ` | ` string \| null ` | No | A file to write the samples to: CSV when it ends in \`.csv\` (one row per occurrence per sample), JSON otherwise. The reply then gives the path and the number of samples. Blank text is read as no path. Default: the reply carries the samples. default: ` null ` |
+| ` samples ` | ` number ` | No | How many samples, evenly spaced from the first step to the last: 2 to 10 000 (a fraction is cut to a whole number). Default: one per step, at most 10 000. minimum: ` 2 `; maximum: ` 10000.0 ` |
 
 
 ### Exact Input JSON Schema
@@ -72,7 +68,7 @@ What \`motion.export\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -81,7 +77,7 @@ What \`motion.export\` returns.
 
 ### Referenced types
 
-#### ` ContactStop `
+#### Output JSON Schema type ContactStop
 
 ` object `
 
@@ -91,11 +87,11 @@ Where contact stopped the joints: two parts touched.
 | --- | --- | --- | --- |
 | ` a ` | ` string ` | Yes | The two parts, by name. |
 | ` b ` | ` string ` | Yes |  |
-| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1.; format: ` "double" ` |
+| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` LoopStop `
+#### Output JSON Schema type LoopStop
 
 ` object `
 
@@ -103,12 +99,12 @@ Where a closed loop of joints could no longer close.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1.; format: ` "double" ` |
+| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. format: ` "double" ` |
 | ` joint ` | ` string ` | Yes | The joint whose loop opens first, by name. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` PartPose `
+#### Output JSON Schema type PartPose
 
 ` object `
 
@@ -117,11 +113,11 @@ Where an occurrence is placed.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` occurrence ` | ` string ` | Yes | The occurrence, by name. |
-| ` pose ` | ` Pose ` | Yes |  |
+| ` pose ` | [` Pose `](#output-json-schema-type-pose) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Pose `
+#### Output JSON Schema type Pose
 
 ` object `
 
@@ -129,14 +125,14 @@ A placement: its origin and axes, in world coordinates (mm).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` origin ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` y ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` z ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` y ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` z ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` StudySample `
+#### Output JSON Schema type StudySample
 
 ` object `
 
@@ -144,10 +140,10 @@ One sample of an exported study.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` positions ` | ` array<PartPose> ` | Yes | Where every occurrence is at that step. |
-| ` step ` | ` number ` | Yes | The step played to.; format: ` "double" ` |
-| ` stopped_by_contact ` | ` ContactStop \| null ` | Yes | Where contact stopped the joints, or \`null\`. |
-| ` stopped_by_loop ` | ` LoopStop \| null ` | Yes | Where a loop stopped them, or \`null\`. |
+| ` positions ` | ` array< `[` PartPose `](#output-json-schema-type-partpose)` > ` | Yes | Where every occurrence is at that step. |
+| ` step ` | ` number ` | Yes | The step played to. format: ` "double" ` |
+| ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | Where contact stopped the joints, or \`null\`. |
+| ` stopped_by_loop ` | [` LoopStop `](#output-json-schema-type-loopstop) \| ` null ` | Yes | Where a loop stopped them, or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

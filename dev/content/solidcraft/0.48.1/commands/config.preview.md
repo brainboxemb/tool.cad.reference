@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/config.preview.html"
 }
 
-Preview Configuration
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/config.preview.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/config.preview.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/config.preview.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/config.preview.json)
 
 ## Input JSON Schema
 
@@ -20,14 +16,14 @@ Switch to a configuration row: its parameter values, suppressions, materials and
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` row ` | ` RowRef ` | Yes | The row, by name or by id. |
+| ` row ` | [` RowRef `](#input-json-schema-type-rowref) | Yes | The row, by name or by id. |
 
 
 ### Referenced types
 
-#### ` RowRef `
+#### Input JSON Schema type RowRef
 
-` string \| integer `
+` string ` \| ` integer `
 
 A configuration row: its name, or its id as \`config.table\` lists it.
 
@@ -78,18 +74,18 @@ What \`config.activate\` and \`config.preview\` return: the table after the swit
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` active ` | ` string \| null ` | Yes | The active row's name, or \`null\`. |
-| ` columns ` | ` array<string> ` | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
-| ` errors ` | ` array<string> ` | Yes | The features that fail after the switch, \`\<name\>: \<error\>\` each, those that failed before included. |
+| ` columns ` | ` array< `` string `` > ` | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
+| ` errors ` | ` array< `` string `` > ` | Yes | The features that fail after the switch, \`\<name\>: \<error\>\` each, those that failed before included. |
 | ` matches ` | ` boolean ` | Yes | Whether the design still has the active row's values. |
-| ` rows ` | ` array<ConfigTableRow> ` | Yes | The rows, in order. |
+| ` rows ` | ` array< `[` ConfigTableRow `](#output-json-schema-type-configtablerow)` > ` | Yes | The rows, in order. |
 | ` rules ` | ` array<any> ` | Yes | The rules, in the order they run: \`\{id, name, enabled, condition, effect\}\` each. |
 | ` style_error ` | ` string \| null ` | Yes | Why the style columns' state couldn't be worked out. |
 | ` style_status ` | ` array \| null ` | Yes | Each style column's state, when it could be worked out. |
 | ` styles ` | ` array<any> ` | Yes | Each style column's state after the switch. |
-| ` targets ` | ` array<ConfigTarget> ` | Yes | Each column: its key, a label to show, and what it drives. |
+| ` targets ` | ` array< `[` ConfigTarget `](#output-json-schema-type-configtarget)` > ` | Yes | Each column: its key, a label to show, and what it drives. |
 | ` trace ` | ` array<any> ` | Yes | What each rule did. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` parameters ` | ` array \| null ` | No | For \`config.preview\`: the parameters as the row would set them, as \`parameters.list\` gives them. |
 | ` preview ` | ` boolean \| null ` | No | For \`config.preview\`: always true. The design and its history are unchanged. |
 
@@ -112,7 +108,7 @@ What \`config.activate\` and \`config.preview\` return: the table after the swit
 
 ### Structure: ` rows `
 
-- ` Array item ` — ` ConfigTableRow `
+- ` Array item ` — [` ConfigTableRow `](#output-json-schema-type-configtablerow)
 
 ### Structure: ` rules `
 
@@ -128,7 +124,7 @@ What \`config.activate\` and \`config.preview\` return: the table after the swit
 
 ### Structure: ` targets `
 
-- ` Array item ` — ` ConfigTarget `
+- ` Array item ` — [` ConfigTarget `](#output-json-schema-type-configtarget)
 
 ### Structure: ` trace `
 
@@ -136,7 +132,7 @@ What \`config.activate\` and \`config.preview\` return: the table after the swit
 
 ### Referenced types
 
-#### ` ConfigTableRow `
+#### Output JSON Schema type ConfigTableRow
 
 ` object `
 
@@ -144,13 +140,13 @@ One row of the table.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` id ` | ` integer ` | Yes | Its fixed id: a rename keeps it.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` id ` | ` integer ` | Yes | Its fixed id: a rename keeps it. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
 | ` values ` | ` object ` | Yes | Its cell for each column, by column key. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` ConfigTarget `
+#### Output JSON Schema type ConfigTarget
 
 ` object `
 

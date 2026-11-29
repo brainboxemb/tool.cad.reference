@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/parameters.comment.html"
 }
 
-Comment Parameter
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/parameters.comment.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/parameters.comment.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/parameters.comment.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/parameters.comment.json)
 
 ## Input JSON Schema
 
@@ -21,7 +17,7 @@ Set a parameter's comment, a note shown with it. One undo step.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` comment ` | ` string ` | Yes | The comment; empty text clears it. |
-| ` name ` | ` string ` | Yes | The parameter, by name.; minLength: ` 1 ` |
+| ` name ` | ` string ` | Yes | The parameter, by name. minLength: ` 1 ` |
 
 
 ### Exact Input JSON Schema
@@ -61,7 +57,7 @@ What \`parameters.comment\` returns.
 | --- | --- | --- | --- |
 | ` comment ` | ` string ` | Yes | The comment as given. |
 | ` name ` | ` string ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

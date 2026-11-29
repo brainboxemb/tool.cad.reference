@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/parameters.graph.html"
 }
 
-Parameter Graph
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/parameters.graph.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/parameters.graph.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/parameters.graph.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/parameters.graph.json)
 
 ## Input JSON Schema
 
@@ -39,12 +35,12 @@ What \`parameters.graph\` returns: the dependency graph of the parameters.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` cycles ` | ` array<string> ` | Yes | The names whose expressions refer to themselves, directly or through others. |
-| ` edges ` | ` array<array<string>> ` | Yes | \`\[user, used\]\`: the first's expression uses the second; a user may be \`Feature:\<name\>\`. |
+| ` cycles ` | ` array< `` string `` > ` | Yes | The names whose expressions refer to themselves, directly or through others. |
+| ` edges ` | ` array< `` array< `` string `` > `` > ` | Yes | \`\[user, used\]\`: the first's expression uses the second; a user may be \`Feature:\<name\>\`. |
 | ` errors ` | ` object ` | Yes | The parameters that can't be worked out, with why, by name. |
-| ` nodes ` | ` array<string> ` | Yes | Every parameter name: the user's, the dimensions' and the feature inputs'. |
+| ` nodes ` | ` array< `` string `` > ` | Yes | Every parameter name: the user's, the dimensions' and the feature inputs'. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` cycles `
@@ -53,7 +49,7 @@ What \`parameters.graph\` returns: the dependency graph of the parameters.
 
 ### Structure: ` edges `
 
-- ` Array item ` — ` array<string> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array< `` string `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` string `
 
 ### Structure: ` nodes `

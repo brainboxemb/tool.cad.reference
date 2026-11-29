@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/sketch.circle.three_tangent.html"
 }
 
-3-Tangent Circle
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.circle.three_tangent.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.circle.three_tangent.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.circle.three_tangent.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.circle.three_tangent.json)
 
 ## Input JSON Schema
 
@@ -20,42 +16,42 @@ Draw a circle tangent to three curves, near a point, held by three tangent const
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` CurveIds3 ` | Yes | The three curves, by id: lines, circles or arcs of the sketch. |
-| ` near ` | ` Point2 ` | Yes | Which of the solutions: the circle whose centre is nearest this point, \[x, y\] in mm. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` curves ` | [` CurveIds3 `](#input-json-schema-type-curveids3) | Yes | The three curves, by id: lines, circles or arcs of the sketch. |
+| ` near ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Which of the solutions: the circle whose centre is nearest this point, \[x, y\] in mm. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` CurveIds3 `
+#### Input JSON Schema type CurveIds3
 
-` array<string> `
+` array< `` string `` > `
 
 Exactly 3 curves of the sketch (lines, circles or arcs), by id.
 
-- ` anyOf 1 ` — ` array<string> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` string `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` string `
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -168,11 +164,11 @@ What the creation commands return: what they made and the sketch's solve.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints made. |
-| ` curves ` | ` array<string> ` | Yes | The ids of the curves made. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | The ids of the constraints made. |
+| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the curves made. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `

@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/drawing.gdt.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.gdt.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.gdt.json)
+
 GD&T
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.gdt.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.gdt.json)
 
 ## Input JSON Schema
 

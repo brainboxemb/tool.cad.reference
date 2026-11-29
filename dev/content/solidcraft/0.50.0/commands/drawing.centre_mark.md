@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.50.0/commands/drawing.centre_mark.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.centre_mark.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.centre_mark.json)
+
 Center Mark
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.centre_mark.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.centre_mark.json)
 
 ## Input JSON Schema
 

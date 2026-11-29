@@ -8,37 +8,35 @@
   "url": "/solidcraft/0.50.0/commands/drawing.auto_center_mark.exclude.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.auto_center_mark.exclude.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.auto_center_mark.exclude.json)
+
 Exclude Automatic Center Mark
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.auto_center_mark.exclude.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.auto_center_mark.exclude.json)
 
 ## Input JSON Schema
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` edge ` | ` DrawingDimensionEdge ` | Yes |  |
-| ` view ` | ` DrawingViewId ` | Yes |  |
+| ` edge ` | [` DrawingDimensionEdge `](#input-json-schema-type-drawingdimensionedge) | Yes |  |
+| ` view ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DrawingDimensionEdge `
+#### Input JSON Schema type DrawingDimensionEdge
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 An edge: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
-#### ` DrawingViewId `
+#### Input JSON Schema type DrawingViewId
 
 ` string `
 
-A view's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A view's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
 ### Exact Input JSON Schema
@@ -95,16 +93,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` changed ` | ` boolean ` | Yes |  |
 | ` enabled ` | ` boolean ` | Yes |  |
-| ` exclusions ` | ` array<ExclusionResult> ` | Yes |  |
+| ` exclusions ` | ` array< `[` ExclusionResult `](#output-json-schema-type-exclusionresult)` > ` | Yes |  |
 | ` view ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 | ` reason ` | ` string \| null ` | No | Why automatic marks cannot be scanned from the model as it is now, while the rule is on. A deferred drawing's sheet may still show its last marks until \`drawing.update\`. |
 
 
 ### Structure: ` exclusions `
 
-- ` Array item ` — ` ExclusionResult `
+- ` Array item ` — [` ExclusionResult `](#output-json-schema-type-exclusionresult)
 
 ### Structure: ` param_warnings `
 
@@ -112,9 +110,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Referenced types
 
-#### ` CandidateResult `
+#### Output JSON Schema type CandidateResult
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 One of the things an ambiguous reference's name finds, or a lead a lost one lists: as it stands, a repair's pick.
 
@@ -124,7 +122,7 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 2 ` — ` object `: A point where the named edges meet, in the design's frame.
-    - ` corner ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` corner ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 3 ` — ` object `: A face, as \`\{body, index\}\` names it.
@@ -133,7 +131,7 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 
-#### ` ExclusionResult `
+#### Output JSON Schema type ExclusionResult
 
 ` object `
 
@@ -144,7 +142,7 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
 | ` exact ` | ` boolean ` | Yes |  |
 | ` reference ` | ` any ` | Yes |  |
 | ` status ` | ` string ` | Yes |  |
-| ` candidates ` | ` array<CandidateResult> ` | No |  |
+| ` candidates ` | ` array< `[` CandidateResult `](#output-json-schema-type-candidateresult)` > ` | No |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` why ` | ` string \| null ` | No |  |
 

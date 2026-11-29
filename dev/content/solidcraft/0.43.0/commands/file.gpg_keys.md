@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/file.gpg_keys.html"
 }
 
-Signing Keys
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/file.gpg_keys.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/file.gpg_keys.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/file.gpg_keys.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/file.gpg_keys.json)
 
 ## Input JSON Schema
 
@@ -40,16 +36,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` available ` | ` boolean ` | Yes | Whether GnuPG was found on this computer. |
-| ` keys ` | ` array<GpgKeyInfo> ` | Yes |  |
+| ` keys ` | ` array< `[` GpgKeyInfo `](#output-json-schema-type-gpgkeyinfo)` > ` | Yes |  |
 
 
 ### Structure: ` keys `
 
-- ` Array item ` — ` GpgKeyInfo `
+- ` Array item ` — [` GpgKeyInfo `](#output-json-schema-type-gpgkeyinfo)
 
 ### Referenced types
 
-#### ` GpgKeyInfo `
+#### Output JSON Schema type GpgKeyInfo
 
 ` object `
 

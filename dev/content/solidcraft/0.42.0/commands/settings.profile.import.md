@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/settings.profile.import.html"
 }
 
-Import Settings Profile
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/settings.profile.import.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/settings.profile.import.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/settings.profile.import.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/settings.profile.import.json)
 
 ## Input JSON Schema
 
@@ -20,21 +16,21 @@ Import Settings Profile
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` ProfileNameOrNull ` | No | What to call the new profile. The app makes the name it uses unique. Default: the name the profile document carries. |
-| ` path ` | ` ProfilePathOrNull ` | No | The file to read the profile from. Give this or \`profile\`. |
-| ` profile ` | ` object \| null ` | No | The profile to add, as \`settings.profile.export\` answers with one. Give this or \`path\`.; default: ` null ` |
+| ` name ` | [` ProfileNameOrNull `](#input-json-schema-type-profilenameornull) | No | What to call the new profile. The app makes the name it uses unique. Default: the name the profile document carries. |
+| ` path ` | [` ProfilePathOrNull `](#input-json-schema-type-profilepathornull) | No | The file to read the profile from. Give this or \`profile\`. |
+| ` profile ` | ` object \| null ` | No | The profile to add, as \`settings.profile.export\` answers with one. Give this or \`path\`. default: ` null ` |
 
 
 ### Referenced types
 
-#### ` ProfileNameOrNull `
+#### Input JSON Schema type ProfileNameOrNull
 
 ` string \| null `
 
 A settings profile's name: 1 to 64 characters, without control characters. Surrounding whitespace is trimmed away, so the name that is kept can be shorter. \`null\` is the same as leaving it out.
 
 
-#### ` ProfilePathOrNull `
+#### Input JSON Schema type ProfilePathOrNull
 
 ` string \| null `
 
@@ -108,7 +104,7 @@ What \`settings.profile.import\` returns: the source it read, and the name when 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` name ` | ` string \| null ` | No | The name the profile is added under, when the call gave one. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` path ` | ` string \| null ` | No | The file the profile was read from, when \`path\` was given. |
 | ` profile ` | ` object ` | No | The document that was added, when \`profile\` was given. |
 

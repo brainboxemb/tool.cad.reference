@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/view.set_compass.html"
 }
 
-Set View Compass
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/view.set_compass.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/view.set_compass.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/view.set_compass.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/view.set_compass.json)
 
 ## Input JSON Schema
 

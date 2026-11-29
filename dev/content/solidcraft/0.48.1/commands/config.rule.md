@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/config.rule.html"
 }
 
-Configuration Rule
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/config.rule.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/config.rule.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/config.rule.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/config.rule.json)
 
 ## Input JSON Schema
 
@@ -20,85 +16,85 @@ Add, replace, delete or move the configuration table's rules, which drive parame
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` delete ` | ` boolean \| null ` | No | With \`id\`: delete the rule. Default: false (move it to \`index\`).; default: ` null ` |
-| ` id ` | ` string \| null ` | No | Without \`rule\` or \`rules\`: the rule to delete or move, by id.; default: ` null ` |
-| ` index ` | ` integer ` | No | With \`id\` and without \`delete\`: where to move the rule, from 0 (it runs first); less than the number of rules.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` delete ` | ` boolean \| null ` | No | With \`id\`: delete the rule. Default: false (move it to \`index\`). default: ` null ` |
+| ` id ` | ` string \| null ` | No | Without \`rule\` or \`rules\`: the rule to delete or move, by id. default: ` null ` |
+| ` index ` | ` integer ` | No | With \`id\` and without \`delete\`: where to move the rule, from 0 (it runs first); less than the number of rules. minimum: ` 0 `; format: ` "uint64" ` |
 | ` rule ` | ` object ` | No | A rule to add, or to replace the rule with its id. |
-| ` rules ` | ` array<object> ` | No | Without \`rule\`: rules to add or replace together, the rows then checked once with all of them in place (rules that only hold together can be added). At most 2048.; maxItems: ` 2048 ` |
+| ` rules ` | ` array< `` object `` > ` | No | Without \`rule\`: rules to add or replace together, the rows then checked once with all of them in place (rules that only hold together can be added). At most 2048. maxItems: ` 2048 ` |
 
 
 ### Structure: ` rule `
 
 - ` condition ` — ` object ` (required in this object): When the rule applies, by \`type\`: \`always\`; \`all\` or \`any\` of \`conditions\` (1 to 64); \`not\` (\`condition\`); \`parameter\`, a parameter compared (\`operator\`) with an \`expression\`; or \`suppression\`, whether a feature (\`feature\`, by id) is suppressed (\`value\`). At most 64 conditions, 8 deep.
     - ` condition ` — ` object `
-    - ` conditions ` — ` array<object> `: minItems: ` 1 `; maxItems: ` 64 `
+    - ` conditions ` — ` array< `` object `` > `: minItems: ` 1 `; maxItems: ` 64 `
         - ` Array item ` — ` object `
-    - ` expression ` — ` string `: An expression the parameter is compared with.; minLength: ` 1 `; maxLength: ` 4096 `
-    - ` feature ` — ` integer `: A feature, by id.; minimum: ` 0 `
+    - ` expression ` — ` string `: An expression the parameter is compared with. minLength: ` 1 `; maxLength: ` 4096 `
+    - ` feature ` — ` integer `: A feature, by id. minimum: ` 0 `
     - ` operator ` — ` enum `: enum: ` ["eq", "ne", "lt", "le", "gt", "ge"] `
-    - ` parameter ` — ` string `: A parameter, by name.; minLength: ` 1 `; maxLength: ` 64 `
+    - ` parameter ` — ` string `: A parameter, by name. minLength: ` 1 `; maxLength: ` 64 `
     - ` type ` — ` enum ` (required in this object): enum: ` ["always", "all", "any", "not", "parameter", "suppression"] `
     - ` value ` — ` boolean `
-- ` effect ` — ` object \| object \| object \| object ` (required in this object): What the rule does when its condition holds, by \`type\`: \`drive\_parameter\` sets a parameter to an \`expression\`; \`drive\_suppression\` suppresses a feature (\`value\` true) or not; \`parameter\_range\` keeps a parameter from \`minimum\` to \`maximum\`; \`allow\_parameter\_values\` allows only the values of \`expressions\` (1 to 128).
+- ` effect ` — ` object ` \| ` object ` \| ` object ` \| ` object ` (required in this object): What the rule does when its condition holds, by \`type\`: \`drive\_parameter\` sets a parameter to an \`expression\`; \`drive\_suppression\` suppresses a feature (\`value\` true) or not; \`parameter\_range\` keeps a parameter from \`minimum\` to \`maximum\`; \`allow\_parameter\_values\` allows only the values of \`expressions\` (1 to 128).
     - ` anyOf 1 ` — ` object `
-        - ` expression ` — ` string ` (required in this object): The parameter's value.; minLength: ` 1 `; maxLength: ` 4096 `
-        - ` parameter ` — ` string ` (required in this object): A parameter, by name.; minLength: ` 1 `; maxLength: ` 64 `
+        - ` expression ` — ` string ` (required in this object): The parameter's value. minLength: ` 1 `; maxLength: ` 4096 `
+        - ` parameter ` — ` string ` (required in this object): A parameter, by name. minLength: ` 1 `; maxLength: ` 64 `
         - ` type ` — ` enum ` (required in this object): enum: ` ["drive_parameter"] `
     - ` anyOf 2 ` — ` object `
-        - ` feature ` — ` integer ` (required in this object): A feature, by id.; minimum: ` 0 `
+        - ` feature ` — ` integer ` (required in this object): A feature, by id. minimum: ` 0 `
         - ` type ` — ` enum ` (required in this object): enum: ` ["drive_suppression"] `
         - ` value ` — ` boolean ` (required in this object)
     - ` anyOf 3 ` — ` object `
-        - ` maximum ` — ` string ` (required in this object): The highest value.; minLength: ` 1 `; maxLength: ` 4096 `
-        - ` minimum ` — ` string ` (required in this object): The lowest value.; minLength: ` 1 `; maxLength: ` 4096 `
-        - ` parameter ` — ` string ` (required in this object): A parameter, by name.; minLength: ` 1 `; maxLength: ` 64 `
+        - ` maximum ` — ` string ` (required in this object): The highest value. minLength: ` 1 `; maxLength: ` 4096 `
+        - ` minimum ` — ` string ` (required in this object): The lowest value. minLength: ` 1 `; maxLength: ` 4096 `
+        - ` parameter ` — ` string ` (required in this object): A parameter, by name. minLength: ` 1 `; maxLength: ` 64 `
         - ` type ` — ` enum ` (required in this object): enum: ` ["parameter_range"] `
     - ` anyOf 4 ` — ` object `
-        - ` expressions ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
-            - ` Array item ` — ` string `: An allowed value.; minLength: ` 1 `; maxLength: ` 4096 `
-        - ` parameter ` — ` string ` (required in this object): A parameter, by name.; minLength: ` 1 `; maxLength: ` 64 `
+        - ` expressions ` — ` array< `` string `` > ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+            - ` Array item ` — ` string `: An allowed value. minLength: ` 1 `; maxLength: ` 4096 `
+        - ` parameter ` — ` string ` (required in this object): A parameter, by name. minLength: ` 1 `; maxLength: ` 64 `
         - ` type ` — ` enum ` (required in this object): enum: ` ["allow_parameter_values"] `
 - ` enabled ` — ` boolean `: Whether the rule runs. Default: true.
-- ` id ` — ` string ` (required in this object): The rule's id: 1 to 64 characters, not only spaces. A rule with an id the table has replaces it.; minLength: ` 1 `; maxLength: ` 64 `
-- ` length_unit ` — ` enum `: The unit of plain numbers in the rule's length expressions. Default: the replaced rule's, or the design's unit.; enum: ` ["mm", "cm", "m", "in", "ft"] `
-- ` name ` — ` string ` (required in this object): A name to show: 1 to 128 characters, not only spaces.; minLength: ` 1 `; maxLength: ` 128 `
+- ` id ` — ` string ` (required in this object): The rule's id: 1 to 64 characters, not only spaces. A rule with an id the table has replaces it. minLength: ` 1 `; maxLength: ` 64 `
+- ` length_unit ` — ` enum `: The unit of plain numbers in the rule's length expressions. Default: the replaced rule's, or the design's unit. enum: ` ["mm", "cm", "m", "in", "ft"] `
+- ` name ` — ` string ` (required in this object): A name to show: 1 to 128 characters, not only spaces. minLength: ` 1 `; maxLength: ` 128 `
 
 ### Structure: ` rules `
 
 - ` Array item ` — ` object `
     - ` condition ` — ` object ` (required in this object): When the rule applies, by \`type\`: \`always\`; \`all\` or \`any\` of \`conditions\` (1 to 64); \`not\` (\`condition\`); \`parameter\`, a parameter compared (\`operator\`) with an \`expression\`; or \`suppression\`, whether a feature (\`feature\`, by id) is suppressed (\`value\`). At most 64 conditions, 8 deep.
         - ` condition ` — ` object `
-        - ` conditions ` — ` array<object> `: minItems: ` 1 `; maxItems: ` 64 `
+        - ` conditions ` — ` array< `` object `` > `: minItems: ` 1 `; maxItems: ` 64 `
             - ` Array item ` — ` object `
-        - ` expression ` — ` string `: An expression the parameter is compared with.; minLength: ` 1 `; maxLength: ` 4096 `
-        - ` feature ` — ` integer `: A feature, by id.; minimum: ` 0 `
+        - ` expression ` — ` string `: An expression the parameter is compared with. minLength: ` 1 `; maxLength: ` 4096 `
+        - ` feature ` — ` integer `: A feature, by id. minimum: ` 0 `
         - ` operator ` — ` enum `: enum: ` ["eq", "ne", "lt", "le", "gt", "ge"] `
-        - ` parameter ` — ` string `: A parameter, by name.; minLength: ` 1 `; maxLength: ` 64 `
+        - ` parameter ` — ` string `: A parameter, by name. minLength: ` 1 `; maxLength: ` 64 `
         - ` type ` — ` enum ` (required in this object): enum: ` ["always", "all", "any", "not", "parameter", "suppression"] `
         - ` value ` — ` boolean `
-    - ` effect ` — ` object \| object \| object \| object ` (required in this object): What the rule does when its condition holds, by \`type\`: \`drive\_parameter\` sets a parameter to an \`expression\`; \`drive\_suppression\` suppresses a feature (\`value\` true) or not; \`parameter\_range\` keeps a parameter from \`minimum\` to \`maximum\`; \`allow\_parameter\_values\` allows only the values of \`expressions\` (1 to 128).
+    - ` effect ` — ` object ` \| ` object ` \| ` object ` \| ` object ` (required in this object): What the rule does when its condition holds, by \`type\`: \`drive\_parameter\` sets a parameter to an \`expression\`; \`drive\_suppression\` suppresses a feature (\`value\` true) or not; \`parameter\_range\` keeps a parameter from \`minimum\` to \`maximum\`; \`allow\_parameter\_values\` allows only the values of \`expressions\` (1 to 128).
         - ` anyOf 1 ` — ` object `
-            - ` expression ` — ` string ` (required in this object): The parameter's value.; minLength: ` 1 `; maxLength: ` 4096 `
-            - ` parameter ` — ` string ` (required in this object): A parameter, by name.; minLength: ` 1 `; maxLength: ` 64 `
+            - ` expression ` — ` string ` (required in this object): The parameter's value. minLength: ` 1 `; maxLength: ` 4096 `
+            - ` parameter ` — ` string ` (required in this object): A parameter, by name. minLength: ` 1 `; maxLength: ` 64 `
             - ` type ` — ` enum ` (required in this object): enum: ` ["drive_parameter"] `
         - ` anyOf 2 ` — ` object `
-            - ` feature ` — ` integer ` (required in this object): A feature, by id.; minimum: ` 0 `
+            - ` feature ` — ` integer ` (required in this object): A feature, by id. minimum: ` 0 `
             - ` type ` — ` enum ` (required in this object): enum: ` ["drive_suppression"] `
             - ` value ` — ` boolean ` (required in this object)
         - ` anyOf 3 ` — ` object `
-            - ` maximum ` — ` string ` (required in this object): The highest value.; minLength: ` 1 `; maxLength: ` 4096 `
-            - ` minimum ` — ` string ` (required in this object): The lowest value.; minLength: ` 1 `; maxLength: ` 4096 `
-            - ` parameter ` — ` string ` (required in this object): A parameter, by name.; minLength: ` 1 `; maxLength: ` 64 `
+            - ` maximum ` — ` string ` (required in this object): The highest value. minLength: ` 1 `; maxLength: ` 4096 `
+            - ` minimum ` — ` string ` (required in this object): The lowest value. minLength: ` 1 `; maxLength: ` 4096 `
+            - ` parameter ` — ` string ` (required in this object): A parameter, by name. minLength: ` 1 `; maxLength: ` 64 `
             - ` type ` — ` enum ` (required in this object): enum: ` ["parameter_range"] `
         - ` anyOf 4 ` — ` object `
-            - ` expressions ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+            - ` expressions ` — ` array< `` string `` > ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
                 - Further nesting: see exact JSON Schema.
-            - ` parameter ` — ` string ` (required in this object): A parameter, by name.; minLength: ` 1 `; maxLength: ` 64 `
+            - ` parameter ` — ` string ` (required in this object): A parameter, by name. minLength: ` 1 `; maxLength: ` 64 `
             - ` type ` — ` enum ` (required in this object): enum: ` ["allow_parameter_values"] `
     - ` enabled ` — ` boolean `: Whether the rule runs. Default: true.
-    - ` id ` — ` string ` (required in this object): The rule's id: 1 to 64 characters, not only spaces. A rule with an id the table has replaces it.; minLength: ` 1 `; maxLength: ` 64 `
-    - ` length_unit ` — ` enum `: The unit of plain numbers in the rule's length expressions. Default: the replaced rule's, or the design's unit.; enum: ` ["mm", "cm", "m", "in", "ft"] `
-    - ` name ` — ` string ` (required in this object): A name to show: 1 to 128 characters, not only spaces.; minLength: ` 1 `; maxLength: ` 128 `
+    - ` id ` — ` string ` (required in this object): The rule's id: 1 to 64 characters, not only spaces. A rule with an id the table has replaces it. minLength: ` 1 `; maxLength: ` 64 `
+    - ` length_unit ` — ` enum `: The unit of plain numbers in the rule's length expressions. Default: the replaced rule's, or the design's unit. enum: ` ["mm", "cm", "m", "in", "ft"] `
+    - ` name ` — ` string ` (required in this object): A name to show: 1 to 128 characters, not only spaces. minLength: ` 1 `; maxLength: ` 128 `
 
 ### Exact Input JSON Schema
 
@@ -597,15 +593,15 @@ What \`config.table\` and \`config.rules\` return.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` active ` | ` string \| null ` | Yes | The active row's name, or \`null\`. |
-| ` columns ` | ` array<string> ` | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
+| ` columns ` | ` array< `` string `` > ` | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
 | ` matches ` | ` boolean ` | Yes | Whether the design still has the active row's values. |
-| ` rows ` | ` array<ConfigTableRow> ` | Yes | The rows, in order. |
+| ` rows ` | ` array< `[` ConfigTableRow `](#output-json-schema-type-configtablerow)` > ` | Yes | The rows, in order. |
 | ` rules ` | ` array<any> ` | Yes | The rules, in the order they run: \`\{id, name, enabled, condition, effect\}\` each. |
 | ` style_error ` | ` string \| null ` | Yes | Why the style columns' state couldn't be worked out. |
 | ` style_status ` | ` array \| null ` | Yes | Each style column's state, when it could be worked out. |
-| ` targets ` | ` array<ConfigTarget> ` | Yes | Each column: its key, a label to show, and what it drives. |
+| ` targets ` | ` array< `[` ConfigTarget `](#output-json-schema-type-configtarget)` > ` | Yes | Each column: its key, a label to show, and what it drives. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` columns `
@@ -618,7 +614,7 @@ What \`config.table\` and \`config.rules\` return.
 
 ### Structure: ` rows `
 
-- ` Array item ` — ` ConfigTableRow `
+- ` Array item ` — [` ConfigTableRow `](#output-json-schema-type-configtablerow)
 
 ### Structure: ` rules `
 
@@ -630,11 +626,11 @@ What \`config.table\` and \`config.rules\` return.
 
 ### Structure: ` targets `
 
-- ` Array item ` — ` ConfigTarget `
+- ` Array item ` — [` ConfigTarget `](#output-json-schema-type-configtarget)
 
 ### Referenced types
 
-#### ` ConfigTableRow `
+#### Output JSON Schema type ConfigTableRow
 
 ` object `
 
@@ -642,13 +638,13 @@ One row of the table.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` id ` | ` integer ` | Yes | Its fixed id: a rename keeps it.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` id ` | ` integer ` | Yes | Its fixed id: a rename keeps it. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
 | ` values ` | ` object ` | Yes | Its cell for each column, by column key. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` ConfigTarget `
+#### Output JSON Schema type ConfigTarget
 
 ` object `
 

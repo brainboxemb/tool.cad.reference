@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/sketch.solve.html"
 }
 
-Solve Sketch
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.solve.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.solve.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.solve.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.solve.json)
 
 ## Input JSON Schema
 
@@ -20,19 +16,19 @@ Report a sketch's solver status and degrees of freedom, as last evaluated. The d
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch. Default: the one being edited. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -86,11 +82,11 @@ What \`sketch.solve\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left (0: fully constrained).; minimum: ` 0 `; format: ` "uint" ` |
-| ` failing ` | ` array<string> ` | Yes | The constraints still violated after a failed solve, by id. |
-| ` profiles ` | ` integer ` | Yes | How many profiles the sketch has.; minimum: ` 0 `; format: ` "uint" ` |
-| ` status ` | ` SolveOutcome ` | Yes | The solver's status. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left (0: fully constrained). minimum: ` 0 `; format: ` "uint" ` |
+| ` failing ` | ` array< `` string `` > ` | Yes | The constraints still violated after a failed solve, by id. |
+| ` profiles ` | ` integer ` | Yes | How many profiles the sketch has. minimum: ` 0 `; format: ` "uint" ` |
+| ` status ` | [` SolveOutcome `](#output-json-schema-type-solveoutcome) | Yes | The solver's status. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` failing `
@@ -103,11 +99,11 @@ What \`sketch.solve\` returns.
 
 ### Referenced types
 
-#### ` SolveOutcome `
+#### Output JSON Schema type SolveOutcome
 
 ` string `
 
-Whether the solver satisfied the constraints: \`solved\` or \`failed\`.; enum: ` ["solved", "failed"] `
+Whether the solver satisfied the constraints: \`solved\` or \`failed\`. enum: ` ["solved", "failed"] `
 
 
 ### Exact Output JSON Schema

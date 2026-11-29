@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/file.new.html"
 }
 
-New Design
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/file.new.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/file.new.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/file.new.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/file.new.json)
 
 ## Input JSON Schema
 
@@ -20,8 +16,8 @@ Start a new, empty design and make it the current one. Without \`new\_tab\` it r
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` string \| null ` | No | The design's name. Default: "Untitled". A name other than "Untitled" (and not blank) is the user's own, so Save As offers it as the file name.; default: ` null ` |
-| ` new_tab ` | ` boolean \| null ` | No | true opens the new design in a tab of its own, after the active one, and shows it: the design that was open stays open, as it was, and every command after this one acts on the new design. It always opens a tab, even when the active design is empty. Only a window with design tabs has them: the command line and headless servers refuse it. Default: false.; default: ` null ` |
+| ` name ` | ` string \| null ` | No | The design's name. Default: "Untitled". A name other than "Untitled" (and not blank) is the user's own, so Save As offers it as the file name. default: ` null ` |
+| ` new_tab ` | ` boolean \| null ` | No | true opens the new design in a tab of its own, after the active one, and shows it: the design that was open stays open, as it was, and every command after this one acts on the new design. It always opens a tab, even when the active design is empty. Only a window with design tabs has them: the command line and headless servers refuse it. Default: false. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -65,7 +61,7 @@ What \`file.new\` returns.
 | ` name ` | ` string ` | Yes | The new design's name: the \`name\` given, else "Untitled". |
 | ` document_id ` | ` string \| null ` | No | With \`new\_tab\`: the new design's id, as \`document.list\` and \`document.revision\` give it. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

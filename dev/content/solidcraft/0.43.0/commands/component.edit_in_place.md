@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/component.edit_in_place.html"
 }
 
-Edit in Place
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/component.edit_in_place.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/component.edit_in_place.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/component.edit_in_place.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/component.edit_in_place.json)
 
 ## Input JSON Schema
 
@@ -20,8 +16,8 @@ Edit a linked component's design in place. In the app window: open the design it
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` IdOrName ` | Yes | The linked component, by id or name. |
-| ` path ` | ` array \| null ` | No | The placement to edit it at, as occurrence ids from the top of the assembly down (\`component.list\`). Default: the component's first placement.; default: ` null ` |
+| ` component ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The linked component, by id or name. |
+| ` path ` | ` array \| null ` | No | The placement to edit it at, as occurrence ids from the top of the assembly down (\`component.list\`). Default: the component's first placement. default: ` null ` |
 
 
 ### Structure: ` path `
@@ -30,7 +26,7 @@ Edit a linked component's design in place. In the app window: open the design it
 
 ### Referenced types
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
@@ -88,9 +84,9 @@ What \`component.edit\_in\_place\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` path ` | ` array<integer> ` | Yes | The placement it is edited at. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` path ` | ` array< `` integer `` > ` | Yes | The placement it is edited at. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` queued ` | ` boolean ` | No | In the app window, asked while the design's agent is in its turn: the part opens once the turn ends (Stop cancels it). |
 
 

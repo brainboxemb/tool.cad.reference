@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/drawing.symbol.define.html"
 }
 
-Define Symbol
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.symbol.define.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.symbol.define.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.symbol.define.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.symbol.define.json)
 
 ## Input JSON Schema
 
@@ -21,14 +17,14 @@ What \`drawing.symbol.define\` takes.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | Its own among the drawing's symbols. |
-| ` pieces ` | ` DrawingSymbolPieces ` | Yes |  |
+| ` pieces ` | [` DrawingSymbolPieces `](#input-json-schema-type-drawingsymbolpieces) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DrawingSymbolPieces `
+#### Input JSON Schema type DrawingSymbolPieces
 
-` array<object> `
+` array< `` object `` > `
 
 A symbol's pieces, in mm from its insertion point: \{stroke: \{path: \[segments\], closed?, line: visible\|hidden\|centre\|thin\}\}, \{fill: \{path\}\} (a closed outline) or \{text: \{at: \[x, y\], content: \[\{text\} or \{field: \{source, key\}\}\], cap\_mm?, align?: left\|centre\|right\}\}. A segment is \{type: line, a, b\} or \{type: arc, center, radius, start, sweep\}, as a drawing saves it.
 
@@ -76,10 +72,10 @@ A symbol as the drawing has it.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` prompts ` | ` array<string> ` | Yes | The keys its texts prompt for, sorted: what a placement answers. |
+| ` prompts ` | ` array< `` string `` > ` | Yes | The keys its texts prompt for, sorted: what a placement answers. |
 | ` record ` | ` not specified ` | Yes | The record, as the drawing saves it. |
 | ` symbol ` | ` string ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

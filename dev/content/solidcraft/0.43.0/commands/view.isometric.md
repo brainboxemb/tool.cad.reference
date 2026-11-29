@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/view.isometric.html"
 }
 
-Isometric View
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/view.isometric.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/view.isometric.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/view.isometric.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/view.isometric.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ Turn the view to the command's standard orientation (front, back, left, right, t
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` camera ` | ` Camera ` | No | The camera to turn. Default: the session's camera, or the home view when there is none. |
+| ` camera ` | [` Camera `](#input-json-schema-type-camera) | No | The camera to turn. Default: the session's camera, or the home view when there is none. |
 
 
 ### Referenced types
 
-#### ` Camera `
+#### Input JSON Schema type Camera
 
 ` object `
 
@@ -33,13 +29,13 @@ A camera orbiting a target point, as the view commands give it back. Angles are 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` distance ` | ` number ` | Yes | From the target to the eye, in mm.; exclusiveMinimum: ` 0 ` |
+| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. exclusiveMinimum: ` 0 ` |
 | ` pitch ` | ` number ` | Yes | Elevation above the ground plane, from -π/2 (looking up) to π/2 (looking down). |
-| ` target ` | ` array<number> ` | Yes | The point the camera looks at, in mm: \[x, y, z\].; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` target ` | ` array< `` number `` > ` | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` yaw ` | ` number ` | Yes | Turn about the up axis; 0 looks along +Y, from the front. |
-| ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0.; default: ` 0.0 `; minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
-| ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0.; default: ` 0.0 ` |
-| ` up ` | ` enum ` | No | The world's up axis. Default: z.; default: ` "z" `; enum: ` ["z", "y"] ` |
+| ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0. default: ` 0.0 `; minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
+| ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0. default: ` 0.0 ` |
+| ` up ` | ` enum ` | No | The world's up axis. Default: z. default: ` "z" `; enum: ` ["z", "y"] ` |
 
 
 ### Exact Input JSON Schema
@@ -124,8 +120,8 @@ What the standard views and \`view.normal\_to\` return: the camera after the tur
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` camera ` | ` Camera ` | Yes | The camera now. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` camera ` | [` Camera `](#output-json-schema-type-camera) | Yes | The camera now. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -134,7 +130,7 @@ What the standard views and \`view.normal\_to\` return: the camera after the tur
 
 ### Referenced types
 
-#### ` Camera `
+#### Output JSON Schema type Camera
 
 ` object `
 
@@ -142,13 +138,13 @@ A camera orbiting a target point, as the view commands give it back. Angles are 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` distance ` | ` number ` | Yes | From the target to the eye, in mm.; exclusiveMinimum: ` 0 ` |
+| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. exclusiveMinimum: ` 0 ` |
 | ` pitch ` | ` number ` | Yes | Elevation above the ground plane, from -π/2 (looking up) to π/2 (looking down). |
-| ` target ` | ` array<number> ` | Yes | The point the camera looks at, in mm: \[x, y, z\].; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` target ` | ` array< `` number `` > ` | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` yaw ` | ` number ` | Yes | Turn about the up axis; 0 looks along +Y, from the front. |
-| ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0.; default: ` 0.0 `; minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
-| ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0.; default: ` 0.0 ` |
-| ` up ` | ` enum ` | No | The world's up axis. Default: z.; default: ` "z" `; enum: ` ["z", "y"] ` |
+| ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0. default: ` 0.0 `; minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
+| ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0. default: ` 0.0 ` |
+| ` up ` | ` enum ` | No | The world's up axis. Default: z. default: ` "z" `; enum: ` ["z", "y"] ` |
 
 
 ### Exact Output JSON Schema

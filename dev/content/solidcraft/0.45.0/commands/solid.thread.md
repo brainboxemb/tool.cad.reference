@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/solid.thread.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/solid.thread.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/solid.thread.json)
+
 Thread
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/solid.thread.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/solid.thread.json)
 
 ## Input JSON Schema
 

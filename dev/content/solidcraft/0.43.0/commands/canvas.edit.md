@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/canvas.edit.html"
 }
 
-Edit Canvas
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/canvas.edit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/canvas.edit.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/canvas.edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/canvas.edit.json)
 
 ## Input JSON Schema
 
@@ -20,50 +16,50 @@ Change a canvas or decal: its place, size, angle, opacity, mirroring, visibility
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` canvas ` | ` CanvasRef ` | Yes | The canvas, by id or name. |
-| ` angle ` | ` number \| null ` | No | Its new rotation on the plane, in degrees (a number of 1e9 or more is ignored).; default: ` null `; format: ` "double" ` |
-| ` center ` | ` Point2 \| null ` | No | The image's new centre on its plane, in mm. |
-| ` flip ` | ` boolean \| null ` | No | Mirror it left to right, or not.; default: ` null ` |
-| ` locked ` | ` boolean \| null ` | No | Lock it or unlock it. A locked canvas refuses a new centre, width, angle or flip, Calibrate and Delete until it is unlocked; its opacity, visibility and name can still change.; default: ` null ` |
-| ` name ` | ` string \| null ` | No | Its new name; blank text keeps the name.; default: ` null ` |
-| ` opacity ` | ` number \| null ` | No | Its new opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out).; default: ` null `; format: ` "double" ` |
-| ` visible ` | ` boolean \| null ` | No | Show it or hide it.; default: ` null ` |
-| ` width ` | ` CanvasWidth \| null ` | No | Its new width, in mm (above 0, below 1e7); its height follows the image. |
+| ` canvas ` | [` CanvasRef `](#input-json-schema-type-canvasref) | Yes | The canvas, by id or name. |
+| ` angle ` | ` number \| null ` | No | Its new rotation on the plane, in degrees (a number of 1e9 or more is ignored). default: ` null `; format: ` "double" ` |
+| ` center ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | The image's new centre on its plane, in mm. |
+| ` flip ` | ` boolean \| null ` | No | Mirror it left to right, or not. default: ` null ` |
+| ` locked ` | ` boolean \| null ` | No | Lock it or unlock it. A locked canvas refuses a new centre, width, angle or flip, Calibrate and Delete until it is unlocked; its opacity, visibility and name can still change. default: ` null ` |
+| ` name ` | ` string \| null ` | No | Its new name; blank text keeps the name. default: ` null ` |
+| ` opacity ` | ` number \| null ` | No | Its new opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). default: ` null `; format: ` "double" ` |
+| ` visible ` | ` boolean \| null ` | No | Show it or hide it. default: ` null ` |
+| ` width ` | [` CanvasWidth `](#input-json-schema-type-canvaswidth) \| ` null ` | No | Its new width, in mm (above 0, below 1e7); its height follows the image. |
 
 
 ### Structure: ` center `
 
-- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` width `
 
-- ` anyOf 1 ` — ` CanvasWidth `
+- ` anyOf 1 ` — [` CanvasWidth `](#input-json-schema-type-canvaswidth)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` CanvasRef `
+#### Input JSON Schema type CanvasRef
 
 ` number \| string `
 
 A canvas's id (a number) or its name.
 
 
-#### ` CanvasWidth `
+#### Input JSON Schema type CanvasWidth
 
 ` number `
 
-A width in mm: more than 0.000001 and below 10 000 000.; exclusiveMinimum: ` 1e-06 `; exclusiveMaximum: ` 10000000.0 `
+A width in mm: more than 0.000001 and below 10 000 000. exclusiveMinimum: ` 1e-06 `; exclusiveMaximum: ` 10000000.0 `
 
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -219,8 +215,8 @@ What \`canvas.edit\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` canvas ` | ` integer ` | Yes | The canvas's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` canvas ` | ` integer ` | Yes | The canvas's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

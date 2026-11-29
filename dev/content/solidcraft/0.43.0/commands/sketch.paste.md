@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/sketch.paste.html"
 }
 
-Paste Sketch Entities
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.paste.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.paste.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.paste.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.paste.json)
 
 ## Input JSON Schema
 
@@ -20,31 +16,31 @@ Paste what was copied into a sketch, with its constraints and dimensions, in one
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` Point2 ` | No | The sketch point the copy's centre goes to. Takes the place of \`translate\`. |
-| ` sketch ` | ` SketchRef \| null ` | No | The sketch to paste into (default: the one being edited). |
-| ` translate ` | ` Point2 ` | No | How far to move the copy from where it was (mm). |
+| ` at ` | [` Point2 `](#input-json-schema-type-point2) | No | The sketch point the copy's centre goes to. Takes the place of \`translate\`. |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) \| ` null ` | No | The sketch to paste into (default: the one being edited). |
+| ` translate ` | [` Point2 `](#input-json-schema-type-point2) | No | How far to move the copy from where it was (mm). |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchRef `
+- ` anyOf 1 ` — [` SketchRef `](#input-json-schema-type-sketchref)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchRef `
+#### Input JSON Schema type SketchRef
 
 ` number \| string `
 
@@ -135,12 +131,12 @@ What \`sketch.paste\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The new constraints' and dimensions' ids. |
-| ` curves ` | ` array<string> ` | Yes | The new curves' ids. |
-| ` points ` | ` array<string> ` | Yes | The new lone points' ids. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | The new constraints' and dimensions' ids. |
+| ` curves ` | ` array< `` string `` > ` | Yes | The new curves' ids. |
+| ` points ` | ` array< `` string `` > ` | Yes | The new lone points' ids. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` translate ` | ` array<number> ` | Yes | How far the copy was moved from where it was (mm).; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` translate ` | ` array< `` number `` > ` | Yes | How far the copy was moved from where it was (mm). minItems: ` 2 `; maxItems: ` 2 ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `

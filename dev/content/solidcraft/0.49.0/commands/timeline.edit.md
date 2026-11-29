@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/timeline.edit.html"
 }
 
-Edit Feature
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/timeline.edit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/timeline.edit.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/timeline.edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/timeline.edit.json)
 
 ## Input JSON Schema
 
@@ -20,20 +16,20 @@ Change a feature's fields: \`set\` is merged into the feature's definition as \`
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` feature ` | ` FeatureRef ` | Yes | The feature, by id or name. |
-| ` set ` | ` SetFields ` | Yes | The fields to change. |
+| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | Yes | The feature, by id or name. |
+| ` set ` | [` SetFields `](#input-json-schema-type-setfields) | Yes | The fields to change. |
 
 
 ### Referenced types
 
-#### ` FeatureRef `
+#### Input JSON Schema type FeatureRef
 
 ` integer \| string `
 
-A feature by id (a whole number) or by name.; minimum: ` 0 `
+A feature by id (a whole number) or by name. minimum: ` 0 `
 
 
-#### ` SetFields `
+#### Input JSON Schema type SetFields
 
 ` object `
 
@@ -88,11 +84,11 @@ What \`timeline.edit\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` feature ` | ` integer ` | Yes | The feature, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` recomputed ` | ` integer ` | Yes | How many features were rebuilt.; minimum: ` 0 `; format: ` "uint" ` |
-| ` restored ` | ` integer ` | Yes | How many features took an earlier result for the same inputs instead of being rebuilt.; minimum: ` 0 `; format: ` "uint" ` |
+| ` feature ` | ` integer ` | Yes | The feature, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` recomputed ` | ` integer ` | Yes | How many features were rebuilt. minimum: ` 0 `; format: ` "uint" ` |
+| ` restored ` | ` integer ` | Yes | How many features took an earlier result for the same inputs instead of being rebuilt. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

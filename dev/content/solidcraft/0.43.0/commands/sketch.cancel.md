@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.43.0/commands/sketch.cancel.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.cancel.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.cancel.json)
+
 Cancel Sketch
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.cancel.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.cancel.json)
 
 ## Input JSON Schema
 
@@ -46,7 +44,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` removed ` | ` boolean ` | Yes |  |
 | ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` param_warnings `

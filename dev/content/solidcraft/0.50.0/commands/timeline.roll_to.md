@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/timeline.roll_to.html"
 }
 
-Roll History Marker
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/timeline.roll_to.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/timeline.roll_to.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/timeline.roll_to.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/timeline.roll_to.json)
 
 ## Input JSON Schema
 
@@ -20,27 +16,27 @@ Move the history marker right after a feature, or to a number of features from t
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` feature ` | ` FeatureRef ` | No | Put the marker right after this feature, by id or name. When given, \`position\` is ignored; \`null\` is refused. |
-| ` position ` | ` MarkerPosition \| null ` | No | How many features stay active, or "end". Default: end, also when \`null\`. Ignored when \`feature\` is given. |
+| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | No | Put the marker right after this feature, by id or name. When given, \`position\` is ignored; \`null\` is refused. |
+| ` position ` | [` MarkerPosition `](#input-json-schema-type-markerposition) \| ` null ` | No | How many features stay active, or "end". Default: end, also when \`null\`. Ignored when \`feature\` is given. |
 
 
 ### Structure: ` position `
 
-- ` anyOf 1 ` — ` MarkerPosition `
+- ` anyOf 1 ` — [` MarkerPosition `](#input-json-schema-type-markerposition)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` FeatureRef `
+#### Input JSON Schema type FeatureRef
 
 ` integer \| string `
 
-A feature by id (a whole number) or by name.; minimum: ` 0 `
+A feature by id (a whole number) or by name. minimum: ` 0 `
 
 
-#### ` MarkerPosition `
+#### Input JSON Schema type MarkerPosition
 
-` number \| string `
+` number ` \| ` string `
 
 The number of features to keep active (0 or more), as a number or as text holding one, or "end" (any case) for all of them. A number below 0 is refused. A fraction is cut to a whole number, and a number of features or more is the end.
 
@@ -107,10 +103,10 @@ What \`timeline.rollback\` and \`timeline.roll\_to\` return.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` features ` | ` integer ` | Yes | How many features the timeline holds.; minimum: ` 0 `; format: ` "uint" ` |
-| ` marker ` | ` integer ` | Yes | How many features are active now (before the marker); all of them at the end.; minimum: ` 0 `; format: ` "uint" ` |
+| ` features ` | ` integer ` | Yes | How many features the timeline holds. minimum: ` 0 `; format: ` "uint" ` |
+| ` marker ` | ` integer ` | Yes | How many features are active now (before the marker); all of them at the end. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

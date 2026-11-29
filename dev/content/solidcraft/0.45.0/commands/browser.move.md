@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/browser.move.html"
 }
 
-Move Browser Items
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/browser.move.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/browser.move.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/browser.move.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/browser.move.json)
 
 ## Input JSON Schema
 
@@ -20,55 +16,55 @@ Move items and groups in a Browser folder: into a group or to the folder's top l
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` folder ` | ` BrowserFolder ` | Yes |  |
-| ` items ` | ` MovedEntries ` | Yes | What to move: item keys (strings) and group ids (numbers), at least one. |
-| ` before ` | ` BeforeEntry \| null ` | No | Put them before this item key or group id, in the list they go into. Default: the end. |
-| ` component ` | ` integer \| null ` | No | The component whose folder it is. Default: 0, the design.; default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` group ` | ` GroupId \| null ` | No | The group to move them into. Default: the folder's top level. |
+| ` folder ` | [` BrowserFolder `](#input-json-schema-type-browserfolder) | Yes |  |
+| ` items ` | [` MovedEntries `](#input-json-schema-type-movedentries) | Yes | What to move: item keys (strings) and group ids (numbers), at least one. |
+| ` before ` | [` BeforeEntry `](#input-json-schema-type-beforeentry) \| ` null ` | No | Put them before this item key or group id, in the list they go into. Default: the end. |
+| ` component ` | ` integer \| null ` | No | The component whose folder it is. Default: 0, the design. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` group ` | [` GroupId `](#input-json-schema-type-groupid) \| ` null ` | No | The group to move them into. Default: the folder's top level. |
 
 
 ### Structure: ` before `
 
-- ` anyOf 1 ` — ` BeforeEntry `
+- ` anyOf 1 ` — [` BeforeEntry `](#input-json-schema-type-beforeentry)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` group `
 
-- ` anyOf 1 ` — ` GroupId `
+- ` anyOf 1 ` — [` GroupId `](#input-json-schema-type-groupid)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` BeforeEntry `
+#### Input JSON Schema type BeforeEntry
 
-` string \| integer `
+` string ` \| ` integer `
 
 An item key (text) or a group id (a number).
 
 - ` anyOf 1 ` — ` string `
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `
 
-#### ` BrowserFolder `
+#### Input JSON Schema type BrowserFolder
 
 ` string `
 
-A browser folder: bodies, sketches or construction.; enum: ` ["bodies", "sketches", "construction"] `
+A browser folder: bodies, sketches or construction. enum: ` ["bodies", "sketches", "construction"] `
 
 
-#### ` GroupId `
+#### Input JSON Schema type GroupId
 
 ` integer `
 
-A browser group's id (see \`browser.group\`).; minimum: ` 0 `
+A browser group's id (see \`browser.group\`). minimum: ` 0 `
 
 
-#### ` MovedEntries `
+#### Input JSON Schema type MovedEntries
 
-` array<string \| integer> `
+` array< `` string ` \| ` integer `` > `
 
-Item keys (strings) and group ids (numbers); a number is always a group.; minItems: ` 1 `; maxItems: ` 10000 `
+Item keys (strings) and group ids (numbers); a number is always a group. minItems: ` 1 `; maxItems: ` 10000 `
 
-- ` Array item ` — ` string \| integer `
+- ` Array item ` — ` string ` \| ` integer `
     - ` anyOf 1 ` — ` string `: minLength: ` 1 `; maxLength: ` 256 `
     - ` anyOf 2 ` — ` integer `: minimum: ` 0 `
 
@@ -184,14 +180,14 @@ What \`browser.move\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` group ` | ` integer \| null ` | Yes | The group they went into, or \`null\` for the folder's top level.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` items ` | ` array<EntryKey> ` | Yes | What was moved, as given. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` group ` | ` integer \| null ` | Yes | The group they went into, or \`null\` for the folder's top level. minimum: ` 0 `; format: ` "uint64" ` |
+| ` items ` | ` array< `[` EntryKey `](#output-json-schema-type-entrykey)` > ` | Yes | What was moved, as given. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` items `
 
-- ` Array item ` — ` EntryKey `
+- ` Array item ` — [` EntryKey `](#output-json-schema-type-entrykey)
 
 ### Structure: ` param_warnings `
 
@@ -199,13 +195,13 @@ What \`browser.move\` returns.
 
 ### Referenced types
 
-#### ` EntryKey `
+#### Output JSON Schema type EntryKey
 
-` integer \| string `
+` integer ` \| ` string `
 
 An item key or a group id in a reply.
 
-- ` anyOf 1 ` — ` integer `: A group, by id.; minimum: ` 0 `; format: ` "uint64" `
+- ` anyOf 1 ` — ` integer `: A group, by id. minimum: ` 0 `; format: ` "uint64" `
 - ` anyOf 2 ` — ` string `: An item, by key.
 
 ### Exact Output JSON Schema

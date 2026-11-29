@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/settings.profile.rename.html"
 }
 
-Rename Settings Profile
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/settings.profile.rename.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/settings.profile.rename.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/settings.profile.rename.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/settings.profile.rename.json)
 
 ## Input JSON Schema
 
@@ -20,13 +16,13 @@ Rename Settings Profile
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` ProfileName ` | Yes | The profile to rename. |
-| ` to ` | ` ProfileName ` | Yes | The name to call it. |
+| ` name ` | [` ProfileName `](#input-json-schema-type-profilename) | Yes | The profile to rename. |
+| ` to ` | [` ProfileName `](#input-json-schema-type-profilename) | Yes | The name to call it. |
 
 
 ### Referenced types
 
-#### ` ProfileName `
+#### Input JSON Schema type ProfileName
 
 ` string `
 
@@ -75,7 +71,7 @@ What \`settings.profile.rename\` returns: the old name and the new one. The app 
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The profile's name as it was given. |
 | ` to ` | ` string ` | Yes | The name it has now. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

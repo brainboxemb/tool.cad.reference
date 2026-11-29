@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/engine.describe.html"
 }
 
-Describe Command
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/engine.describe.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/engine.describe.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/engine.describe.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/engine.describe.json)
 
 ## Input JSON Schema
 
@@ -57,7 +53,7 @@ What \`engine.describe\` returns.
 | ` label ` | ` string ` | Yes |  |
 | ` output ` | ` not specified ` | Yes | The successful result's JSON Schema, or \`null\` when not described yet. |
 | ` params ` | ` string ` | Yes | The command's parameter documentation, as prose. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

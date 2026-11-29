@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/drawing.revision.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.revision.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.revision.json)
+
 Add Drawing Revision
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.revision.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.revision.json)
 
 ## Input JSON Schema
 

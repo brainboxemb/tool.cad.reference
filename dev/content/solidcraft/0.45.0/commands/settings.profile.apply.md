@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/settings.profile.apply.html"
 }
 
-Apply Settings Profile
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/settings.profile.apply.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/settings.profile.apply.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/settings.profile.apply.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/settings.profile.apply.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ Apply Settings Profile
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` ProfileName ` | Yes | The profile to apply. |
+| ` name ` | [` ProfileName `](#input-json-schema-type-profilename) | Yes | The profile to apply. |
 
 
 ### Referenced types
 
-#### ` ProfileName `
+#### Input JSON Schema type ProfileName
 
 ` string `
 
@@ -68,7 +64,7 @@ What \`settings.profile.apply\` returns: the echo. The app answers with \`applie
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The profile's name, with surrounding whitespace trimmed away. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

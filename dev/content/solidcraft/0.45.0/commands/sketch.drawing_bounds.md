@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/sketch.drawing_bounds.html"
 }
 
-Drawing Size
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.drawing_bounds.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.drawing_bounds.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.drawing_bounds.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.drawing_bounds.json)
 
 ## Input JSON Schema
 
@@ -22,17 +18,17 @@ How big a drawing is in its own file, to size it before inserting it: the drawin
 | --- | --- | --- | --- |
 | ` format ` | ` string \| null ` | No | Which reader the drawing is read with, in any case: \`dxf\` reads a DXF, and so does any other text (\`format: "png"\` reads an SVG). Left out: a \`path\` ending in \`.dxf\` is a DXF, anything else an SVG. |
 | ` path ` | ` not specified ` | No | The drawing file to read (not blank, fewer than 4096 UTF-8 bytes). Used when \`text\` is not given; ignored when it is. |
-| ` text ` | ` DrawingText \| null ` | No | The drawing itself, as text. Wins over \`path\`. At most 16 MiB (\`MAX\_DRAWING\_BYTES\`). |
+| ` text ` | [` DrawingText `](#input-json-schema-type-drawingtext) \| ` null ` | No | The drawing itself, as text. Wins over \`path\`. At most 16 MiB (\`MAX\_DRAWING\_BYTES\`). |
 
 
 ### Structure: ` text `
 
-- ` anyOf 1 ` — ` DrawingText `
+- ` anyOf 1 ` — [` DrawingText `](#input-json-schema-type-drawingtext)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` DrawingText `
+#### Input JSON Schema type DrawingText
 
 ` string `
 
@@ -106,12 +102,12 @@ What \`sketch.drawing\_bounds\` returns: the box around the drawing's geometry, 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` height ` | ` number ` | Yes | \`max\[1\] - min\[1\]\`: the box's height in mm.; format: ` "double" ` |
-| ` max ` | ` array<number> ` | Yes | The box's upper right corner, \`\[x, y\]\` in mm.; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array<number> ` | Yes | The box's lower left corner, \`\[x, y\]\` in mm.; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` width ` | ` number ` | Yes | \`max\[0\] - min\[0\]\`: the box's width in mm.; format: ` "double" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` sheet ` | ` DrawingBox \| null ` | No | The SVG's sheet: its viewBox, else its width and height. Left out for a DXF, and for an SVG that names no sheet. |
+| ` height ` | ` number ` | Yes | \`max\[1\] - min\[1\]\`: the box's height in mm. format: ` "double" ` |
+| ` max ` | ` array< `` number `` > ` | Yes | The box's upper right corner, \`\[x, y\]\` in mm. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array< `` number `` > ` | Yes | The box's lower left corner, \`\[x, y\]\` in mm. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` width ` | ` number ` | Yes | \`max\[0\] - min\[0\]\`: the box's width in mm. format: ` "double" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` sheet ` | [` DrawingBox `](#output-json-schema-type-drawingbox) \| ` null ` | No | The SVG's sheet: its viewBox, else its width and height. Left out for a DXF, and for an SVG that names no sheet. |
 
 
 ### Structure: ` max `
@@ -128,12 +124,12 @@ What \`sketch.drawing\_bounds\` returns: the box around the drawing's geometry, 
 
 ### Structure: ` sheet `
 
-- ` anyOf 1 ` — ` DrawingBox `
+- ` anyOf 1 ` — [` DrawingBox `](#output-json-schema-type-drawingbox)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` DrawingBox `
+#### Output JSON Schema type DrawingBox
 
 ` object `
 
@@ -141,10 +137,10 @@ A box around drawn geometry, in millimetres: what \`sketch.insert\_dxf\` and \`s
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` height ` | ` number ` | Yes | \`max\[1\] - min\[1\]\`: the box's height in mm.; format: ` "double" ` |
-| ` max ` | ` array<number> ` | Yes | The box's upper right corner, \`\[x, y\]\` in mm.; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array<number> ` | Yes | The box's lower left corner, \`\[x, y\]\` in mm.; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` width ` | ` number ` | Yes | \`max\[0\] - min\[0\]\`: the box's width in mm.; format: ` "double" ` |
+| ` height ` | ` number ` | Yes | \`max\[1\] - min\[1\]\`: the box's height in mm. format: ` "double" ` |
+| ` max ` | ` array< `` number `` > ` | Yes | The box's upper right corner, \`\[x, y\]\` in mm. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array< `` number `` > ` | Yes | The box's lower left corner, \`\[x, y\]\` in mm. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` width ` | ` number ` | Yes | \`max\[0\] - min\[0\]\`: the box's width in mm. format: ` "double" ` |
 
 
 ### Exact Output JSON Schema

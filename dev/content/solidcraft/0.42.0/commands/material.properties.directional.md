@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/material.properties.directional.html"
 }
 
-Directional Elastic Modulus
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/material.properties.directional.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/material.properties.directional.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/material.properties.directional.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/material.properties.directional.json)
 
 ## Input JSON Schema
 
@@ -21,7 +17,7 @@ The Young modulus of an engineering material card in one direction, in the card'
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` card ` | ` object ` | Yes | A schema\_version 1 engineering material card in SI units (see docs/physical-material-cards.md). |
-| ` direction ` | ` array<number> ` | Yes | A direction in the card's material axes: three numbers, not all zero.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` direction ` | ` array< `` number `` > ` | Yes | A direction in the card's material axes: three numbers, not all zero. minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 ### Structure: ` direction `
@@ -67,16 +63,16 @@ What \`material.properties.directional\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` axes ` | ` CardAxes \| null ` | Yes | The card's material axes, when it has directional properties. |
-| ` direction ` | ` array<number> ` | Yes | The direction, made a unit vector.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` validation ` | ` CardValidation ` | Yes |  |
-| ` young_modulus_pa ` | ` number ` | Yes | The Young modulus in that direction (Pa).; format: ` "double" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` axes ` | [` CardAxes `](#output-json-schema-type-cardaxes) \| ` null ` | Yes | The card's material axes, when it has directional properties. |
+| ` direction ` | ` array< `` number `` > ` | Yes | The direction, made a unit vector. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` validation ` | [` CardValidation `](#output-json-schema-type-cardvalidation) | Yes |  |
+| ` young_modulus_pa ` | ` number ` | Yes | The Young modulus in that direction (Pa). format: ` "double" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` axes `
 
-- ` anyOf 1 ` — ` CardAxes `
+- ` anyOf 1 ` — [` CardAxes `](#output-json-schema-type-cardaxes)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` direction `
@@ -89,16 +85,16 @@ What \`material.properties.directional\` returns.
 
 ### Referenced types
 
-#### ` CardAxes `
+#### Output JSON Schema type CardAxes
 
-` "material123" \| "wood_lrt" `
+` "material123" ` \| ` "wood_lrt" `
 
 A card's material axes.
 
 - ` oneOf 1 ` — ` "material123" `: The material's own axes 1, 2 and 3.
 - ` oneOf 2 ` — ` "wood_lrt" `: Wood's longitudinal, radial and tangential axes.
 
-#### ` CardModuli `
+#### Output JSON Schema type CardModuli
 
 ` object `
 
@@ -110,7 +106,7 @@ The isotropic moduli a card's numbers imply.
 | ` shear_pa ` | ` number ` | Yes | format: ` "double" ` |
 
 
-#### ` CardValidation `
+#### Output JSON Schema type CardValidation
 
 ` object `
 
@@ -119,13 +115,13 @@ What checking a card found.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` analysis_solver_available ` | ` boolean ` | Yes | Always false: there is no analysis solver. |
-| ` isotropic_moduli ` | ` CardModuli \| null ` | Yes | The shear and bulk moduli an isotropic card's numbers imply. |
+| ` isotropic_moduli ` | [` CardModuli `](#output-json-schema-type-cardmoduli) \| ` null ` | Yes | The shear and bulk moduli an isotropic card's numbers imply. |
 | ` missing_condition_fields ` | ` object ` | Yes | Per property kind: the condition fields it lacks. |
-| ` property_kinds ` | ` array<string> ` | Yes | The kinds of property the card gives. |
+| ` property_kinds ` | ` array< `` string `` > ` | Yes | The kinds of property the card gives. |
 | ` rendering_properties_available ` | ` boolean ` | Yes | Always false: a card holds no rendering properties. |
 | ` schema_version ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` source_review_required ` | ` array<string> ` | Yes | The sources the card's properties cite, which still need review. |
-| ` unspecified_conditions ` | ` array<string> ` | Yes | The property kinds given without every condition they hold at (temperature, state, and moisture for wood or strain rate for polymers). |
+| ` source_review_required ` | ` array< `` string `` > ` | Yes | The sources the card's properties cite, which still need review. |
+| ` unspecified_conditions ` | ` array< `` string `` > ` | Yes | The property kinds given without every condition they hold at (temperature, state, and moisture for wood or strain rate for polymers). |
 
 
 ### Exact Output JSON Schema

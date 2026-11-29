@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/drawing.revision.add.html"
 }
 
-Add Revision
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.revision.add.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.revision.add.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.revision.add.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.revision.add.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ What \`drawing.revision.add\` takes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` set ` | ` RowSet ` | No | The new row's texts (when not given, only the next revision). |
+| ` set ` | [` RowSet `](#input-json-schema-type-rowset) | No | The new row's texts (when not given, only the next revision). |
 
 
 ### Referenced types
 
-#### ` RowSet `
+#### Input JSON Schema type RowSet
 
 ` object `
 
@@ -97,16 +93,16 @@ What the revision commands return.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` next ` | ` string \| null ` | Yes | The revision the next row gets, or none when nothing follows the highest. |
-| ` rows ` | ` array<RowResult> ` | Yes | Every row, the oldest first: the newest is the drawing's revision. |
-| ` changed ` | ` array<string> ` | No | What an edit changed. |
-| ` issued ` | ` array<RowResult> ` | No | The issued history, the oldest first: each copy as it read when issued. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` rows ` | ` array< `[` RowResult `](#output-json-schema-type-rowresult)` > ` | Yes | Every row, the oldest first: the newest is the drawing's revision. |
+| ` changed ` | ` array< `` string `` > ` | No | What an edit changed. |
+| ` issued ` | ` array< `[` RowResult `](#output-json-schema-type-rowresult)` > ` | No | The issued history, the oldest first: each copy as it read when issued. |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 | ` row ` | ` string \| null ` | No | The row added, changed or deleted. |
 | ` tag ` | ` string \| null ` | No | The tag added, changed or deleted. |
-| ` tags ` | ` array<TagResult> ` | No | Every revision tag on the drawing's sheets. |
-| ` tags_lost ` | ` array<string> ` | No | The tags a deleted row leaves showing the revision they had, marked lost. |
-| ` version ` | ` VersionResult \| null ` | No | What \`drawing.revise\` issued against, when there is a version to name. |
-| ` warnings ` | ` array<string> ` | No | A revision in letters with a letter the lettering skips, kept as typed. |
+| ` tags ` | ` array< `[` TagResult `](#output-json-schema-type-tagresult)` > ` | No | Every revision tag on the drawing's sheets. |
+| ` tags_lost ` | ` array< `` string `` > ` | No | The tags a deleted row leaves showing the revision they had, marked lost. |
+| ` version ` | [` VersionResult `](#output-json-schema-type-versionresult) \| ` null ` | No | What \`drawing.revise\` issued against, when there is a version to name. |
+| ` warnings ` | ` array< `` string `` > ` | No | A revision in letters with a letter the lettering skips, kept as typed. |
 
 
 ### Structure: ` changed `
@@ -115,7 +111,7 @@ What the revision commands return.
 
 ### Structure: ` issued `
 
-- ` Array item ` — ` RowResult `
+- ` Array item ` — [` RowResult `](#output-json-schema-type-rowresult)
 
 ### Structure: ` param_warnings `
 
@@ -123,11 +119,11 @@ What the revision commands return.
 
 ### Structure: ` rows `
 
-- ` Array item ` — ` RowResult `
+- ` Array item ` — [` RowResult `](#output-json-schema-type-rowresult)
 
 ### Structure: ` tags `
 
-- ` Array item ` — ` TagResult `
+- ` Array item ` — [` TagResult `](#output-json-schema-type-tagresult)
 
 ### Structure: ` tags_lost `
 
@@ -135,7 +131,7 @@ What the revision commands return.
 
 ### Structure: ` version `
 
-- ` anyOf 1 ` — ` VersionResult `
+- ` anyOf 1 ` — [` VersionResult `](#output-json-schema-type-versionresult)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` warnings `
@@ -144,7 +140,7 @@ What the revision commands return.
 
 ### Referenced types
 
-#### ` RowResult `
+#### Output JSON Schema type RowResult
 
 ` object `
 
@@ -159,10 +155,10 @@ One row, as the revision table shows it.
 | ` hidden ` | ` boolean ` | Yes |  |
 | ` revision ` | ` string ` | Yes |  |
 | ` row ` | ` string ` | Yes |  |
-| ` version ` | ` VersionResult \| null ` | No | An issued copy's: the design it was issued from, when there is a version to name. |
+| ` version ` | [` VersionResult `](#output-json-schema-type-versionresult) \| ` null ` | No | An issued copy's: the design it was issued from, when there is a version to name. |
 
 
-#### ` TagResult `
+#### Output JSON Schema type TagResult
 
 ` object `
 
@@ -170,7 +166,7 @@ One revision tag.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` lost ` | ` boolean ` | Yes | Its row was deleted. |
 | ` row ` | ` string ` | Yes |  |
 | ` sheet ` | ` string ` | Yes |  |
@@ -179,7 +175,7 @@ One revision tag.
 | ` tag ` | ` string ` | Yes |  |
 
 
-#### ` VersionResult `
+#### Output JSON Schema type VersionResult
 
 ` object `
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/assembly.bom.html"
 }
 
-Bill of Materials
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/assembly.bom.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/assembly.bom.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/assembly.bom.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/assembly.bom.json)
 
 ## Input JSON Schema
 
@@ -20,22 +16,22 @@ The bill of materials below a component: its parts, counted through subassemblie
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` number \| string \| null ` | No | The component, by id or name (default: the design).; default: ` null ` |
-| ` format ` | ` string \| null ` | No | With \`path\`: \`csv\` or \`json\`, in any case (default: from the path's extension).; default: ` null ` |
-| ` group_by ` | ` enum \| array<enum> \| null ` | No |  |
-| ` group_children ` | ` boolean \| null ` | No | A component with a part number is one row, the parts placed inside it listed under it as \`children\` rather than as rows of their own (default false).; default: ` null ` |
-| ` levels ` | ` enum ` | No | \`flat\` (the default): every part at any depth, counted through its subassemblies; \`top\`: the component's direct children, subassemblies as one row each; \`all\`: as top, each subassembly's own rows listed after it, to any depth.; default: ` null `; enum: ` ["flat", "top", "all", null] ` |
-| ` mass ` | ` boolean \| null ` | No | Measure each part: \`mass\_g\` on its row, and \`total\_mass\_g\` (default false).; default: ` null ` |
-| ` path ` | ` string \| null ` | No | Also write the bill of materials to this \`.csv\` or \`.json\` file (children as items 1.1, 1.2…).; default: ` null ` |
-| ` show_purchased_contents ` | ` boolean \| null ` | No | In all levels, a purchased part's contents listed under it too (default false).; default: ` null ` |
-| ` show_suppressed_parts ` | ` boolean \| null ` | No | A part a configuration switches off (no bodies, a suppressed feature of its own) listed as placed (default false: it counts nowhere).; default: ` null ` |
+| ` component ` | ` number \| string \| null ` | No | The component, by id or name (default: the design). default: ` null ` |
+| ` format ` | ` string \| null ` | No | With \`path\`: \`csv\` or \`json\`, in any case (default: from the path's extension). default: ` null ` |
+| ` group_by ` | ` enum ` \| ` array< `` enum `` > ` \| ` null ` | No |  |
+| ` group_children ` | ` boolean \| null ` | No | A component with a part number is one row, the parts placed inside it listed under it as \`children\` rather than as rows of their own (default false). default: ` null ` |
+| ` levels ` | ` enum ` | No | \`flat\` (the default): every part at any depth, counted through its subassemblies; \`top\`: the component's direct children, subassemblies as one row each; \`all\`: as top, each subassembly's own rows listed after it, to any depth. default: ` null `; enum: ` ["flat", "top", "all", null] ` |
+| ` mass ` | ` boolean \| null ` | No | Measure each part: \`mass\_g\` on its row, and \`total\_mass\_g\` (default false). default: ` null ` |
+| ` path ` | ` string \| null ` | No | Also write the bill of materials to this \`.csv\` or \`.json\` file (children as items 1.1, 1.2…). default: ` null ` |
+| ` show_purchased_contents ` | ` boolean \| null ` | No | In all levels, a purchased part's contents listed under it too (default false). default: ` null ` |
+| ` show_suppressed_parts ` | ` boolean \| null ` | No | A part a configuration switches off (no bodies, a suppressed feature of its own) listed as placed (default false: it counts nowhere). default: ` null ` |
 
 
 ### Structure: ` group_by `
 
-- ` anyOf 1 ` — ` enum \| array<enum> `: What makes two components one row: part\_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list.
+- ` anyOf 1 ` — ` enum ` \| ` array< `` enum `` > `: What makes two components one row: part\_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list.
     - ` anyOf 1 ` — ` enum `: enum: ` ["part_number", "definition"] `
-    - ` anyOf 2 ` — ` array<enum> `: minItems: ` 1 `; maxItems: ` 1 `
+    - ` anyOf 2 ` — ` array< `` enum `` > `: minItems: ` 1 `; maxItems: ` 1 `
         - ` Array item ` — ` enum `: enum: ` ["part_number", "definition"] `
 - ` anyOf 2 ` — ` null `
 
@@ -157,21 +153,21 @@ What \`assembly.bom\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component listed, by id (0: the design).; minimum: ` 0 `; format: ` "uint64" ` |
-| ` group_by ` | ` array<string> ` | Yes | \`\["part\_number"\]\` or \`\["definition"\]\`. |
+| ` component ` | ` integer ` | Yes | The component listed, by id (0: the design). minimum: ` 0 `; format: ` "uint64" ` |
+| ` group_by ` | ` array< `` string `` > ` | Yes | \`\["part\_number"\]\` or \`\["definition"\]\`. |
 | ` group_children ` | ` boolean ` | Yes |  |
 | ` levels ` | ` string ` | Yes | \`flat\`, \`top\` or \`all\`. |
 | ` mass ` | ` boolean ` | Yes |  |
 | ` numbered ` | ` boolean ` | Yes | Whether the view's item numbers are saved. |
-| ` rows ` | ` array<BomRow> ` | Yes | The rows, by part number; rows without one after them, by name. In a numbered view each level goes by item number; in all levels each row is followed by the rows under it. |
+| ` rows ` | ` array< `[` BomRow `](#output-json-schema-type-bomrow)` > ` | Yes | The rows, by part number; rows without one after them, by name. In a numbered view each level goes by item number; in all levels each row is followed by the rows under it. |
 | ` show_purchased_contents ` | ` boolean ` | Yes |  |
 | ` show_suppressed_parts ` | ` boolean ` | Yes |  |
-| ` total_occurrences ` | ` integer ` | Yes | How many occurrences the rows count, children included.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` total_occurrences ` | ` integer ` | Yes | How many occurrences the rows count, children included. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` format ` | ` string \| null ` | No | With \`path\`: \`csv\` or \`json\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` path ` | ` string \| null ` | No | With \`path\`: the file written. |
-| ` total_mass_g ` | ` number \| null ` | No | With \`mass\`: what the assembly weighs, in grams; null when unknown.; format: ` "double" ` |
+| ` total_mass_g ` | ` number \| null ` | No | With \`mass\`: what the assembly weighs, in grams; null when unknown. format: ` "double" ` |
 
 
 ### Structure: ` group_by `
@@ -184,11 +180,11 @@ What \`assembly.bom\` returns.
 
 ### Structure: ` rows `
 
-- ` Array item ` — ` BomRow `
+- ` Array item ` — [` BomRow `](#output-json-schema-type-bomrow)
 
 ### Referenced types
 
-#### ` BomRow `
+#### Output JSON Schema type BomRow
 
 ` object `
 
@@ -197,7 +193,7 @@ One row of a bill of materials.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` bom_type ` | ` string ` | Yes | \`normal\`, \`phantom\`, \`purchased\` or \`inseparable\`. |
-| ` count ` | ` integer ` | Yes | How many are placed.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` count ` | ` integer ` | Yes | How many are placed. minimum: ` 0 `; format: ` "uint64" ` |
 | ` definition ` | ` string ` | Yes | The components' names, \`; \` between them. |
 | ` description ` | ` string ` | Yes |  |
 | ` item ` | ` integer \| string ` | Yes | Its number: from 1 at the top level, and as text such as \`2.1\` under another row. |
@@ -207,13 +203,13 @@ One row of a bill of materials.
 | ` children ` | ` array \| null ` | No | The parts placed inside it, listed under it. |
 | ` components ` | ` array \| null ` | No | At the top level: the components' ids. |
 | ` duplicate ` | ` boolean \| null ` | No | Another row at its level has its number. |
-| ` each ` | ` integer \| null ` | No | Under another row: how many are in one of that row's component.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` each ` | ` integer \| null ` | No | Under another row: how many are in one of that row's component. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` locked ` | ` boolean \| null ` | No | A renumber keeps its number. |
-| ` mass_g ` | ` number \| null ` | No | With \`mass\`: what one of the row's parts weighs, in grams; null when unknown.; format: ` "double" ` |
+| ` mass_g ` | ` number \| null ` | No | With \`mass\`: what one of the row's parts weighs, in grams; null when unknown. format: ` "double" ` |
 | ` properties ` | ` object \| null ` | No | At the top level: their free properties, by name. |
 | ` provisional ` | ` boolean \| null ` | No | In a numbered view, its number isn't saved yet. |
-| ` quantity ` | ` number \| null ` | No | When its definitions have a \`bom\_quantity\`: what its placements add up to; null with \`quantity\_unknown\`.; format: ` "double" ` |
+| ` quantity ` | ` number \| null ` | No | When its definitions have a \`bom\_quantity\`: what its placements add up to; null with \`quantity\_unknown\`. format: ` "double" ` |
 | ` quantity_unit ` | ` string \| null ` | No | \`pieces\` or \`mm\`. |
 | ` quantity_unknown ` | ` string \| null ` | No | \`mixed\` (pieces and a length) or \`invalid\` (a quantity that no longer evaluates). |
 | ` static ` | ` array \| null ` | No | The values typed in for the component, shown in place of the worked-out ones. |

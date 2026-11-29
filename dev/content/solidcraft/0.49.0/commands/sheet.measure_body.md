@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/sheet.measure_body.html"
 }
 
-Measure Sheet Metal Body
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/sheet.measure_body.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sheet.measure_body.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sheet.measure_body.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sheet.measure_body.json)
 
 ## Input JSON Schema
 
@@ -21,34 +17,34 @@ Measure a body as sheet metal (#6748), as Recognize reads it. Reads only.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body to measure. |
-| ` face ` | ` FaceRef \| null ` | No | A face whose side is the sheet's surface. Default: the body's largest face's side. |
+| ` face ` | [` FaceRef `](#input-json-schema-type-faceref) \| ` null ` | No | A face whose side is the sheet's surface. Default: the body's largest face's side. |
 
 
 ### Structure: ` face `
 
-- ` anyOf 1 ` — ` FaceRef `
+- ` anyOf 1 ` — [` FaceRef `](#input-json-schema-type-faceref)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` FaceRef `
+#### Input JSON Schema type FaceRef
 
-` Point3 \| object \| string `
+[` Point3 `](#input-json-schema-type-point3) \| ` object ` \| ` string `
 
 A face: a point in mm on it (\[x, y, z\], \{"x", "y", "z"\} or \{"point": \[x, y, z\]\}), or its name as model.faces lists it (at most 512 bytes of UTF-8).
 
-- ` anyOf 1 ` — ` Point3 `
+- ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
 - ` anyOf 2 ` — ` object `
-    - ` point ` — ` Point3 ` (required in this object)
+    - ` point ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 - ` anyOf 3 ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -161,11 +157,11 @@ A body measured as sheet metal (#6748): its own thickness, the inside radius of 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bend_radii_mm ` | ` array<number> ` | Yes |  |
-| ` surface ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` bend_radii_mm ` | ` array< `` number `` > ` | Yes |  |
+| ` surface ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` thickness_mm ` | ` number ` | Yes | format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` bend_radii_mm `

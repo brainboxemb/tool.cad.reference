@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/canvas.decal.html"
 }
 
-Decal
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/canvas.decal.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/canvas.decal.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/canvas.decal.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/canvas.decal.json)
 
 ## Input JSON Schema
 
@@ -20,91 +16,91 @@ Put an image on a planar face of the model, like a sticker, kept in the design. 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` face ` | ` DecalFace ` | Yes | The face: a point \[x, y, z\] in mm on a planar face, where the image is centred, or a picked face as \`sketch.create\`'s \`plane\` takes it: \`\{face: \[x, y, z\], body?, index?, path?, fixed?\}\` (\`body\` and \`index\` go together). |
-| ` angle ` | ` number \| null ` | No | Its rotation on the plane, in degrees (a number of 1e9 or more is ignored). Default: 0.; default: ` null `; format: ` "double" ` |
-| ` at ` | ` Point3 \| null ` | No | A point \[x, y, z\] in mm, projected onto the plane, for the centre when \`center\` is not given. Default: the picked point. |
-| ` center ` | ` Point2 \| null ` | No | Where the image's centre is, on the face's plane, in mm. Default: \`at\`, or the picked point. |
-| ` data ` | ` string \| null ` | No | The image itself, a PNG or JPEG, as base64. Wins over \`path\`.; default: ` null ` |
-| ` flip ` | ` boolean \| null ` | No | Mirror it left to right. Default: false.; default: ` null ` |
-| ` name ` | ` string \| null ` | No | Its name. Default: "Decal" and the first number no canvas's name has.; default: ` null ` |
-| ` offset ` | ` LengthExpr \| null ` | No | Move the face's plane this far along its normal (mm or a length expression). |
-| ` opacity ` | ` number \| null ` | No | Its opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). Default: 1.; default: ` null `; format: ` "double" ` |
-| ` path ` | ` string \| null ` | No | A PNG or JPEG file to read (not blank, under 4096 characters). Used when \`data\` is not given.; default: ` null ` |
-| ` width ` | ` CanvasWidth \| null ` | No | The image's width on the plane, in mm (above 0, below 1e7); its height follows the image. Default: 100. |
+| ` face ` | [` DecalFace `](#input-json-schema-type-decalface) | Yes | The face: a point \[x, y, z\] in mm on a planar face, where the image is centred, or a picked face as \`sketch.create\`'s \`plane\` takes it: \`\{face: \[x, y, z\], body?, index?, path?, fixed?\}\` (\`body\` and \`index\` go together). |
+| ` angle ` | ` number \| null ` | No | Its rotation on the plane, in degrees (a number of 1e9 or more is ignored). Default: 0. default: ` null `; format: ` "double" ` |
+| ` at ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | A point \[x, y, z\] in mm, projected onto the plane, for the centre when \`center\` is not given. Default: the picked point. |
+| ` center ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | Where the image's centre is, on the face's plane, in mm. Default: \`at\`, or the picked point. |
+| ` data ` | ` string \| null ` | No | The image itself, a PNG or JPEG, as base64. Wins over \`path\`. default: ` null ` |
+| ` flip ` | ` boolean \| null ` | No | Mirror it left to right. Default: false. default: ` null ` |
+| ` name ` | ` string \| null ` | No | Its name. Default: "Decal" and the first number no canvas's name has. default: ` null ` |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Move the face's plane this far along its normal (mm or a length expression). |
+| ` opacity ` | ` number \| null ` | No | Its opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). Default: 1. default: ` null `; format: ` "double" ` |
+| ` path ` | ` string \| null ` | No | A PNG or JPEG file to read (not blank, under 4096 characters). Used when \`data\` is not given. default: ` null ` |
+| ` width ` | [` CanvasWidth `](#input-json-schema-type-canvaswidth) \| ` null ` | No | The image's width on the plane, in mm (above 0, below 1e7); its height follows the image. Default: 100. |
 
 
 ### Structure: ` at `
 
-- ` anyOf 1 ` — ` Point3 `
+- ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` center `
 
-- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` offset `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` width `
 
-- ` anyOf 1 ` — ` CanvasWidth `
+- ` anyOf 1 ` — [` CanvasWidth `](#input-json-schema-type-canvaswidth)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` CanvasWidth `
+#### Input JSON Schema type CanvasWidth
 
 ` number `
 
-A width in mm: more than 0.000001 and below 10 000 000.; exclusiveMinimum: ` 1e-06 `; exclusiveMaximum: ` 10000000.0 `
+A width in mm: more than 0.000001 and below 10 000 000. exclusiveMinimum: ` 1e-06 `; exclusiveMaximum: ` 10000000.0 `
 
 
-#### ` DecalFace `
+#### Input JSON Schema type DecalFace
 
-` Point3 \| object `
+[` Point3 `](#input-json-schema-type-point3) \| ` object `
 
 A point \[x, y, z\] in mm on a planar face, or a picked face \{"face": \[x, y, z\], "body"?, "index"?, "path"?, "fixed"?\}: "body" (the picked body's world name) and "index" (the face's index in it) pick the face exactly and go together; "path" is the occurrence path of the body's placement (at most 64 nonzero ids); "fixed": true keeps the plane where the face is now.
 
-- ` anyOf 1 ` — ` Point3 `
+- ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
 - ` anyOf 2 ` — ` object `
-    - ` body ` — ` string `: Goes with \`index\`: give both or neither.; minLength: ` 1 `
-    - ` face ` — ` Point3 ` (required in this object)
+    - ` body ` — ` string `: Goes with \`index\`: give both or neither. minLength: ` 1 `
+    - ` face ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
     - ` fixed ` — ` boolean `
-    - ` index ` — ` integer `: Goes with \`body\`: give both or neither.; minimum: ` 0 `
-    - ` path ` — ` array<integer> `: maxItems: ` 64 `
+    - ` index ` — ` integer `: Goes with \`body\`: give both or neither. minimum: ` 0 `
+    - ` path ` — ` array< `` integer `` > `: maxItems: ` 64 `
         - ` Array item ` — ` integer `: minimum: ` 1 `
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -384,10 +380,10 @@ What \`canvas.insert\` and \`canvas.decal\` return.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` canvas ` | ` integer ` | Yes | The new canvas's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` canvas ` | ` integer ` | Yes | The new canvas's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | Its name. |
-| ` pixels ` | ` array<integer> ` | Yes | The image's size in pixels, \[width, height\].; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` pixels ` | ` array< `` integer `` > ` | Yes | The image's size in pixels, \[width, height\]. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

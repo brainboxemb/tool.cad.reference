@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/drawing.view.auxiliary.planned.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.view.auxiliary.planned.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.view.auxiliary.planned.json)
+
 Auxiliary View
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.view.auxiliary.planned.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.view.auxiliary.planned.json)
 
 ## Input JSON Schema
 

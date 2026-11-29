@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/ui.appBarCustomize.html"
 }
 
-Customize App Bar...
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/ui.appBarCustomize.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/ui.appBarCustomize.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/ui.appBarCustomize.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/ui.appBarCustomize.json)
 
 ## Input JSON Schema
 

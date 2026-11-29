@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/select.edge_loop.html"
 }
 
-Select Edge Loop
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/select.edge_loop.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/select.edge_loop.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/select.edge_loop.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/select.edge_loop.json)
 
 ## Input JSON Schema
 
@@ -22,8 +18,8 @@ Select the closed loop of edges around a face that holds one edge (#18094): the 
 | --- | --- | --- | --- |
 | ` add ` | ` boolean \| null ` | No | Add the loop to the current selection instead of replacing it. Default: false. |
 | ` body ` | ` string \| null ` | No | The name of a body in the design. Given with \`edge\`; default: the body of the last selected edge. |
-| ` edge ` | ` integer \| null ` | No | The index of an edge of that body. Given with \`body\`; default: the last selected edge.; minimum: ` 0 `; format: ` "uint" ` |
-| ` face ` | ` integer \| null ` | No | The index of the face whose loop is selected: one of the edge's faces.; minimum: ` 0 `; format: ` "uint" ` |
+| ` edge ` | ` integer \| null ` | No | The index of an edge of that body. Given with \`body\`; default: the last selected edge. minimum: ` 0 `; format: ` "uint" ` |
+| ` face ` | ` integer \| null ` | No | The index of the face whose loop is selected: one of the edge's faces. minimum: ` 0 `; format: ` "uint" ` |
 
 
 ### Exact Input JSON Schema
@@ -80,11 +76,11 @@ What \`select.edge\_loop\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` edges ` | ` array<integer> ` | Yes | The loop's edges, in the order the loop runs, each once. |
-| ` face ` | ` integer ` | Yes | The face whose loop was selected.; minimum: ` 0 `; format: ` "uint" ` |
-| ` selected ` | ` integer ` | Yes | How many items are selected now.; minimum: ` 0 `; format: ` "uint" ` |
+| ` edges ` | ` array< `` integer `` > ` | Yes | The loop's edges, in the order the loop runs, each once. |
+| ` face ` | ` integer ` | Yes | The face whose loop was selected. minimum: ` 0 `; format: ` "uint" ` |
+| ` selected ` | ` integer ` | Yes | How many items are selected now. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` edges `

@@ -8,30 +8,28 @@
   "url": "/solidcraft/0.45.0/commands/view.render_dock.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/view.render_dock.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.render_dock.json)
+
 Move Render Dock
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/view.render_dock.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.render_dock.json)
 
 ## Input JSON Schema
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` panel ` | ` RenderPanel ` | Yes |  |
-| ` side ` | ` DockSide ` | Yes |  |
+| ` panel ` | [` RenderPanel `](#input-json-schema-type-renderpanel) | Yes |  |
+| ` side ` | [` DockSide `](#input-json-schema-type-dockside) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DockSide `
+#### Input JSON Schema type DockSide
 
 ` string `
 
 enum: ` ["left", "right"] `
 
 
-#### ` RenderPanel `
+#### Input JSON Schema type RenderPanel
 
 ` string `
 
@@ -83,20 +81,20 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` panel ` | ` RenderPanel ` | Yes |  |
-| ` side ` | ` DockSide ` | Yes |  |
+| ` panel ` | [` RenderPanel `](#output-json-schema-type-renderpanel) | Yes |  |
+| ` side ` | [` DockSide `](#output-json-schema-type-dockside) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DockSide `
+#### Output JSON Schema type DockSide
 
 ` string `
 
 enum: ` ["left", "right"] `
 
 
-#### ` RenderPanel `
+#### Output JSON Schema type RenderPanel
 
 ` string `
 

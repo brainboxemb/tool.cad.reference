@@ -23,7 +23,7 @@ Replaces an analysis' definition (section, print or draft). Its reference: model
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "edit_analysis" ` | Yes |  |
-| ` def ` | ` object \| object \| object ` | Yes | What the analysis is, by its type: section, print or draft |
+| ` def ` | ` object ` \| ` object ` \| ` object ` | Yes | What the analysis is, by its type: section, print or draft |
 | ` name ` | ` string ` | Yes | The analysis by its name; minLength: ` 1 ` |
 | ` visible ` | ` boolean ` | No | Shows it (hiding the others) or hides it; as it was when left out |
 
@@ -41,7 +41,7 @@ Replaces an analysis' definition (section, print or draft). Its reference: model
     - ` type ` — ` "section" ` (required in this object)
 - ` oneOf 2 ` — ` object `: Where bodies will print badly and what they will take, printed with the bed face down (or along -Z without one)
     - ` bed_face ` — ` object `: A planar face of one of the bodies on the bed, \{"body", "face"\}; it only sets the direction
-    - ` bodies ` — ` array<string> ` (required in this object): The bodies (uids, F2.b0); minItems: ` 1 `
+    - ` bodies ` — ` array< `` string `` > ` (required in this object): The bodies (uids, F2.b0); minItems: ` 1 `
         - ` Array item ` — ` string `
     - ` estimate ` — ` object `: The print estimate
         - ` enabled ` — ` boolean `: The estimate is made; default: ` true `
@@ -65,7 +65,7 @@ Replaces an analysis' definition (section, print or draft). Its reference: model
     - ` type ` — ` "print" ` (required in this object)
 - ` oneOf 3 ` — ` object `: The bodies' faces by their draft from a pull direction: enough draft towards the pull, too little either way, enough the other way (the other mold half)
     - ` angle ` — ` number `: The least draft a face needs, degrees; default: ` 1 `; minimum: ` 0 `; exclusiveMaximum: ` 90 `
-    - ` bodies ` — ` array<string> ` (required in this object): The bodies (uids, F2.b0); minItems: ` 1 `
+    - ` bodies ` — ` array< `` string `` > ` (required in this object): The bodies (uids, F2.b0); minItems: ` 1 `
         - ` Array item ` — ` string `
     - ` flip ` — ` boolean `: The pull direction reversed; default: ` false `
     - ` occurrence ` — ` string `: The pull reference's occurrence, a path from the root (O1/O4)

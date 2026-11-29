@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/drawing.table.add.html"
 }
 
-Add Table
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.table.add.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.table.add.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.table.add.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.table.add.json)
 
 ## Input JSON Schema
 
@@ -20,21 +16,21 @@ What \`drawing.table.add\` takes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` kind ` | ` KindParam ` | Yes |  |
+| ` kind ` | [` KindParam `](#input-json-schema-type-kindparam) | Yes |  |
 | ` sheet ` | ` string ` | Yes | The sheet, by id or name. |
-| ` set ` | ` TableSet ` | No |  |
+| ` set ` | [` TableSet `](#input-json-schema-type-tableset) | No |  |
 
 
 ### Referenced types
 
-#### ` KindParam `
+#### Input JSON Schema type KindParam
 
 ` string `
 
-What a table lists: \`revision\`, or \`parts\_list\`.; enum: ` ["revision", "parts_list"] `
+What a table lists: \`revision\`, or \`parts\_list\`. enum: ` ["revision", "parts_list"] `
 
 
-#### ` ListSet `
+#### Input JSON Schema type ListSet
 
 ` object `
 
@@ -50,7 +46,7 @@ The view a parts list lists, as \`assembly.bom\` takes it: each left out stays a
 | ` show_purchased_contents ` | ` boolean ` | No |  |
 
 
-#### ` TableSet `
+#### Input JSON Schema type TableSet
 
 ` object `
 
@@ -62,7 +58,7 @@ What a table reads like and where it sits: each left out stays as it is.
 | ` columns ` | ` any ` | No |  |
 | ` filter ` | ` any ` | No |  |
 | ` heading ` | ` string ` | No | \`top\` or \`bottom\`. |
-| ` list ` | ` ListSet ` | No | A parts list's view: refused on a revision table. |
+| ` list ` | [` ListSet `](#input-json-schema-type-listset) | No | A parts list's view: refused on a revision table. |
 | ` overrides ` | ` any ` | No |  |
 | ` place ` | ` not specified ` | No | \`\{anchor: \{corner: top\_left \| top\_right \| bottom\_left \| bottom\_right, offset\_mm?: \[x, y\]\}\}\`, or \`\{at: \[x, y\]\}\`, its outline's top left from the sheet's lower-left corner. |
 | ` row_height_mm ` | ` number ` | No | format: ` "double" ` |
@@ -179,7 +175,7 @@ A table on a sheet.
 | ` sheet ` | ` string ` | Yes |  |
 | ` table ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` warnings ` | ` array<string> ` | No | Its view's item numbers couldn't be saved, so they can still move, and why. |
+| ` warnings ` | ` array< `` string `` > ` | No | Its view's item numbers couldn't be saved, so they can still move, and why. |
 
 
 ### Structure: ` warnings `

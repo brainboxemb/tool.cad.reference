@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/view.orbit_mode.html"
 }
 
-Orbit Mode
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/view.orbit_mode.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/view.orbit_mode.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/view.orbit_mode.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/view.orbit_mode.json)
 
 ## Input JSON Schema
 
@@ -51,7 +47,7 @@ What the viewport display toggles answer: the flag they were given, and nothing 
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` on ` | ` boolean \| null ` | No |  |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/drawing.dimension.add.html"
 }
 
-Add Drawing Dimension
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.dimension.add.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.dimension.add.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.dimension.add.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.dimension.add.json)
 
 ## Input JSON Schema
 
@@ -20,133 +16,133 @@ What \`drawing.dimension.add\` takes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` kind ` | ` KindParam ` | Yes |  |
-| ` view ` | ` DrawingViewId ` | Yes |  |
-| ` decimals ` | ` integer ` | No | 0 to 6.; minimum: ` 0 `; maximum: ` 255 `; format: ` "uint8" ` |
+| ` kind ` | [` KindParam `](#input-json-schema-type-kindparam) | Yes |  |
+| ` view ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
+| ` decimals ` | ` integer ` | No | 0 to 6. minimum: ` 0 `; maximum: ` 255 `; format: ` "uint8" ` |
 | ` dry_run ` | ` boolean ` | No | True to answer what it would add, adding nothing: no id is taken and no undo step made. Default: false. |
-| ` line_through_mm ` | ` Point2 ` | No | A point its dimension line, arc or leader passes through, as \`text\_to\_mm\` and as edit's drag takes it: it sets \`offset\_mm\`, or a radial one's \`text\`. |
-| ` offset_mm ` | ` number ` | No | The dimension line's distance on paper from what it measures, in millimetres; the sign says on which side.; format: ` "double" ` |
+| ` line_through_mm ` | [` Point2 `](#input-json-schema-type-point2) | No | A point its dimension line, arc or leader passes through, as \`text\_to\_mm\` and as edit's drag takes it: it sets \`offset\_mm\`, or a radial one's \`text\`. |
+| ` offset_mm ` | ` number ` | No | The dimension line's distance on paper from what it measures, in millimetres; the sign says on which side. format: ` "double" ` |
 | ` override_text ` | ` string ` | No | Shown instead of the number, which is still worked out. |
 | ` text ` | ` not specified ` | No | \`centred\` on the dimension line (the default), or \`\{at: \[x, y\]\}\` on paper from the view's centre. |
-| ` text_to_mm ` | ` Point2 ` | No | Where its text's centre goes, in paper mm from the sheet's lower-left corner, as edit's drag takes it: it sets \`offset\_mm\` and \`text\`, so the Dimension tool places a new one where the pointer is. |
+| ` text_to_mm ` | [` Point2 `](#input-json-schema-type-point2) | No | Where its text's centre goes, in paper mm from the sheet's lower-left corner, as edit's drag takes it: it sets \`offset\_mm\` and \`text\`, so the Dimension tool places a new one where the pointer is. |
 
 
 ### Referenced types
 
-#### ` DrawingDimensionCorner `
+#### Input JSON Schema type DrawingDimensionCorner
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A corner: a point \[x, y, z\] in the design's frame, or \{point\} or \{edges: \[2 to 16 edges that meet there\]\}, or \{centre: an edge that is a circle or an arc\} for its centre (a hole's), with path? as an edge's.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
-#### ` DrawingDimensionEdge `
+#### Input JSON Schema type DrawingDimensionEdge
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 An edge: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
-#### ` DrawingDimensionFace `
+#### Input JSON Schema type DrawingDimensionFace
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A face: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's faces as the model lists them), with path? as an edge's.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
-#### ` DrawingViewId `
+#### Input JSON Schema type DrawingViewId
 
 ` string `
 
-A view's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A view's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
-#### ` KindParam `
+#### Input JSON Schema type KindParam
 
-` object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 What a dimension measures, as \`drawing.dimension.add\` takes it: the saved record's kinds, with picks for its names.
 
 - ` oneOf 1 ` — ` object `: The distance between two corners.
     - ` linear ` — ` object ` (required in this object)
-        - ` a ` — ` DrawingDimensionCorner ` (required in this object)
-        - ` b ` — ` DrawingDimensionCorner ` (required in this object)
+        - ` a ` — [` DrawingDimensionCorner `](#input-json-schema-type-drawingdimensioncorner) (required in this object)
+        - ` b ` — [` DrawingDimensionCorner `](#input-json-schema-type-drawingdimensioncorner) (required in this object)
         - ` direction ` — ` not specified `: \`aligned\` (the default), \`horizontal\`, \`vertical\` or \`\{along: \[x, y\]\}\` on the view.
         - ` reading ` — ` string `: \`projected\` (the default) or \`true\` (measured aligned).
 - ` oneOf 2 ` — ` object `: A straight edge's length, or the length of the line a round edge the view sees edge-on draws.
     - ` length ` — ` object ` (required in this object)
         - ` direction ` — ` any `
-        - ` edge ` — ` DrawingDimensionEdge ` (required in this object)
+        - ` edge ` — [` DrawingDimensionEdge `](#input-json-schema-type-drawingdimensionedge) (required in this object)
         - ` reading ` — ` string `
 - ` oneOf 3 ` — ` object `: The angle between two straight edges' lines.
     - ` angle ` — ` object ` (required in this object)
-        - ` a ` — ` DrawingDimensionEdge ` (required in this object)
-        - ` b ` — ` DrawingDimensionEdge ` (required in this object)
-        - ` other_side ` — ` boolean `: π minus the smaller angle.; default: ` false `
+        - ` a ` — [` DrawingDimensionEdge `](#input-json-schema-type-drawingdimensionedge) (required in this object)
+        - ` b ` — [` DrawingDimensionEdge `](#input-json-schema-type-drawingdimensionedge) (required in this object)
+        - ` other_side ` — ` boolean `: π minus the smaller angle. default: ` false `
         - ` reading ` — ` string `
 - ` oneOf 4 ` — ` object `: A circle's or an arc's radius, on a view that sees it face on.
     - ` radial ` — ` object ` (required in this object)
         - ` diameter ` — ` boolean `: Its diameter instead. By default, for a whole circle or an arc of half a turn or more.
-        - ` edge ` — ` DrawingDimensionEdge ` (required in this object)
+        - ` edge ` — [` DrawingDimensionEdge `](#input-json-schema-type-drawingdimensionedge) (required in this object)
 - ` oneOf 5 ` — ` object `: A whole cylinder's diameter between its two silhouettes, on a view that doesn't look along its axis.
     - ` cylinder ` — ` object ` (required in this object)
-        - ` face ` — ` DrawingDimensionFace ` (required in this object): A face on the cylinder.
+        - ` face ` — [` DrawingDimensionFace `](#input-json-schema-type-drawingdimensionface) (required in this object): A face on the cylinder.
 - ` oneOf 6 ` — ` object `: A sphere's size, on any view: SØ when the body's faces on it are the whole sphere, else SR on the arc of its outline in the view that is on them.
     - ` sphere ` — ` object ` (required in this object)
-        - ` face ` — ` DrawingDimensionFace ` (required in this object): A face on the sphere.
+        - ` face ` — [` DrawingDimensionFace `](#input-json-schema-type-drawingdimensionface) (required in this object): A face on the sphere.
 - ` oneOf 7 ` — ` object `: A cone's included angle between its two silhouettes, on a view that doesn't look along its axis; foreshortened unless the view's plane holds the axis.
     - ` cone ` — ` object ` (required in this object)
-        - ` face ` — ` DrawingDimensionFace ` (required in this object): A face on the cone.
+        - ` face ` — [` DrawingDimensionFace `](#input-json-schema-type-drawingdimensionface) (required in this object): A face on the cone.
 - ` oneOf 8 ` — ` object `: The distance between a silhouette of one cylinder and a silhouette of another, as the view shows them; two of one cylinder make its \`cylinder\` dimension.
     - ` silhouettes ` — ` object ` (required in this object)
-        - ` a ` — ` SilhouetteParam ` (required in this object)
-        - ` b ` — ` SilhouetteParam ` (required in this object)
+        - ` a ` — [` SilhouetteParam `](#input-json-schema-type-silhouetteparam) (required in this object)
+        - ` b ` — [` SilhouetteParam `](#input-json-schema-type-silhouetteparam) (required in this object)
         - ` direction ` — ` not specified `: As a linear dimension's; \`aligned\` (the default) is square to the silhouettes.
 - ` oneOf 9 ` — ` object `: The distance between two flat, parallel faces, on a view that sees both edge-on.
     - ` faces ` — ` object ` (required in this object)
-        - ` a ` — ` DrawingDimensionFace ` (required in this object)
-        - ` b ` — ` DrawingDimensionFace ` (required in this object)
+        - ` a ` — [` DrawingDimensionFace `](#input-json-schema-type-drawingdimensionface) (required in this object)
+        - ` b ` — [` DrawingDimensionFace `](#input-json-schema-type-drawingdimensionface) (required in this object)
         - ` direction ` — ` not specified `: As a linear dimension's; \`aligned\` (the default) is square to the faces.
 - ` oneOf 10 ` — ` object `: The distances from each point to the next, in order along one line as the view shows them.
     - ` chain ` — ` object ` (required in this object)
         - ` direction ` — ` not specified `: As a linear dimension's; \`aligned\` (the default) is from the first point to the last.
-        - ` points ` — ` array<DrawingDimensionCorner> ` (required in this object): 3 to 64 corners.
-            - ` Array item ` — ` DrawingDimensionCorner `
+        - ` points ` — ` array< `[` DrawingDimensionCorner `](#input-json-schema-type-drawingdimensioncorner)` > ` (required in this object): 3 to 64 corners.
+            - ` Array item ` — [` DrawingDimensionCorner `](#input-json-schema-type-drawingdimensioncorner)
 - ` oneOf 11 ` — ` object `: The distances from one origin to each target, in any order, along one line as the view shows them: a dimension each, stacked.
     - ` baseline ` — ` object ` (required in this object)
         - ` direction ` — ` not specified `: As a linear dimension's; \`aligned\` (the default) is from the origin to the last target.
-        - ` origin ` — ` DrawingDimensionCorner ` (required in this object): A corner or a hole's centre to measure from.
-        - ` targets ` — ` array<DrawingDimensionCorner> ` (required in this object): 2 to 64 corners.
-            - ` Array item ` — ` DrawingDimensionCorner `
+        - ` origin ` — [` DrawingDimensionCorner `](#input-json-schema-type-drawingdimensioncorner) (required in this object): A corner or a hole's centre to measure from.
+        - ` targets ` — ` array< `[` DrawingDimensionCorner `](#input-json-schema-type-drawingdimensioncorner)` > ` (required in this object): 2 to 64 corners.
+            - ` Array item ` — [` DrawingDimensionCorner `](#input-json-schema-type-drawingdimensioncorner)
 - ` oneOf 12 ` — ` object `: A baseline set's distances, each shown at the end of a leader from its target, the origin's as 0.
     - ` ordinate ` — ` object ` (required in this object)
         - ` direction ` — ` not specified `: As a linear dimension's; \`aligned\` (the default) is from the origin to the last target.
-        - ` origin ` — ` DrawingDimensionCorner ` (required in this object): A corner or a hole's centre to measure from.
-        - ` targets ` — ` array<DrawingDimensionCorner> ` (required in this object): 1 to 64 corners.
-            - ` Array item ` — ` DrawingDimensionCorner `
+        - ` origin ` — [` DrawingDimensionCorner `](#input-json-schema-type-drawingdimensioncorner) (required in this object): A corner or a hole's centre to measure from.
+        - ` targets ` — ` array< `[` DrawingDimensionCorner `](#input-json-schema-type-drawingdimensioncorner)` > ` (required in this object): 1 to 64 corners.
+            - ` Array item ` — [` DrawingDimensionCorner `](#input-json-schema-type-drawingdimensioncorner)
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SilhouetteParam `
+#### Input JSON Schema type SilhouetteParam
 
 ` object `
 
@@ -154,7 +150,7 @@ One of a cylinder's silhouettes to measure from: a face on the cylinder, and whi
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` face ` | ` DrawingDimensionFace ` | Yes |  |
+| ` face ` | [` DrawingDimensionFace `](#input-json-schema-type-drawingdimensionface) | Yes |  |
 | ` side ` | ` string ` | Yes | \`near\` (the one nearer the other cylinder on the view) or \`far\`. |
 
 
@@ -681,34 +677,34 @@ A dimension as the model has it now.
 | ` record ` | ` not specified ` | Yes | The record, as the drawing saves it. |
 | ` status ` | ` string ` | Yes | \`ok\`, \`overridden\`, \`ambiguous\`, \`suppressed\`, \`failed\`, \`lost\` or \`unmeasurable\`. |
 | ` view ` | ` string ` | Yes |  |
-| ` candidates ` | ` array<CandidateResult> ` | No | What its name finds when ambiguous, or the leads when lost: never taken but by a repair. |
+| ` candidates ` | ` array< `[` CandidateResult `](#output-json-schema-type-candidateresult)` > ` | No | What its name finds when ambiguous, or the leads when lost: never taken but by a repair. |
 | ` dry_run ` | ` boolean ` | No | \`true\` for a dry run of \`drawing.dimension.add\`, which added nothing; left out otherwise. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` foreshortened ` | ` boolean \| null ` | No | Whether a measured line leaves the view's plane, so the view shows it shorter. |
-| ` last_good ` | ` number \| null ` | No | When it has no value now: the last one it read, kept when the design is saved, as \`value\` gives it.; format: ` "double" ` |
-| ` layout ` | ` DimensionLayoutResult \| null ` | No | Where it sits on its view's sheet now, the model read as it is now; none when it isn't drawn. |
+| ` last_good ` | ` number \| null ` | No | When it has no value now: the last one it read, kept when the design is saved, as \`value\` gives it. format: ` "double" ` |
+| ` layout ` | [` DimensionLayoutResult `](#output-json-schema-type-dimensionlayoutresult) \| ` null ` | No | Where it sits on its view's sheet now, the model read as it is now; none when it isn't drawn. |
 | ` layout_why ` | ` string \| null ` | No | Why it has no layout, or no box for its text, when \`status\` doesn't already say it. |
 | ` measured_text ` | ` string \| null ` | No | Its measured number as it reads with no text of its own, whenever it is measured: what a dimension whose text hides it would show again. |
-| ` members ` | ` array<MemberResult> ` | No | A chain's members, from its first point to its last, or a set's, one for each target in its order. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` members ` | ` array< `[` MemberResult `](#output-json-schema-type-memberresult)` > ` | No | A chain's members, from its first point to its last, or a set's, one for each target in its order. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` text ` | ` string \| null ` | No | What it shows: its text with \`\{value\}\` filled in, else the number in the drawing's units; none for a chain or a set, which show their members'. |
-| ` value ` | ` number \| null ` | No | What it reads: model millimetres, or degrees for an angle; a chain's overall, a set's farthest target.; format: ` "double" ` |
-| ` warnings ` | ` array<string> ` | No | What to know about it: a view edited since to leave out what it points at. |
+| ` value ` | ` number \| null ` | No | What it reads: model millimetres, or degrees for an angle; a chain's overall, a set's farthest target. format: ` "double" ` |
+| ` warnings ` | ` array< `` string `` > ` | No | What to know about it: a view edited since to leave out what it points at. |
 | ` why ` | ` string \| null ` | No | Why it failed, is lost or is unmeasurable. |
 
 
 ### Structure: ` candidates `
 
-- ` Array item ` — ` CandidateResult `
+- ` Array item ` — [` CandidateResult `](#output-json-schema-type-candidateresult)
 
 ### Structure: ` layout `
 
-- ` anyOf 1 ` — ` DimensionLayoutResult `
+- ` anyOf 1 ` — [` DimensionLayoutResult `](#output-json-schema-type-dimensionlayoutresult)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` members `
 
-- ` Array item ` — ` MemberResult `
+- ` Array item ` — [` MemberResult `](#output-json-schema-type-memberresult)
 
 ### Structure: ` param_warnings `
 
@@ -720,7 +716,7 @@ A dimension as the model has it now.
 
 ### Referenced types
 
-#### ` ArrowResult `
+#### Output JSON Schema type ArrowResult
 
 ` object `
 
@@ -728,14 +724,14 @@ An arrowhead of a dimension on its sheet.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` points ` | ` array<number> ` | Yes | The unit direction it points in.; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` tip ` | ` array<number> ` | Yes | Its tip: paper millimetres from the sheet's lower-left corner.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` points ` | ` array< `` number `` > ` | Yes | The unit direction it points in. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` tip ` | ` array< `` number `` > ` | Yes | Its tip: paper millimetres from the sheet's lower-left corner. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` CandidateResult `
+#### Output JSON Schema type CandidateResult
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 One of the things an ambiguous reference's name finds, or a lead a lost one lists: as it stands, a repair's pick.
 
@@ -745,7 +741,7 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 2 ` — ` object `: A point where the named edges meet, in the design's frame.
-    - ` corner ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` corner ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 3 ` — ` object `: A face, as \`\{body, index\}\` names it.
@@ -754,7 +750,7 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 
-#### ` DimensionLayoutResult `
+#### Output JSON Schema type DimensionLayoutResult
 
 ` object `
 
@@ -762,14 +758,14 @@ Where a dimension's parts sit on its view's sheet, in paper millimetres from the
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` arrows ` | ` array<ArrowResult> ` | Yes |  |
-| ` dimension_lines ` | ` array<array<array<number>>> ` | Yes | Lines and arcs from arrow tip to arrow tip, with any run-on to a text outside. |
-| ` extension_lines ` | ` array<array<array<number>>> ` | Yes | Each from near what it measures to past the dimension line; a chain's shared one once. |
-| ` text_boxes ` | ` array<array<array<number>>> ` | Yes | Each set text's box, as the arrows fit by (its cap height and measured width): start and end on the line's side, then end and start on the far side, so it reads from its first corner to its second. A chain has one for each member, from its first point. |
+| ` arrows ` | ` array< `[` ArrowResult `](#output-json-schema-type-arrowresult)` > ` | Yes |  |
+| ` dimension_lines ` | ` array< `` array< `` array< `` number `` > `` > `` > ` | Yes | Lines and arcs from arrow tip to arrow tip, with any run-on to a text outside. |
+| ` extension_lines ` | ` array< `` array< `` array< `` number `` > `` > `` > ` | Yes | Each from near what it measures to past the dimension line; a chain's shared one once. |
+| ` text_boxes ` | ` array< `` array< `` array< `` number `` > `` > `` > ` | Yes | Each set text's box, as the arrows fit by (its cap height and measured width): start and end on the line's side, then end and start on the far side, so it reads from its first corner to its second. A chain has one for each member, from its first point. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` MemberResult `
+#### Output JSON Schema type MemberResult
 
 ` object `
 
@@ -778,7 +774,7 @@ One of a chain's or a set's members as the model has it now.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` text ` | ` string ` | Yes |  |
-| ` value ` | ` number ` | Yes | Model millimetres.; format: ` "double" ` |
+| ` value ` | ` number ` | Yes | Model millimetres. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

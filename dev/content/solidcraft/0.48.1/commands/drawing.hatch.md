@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/drawing.hatch.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.hatch.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.hatch.json)
+
 Hatch
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.hatch.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.hatch.json)
 
 ## Input JSON Schema
 

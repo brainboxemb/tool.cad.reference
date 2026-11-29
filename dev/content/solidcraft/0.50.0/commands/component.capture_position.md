@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/component.capture_position.html"
 }
 
-Capture Position
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/component.capture_position.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/component.capture_position.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/component.capture_position.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/component.capture_position.json)
 
 ## Input JSON Schema
 
@@ -22,29 +18,29 @@ Make every pending occurrence move a timeline \`CapturePosition\` feature and sa
 | --- | --- | --- | --- |
 | ` joints ` | ` array \| null ` | No | Explicit non-rigid joint snapshots to record instead of reading current joints. |
 | ` moves ` | ` array \| null ` | No | Explicit occurrence moves to record instead of draining pending moves. |
-| ` name ` | ` string \| null ` | No | Optional timeline feature name.; default: ` null ` |
+| ` name ` | ` string \| null ` | No | Optional timeline feature name. default: ` null ` |
 
 
 ### Structure: ` joints `
 
-- ` Array item ` — ` CapturedJointParam `
+- ` Array item ` — [` CapturedJointParam `](#input-json-schema-type-capturedjointparam)
 
 ### Structure: ` moves `
 
-- ` Array item ` — ` CapturedMoveParam `
+- ` Array item ` — [` CapturedMoveParam `](#input-json-schema-type-capturedmoveparam)
 
 ### Referenced types
 
-#### ` AngleExpr `
+#### Input JSON Schema type AngleExpr
 
-` number \| string `
+` number ` \| ` string `
 
 An angle: a number of degrees, or an expression such as "30 deg" or "a / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` CapturedJointParam `
+#### Input JSON Schema type CapturedJointParam
 
 ` object `
 
@@ -52,12 +48,12 @@ One non-rigid joint snapshot in explicit \[\`CapturePositionParams::joints\`\] (
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The non-rigid joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` exprs ` | ` array<string \| null> ` | No | Optional expressions per DOF.; default: ` [] ` |
-| ` values ` | ` array<number> ` | No | Captured DOF values (mm for translations, radians for angles).; default: ` [] ` |
+| ` joint ` | ` integer ` | Yes | The non-rigid joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` exprs ` | ` array< `` string \| null `` > ` | No | Optional expressions per DOF. default: ` [] ` |
+| ` values ` | ` array< `` number `` > ` | No | Captured DOF values (mm for translations, radians for angles). default: ` [] ` |
 
 
-#### ` CapturedMoveParam `
+#### Input JSON Schema type CapturedMoveParam
 
 ` object `
 
@@ -65,47 +61,47 @@ One occurrence move in explicit \[\`CapturePositionParams::moves\`\] (used by \`
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` angle ` | ` AngleExpr \| null ` | No | Optional rotation angle (degrees if numeric, or angle expression like \`"30 deg"\`). |
-| ` origin ` | ` array \| null ` | No | Optional rotation pivot \[x, y, z\] as length numbers or expressions.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` path ` | ` OccurrencePath \| null ` | No | Optional placement path from root to \`occurrence\` for nested \`world\` moves. |
-| ` rotate_axis ` | ` Point3 \| null ` | No | Optional rotation axis \`\[x, y, z\]\` (default \`\[0, 0, 1\]\`). |
-| ` rotation ` | ` array \| null ` | No | Optional column-major 4×4 pure rotation matrix (\`col 3 == \[0, 0, 0, 1\]\`).; default: ` null `; minItems: ` 4 `; maxItems: ` 4 ` |
-| ` space ` | ` MoveSpace \| null ` | No | Frame for \`translate\` and \`rotate\_axis\`: \`local\` (default) or \`world\`. |
-| ` translate ` | ` array \| null ` | No | Translation \[x, y, z\] as length numbers (design unit) or expressions.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | Optional rotation angle (degrees if numeric, or angle expression like \`"30 deg"\`). |
+| ` origin ` | ` array \| null ` | No | Optional rotation pivot \[x, y, z\] as length numbers or expressions. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) \| ` null ` | No | Optional placement path from root to \`occurrence\` for nested \`world\` moves. |
+| ` rotate_axis ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | Optional rotation axis \`\[x, y, z\]\` (default \`\[0, 0, 1\]\`). |
+| ` rotation ` | ` array \| null ` | No | Optional column-major 4×4 pure rotation matrix (\`col 3 == \[0, 0, 0, 1\]\`). default: ` null `; minItems: ` 4 `; maxItems: ` 4 ` |
+| ` space ` | [` MoveSpace `](#input-json-schema-type-movespace) \| ` null ` | No | Frame for \`translate\` and \`rotate\_axis\`: \`local\` (default) or \`world\`. |
+| ` translate ` | ` array \| null ` | No | Translation \[x, y, z\] as length numbers (design unit) or expressions. minItems: ` 3 `; maxItems: ` 3 ` |
 
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` MoveSpace `
+#### Input JSON Schema type MoveSpace
 
 ` string `
 
-Which frame \`occurrence.move\` reads its move in: \`local\` or \`world\`.; enum: ` ["local", "world"] `
+Which frame \`occurrence.move\` reads its move in: \`local\` or \`world\`. enum: ` ["local", "world"] `
 
 
-#### ` OccurrencePath `
+#### Input JSON Schema type OccurrencePath
 
-` array<integer> `
+` array< `` integer `` > `
 
-An exact placement path: 1 to 64 occurrence ids from the root down.; minItems: ` 1 `; maxItems: ` 64 `
+An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -394,11 +390,11 @@ What \`component.capture\_position\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` captured ` | ` integer ` | Yes | How many pending moves became the occurrences' placements.; minimum: ` 0 `; format: ` "uint" ` |
-| ` joints ` | ` integer ` | Yes | How many joints had their current values saved, for Revert Position to put back.; minimum: ` 0 `; format: ` "uint" ` |
-| ` feature ` | ` integer \| null ` | No | The timeline feature created, when at least one move or joint was captured.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` captured ` | ` integer ` | Yes | How many pending moves became the occurrences' placements. minimum: ` 0 `; format: ` "uint" ` |
+| ` joints ` | ` integer ` | Yes | How many joints had their current values saved, for Revert Position to put back. minimum: ` 0 `; format: ` "uint" ` |
+| ` feature ` | ` integer \| null ` | No | The timeline feature created, when at least one move or joint was captured. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

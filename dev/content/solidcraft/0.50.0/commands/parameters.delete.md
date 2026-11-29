@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/parameters.delete.html"
 }
 
-Delete Parameter
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/parameters.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/parameters.delete.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/parameters.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/parameters.delete.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Delete a user parameter. It's refused while an expression, a feature input or a 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The parameter, by name.; minLength: ` 1 ` |
+| ` name ` | ` string ` | Yes | The parameter, by name. minLength: ` 1 ` |
 
 
 ### Exact Input JSON Schema
@@ -55,7 +51,7 @@ What \`parameters.delete\` returns.
 | --- | --- | --- | --- |
 | ` deleted ` | ` string ` | Yes | The deleted parameter's name. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/inspect.parameter_variants.html"
 }
 
-Compare Parameter Variants
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/inspect.parameter_variants.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/inspect.parameter_variants.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/inspect.parameter_variants.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/inspect.parameter_variants.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ Compare independent sets of parameter values without editing the design.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` variants ` | ` array<ParameterVariant> ` | Yes | Candidates to evaluate, in order, each starting from the open design.; minItems: ` 1 `; maxItems: ` 12 ` |
+| ` variants ` | ` array< `[` ParameterVariant `](#input-json-schema-type-parametervariant)` > ` | Yes | Candidates to evaluate, in order, each starting from the open design. minItems: ` 1 `; maxItems: ` 12 ` |
 
 
 ### Structure: ` variants `
 
-- ` Array item ` — ` ParameterVariant `
+- ` Array item ` — [` ParameterVariant `](#input-json-schema-type-parametervariant)
 
 ### Referenced types
 
-#### ` ParameterVariant `
+#### Input JSON Schema type ParameterVariant
 
 ` object `
 
@@ -37,18 +33,18 @@ Compare independent sets of parameter values without editing the design.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | A unique nonblank label, at most 80 bytes.; minLength: ` 1 `; maxLength: ` 80 ` |
+| ` name ` | ` string ` | Yes | A unique nonblank label, at most 80 bytes. minLength: ` 1 `; maxLength: ` 80 ` |
 | ` set ` | ` object ` | Yes | One to 16 existing parameters. Expressions are evaluated together. |
 
 
-#### ` VariantValue `
+#### Input JSON Schema type VariantValue
 
-` number \| string `
+` number ` \| ` string `
 
 
 
 - ` anyOf 1 ` — ` number `: format: ` "double" `
-- ` anyOf 2 ` — ` string `: A nonblank expression, at most 1000 bytes.; minLength: ` 1 `; maxLength: ` 1000 `
+- ` anyOf 2 ` — ` string `: A nonblank expression, at most 1000 bytes. minLength: ` 1 `; maxLength: ` 1000 `
 
 ### Exact Input JSON Schema
 
@@ -123,18 +119,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` baseline ` | ` VariantMetrics ` | Yes |  |
-| ` results ` | ` array<VariantResult> ` | Yes |  |
+| ` baseline ` | [` VariantMetrics `](#output-json-schema-type-variantmetrics) | Yes |  |
+| ` results ` | ` array< `[` VariantResult `](#output-json-schema-type-variantresult)` > ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
 ### Structure: ` results `
 
-- ` Array item ` — ` VariantResult `
+- ` Array item ` — [` VariantResult `](#output-json-schema-type-variantresult)
 
 ### Referenced types
 
-#### ` FeatureFailed `
+#### Output JSON Schema type FeatureFailed
 
 ` object `
 
@@ -148,7 +144,7 @@ A feature that fails at this value.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` FeatureWarned `
+#### Output JSON Schema type FeatureWarned
 
 ` object `
 
@@ -162,7 +158,7 @@ A feature that warns at this value.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` JointFlipped `
+#### Output JSON Schema type JointFlipped
 
 ` object `
 
@@ -170,14 +166,14 @@ A joint origin whose z axis turned over.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` degrees ` | ` number ` | Yes | How far it turned, to 0.1°.; format: ` "double" ` |
+| ` degrees ` | ` number ` | Yes | How far it turned, to 0.1°. format: ` "double" ` |
 | ` joint ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
-| ` origin ` | ` JointSide ` | Yes |  |
+| ` origin ` | [` JointSide `](#output-json-schema-type-jointside) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` JointLost `
+#### Output JSON Schema type JointLost
 
 ` object `
 
@@ -189,17 +185,17 @@ A joint that loses an origin (\`origin\`), or that the joint solve can no longer
 | ` name ` | ` string ` | Yes |  |
 | ` why ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` origin ` | ` JointSide \| null ` | No |  |
+| ` origin ` | [` JointSide `](#output-json-schema-type-jointside) \| ` null ` | No |  |
 
 
-#### ` JointSide `
+#### Output JSON Schema type JointSide
 
 ` string `
 
-Which origin of a joint.; enum: ` ["a", "b"] `
+Which origin of a joint. enum: ` ["a", "b"] `
 
 
-#### ` SketchFailed `
+#### Output JSON Schema type SketchFailed
 
 ` object `
 
@@ -207,14 +203,14 @@ A sketch whose solve fails or folds at this value.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` failing ` | ` array<string> ` | Yes | The constraints its solve can't meet. |
-| ` folded ` | ` array<string> ` | Yes | The constraints it meets only by flipping a triangle's turn or an offset's side. |
+| ` failing ` | ` array< `` string `` > ` | Yes | The constraints its solve can't meet. |
+| ` folded ` | ` array< `` string `` > ` | Yes | The constraints it meets only by flipping a triangle's turn or an offset's side. |
 | ` name ` | ` string ` | Yes |  |
 | ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` SketchFlipped `
+#### Output JSON Schema type SketchFlipped
 
 ` object `
 
@@ -222,13 +218,13 @@ A sketch whose plane turned over.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` degrees ` | ` number ` | Yes | How far its normal turned, to 0.1°.; format: ` "double" ` |
+| ` degrees ` | ` number ` | Yes | How far its normal turned, to 0.1°. format: ` "double" ` |
 | ` name ` | ` string ` | Yes |  |
 | ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` SweepChanges `
+#### Output JSON Schema type SweepChanges
 
 ` object `
 
@@ -236,16 +232,16 @@ What changed at one value against the design as it is.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` failed ` | ` array<FeatureFailed> ` | Yes | Features that build now and fail at this value. |
-| ` joints_flipped ` | ` array<JointFlipped> ` | Yes | Joints with an origin whose z axis turned more than 90° on its own part. |
-| ` joints_lost ` | ` array<JointLost> ` | Yes | Joints that lose an origin, or that the joint solve can no longer apply. |
-| ` sketches_failed ` | ` array<SketchFailed> ` | Yes | Sketches whose solve fails, or keeps a triangle's turn or an offset's side only by flipping it, where it doesn't now. |
-| ` sketches_flipped ` | ` array<SketchFlipped> ` | Yes | Sketches whose plane's normal turned more than 90°. |
-| ` warned ` | ` array<FeatureWarned> ` | Yes | Features that warn at this value, with a warning they don't have now. |
+| ` failed ` | ` array< `[` FeatureFailed `](#output-json-schema-type-featurefailed)` > ` | Yes | Features that build now and fail at this value. |
+| ` joints_flipped ` | ` array< `[` JointFlipped `](#output-json-schema-type-jointflipped)` > ` | Yes | Joints with an origin whose z axis turned more than 90° on its own part. |
+| ` joints_lost ` | ` array< `[` JointLost `](#output-json-schema-type-jointlost)` > ` | Yes | Joints that lose an origin, or that the joint solve can no longer apply. |
+| ` sketches_failed ` | ` array< `[` SketchFailed `](#output-json-schema-type-sketchfailed)` > ` | Yes | Sketches whose solve fails, or keeps a triangle's turn or an offset's side only by flipping it, where it doesn't now. |
+| ` sketches_flipped ` | ` array< `[` SketchFlipped `](#output-json-schema-type-sketchflipped)` > ` | Yes | Sketches whose plane's normal turned more than 90°. |
+| ` warned ` | ` array< `[` FeatureWarned `](#output-json-schema-type-featurewarned)` > ` | Yes | Features that warn at this value, with a warning they don't have now. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` VariantMetrics `
+#### Output JSON Schema type VariantMetrics
 
 ` object `
 
@@ -255,13 +251,13 @@ What changed at one value against the design as it is.
 | --- | --- | --- | --- |
 | ` bodies ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` mass_g ` | ` number ` | Yes | format: ` "double" ` |
-| ` open_bodies_skipped ` | ` integer ` | Yes | Open bodies are not included in volume or mass.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` unmeasured_bodies ` | ` integer ` | Yes | Bodies the measurement could not evaluate are not included in the totals.; minimum: ` 0 `; format: ` "uint" ` |
+| ` open_bodies_skipped ` | ` integer ` | Yes | Open bodies are not included in volume or mass. minimum: ` 0 `; format: ` "uint64" ` |
+| ` unmeasured_bodies ` | ` integer ` | Yes | Bodies the measurement could not evaluate are not included in the totals. minimum: ` 0 `; format: ` "uint" ` |
 | ` volume_mm3 ` | ` number ` | Yes | format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` VariantResult `
+#### Output JSON Schema type VariantResult
 
 ` object `
 
@@ -269,13 +265,13 @@ What changed at one value against the design as it is.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` ms ` | ` number ` | Yes | The time spent rebuilding, in ms.; format: ` "double" ` |
+| ` ms ` | ` number ` | Yes | The time spent rebuilding, in ms. format: ` "double" ` |
 | ` name ` | ` string ` | Yes |  |
 | ` ok ` | ` boolean ` | Yes | Whether the candidate rebuilt, was measurable and introduced no regressions. |
-| ` diagnostics ` | ` SweepChanges \| null ` | No |  |
+| ` diagnostics ` | [` SweepChanges `](#output-json-schema-type-sweepchanges) \| ` null ` | No |  |
 | ` error ` | ` string \| null ` | No |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` metrics ` | ` VariantMetrics \| null ` | No |  |
+| ` metrics ` | [` VariantMetrics `](#output-json-schema-type-variantmetrics) \| ` null ` | No |  |
 
 
 ### Exact Output JSON Schema

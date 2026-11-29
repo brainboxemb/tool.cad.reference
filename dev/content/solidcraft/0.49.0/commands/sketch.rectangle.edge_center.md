@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/sketch.rectangle.edge_center.html"
 }
 
-Edge Center Rectangle
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.rectangle.edge_center.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.rectangle.edge_center.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.rectangle.edge_center.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.rectangle.edge_center.json)
 
 ## Input JSON Schema
 
@@ -20,83 +16,83 @@ Draw a rectangle from the middle of one edge and a corner of the opposite edge (
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` anchor ` | ` SnapPoint ` | Yes | The middle of the first edge. An existing point's id, or a snap such as \`"mid:l1"\` (the middle of line \`l1\`, whose direction the edge then takes unless \`direction\` or \`line\` is given). |
-| ` corner ` | ` Point2 ` | Yes | A corner of the opposite edge, in mm. Its distance from the first edge is the width; its offset along the first edge is half the edge's length. |
-| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true.; default: ` null ` |
-| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false.; default: ` null ` |
-| ` direction ` | ` Point2 ` | No | The direction the first edge runs, \`\[dx, dy\]\`, any length but not zero. Wins over \`line\`. |
-| ` line ` | ` string \| null ` | No | A line the first edge runs parallel to, by id. Used when \`direction\` is not given. One of \`direction\`, \`line\` or a \`"mid:\<line\>"\` anchor is needed.; default: ` null ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
+| ` anchor ` | [` SnapPoint `](#input-json-schema-type-snappoint) | Yes | The middle of the first edge. An existing point's id, or a snap such as \`"mid:l1"\` (the middle of line \`l1\`, whose direction the edge then takes unless \`direction\` or \`line\` is given). |
+| ` corner ` | [` Point2 `](#input-json-schema-type-point2) | Yes | A corner of the opposite edge, in mm. Its distance from the first edge is the width; its offset along the first edge is half the edge's length. |
+| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. default: ` null ` |
+| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false. default: ` null ` |
+| ` direction ` | [` Point2 `](#input-json-schema-type-point2) | No | The direction the first edge runs, \`\[dx, dy\]\`, any length but not zero. Wins over \`line\`. |
+| ` line ` | ` string \| null ` | No | A line the first edge runs parallel to, by id. Used when \`direction\` is not given. One of \`direction\`, \`line\` or a \`"mid:\<line\>"\` anchor is needed. default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
 - ` anyOf 1 ` — ` integer `: minimum: ` 0 `
 - ` anyOf 2 ` — ` string `
 
-#### ` SnapPoint `
+#### Input JSON Schema type SnapPoint
 
-` Point2 \| array<LengthExpr> \| string \| object \| object \| object \| object `
+[` Point2 `](#input-json-schema-type-point2) \| ` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > ` \| ` string ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 A sketch point: \[x, y\] in mm (a coordinate may be an expression), an existing point's id ("l1.end"), \{ref\} or \{at\}, a snap as text ("mid:\<line\>", "on:\<curve\>:x,y", "x:\<a\>+\<b\>:x,y", "vertex:x,y,z"), or a model \{vertex\} or \{on\_edge\}.
 
-- ` anyOf 1 ` — ` Point2 `
-- ` anyOf 2 ` — ` array<LengthExpr> `: \[x, y\] where a coordinate may be an expression over the design's parameters and the sketch's other points ("p1.x"), such as \["w / 2", 5\]: a point that follows the parameters and is fixed; text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point.; minItems: ` 2 `; maxItems: ` 2 `
-    - ` Array item ` — ` LengthExpr `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
+- ` anyOf 2 ` — ` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > `: \[x, y\] where a coordinate may be an expression over the design's parameters and the sketch's other points ("p1.x"), such as \["w / 2", 5\]: a point that follows the parameters and is fixed; text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point. minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 3 ` — ` string `: An existing point's id such as "l1.end" or "p3", or a snap such as "mid:l1".
 - ` anyOf 4 ` — ` object `: An existing point by id.
     - ` ref ` — ` string ` (required in this object)
 - ` anyOf 5 ` — ` object `: A point by place.
-    - ` at ` — ` Point2 ` (required in this object)
+    - ` at ` — [` Point2 `](#input-json-schema-type-point2) (required in this object)
 - ` anyOf 6 ` — ` object `: A model vertex \[x, y, z\] in mm, projected into the sketch.
-    - ` vertex ` — ` Point3 ` (required in this object)
+    - ` vertex ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 - ` anyOf 7 ` — ` object `: A point on a model edge \[x, y, z\] in mm, projected into the sketch.
-    - ` on_edge ` — ` Point3 ` (required in this object)
+    - ` on_edge ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 
 ### Exact Input JSON Schema
 
@@ -344,14 +340,14 @@ What \`sketch.rectangle.edge\_center\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints added: horizontal and vertical sides (perpendicular and parallel ones for a turned rectangle), the anchor held at the middle of the first edge, and a coincident for a corner that landed on an existing point. |
-| ` corners ` | ` EdgeCenterRectCorners ` | Yes | The corners, named from the first edge. |
-| ` curves ` | ` array<string> ` | Yes | The ids of the four sides: the first edge, then on round the rectangle. |
-| ` sides ` | ` EdgeCenterRectSides ` | Yes | The sides, named from the first edge. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | The ids of the constraints added: horizontal and vertical sides (perpendicular and parallel ones for a turned rectangle), the anchor held at the middle of the first edge, and a coincident for a corner that landed on an existing point. |
+| ` corners ` | [` EdgeCenterRectCorners `](#output-json-schema-type-edgecenterrectcorners) | Yes | The corners, named from the first edge. |
+| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the four sides: the first edge, then on round the rectangle. |
+| ` sides ` | [` EdgeCenterRectSides `](#output-json-schema-type-edgecenterrectsides) | Yes | The sides, named from the first edge. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `
@@ -360,7 +356,7 @@ What \`sketch.rectangle.edge\_center\` returns.
 
 ### Structure: ` created `
 
-- ` anyOf 1 ` — ` Created `
+- ` anyOf 1 ` — [` Created `](#output-json-schema-type-created)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
@@ -373,7 +369,7 @@ What \`sketch.rectangle.edge\_center\` returns.
 
 ### Referenced types
 
-#### ` Created `
+#### Output JSON Schema type Created
 
 ` object `
 
@@ -381,15 +377,15 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array<string> ` | Yes | Curve ids. |
-| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
-| ` points ` | ` array<string> ` | Yes | Point ids. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array< `` string `` > ` | Yes | Curve ids. |
+| ` dimensions ` | ` array< `` string `` > ` | Yes | Dimension ids. |
+| ` points ` | ` array< `` string `` > ` | Yes | Point ids. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+| ` wires ` | ` array< `` string `` > ` | No | The ids of 3D curves, when the command made any. |
 
 
-#### ` EdgeCenterRectCorners `
+#### Output JSON Schema type EdgeCenterRectCorners
 
 ` object `
 
@@ -404,7 +400,7 @@ An edge-centre rectangle's corners, as point ids, named from the first edge.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` EdgeCenterRectSides `
+#### Output JSON Schema type EdgeCenterRectSides
 
 ` object `
 

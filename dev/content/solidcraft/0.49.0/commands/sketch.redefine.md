@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/sketch.redefine.html"
 }
 
-Redefine Sketch Plane
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.redefine.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.redefine.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.redefine.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.redefine.json)
 
 ## Input JSON Schema
 
@@ -20,107 +16,107 @@ Move a sketch to another plane, keeping its geometry and its dimension names: an
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` plane ` | ` CanvasPlane ` | Yes | The new plane, as \`sketch.create\` takes it. A picked face is read as it reads one. |
-| ` sketch ` | ` SketchKey ` | Yes | The sketch to move, by feature id or name. |
-| ` author_path ` | ` AuthorPath ` | No | The placement the sketch is authored in, as occurrence ids from the outermost down. Default: the sketch's saved one, else the active occurrence, else the component's only placement; a component sketch in a design with several placements needs it. |
-| ` flip ` | ` SketchFlip \| null ` | No | Not on a face: \`true\`, \`"x"\` or \`"y"\` turns the new plane half way about that in-plane axis (as \`sketch.create\`'s \`flip\`), \`false\` keeps the new plane's own side. Default: when the new plane faces the other way, it is turned so the sketch keeps facing the way it did and stays upright (the reply's \`flip\` says about which axis).; default: ` null ` |
-| ` frame ` | ` PlaneFrame \| null ` | No | For an explicit plane \`\{origin, x\_dir, y\_dir\}\`: whether it is in the world's or the component's own coordinates. Default: world. A named plane or a face takes none.; default: ` null ` |
-| ` offset ` | ` LengthExpr \| null ` | No | Move the plane this far along its normal (mm or a length expression). Default: 0. |
+| ` plane ` | [` CanvasPlane `](#input-json-schema-type-canvasplane) | Yes | The new plane, as \`sketch.create\` takes it. A picked face is read as it reads one. |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) | Yes | The sketch to move, by feature id or name. |
+| ` author_path ` | [` AuthorPath `](#input-json-schema-type-authorpath) | No | The placement the sketch is authored in, as occurrence ids from the outermost down. Default: the sketch's saved one, else the active occurrence, else the component's only placement; a component sketch in a design with several placements needs it. |
+| ` flip ` | [` SketchFlip `](#input-json-schema-type-sketchflip) \| ` null ` | No | Not on a face: \`true\`, \`"x"\` or \`"y"\` turns the new plane half way about that in-plane axis (as \`sketch.create\`'s \`flip\`), \`false\` keeps the new plane's own side. Default: when the new plane faces the other way, it is turned so the sketch keeps facing the way it did and stays upright (the reply's \`flip\` says about which axis). default: ` null ` |
+| ` frame ` | [` PlaneFrame `](#input-json-schema-type-planeframe) \| ` null ` | No | For an explicit plane \`\{origin, x\_dir, y\_dir\}\`: whether it is in the world's or the component's own coordinates. Default: world. A named plane or a face takes none. default: ` null ` |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Move the plane this far along its normal (mm or a length expression). Default: 0. |
 
 
 ### Structure: ` flip `
 
-- ` anyOf 1 ` — ` SketchFlip `
+- ` anyOf 1 ` — [` SketchFlip `](#input-json-schema-type-sketchflip)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` frame `
 
-- ` anyOf 1 ` — ` PlaneFrame `
+- ` anyOf 1 ` — [` PlaneFrame `](#input-json-schema-type-planeframe)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` offset `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` AuthorPath `
+#### Input JSON Schema type AuthorPath
 
-` array<integer> `
+` array< `` integer `` > `
 
-Occurrence ids, outermost first: at most 64 whole numbers above 0.; maxItems: ` 64 `
+Occurrence ids, outermost first: at most 64 whole numbers above 0. maxItems: ` 64 `
 
 - ` Array item ` — ` integer `: minimum: ` 1 `
 
-#### ` CanvasPlane `
+#### Input JSON Schema type CanvasPlane
 
-` string \| integer \| object \| object `
+` string ` \| ` integer ` \| ` object ` \| ` object `
 
 A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's name or feature id, a picked planar face \{"face": \[x, y, z\], "body"?, "index"?, "path"?, "fixed"?\}, or an explicit plane \{"origin"?, "x\_dir", "y\_dir"\}: two directions \[x, y, z\] that aren't parallel and an origin in mm, numbers only (default: the origin).
 
 - ` anyOf 1 ` — ` string `
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 - ` anyOf 3 ` — ` object `
-    - ` body ` — ` string `: Goes with \`index\`: give both or neither.; minLength: ` 1 `
-    - ` face ` — ` Point3 ` (required in this object)
+    - ` body ` — ` string `: Goes with \`index\`: give both or neither. minLength: ` 1 `
+    - ` face ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
     - ` fixed ` — ` boolean `
-    - ` index ` — ` integer `: Goes with \`body\`: give both or neither.; minimum: ` 0 `
-    - ` path ` — ` array<integer> `: maxItems: ` 64 `
+    - ` index ` — ` integer `: Goes with \`body\`: give both or neither. minimum: ` 0 `
+    - ` path ` — ` array< `` integer `` > `: maxItems: ` 64 `
         - ` Array item ` — ` integer `: minimum: ` 1 `
 - ` anyOf 4 ` — ` object `
-    - ` origin ` — ` Point3 \| null `
-        - ` anyOf 1 ` — ` Point3 `
+    - ` origin ` — [` Point3 `](#input-json-schema-type-point3) \| ` null `
+        - ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
         - ` anyOf 2 ` — ` null `
-    - ` x_dir ` — ` Point3 ` (required in this object)
-    - ` y_dir ` — ` Point3 ` (required in this object)
+    - ` x_dir ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
+    - ` y_dir ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 
-#### ` FlipAxis `
+#### Input JSON Schema type FlipAxis
 
 ` string `
 
-The in-plane axis a half turn is about.; enum: ` ["x", "y"] `
+The in-plane axis a half turn is about. enum: ` ["x", "y"] `
 
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` PlaneFrame `
+#### Input JSON Schema type PlaneFrame
 
 ` string `
 
 The coordinates an explicit plane \`\{origin, x\_dir, y\_dir\}\` is given in: \`world\` or \`component\`, the component's own. (No doc on the variants: they would make the schema a \`oneOf\` of constants instead of a plain \`enum\`.); enum: ` ["world", "component"] `
 
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchFlip `
+#### Input JSON Schema type SketchFlip
 
-` boolean \| FlipAxis `
+` boolean ` \| [` FlipAxis `](#input-json-schema-type-flipaxis)
 
 A sketch plane's half turn: \`true\` or either in-plane axis.
 
 - ` anyOf 1 ` — ` boolean `
-- ` anyOf 2 ` — ` FlipAxis `
+- ` anyOf 2 ` — [` FlipAxis `](#input-json-schema-type-flipaxis)
 
-#### ` SketchKey `
+#### Input JSON Schema type SketchKey
 
 ` number \| string `
 
@@ -376,29 +372,29 @@ What \`sketch.redefine\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` attachment ` | ` RedefineAttachment \| null ` | Yes | How it is attached now. |
-| ` sketch ` | ` integer ` | Yes | The sketch's feature id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` attachment ` | [` RedefineAttachment `](#output-json-schema-type-redefineattachment) \| ` null ` | Yes | How it is attached now. |
+| ` sketch ` | ` integer ` | Yes | The sketch's feature id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` created ` | ` not specified ` | No | What the session reports for every sketch command: the ids of the points, curves, constraints and dimensions the sketch gained, \`\{points, curves, constraints, dimensions\}\`. The handler leaves it out; the session adds it. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` flip ` | ` FlipAxis \| null ` | No | When the new plane was turned half way: the in-plane axis it was turned about. |
-| ` frame ` | ` PlaneFrame \| null ` | No | For an explicit plane: the coordinates it was read in. |
+| ` flip ` | [` FlipAxis `](#output-json-schema-type-flipaxis) \| ` null ` | No | When the new plane was turned half way: the in-plane axis it was turned about. |
+| ` frame ` | [` PlaneFrame `](#output-json-schema-type-planeframe) \| ` null ` | No | For an explicit plane: the coordinates it was read in. |
 | ` note ` | ` string \| null ` | No | For a world plane put into a component that is moved or turned: how it was stored. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` attachment `
 
-- ` anyOf 1 ` — ` RedefineAttachment `
+- ` anyOf 1 ` — [` RedefineAttachment `](#output-json-schema-type-redefineattachment)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` flip `
 
-- ` anyOf 1 ` — ` FlipAxis `
+- ` anyOf 1 ` — [` FlipAxis `](#output-json-schema-type-flipaxis)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` frame `
 
-- ` anyOf 1 ` — ` PlaneFrame `
+- ` anyOf 1 ` — [` PlaneFrame `](#output-json-schema-type-planeframe)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -407,25 +403,25 @@ What \`sketch.redefine\` returns.
 
 ### Referenced types
 
-#### ` FlipAxis `
+#### Output JSON Schema type FlipAxis
 
 ` string `
 
-The in-plane axis a half turn is about.; enum: ` ["x", "y"] `
+The in-plane axis a half turn is about. enum: ` ["x", "y"] `
 
 
-#### ` PlaneFrame `
+#### Output JSON Schema type PlaneFrame
 
 ` string `
 
 The coordinates an explicit plane \`\{origin, x\_dir, y\_dir\}\` is given in: \`world\` or \`component\`, the component's own. (No doc on the variants: they would make the schema a \`oneOf\` of constants instead of a plain \`enum\`.); enum: ` ["world", "component"] `
 
 
-#### ` RedefineAttachment `
+#### Output JSON Schema type RedefineAttachment
 
 ` string `
 
-How a redefined sketch is attached to its plane: \`exact\_face\` (to a face of a body, which it follows) or \`fixed\` (where it is: an origin, construction or explicit plane).; enum: ` ["exact_face", "fixed"] `
+How a redefined sketch is attached to its plane: \`exact\_face\` (to a face of a body, which it follows) or \`fixed\` (where it is: an origin, construction or explicit plane). enum: ` ["exact_face", "fixed"] `
 
 
 ### Exact Output JSON Schema

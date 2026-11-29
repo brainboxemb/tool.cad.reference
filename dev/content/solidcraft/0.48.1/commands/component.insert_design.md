@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/component.insert_design.html"
 }
 
-Insert Design
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/component.insert_design.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/component.insert_design.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/component.insert_design.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/component.insert_design.json)
 
 ## Input JSON Schema
 
@@ -20,70 +16,70 @@ Insert a design file as a new component linked to it: its solid bodies as placed
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | The design (\`.sc\`) to link, by file path.; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
-| ` angle ` | ` MoveAngle ` | No | The turn about \`axis\`: radians (a number) or an angle expression such as "90 deg". Default: 0. Not with \`matrix\` or \`to\_matrix\`. |
-| ` axis ` | ` Point3 ` | No | The axis to turn about. Default: \[0, 0, 1\]. Not with \`matrix\` or \`to\_matrix\`. |
-| ` configuration ` | ` RowRef \| null ` | No | Source configuration row, by name or stable id. Omitted or null follows the source's saved state. The link stores the resolved id, so renaming the row keeps the selection. |
-| ` matrix ` | ` MoveMatrixExprs ` | No | A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with \`translate\`, \`axis\`, \`angle\`, \`origin\` or \`to\_matrix\`. |
-| ` name ` | ` string \| null ` | No | The component's name. Default: the design's name.; default: ` null ` |
-| ` origin ` | ` Point3 ` | No | The point the turn is about, in mm. Default: \[0, 0, 0\]. Not with \`matrix\` or \`to\_matrix\`. |
-| ` parent ` | ` ComponentRef ` | No | The component to put it in, by id or name. Default: the active one. |
-| ` reuse ` | ` boolean \| null ` | No | Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false.; default: ` null ` |
-| ` to_matrix ` | ` MoveMatrixExprs ` | No | Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with \`translate\`, \`axis\`, \`angle\`, \`origin\` or \`matrix\`. |
-| ` tolerance ` | ` MatrixTolerance \| null ` | No | With \`matrix\` or \`to\_matrix\`: largest accepted \|RᵀR − I\| per entry (default 1e-9, at most 1e-3). |
-| ` translate ` | ` Translation \| null ` | No | Where to place it, in mm from the parent's origin. Default: \[0, 0, 0\], also with \`reuse\`. Not with \`matrix\` or \`to\_matrix\`. |
+| ` path ` | ` string ` | Yes | The design (\`.sc\`) to link, by file path. maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` angle ` | [` MoveAngle `](#input-json-schema-type-moveangle) | No | The turn about \`axis\`: radians (a number) or an angle expression such as "90 deg". Default: 0. Not with \`matrix\` or \`to\_matrix\`. |
+| ` axis ` | [` Point3 `](#input-json-schema-type-point3) | No | The axis to turn about. Default: \[0, 0, 1\]. Not with \`matrix\` or \`to\_matrix\`. |
+| ` configuration ` | [` RowRef `](#input-json-schema-type-rowref) \| ` null ` | No | Source configuration row, by name or stable id. Omitted or null follows the source's saved state. The link stores the resolved id, so renaming the row keeps the selection. |
+| ` matrix ` | [` MoveMatrixExprs `](#input-json-schema-type-movematrixexprs) | No | A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with \`translate\`, \`axis\`, \`angle\`, \`origin\` or \`to\_matrix\`. |
+| ` name ` | ` string \| null ` | No | The component's name. Default: the design's name. default: ` null ` |
+| ` origin ` | [` Point3 `](#input-json-schema-type-point3) | No | The point the turn is about, in mm. Default: \[0, 0, 0\]. Not with \`matrix\` or \`to\_matrix\`. |
+| ` parent ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The component to put it in, by id or name. Default: the active one. |
+| ` reuse ` | ` boolean \| null ` | No | Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false. default: ` null ` |
+| ` to_matrix ` | [` MoveMatrixExprs `](#input-json-schema-type-movematrixexprs) | No | Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with \`translate\`, \`axis\`, \`angle\`, \`origin\` or \`matrix\`. |
+| ` tolerance ` | [` MatrixTolerance `](#input-json-schema-type-matrixtolerance) \| ` null ` | No | With \`matrix\` or \`to\_matrix\`: largest accepted \|RᵀR − I\| per entry (default 1e-9, at most 1e-3). |
+| ` translate ` | [` Translation `](#input-json-schema-type-translation) \| ` null ` | No | Where to place it, in mm from the parent's origin. Default: \[0, 0, 0\], also with \`reuse\`. Not with \`matrix\` or \`to\_matrix\`. |
 
 
 ### Structure: ` configuration `
 
-- ` anyOf 1 ` — ` RowRef `
+- ` anyOf 1 ` — [` RowRef `](#input-json-schema-type-rowref)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` tolerance `
 
-- ` anyOf 1 ` — ` MatrixTolerance `
+- ` anyOf 1 ` — [` MatrixTolerance `](#input-json-schema-type-matrixtolerance)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` translate `
 
-- ` anyOf 1 ` — ` Translation `
+- ` anyOf 1 ` — [` Translation `](#input-json-schema-type-translation)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
 A component's id (a number) or its name.
 
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` MatrixTolerance `
+#### Input JSON Schema type MatrixTolerance
 
 ` number `
 
-A number above 0 and at most 0.001.; maximum: ` 0.001 `; exclusiveMinimum: ` 0 `
+A number above 0 and at most 0.001. maximum: ` 0.001 `; exclusiveMinimum: ` 0 `
 
 
-#### ` MoveAngle `
+#### Input JSON Schema type MoveAngle
 
 ` number \| string `
 
 An angle in radians (a number) or an angle expression such as "30 deg".
 
 
-#### ` MoveMatrixExprs `
+#### Input JSON Schema type MoveMatrixExprs
 
-` array<never> \| array<never> \| array<never> `
+` array<never> ` \| ` array<never> ` \| ` array<never> `
 
 A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4. The translation column (the 4th entry of each of the first three rows) may be a number in mm or a length expression; one that names a parameter is kept, and the occurrence follows the parameter.
 
@@ -92,29 +88,29 @@ A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or
     - ` Item 1 ` — ` number `
     - ` Item 2 ` — ` number `
     - ` Item 3 ` — ` number `
-    - ` Item 4 ` — ` LengthExpr `
+    - ` Item 4 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 5 ` — ` number `
     - ` Item 6 ` — ` number `
     - ` Item 7 ` — ` number `
-    - ` Item 8 ` — ` LengthExpr `
+    - ` Item 8 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 9 ` — ` number `
     - ` Item 10 ` — ` number `
     - ` Item 11 ` — ` number `
-    - ` Item 12 ` — ` LengthExpr `
+    - ` Item 12 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` array<never> `: minItems: ` 16 `; maxItems: ` 16 `
     - ` Array item ` — ` never `
     - ` Item 1 ` — ` number `
     - ` Item 2 ` — ` number `
     - ` Item 3 ` — ` number `
-    - ` Item 4 ` — ` LengthExpr `
+    - ` Item 4 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 5 ` — ` number `
     - ` Item 6 ` — ` number `
     - ` Item 7 ` — ` number `
-    - ` Item 8 ` — ` LengthExpr `
+    - ` Item 8 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 9 ` — ` number `
     - ` Item 10 ` — ` number `
     - ` Item 11 ` — ` number `
-    - ` Item 12 ` — ` LengthExpr `
+    - ` Item 12 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 13 ` — ` number `
     - ` Item 14 ` — ` number `
     - ` Item 15 ` — ` number `
@@ -126,51 +122,51 @@ A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or
         - ` Item 1 ` — ` number `
         - ` Item 2 ` — ` number `
         - ` Item 3 ` — ` number `
-        - ` Item 4 ` — ` LengthExpr `
+        - ` Item 4 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 2 ` — ` array<never> `: minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` never `
         - ` Item 1 ` — ` number `
         - ` Item 2 ` — ` number `
         - ` Item 3 ` — ` number `
-        - ` Item 4 ` — ` LengthExpr `
+        - ` Item 4 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 3 ` — ` array<never> `: minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` never `
         - ` Item 1 ` — ` number `
         - ` Item 2 ` — ` number `
         - ` Item 3 ` — ` number `
-        - ` Item 4 ` — ` LengthExpr `
-    - ` Item 4 ` — ` array<number> `: minItems: ` 4 `; maxItems: ` 4 `
+        - ` Item 4 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
+    - ` Item 4 ` — ` array< `` number `` > `: minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` number `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` RowRef `
+#### Input JSON Schema type RowRef
 
-` string \| integer `
+` string ` \| ` integer `
 
 A configuration row: its name, or its id as \`config.table\` lists it.
 
 - ` anyOf 1 ` — ` string `
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `
 
-#### ` Translation `
+#### Input JSON Schema type Translation
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A distance in mm, as \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -593,7 +589,7 @@ What \`component.insert\_design\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

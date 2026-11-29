@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/drawing.status.html"
 }
 
-Drawing Status
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.status.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.status.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.status.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.status.json)
 
 ## Input JSON Schema
 
@@ -39,16 +35,16 @@ What \`drawing.status\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dimensions ` | ` array<DimensionStatusResult> ` | Yes | Each dimension, in id order. |
-| ` views ` | ` array<ViewStatusResult> ` | Yes | Each view of the drawing, in id order. |
-| ` waiting ` | ` integer ` | Yes | How many views are out of date on the sheet page. An automatic drawing's scenes and exports draw from the model at once and don't change it.; minimum: ` 0 `; format: ` "uint" ` |
+| ` dimensions ` | ` array< `[` DimensionStatusResult `](#output-json-schema-type-dimensionstatusresult)` > ` | Yes | Each dimension, in id order. |
+| ` views ` | ` array< `[` ViewStatusResult `](#output-json-schema-type-viewstatusresult)` > ` | Yes | Each view of the drawing, in id order. |
+| ` waiting ` | ` integer ` | Yes | How many views are out of date on the sheet page. An automatic drawing's scenes and exports draw from the model at once and don't change it. minimum: ` 0 `; format: ` "uint" ` |
 | ` held ` | ` boolean ` | No | A deferred drawing: its views and dimensions out of date wait for \`drawing.update\`. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` dimensions `
 
-- ` Array item ` — ` DimensionStatusResult `
+- ` Array item ` — [` DimensionStatusResult `](#output-json-schema-type-dimensionstatusresult)
 
 ### Structure: ` param_warnings `
 
@@ -56,11 +52,11 @@ What \`drawing.status\` returns.
 
 ### Structure: ` views `
 
-- ` Array item ` — ` ViewStatusResult `
+- ` Array item ` — [` ViewStatusResult `](#output-json-schema-type-viewstatusresult)
 
 ### Referenced types
 
-#### ` DimensionStatusResult `
+#### Output JSON Schema type DimensionStatusResult
 
 ` object `
 
@@ -74,7 +70,7 @@ One dimension, in the words \`drawing.dimension.inspect\` uses.
 | ` why ` | ` string \| null ` | No |  |
 
 
-#### ` ViewStatusResult `
+#### Output JSON Schema type ViewStatusResult
 
 ` object `
 

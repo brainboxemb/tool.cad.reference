@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/tab.view.move_to_window.html"
 }
 
-Move View to Window
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/tab.view.move_to_window.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/tab.view.move_to_window.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/tab.view.move_to_window.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/tab.view.move_to_window.json)
 
 ## Input JSON Schema
 
@@ -20,52 +16,52 @@ Move a view to another window of its design.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` view ` | ` integer ` | Yes | The open view's id, as reported by \`tab.view.list\`.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` display ` | ` TabWindowDisplay \| null ` | No |  |
-| ` h ` | ` number \| null ` | No | Height in logical points.; format: ` "float" ` |
-| ` index ` | ` integer \| null ` | No | Zero-based insertion position in an existing strip, after removing the view if it was there.; minimum: ` 0 `; format: ` "uint" ` |
-| ` level ` | ` TabNewWindowLevel \| null ` | No | The chrome level of a new window. Defaults to Views only. |
-| ` placement ` | ` TabViewPlacement \| null ` | No | A tile placement in an existing destination window. |
-| ` w ` | ` number \| null ` | No | Width in logical points.; format: ` "float" ` |
-| ` window ` | ` TabWindowTarget ` | No | Open a new window by default, or move to an existing window (main is 0).; default: ` "new" ` |
-| ` x ` | ` number \| null ` | No | Horizontal position in logical points relative to the selected display.; format: ` "float" ` |
-| ` y ` | ` number \| null ` | No | Vertical position in logical points relative to the selected display.; format: ` "float" ` |
+| ` view ` | ` integer ` | Yes | The open view's id, as reported by \`tab.view.list\`. minimum: ` 0 `; format: ` "uint64" ` |
+| ` display ` | [` TabWindowDisplay `](#input-json-schema-type-tabwindowdisplay) \| ` null ` | No |  |
+| ` h ` | ` number \| null ` | No | Height in logical points. format: ` "float" ` |
+| ` index ` | ` integer \| null ` | No | Zero-based insertion position in an existing strip, after removing the view if it was there. minimum: ` 0 `; format: ` "uint" ` |
+| ` level ` | [` TabNewWindowLevel `](#input-json-schema-type-tabnewwindowlevel) \| ` null ` | No | The chrome level of a new window. Defaults to Views only. |
+| ` placement ` | [` TabViewPlacement `](#input-json-schema-type-tabviewplacement) \| ` null ` | No | A tile placement in an existing destination window. |
+| ` w ` | ` number \| null ` | No | Width in logical points. format: ` "float" ` |
+| ` window ` | [` TabWindowTarget `](#input-json-schema-type-tabwindowtarget) | No | Open a new window by default, or move to an existing window (main is 0). default: ` "new" ` |
+| ` x ` | ` number \| null ` | No | Horizontal position in logical points relative to the selected display. format: ` "float" ` |
+| ` y ` | ` number \| null ` | No | Vertical position in logical points relative to the selected display. format: ` "float" ` |
 
 
 ### Structure: ` display `
 
-- ` anyOf 1 ` — ` TabWindowDisplay `
+- ` anyOf 1 ` — [` TabWindowDisplay `](#input-json-schema-type-tabwindowdisplay)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` level `
 
-- ` anyOf 1 ` — ` TabNewWindowLevel `
+- ` anyOf 1 ` — [` TabNewWindowLevel `](#input-json-schema-type-tabnewwindowlevel)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` placement `
 
-- ` anyOf 1 ` — ` TabViewPlacement `
+- ` anyOf 1 ` — [` TabViewPlacement `](#input-json-schema-type-tabviewplacement)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` TabNewWindowLevel `
+#### Input JSON Schema type TabNewWindowLevel
 
 ` string `
 
-The supported level of a new pop-out.; enum: ` ["views_only"] `
+The supported level of a new pop-out. enum: ` ["views_only"] `
 
 
-#### ` TabViewEdge `
+#### Input JSON Schema type TabViewEdge
 
 ` string `
 
-Which side of the active view another view is shown on.; enum: ` ["left", "right", "top", "bottom"] `
+Which side of the active view another view is shown on. enum: ` ["left", "right", "top", "bottom"] `
 
 
-#### ` TabViewPlacement `
+#### Input JSON Schema type TabViewPlacement
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 The destination of a view within the window showing the design.
 
@@ -76,22 +72,22 @@ The destination of a view within the window showing the design.
     - ` kind ` — ` "replace" ` (required in this object)
     - ` target ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint64" `
 - ` oneOf 3 ` — ` object `: Split this cell and place the view on the given edge.
-    - ` edge ` — ` TabViewEdge ` (required in this object)
+    - ` edge ` — [` TabViewEdge `](#input-json-schema-type-tabviewedge) (required in this object)
     - ` kind ` — ` "split" ` (required in this object)
     - ` target ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint64" `
 
-#### ` TabWindowDisplay `
+#### Input JSON Schema type TabWindowDisplay
 
-` string \| integer `
+` string ` \| ` integer `
 
 A display by name or zero-based index.
 
 - ` anyOf 1 ` — ` string `
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `; format: ` "uint32" `
 
-#### ` TabWindowTarget `
+#### Input JSON Schema type TabWindowTarget
 
-` string \| integer `
+` string ` \| ` integer `
 
 The destination can be a new pop-out or the id of an open window.
 
@@ -322,26 +318,26 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 The checked request from the engine or the completed move from its host.
 
-- ` anyOf 1 ` — ` TabWindowMoveResult `
-- ` anyOf 2 ` — ` TabViewMoveToWindowParams `
+- ` anyOf 1 ` — [` TabWindowMoveResult `](#output-json-schema-type-tabwindowmoveresult)
+- ` anyOf 2 ` — [` TabViewMoveToWindowParams `](#output-json-schema-type-tabviewmovetowindowparams)
 
 ### Referenced types
 
-#### ` TabNewWindowLevel `
+#### Output JSON Schema type TabNewWindowLevel
 
 ` string `
 
-The supported level of a new pop-out.; enum: ` ["views_only"] `
+The supported level of a new pop-out. enum: ` ["views_only"] `
 
 
-#### ` TabViewEdge `
+#### Output JSON Schema type TabViewEdge
 
 ` string `
 
-Which side of the active view another view is shown on.; enum: ` ["left", "right", "top", "bottom"] `
+Which side of the active view another view is shown on. enum: ` ["left", "right", "top", "bottom"] `
 
 
-#### ` TabViewMoveToWindowParams `
+#### Output JSON Schema type TabViewMoveToWindowParams
 
 ` object `
 
@@ -349,22 +345,22 @@ Move a view to another window of its design.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` view ` | ` integer ` | Yes | The open view's id, as reported by \`tab.view.list\`.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` window ` | ` TabWindowTarget ` | Yes | Open a new window by default, or move to an existing window (main is 0).; default: ` "new" ` |
-| ` display ` | ` TabWindowDisplay \| null ` | No |  |
+| ` view ` | ` integer ` | Yes | The open view's id, as reported by \`tab.view.list\`. minimum: ` 0 `; format: ` "uint64" ` |
+| ` window ` | [` TabWindowTarget `](#output-json-schema-type-tabwindowtarget) | Yes | Open a new window by default, or move to an existing window (main is 0). default: ` "new" ` |
+| ` display ` | [` TabWindowDisplay `](#output-json-schema-type-tabwindowdisplay) \| ` null ` | No |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` h ` | ` number \| null ` | No | Height in logical points.; format: ` "float" ` |
-| ` index ` | ` integer \| null ` | No | Zero-based insertion position in an existing strip, after removing the view if it was there.; minimum: ` 0 `; format: ` "uint" ` |
-| ` level ` | ` TabNewWindowLevel \| null ` | No | The chrome level of a new window. Defaults to Views only. |
-| ` placement ` | ` TabViewPlacement \| null ` | No | A tile placement in an existing destination window. |
-| ` w ` | ` number \| null ` | No | Width in logical points.; format: ` "float" ` |
-| ` x ` | ` number \| null ` | No | Horizontal position in logical points relative to the selected display.; format: ` "float" ` |
-| ` y ` | ` number \| null ` | No | Vertical position in logical points relative to the selected display.; format: ` "float" ` |
+| ` h ` | ` number \| null ` | No | Height in logical points. format: ` "float" ` |
+| ` index ` | ` integer \| null ` | No | Zero-based insertion position in an existing strip, after removing the view if it was there. minimum: ` 0 `; format: ` "uint" ` |
+| ` level ` | [` TabNewWindowLevel `](#output-json-schema-type-tabnewwindowlevel) \| ` null ` | No | The chrome level of a new window. Defaults to Views only. |
+| ` placement ` | [` TabViewPlacement `](#output-json-schema-type-tabviewplacement) \| ` null ` | No | A tile placement in an existing destination window. |
+| ` w ` | ` number \| null ` | No | Width in logical points. format: ` "float" ` |
+| ` x ` | ` number \| null ` | No | Horizontal position in logical points relative to the selected display. format: ` "float" ` |
+| ` y ` | ` number \| null ` | No | Vertical position in logical points relative to the selected display. format: ` "float" ` |
 
 
-#### ` TabViewPlacement `
+#### Output JSON Schema type TabViewPlacement
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 The destination of a view within the window showing the design.
 
@@ -377,21 +373,21 @@ The destination of a view within the window showing the design.
     - ` kind ` — ` "replace" ` (required in this object)
     - ` target ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint64" `
 - ` oneOf 3 ` — ` object `: Split this cell and place the view on the given edge.
-    - ` edge ` — ` TabViewEdge ` (required in this object)
+    - ` edge ` — [` TabViewEdge `](#output-json-schema-type-tabviewedge) (required in this object)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` kind ` — ` "split" ` (required in this object)
     - ` target ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint64" `
 
-#### ` TabWindowDisplay `
+#### Output JSON Schema type TabWindowDisplay
 
-` string \| integer `
+` string ` \| ` integer `
 
 A display by name or zero-based index.
 
 - ` anyOf 1 ` — ` string `
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `; format: ` "uint32" `
 
-#### ` TabWindowGeometry `
+#### Output JSON Schema type TabWindowGeometry
 
 ` object `
 
@@ -408,7 +404,7 @@ The geometry of a native window in logical points.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` TabWindowMoveResult `
+#### Output JSON Schema type TabWindowMoveResult
 
 ` object `
 
@@ -419,15 +415,15 @@ The result of moving a view in a host with design tabs.
 | ` closed_source ` | ` boolean ` | Yes |  |
 | ` created ` | ` boolean ` | Yes |  |
 | ` from ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` placement ` | ` TabWindowGeometry \| null ` | Yes |  |
+| ` placement ` | [` TabWindowGeometry `](#output-json-schema-type-tabwindowgeometry) \| ` null ` | Yes |  |
 | ` view ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` window ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` TabWindowTarget `
+#### Output JSON Schema type TabWindowTarget
 
-` string \| integer `
+` string ` \| ` integer `
 
 The destination can be a new pop-out or the id of an open window.
 

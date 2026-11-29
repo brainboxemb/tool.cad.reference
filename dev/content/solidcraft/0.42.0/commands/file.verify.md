@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/file.verify.html"
 }
 
-Verify Signature
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/file.verify.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/file.verify.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/file.verify.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/file.verify.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Verify Signature
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` path ` | ` string \| null ` | No | The design file to verify. Default: the design's current file.; default: ` null ` |
+| ` path ` | ` string \| null ` | No | The design file to verify. Default: the design's current file. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -54,7 +50,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` path ` | ` string ` | Yes |  |
-| ` records ` | ` array<SignatureRecord> ` | Yes | The records, oldest first; the last is the newest save. |
+| ` records ` | ` array< `[` SignatureRecord `](#output-json-schema-type-signaturerecord)` > ` | Yes | The records, oldest first; the last is the newest save. |
 | ` status ` | ` string ` | Yes | \`unsigned\`, \`valid\`, \`not\_covered\`, \`invalid\` or \`unsupported\`. |
 | ` truncated ` | ` boolean ` | Yes | Older records were dropped: the history is incomplete but the newest record names this file's first record. |
 | ` reason ` | ` string \| null ` | No | Why the signature is invalid or unsupported. |
@@ -62,11 +58,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` records `
 
-- ` Array item ` — ` SignatureRecord `
+- ` Array item ` — [` SignatureRecord `](#output-json-schema-type-signaturerecord)
 
 ### Referenced types
 
-#### ` SignatureRecord `
+#### Output JSON Schema type SignatureRecord
 
 ` object `
 
@@ -79,7 +75,7 @@ One signed save, as a signature check reports it.
 | ` key_id ` | ` string ` | Yes | The OpenPGP signing key's fingerprint, or the COSE key's SHA-256, in hex. |
 | ` method ` | ` string ` | Yes | \`ed25519\` for a COSE record, \`openpgp\` for a GnuPG one. |
 | ` author ` | ` string \| null ` | No | The name the signer wrote, if any. |
-| ` created ` | ` integer \| null ` | No | The signer's clock, in Unix seconds, if it wrote one; not authenticated.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` created ` | ` integer \| null ` | No | The signer's clock, in Unix seconds, if it wrote one; not authenticated. minimum: ` 0 `; format: ` "uint64" ` |
 | ` user_id ` | ` string \| null ` | No | The OpenPGP key's primary user id. |
 
 

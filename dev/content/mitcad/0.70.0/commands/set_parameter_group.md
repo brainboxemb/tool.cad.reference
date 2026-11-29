@@ -23,7 +23,7 @@ Moves user parameters into a group in one undo step (the group made when it does
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "set_parameter_group" ` | Yes |  |
-| ` names ` | ` array<string> ` | Yes | The user parameters; minItems: ` 1 ` |
+| ` names ` | ` array< `` string `` > ` | Yes | The user parameters; minItems: ` 1 ` |
 | ` group ` | ` string ` | No | The group's path; empty for none; default: ` "" ` |
 
 

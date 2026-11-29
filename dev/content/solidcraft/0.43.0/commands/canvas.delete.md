@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/canvas.delete.html"
 }
 
-Delete Canvas
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/canvas.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/canvas.delete.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/canvas.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/canvas.delete.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ Remove a canvas or decal from the design. One undo step.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` canvas ` | ` CanvasRef ` | Yes | The canvas, by id or name. |
+| ` canvas ` | [` CanvasRef `](#input-json-schema-type-canvasref) | Yes | The canvas, by id or name. |
 
 
 ### Referenced types
 
-#### ` CanvasRef `
+#### Input JSON Schema type CanvasRef
 
 ` number \| string `
 
@@ -70,8 +66,8 @@ What \`canvas.delete\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` deleted ` | ` integer ` | Yes | The id the canvas had.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` deleted ` | ` integer ` | Yes | The id the canvas had. minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

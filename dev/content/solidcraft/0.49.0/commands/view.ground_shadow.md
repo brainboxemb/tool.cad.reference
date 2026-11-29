@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/view.ground_shadow.html"
 }
 
-Ground Shadow
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/view.ground_shadow.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/view.ground_shadow.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/view.ground_shadow.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/view.ground_shadow.json)
 
 ## Input JSON Schema
 
@@ -51,7 +47,7 @@ What the viewport display toggles answer: the flag they were given, and nothing 
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` on ` | ` boolean \| null ` | No |  |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

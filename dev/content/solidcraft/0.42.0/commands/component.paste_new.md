@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/component.paste_new.html"
 }
 
-Paste New
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/component.paste_new.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/component.paste_new.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/component.paste_new.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/component.paste_new.json)
 
 ## Input JSON Schema
 
@@ -20,54 +16,54 @@ Paste New: an independent copy of a component, with its nested components, featu
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` ComponentRef ` | Yes | The component to copy, by id or name (not the design). |
-| ` in_place ` | ` boolean \| null ` | No | \`false\`: the copy has the source transform within its parent. \`true\`: it sits where the source placement is in the world, and \`translate\` is along the world axes. Default: \`false\`.; default: ` null ` |
-| ` occurrence ` | ` OccurrenceRef ` | No | The source placement, by id or name; it must place \`component\`. Default: the component's first placement. |
-| ` parent ` | ` ComponentRef ` | No | The component the copy goes in, by id or name. Default: the source placement's parent. It may not be the component or one inside it. |
-| ` parent_path ` | ` PlacementPath ` | No | With \`in\_place: true\`: the placement of \`parent\` to place the copy by, as occurrence ids from the top (up to 64; none is the design). Read only with \`in\_place: true\`. |
-| ` path ` | ` OccurrencePath ` | No | The source placement's exact path, as occurrence ids from the top of the design (1 to 64), ending in the placement copied. |
-| ` translate ` | ` Point3 ` | No | Move the copy by this much, in mm (up to 1e9). Default: no move. |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component to copy, by id or name (not the design). |
+| ` in_place ` | ` boolean \| null ` | No | \`false\`: the copy has the source transform within its parent. \`true\`: it sits where the source placement is in the world, and \`translate\` is along the world axes. Default: \`false\`. default: ` null ` |
+| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | No | The source placement, by id or name; it must place \`component\`. Default: the component's first placement. |
+| ` parent ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The component the copy goes in, by id or name. Default: the source placement's parent. It may not be the component or one inside it. |
+| ` parent_path ` | [` PlacementPath `](#input-json-schema-type-placementpath) | No | With \`in\_place: true\`: the placement of \`parent\` to place the copy by, as occurrence ids from the top (up to 64; none is the design). Read only with \`in\_place: true\`. |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The source placement's exact path, as occurrence ids from the top of the design (1 to 64), ending in the placement copied. |
+| ` translate ` | [` Point3 `](#input-json-schema-type-point3) | No | Move the copy by this much, in mm (up to 1e9). Default: no move. |
 
 
 ### Referenced types
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
 A component's id (a number) or its name.
 
 
-#### ` OccurrencePath `
+#### Input JSON Schema type OccurrencePath
 
-` array<integer> `
+` array< `` integer `` > `
 
-An exact placement path: 1 to 64 occurrence ids from the root down.; minItems: ` 1 `; maxItems: ` 64 `
+An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 
-#### ` OccurrenceRef `
+#### Input JSON Schema type OccurrenceRef
 
 ` number \| string `
 
 An occurrence's id (a number) or its name.
 
 
-#### ` PlacementPath `
+#### Input JSON Schema type PlacementPath
 
-` array<integer> `
+` array< `` integer `` > `
 
-An exact placement path: up to 64 occurrence ids from the root down; empty for the design itself.; maxItems: ` 64 `
+An exact placement path: up to 64 occurrence ids from the root down; empty for the design itself. maxItems: ` 64 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -208,14 +204,14 @@ What \`component.paste\_new\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` integer ` | Yes | How many bodies the copy has.; minimum: ` 0 `; format: ` "uint" ` |
-| ` component ` | ` integer ` | Yes | The copy of the component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` components ` | ` integer ` | Yes | How many components were made: the copy and what is inside it.; minimum: ` 0 `; format: ` "uint" ` |
-| ` features ` | ` array<integer> ` | Yes | The new features, by id. |
-| ` frozen_bodies ` | ` array<string> ` | Yes | The bodies copied as frozen geometry (their features stay with the original). |
-| ` notices ` | ` array<string> ` | Yes | What was left behind or kept pointing outside the copy: links to bodies, sketches, planes, parameters and features outside it, and joints and motion across its boundary. |
-| ` occurrence ` | ` integer ` | Yes | Its placement, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` bodies ` | ` integer ` | Yes | How many bodies the copy has. minimum: ` 0 `; format: ` "uint" ` |
+| ` component ` | ` integer ` | Yes | The copy of the component, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` components ` | ` integer ` | Yes | How many components were made: the copy and what is inside it. minimum: ` 0 `; format: ` "uint" ` |
+| ` features ` | ` array< `` integer `` > ` | Yes | The new features, by id. |
+| ` frozen_bodies ` | ` array< `` string `` > ` | Yes | The bodies copied as frozen geometry (their features stay with the original). |
+| ` notices ` | ` array< `` string `` > ` | Yes | What was left behind or kept pointing outside the copy: links to bodies, sketches, planes, parameters and features outside it, and joints and motion across its boundary. |
+| ` occurrence ` | ` integer ` | Yes | Its placement, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` features `

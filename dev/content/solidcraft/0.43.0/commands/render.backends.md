@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.43.0/commands/render.backends.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.43.0/commands/render.backends.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.backends.json)
+
 Render Backends
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/render.backends.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.backends.json)
 
 ## Input JSON Schema
 

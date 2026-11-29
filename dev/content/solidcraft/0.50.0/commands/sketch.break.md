@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.break.html"
 }
 
-Break
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.break.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.break.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.break.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.break.json)
 
 ## Input JSON Schema
 
@@ -21,37 +17,37 @@ Split a curve in two or more, at the boundaries around the pick (\`at\`) or at g
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` curve ` | ` string ` | Yes | The curve to break, by id. |
-| ` at ` | ` Point2 ` | No | A point on the piece to split out, in mm. Each side ends at the nearest crossing or point constrained onto the curve. Used when \`points\` is not given. |
-| ` points ` | ` array<Point2> ` | No | Positions to break at, 1 to 1000, in mm, projected onto the curve; duplicates are merged. When this key is there, \`at\` is not used.; maxItems: ` 1000 ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` at ` | [` Point2 `](#input-json-schema-type-point2) | No | A point on the piece to split out, in mm. Each side ends at the nearest crossing or point constrained onto the curve. Used when \`points\` is not given. |
+| ` points ` | ` array< `[` Point2 `](#input-json-schema-type-point2)` > ` | No | Positions to break at, 1 to 1000, in mm, projected onto the curve; duplicates are merged. When this key is there, \`at\` is not used. maxItems: ` 1000 ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` points `
 
-- ` Array item ` — ` Point2 `
+- ` Array item ` — [` Point2 `](#input-json-schema-type-point2)
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -170,16 +166,16 @@ What \`sketch.break\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array<string> ` | Yes | The curve's id and its new pieces' ids, in order along it. |
+| ` curves ` | ` array< `` string `` > ` | Yes | The curve's id and its new pieces' ids, in order along it. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` created `
 
-- ` anyOf 1 ` — ` Created `
+- ` anyOf 1 ` — [` Created `](#output-json-schema-type-created)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
@@ -192,7 +188,7 @@ What \`sketch.break\` returns.
 
 ### Referenced types
 
-#### ` Created `
+#### Output JSON Schema type Created
 
 ` object `
 
@@ -200,12 +196,12 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array<string> ` | Yes | Curve ids. |
-| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
-| ` points ` | ` array<string> ` | Yes | Point ids. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array< `` string `` > ` | Yes | Curve ids. |
+| ` dimensions ` | ` array< `` string `` > ` | Yes | Dimension ids. |
+| ` points ` | ` array< `` string `` > ` | Yes | Point ids. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+| ` wires ` | ` array< `` string `` > ` | No | The ids of 3D curves, when the command made any. |
 
 
 ### Exact Output JSON Schema

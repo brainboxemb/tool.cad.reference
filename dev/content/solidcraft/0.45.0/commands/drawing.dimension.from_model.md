@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/drawing.dimension.from_model.html"
 }
 
-Model Dimensions
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.dimension.from_model.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.dimension.from_model.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.dimension.from_model.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.dimension.from_model.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Bring the model's own dimensions into a view.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` view ` | ` DrawingViewId ` | Yes |  |
+| ` view ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
 | ` body ` | ` string ` | No | Only dimensions of this body, by name. |
 | ` feature ` | ` string ` | No | Only this feature's own dimensions and its sketch's, by id or name. |
 | ` sketch ` | ` string ` | No | Only this sketch's dimensions, by id or name. |
@@ -28,11 +24,11 @@ Bring the model's own dimensions into a view.
 
 ### Referenced types
 
-#### ` DrawingViewId `
+#### Input JSON Schema type DrawingViewId
 
 ` string `
 
-A view's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A view's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
 ### Exact Input JSON Schema
@@ -82,14 +78,14 @@ What \`drawing.dimension.from\_model\` returns, each list in timeline order, the
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` added ` | ` array<Added> ` | Yes |  |
-| ` skipped ` | ` array<Skipped> ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` added ` | ` array< `[` Added `](#output-json-schema-type-added)` > ` | Yes |  |
+| ` skipped ` | ` array< `[` Skipped `](#output-json-schema-type-skipped)` > ` | Yes |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` added `
 
-- ` Array item ` — ` Added `
+- ` Array item ` — [` Added `](#output-json-schema-type-added)
 
 ### Structure: ` param_warnings `
 
@@ -97,11 +93,11 @@ What \`drawing.dimension.from\_model\` returns, each list in timeline order, the
 
 ### Structure: ` skipped `
 
-- ` Array item ` — ` Skipped `
+- ` Array item ` — [` Skipped `](#output-json-schema-type-skipped)
 
 ### Referenced types
 
-#### ` Added `
+#### Output JSON Schema type Added
 
 ` object `
 
@@ -110,10 +106,10 @@ A model dimension brought in.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` dimension ` | ` string ` | Yes | The new dimension, by id. |
-| ` from ` | ` ModelSource ` | Yes |  |
+| ` from ` | [` ModelSource `](#output-json-schema-type-modelsource) | Yes |  |
 
 
-#### ` ModelSource `
+#### Output JSON Schema type ModelSource
 
 ` object `
 
@@ -121,16 +117,16 @@ A model dimension: a sketch and its constraint's id, or a feature and its parame
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` kind ` | ` SourceKind ` | Yes |  |
+| ` kind ` | [` SourceKind `](#output-json-schema-type-sourcekind) | Yes |  |
 | ` constraint ` | ` string \| null ` | No | The constraint's id, for a sketch's dimension. |
-| ` feature ` | ` integer \| null ` | No | The feature's id, for a feature's parameter.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` feature ` | ` integer \| null ` | No | The feature's id, for a feature's parameter. minimum: ` 0 `; format: ` "uint64" ` |
 | ` param ` | ` string \| null ` | No | The parameter's label, for a feature's parameter. |
-| ` sketch ` | ` integer \| null ` | No | The sketch's feature id, for a sketch's dimension.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` sketch ` | ` integer \| null ` | No | The sketch's feature id, for a sketch's dimension. minimum: ` 0 `; format: ` "uint64" ` |
 
 
-#### ` SkipReason `
+#### Output JSON Schema type SkipReason
 
-` "already_shown" \| "not_supported" \| "driven" \| "not_face_on" \| "not_found" \| "not_drawn" \| "unmeasurable" \| "value_differs" \| "in_component" `
+` "already_shown" ` \| ` "not_supported" ` \| ` "driven" ` \| ` "not_face_on" ` \| ` "not_found" ` \| ` "not_drawn" ` \| ` "unmeasurable" ` \| ` "value_differs" ` \| ` "in_component" `
 
 Why a model dimension wasn't brought in. A closed list, so a script can act on it.
 
@@ -144,7 +140,7 @@ Why a model dimension wasn't brought in. A closed list, so a script can act on i
 - ` oneOf 8 ` — ` "value_differs" `: What it found reads another value.
 - ` oneOf 9 ` — ` "in_component" `: A sketch in a component placed through an occurrence.
 
-#### ` Skipped `
+#### Output JSON Schema type Skipped
 
 ` object `
 
@@ -152,17 +148,17 @@ A model dimension left out, and why.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` from ` | ` ModelSource ` | Yes |  |
-| ` reason ` | ` SkipReason ` | Yes |  |
+| ` from ` | [` ModelSource `](#output-json-schema-type-modelsource) | Yes |  |
+| ` reason ` | [` SkipReason `](#output-json-schema-type-skipreason) | Yes |  |
 | ` why ` | ` string ` | Yes | Why, in words. |
 | ` shown_as ` | ` string \| null ` | No | The dimension that already shows it, by id. |
 
 
-#### ` SourceKind `
+#### Output JSON Schema type SourceKind
 
 ` string `
 
-What defines a model dimension. A closed list.; enum: ` ["sketch", "feature"] `
+What defines a model dimension. A closed list. enum: ` ["sketch", "feature"] `
 
 
 ### Exact Output JSON Schema

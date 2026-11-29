@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/inspect.section.save.html"
 }
 
-Save Section Analysis
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/inspect.section.save.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/inspect.section.save.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/inspect.section.save.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/inspect.section.save.json)
 
 ## Input JSON Schema
 
@@ -52,10 +48,10 @@ What \`inspect.section.save\` and \`inspect.section.rename\` return.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` planes ` | ` integer ` | Yes | How many planes it holds, hidden ones included.; minimum: ` 0 `; format: ` "uint" ` |
+| ` planes ` | ` integer ` | Yes | How many planes it holds, hidden ones included. minimum: ` 0 `; format: ` "uint" ` |
 | ` section ` | ` string ` | Yes | The name the section is kept under. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` param_warnings `

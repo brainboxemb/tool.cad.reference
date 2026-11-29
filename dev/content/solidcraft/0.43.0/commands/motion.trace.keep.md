@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/motion.trace.keep.html"
 }
 
-Keep Motion Trace
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/motion.trace.keep.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/motion.trace.keep.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/motion.trace.keep.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/motion.trace.keep.json)
 
 ## Input JSON Schema
 
@@ -20,28 +16,28 @@ Keep a trace as a spline in a new 3D sketch of the root component. One undo step
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` occurrence ` | ` number \| string \| array<integer> ` | Yes | The part the point is on: an occurrence's id (a number) or name (0 or "root": the root), at its first placement, or an occurrence path of ids (one instance inside sub-assemblies, at most 64). |
-| ` point ` | ` array<number> \| object ` | Yes | The traced point, in world coordinates (mm) where the parts are placed now: \[x, y, z\] or \{x, y, z\}, smaller than 1e7 mm from the origin. |
-| ` auto_update ` | ` boolean \| null ` | No | True: the spline follows later edits of the mechanism and of the motion. False: a fixed curve. Default: true.; default: ` null ` |
-| ` from ` | ` JointValue ` | No | With \`joint\`: the value the motion starts at. |
-| ` index ` | ` integer \| null ` | No | With \`joint\`: which of its values is driven (0 for a revolute's angle), below the joint's value count. Default: 0.; default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` joint ` | ` JointRef ` | No | The joint to drive, with \`from\` and \`to\`. |
-| ` name ` | ` string \| null ` | No | The new sketch's name; blank text is read as no name. Default: "Motion Trace" and the first number no feature's name has.; default: ` null ` |
-| ` point_ref ` | ` JointOrigin \| null ` | No | With \`auto\_update\`: the traced point as a joint origin snap on the traced occurrence, kept in place of \`point\` (it must resolve to \`point\`). Default: \`point\` in the occurrence's coordinates. |
-| ` samples ` | ` number ` | No | How many points the motion is sampled at: 2 to 500 (a fraction rounds). Default: the study's steps + 1, or 100 for a joint.; minimum: ` 2 `; maximum: ` 500.0 ` |
+| ` occurrence ` | ` number \| string ` \| ` array< `` integer `` > ` | Yes | The part the point is on: an occurrence's id (a number) or name (0 or "root": the root), at its first placement, or an occurrence path of ids (one instance inside sub-assemblies, at most 64). |
+| ` point ` | ` array< `` number `` > ` \| ` object ` | Yes | The traced point, in world coordinates (mm) where the parts are placed now: \[x, y, z\] or \{x, y, z\}, smaller than 1e7 mm from the origin. |
+| ` auto_update ` | ` boolean \| null ` | No | True: the spline follows later edits of the mechanism and of the motion. False: a fixed curve. Default: true. default: ` null ` |
+| ` from ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | With \`joint\`: the value the motion starts at. |
+| ` index ` | ` integer \| null ` | No | With \`joint\`: which of its values is driven (0 for a revolute's angle), below the joint's value count. Default: 0. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` joint ` | [` JointRef `](#input-json-schema-type-jointref) | No | The joint to drive, with \`from\` and \`to\`. |
+| ` name ` | ` string \| null ` | No | The new sketch's name; blank text is read as no name. Default: "Motion Trace" and the first number no feature's name has. default: ` null ` |
+| ` point_ref ` | [` JointOrigin `](#input-json-schema-type-jointorigin) \| ` null ` | No | With \`auto\_update\`: the traced point as a joint origin snap on the traced occurrence, kept in place of \`point\` (it must resolve to \`point\`). Default: \`point\` in the occurrence's coordinates. |
+| ` samples ` | ` number ` | No | How many points the motion is sampled at: 2 to 500 (a fraction rounds). Default: the study's steps + 1, or 100 for a joint. minimum: ` 2 `; maximum: ` 500.0 ` |
 | ` study ` | ` number \| string ` | No | The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. |
-| ` to ` | ` JointValue ` | No | With \`joint\`: the value the motion ends at. |
+| ` to ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | With \`joint\`: the value the motion ends at. |
 
 
 ### Structure: ` occurrence `
 
 - ` anyOf 1 ` — ` number \| string `
-- ` anyOf 2 ` — ` array<integer> `: maxItems: ` 64 `
+- ` anyOf 2 ` — ` array< `` integer `` > `: maxItems: ` 64 `
     - ` Array item ` — ` integer `: minimum: ` 0 `
 
 ### Structure: ` point `
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object)
@@ -50,30 +46,30 @@ Keep a trace as a spline in a new 3D sketch of the root component. One undo step
 
 ### Structure: ` point_ref `
 
-- ` anyOf 1 ` — ` JointOrigin `
+- ` anyOf 1 ` — [` JointOrigin `](#input-json-schema-type-jointorigin)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` JointOrigin `
+#### Input JSON Schema type JointOrigin
 
-` string \| object `
+` string ` \| ` object `
 
 A joint origin, as joint.create takes a side: a joint origin's name, or an object with occurrence and face, circle, edge or point (world coordinates, or a face's name), with path?, z?, x?, end?, on?, corner?, or with a frame \{origin, z, x?\}.
 
 - ` anyOf 1 ` — ` string `: minLength: ` 1 `
 - ` anyOf 2 ` — ` object `
 
-#### ` JointRef `
+#### Input JSON Schema type JointRef
 
 ` number \| string `
 
 A joint's id (a number) or its name.
 
 
-#### ` JointValue `
+#### Input JSON Schema type JointValue
 
-` number \| string `
+` number ` \| ` string `
 
 A number (degrees for an angle, mm for a distance; below 1e9 in size), or an expression (text) over the design's parameters, such as "width / 2" or "30 deg".
 
@@ -253,16 +249,16 @@ What \`motion.trace.keep\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array<string> ` | Yes | The spline's curve id. |
+| ` curves ` | ` array< `` string `` > ` | Yes | The spline's curve id. |
 | ` name ` | ` string ` | Yes | The new sketch's name. |
 | ` occurrence ` | ` string ` | Yes | The traced occurrence, by name ("root" for the root). |
-| ` points ` | ` integer ` | Yes | How many points the spline runs through: the samples, less those where the point stood still.; minimum: ` 0 `; format: ` "uint" ` |
-| ` samples ` | ` integer ` | Yes | How many samples were taken.; minimum: ` 0 `; format: ` "uint" ` |
-| ` sketch ` | ` integer ` | Yes | The new sketch's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` stopped_at ` | ` integer \| null ` | Yes | The sample where the motion stopped short, or \`null\`: the trace ends there.; minimum: ` 0 `; format: ` "uint" ` |
-| ` stopped_by_contact ` | ` ContactStop \| null ` | Yes | Where contact stopped the joints, or \`null\`. |
-| ` stopped_by_loop ` | ` LoopStop \| null ` | Yes | Where a loop stopped the joints, or \`null\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` points ` | ` integer ` | Yes | How many points the spline runs through: the samples, less those where the point stood still. minimum: ` 0 `; format: ` "uint" ` |
+| ` samples ` | ` integer ` | Yes | How many samples were taken. minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | ` integer ` | Yes | The new sketch's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` stopped_at ` | ` integer \| null ` | Yes | The sample where the motion stopped short, or \`null\`: the trace ends there. minimum: ` 0 `; format: ` "uint" ` |
+| ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | Where contact stopped the joints, or \`null\`. |
+| ` stopped_by_loop ` | [` LoopStop `](#output-json-schema-type-loopstop) \| ` null ` | Yes | Where a loop stopped the joints, or \`null\`. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` curves `
@@ -275,17 +271,17 @@ What \`motion.trace.keep\` returns.
 
 ### Structure: ` stopped_by_contact `
 
-- ` anyOf 1 ` — ` ContactStop `
+- ` anyOf 1 ` — [` ContactStop `](#output-json-schema-type-contactstop)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` stopped_by_loop `
 
-- ` anyOf 1 ` — ` LoopStop `
+- ` anyOf 1 ` — [` LoopStop `](#output-json-schema-type-loopstop)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` ContactStop `
+#### Output JSON Schema type ContactStop
 
 ` object `
 
@@ -295,10 +291,10 @@ Where contact stopped the joints: two parts touched.
 | --- | --- | --- | --- |
 | ` a ` | ` string ` | Yes | The two parts, by name. |
 | ` b ` | ` string ` | Yes |  |
-| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1.; format: ` "double" ` |
+| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. format: ` "double" ` |
 
 
-#### ` LoopStop `
+#### Output JSON Schema type LoopStop
 
 ` object `
 
@@ -306,7 +302,7 @@ Where a closed loop of joints could no longer close.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1.; format: ` "double" ` |
+| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. format: ` "double" ` |
 | ` joint ` | ` string ` | Yes | The joint whose loop opens first, by name. |
 
 

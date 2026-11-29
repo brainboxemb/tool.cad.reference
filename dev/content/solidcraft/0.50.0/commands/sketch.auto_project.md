@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.auto_project.html"
 }
 
-Auto-Project Edges on Reference
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.auto_project.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.auto_project.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.auto_project.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.auto_project.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Choose whether a sketch created on a face projects that face's edges into it at 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` value ` | ` boolean \| null ` | No | True to project, false not to. Default: the opposite of what it is now. Anything but true or false is read as left out.; default: ` null ` |
+| ` value ` | ` boolean \| null ` | No | True to project, false not to. Default: the opposite of what it is now. Anything but true or false is read as left out. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -56,7 +52,7 @@ What \`sketch.auto\_project\` returns.
 | ` auto_project ` | ` boolean ` | Yes | Whether a sketch created on a face projects its edges now. |
 | ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

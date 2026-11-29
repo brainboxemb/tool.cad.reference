@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/inspect.environment_map.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/inspect.environment_map.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/inspect.environment_map.json)
+
 Environment Map Analysis
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/inspect.environment_map.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/inspect.environment_map.json)
 
 ## Input JSON Schema
 
@@ -46,13 +44,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` analysis ` | ` Analysis \| null ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` analysis ` | [` Analysis `](#output-json-schema-type-analysis) \| ` null ` | Yes |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` analysis `
 
-- ` anyOf 1 ` — ` Analysis `
+- ` anyOf 1 ` — [` Analysis `](#output-json-schema-type-analysis)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -61,9 +59,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Referenced types
 
-#### ` Analysis `
+#### Output JSON Schema type Analysis
 
-` object \| object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 
 
@@ -72,7 +70,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
     - ` type ` — ` "zebra" ` (required in this object)
 - ` oneOf 2 ` — ` object `
     - ` angle ` — ` number ` (required in this object): format: ` "double" `
-    - ` pull ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` pull ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "draft" ` (required in this object)
 - ` oneOf 3 ` — ` object `
@@ -81,7 +79,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 - ` oneOf 4 ` — ` object `
     - ` type ` — ` "environment" ` (required in this object)
 - ` oneOf 5 ` — ` object `
-    - ` dir ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` dir ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "access" ` (required in this object)
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/timeline.group.html"
 }
 
-New Feature Folder
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/timeline.group.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/timeline.group.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/timeline.group.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/timeline.group.json)
 
 ## Input JSON Schema
 
@@ -20,68 +16,68 @@ Make a new timeline folder holding features, joints and other folders, inside an
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` features ` | ` FeatureList ` | No | Features to put in the folder, by id or name. Default: none. |
-| ` groups ` | ` FolderIds ` | No | Folders to move into the new one, by id. Default: none. |
-| ` joints ` | ` JointList ` | No | Joints to put in the folder, by id or name. Default: none. |
-| ` name ` | ` FolderName \| null ` | No | The folder's name. Default: \`Folder\` and the number of folders there will be. |
-| ` parent ` | ` ParentFolder \| null ` | No | The folder to put the new one in, by id. Default: the top level. \`null\` is read as absent. |
+| ` features ` | [` FeatureList `](#input-json-schema-type-featurelist) | No | Features to put in the folder, by id or name. Default: none. |
+| ` groups ` | [` FolderIds `](#input-json-schema-type-folderids) | No | Folders to move into the new one, by id. Default: none. |
+| ` joints ` | [` JointList `](#input-json-schema-type-jointlist) | No | Joints to put in the folder, by id or name. Default: none. |
+| ` name ` | [` FolderName `](#input-json-schema-type-foldername) \| ` null ` | No | The folder's name. Default: \`Folder\` and the number of folders there will be. |
+| ` parent ` | [` ParentFolder `](#input-json-schema-type-parentfolder) \| ` null ` | No | The folder to put the new one in, by id. Default: the top level. \`null\` is read as absent. |
 
 
 ### Structure: ` name `
 
-- ` anyOf 1 ` — ` FolderName `
+- ` anyOf 1 ` — [` FolderName `](#input-json-schema-type-foldername)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` parent `
 
-- ` anyOf 1 ` — ` ParentFolder `
+- ` anyOf 1 ` — [` ParentFolder `](#input-json-schema-type-parentfolder)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` FeatureList `
+#### Input JSON Schema type FeatureList
 
-` array<FeatureRef> `
+` array< `[` FeatureRef `](#input-json-schema-type-featureref)` > `
 
-Features, each by id or name.; minItems: ` 0 `; maxItems: ` 10000 `
+Features, each by id or name. minItems: ` 0 `; maxItems: ` 10000 `
 
-- ` Array item ` — ` FeatureRef `
+- ` Array item ` — [` FeatureRef `](#input-json-schema-type-featureref)
 
-#### ` FeatureRef `
+#### Input JSON Schema type FeatureRef
 
 ` integer \| string `
 
-A feature by id (a whole number) or by name.; minimum: ` 0 `
+A feature by id (a whole number) or by name. minimum: ` 0 `
 
 
-#### ` FolderIds `
+#### Input JSON Schema type FolderIds
 
-` array<integer> `
+` array< `` integer `` > `
 
-Timeline folder ids.; maxItems: ` 10000 `
+Timeline folder ids. maxItems: ` 10000 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `
 
-#### ` FolderName `
+#### Input JSON Schema type FolderName
 
 ` string `
 
 Text at most 128 bytes long once the whitespace around it is trimmed (the bytes of its UTF-8, so fewer characters when some are not ASCII). Blank text means the default name. Anything but text is read as no name.
 
 
-#### ` JointList `
+#### Input JSON Schema type JointList
 
-` array<integer \| string> `
+` array< `` integer \| string `` > `
 
-Joints, each by id or name.; maxItems: ` 10000 `
+Joints, each by id or name. maxItems: ` 10000 `
 
 - ` Array item ` — ` integer \| string `: minimum: ` 0 `
 
-#### ` ParentFolder `
+#### Input JSON Schema type ParentFolder
 
 ` integer `
 
-A timeline folder, by id.; minimum: ` 0 `
+A timeline folder, by id. minimum: ` 0 `
 
 
 ### Exact Input JSON Schema
@@ -189,11 +185,11 @@ What \`timeline.group\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` group ` | ` integer ` | Yes | The new folder, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` groups ` | ` array<integer> ` | Yes | The folders moved into it, by id. |
+| ` group ` | ` integer ` | Yes | The new folder, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` groups ` | ` array< `` integer `` > ` | Yes | The folders moved into it, by id. |
 | ` name ` | ` string ` | Yes | Its name, without the whitespace around it. |
-| ` parent ` | ` integer \| null ` | Yes | The folder it is in, by id; \`null\` at the top level.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` parent ` | ` integer \| null ` | Yes | The folder it is in, by id; \`null\` at the top level. minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` groups `

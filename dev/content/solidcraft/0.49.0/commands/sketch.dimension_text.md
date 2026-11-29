@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/sketch.dimension_text.html"
 }
 
-Move Dimension Text
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.dimension_text.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.dimension_text.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.dimension_text.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.dimension_text.json)
 
 ## Input JSON Schema
 
@@ -21,33 +17,33 @@ Move the text of a dimension to a position in the sketch, or back to its default
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` dimension ` | ` string ` | Yes | The dimension: a constraint id, or the name of the parameter it drives. |
-| ` at ` | ` Point2 ` | No | Where the text's centre goes, in sketch coordinates (mm). Not read with \`reset: true\`. |
+| ` at ` | [` Point2 `](#input-json-schema-type-point2) | No | Where the text's centre goes, in sketch coordinates (mm). Not read with \`reset: true\`. |
 | ` reset ` | ` boolean \| null ` | No | True puts the text back in its default place; \`at\` is then not read. Default: false. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch. Default: the one being edited. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -173,9 +169,9 @@ What \`sketch.dimension\_text\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` dimension ` | ` string ` | Yes | The dimension's constraint id. |
-| ` sketch ` | ` SketchSolve \| null ` | Yes | The sketch's solve; null when it was not solved again. |
+| ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -184,12 +180,12 @@ What \`sketch.dimension\_text\` returns.
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchSolve `
+- ` anyOf 1 ` — [` SketchSolve `](#output-json-schema-type-sketchsolve)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchSolve `
+#### Output JSON Schema type SketchSolve
 
 ` object `
 
@@ -197,10 +193,10 @@ The sketch's solve after an edit.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608).; minimum: ` 0 `; format: ` "uint" ` |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608). minimum: ` 0 `; format: ` "uint" ` |
 | ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
+| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
 | ` wires_solved ` | ` boolean \| null ` | No | For a sketch with drawn 3D curves: whether its 3D constraints hold. |
 
 

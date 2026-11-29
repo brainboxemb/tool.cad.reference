@@ -24,7 +24,7 @@ Extrudes cage faces along their normals. Result: vertices, faces (the side faces
 | --- | --- | --- | --- |
 | ` cmd ` | ` "form.extrude" ` | Yes |  |
 | ` distance ` | ` number ` | Yes | mm along the faces' normals; negative: inwards |
-| ` faces ` | ` array<integer> ` | Yes | The faces: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them) |
+| ` faces ` | ` array< `` integer `` > ` | Yes | The faces: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them) |
 | ` form ` | ` string ` | Yes | The Form (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag; default: ` false ` |
 

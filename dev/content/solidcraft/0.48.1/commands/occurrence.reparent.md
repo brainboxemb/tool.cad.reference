@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/occurrence.reparent.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/occurrence.reparent.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/occurrence.reparent.json)
+
 Move to Component
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/occurrence.reparent.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/occurrence.reparent.json)
 
 ## Input JSON Schema
 

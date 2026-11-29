@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/selection.get.html"
 }
 
-Get Selection
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/selection.get.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/selection.get.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/selection.get.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/selection.get.json)
 
 ## Input JSON Schema
 
@@ -20,17 +16,17 @@ Read what is selected.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` detail ` | ` Detail \| null ` | No | Resolve each item's geometry (default true). Only the first 500 items are resolved; the reply says so in \`detail\_limit\`. |
+| ` detail ` | [` Detail `](#input-json-schema-type-detail) \| ` null ` | No | Resolve each item's geometry (default true). Only the first 500 items are resolved; the reply says so in \`detail\_limit\`. |
 
 
 ### Structure: ` detail `
 
-- ` anyOf 1 ` — ` Detail `
+- ` anyOf 1 ` — [` Detail `](#input-json-schema-type-detail)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Detail `
+#### Input JSON Schema type Detail
 
 ` boolean `
 
@@ -76,15 +72,15 @@ What \`selection.get\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` count ` | ` integer ` | Yes | How many items are selected.; minimum: ` 0 `; format: ` "uint" ` |
-| ` items ` | ` array<SelectionItem> ` | Yes | The selected items, in order. |
-| ` detail_limit ` | ` integer \| null ` | No | With \`detail\`, when more than this many items are selected: how many were resolved.; minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` count ` | ` integer ` | Yes | How many items are selected. minimum: ` 0 `; format: ` "uint" ` |
+| ` items ` | ` array< `[` SelectionItem `](#output-json-schema-type-selectionitem)` > ` | Yes | The selected items, in order. |
+| ` detail_limit ` | ` integer \| null ` | No | With \`detail\`, when more than this many items are selected: how many were resolved. minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` items `
 
-- ` Array item ` — ` SelectionItem `
+- ` Array item ` — [` SelectionItem `](#output-json-schema-type-selectionitem)
 
 ### Structure: ` param_warnings `
 
@@ -92,7 +88,7 @@ What \`selection.get\` returns.
 
 ### Referenced types
 
-#### ` SelectionItem `
+#### Output JSON Schema type SelectionItem
 
 ` object `
 
@@ -100,9 +96,9 @@ A selected item: its fields as \`select.set\` takes them, \`kind\` as \`type\`, 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` kind ` | ` enum ` | Yes | What the item is; the same as \`type\`.; enum: ` ["occurrence", "body", "edge", "face", "feature", "sketch_curve", "sketch_point", "sketch_midpoint", "external_sketch_curve", "external_sketch_point", "sketch_constraint", "profile", "plane", "construction_point", "axis", "vertex"] ` |
-| ` type ` | ` enum ` | Yes | What the item is, as \`select.set\` names it.; enum: ` ["occurrence", "body", "edge", "face", "feature", "sketch_curve", "sketch_point", "sketch_midpoint", "external_sketch_curve", "external_sketch_point", "sketch_constraint", "profile", "plane", "construction_point", "axis", "vertex"] ` |
-| ` bodies ` | ` array<string> ` | No | An occurrence's bodies, by world name. |
+| ` kind ` | ` enum ` | Yes | What the item is; the same as \`type\`. enum: ` ["occurrence", "body", "edge", "face", "feature", "sketch_curve", "sketch_point", "sketch_midpoint", "external_sketch_curve", "external_sketch_point", "sketch_constraint", "profile", "plane", "construction_point", "axis", "vertex"] ` |
+| ` type ` | ` enum ` | Yes | What the item is, as \`select.set\` names it. enum: ` ["occurrence", "body", "edge", "face", "feature", "sketch_curve", "sketch_point", "sketch_midpoint", "external_sketch_curve", "external_sketch_point", "sketch_constraint", "profile", "plane", "construction_point", "axis", "vertex"] ` |
+| ` bodies ` | ` array< `` string `` > ` | No | An occurrence's bodies, by world name. |
 | ` component ` | ` object ` | No | The component, \{id, name\}, of an item in an assembly. |
 | ` construction ` | ` boolean ` | No | Whether a sketch curve is construction geometry. |
 | ` direction ` | ` not specified ` | No | An edge's direction. |
@@ -114,7 +110,7 @@ A selected item: its fields as \`select.set\` takes them, \`kind\` as \`type\`, 
 | ` grounded ` | ` boolean ` | No | Whether an occurrence is grounded. |
 | ` name ` | ` string ` | No | A face's or edge's persistent name, a feature's or an occurrence's name. |
 | ` name_exact ` | ` not specified ` | No | Whether a face's name is exact. |
-| ` occurrence_path ` | ` array<integer> ` | No | The occurrence ids from the top of an assembly. |
+| ` occurrence_path ` | ` array< `` integer `` > ` | No | The occurrence ids from the top of an assembly. |
 | ` parameter ` | ` string ` | No | The parameter a dimension is named after. |
 | ` position ` | ` not specified ` | No | Where a sketch point or midpoint is. |
 | ` sketch ` | ` integer ` | No | A sketch item's sketch, by feature id. |

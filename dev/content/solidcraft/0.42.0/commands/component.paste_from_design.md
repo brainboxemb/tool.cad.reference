@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.42.0/commands/component.paste_from_design.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/component.paste_from_design.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/component.paste_from_design.json)
+
 Paste from Another Design
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/component.paste_from_design.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/component.paste_from_design.json)
 
 ## Input JSON Schema
 

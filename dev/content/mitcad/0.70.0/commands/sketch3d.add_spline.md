@@ -23,12 +23,12 @@ A spline through its points, or with degree by its control points. Result: made,
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch3d.add_spline" ` | Yes |  |
-| ` points ` | ` array<string \| array<number \| string>> ` | Yes | Its points in order; minItems: ` 2 ` |
+| ` points ` | ` array< `` string ` \| ` array< `` number \| string `` > `` > ` | Yes | Its points in order; minItems: ` 2 ` |
 | ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` closed ` | ` boolean ` | No | Fit points only: periodic through the first point; default: ` false ` |
 | ` construction ` | ` boolean ` | No | A construction spline; default: ` false ` |
 | ` degree ` | ` integer ` | No | A B-spline by these control points; left out: a cubic through them; minimum: ` 1 ` |
-| ` ends ` | ` array<string> ` | No | An open fit-point spline's end conditions \[start, end\]; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` ends ` | ` array< `` string `` > ` | No | An open fit-point spline's end conditions \[start, end\]; minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` ends `
@@ -37,9 +37,9 @@ A spline through its points, or with degree by its control points. Result: made,
 
 ### Structure: ` points `
 
-- ` Array item ` — ` string \| array<number \| string> `: A point: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\})
+- ` Array item ` — ` string ` \| ` array< `` number \| string `` > `: A point: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\})
     - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-    - ` oneOf 2 ` — ` array<number \| string> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` oneOf 2 ` — ` array< `` number \| string `` > `: minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number \| string `
 
 ### Upstream examples (not replay-verified)

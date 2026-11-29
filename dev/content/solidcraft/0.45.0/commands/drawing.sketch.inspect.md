@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/drawing.sketch.inspect.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.sketch.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.sketch.inspect.json)
+
 Inspect Sheet Sketch
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.sketch.inspect.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.sketch.inspect.json)
 
 ## Input JSON Schema
 
@@ -46,13 +44,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes |  |
-| ` curves ` | ` array<string> ` | Yes |  |
+| ` constraints ` | ` array< `` string `` > ` | Yes |  |
+| ` curves ` | ` array< `` string `` > ` | Yes |  |
 | ` dof ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` drawing ` | ` string ` | Yes |  |
 | ` editing ` | ` boolean ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` points ` | ` array<Point> ` | Yes |  |
+| ` points ` | ` array< `[` Point `](#output-json-schema-type-point)` > ` | Yes |  |
 | ` sheet ` | ` string ` | Yes |  |
 | ` sketch ` | ` string ` | Yes |  |
 | ` solved ` | ` boolean ` | Yes |  |
@@ -68,11 +66,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` points `
 
-- ` Array item ` — ` Point `
+- ` Array item ` — [` Point `](#output-json-schema-type-point)
 
 ### Referenced types
 
-#### ` Point `
+#### Output JSON Schema type Point
 
 ` object `
 
@@ -80,7 +78,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` fixed ` | ` boolean ` | Yes |  |
 | ` id ` | ` string ` | Yes |  |
 

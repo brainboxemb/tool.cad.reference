@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/component.update_links.html"
 }
 
-Update Links
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/component.update_links.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/component.update_links.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/component.update_links.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/component.update_links.json)
 
 ## Input JSON Schema
 
@@ -20,22 +16,22 @@ Read the linked designs and STEP files again and replace the bodies of the compo
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` ComponentRef ` | No | One linked component, by id or name. Not with \`components\`. |
-| ` components ` | ` ComponentList ` | No | Linked components, by id or name. Not with \`component\`. With a list, or with neither key, an update goes on past a design or STEP file it cannot read: that component keeps its bodies, is named in \`failed\` and gets a warning. |
-| ` linked_bodies ` | ` string ` | No | For a linked design that was itself saved without the bodies of its linked designs: which of those files are read for them. \`all\` (the default): every file the caller may read. \`folder\`: only files in this design's folder or the linked design's own; a linked design reaching further is not read, and is named in \`failed\` or refused.; enum: ` ["all", "folder"] ` |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | One linked component, by id or name. Not with \`components\`. |
+| ` components ` | [` ComponentList `](#input-json-schema-type-componentlist) | No | Linked components, by id or name. Not with \`component\`. With a list, or with neither key, an update goes on past a design or STEP file it cannot read: that component keeps its bodies, is named in \`failed\` and gets a warning. |
+| ` linked_bodies ` | ` string ` | No | For a linked design that was itself saved without the bodies of its linked designs: which of those files are read for them. \`all\` (the default): every file the caller may read. \`folder\`: only files in this design's folder or the linked design's own; a linked design reaching further is not read, and is named in \`failed\` or refused. enum: ` ["all", "folder"] ` |
 
 
 ### Referenced types
 
-#### ` ComponentList `
+#### Input JSON Schema type ComponentList
 
-` array<ComponentRef> `
+` array< `[` ComponentRef `](#input-json-schema-type-componentref)` > `
 
-Components, each by id or name.; minItems: ` 1 `; maxItems: ` 10000 `
+Components, each by id or name. minItems: ` 1 `; maxItems: ` 10000 `
 
-- ` Array item ` — ` ComponentRef `
+- ` Array item ` — [` ComponentRef `](#input-json-schema-type-componentref)
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
@@ -104,17 +100,17 @@ What \`component.update\_links\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` failed ` | ` array<LinkFailure> ` | Yes | With a \`components\` list: the designs that could not be read. |
-| ` unchanged ` | ` array<string> ` | Yes | The components read whose bodies did not change, by name. |
-| ` updated ` | ` array<string> ` | Yes | The components whose bodies changed, by name. |
-| ` warnings ` | ` array<string> ` | Yes | What the update noticed, also joints whose faces are gone or that no longer solve. |
+| ` failed ` | ` array< `[` LinkFailure `](#output-json-schema-type-linkfailure)` > ` | Yes | With a \`components\` list: the designs that could not be read. |
+| ` unchanged ` | ` array< `` string `` > ` | Yes | The components read whose bodies did not change, by name. |
+| ` updated ` | ` array< `` string `` > ` | Yes | The components whose bodies changed, by name. |
+| ` warnings ` | ` array< `` string `` > ` | Yes | What the update noticed, also joints whose faces are gone or that no longer solve. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` failed `
 
-- ` Array item ` — ` LinkFailure `
+- ` Array item ` — [` LinkFailure `](#output-json-schema-type-linkfailure)
 
 ### Structure: ` param_warnings `
 
@@ -134,7 +130,7 @@ What \`component.update\_links\` returns.
 
 ### Referenced types
 
-#### ` LinkFailure `
+#### Output JSON Schema type LinkFailure
 
 ` object `
 
@@ -142,7 +138,7 @@ A linked design \`component.update\_links\` could not read: its component keeps 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` error ` | ` string ` | Yes | Why the design could not be read. |
 | ` name ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |

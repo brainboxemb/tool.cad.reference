@@ -22,7 +22,7 @@ Moves a node: a free node to the point, an attached one to the point of its face
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array<number> ` | Yes | Where it goes, \[x, y, z\] in mm; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` at ` | ` array< `` number `` > ` | Yes | Where it goes, \[x, y, z\] in mm; minItems: ` 3 `; maxItems: ` 3 ` |
 | ` cmd ` | ` "flex.move_node" ` | Yes |  |
 | ` flex ` | ` string ` | Yes | The Flex item (the feature's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` node ` | ` string ` | Yes | The node (n\<k\>); minLength: ` 1 ` |

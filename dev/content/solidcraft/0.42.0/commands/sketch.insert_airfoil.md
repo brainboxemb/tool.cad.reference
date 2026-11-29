@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/sketch.insert_airfoil.html"
 }
 
-Insert Airfoil
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.insert_airfoil.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.insert_airfoil.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.insert_airfoil.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.insert_airfoil.json)
 
 ## Input JSON Schema
 
@@ -20,92 +16,92 @@ Insert an airfoil coordinate file (.dat, Selig or Lednicer) into a sketch as one
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` chord ` | ` PositiveMm ` | Yes | The chord in mm, above 0: the file's \`x\` from 0 to 1 becomes 0 to \`chord\`. |
-| ` angle ` | ` AngleDegrees ` | No | A turn in degrees about the pivot, counter-clockwise in the sketch. Default: 0. |
-| ` at ` | ` Point2 \| null ` | No | The sketch point, in mm, \[x, y\], where the pivot goes. Default: \[0, 0\]. |
-| ` flip ` | ` boolean \| null ` | No | \`true\` mirrors the section across its chord line (the upper side goes to negative y), before the turn. Default: false.; default: ` null ` |
-| ` format ` | ` AirfoilFormat \| null ` | No | The file's layout, when the content should not decide: "selig" or "lednicer", any case. Default: told apart by the content. |
+| ` chord ` | [` PositiveMm `](#input-json-schema-type-positivemm) | Yes | The chord in mm, above 0: the file's \`x\` from 0 to 1 becomes 0 to \`chord\`. |
+| ` angle ` | [` AngleDegrees `](#input-json-schema-type-angledegrees) | No | A turn in degrees about the pivot, counter-clockwise in the sketch. Default: 0. |
+| ` at ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | The sketch point, in mm, \[x, y\], where the pivot goes. Default: \[0, 0\]. |
+| ` flip ` | ` boolean \| null ` | No | \`true\` mirrors the section across its chord line (the upper side goes to negative y), before the turn. Default: false. default: ` null ` |
+| ` format ` | [` AirfoilFormat `](#input-json-schema-type-airfoilformat) \| ` null ` | No | The file's layout, when the content should not decide: "selig" or "lednicer", any case. Default: told apart by the content. |
 | ` name ` | ` not specified ` | No | Read only when no sketch is being edited: the new sketch's name. Ignored (and not checked) while a sketch is being edited. |
 | ` path ` | ` not specified ` | No | The file to read (not blank, fewer than 4096 UTF-8 bytes). Used when \`text\` is not given; ignored when it is. |
-| ` pivot ` | ` ChordShare ` | No | Where along the chord the section is placed and turned, as a share of the chord: 0 is the leading edge, 0.25 the quarter-chord point, 1 the trailing edge. Default: 0. |
+| ` pivot ` | [` ChordShare `](#input-json-schema-type-chordshare) | No | Where along the chord the section is placed and turned, as a share of the chord: 0 is the leading edge, 0.25 the quarter-chord point, 1 the trailing edge. Default: 0. |
 | ` plane ` | ` not specified ` | No | Read only when no sketch is being edited: the plane of the new sketch, as \`sketch.create\` takes it. Default: XY. Ignored (and not checked) while a sketch is being edited. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch to insert into: its feature id or its name. Default: the one being edited (a new one when none is). |
-| ` text ` | ` AirfoilText \| null ` | No | The file itself, as text. Wins over \`path\`. At most 1 MiB (\`MAX\_AIRFOIL\_BYTES\`). |
-| ` tolerance ` | ` number \| null ` | No | The distance in mm within which points of the file become one sketch point, 1e-9 to 10 (a value outside is brought inside; one that is not above 0 reads as the default). Within it the trailing edge counts as closed. Default: 0.0001.; default: ` null `; format: ` "double" ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to insert into: its feature id or its name. Default: the one being edited (a new one when none is). |
+| ` text ` | [` AirfoilText `](#input-json-schema-type-airfoiltext) \| ` null ` | No | The file itself, as text. Wins over \`path\`. At most 1 MiB (\`MAX\_AIRFOIL\_BYTES\`). |
+| ` tolerance ` | ` number \| null ` | No | The distance in mm within which points of the file become one sketch point, 1e-9 to 10 (a value outside is brought inside; one that is not above 0 reads as the default). Within it the trailing edge counts as closed. Default: 0.0001. default: ` null `; format: ` "double" ` |
 
 
 ### Structure: ` at `
 
-- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` format `
 
-- ` anyOf 1 ` — ` AirfoilFormat `
+- ` anyOf 1 ` — [` AirfoilFormat `](#input-json-schema-type-airfoilformat)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` text `
 
-- ` anyOf 1 ` — ` AirfoilText `
+- ` anyOf 1 ` — [` AirfoilText `](#input-json-schema-type-airfoiltext)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` AirfoilFormat `
+#### Input JSON Schema type AirfoilFormat
 
 ` string `
 
 The file's layout: "selig" (one loop from the trailing edge) or "lednicer" (point counts, then each side from the leading edge), in any case.
 
 
-#### ` AirfoilText `
+#### Input JSON Schema type AirfoilText
 
 ` string `
 
 
 
 
-#### ` AngleDegrees `
+#### Input JSON Schema type AngleDegrees
 
 ` number `
 
 An angle in degrees.
 
 
-#### ` ChordShare `
+#### Input JSON Schema type ChordShare
 
 ` number `
 
 A share of the chord: 0 is the leading edge, 1 the trailing edge.
 
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` PositiveMm `
+#### Input JSON Schema type PositiveMm
 
 ` number `
 
-A size in mm, above 0.; exclusiveMinimum: ` 0 `
+A size in mm, above 0. exclusiveMinimum: ` 0 `
 
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -306,30 +302,30 @@ What \`sketch.insert\_airfoil\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bulge ` | ` number ` | Yes | How far, at most, in mm the spline strays from the straight lines between the file's points, at the chord given: the kernel's certified bound of how far the curve bows between points, most at the nose.; format: ` "double" ` |
-| ` created_sketch ` | ` integer \| null ` | Yes | The new sketch's id when no sketch was being edited and one was made; else null.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` curves ` | ` integer ` | Yes | How many curves were added: the spline, and a line across an open trailing edge.; minimum: ` 0 `; format: ` "uint" ` |
-| ` deviation ` | ` number ` | Yes | How far, at most, in mm a merged point (or the last point of a trailing edge closed within \`tolerance\`) is from the spline point that stands for it, at the chord given: the kernel's certified bound, 0 when no point was merged.; format: ` "double" ` |
+| ` bulge ` | ` number ` | Yes | How far, at most, in mm the spline strays from the straight lines between the file's points, at the chord given: the kernel's certified bound of how far the curve bows between points, most at the nose. format: ` "double" ` |
+| ` created_sketch ` | ` integer \| null ` | Yes | The new sketch's id when no sketch was being edited and one was made; else null. minimum: ` 0 `; format: ` "uint64" ` |
+| ` curves ` | ` integer ` | Yes | How many curves were added: the spline, and a line across an open trailing edge. minimum: ` 0 `; format: ` "uint" ` |
+| ` deviation ` | ` number ` | Yes | How far, at most, in mm a merged point (or the last point of a trailing edge closed within \`tolerance\`) is from the spline point that stands for it, at the chord given: the kernel's certified bound, 0 when no point was merged. format: ` "double" ` |
 | ` format ` | ` string ` | Yes | The layout the file was read as: "selig" or "lednicer". |
-| ` info ` | ` SketchSolve \| null ` | Yes | The sketch's solve afterwards; null when it was not solved. |
-| ` merged ` | ` integer ` | Yes | How many of those became one sketch point with the point before them (within \`tolerance\`), so the spline passes near, not through, them.; minimum: ` 0 `; format: ` "uint" ` |
+| ` info ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve afterwards; null when it was not solved. |
+| ` merged ` | ` integer ` | Yes | How many of those became one sketch point with the point before them (within \`tolerance\`), so the spline passes near, not through, them. minimum: ` 0 `; format: ` "uint" ` |
 | ` name ` | ` string ` | Yes | The name line of the file (empty when it has none). |
-| ` points ` | ` integer ` | Yes | How many points the file gave, a point written twice in a row counted once.; minimum: ` 0 `; format: ` "uint" ` |
-| ` sketch ` | ` integer ` | Yes | The sketch the section went into, by feature id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` te_gap ` | ` number ` | Yes | The distance in mm between the first and the last point, at the chord given.; format: ` "double" ` |
+| ` points ` | ` integer ` | Yes | How many points the file gave, a point written twice in a row counted once. minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | ` integer ` | Yes | The sketch the section went into, by feature id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` te_gap ` | ` number ` | Yes | The distance in mm between the first and the last point, at the chord given. format: ` "double" ` |
 | ` trailing_edge ` | ` string ` | Yes | "closed" when the first and the last point are within \`tolerance\` of each other (the spline ends where it starts, sharp), else "open" (a line across the gap closes the profile). |
-| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` created `
 
-- ` anyOf 1 ` — ` Created `
+- ` anyOf 1 ` — [` Created `](#output-json-schema-type-created)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` info `
 
-- ` anyOf 1 ` — ` SketchSolve `
+- ` anyOf 1 ` — [` SketchSolve `](#output-json-schema-type-sketchsolve)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -338,7 +334,7 @@ What \`sketch.insert\_airfoil\` returns.
 
 ### Referenced types
 
-#### ` Created `
+#### Output JSON Schema type Created
 
 ` object `
 
@@ -346,14 +342,14 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array<string> ` | Yes | Curve ids. |
-| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
-| ` points ` | ` array<string> ` | Yes | Point ids. |
-| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array< `` string `` > ` | Yes | Curve ids. |
+| ` dimensions ` | ` array< `` string `` > ` | Yes | Dimension ids. |
+| ` points ` | ` array< `` string `` > ` | Yes | Point ids. |
+| ` wires ` | ` array< `` string `` > ` | No | The ids of 3D curves, when the command made any. |
 
 
-#### ` SketchSolve `
+#### Output JSON Schema type SketchSolve
 
 ` object `
 
@@ -361,7 +357,7 @@ A sketch's solve, as the sketch commands report it.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left (0 = fully constrained).; minimum: ` 0 `; format: ` "uint" ` |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left (0 = fully constrained). minimum: ` 0 `; format: ` "uint" ` |
 | ` solved ` | ` boolean ` | Yes | Whether the solve kept the sketch's orientation. |
 
 

@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/drawing.properties.set.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.properties.set.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.properties.set.json)
+
 Change Drawing Properties
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.properties.set.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.properties.set.json)
 
 ## Input JSON Schema
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/parameters.list.html"
 }
 
-List Parameters
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/parameters.list.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/parameters.list.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/parameters.list.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/parameters.list.json)
 
 ## Input JSON Schema
 
@@ -20,8 +16,8 @@ List the parameters: the user's, the sketch dimensions' and the feature inputs',
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` favorites ` | ` boolean \| null ` | No | Only the favourites. When true, \`filter\` isn't read. Default: false.; default: ` null ` |
-| ` filter ` | ` string \| null ` | No | Which parameters, ignoring case: \`all\`, \`user\`, \`sketch\` (dimensions), \`feature\` (inputs), \`model\` (every one but the user's) or \`favorites\`. Anything else lists all. Default: all.; default: ` null ` |
+| ` favorites ` | ` boolean \| null ` | No | Only the favourites. When true, \`filter\` isn't read. Default: false. default: ` null ` |
+| ` filter ` | ` string \| null ` | No | Which parameters, ignoring case: \`all\`, \`user\`, \`sketch\` (dimensions), \`feature\` (inputs), \`model\` (every one but the user's) or \`favorites\`. Anything else lists all. Default: all. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -62,11 +58,11 @@ What \`parameters.list\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` count ` | ` integer ` | Yes | How many there are.; minimum: ` 0 `; format: ` "uint" ` |
-| ` cycles ` | ` array<string> ` | Yes | The names whose expressions refer to themselves, directly or through others. |
-| ` parameters ` | ` array<ParameterRow> ` | Yes | The parameters listed, favourites first. |
+| ` count ` | ` integer ` | Yes | How many there are. minimum: ` 0 `; format: ` "uint" ` |
+| ` cycles ` | ` array< `` string `` > ` | Yes | The names whose expressions refer to themselves, directly or through others. |
+| ` parameters ` | ` array< `[` ParameterRow `](#output-json-schema-type-parameterrow)` > ` | Yes | The parameters listed, favourites first. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` cycles `
@@ -79,11 +75,11 @@ What \`parameters.list\` returns.
 
 ### Structure: ` parameters `
 
-- ` Array item ` — ` ParameterRow `
+- ` Array item ` — [` ParameterRow `](#output-json-schema-type-parameterrow)
 
 ### Referenced types
 
-#### ` ParameterRow `
+#### Output JSON Schema type ParameterRow
 
 ` object `
 
@@ -92,16 +88,16 @@ One row of the parameters table.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` comment ` | ` string ` | Yes |  |
-| ` display_value ` | ` number \| null ` | Yes | Its value in its own unit, as the Parameters window shows it.; format: ` "double" ` |
+| ` display_value ` | ` number \| null ` | Yes | Its value in its own unit, as the Parameters window shows it. format: ` "double" ` |
 | ` error ` | ` string \| null ` | Yes | Why it can't be worked out, when it can't. |
 | ` expression ` | ` string ` | Yes |  |
 | ` favorite ` | ` boolean ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
 | ` source ` | ` string ` | Yes | \`user\`, \`sketch\` (a dimension) or \`feature\` (a feature's named input). |
 | ` unit ` | ` string ` | Yes | Its unit; \`""\` for none, \`text\` for a text parameter. |
-| ` used_by ` | ` array<string> ` | Yes | The names whose expressions use it. |
-| ` uses ` | ` array<string> ` | Yes | The names its expression uses. |
-| ` value ` | ` number \| null ` | Yes | Its value in mm for a length and degrees for an angle, whatever its own unit; \`null\` if it can't be worked out (a text parameter has none).; format: ` "double" ` |
+| ` used_by ` | ` array< `` string `` > ` | Yes | The names whose expressions use it. |
+| ` uses ` | ` array< `` string `` > ` | Yes | The names its expression uses. |
+| ` value ` | ` number \| null ` | Yes | Its value in mm for a length and degrees for an angle, whatever its own unit; \`null\` if it can't be worked out (a text parameter has none). format: ` "double" ` |
 | ` feature ` | ` string \| null ` | No | For a feature input: the feature. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` input ` | ` string \| null ` | No | For a feature input: the input's label. |

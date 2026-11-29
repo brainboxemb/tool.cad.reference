@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/file.move.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/file.move.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/file.move.json)
+
 Move Design File
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/file.move.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/file.move.json)
 
 ## Input JSON Schema
 

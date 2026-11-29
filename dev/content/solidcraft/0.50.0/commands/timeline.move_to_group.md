@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/timeline.move_to_group.html"
 }
 
-Move Features to Folder
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/timeline.move_to_group.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/timeline.move_to_group.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/timeline.move_to_group.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/timeline.move_to_group.json)
 
 ## Input JSON Schema
 
@@ -20,54 +16,54 @@ Move features, joints and folders into a timeline folder, or to the top level. T
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` features ` | ` FeatureList ` | No | Features to move, by id or name. Default: none. |
-| ` group ` | ` FolderId \| null ` | No | The folder to move them into, by id. Default: the top level, also when \`null\`. |
-| ` groups ` | ` FolderIds ` | No | Folders to move, by id. A folder can't go into itself or one of its own folders. Default: none. |
-| ` joints ` | ` JointList ` | No | Joints to move, by id or name. Default: none. |
+| ` features ` | [` FeatureList `](#input-json-schema-type-featurelist) | No | Features to move, by id or name. Default: none. |
+| ` group ` | [` FolderId `](#input-json-schema-type-folderid) \| ` null ` | No | The folder to move them into, by id. Default: the top level, also when \`null\`. |
+| ` groups ` | [` FolderIds `](#input-json-schema-type-folderids) | No | Folders to move, by id. A folder can't go into itself or one of its own folders. Default: none. |
+| ` joints ` | [` JointList `](#input-json-schema-type-jointlist) | No | Joints to move, by id or name. Default: none. |
 
 
 ### Structure: ` group `
 
-- ` anyOf 1 ` — ` FolderId `
+- ` anyOf 1 ` — [` FolderId `](#input-json-schema-type-folderid)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` FeatureList `
+#### Input JSON Schema type FeatureList
 
-` array<FeatureRef> `
+` array< `[` FeatureRef `](#input-json-schema-type-featureref)` > `
 
-Features, each by id or name.; minItems: ` 0 `; maxItems: ` 10000 `
+Features, each by id or name. minItems: ` 0 `; maxItems: ` 10000 `
 
-- ` Array item ` — ` FeatureRef `
+- ` Array item ` — [` FeatureRef `](#input-json-schema-type-featureref)
 
-#### ` FeatureRef `
+#### Input JSON Schema type FeatureRef
 
 ` integer \| string `
 
-A feature by id (a whole number) or by name.; minimum: ` 0 `
+A feature by id (a whole number) or by name. minimum: ` 0 `
 
 
-#### ` FolderId `
+#### Input JSON Schema type FolderId
 
 ` integer `
 
-A timeline folder, by id.; minimum: ` 0 `
+A timeline folder, by id. minimum: ` 0 `
 
 
-#### ` FolderIds `
+#### Input JSON Schema type FolderIds
 
-` array<integer> `
+` array< `` integer `` > `
 
-Timeline folder ids.; maxItems: ` 10000 `
+Timeline folder ids. maxItems: ` 10000 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `
 
-#### ` JointList `
+#### Input JSON Schema type JointList
 
-` array<integer \| string> `
+` array< `` integer \| string `` > `
 
-Joints, each by id or name.; maxItems: ` 10000 `
+Joints, each by id or name. maxItems: ` 10000 `
 
 - ` Array item ` — ` integer \| string `: minimum: ` 0 `
 
@@ -178,12 +174,12 @@ What \`timeline.move\_to\_group\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` features ` | ` array<integer> ` | Yes | The features moved, by id. |
-| ` group ` | ` integer \| null ` | Yes | The folder they are in now, by id; \`null\` at the top level.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` groups ` | ` array<integer> ` | Yes | The folders moved, by id. |
-| ` joints ` | ` array<integer> ` | Yes | The joints moved, by id. |
+| ` features ` | ` array< `` integer `` > ` | Yes | The features moved, by id. |
+| ` group ` | ` integer \| null ` | Yes | The folder they are in now, by id; \`null\` at the top level. minimum: ` 0 `; format: ` "uint64" ` |
+| ` groups ` | ` array< `` integer `` > ` | Yes | The folders moved, by id. |
+| ` joints ` | ` array< `` integer `` > ` | Yes | The joints moved, by id. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` features `

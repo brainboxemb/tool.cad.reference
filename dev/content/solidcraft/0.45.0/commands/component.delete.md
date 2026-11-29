@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/component.delete.html"
 }
 
-Delete Component
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/component.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/component.delete.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/component.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/component.delete.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ Delete a component with its subcomponents, placements and features. Refused for 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` ComponentRef ` | Yes | The component, by id or name. |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component, by id or name. |
 
 
 ### Referenced types
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
@@ -70,9 +66,9 @@ What \`component.delete\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` deleted ` | ` array<integer> ` | Yes | The components removed, by id: it and everything inside it. |
-| ` features ` | ` array<integer> ` | Yes | The features that were inside them, by id. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` deleted ` | ` array< `` integer `` > ` | Yes | The components removed, by id: it and everything inside it. |
+| ` features ` | ` array< `` integer `` > ` | Yes | The features that were inside them, by id. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` deleted `

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.references.html"
 }
 
-Sketch References
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.references.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.references.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.references.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.references.json)
 
 ## Input JSON Schema
 
@@ -20,17 +16,17 @@ List a sketch's references (projected, intersected and included geometry) with t
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` sketch ` | ` SketchKey \| null ` | No | The sketch. Default: the sketch being edited, else every sketch with references. |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch. Default: the sketch being edited, else every sketch with references. |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchKey `
+- ` anyOf 1 ` — [` SketchKey `](#input-json-schema-type-sketchkey)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchKey `
+#### Input JSON Schema type SketchKey
 
 ` number \| string `
 
@@ -79,9 +75,9 @@ What \`sketch.references\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` references ` | ` array<ReferenceEntry> ` | Yes |  |
+| ` references ` | ` array< `[` ReferenceEntry `](#output-json-schema-type-referenceentry)` > ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -90,11 +86,11 @@ What \`sketch.references\` returns.
 
 ### Structure: ` references `
 
-- ` Array item ` — ` ReferenceEntry `
+- ` Array item ` — [` ReferenceEntry `](#output-json-schema-type-referenceentry)
 
 ### Referenced types
 
-#### ` PlacementInfo `
+#### Output JSON Schema type PlacementInfo
 
 ` object `
 
@@ -103,11 +99,11 @@ An occurrence placement path and its name ("A:2/B:1").
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The occurrences' names, joined by \`/\` ("the design" for the root). |
-| ` path ` | ` array<integer> ` | Yes | The occurrence ids, from the top of the design down. |
+| ` path ` | ` array< `` integer `` > ` | Yes | The occurrence ids, from the top of the design down. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` ReferenceEntry `
+#### Output JSON Schema type ReferenceEntry
 
 ` object `
 
@@ -115,18 +111,18 @@ One reference of a sketch.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` author ` | ` PlacementInfo \| null ` | Yes | The placement of the sketch's component it was made in, for a reference to another component. |
-| ` bodies ` | ` array<string> ` | Yes | The bodies the source is on. |
+| ` author ` | [` PlacementInfo `](#output-json-schema-type-placementinfo) \| ` null ` | Yes | The placement of the sketch's component it was made in, for a reference to another component. |
+| ` bodies ` | ` array< `` string `` > ` | Yes | The bodies the source is on. |
 | ` construction ` | ` boolean ` | Yes | All its curves are construction geometry. |
-| ` curves ` | ` array<string> ` | Yes | Its curves' ids. |
+| ` curves ` | ` array< `` string `` > ` | Yes | Its curves' ids. |
 | ` frozen ` | ` boolean ` | Yes |  |
 | ` hidden ` | ` boolean ` | Yes |  |
 | ` kind ` | ` string ` | Yes | How the geometry was brought in: \`project\`, \`include\` or \`intersect\`. |
 | ` link ` | ` string ` | Yes | The link's id. |
-| ` occurrence ` | ` PlacementInfo \| null ` | Yes | The exact occurrence placement it reads, for a reference to another component. |
-| ` omitted ` | ` array<string> ` | Yes | The source edges of deleted members, which stay out of it, by persistent name. |
-| ` points ` | ` array<string> ` | Yes | Its points' ids. |
-| ` sketch ` | ` integer ` | Yes | The sketch's feature id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` occurrence ` | [` PlacementInfo `](#output-json-schema-type-placementinfo) \| ` null ` | Yes | The exact occurrence placement it reads, for a reference to another component. |
+| ` omitted ` | ` array< `` string `` > ` | Yes | The source edges of deleted members, which stay out of it, by persistent name. |
+| ` points ` | ` array< `` string `` > ` | Yes | Its points' ids. |
+| ` sketch ` | ` integer ` | Yes | The sketch's feature id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` sketch_name ` | ` string ` | Yes |  |
 | ` source ` | ` string ` | Yes | The source, in words. |
 | ` status ` | ` string ` | Yes | \`current\`; \`stale\` (shown where the source is now, stored where it was); \`pending\` (a placement it reads has an uncaptured move); \`frozen\`; or \`lost\` (it keeps its last geometry). |

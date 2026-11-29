@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/render.library.describe.html"
 }
 
-Inspect Render Library Resource
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/render.library.describe.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.library.describe.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/render.library.describe.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.library.describe.json)
 
 ## Input JSON Schema
 
@@ -21,7 +17,7 @@ Describe one resource of a catalog of the built-in render library: the resource 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` id ` | ` string ` | Yes | The resource's exact id, as \`render.library.list\` gives it: 1 to 128 ASCII letters, digits, hyphens or underscores. |
-| ` kind ` | ` string ` | Yes | The catalog, as \`render.library.list\` takes it.; enum: ` ["capabilities", "environments", "hdr", "lighting", "materials", "native_scenes", "physical_profiles", "quality", "rigs", "scenes", "selene_appearances", "selene_shots", "surface_manifest", "surfaces"] ` |
+| ` kind ` | ` string ` | Yes | The catalog, as \`render.library.list\` takes it. enum: ` ["capabilities", "environments", "hdr", "lighting", "materials", "native_scenes", "physical_profiles", "quality", "rigs", "scenes", "selene_appearances", "selene_shots", "surface_manifest", "surfaces"] ` |
 
 
 ### Exact Input JSON Schema
@@ -72,12 +68,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`render.library.describe\` returns: a resource of a catalog, or a physical profile.
 
-- ` anyOf 1 ` — ` LibraryResource `
-- ` anyOf 2 ` — ` ProfileDescription `
+- ` anyOf 1 ` — [` LibraryResource `](#output-json-schema-type-libraryresource)
+- ` anyOf 2 ` — [` ProfileDescription `](#output-json-schema-type-profiledescription)
 
 ### Referenced types
 
-#### ` LibraryResource `
+#### Output JSON Schema type LibraryResource
 
 ` object `
 
@@ -89,11 +85,11 @@ A resource of a catalog, described.
 | ` projection ` | ` object ` | Yes | What the app can do with the resource: its \`status\`, and the forms it can take or why it can't. |
 | ` resource ` | ` object ` | Yes | The resource as its catalog holds it, unchanged. |
 | ` source_manifest_unchanged ` | ` boolean ` | Yes | Always true: describing a resource leaves its catalog as it is. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` physical_references ` | ` PhysicalReferences \| null ` | No | For a material or a surface: the physical profiles that may suit it, which nothing assigns by itself. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` physical_references ` | [` PhysicalReferences `](#output-json-schema-type-physicalreferences) \| ` null ` | No | For a material or a surface: the physical profiles that may suit it, which nothing assigns by itself. |
 
 
-#### ` PhysicalReferences `
+#### Output JSON Schema type PhysicalReferences
 
 ` object `
 
@@ -102,12 +98,12 @@ The physical profiles that may suit a material or a surface.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` auto_assign ` | ` boolean ` | Yes | Always false: no profile is assigned by itself. |
-| ` candidate_profiles ` | ` array<ProfileSummary> ` | Yes | The profiles that meet it, as a page lists them. |
-| ` specifications ` | ` array<object> ` | Yes | What the material or surface asks of a physical material, from the bindings catalog. |
+| ` candidate_profiles ` | ` array< `[` ProfileSummary `](#output-json-schema-type-profilesummary)` > ` | Yes | The profiles that meet it, as a page lists them. |
+| ` specifications ` | ` array< `` object `` > ` | Yes | What the material or surface asks of a physical material, from the bindings catalog. |
 | ` unknown_is_zero ` | ` boolean ` | Yes | Always false: a property a profile doesn't give is unknown, not zero. |
 
 
-#### ` ProfileDescription `
+#### Output JSON Schema type ProfileDescription
 
 ` object `
 
@@ -121,14 +117,14 @@ A physical profile, described.
 | ` native_validation ` | ` not specified ` | Yes | That card's check. |
 | ` physical_assignment ` | ` boolean ` | Yes | Always false: describing assigns nothing. |
 | ` projection ` | ` object ` | Yes | What the app can do with the resource: its \`status\`, and the forms it can take or why it can't. |
-| ` receipts ` | ` ProfileReceipts ` | Yes | The SHA-256 digests of the profiles and cards read. |
+| ` receipts ` | [` ProfileReceipts `](#output-json-schema-type-profilereceipts) | Yes | The SHA-256 digests of the profiles and cards read. |
 | ` resource ` | ` object ` | Yes | The profile as its catalog holds it, unchanged. |
 | ` source_manifest_unchanged ` | ` boolean ` | Yes | Always true. |
-| ` sources ` | ` array<object> ` | Yes | The sources of the profile's properties. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` sources ` | ` array< `` object `` > ` | Yes | The sources of the profile's properties. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
-#### ` ProfileReceipts `
+#### Output JSON Schema type ProfileReceipts
 
 ` object `
 
@@ -140,7 +136,7 @@ The SHA-256 digests of the physical profile data read.
 | ` profiles_sha256 ` | ` string ` | Yes |  |
 
 
-#### ` ProfileSummary `
+#### Output JSON Schema type ProfileSummary
 
 ` object `
 
@@ -152,7 +148,7 @@ A physical profile, as a page lists it: a reference material's measured properti
 | ` id ` | ` string ` | Yes |  |
 | ` name ` | ` string ` | Yes | Its designation. |
 | ` projection ` | ` object ` | Yes | What the app can do with the resource: its \`status\`, and the forms it can take or why it can't. |
-| ` property_count ` | ` integer ` | Yes | How many properties it gives.; minimum: ` 0 `; format: ` "uint" ` |
+| ` property_count ` | ` integer ` | Yes | How many properties it gives. minimum: ` 0 `; format: ` "uint" ` |
 | ` source_status ` | ` string ` | Yes | Always \`reference\_selection\_required\`: someone has to choose it. |
 
 

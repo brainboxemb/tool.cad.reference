@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/view.browser.html"
 }
 
-Browser Tree
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/view.browser.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/view.browser.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/view.browser.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/view.browser.json)
 
 ## Input JSON Schema
 
@@ -50,7 +46,7 @@ What \`view.browser\` returns: the request echoed. The window applies it to the 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` visible ` | ` boolean \| null ` | No | The requested state; absent when the call asked to toggle it. |
 
 

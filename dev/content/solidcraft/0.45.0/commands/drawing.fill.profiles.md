@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/drawing.fill.profiles.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.fill.profiles.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.fill.profiles.json)
+
 List Fill Profiles
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.fill.profiles.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.fill.profiles.json)
 
 ## Input JSON Schema
 
@@ -47,13 +45,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` drawing ` | ` string ` | Yes |  |
-| ` fill_profiles ` | ` Profiles ` | Yes |  |
+| ` fill_profiles ` | [` Profiles `](#output-json-schema-type-profiles) | Yes |  |
 | ` sketch ` | ` string ` | Yes |  |
 
 
 ### Referenced types
 
-#### ` Boundary `
+#### Output JSON Schema type Boundary
 
 ` object `
 
@@ -61,11 +59,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` holes ` | ` array<array<string>> ` | Yes |  |
-| ` outer ` | ` array<string> ` | Yes |  |
+| ` holes ` | ` array< `` array< `` string `` > `` > ` | Yes |  |
+| ` outer ` | ` array< `` string `` > ` | Yes |  |
 
 
-#### ` Profiles `
+#### Output JSON Schema type Profiles
 
 ` object `
 
@@ -73,7 +71,7 @@ Current certified whole-profile choices; identities are saved instead of indices
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` boundaries ` | ` array<Boundary> ` | Yes |  |
+| ` boundaries ` | ` array< `[` Boundary `](#output-json-schema-type-boundary)` > ` | Yes |  |
 | ` uncertified ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 
 

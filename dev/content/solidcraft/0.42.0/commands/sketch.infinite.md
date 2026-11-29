@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/sketch.infinite.html"
 }
 
-Infinite Line
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.infinite.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.infinite.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.infinite.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.infinite.json)
 
 ## Input JSON Schema
 
@@ -20,31 +16,31 @@ Make lines infinite lines (construction geometry drawn across the whole view thr
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` LineIds ` | Yes | The lines, by id. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
-| ` value ` | ` boolean \| null ` | No | True makes them infinite, false ordinary lines. Default: each line switches.; default: ` null ` |
+| ` curves ` | [` LineIds `](#input-json-schema-type-lineids) | Yes | The lines, by id. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| ` value ` | ` boolean \| null ` | No | True makes them infinite, false ordinary lines. Default: each line switches. default: ` null ` |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` LineIds `
+#### Input JSON Schema type LineIds
 
-` string \| array<string> `
+` string ` \| ` array< `` string `` > `
 
 The lines, by id: one id or a list of ids.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -129,10 +125,10 @@ What \`sketch.centerline\` and \`sketch.infinite\` return.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` changed ` | ` integer ` | Yes | How many lines were changed.; minimum: ` 0 `; format: ` "uint" ` |
+| ` changed ` | ` integer ` | Yes | How many lines were changed. minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

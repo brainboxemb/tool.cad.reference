@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.49.0/commands/drawing.note.chamfer.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.note.chamfer.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.note.chamfer.json)
+
 Chamfer Note
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.note.chamfer.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.note.chamfer.json)
 
 ## Input JSON Schema
 

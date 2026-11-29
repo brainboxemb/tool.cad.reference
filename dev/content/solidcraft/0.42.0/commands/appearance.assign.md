@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/appearance.assign.html"
 }
 
-Appearance
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/appearance.assign.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/appearance.assign.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/appearance.assign.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/appearance.assign.json)
 
 ## Input JSON Schema
 
@@ -20,79 +16,79 @@ Give bodies, faces or components a look, or clear theirs: a library appearance o
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` appearance ` | ` string \| null ` | No | A library appearance's name or a starter recipe's name or stable \`starter.\*\` id (see \`appearance.library\`). With \`color\` too, that colour under this name. A recipe that needs refraction (the glass ones) is refused.; default: ` null ` |
-| ` bodies ` | ` StringList \| null ` | No | Bodies, by name (a placed copy's name, \`KB (K:2)\`, means the body it shows). |
-| ` body ` | ` string \| null ` | No | The body the \`faces\` points are on, for points that don't name one. Default: the nearest body with a face there.; default: ` null ` |
-| ` color ` | ` Color \| null ` | No | The colour, \`"#rrggbb"\` or \`\[r, g, b\]\` (0–255); with \`appearance\`, it replaces the recipe's colour. \`null\` (without \`appearance\`) clears the targets' looks. |
-| ` components ` | ` StringList \| null ` | No | Components, by name or id, or a placement's name (\`K:2\`). |
-| ` faces ` | ` FaceSpots \| null ` | No | Faces, by a point on each, at most 10000. |
-| ` name ` | ` LookLabel \| null ` | No | A label for a copied look: needs \`color\`, not with \`appearance\`. |
-| ` opacity ` | ` number \| null ` | No | 0 (clear) to 1 (opaque). Default: 1, or the appearance's own. With \`color\` alone it must be within 0–1; with \`appearance\` it is clamped there.; default: ` null `; format: ` "double" ` |
-| ` pbr ` | ` PbrParameters \| null ` | No | The opaque PBR response (needs \`color\` or \`appearance\`, and opacity 1). Left out, a recipe keeps its own; \`null\` clears it. |
+| ` appearance ` | ` string \| null ` | No | A library appearance's name or a starter recipe's name or stable \`starter.\*\` id (see \`appearance.library\`). With \`color\` too, that colour under this name. A recipe that needs refraction (the glass ones) is refused. default: ` null ` |
+| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Bodies, by name (a placed copy's name, \`KB (K:2)\`, means the body it shows). |
+| ` body ` | ` string \| null ` | No | The body the \`faces\` points are on, for points that don't name one. Default: the nearest body with a face there. default: ` null ` |
+| ` color ` | [` Color `](#input-json-schema-type-color) \| ` null ` | No | The colour, \`"#rrggbb"\` or \`\[r, g, b\]\` (0–255); with \`appearance\`, it replaces the recipe's colour. \`null\` (without \`appearance\`) clears the targets' looks. |
+| ` components ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Components, by name or id, or a placement's name (\`K:2\`). |
+| ` faces ` | [` FaceSpots `](#input-json-schema-type-facespots) \| ` null ` | No | Faces, by a point on each, at most 10000. |
+| ` name ` | [` LookLabel `](#input-json-schema-type-looklabel) \| ` null ` | No | A label for a copied look: needs \`color\`, not with \`appearance\`. |
+| ` opacity ` | ` number \| null ` | No | 0 (clear) to 1 (opaque). Default: 1, or the appearance's own. With \`color\` alone it must be within 0–1; with \`appearance\` it is clamped there. default: ` null `; format: ` "double" ` |
+| ` pbr ` | [` PbrParameters `](#input-json-schema-type-pbrparameters) \| ` null ` | No | The opaque PBR response (needs \`color\` or \`appearance\`, and opacity 1). Left out, a recipe keeps its own; \`null\` clears it. |
 
 
 ### Structure: ` bodies `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` color `
 
-- ` anyOf 1 ` — ` Color `
+- ` anyOf 1 ` — [` Color `](#input-json-schema-type-color)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` components `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` faces `
 
-- ` anyOf 1 ` — ` FaceSpots `
+- ` anyOf 1 ` — [` FaceSpots `](#input-json-schema-type-facespots)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` name `
 
-- ` anyOf 1 ` — ` LookLabel `
+- ` anyOf 1 ` — [` LookLabel `](#input-json-schema-type-looklabel)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` pbr `
 
-- ` anyOf 1 ` — ` PbrParameters `
+- ` anyOf 1 ` — [` PbrParameters `](#input-json-schema-type-pbrparameters)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Color `
+#### Input JSON Schema type Color
 
-` string \| array<number> `
+` string ` \| ` array< `` number `` > `
 
 A colour: "#rrggbb" or \[r, g, b\] with values 0–255.
 
 - ` anyOf 1 ` — ` string `: pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*#*(?:[0-9A-Fa-f]{2}\|\\+[0-9A-Fa-f]){3}[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
-- ` anyOf 2 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 2 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: minimum: ` 0 `; maximum: ` 255 `
 
-#### ` FaceSpots `
+#### Input JSON Schema type FaceSpots
 
-` array<Point3 \| object> `
+` array< `[` Point3 `](#input-json-schema-type-point3) \| ` object `` > `
 
-Points in mm, one on each face: \[x, y, z\], or \{"point": \[x, y, z\], "body": name\} to say which body.; maxItems: ` 10000 `
+Points in mm, one on each face: \[x, y, z\], or \{"point": \[x, y, z\], "body": name\} to say which body. maxItems: ` 10000 `
 
-- ` Array item ` — ` Point3 \| object `
-    - ` anyOf 1 ` — ` Point3 `
+- ` Array item ` — [` Point3 `](#input-json-schema-type-point3) \| ` object `
+    - ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
     - ` anyOf 2 ` — ` object `
         - ` body ` — ` string `
-        - ` point ` — ` Point3 ` (required in this object)
+        - ` point ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 
-#### ` LookLabel `
+#### Input JSON Schema type LookLabel
 
 ` string `
 
-A label for a copied look, without control characters.; minLength: ` 1 `; maxLength: ` 128 `
+A label for a copied look, without control characters. minLength: ` 1 `; maxLength: ` 128 `
 
 
-#### ` PbrParameters `
+#### Input JSON Schema type PbrParameters
 
 ` object `
 
@@ -105,27 +101,27 @@ An opaque PBR response.
 | ` roughness ` | ` number ` | Yes | minimum: ` 0.045 `; maximum: ` 1 ` |
 
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array< `` string `` > `
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -376,16 +372,16 @@ What \`appearance.assign\` returns: the targets, and the look they got (\`null\`
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` appearance ` | ` LookReply \| null ` | Yes |  |
-| ` bodies ` | ` array<string> ` | Yes |  |
-| ` components ` | ` array<integer> ` | Yes | The components, by id. |
-| ` faces ` | ` array<FaceSpot> ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | Yes |  |
+| ` bodies ` | ` array< `` string `` > ` | Yes |  |
+| ` components ` | ` array< `` integer `` > ` | Yes | The components, by id. |
+| ` faces ` | ` array< `[` FaceSpot `](#output-json-schema-type-facespot)` > ` | Yes |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` appearance `
 
-- ` anyOf 1 ` — ` LookReply `
+- ` anyOf 1 ` — [` LookReply `](#output-json-schema-type-lookreply)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` bodies `
@@ -398,7 +394,7 @@ What \`appearance.assign\` returns: the targets, and the look they got (\`null\`
 
 ### Structure: ` faces `
 
-- ` Array item ` — ` FaceSpot `
+- ` Array item ` — [` FaceSpot `](#output-json-schema-type-facespot)
 
 ### Structure: ` param_warnings `
 
@@ -406,7 +402,7 @@ What \`appearance.assign\` returns: the targets, and the look they got (\`null\`
 
 ### Referenced types
 
-#### ` FaceSpot `
+#### Output JSON Schema type FaceSpot
 
 ` object `
 
@@ -415,10 +411,10 @@ A face with a look of its own: its body and the point on it the look was given a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes |  |
-| ` point ` | ` array<number> ` | Yes | \`\[x, y, z\]\` in mm.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array< `` number `` > ` | Yes | \`\[x, y, z\]\` in mm. minItems: ` 3 `; maxItems: ` 3 ` |
 
 
-#### ` LookReply `
+#### Output JSON Schema type LookReply
 
 ` object `
 
@@ -428,11 +424,11 @@ A look, as the appearance commands report it.
 | --- | --- | --- | --- |
 | ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
 | ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
-| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque).; format: ` "double" ` |
-| ` pbr ` | ` PbrReply \| null ` | No | Its opaque PBR response, when it has one. |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). format: ` "double" ` |
+| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |
 
 
-#### ` PbrReply `
+#### Output JSON Schema type PbrReply
 
 ` object `
 

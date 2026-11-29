@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/view.status_items.html"
 }
 
-Viewport Status Items
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/view.status_items.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/view.status_items.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/view.status_items.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/view.status_items.json)
 
 ## Input JSON Schema
 
@@ -37,16 +33,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` items ` | ` array<StatusItem> ` | Yes | Oldest active slot first; replacing an analysis retains its position. |
+| ` items ` | ` array< `[` StatusItem `](#output-json-schema-type-statusitem)` > ` | Yes | Oldest active slot first; replacing an analysis retains its position. |
 
 
 ### Structure: ` items `
 
-- ` Array item ` — ` StatusItem `
+- ` Array item ` — [` StatusItem `](#output-json-schema-type-statusitem)
 
 ### Referenced types
 
-#### ` StatusClear `
+#### Output JSON Schema type StatusClear
 
 ` object `
 
@@ -55,10 +51,10 @@ An executable request that ends this effect, through the same command as other c
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` command ` | ` string ` | Yes |  |
-| ` params ` | ` StatusClearParams ` | Yes |  |
+| ` params ` | [` StatusClearParams `](#output-json-schema-type-statusclearparams) | Yes |  |
 
 
-#### ` StatusClearParams `
+#### Output JSON Schema type StatusClearParams
 
 ` object `
 
@@ -69,16 +65,16 @@ An executable request that ends this effect, through the same command as other c
 | ` clear ` | ` boolean ` | Yes |  |
 
 
-#### ` StatusId `
+#### Output JSON Schema type StatusId
 
-` string \| "continuity" `
+` string ` \| ` "continuity" `
 
 Stable identity of an effect slot, retained when its analysis is replaced.
 
 - ` oneOf 1 ` — ` string `: enum: ` ["surface_analysis", "section"] `
 - ` oneOf 2 ` — ` "continuity" `: Independent Continuity slot when the compatibility policy is enabled.
 
-#### ` StatusItem `
+#### Output JSON Schema type StatusItem
 
 ` object `
 
@@ -86,24 +82,24 @@ Stable identity of an effect slot, retained when its analysis is replaced.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` clear ` | ` StatusClear ` | Yes |  |
+| ` clear ` | [` StatusClear `](#output-json-schema-type-statusclear) | Yes |  |
 | ` command ` | ` string ` | Yes | Source command ID, whose catalog label consumers can translate. |
 | ` has_key ` | ` boolean ` | Yes |  |
-| ` id ` | ` StatusId ` | Yes |  |
-| ` kind ` | ` StatusKind ` | Yes |  |
-| ` setting ` | ` StatusSetting ` | Yes |  |
+| ` id ` | [` StatusId `](#output-json-schema-type-statusid) | Yes |  |
+| ` kind ` | [` StatusKind `](#output-json-schema-type-statuskind) | Yes |  |
+| ` setting ` | [` StatusSetting `](#output-json-schema-type-statussetting) | Yes |  |
 
 
-#### ` StatusKind `
+#### Output JSON Schema type StatusKind
 
 ` string `
 
 enum: ` ["mode", "result", "attention"] `
 
 
-#### ` StatusSetting `
+#### Output JSON Schema type StatusSetting
 
-` object \| object \| object \| object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 Structured settings, without unit formatting or translated text.
 
@@ -111,27 +107,27 @@ Structured settings, without unit formatting or translated text.
     - ` stripes ` — ` number ` (required in this object): format: ` "double" `
     - ` type ` — ` "zebra" ` (required in this object)
 - ` oneOf 2 ` — ` object `
-    - ` angle_deg ` — ` number ` (required in this object): The stored Draft threshold is in degrees.; format: ` "double" `
-    - ` pull ` — ` array<number> ` (required in this object): Normalised pull direction.; minItems: ` 3 `; maxItems: ` 3 `
+    - ` angle_deg ` — ` number ` (required in this object): The stored Draft threshold is in degrees. format: ` "double" `
+    - ` pull ` — ` array< `` number `` > ` (required in this object): Normalised pull direction. minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "draft" ` (required in this object)
 - ` oneOf 3 ` — ` object `
     - ` type ` — ` "environment" ` (required in this object)
 - ` oneOf 4 ` — ` object `
-    - ` direction ` — ` array<number> ` (required in this object): Normalised direction from which the tool approaches.; minItems: ` 3 `; maxItems: ` 3 `
+    - ` direction ` — ` array< `` number `` > ` (required in this object): Normalised direction from which the tool approaches. minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "accessibility" ` (required in this object)
 - ` oneOf 5 ` — ` object `
     - ` radius_mm ` — ` number ` (required in this object): format: ` "double" `
     - ` type ` — ` "curvature" ` (required in this object)
 - ` oneOf 6 ` — ` object `
-    - ` edge_count ` — ` integer ` (required in this object): Number of persistent seam records currently shaded.; minimum: ` 0 `; format: ` "uint" `
+    - ` edge_count ` — ` integer ` (required in this object): Number of persistent seam records currently shaded. minimum: ` 0 `; format: ` "uint" `
     - ` type ` — ` "continuity" ` (required in this object)
 - ` oneOf 7 ` — ` object `
     - ` hatch ` — ` boolean ` (required in this object)
-    - ` normal ` — ` array<number> ` (required in this object): Normalised world-space plane normal.; minItems: ` 3 `; maxItems: ` 3 `
+    - ` normal ` — ` array< `` number `` > ` (required in this object): Normalised world-space plane normal. minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
-    - ` origin_mm ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` origin_mm ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "section" ` (required in this object)
 

@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.42.0/commands/sketch.finish.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.finish.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.finish.json)
+
 Finish Sketch
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.finish.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.finish.json)
 
 ## Input JSON Schema
 
@@ -46,7 +44,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` profiles ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` integer \| null ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` param_warnings `

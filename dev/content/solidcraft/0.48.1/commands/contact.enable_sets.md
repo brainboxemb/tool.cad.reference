@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/contact.enable_sets.html"
 }
 
-Enable Contact Sets
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/contact.enable_sets.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/contact.enable_sets.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/contact.enable_sets.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/contact.enable_sets.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Turn contact sets on or off: while on, driving a joint or playing a motion study
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` enabled ` | ` boolean \| null ` | No | Whether contact sets are on. Default: true.; default: ` null ` |
+| ` enabled ` | ` boolean \| null ` | No | Whether contact sets are on. Default: true. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -56,7 +52,7 @@ What \`contact.enable\_sets\`, \`contact.enable\_all\` and \`contact.disable\_al
 | ` enabled ` | ` boolean ` | Yes | Whether contact is on. |
 | ` all ` | ` boolean \| null ` | No | From \`contact.enable\_all\`: always true, every occurrence takes part. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

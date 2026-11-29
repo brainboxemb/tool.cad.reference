@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.construction.html"
 }
 
-Normal/Construction
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.construction.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.construction.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.construction.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.construction.json)
 
 ## Input JSON Schema
 
@@ -20,42 +16,42 @@ Switch curves and points between normal and construction. The selection switches
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` SketchEntityIds \| null ` | No | The curves, by id. |
-| ` points ` | ` SketchEntityIds \| null ` | No | The points, by id (\`p3\`, \`l1.end\`). |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch. Default: the one being edited. |
+| ` curves ` | [` SketchEntityIds `](#input-json-schema-type-sketchentityids) \| ` null ` | No | The curves, by id. |
+| ` points ` | [` SketchEntityIds `](#input-json-schema-type-sketchentityids) \| ` null ` | No | The points, by id (\`p3\`, \`l1.end\`). |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |
 | ` value ` | ` boolean \| null ` | No | True makes them construction, false makes them normal. Default: construction unless all of them already are. |
 
 
 ### Structure: ` curves `
 
-- ` anyOf 1 ` — ` SketchEntityIds `
+- ` anyOf 1 ` — [` SketchEntityIds `](#input-json-schema-type-sketchentityids)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` points `
 
-- ` anyOf 1 ` — ` SketchEntityIds `
+- ` anyOf 1 ` — [` SketchEntityIds `](#input-json-schema-type-sketchentityids)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchEntityIds `
+#### Input JSON Schema type SketchEntityIds
 
-` array<string> \| string `
+` array< `` string `` > ` \| ` string `
 
 Ids, as a list of text (at least one, at most 10000) or a single id.
 
-- ` anyOf 1 ` — ` array<string> `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 1 ` — ` array< `` string `` > `: minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` string `
 - ` anyOf 2 ` — ` string `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -166,11 +162,11 @@ What \`sketch.construction\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` changed ` | ` integer ` | Yes | How many curves changed.; minimum: ` 0 `; format: ` "uint" ` |
+| ` changed ` | ` integer ` | Yes | How many curves changed. minimum: ` 0 `; format: ` "uint" ` |
 | ` construction ` | ` boolean ` | Yes | Whether they are construction now. |
-| ` sketch ` | ` SketchSolve \| null ` | Yes | The sketch's solve; null when it was not solved again. |
+| ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -179,12 +175,12 @@ What \`sketch.construction\` returns.
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchSolve `
+- ` anyOf 1 ` — [` SketchSolve `](#output-json-schema-type-sketchsolve)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchSolve `
+#### Output JSON Schema type SketchSolve
 
 ` object `
 
@@ -192,10 +188,10 @@ The sketch's solve after an edit.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608).; minimum: ` 0 `; format: ` "uint" ` |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608). minimum: ` 0 `; format: ` "uint" ` |
 | ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
+| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
 | ` wires_solved ` | ` boolean \| null ` | No | For a sketch with drawn 3D curves: whether its 3D constraints hold. |
 
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/solid.cone.html"
 }
 
-Cone
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/solid.cone.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/solid.cone.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/solid.cone.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/solid.cone.json)
 
 ## Input JSON Schema
 
@@ -20,122 +16,122 @@ Add a cone or truncated cone: the base circle and, \`height\` along \`axis\`, th
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` height ` | ` LengthExpr ` | Yes | The top's distance from the base along \`axis\`, more than 1e-6 mm either way; a negative height goes the other way. |
-| ` axis ` | ` AxisDir ` | No | The direction \`height\` is measured along: from the base towards the top when \`height\` is positive. Default: Z. |
-| ` base ` | ` PointExpr3 ` | No | The centre of the base circle. Default: the origin. |
-| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
-| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
-| ` diameter ` | ` LengthExpr \| null ` | No | The base circle's diameter, instead of \`radius\`. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
-| ` operation ` | ` Operation \| null ` | No | How the cone combines with existing bodies. Default: new. |
-| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` radius ` | ` LengthExpr \| null ` | No | The base circle's radius, above 1e-6 mm. Give it or \`diameter\`; when both are given, \`radius\` is used. |
-| ` targets ` | ` StringList \| null ` | No | The bodies a join, cut or intersect works on. Default: every body in the active component (an intersect removes those the cone doesn't meet). Ignored when \`participants\` lists bodies. |
-| ` top_diameter ` | ` LengthExpr \| null ` | No | The top circle's diameter, instead of \`top\_radius\`. |
-| ` top_radius ` | ` LengthExpr \| null ` | No | The top circle's radius, 0 or more; up to 1e-6 mm makes a full cone ending in a point. When both are given, \`top\_radius\` is used. Default: 0. |
+| ` height ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The top's distance from the base along \`axis\`, more than 1e-6 mm either way; a negative height goes the other way. |
+| ` axis ` | [` AxisDir `](#input-json-schema-type-axisdir) | No | The direction \`height\` is measured along: from the base towards the top when \`height\` is positive. Default: Z. |
+| ` base ` | [` PointExpr3 `](#input-json-schema-type-pointexpr3) | No | The centre of the base circle. Default: the origin. |
+| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
+| ` diameter ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The base circle's diameter, instead of \`radius\`. |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
+| ` operation ` | [` Operation `](#input-json-schema-type-operation) \| ` null ` | No | How the cone combines with existing bodies. Default: new. |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The base circle's radius, above 1e-6 mm. Give it or \`diameter\`; when both are given, \`radius\` is used. |
+| ` targets ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies a join, cut or intersect works on. Default: every body in the active component (an intersect removes those the cone doesn't meet). Ignored when \`participants\` lists bodies. |
+| ` top_diameter ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The top circle's diameter, instead of \`top\_radius\`. |
+| ` top_radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The top circle's radius, 0 or more; up to 1e-6 mm makes a full cone ending in a point. When both are given, \`top\_radius\` is used. Default: 0. |
 
 
 ### Structure: ` body_names `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` diameter `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` operation `
 
-- ` anyOf 1 ` — ` Operation `
+- ` anyOf 1 ` — [` Operation `](#input-json-schema-type-operation)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` participants `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` radius `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` targets `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` top_diameter `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` top_radius `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` AxisDir `
+#### Input JSON Schema type AxisDir
 
-` string \| Point3 `
+` string ` \| [` Point3 `](#input-json-schema-type-point3)
 
 An axis: X, Y or Z (any case), or a direction \[x, y, z\] that isn't zero.
 
 - ` anyOf 1 ` — ` string `: pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*[XYZxyz][\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
-- ` anyOf 2 ` — ` Point3 `
+- ` anyOf 2 ` — [` Point3 `](#input-json-schema-type-point3)
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Operation `
+#### Input JSON Schema type Operation
 
 ` string `
 
-How the feature combines with existing bodies: new, join, cut or intersect. The others are aliases. Matching ignores case, spaces, '\_' and '-'.; enum: ` ["new", "join", "cut", "intersect", "new_body", "newbody", "new_component", "newcomponent", "union", "add", "subtract", "difference", "intersection"] `
+How the feature combines with existing bodies: new, join, cut or intersect. The others are aliases. Matching ignores case, spaces, '\_' and '-'. enum: ` ["new", "join", "cut", "intersect", "new_body", "newbody", "new_component", "newcomponent", "union", "add", "subtract", "difference", "intersection"] `
 
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` PointExpr3 `
+#### Input JSON Schema type PointExpr3
 
-` array<LengthExpr> \| object `
+` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > ` \| ` object `
 
 A point: \[x, y, z\] or \{"x", "y", "z"\}, each a number in mm or a length expression.
 
-- ` anyOf 1 ` — ` array<LengthExpr> `: minItems: ` 3 `; maxItems: ` 3 `
-    - ` Array item ` — ` LengthExpr `
+- ` anyOf 1 ` — ` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` object `
-    - ` x ` — ` LengthExpr ` (required in this object)
-    - ` y ` — ` LengthExpr ` (required in this object)
-    - ` z ` — ` LengthExpr ` (required in this object)
+    - ` x ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
+    - ` y ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
+    - ` z ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array< `` string `` > `
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -415,16 +411,16 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` bodies ` | ` array< `` string `` > ` | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array< `` string `` > ` | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -441,7 +437,7 @@ What a feature command returns.
 
 ### Structure: ` notice `
 
-- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 1 ` — [` FeatureNotice `](#output-json-schema-type-featurenotice)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -454,7 +450,7 @@ What a feature command returns.
 
 ### Referenced types
 
-#### ` FeatureNotice `
+#### Output JSON Schema type FeatureNotice
 
 ` object `
 
@@ -462,12 +458,12 @@ Something a feature's result tells the user without stopping them, with an actio
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
 | ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
 | ` message ` | ` string ` | Yes | The text to show. |
 
 
-#### ` NoticeAction `
+#### Output JSON Schema type NoticeAction
 
 ` object `
 

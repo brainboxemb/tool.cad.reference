@@ -23,7 +23,7 @@ Makes lines centre lines or not. Its reference: model\_reference \{"command": "s
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.set_centerline" ` | Yes |  |
-| ` lines ` | ` array<string> ` | Yes | The lines (c\<n\>) |
+| ` lines ` | ` array< `` string `` > ` | Yes | The lines (c\<n\>) |
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` centerline ` | ` boolean ` | No | Centre lines; default: ` true ` |
 

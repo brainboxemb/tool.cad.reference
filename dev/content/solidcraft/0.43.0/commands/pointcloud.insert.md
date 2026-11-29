@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/pointcloud.insert.html"
 }
 
-Insert Point Cloud
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/pointcloud.insert.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/pointcloud.insert.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/pointcloud.insert.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/pointcloud.insert.json)
 
 ## Input JSON Schema
 
@@ -20,120 +16,120 @@ Insert a point cloud: the points of a \`.ply\`, \`.xyz\` or \`.pts\` file join t
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` path ` | ` OpenPath ` | Yes | The file to read: a \`.ply\`, \`.xyz\` or \`.pts\` file. Any other file is refused. |
-| ` center ` | ` boolean \| null ` | No | \`true\` moves the cloud so the middle of its base sits at the origin. Default: false.; default: ` null ` |
-| ` color ` | ` CloudColor \| null ` | No | The one colour of every point. Given on its own it colours the points with it; \`null\` means the file's colours. |
-| ` color_by ` | ` CloudColorBy \| null ` | No | How the points are coloured. Default: the file's colours. |
-| ` color_range ` | ` CloudRange \| null ` | No | The range the colour ramp runs between. \`null\` works the range out. |
-| ` filters ` | ` CloudFilters ` | No | Which elements are shown: only what every filter keeps. \`null\` means no filters. |
-| ` height_range ` | ` CloudRange \| null ` | No | The same as \`color\_range\`, which is read first when both are given. |
-| ` max_points ` | ` MaxPoints \| null ` | No | The most points kept; a file with more is thinned evenly. Default: 5000000. |
-| ` name ` | ` string \| null ` | No | The cloud's name in the design. Default: the file's name without its extension, with \` (2)\` and so on added when another cloud already has that name.; default: ` null ` |
-| ` point_size ` | ` CloudPointSize \| null ` | No | The size of a point on screen, in pixels. Default: 2. |
-| ` units ` | ` CloudUnits \| null ` | No | The file's length unit: the points are scaled from the unit they came in as to mm. Default: mm. |
+| ` path ` | [` OpenPath `](#input-json-schema-type-openpath) | Yes | The file to read: a \`.ply\`, \`.xyz\` or \`.pts\` file. Any other file is refused. |
+| ` center ` | ` boolean \| null ` | No | \`true\` moves the cloud so the middle of its base sits at the origin. Default: false. default: ` null ` |
+| ` color ` | [` CloudColor `](#input-json-schema-type-cloudcolor) \| ` null ` | No | The one colour of every point. Given on its own it colours the points with it; \`null\` means the file's colours. |
+| ` color_by ` | [` CloudColorBy `](#input-json-schema-type-cloudcolorby) \| ` null ` | No | How the points are coloured. Default: the file's colours. |
+| ` color_range ` | [` CloudRange `](#input-json-schema-type-cloudrange) \| ` null ` | No | The range the colour ramp runs between. \`null\` works the range out. |
+| ` filters ` | [` CloudFilters `](#input-json-schema-type-cloudfilters) | No | Which elements are shown: only what every filter keeps. \`null\` means no filters. |
+| ` height_range ` | [` CloudRange `](#input-json-schema-type-cloudrange) \| ` null ` | No | The same as \`color\_range\`, which is read first when both are given. |
+| ` max_points ` | [` MaxPoints `](#input-json-schema-type-maxpoints) \| ` null ` | No | The most points kept; a file with more is thinned evenly. Default: 5000000. |
+| ` name ` | ` string \| null ` | No | The cloud's name in the design. Default: the file's name without its extension, with \` (2)\` and so on added when another cloud already has that name. default: ` null ` |
+| ` point_size ` | [` CloudPointSize `](#input-json-schema-type-cloudpointsize) \| ` null ` | No | The size of a point on screen, in pixels. Default: 2. |
+| ` units ` | [` CloudUnits `](#input-json-schema-type-cloudunits) \| ` null ` | No | The file's length unit: the points are scaled from the unit they came in as to mm. Default: mm. |
 
 
 ### Structure: ` color `
 
-- ` anyOf 1 ` — ` CloudColor `
+- ` anyOf 1 ` — [` CloudColor `](#input-json-schema-type-cloudcolor)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` color_by `
 
-- ` anyOf 1 ` — ` CloudColorBy `
+- ` anyOf 1 ` — [` CloudColorBy `](#input-json-schema-type-cloudcolorby)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` color_range `
 
-- ` anyOf 1 ` — ` CloudRange `
+- ` anyOf 1 ` — [` CloudRange `](#input-json-schema-type-cloudrange)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` height_range `
 
-- ` anyOf 1 ` — ` CloudRange `
+- ` anyOf 1 ` — [` CloudRange `](#input-json-schema-type-cloudrange)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` max_points `
 
-- ` anyOf 1 ` — ` MaxPoints `
+- ` anyOf 1 ` — [` MaxPoints `](#input-json-schema-type-maxpoints)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` point_size `
 
-- ` anyOf 1 ` — ` CloudPointSize `
+- ` anyOf 1 ` — [` CloudPointSize `](#input-json-schema-type-cloudpointsize)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` units `
 
-- ` anyOf 1 ` — ` CloudUnits `
+- ` anyOf 1 ` — [` CloudUnits `](#input-json-schema-type-cloudunits)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` CloudColor `
+#### Input JSON Schema type CloudColor
 
-` array<number> `
+` array< `` number `` > `
 
-A colour as \[r, g, b\], each from 0 to 1.; minItems: ` 3 `; maxItems: ` 3 `
+A colour as \[r, g, b\], each from 0 to 1. minItems: ` 3 `; maxItems: ` 3 `
 
 - ` Array item ` — ` number `: minimum: ` 0 `; maximum: ` 1 `
 
-#### ` CloudColorBy `
+#### Input JSON Schema type CloudColorBy
 
 ` string `
 
 \`file\` (the file's colours), \`single\` (one colour), \`height\` (a ramp by height, blue low to red high) or a property's name (a ramp over its values, or a palette for whole numbers). Any other text is a property's name; the cloud must have it.
 
 
-#### ` CloudFilters `
+#### Input JSON Schema type CloudFilters
 
-` array<PointCloudFilter> \| null `
+` array< `[` PointCloudFilter `](#input-json-schema-type-pointcloudfilter)` > ` \| ` null `
 
 At most 8 filters, each \{property, range: \[low, high\]\} (both ends included) or \{property, values: \[whole numbers\]\} for a property with named values, at most 256 of them. The cloud must have the property. \`null\` means no filters.
 
-- ` anyOf 1 ` — ` array<PointCloudFilter> `: maxItems: ` 8 `
-    - ` Array item ` — ` PointCloudFilter `
+- ` anyOf 1 ` — ` array< `[` PointCloudFilter `](#input-json-schema-type-pointcloudfilter)` > `: maxItems: ` 8 `
+    - ` Array item ` — [` PointCloudFilter `](#input-json-schema-type-pointcloudfilter)
 - ` anyOf 2 ` — ` null `
 
-#### ` CloudPointSize `
+#### Input JSON Schema type CloudPointSize
 
 ` number `
 
-A point's size on screen, in pixels.; minimum: ` 0.5 `; maximum: ` 16.0 `
+A point's size on screen, in pixels. minimum: ` 0.5 `; maximum: ` 16.0 `
 
 
-#### ` CloudRange `
+#### Input JSON Schema type CloudRange
 
-` array<number> `
+` array< `` number `` > `
 
-A range as \[low, high\], lowest first, each end a finite coordinate within 1e9.; minItems: ` 2 `; maxItems: ` 2 `
+A range as \[low, high\], lowest first, each end a finite coordinate within 1e9. minItems: ` 2 `; maxItems: ` 2 `
 
 - ` Array item ` — ` number `
 
-#### ` CloudUnits `
+#### Input JSON Schema type CloudUnits
 
 ` string `
 
-The file's length unit. Matching ignores case.; enum: ` ["mm", "cm", "m", "in", "ft"] `
+The file's length unit. Matching ignores case. enum: ` ["mm", "cm", "m", "in", "ft"] `
 
 
-#### ` MaxPoints `
+#### Input JSON Schema type MaxPoints
 
 ` integer `
 
-Most points kept; a larger file is thinned evenly.; minimum: ` 1 `; maximum: ` 20000000 `
+Most points kept; a larger file is thinned evenly. minimum: ` 1 `; maximum: ` 20000000 `
 
 
-#### ` OpenPath `
+#### Input JSON Schema type OpenPath
 
 ` string `
 
-A file path: text with a character that is not white space, under 4096 bytes long (the schema's maxLength counts characters).; minLength: ` 1 `; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+A file path: text with a character that is not white space, under 4096 bytes long (the schema's maxLength counts characters). minLength: ` 1 `; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
 
-#### ` PointCloudFilter `
+#### Input JSON Schema type PointCloudFilter
 
-` object \| object `
+` object ` \| ` object `
 
 A filter on one of a point cloud's properties.
 
@@ -388,20 +384,20 @@ What \`pointcloud.insert\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bounds ` | ` array \| null ` | Yes | The box round the cloud in the design, \`\[\[x, y, z\], \[x, y, z\]\]\` in mm; null for no points.; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` cloud ` | ` integer ` | Yes | The cloud's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` bounds ` | ` array \| null ` | Yes | The box round the cloud in the design, \`\[\[x, y, z\], \[x, y, z\]\]\` in mm; null for no points. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` cloud ` | ` integer ` | Yes | The cloud's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | Its name in the design. |
-| ` points ` | ` integer ` | Yes | How many points it has.; minimum: ` 0 `; format: ` "uint" ` |
-| ` segments ` | ` integer ` | Yes | How many segments it has.; minimum: ` 0 `; format: ` "uint" ` |
-| ` source_points ` | ` integer ` | Yes | How many points the file had (more than \`points\` when the cloud was thinned coming in).; minimum: ` 0 `; format: ` "uint64" ` |
-| ` triangles ` | ` integer ` | Yes | How many triangles it has.; minimum: ` 0 `; format: ` "uint" ` |
-| ` warnings ` | ` array<string> ` | Yes | What could not be read from the file, or was thinned out of it. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` points ` | ` integer ` | Yes | How many points it has. minimum: ` 0 `; format: ` "uint" ` |
+| ` segments ` | ` integer ` | Yes | How many segments it has. minimum: ` 0 `; format: ` "uint" ` |
+| ` source_points ` | ` integer ` | Yes | How many points the file had (more than \`points\` when the cloud was thinned coming in). minimum: ` 0 `; format: ` "uint64" ` |
+| ` triangles ` | ` integer ` | Yes | How many triangles it has. minimum: ` 0 `; format: ` "uint" ` |
+| ` warnings ` | ` array< `` string `` > ` | Yes | What could not be read from the file, or was thinned out of it. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bounds `
 
-- ` Array item ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` Array item ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 ### Structure: ` param_warnings `

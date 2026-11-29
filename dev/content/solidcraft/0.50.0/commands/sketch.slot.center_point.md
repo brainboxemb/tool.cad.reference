@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.slot.center_point.html"
 }
 
-Center Point Slot
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.slot.center_point.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.slot.center_point.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.slot.center_point.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.slot.center_point.json)
 
 ## Input JSON Schema
 
@@ -20,44 +16,44 @@ Draw a slot from its centre and the centre of one end arc; the other end is the 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` center ` | ` Point2 ` | Yes | The slot's centre, \[x, y\] in mm. |
-| ` end ` | ` Point2 ` | Yes | The centre of one end arc, \[x, y\] in mm; the other end is its mirror image through \`center\`. |
-| ` width ` | ` LengthExpr ` | Yes | The slot's width, in mm: a number, or an expression over the design's parameters, which makes the width a dimension driven by them. Positive. |
-| ` connect ` | ` boolean \| null ` | No | Join the new points to the existing points they land on. Default: true.; default: ` null ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` center ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The slot's centre, \[x, y\] in mm. |
+| ` end ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre of one end arc, \[x, y\] in mm; the other end is its mirror image through \`center\`. |
+| ` width ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The slot's width, in mm: a number, or an expression over the design's parameters, which makes the width a dimension driven by them. Positive. |
+| ` connect ` | ` boolean \| null ` | No | Join the new points to the existing points they land on. Default: true. default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -187,13 +183,13 @@ What a straight slot returns, including its construction centre and middle point
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` centre_line ` | ` string \| null ` | Yes |  |
-| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |
-| ` curves ` | ` array<string> ` | Yes | The ids of the curves drawn, in order. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |
+| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the curves drawn, in order. |
 | ` middle ` | ` string \| null ` | Yes |  |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `
@@ -202,7 +198,7 @@ What a straight slot returns, including its construction centre and middle point
 
 ### Structure: ` created `
 
-- ` anyOf 1 ` — ` Created `
+- ` anyOf 1 ` — [` Created `](#output-json-schema-type-created)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
@@ -215,7 +211,7 @@ What a straight slot returns, including its construction centre and middle point
 
 ### Referenced types
 
-#### ` Created `
+#### Output JSON Schema type Created
 
 ` object `
 
@@ -223,12 +219,12 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array<string> ` | Yes | Curve ids. |
-| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
-| ` points ` | ` array<string> ` | Yes | Point ids. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array< `` string `` > ` | Yes | Curve ids. |
+| ` dimensions ` | ` array< `` string `` > ` | Yes | Dimension ids. |
+| ` points ` | ` array< `` string `` > ` | Yes | Point ids. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+| ` wires ` | ` array< `` string `` > ` | No | The ids of 3D curves, when the command made any. |
 
 
 ### Exact Output JSON Schema

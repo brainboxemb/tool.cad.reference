@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/render.result.close.html"
 }
 
-Close Render Image
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/render.result.close.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.result.close.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/render.result.close.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.result.close.json)
 
 ## Input JSON Schema
 
@@ -39,14 +35,14 @@ What \`render.result.view\` and \`render.result.close\` answer with: the view th
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` view ` | ` ResultViewName ` | Yes | The view the workspace shows now. |
+| ` view ` | [` ResultViewName `](#output-json-schema-type-resultviewname) | Yes | The view the workspace shows now. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` job ` | ` RenderJob ` | No | The retained result whose guide mask is shown. Only with \`view: denoise\_mask\`, which is refused when the selected result has no guide mask. The key is absent, never null, without it. |
+| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | No | The retained result whose guide mask is shown. Only with \`view: denoise\_mask\`, which is refused when the selected result has no guide mask. The key is absent, never null, without it. |
 
 
 ### Referenced types
 
-#### ` RenderJob `
+#### Output JSON Schema type RenderJob
 
 ` object `
 
@@ -54,15 +50,15 @@ A render job, exactly as \`render.start\` returned it. It belongs to the open de
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` generation ` | ` integer ` | Yes | The job's render generation.; minimum: ` 0 ` |
-| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs.; minimum: ` 0 ` |
-| ` session ` | ` integer ` | Yes | The open design's render identity.; minimum: ` 0 ` |
+| ` generation ` | ` integer ` | Yes | The job's render generation. minimum: ` 0 ` |
+| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. minimum: ` 0 ` |
+| ` session ` | ` integer ` | Yes | The open design's render identity. minimum: ` 0 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` ResultViewName `
+#### Output JSON Schema type ResultViewName
 
-` "model" \| "image" \| "fit" \| "actual" \| "denoise_mask" `
+` "model" ` \| ` "image" ` \| ` "fit" ` \| ` "actual" ` \| ` "denoise_mask" `
 
 Which view of a retained render result the Render workspace shows. \`render.result.view\` names one; \`render.result.close\` is the Escape key's way back to \[\`ResultViewName::Model\`\].
 

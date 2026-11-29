@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/note.update.html"
 }
 
-Edit Note
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/note.update.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/note.update.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/note.update.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/note.update.json)
 
 ## Input JSON Schema
 
@@ -20,26 +16,26 @@ Change a note's text, anchor, or hidden flag.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` note ` | ` integer ` | Yes | The note's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` anchor ` | ` Point3 \| null ` | No | The new anchor point: \`\[x, y, z\]\` (mm). |
-| ` hidden ` | ` boolean \| null ` | No | Show or hide the note.; default: ` null ` |
-| ` text ` | ` string \| null ` | No | The new text (may span lines).; default: ` null ` |
+| ` note ` | ` integer ` | Yes | The note's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` anchor ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | The new anchor point: \`\[x, y, z\]\` (mm). |
+| ` hidden ` | ` boolean \| null ` | No | Show or hide the note. default: ` null ` |
+| ` text ` | ` string \| null ` | No | The new text (may span lines). default: ` null ` |
 
 
 ### Structure: ` anchor `
 
-- ` anyOf 1 ` — ` Point3 `
+- ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/browser.visibility.html"
 }
 
-Show/Hide
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/browser.visibility.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/browser.visibility.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/browser.visibility.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/browser.visibility.json)
 
 ## Input JSON Schema
 
@@ -20,97 +16,97 @@ Show or hide what is in the Browser: name one kind of target (\`items\`, \`joint
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` visible ` | ` Visible ` | Yes |  |
-| ` features ` | ` ShownFeatures ` | No | Features, by id or name: the bodies they made. Sketches go in \`items\`. |
-| ` folder ` | ` VisibilityFolder \| null ` | No | All of a kind: bodies, sketches, construction, origin, joints or all. Showing also shows the browser folders and groups that hold it, and \`all\` takes in the occurrence hides. |
-| ` isolate ` | ` boolean \| null ` | No | With \`paths\`, or \`items\` of bodies, and \`visible: true\`: show only those and hide everything else, other placements as placements. Default: false.; default: ` null ` |
-| ` items ` | ` ShownItems ` | No | Sketches, bodies, construction items, joints or origin items, by key. With \`isolate\` and \`visible: true\`: the bodies to keep. |
-| ` joints ` | ` ShownJoints ` | No | Joints, by id or name: their glyphs (they still constrain and move parts). |
-| ` path ` | ` PlacementPath \| null ` | No | With \`features\`: only the bodies of this placement, which must be one of the features' component. |
-| ` paths ` | ` PlacementPaths ` | No | Exact placements and their descendants, each by its occurrence ids. |
-| ` tree_folders ` | ` TreeFolderKeys ` | No | The folders or groups themselves, by tree key; their items keep their own state. |
+| ` visible ` | [` Visible `](#input-json-schema-type-visible) | Yes |  |
+| ` features ` | [` ShownFeatures `](#input-json-schema-type-shownfeatures) | No | Features, by id or name: the bodies they made. Sketches go in \`items\`. |
+| ` folder ` | [` VisibilityFolder `](#input-json-schema-type-visibilityfolder) \| ` null ` | No | All of a kind: bodies, sketches, construction, origin, joints or all. Showing also shows the browser folders and groups that hold it, and \`all\` takes in the occurrence hides. |
+| ` isolate ` | ` boolean \| null ` | No | With \`paths\`, or \`items\` of bodies, and \`visible: true\`: show only those and hide everything else, other placements as placements. Default: false. default: ` null ` |
+| ` items ` | [` ShownItems `](#input-json-schema-type-shownitems) | No | Sketches, bodies, construction items, joints or origin items, by key. With \`isolate\` and \`visible: true\`: the bodies to keep. |
+| ` joints ` | [` ShownJoints `](#input-json-schema-type-shownjoints) | No | Joints, by id or name: their glyphs (they still constrain and move parts). |
+| ` path ` | [` PlacementPath `](#input-json-schema-type-placementpath) \| ` null ` | No | With \`features\`: only the bodies of this placement, which must be one of the features' component. |
+| ` paths ` | [` PlacementPaths `](#input-json-schema-type-placementpaths) | No | Exact placements and their descendants, each by its occurrence ids. |
+| ` tree_folders ` | [` TreeFolderKeys `](#input-json-schema-type-treefolderkeys) | No | The folders or groups themselves, by tree key; their items keep their own state. |
 
 
 ### Structure: ` folder `
 
-- ` anyOf 1 ` — ` VisibilityFolder `
+- ` anyOf 1 ` — [` VisibilityFolder `](#input-json-schema-type-visibilityfolder)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` path `
 
-- ` anyOf 1 ` — ` PlacementPath `
+- ` anyOf 1 ` — [` PlacementPath `](#input-json-schema-type-placementpath)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` FoldPath `
+#### Input JSON Schema type FoldPath
 
-` array<integer> `
+` array< `` integer `` > `
 
-A placement, by the occurrence ids from the design down.; minItems: ` 1 `; maxItems: ` 64 `
-
-- ` Array item ` — ` integer `: minimum: ` 0 `
-
-#### ` PlacementPath `
-
-` array<integer> `
-
-A placement, by the occurrence ids from the design down.; minItems: ` 0 `; maxItems: ` 64 `
+A placement, by the occurrence ids from the design down. minItems: ` 1 `; maxItems: ` 64 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `
 
-#### ` PlacementPaths `
+#### Input JSON Schema type PlacementPath
 
-` array<FoldPath> `
+` array< `` integer `` > `
 
-Placements, each by the occurrence ids from the design down; each with its descendants.; minItems: ` 1 `; maxItems: ` 10000 `
+A placement, by the occurrence ids from the design down. minItems: ` 0 `; maxItems: ` 64 `
 
-- ` Array item ` — ` FoldPath `
+- ` Array item ` — ` integer `: minimum: ` 0 `
 
-#### ` ShownFeatures `
+#### Input JSON Schema type PlacementPaths
 
-` array<string \| integer> `
+` array< `[` FoldPath `](#input-json-schema-type-foldpath)` > `
 
-Feature ids or names.; maxItems: ` 10000 `
+Placements, each by the occurrence ids from the design down; each with its descendants. minItems: ` 1 `; maxItems: ` 10000 `
 
-- ` Array item ` — ` string \| integer `
+- ` Array item ` — [` FoldPath `](#input-json-schema-type-foldpath)
+
+#### Input JSON Schema type ShownFeatures
+
+` array< `` string ` \| ` integer `` > `
+
+Feature ids or names. maxItems: ` 10000 `
+
+- ` Array item ` — ` string ` \| ` integer `
     - ` anyOf 1 ` — ` string `: minLength: ` 1 `; maxLength: ` 256 `
     - ` anyOf 2 ` — ` integer `: minimum: ` 0 `
 
-#### ` ShownItems `
+#### Input JSON Schema type ShownItems
 
-` array<string \| integer> `
+` array< `` string ` \| ` integer `` > `
 
-Sketches (id or name), bodies, construction items, joints or origin items (O, X, Y, Z, XY, XZ, YZ), by name.; maxItems: ` 10000 `
+Sketches (id or name), bodies, construction items, joints or origin items (O, X, Y, Z, XY, XZ, YZ), by name. maxItems: ` 10000 `
 
-- ` Array item ` — ` string \| integer `
+- ` Array item ` — ` string ` \| ` integer `
     - ` anyOf 1 ` — ` string `: minLength: ` 1 `; maxLength: ` 256 `
     - ` anyOf 2 ` — ` integer `: minimum: ` 0 `
 
-#### ` ShownJoints `
+#### Input JSON Schema type ShownJoints
 
-` array<number \| string> `
+` array< `` number \| string `` > `
 
-Joint ids (numbers) or names.; minItems: ` 1 `; maxItems: ` 10000 `
+Joint ids (numbers) or names. minItems: ` 1 `; maxItems: ` 10000 `
 
 - ` Array item ` — ` number \| string `
 
-#### ` TreeFolderKeys `
+#### Input JSON Schema type TreeFolderKeys
 
-` array<string> `
+` array< `` string `` > `
 
-Browser folder or group keys: \`c0\` (the design) or \`o:\` and the placement's occurrence ids joined by \`/\`, then \`/bodies\`, \`/sketches\`, \`/construction\`, \`/joints\`, \`/canvases\`, \`/point\_clouds\` or \`/g\` and a group id.; minItems: ` 1 `; maxItems: ` 10000 `
+Browser folder or group keys: \`c0\` (the design) or \`o:\` and the placement's occurrence ids joined by \`/\`, then \`/bodies\`, \`/sketches\`, \`/construction\`, \`/joints\`, \`/canvases\`, \`/point\_clouds\` or \`/g\` and a group id. minItems: ` 1 `; maxItems: ` 10000 `
 
 - ` Array item ` — ` string `: maxLength: ` 2048 `
 
-#### ` VisibilityFolder `
+#### Input JSON Schema type VisibilityFolder
 
 ` string `
 
-A folder, whole: bodies, sketches, construction, origin, joints or all.; enum: ` ["bodies", "sketches", "construction", "origin", "joints", "all"] `
+A folder, whole: bodies, sketches, construction, origin, joints or all. enum: ` ["bodies", "sketches", "construction", "origin", "joints", "all"] `
 
 
-#### ` Visible `
+#### Input JSON Schema type Visible
 
 ` boolean `
 
@@ -300,17 +296,17 @@ What \`browser.visibility\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` visibility ` | ` VisibilityState ` | Yes | What is hidden and shown now. |
+| ` visibility ` | [` VisibilityState `](#output-json-schema-type-visibilitystate) | Yes | What is hidden and shown now. |
 | ` visible ` | ` boolean ` | Yes | What was asked for. |
-| ` changed ` | ` integer \| null ` | No | How many targets were changed. Not given by an isolate.; minimum: ` 0 `; format: ` "uint" ` |
+| ` changed ` | ` integer \| null ` | No | How many targets were changed. Not given by an isolate. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` isolated ` | ` Isolated \| null ` | No | What an isolate kept. Only given by an isolate. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` isolated ` | [` Isolated `](#output-json-schema-type-isolated) \| ` null ` | No | What an isolate kept. Only given by an isolate. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` isolated `
 
-- ` anyOf 1 ` — ` Isolated `
+- ` anyOf 1 ` — [` Isolated `](#output-json-schema-type-isolated)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -319,19 +315,19 @@ What \`browser.visibility\` returns.
 
 ### Referenced types
 
-#### ` Isolated `
+#### Output JSON Schema type Isolated
 
-` array<string> \| array<array<integer>> `
+` array< `` string `` > ` \| ` array< `` array< `` integer `` > `` > `
 
 What an isolate kept.
 
-- ` anyOf 1 ` — ` array<string> `: The bodies kept, by name (\`items\`).
+- ` anyOf 1 ` — ` array< `` string `` > `: The bodies kept, by name (\`items\`).
     - ` Array item ` — ` string `
-- ` anyOf 2 ` — ` array<array<integer>> `: The placements kept, by occurrence path (\`paths\`).
-    - ` Array item ` — ` array<integer> `
+- ` anyOf 2 ` — ` array< `` array< `` integer `` > `` > `: The placements kept, by occurrence path (\`paths\`).
+    - ` Array item ` — ` array< `` integer `` > `
         - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
 
-#### ` VisibilityState `
+#### Output JSON Schema type VisibilityState
 
 ` object `
 
@@ -339,19 +335,19 @@ What the browser hides and shows, as the design saves it.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` hidden_bodies ` | ` array<string> ` | Yes | Bodies hidden, by name. |
-| ` hidden_occurrences ` | ` array<array<integer>> ` | Yes | Placements hidden with all their descendants, by occurrence path. |
-| ` hidden_origin ` | ` array<string> ` | Yes | Origin items and construction geometry hidden, by name. |
-| ` hidden_sketches ` | ` array<integer> ` | Yes | Sketches hidden, by feature id. |
-| ` shown_sketches ` | ` array<integer> ` | Yes | Finished sketches shown although a feature uses them, by feature id. |
+| ` hidden_bodies ` | ` array< `` string `` > ` | Yes | Bodies hidden, by name. |
+| ` hidden_occurrences ` | ` array< `` array< `` integer `` > `` > ` | Yes | Placements hidden with all their descendants, by occurrence path. |
+| ` hidden_origin ` | ` array< `` string `` > ` | Yes | Origin items and construction geometry hidden, by name. |
+| ` hidden_sketches ` | ` array< `` integer `` > ` | Yes | Sketches hidden, by feature id. |
+| ` shown_sketches ` | ` array< `` integer `` > ` | Yes | Finished sketches shown although a feature uses them, by feature id. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` hidden_folders ` | ` array<string> ` | No | Browser folders and groups hidden themselves, by tree key. Present when there are any. |
-| ` hidden_joints ` | ` array<integer> ` | No | Joints whose glyphs are hidden, by id. Present when there are any. |
-| ` hidden_profiles ` | ` array<integer> ` | No | Sketches whose closed profiles are not shaded, by feature id. Present when there are any. |
-| ` locked_bodies ` | ` array<string> ` | No | Bodies locked in the browser, by name. Present when there are any. |
+| ` hidden_folders ` | ` array< `` string `` > ` | No | Browser folders and groups hidden themselves, by tree key. Present when there are any. |
+| ` hidden_joints ` | ` array< `` integer `` > ` | No | Joints whose glyphs are hidden, by id. Present when there are any. |
+| ` hidden_profiles ` | ` array< `` integer `` > ` | No | Sketches whose closed profiles are not shaded, by feature id. Present when there are any. |
+| ` locked_bodies ` | ` array< `` string `` > ` | No | Bodies locked in the browser, by name. Present when there are any. |
 | ` origin_hidden ` | ` boolean \| null ` | No | Whether the Origin folder is hidden. Present when set. |
-| ` shown_component_origins ` | ` array<array<integer>> ` | No | Component Origin folders explicitly shown, by occurrence path. Present when there are any. |
-| ` shown_dimensions ` | ` array<integer> ` | No | Sketches whose dimensions are shown, by feature id. Present when there are any. |
+| ` shown_component_origins ` | ` array< `` array< `` integer `` > `` > ` | No | Component Origin folders explicitly shown, by occurrence path. Present when there are any. |
+| ` shown_dimensions ` | ` array< `` integer `` > ` | No | Sketches whose dimensions are shown, by feature id. Present when there are any. |
 
 
 ### Exact Output JSON Schema

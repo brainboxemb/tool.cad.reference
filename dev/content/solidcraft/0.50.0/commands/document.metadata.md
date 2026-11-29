@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/document.metadata.html"
 }
 
-Design Properties
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/document.metadata.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/document.metadata.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/document.metadata.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/document.metadata.json)
 
 ## Input JSON Schema
 

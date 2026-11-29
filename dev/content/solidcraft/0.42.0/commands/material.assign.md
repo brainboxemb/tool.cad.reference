@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/material.assign.html"
 }
 
-Physical Material
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/material.assign.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/material.assign.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/material.assign.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/material.assign.json)
 
 ## Input JSON Schema
 
@@ -20,14 +16,14 @@ Give bodies a physical material (a built-in one, or one made with \`material.cre
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` string \| array<string> ` | Yes | The bodies, by name: one or a list, at least one, each an existing body. |
+| ` bodies ` | ` string ` \| ` array< `` string `` > ` | Yes | The bodies, by name: one or a list, at least one, each an existing body. |
 | ` material ` | ` string ` | Yes | The material's name (Steel, Aluminum, ABS Plastic, …, or one made with \`material.create\`; \`material.list\` lists them). Letter case and spaces at either end don't matter. |
 
 
 ### Structure: ` bodies `
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -76,9 +72,9 @@ What \`material.assign\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | The bodies that got the material. |
+| ` bodies ` | ` array< `` string `` > ` | Yes | The bodies that got the material. |
 | ` material ` | ` string ` | Yes | The material's name as the design has it. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

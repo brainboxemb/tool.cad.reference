@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/sketch.slot.arc_three_point.html"
 }
 
-Three Point Arc Slot
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.slot.arc_three_point.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.slot.arc_three_point.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.slot.arc_three_point.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.slot.arc_three_point.json)
 
 ## Input JSON Schema
 
@@ -20,46 +16,46 @@ Draw a slot along an arc through three points on its centre arc. Returns \`centr
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` end ` | ` Point2 ` | Yes | The centre arc's end, \[x, y\] in mm. |
-| ` start ` | ` Point2 ` | Yes | The centre arc's start, \[x, y\] in mm. |
-| ` through ` | ` Point2 ` | Yes | A point the centre arc passes through, \[x, y\] in mm. |
-| ` width ` | ` SlotWidth ` | Yes | The slot's width, in mm. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` end ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre arc's end, \[x, y\] in mm. |
+| ` start ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre arc's start, \[x, y\] in mm. |
+| ` through ` | [` Point2 `](#input-json-schema-type-point2) | Yes | A point the centre arc passes through, \[x, y\] in mm. |
+| ` width ` | [` SlotWidth `](#input-json-schema-type-slotwidth) | Yes | The slot's width, in mm. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
 - ` anyOf 1 ` — ` integer `: minimum: ` 0 `
 - ` anyOf 2 ` — ` string `
 
-#### ` SlotWidth `
+#### Input JSON Schema type SlotWidth
 
 ` number `
 
-The slot's width in mm: more than 0.000000001 and below 1 000 000 000.; exclusiveMinimum: ` 1e-09 `; exclusiveMaximum: ` 1000000000.0 `
+The slot's width in mm: more than 0.000000001 and below 1 000 000 000. exclusiveMinimum: ` 1e-09 `; exclusiveMaximum: ` 1000000000.0 `
 
 
 ### Exact Input JSON Schema
@@ -172,12 +168,12 @@ What \`sketch.slot.arc\_three\_point\` and \`sketch.slot.arc\_center\` return.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` centre_arc ` | ` string \| null ` | Yes | The id of the construction arc along the slot's middle. |
-| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints made. |
-| ` curves ` | ` array<string> ` | Yes | The ids of the curves made. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | The ids of the constraints made. |
+| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the curves made. |
 | ` middle ` | ` string \| null ` | Yes | The point held halfway along the construction centre arc. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `

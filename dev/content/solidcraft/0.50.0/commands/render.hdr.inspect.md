@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/render.hdr.inspect.html"
 }
 
-Inspect HDR Source
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/render.hdr.inspect.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/render.hdr.inspect.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/render.hdr.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/render.hdr.inspect.json)
 
 ## Input JSON Schema
 
@@ -52,13 +48,13 @@ What \`render.hdr.inspect\` returns: the file's \[\`HdrSourceInfo\`\] at the top
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` encoded_bytes ` | ` integer ` | Yes | The file's size in bytes.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` encoded_bytes ` | ` integer ` | Yes | The file's size in bytes. minimum: ` 0 `; format: ` "uint64" ` |
 | ` height ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` primaries ` | ` array \| null ` | Yes | The colour primaries the file declares (Rx, Ry, Gx, Gy, Bx, By, Wx, Wy); \`null\` when it declares none.; minItems: ` 8 `; maxItems: ` 8 ` |
+| ` primaries ` | ` array \| null ` | Yes | The colour primaries the file declares (Rx, Ry, Gx, Gy, Bx, By, Wx, Wy); \`null\` when it declares none. minItems: ` 8 `; maxItems: ` 8 ` |
 | ` sha256 ` | ` string ` | Yes | Its SHA-256: 64 lowercase hex digits. |
-| ` width ` | ` integer ` | Yes | Its size in pixels.; minimum: ` 0 `; format: ` "uint32" ` |
+| ` width ` | ` integer ` | Yes | Its size in pixels. minimum: ` 0 `; format: ` "uint32" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

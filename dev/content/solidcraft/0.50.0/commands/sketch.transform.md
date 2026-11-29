@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.transform.html"
 }
 
-Transform
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.transform.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.transform.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.transform.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.transform.json)
 
 ## Input JSON Schema
 
@@ -20,59 +16,59 @@ Scale, turn and move sketch curves and points in one step: the selection is scal
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` entities ` | ` StringList ` | Yes | The curves and points to transform, by id (one id is taken as a list of one). |
-| ` angle ` | ` number ` | No | The turn, in degrees (a number). Default: 0.; exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
-| ` center ` | ` SketchPointOrId ` | No | What the scale and the turn keep in place: a point \[x, y\] in mm or a point's id. Default: the sketch origin. |
-| ` factor ` | ` number ` | No | The factor, a number above 1e-9 and below 1e6. Default: 1, which leaves every size as it is.; exclusiveMinimum: ` 1e-09 `; exclusiveMaximum: ` 1000000.0 ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
-| ` translate ` | ` Point2 ` | No | The move, \`\[dx, dy\]\` in mm, applied after the scale and the turn. Default: none. |
+| ` entities ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The curves and points to transform, by id (one id is taken as a list of one). |
+| ` angle ` | ` number ` | No | The turn, in degrees (a number). Default: 0. exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` center ` | [` SketchPointOrId `](#input-json-schema-type-sketchpointorid) | No | What the scale and the turn keep in place: a point \[x, y\] in mm or a point's id. Default: the sketch origin. |
+| ` factor ` | ` number ` | No | The factor, a number above 1e-9 and below 1e6. Default: 1, which leaves every size as it is. exclusiveMinimum: ` 1e-09 `; exclusiveMaximum: ` 1000000.0 ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| ` translate ` | [` Point2 `](#input-json-schema-type-point2) | No | The move, \`\[dx, dy\]\` in mm, applied after the scale and the turn. Default: none. |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchPointOrId `
+#### Input JSON Schema type SketchPointOrId
 
-` Point2 \| string `
+[` Point2 `](#input-json-schema-type-point2) \| ` string `
 
 A point of the sketch: \[x, y\] or \{"x", "y"\} in mm, or the id of an existing point.
 
-- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
 - ` anyOf 2 ` — ` string `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
 - ` anyOf 1 ` — ` integer `: minimum: ` 0 `
 - ` anyOf 2 ` — ` string `
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array< `` string `` > `
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -209,11 +205,11 @@ What \`sketch.transform\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array<string> ` | Yes | The curves that moved, by id (an ellipse's axes come with it). |
+| ` curves ` | ` array< `` string `` > ` | Yes | The curves that moved, by id (an ellipse's axes come with it). |
 | ` released ` | ` array<any> ` | Yes | The constraints tying the transformed geometry to what stays that the transform let go, as \`\{id, kind\}\`. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` curves `

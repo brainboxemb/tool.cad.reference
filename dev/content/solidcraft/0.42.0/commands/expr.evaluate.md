@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/expr.evaluate.html"
 }
 
-Evaluate Expression
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/expr.evaluate.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/expr.evaluate.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/expr.evaluate.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/expr.evaluate.json)
 
 ## Input JSON Schema
 
@@ -20,14 +16,14 @@ What \`expr.evaluate\` takes, as the handler reads it: see \[\`ExprEvaluateParam
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` expression ` | ` ExpressionText ` | Yes | The expression: text (\`25 mm\`, \`W / 2\`, \`name = 3 \* W\`) or a number. With unit \`text\`, the text a text parameter would hold. |
-| ` kind ` | ` string \| null ` | No | What it must evaluate to: \`length\`, \`angle\` or \`unitless\` (\`number\` too). Default: the unit's kind, or what the expression is. Not read when \`unit\` is \`text\`.; default: ` null ` |
-| ` unit ` | ` string \| null ` | No | The unit the answer is shown in, and what bare numbers mean: \`mm\`, \`cm\`, \`m\`, \`in\`, \`ft\`, \`deg\`, \`rad\`, \`""\` (none) or \`text\` (a text parameter's text). Default: none; bare numbers follow the design's length unit.; default: ` null ` |
+| ` expression ` | [` ExpressionText `](#input-json-schema-type-expressiontext) | Yes | The expression: text (\`25 mm\`, \`W / 2\`, \`name = 3 \* W\`) or a number. With unit \`text\`, the text a text parameter would hold. |
+| ` kind ` | ` string \| null ` | No | What it must evaluate to: \`length\`, \`angle\` or \`unitless\` (\`number\` too). Default: the unit's kind, or what the expression is. Not read when \`unit\` is \`text\`. default: ` null ` |
+| ` unit ` | ` string \| null ` | No | The unit the answer is shown in, and what bare numbers mean: \`mm\`, \`cm\`, \`m\`, \`in\`, \`ft\`, \`deg\`, \`rad\`, \`""\` (none) or \`text\` (a text parameter's text). Default: none; bare numbers follow the design's length unit. default: ` null ` |
 
 
 ### Referenced types
 
-#### ` ExpressionText `
+#### Input JSON Schema type ExpressionText
 
 ` number \| string `
 
@@ -88,7 +84,7 @@ What \`expr.evaluate\` returns: one of three shapes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -97,11 +93,11 @@ What \`expr.evaluate\` returns: one of three shapes.
 
 ### Referenced types
 
-#### ` EvalKind `
+#### Output JSON Schema type EvalKind
 
 ` string `
 
-What an evaluated expression is.; enum: ` ["length", "angle", "unitless"] `
+What an evaluated expression is. enum: ` ["length", "angle", "unitless"] `
 
 
 ### Exact Output JSON Schema

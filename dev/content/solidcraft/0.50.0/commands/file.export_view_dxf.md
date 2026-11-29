@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/file.export_view_dxf.html"
 }
 
-Export Current View as DXF
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/file.export_view_dxf.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/file.export_view_dxf.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/file.export_view_dxf.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/file.export_view_dxf.json)
 
 ## Input JSON Schema
 
@@ -20,17 +16,17 @@ Draw the visible placed bodies and the shown sketches' profile curves from a cam
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` camera ` | ` Camera ` | Yes | The camera to draw from, as \`ui.inspect\` gives it. Its yaw and roll must also be within ±1e6 and its pitch within ±π/2. |
-| ` curves ` | ` enum ` | No | How curved edges are written: as short lines or, for visible circles and arcs, as CIRCLE and ARC. Default: lines.; default: ` "lines" `; enum: ` ["lines", "arcs"] ` |
-| ` hidden ` | ` enum ` | No | Whether to draw the hidden lines (dashed) or leave them out. Default: omit.; default: ` "omit" `; enum: ` ["omit", "dashed"] ` |
-| ` path ` | ` string ` | No | The \`.dxf\` file to write. Default: the reply carries the DXF text instead.; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
-| ` tolerance ` | ` number ` | No | The chord tolerance for curves, in mm: 0.0001 to 1. Default: 0.01.; default: ` 0.01 `; minimum: ` 0.0001 `; maximum: ` 1.0 ` |
-| ` zero ` | ` enum ` | No | Where the drawing's zero point is: the camera target or the model's origin. Default: target.; default: ` "target" `; enum: ` ["target", "origin"] ` |
+| ` camera ` | [` Camera `](#input-json-schema-type-camera) | Yes | The camera to draw from, as \`ui.inspect\` gives it. Its yaw and roll must also be within ±1e6 and its pitch within ±π/2. |
+| ` curves ` | ` enum ` | No | How curved edges are written: as short lines or, for visible circles and arcs, as CIRCLE and ARC. Default: lines. default: ` "lines" `; enum: ` ["lines", "arcs"] ` |
+| ` hidden ` | ` enum ` | No | Whether to draw the hidden lines (dashed) or leave them out. Default: omit. default: ` "omit" `; enum: ` ["omit", "dashed"] ` |
+| ` path ` | ` string ` | No | The \`.dxf\` file to write. Default: the reply carries the DXF text instead. maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` tolerance ` | ` number ` | No | The chord tolerance for curves, in mm: 0.0001 to 1. Default: 0.01. default: ` 0.01 `; minimum: ` 0.0001 `; maximum: ` 1.0 ` |
+| ` zero ` | ` enum ` | No | Where the drawing's zero point is: the camera target or the model's origin. Default: target. default: ` "target" `; enum: ` ["target", "origin"] ` |
 
 
 ### Referenced types
 
-#### ` Camera `
+#### Input JSON Schema type Camera
 
 ` object `
 
@@ -38,13 +34,13 @@ A camera orbiting a target point, as the view commands give it back. Angles are 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` distance ` | ` number ` | Yes | From the target to the eye, in mm.; exclusiveMinimum: ` 0 ` |
+| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. exclusiveMinimum: ` 0 ` |
 | ` pitch ` | ` number ` | Yes | Elevation above the ground plane, from -π/2 (looking up) to π/2 (looking down). |
-| ` target ` | ` array<number> ` | Yes | The point the camera looks at, in mm: \[x, y, z\].; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` target ` | ` array< `` number `` > ` | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` yaw ` | ` number ` | Yes | Turn about the up axis; 0 looks along +Y, from the front. |
-| ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0.; default: ` 0.0 `; minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
-| ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0.; default: ` 0.0 ` |
-| ` up ` | ` enum ` | No | The world's up axis. Default: z.; default: ` "z" `; enum: ` ["z", "y"] ` |
+| ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0. default: ` 0.0 `; minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
+| ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0. default: ` 0.0 ` |
+| ` up ` | ` enum ` | No | The world's up axis. Default: z. default: ` "z" `; enum: ` ["z", "y"] ` |
 
 
 ### Exact Input JSON Schema
@@ -169,15 +165,15 @@ What \`file.export\_view\_dxf\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` hidden ` | ` integer ` | Yes | The hidden lines drawn: always 0 unless \`hidden\` is dashed.; minimum: ` 0 `; format: ` "uint" ` |
-| ` projection ` | ` DxfProjection ` | Yes |  |
-| ` sketch ` | ` integer ` | Yes | The entities drawn on the SKETCH layer.; minimum: ` 0 `; format: ` "uint" ` |
-| ` stats ` | ` ViewDxfStats ` | Yes |  |
-| ` tolerance ` | ` number ` | Yes | The chord tolerance used, in mm.; format: ` "double" ` |
-| ` units ` | ` DxfUnits ` | Yes |  |
-| ` visible ` | ` integer ` | Yes | The lines found visible, before neighbouring ones are joined into polylines.; minimum: ` 0 `; format: ` "uint" ` |
+| ` hidden ` | ` integer ` | Yes | The hidden lines drawn: always 0 unless \`hidden\` is dashed. minimum: ` 0 `; format: ` "uint" ` |
+| ` projection ` | [` DxfProjection `](#output-json-schema-type-dxfprojection) | Yes |  |
+| ` sketch ` | ` integer ` | Yes | The entities drawn on the SKETCH layer. minimum: ` 0 `; format: ` "uint" ` |
+| ` stats ` | [` ViewDxfStats `](#output-json-schema-type-viewdxfstats) | Yes |  |
+| ` tolerance ` | ` number ` | Yes | The chord tolerance used, in mm. format: ` "double" ` |
+| ` units ` | [` DxfUnits `](#output-json-schema-type-dxfunits) | Yes |  |
+| ` visible ` | ` integer ` | Yes | The lines found visible, before neighbouring ones are joined into polylines. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -186,21 +182,21 @@ What \`file.export\_view\_dxf\` returns.
 
 ### Referenced types
 
-#### ` DxfProjection `
+#### Output JSON Schema type DxfProjection
 
 ` string `
 
-How the drawing is projected.; enum: ` ["perspective", "orthographic"] `
+How the drawing is projected. enum: ` ["perspective", "orthographic"] `
 
 
-#### ` DxfUnits `
+#### Output JSON Schema type DxfUnits
 
 ` string `
 
-The drawing's unit.; enum: ` ["mm"] `
+The drawing's unit. enum: ` ["mm"] `
 
 
-#### ` ViewDxfStats `
+#### Output JSON Schema type ViewDxfStats
 
 ` object `
 
@@ -208,16 +204,16 @@ What the export measured while it ran.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` integer ` | Yes | The placed bodies drawn.; minimum: ` 0 `; format: ` "uint" ` |
-| ` mesh_bytes ` | ` integer ` | Yes | The memory the meshes take, in bytes.; minimum: ` 0 `; format: ` "uint" ` |
-| ` occlusion_ms ` | ` number ` | Yes | The time for the hidden-line test, in ms.; format: ` "double" ` |
-| ` occlusion_work ` | ` integer ` | Yes | The work the hidden-line test took.; minimum: ` 0 `; format: ` "uint" ` |
-| ` prepare_ms ` | ` number ` | Yes | The time to mesh the bodies, in ms.; format: ` "double" ` |
-| ` projection_ms ` | ` number ` | Yes | The time to project them, in ms.; format: ` "double" ` |
-| ` segments ` | ` integer ` | Yes | The projected edge segments.; minimum: ` 0 `; format: ` "uint" ` |
-| ` shared_meshes ` | ` integer ` | Yes | The distinct meshes among them (placements that share geometry share a mesh).; minimum: ` 0 `; format: ` "uint" ` |
-| ` triangles ` | ` integer ` | Yes | The triangles of those meshes.; minimum: ` 0 `; format: ` "uint" ` |
-| ` worker_limit ` | ` integer ` | Yes | The most worker threads the meshing used.; minimum: ` 0 `; format: ` "uint" ` |
+| ` bodies ` | ` integer ` | Yes | The placed bodies drawn. minimum: ` 0 `; format: ` "uint" ` |
+| ` mesh_bytes ` | ` integer ` | Yes | The memory the meshes take, in bytes. minimum: ` 0 `; format: ` "uint" ` |
+| ` occlusion_ms ` | ` number ` | Yes | The time for the hidden-line test, in ms. format: ` "double" ` |
+| ` occlusion_work ` | ` integer ` | Yes | The work the hidden-line test took. minimum: ` 0 `; format: ` "uint" ` |
+| ` prepare_ms ` | ` number ` | Yes | The time to mesh the bodies, in ms. format: ` "double" ` |
+| ` projection_ms ` | ` number ` | Yes | The time to project them, in ms. format: ` "double" ` |
+| ` segments ` | ` integer ` | Yes | The projected edge segments. minimum: ` 0 `; format: ` "uint" ` |
+| ` shared_meshes ` | ` integer ` | Yes | The distinct meshes among them (placements that share geometry share a mesh). minimum: ` 0 `; format: ` "uint" ` |
+| ` triangles ` | ` integer ` | Yes | The triangles of those meshes. minimum: ` 0 `; format: ` "uint" ` |
+| ` worker_limit ` | ` integer ` | Yes | The most worker threads the meshing used. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

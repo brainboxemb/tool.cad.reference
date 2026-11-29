@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/ui.toggle_visibility.html"
 }
 
-Show/Hide Selection
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/ui.toggle_visibility.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/ui.toggle_visibility.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/ui.toggle_visibility.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/ui.toggle_visibility.json)
 
 ## Input JSON Schema
 

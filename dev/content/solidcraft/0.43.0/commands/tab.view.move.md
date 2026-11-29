@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/tab.view.move.html"
 }
 
-Move View
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/tab.view.move.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/tab.view.move.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/tab.view.move.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/tab.view.move.json)
 
 ## Input JSON Schema
 
@@ -20,8 +16,8 @@ Move View
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` from ` | ` integer ` | Yes | Its place now, 0 first.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` to ` | ` integer ` | Yes | Its place after the move, 0 first.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` from ` | ` integer ` | Yes | Its place now, 0 first. minimum: ` 0 `; format: ` "uint64" ` |
+| ` to ` | ` integer ` | Yes | Its place after the move, 0 first. minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Exact Input JSON Schema
@@ -62,21 +58,21 @@ What the \`tab.view.\*\` commands return. The engine echoes the request it check
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` from ` | ` integer \| null ` | No | The place asked to move from (\`tab.view.move\`).; minimum: ` 0 `; format: ` "uint64" ` |
-| ` id ` | ` integer \| null ` | No | The view acted on: asked for, or (from the window) the one opened, reopened, closed or now shown.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` index ` | ` integer \| null ` | No | The place asked for (\`tab.view.activate\`).; minimum: ` 0 `; format: ` "uint64" ` |
-| ` kind ` | ` TabViewKind \| null ` | No | The kind asked for. |
+| ` from ` | ` integer \| null ` | No | The place asked to move from (\`tab.view.move\`). minimum: ` 0 `; format: ` "uint64" ` |
+| ` id ` | ` integer \| null ` | No | The view acted on: asked for, or (from the window) the one opened, reopened, closed or now shown. minimum: ` 0 `; format: ` "uint64" ` |
+| ` index ` | ` integer \| null ` | No | The place asked for (\`tab.view.activate\`). minimum: ` 0 `; format: ` "uint64" ` |
+| ` kind ` | [` TabViewKind `](#output-json-schema-type-tabviewkind) \| ` null ` | No | The kind asked for. |
 | ` name ` | ` string \| null ` | No | The name asked for, trimmed (\`tab.view.rename\`). |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` reuse ` | ` boolean \| null ` | No | Whether reuse was asked for (after the default). |
 | ` subject ` | ` string \| null ` | No | The subject asked for. |
-| ` to ` | ` integer \| null ` | No | The place asked to move to (\`tab.view.move\`).; minimum: ` 0 `; format: ` "uint64" ` |
+| ` to ` | ` integer \| null ` | No | The place asked to move to (\`tab.view.move\`). minimum: ` 0 `; format: ` "uint64" ` |
 | ` views ` | ` array \| null ` | No | The views of the shown design in tab order (\`tab.view.list\`, from the window). |
 
 
 ### Structure: ` kind `
 
-- ` anyOf 1 ` — ` TabViewKind `
+- ` anyOf 1 ` — [` TabViewKind `](#output-json-schema-type-tabviewkind)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -85,11 +81,11 @@ What the \`tab.view.\*\` commands return. The engine echoes the request it check
 
 ### Structure: ` views `
 
-- ` Array item ` — ` TabViewInfo `
+- ` Array item ` — [` TabViewInfo `](#output-json-schema-type-tabviewinfo)
 
 ### Referenced types
 
-#### ` TabViewInfo `
+#### Output JSON Schema type TabViewInfo
 
 ` object `
 
@@ -98,17 +94,17 @@ One view in a \`tab.view.list\` reply.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` active ` | ` boolean ` | Yes | Whether it is the view shown. |
-| ` id ` | ` integer ` | Yes | Unique within the design while it is open.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` kind ` | ` TabViewKind ` | Yes |  |
+| ` id ` | ` integer ` | Yes | Unique within the design while it is open. minimum: ` 0 `; format: ` "uint64" ` |
+| ` kind ` | [` TabViewKind `](#output-json-schema-type-tabviewkind) | Yes |  |
 | ` name ` | ` string ` | Yes |  |
 | ` subject ` | ` string \| null ` | No | The sketch or sheet it shows, when it shows one. |
 
 
-#### ` TabViewKind `
+#### Output JSON Schema type TabViewKind
 
 ` string `
 
-What a view shows of its design.; enum: ` ["model", "sketch", "sheet", "render", "animation"] `
+What a view shows of its design. enum: ` ["model", "sketch", "sheet", "render", "animation"] `
 
 
 ### Exact Output JSON Schema

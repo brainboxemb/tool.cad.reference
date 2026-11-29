@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/plugin.grants.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/plugin.grants.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/plugin.grants.json)
+
 Plugin Approvals
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/plugin.grants.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/plugin.grants.json)
 
 ## Input JSON Schema
 
@@ -34,14 +32,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` grants ` | ` array<StoredGrant> ` | Yes |  |
+| ` grants ` | ` array< `[` StoredGrant `](#output-json-schema-type-storedgrant)` > ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` grants `
 
-- ` Array item ` — ` StoredGrant `
+- ` Array item ` — [` StoredGrant `](#output-json-schema-type-storedgrant)
 
 ### Structure: ` param_warnings `
 
@@ -49,7 +47,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Referenced types
 
-#### ` FileGrant `
+#### Output JSON Schema type FileGrant
 
 ` object `
 
@@ -64,9 +62,9 @@ A named folder resolved by the app after user approval, never a guest-supplied r
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` GrantStatus `
+#### Output JSON Schema type GrantStatus
 
-` "current" \| "changed" \| "not_installed" \| "unreadable" `
+` "current" ` \| ` "changed" ` \| ` "not_installed" ` \| ` "unreadable" `
 
 Whether a stored approval still applies to the installed plugin.
 
@@ -75,7 +73,7 @@ Whether a stored approval still applies to the installed plugin.
 - ` oneOf 3 ` — ` "not_installed" `: No plugin of this id is installed.
 - ` oneOf 4 ` — ` "unreadable" `: The installed plugin could not be read (the caller's file scope, a damaged package).
 
-#### ` StoredGrant `
+#### Output JSON Schema type StoredGrant
 
 ` object `
 
@@ -83,15 +81,15 @@ What the user approved for one plugin.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` command_groups ` | ` array<string> ` | Yes |  |
-| ` folders ` | ` array<FileGrant> ` | Yes |  |
+| ` command_groups ` | ` array< `` string `` > ` | Yes |  |
+| ` folders ` | ` array< `[` FileGrant `](#output-json-schema-type-filegrant)` > ` | Yes |  |
 | ` id ` | ` string ` | Yes |  |
 | ` package_hash ` | ` string \| null ` | Yes | The exact manifest and component approved (\`approval\` of \`plugin.install\`); none for a record from before approvals were bound to a package, which needs approval again. |
-| ` status ` | ` GrantStatus ` | Yes |  |
+| ` status ` | [` GrantStatus `](#output-json-schema-type-grantstatus) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` fuel ` | ` integer \| null ` | No | Fuel approved above Max plugin fuel for this exact package, up to \`MAX\_APPROVED\_FUEL\`.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` fuel ` | ` integer \| null ` | No | Fuel approved above Max plugin fuel for this exact package, up to \`MAX\_APPROVED\_FUEL\`. minimum: ` 0 `; format: ` "uint64" ` |
 | ` input_folder ` | ` boolean ` | No | Whether an importer may read the files beside the one it opens. |
-| ` memory_mib ` | ` integer \| null ` | No | Memory in MiB approved above the app's ceiling for plugins.; minimum: ` 0 `; format: ` "uint" ` |
+| ` memory_mib ` | ` integer \| null ` | No | Memory in MiB approved above the app's ceiling for plugins. minimum: ` 0 `; format: ` "uint" ` |
 
 
 ### Exact Output JSON Schema

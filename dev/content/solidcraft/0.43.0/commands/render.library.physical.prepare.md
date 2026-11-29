@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/render.library.physical.prepare.html"
 }
 
-Prepare Physical Reference
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/render.library.physical.prepare.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.library.physical.prepare.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/render.library.physical.prepare.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.library.physical.prepare.json)
 
 ## Input JSON Schema
 
@@ -21,8 +17,8 @@ Plan a material from a built-in physical reference profile, without making it: a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` acknowledge_reference ` | ` true ` | Yes | Must be true: the profile is a reference to review, not a grade to rely on. |
-| ` id ` | ` string ` | Yes | The physical profile, as \`render.library.list\` gives it with \`kind\` \`physical\_profiles\`.; pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
-| ` name ` | ` string ` | Yes | The name for the material: trimmed, 1 to 128 bytes, without control characters.; minLength: ` 1 `; maxLength: ` 128 ` |
+| ` id ` | ` string ` | Yes | The physical profile, as \`render.library.list\` gives it with \`kind\` \`physical\_profiles\`. pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
+| ` name ` | ` string ` | Yes | The name for the material: trimmed, 1 to 128 bytes, without control characters. minLength: ` 1 `; maxLength: ` 128 ` |
 
 
 ### Exact Input JSON Schema
@@ -68,17 +64,17 @@ What \`render.library.physical.prepare\` returns: a plan, not a change.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` assigned_bodies ` | ` array<string> ` | Yes | Always empty: no body is assigned. |
-| ` command ` | ` PlannedCommand ` | Yes | The \`material.create\` call that would make the material. |
+| ` assigned_bodies ` | ` array< `` string `` > ` | Yes | Always empty: no body is assigned. |
+| ` command ` | [` PlannedCommand `](#output-json-schema-type-plannedcommand) | Yes | The \`material.create\` call that would make the material. |
 | ` document_changed ` | ` boolean ` | Yes | Always false. |
 | ` extended_profile ` | ` object ` | Yes | The profile as its catalog holds it, unchanged. |
 | ` native_validation ` | ` not specified ` | Yes | The native card's check. |
 | ` not_projected ` | ` not specified ` | Yes | The profile's properties the card leaves out, each with why. |
 | ` profile_id ` | ` string ` | Yes | The profile's id. |
-| ` receipts ` | ` ProfileReceipts ` | Yes | The SHA-256 digests of the profiles and cards read. |
-| ` requirements ` | ` array<string> ` | Yes | What to do before running it. |
+| ` receipts ` | [` ProfileReceipts `](#output-json-schema-type-profilereceipts) | Yes | The SHA-256 digests of the profiles and cards read. |
+| ` requirements ` | ` array< `` string `` > ` | Yes | What to do before running it. |
 | ` status ` | ` string ` | Yes | Always \`plan\_only\_not\_executed\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` assigned_bodies `
@@ -95,7 +91,7 @@ What \`render.library.physical.prepare\` returns: a plan, not a change.
 
 ### Referenced types
 
-#### ` PlannedCommand `
+#### Output JSON Schema type PlannedCommand
 
 ` object `
 
@@ -104,10 +100,10 @@ A command to run, not run yet.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` command ` | ` string ` | Yes | Always \`material.create\`. |
-| ` params ` | ` PlannedMaterial ` | Yes |  |
+| ` params ` | [` PlannedMaterial `](#output-json-schema-type-plannedmaterial) | Yes |  |
 
 
-#### ` PlannedMaterial `
+#### Output JSON Schema type PlannedMaterial
 
 ` object `
 
@@ -115,12 +111,12 @@ A command to run, not run yet.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` density_g_cm3 ` | ` number ` | Yes | The profile's density, in g/cm³.; format: ` "double" ` |
+| ` density_g_cm3 ` | ` number ` | Yes | The profile's density, in g/cm³. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The name asked for. |
 | ` physical_card ` | ` object ` | Yes | The profile's native physical material card. |
 
 
-#### ` ProfileReceipts `
+#### Output JSON Schema type ProfileReceipts
 
 ` object `
 

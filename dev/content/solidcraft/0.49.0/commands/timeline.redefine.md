@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/timeline.redefine.html"
 }
 
-Edit Feature
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/timeline.redefine.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/timeline.redefine.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/timeline.redefine.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/timeline.redefine.json)
 
 ## Input JSON Schema
 
@@ -20,37 +16,37 @@ Rebuild a feature in place from its command and parameters, keeping its place in
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` command ` | ` CommandId ` | Yes | The command that makes the feature, as \`timeline.inspect\` and the timeline name it. |
-| ` feature ` | ` FeatureRef ` | Yes | The feature, by id or name. |
-| ` params ` | ` CommandParams \| null ` | No | That command's parameters. Default: none. |
+| ` command ` | [` CommandId `](#input-json-schema-type-commandid) | Yes | The command that makes the feature, as \`timeline.inspect\` and the timeline name it. |
+| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | Yes | The feature, by id or name. |
+| ` params ` | [` CommandParams `](#input-json-schema-type-commandparams) \| ` null ` | No | That command's parameters. Default: none. |
 
 
 ### Structure: ` params `
 
-- ` anyOf 1 ` — ` CommandParams `
+- ` anyOf 1 ` — [` CommandParams `](#input-json-schema-type-commandparams)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` CommandId `
+#### Input JSON Schema type CommandId
 
 ` string `
 
 The id of the command that makes the feature (\`solid.extrude\`, \`solid.fillet\`, …). Only the commands that make features are taken.
 
 
-#### ` CommandParams `
+#### Input JSON Schema type CommandParams
 
 ` object `
 
 The parameters of the feature's command, as \`describe\_command\` shows them for it: the feature is rebuilt from them. Keys it takes that this leaves out take their defaults, except that some are kept from the feature being edited: an extrude's or revolve's \`convention\` and an extrude's run-to body, a feature's \`participants\`, a frame member's \`names\` (when \`body\_name\` is unchanged) and \`next\_pair\`, a thread's old size, a perforation's outline and an emboss's face. Any value is read here and passed on, and the command refuses what is not its parameters. \`name\` is ignored: the feature keeps its name.
 
 
-#### ` FeatureRef `
+#### Input JSON Schema type FeatureRef
 
 ` integer \| string `
 
-A feature by id (a whole number) or by name.; minimum: ` 0 `
+A feature by id (a whole number) or by name. minimum: ` 0 `
 
 
 ### Exact Input JSON Schema
@@ -116,13 +112,13 @@ What \`timeline.redefine\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` feature ` | ` integer ` | Yes | The feature, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` recomputed ` | ` integer ` | Yes | How many features were rebuilt.; minimum: ` 0 `; format: ` "uint" ` |
-| ` restored ` | ` integer ` | Yes | How many features took an earlier result for the same inputs instead of being rebuilt.; minimum: ` 0 `; format: ` "uint" ` |
+| ` feature ` | ` integer ` | Yes | The feature, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` recomputed ` | ` integer ` | Yes | How many features were rebuilt. minimum: ` 0 `; format: ` "uint" ` |
+| ` restored ` | ` integer ` | Yes | How many features took an earlier result for the same inputs instead of being rebuilt. minimum: ` 0 `; format: ` "uint" ` |
 | ` rolled_back ` | ` boolean ` | Yes | Whether the feature is after the history marker, so the edit is not built yet. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` note ` | ` string \| null ` | No | With \`rolled\_back\`: that the feature is not built, and what to do about it. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` warning ` | ` string \| null ` | No | What the feature's command noticed building it. Absent when there is nothing. |
 
 

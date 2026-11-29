@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/drawing.view.flat_pattern.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.view.flat_pattern.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.view.flat_pattern.json)
+
 Flat Pattern View
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.view.flat_pattern.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.view.flat_pattern.json)
 
 ## Input JSON Schema
 

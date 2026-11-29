@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/drawing.note.inspect.html"
 }
 
-Inspect Note
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.note.inspect.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.note.inspect.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.note.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.note.inspect.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ What \`drawing.note.inspect\` takes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` note ` | ` DrawingNoteId ` | Yes |  |
+| ` note ` | [` DrawingNoteId `](#input-json-schema-type-drawingnoteid) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DrawingNoteId `
+#### Input JSON Schema type DrawingNoteId
 
 ` string `
 
@@ -71,28 +67,28 @@ A note as the model has it now.
 | ` record ` | ` not specified ` | Yes | The record, as the drawing saves it. It has no \`align\` for a note saved before alignments. |
 | ` status ` | ` string ` | Yes | \`ok\`, \`ambiguous\`, \`suppressed\` or \`lost\`. A note that points at nothing is always \`ok\`. |
 | ` text ` | ` string ` | Yes | What it says now, each field read for its sheet: a field with no value says nothing. |
-| ` align ` | ` string ` | No | Which end of its text sits at its place; absent for a note saved before alignments, whose block is centred on it with its lines starting at the block's left edge.; enum: ` ["left", "centre", "center", "right"] ` |
-| ` branches ` | ` array<BranchResult> ` | No | Each branch, in order, as the model has it now: one lost loses only its own leader. |
-| ` candidates ` | ` array<CandidateResult> ` | No |  |
-| ` fields ` | ` array<FieldResult> ` | No | Each field it reads, in order, as its sheet reads it now. |
+| ` align ` | ` string ` | No | Which end of its text sits at its place; absent for a note saved before alignments, whose block is centred on it with its lines starting at the block's left edge. enum: ` ["left", "centre", "center", "right"] ` |
+| ` branches ` | ` array< `[` BranchResult `](#output-json-schema-type-branchresult)` > ` | No | Each branch, in order, as the model has it now: one lost loses only its own leader. |
+| ` candidates ` | ` array< `[` CandidateResult `](#output-json-schema-type-candidateresult)` > ` | No |  |
+| ` fields ` | ` array< `[` FieldResult `](#output-json-schema-type-fieldresult)` > ` | No | Each field it reads, in order, as its sheet reads it now. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` warnings ` | ` array<string> ` | No | What to know about it: a view edited since to leave out what its leader points at, or its text running off the paper. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` warnings ` | ` array< `` string `` > ` | No | What to know about it: a view edited since to leave out what its leader points at, or its text running off the paper. |
 | ` why ` | ` string \| null ` | No | Why it is lost. |
 
 
 ### Structure: ` branches `
 
-- ` Array item ` — ` BranchResult `
+- ` Array item ` — [` BranchResult `](#output-json-schema-type-branchresult)
 
 ### Structure: ` candidates `
 
-- ` Array item ` — ` CandidateResult `
+- ` Array item ` — [` CandidateResult `](#output-json-schema-type-candidateresult)
 
 ### Structure: ` fields `
 
-- ` Array item ` — ` FieldResult `
+- ` Array item ` — [` FieldResult `](#output-json-schema-type-fieldresult)
 
 ### Structure: ` param_warnings `
 
@@ -108,7 +104,7 @@ A note as the model has it now.
 
 ### Referenced types
 
-#### ` BranchResult `
+#### Output JSON Schema type BranchResult
 
 ` object `
 
@@ -118,15 +114,15 @@ One branch of a note, as the model has it now.
 | --- | --- | --- | --- |
 | ` exact ` | ` boolean ` | Yes | What it points at was found by exact history. |
 | ` status ` | ` string ` | Yes | \`ok\`, \`ambiguous\`, \`suppressed\` or \`lost\`. |
-| ` candidates ` | ` array<CandidateResult> ` | No |  |
+| ` candidates ` | ` array< `[` CandidateResult `](#output-json-schema-type-candidateresult)` > ` | No |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` why ` | ` string \| null ` | No | Why it is lost. |
 
 
-#### ` CandidateResult `
+#### Output JSON Schema type CandidateResult
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 One of the things an ambiguous reference's name finds, or a lead a lost one lists: as it stands, a repair's pick.
 
@@ -136,7 +132,7 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 2 ` — ` object `: A point where the named edges meet, in the design's frame.
-    - ` corner ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` corner ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 3 ` — ` object `: A face, as \`\{body, index\}\` names it.
@@ -145,7 +141,7 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 
-#### ` FieldResult `
+#### Output JSON Schema type FieldResult
 
 ` object `
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.link_visibility.html"
 }
 
-Show/Hide Projection
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.link_visibility.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.link_visibility.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.link_visibility.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.link_visibility.json)
 
 ## Input JSON Schema
 
@@ -20,29 +16,29 @@ Show or hide links. Hidden links aren't drawn or picked; they still bound profil
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` entities ` | ` IdList ` | No | Curves or points (or 3D curves) of links: the links they belong to. |
-| ` link ` | ` string \| null ` | No | One link, by id.; default: ` null ` |
-| ` links ` | ` IdList ` | No | Links, by id. |
-| ` sketch ` | ` SketchKey \| null ` | No | The sketch. Default: the sketch being edited. |
-| ` visible ` | ` boolean \| null ` | No | Shown (true) or hidden (false). Default: shown if any of them is hidden, else hidden.; default: ` null ` |
+| ` entities ` | [` IdList `](#input-json-schema-type-idlist) | No | Curves or points (or 3D curves) of links: the links they belong to. |
+| ` link ` | ` string \| null ` | No | One link, by id. default: ` null ` |
+| ` links ` | [` IdList `](#input-json-schema-type-idlist) | No | Links, by id. |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch. Default: the sketch being edited. |
+| ` visible ` | ` boolean \| null ` | No | Shown (true) or hidden (false). Default: shown if any of them is hidden, else hidden. default: ` null ` |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchKey `
+- ` anyOf 1 ` — [` SketchKey `](#input-json-schema-type-sketchkey)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` IdList `
+#### Input JSON Schema type IdList
 
-` array<string> `
+` array< `` string `` > `
 
 A list of ids (only the first 10 000 are read).
 
 - ` Array item ` — ` string `
 
-#### ` SketchKey `
+#### Input JSON Schema type SketchKey
 
 ` number \| string `
 
@@ -122,11 +118,11 @@ What \`sketch.link\_visibility\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` links ` | ` array<string> ` | Yes | The links shown or hidden. |
-| ` sketch ` | ` SolveInfo \| null ` | Yes | The sketch's solve after the edit, or \`null\` when it wasn't solved. |
+| ` links ` | ` array< `` string `` > ` | Yes | The links shown or hidden. |
+| ` sketch ` | [` SolveInfo `](#output-json-schema-type-solveinfo) \| ` null ` | Yes | The sketch's solve after the edit, or \`null\` when it wasn't solved. |
 | ` visible ` | ` boolean ` | Yes | Whether they are shown now. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` links `
@@ -139,12 +135,12 @@ What \`sketch.link\_visibility\` returns.
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SolveInfo `
+- ` anyOf 1 ` — [` SolveInfo `](#output-json-schema-type-solveinfo)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SolveInfo `
+#### Output JSON Schema type SolveInfo
 
 ` object `
 
@@ -152,7 +148,7 @@ A solve's outcome after the edit.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Degrees of freedom left.; minimum: ` 0 `; format: ` "uint" ` |
+| ` dof ` | ` integer ` | Yes | Degrees of freedom left. minimum: ` 0 `; format: ` "uint" ` |
 | ` solved ` | ` boolean ` | Yes | The sketch solved, keeping its shape's orientation. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 

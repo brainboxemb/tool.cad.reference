@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/view.shots_strip.html"
 }
 
-Shots Strip
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/view.shots_strip.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/view.shots_strip.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/view.shots_strip.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/view.shots_strip.json)
 
 ## Input JSON Schema
 
@@ -53,7 +49,7 @@ What the two Render window panels answer: the flag they were given. The window a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` visible ` | ` boolean ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

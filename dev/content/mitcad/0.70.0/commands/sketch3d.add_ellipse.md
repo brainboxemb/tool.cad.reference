@@ -22,11 +22,11 @@ A plane-bound ellipse. Its reference: model\_reference \{"command": "sketch3d.ad
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` center ` | ` string \| array<number \| string> ` | Yes | Its centre: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
+| ` center ` | ` string ` \| ` array< `` number \| string `` > ` | Yes | Its centre: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
 | ` cmd ` | ` "sketch3d.add_ellipse" ` | Yes |  |
-| ` major ` | ` string \| array<number \| string> ` | Yes | The end of its major axis: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
+| ` major ` | ` string ` \| ` array< `` number \| string `` > ` | Yes | The end of its major axis: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
 | ` minor_radius ` | ` number ` | Yes | Where the solve starts the minor radius, mm |
-| ` plane ` | ` string \| object ` | Yes | The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane \{"x": \[x, y, z\], "normal": \[x, y, z\]\} |
+| ` plane ` | ` string ` \| ` object ` | Yes | The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane \{"x": \[x, y, z\], "normal": \[x, y, z\]\} |
 | ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` construction ` | ` boolean ` | No | A construction ellipse; default: ` false ` |
 | ` major_value ` | ` number \| string ` | No | A driving major radius: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
@@ -36,13 +36,13 @@ A plane-bound ellipse. Its reference: model\_reference \{"command": "sketch3d.ad
 ### Structure: ` center `
 
 - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-- ` oneOf 2 ` — ` array<number \| string> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` oneOf 2 ` — ` array< `` number \| string `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number \| string `
 
 ### Structure: ` major `
 
 - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-- ` oneOf 2 ` — ` array<number \| string> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` oneOf 2 ` — ` array< `` number \| string `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number \| string `
 
 ### Structure: ` plane `

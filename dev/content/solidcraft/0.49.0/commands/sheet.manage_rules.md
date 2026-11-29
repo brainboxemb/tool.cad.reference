@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/sheet.manage_rules.html"
 }
 
-Sheet Metal Rules
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/sheet.manage_rules.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sheet.manage_rules.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sheet.manage_rules.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sheet.manage_rules.json)
 
 ## Input JSON Schema
 
@@ -20,109 +16,109 @@ Create or edit a sheet metal rule, activate it, or delete it. Expressions may us
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` SheetRuleName ` | Yes | The rule's name (trimmed, nonempty, at most 128 bytes). A new rule inherits the active rule's fields; an existing rule keeps fields not given here. |
+| ` name ` | [` SheetRuleName `](#input-json-schema-type-sheetrulename) | Yes | The rule's name (trimmed, nonempty, at most 128 bytes). A new rule inherits the active rule's fields; an existing rule keeps fields not given here. |
 | ` active ` | ` boolean \| null ` | No | Make this the active rule. Default: true if there is no saved active rule, otherwise false. False leaves the active choice unchanged; ignored when deleting. |
-| ` angle_display ` | ` SheetAngleDisplay \| null ` | No | How DXF bend notes show angles: bend or included, ignoring case and surrounding blanks. Ignored when deleting. |
+| ` angle_display ` | [` SheetAngleDisplay `](#input-json-schema-type-sheetangledisplay) \| ` null ` | No | How DXF bend notes show angles: bend or included, ignoring case and surrounding blanks. Ignored when deleting. |
 | ` bend_method ` | ` string \| null ` | No | With \`gauge\`, the bend method the K-factor estimate is for: air (default), bottoming or coining. Ignored otherwise. |
-| ` bend_radius ` | ` LengthExpr \| null ` | No | Inner bend radius, nonnegative. Ignored when deleting. |
-| ` corner_relief ` | ` LengthExpr \| null ` | No | Corner relief size across. Ignored when deleting. |
-| ` corner_relief_shape ` | ` ReliefShape \| null ` | No | Corner relief shape. Ignored when deleting. |
+| ` bend_radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Inner bend radius, nonnegative. Ignored when deleting. |
+| ` corner_relief ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Corner relief size across. Ignored when deleting. |
+| ` corner_relief_shape ` | [` ReliefShape `](#input-json-schema-type-reliefshape) \| ` null ` | No | Corner relief shape. Ignored when deleting. |
 | ` delete ` | ` boolean \| null ` | No | Delete the named saved rule instead of editing it. Default: false. Deleting the active rule clears that choice; listing then uses the first remaining rule, else built-in steel. |
-| ` gap ` | ` LengthExpr \| null ` | No | Gap between meeting flanges. Ignored when deleting. |
+| ` gap ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Gap between meeting flanges. Ignored when deleting. |
 | ` gauge ` | ` string \| null ` | No | A gauge or metric thickness of \`material\` in the standard library (\`16\`, \`16 ga\`, \`1.5 mm\`): the rule takes its thickness and keeps its own bend radius; its K-factor is the bend model's estimate, unless \`k\_factor\` is given. Needs \`material\`. Ignored when deleting. |
-| ` hem_gap ` | ` LengthExpr \| null ` | No | Inner radius of flat hems. Ignored when deleting. |
-| ` k_factor ` | ` NumberExpr \| null ` | No | Neutral-axis fraction, from 0 to 1. Ignored when deleting. |
+| ` hem_gap ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Inner radius of flat hems. Ignored when deleting. |
+| ` k_factor ` | [` NumberExpr `](#input-json-schema-type-numberexpr) \| ` null ` | No | Neutral-axis fraction, from 0 to 1. Ignored when deleting. |
 | ` material ` | ` string \| null ` | No | The material the rule is for: a label of at most 128 characters on one line, saved with the rule; empty clears it. With \`gauge\`, a material of the standard library (\`sheet.rule\_library\`). Ignored when deleting. |
-| ` relief_depth ` | ` LengthExpr \| null ` | No | Bend relief depth. Ignored when deleting. |
-| ` relief_width ` | ` LengthExpr \| null ` | No | Bend relief width. Ignored when deleting. |
-| ` thickness ` | ` LengthExpr \| null ` | No | Thickness, more than 0 and less than 10000 mm. Ignored when deleting. |
+| ` relief_depth ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Bend relief depth. Ignored when deleting. |
+| ` relief_width ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Bend relief width. Ignored when deleting. |
+| ` thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Thickness, more than 0 and less than 10000 mm. Ignored when deleting. |
 
 
 ### Structure: ` angle_display `
 
-- ` anyOf 1 ` — ` SheetAngleDisplay `
+- ` anyOf 1 ` — [` SheetAngleDisplay `](#input-json-schema-type-sheetangledisplay)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` bend_radius `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` corner_relief `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` corner_relief_shape `
 
-- ` anyOf 1 ` — ` ReliefShape `
+- ` anyOf 1 ` — [` ReliefShape `](#input-json-schema-type-reliefshape)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` gap `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` hem_gap `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` k_factor `
 
-- ` anyOf 1 ` — ` NumberExpr `
+- ` anyOf 1 ` — [` NumberExpr `](#input-json-schema-type-numberexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` relief_depth `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` relief_width `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` thickness `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` NumberExpr `
+#### Input JSON Schema type NumberExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A number with no unit, or an expression such as "k / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` ReliefShape `
+#### Input JSON Schema type ReliefShape
 
 ` string `
 
-notch, round, rectangular or tear, in any case (blanks around it are ignored).; pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Nn][Oo][Tt][Cc][Hh]\|[Rr][Oo][Uu][Nn][Dd]\|[Rr][Ee][Cc][Tt][Aa][Nn][Gg][Uu][Ll][Aa][Rr]\|[Tt][Ee][Aa][Rr])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
+notch, round, rectangular or tear, in any case (blanks around it are ignored). pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Nn][Oo][Tt][Cc][Hh]\|[Rr][Oo][Uu][Nn][Dd]\|[Rr][Ee][Cc][Tt][Aa][Nn][Gg][Uu][Ll][Aa][Rr]\|[Tt][Ee][Aa][Rr])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
 
 
-#### ` SheetAngleDisplay `
+#### Input JSON Schema type SheetAngleDisplay
 
 ` string `
 
-bend or included, ignoring case and surrounding blanks.; pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Bb][Ee][Nn][Dd]\|[Ii][Nn][Cc][Ll][Uu][Dd][Ee][Dd])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
+bend or included, ignoring case and surrounding blanks. pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Bb][Ee][Nn][Dd]\|[Ii][Nn][Cc][Ll][Uu][Dd][Ee][Dd])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
 
 
-#### ` SheetRuleName `
+#### Input JSON Schema type SheetRuleName
 
 ` string `
 
@@ -350,24 +346,24 @@ Required flags describe the current object only. The exact JSON Schema remains a
 A successful rule edit or deletion, preserving the existing reply alternatives.
 
 - ` anyOf 1 ` — ` object `
-    - ` errors ` — ` array<RuleFeatureError> ` (required in this object)
-        - ` Array item ` — ` RuleFeatureError `
+    - ` errors ` — ` array< `[` RuleFeatureError `](#output-json-schema-type-rulefeatureerror)` > ` (required in this object)
+        - ` Array item ` — [` RuleFeatureError `](#output-json-schema-type-rulefeatureerror)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` notes ` — ` array<string> `: What a standard library pick estimated or found (#18304): a K-factor from the bend model, a radius under the material's published minimum.
+    - ` notes ` — ` array< `` string `` > `: What a standard library pick estimated or found (#18304): a K-factor from the bend model, a radius under the material's published minimum.
         - ` Array item ` — ` string `
-    - ` param_warnings ` — ` array<string> `
+    - ` param_warnings ` — ` array< `` string `` > `
         - ` Array item ` — ` string `
-    - ` rule ` — ` RuleReply ` (required in this object)
-    - ` values ` — ` RuleValuesReply ` (required in this object)
+    - ` rule ` — [` RuleReply `](#output-json-schema-type-rulereply) (required in this object)
+    - ` values ` — [` RuleValuesReply `](#output-json-schema-type-rulevaluesreply) (required in this object)
 - ` anyOf 2 ` — ` object `
     - ` deleted ` — ` string ` (required in this object)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array<string> `
+    - ` param_warnings ` — ` array< `` string `` > `
         - ` Array item ` — ` string `
 
 ### Referenced types
 
-#### ` RuleFeatureError `
+#### Output JSON Schema type RuleFeatureError
 
 ` object `
 
@@ -380,7 +376,7 @@ A feature that failed to rebuild after a rule was edited.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` RuleReply `
+#### Output JSON Schema type RuleReply
 
 ` object `
 
@@ -403,7 +399,7 @@ A saved rule's expressions, including the default bend-angle display which the s
 | ` material ` | ` string ` | No | The material the rule is for; left out when none is set. |
 
 
-#### ` RuleValuesReply `
+#### Output JSON Schema type RuleValuesReply
 
 ` object `
 

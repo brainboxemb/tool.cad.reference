@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/frame.profile.list.html"
 }
 
-Profile Library
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/frame.profile.list.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/frame.profile.list.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/frame.profile.list.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/frame.profile.list.json)
 
 ## Input JSON Schema
 
@@ -20,21 +16,21 @@ List the built-in profiles and the standard steel sizes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` family ` | ` FamilyParam \| null ` | No | List only this family's sizes. Default: every family. |
+| ` family ` | [` FamilyParam `](#input-json-schema-type-familyparam) \| ` null ` | No | List only this family's sizes. Default: every family. |
 
 
 ### Structure: ` family `
 
-- ` anyOf 1 ` — ` FamilyParam `
+- ` anyOf 1 ` — [` FamilyParam `](#input-json-schema-type-familyparam)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` FamilyParam `
+#### Input JSON Schema type FamilyParam
 
 ` string `
 
-A family of standard steel sizes.; enum: ` ["RSC", "PFC", "RSA", "SHS", "RHS", "CHS"] `
+A family of standard steel sizes. enum: ` ["RSC", "PFC", "RSA", "SHS", "RHS", "CHS"] `
 
 
 ### Exact Input JSON Schema
@@ -84,15 +80,15 @@ What \`frame.profile.list\` returns: the built-in profiles, each SolidCraft's ow
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` kinds ` | ` array<ProfileKindInfo> ` | Yes | Every built-in profile kind. |
-| ` sizes ` | ` array<SizeFamilyInfo> ` | Yes | The standard sizes, family by family (only \`family\`'s when it is given). |
+| ` kinds ` | ` array< `[` ProfileKindInfo `](#output-json-schema-type-profilekindinfo)` > ` | Yes | Every built-in profile kind. |
+| ` sizes ` | ` array< `[` SizeFamilyInfo `](#output-json-schema-type-sizefamilyinfo)` > ` | Yes | The standard sizes, family by family (only \`family\`'s when it is given). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` kinds `
 
-- ` Array item ` — ` ProfileKindInfo `
+- ` Array item ` — [` ProfileKindInfo `](#output-json-schema-type-profilekindinfo)
 
 ### Structure: ` param_warnings `
 
@@ -100,11 +96,11 @@ What \`frame.profile.list\` returns: the built-in profiles, each SolidCraft's ow
 
 ### Structure: ` sizes `
 
-- ` Array item ` — ` SizeFamilyInfo `
+- ` Array item ` — [` SizeFamilyInfo `](#output-json-schema-type-sizefamilyinfo)
 
 ### Referenced types
 
-#### ` ProfileKindInfo `
+#### Output JSON Schema type ProfileKindInfo
 
 ` object `
 
@@ -112,17 +108,17 @@ One built-in profile kind.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` example ` | ` ProfileOut ` | Yes | A complete example profile. |
+| ` example ` | [` ProfileOut `](#output-json-schema-type-profileout) | Yes | A complete example profile. |
 | ` kind ` | ` string ` | Yes | The kind's id, as \`profile.kind\` takes it. |
 | ` label ` | ` string ` | Yes | The kind's name for people. |
-| ` optional ` | ` array<string> ` | Yes | The dimensions that default when left out. |
-| ` required ` | ` array<string> ` | Yes | The dimensions it needs. |
+| ` optional ` | ` array< `` string `` > ` | Yes | The dimensions that default when left out. |
+| ` required ` | ` array< `` string `` > ` | Yes | The dimensions it needs. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` ProfileOut `
+#### Output JSON Schema type ProfileOut
 
-` object \| object \| object \| object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 A built-in profile: \{"kind", …its dimensions\}, each in mm but a channel's \`flange\_slope\`, in degrees.
 
@@ -176,7 +172,7 @@ A built-in profile: \{"kind", …its dimensions\}, each in mm but a channel's \`
     - ` web ` — ` number ` (required in this object)
     - ` width ` — ` number ` (required in this object)
 
-#### ` SizeFamilyInfo `
+#### Output JSON Schema type SizeFamilyInfo
 
 ` object `
 
@@ -186,10 +182,10 @@ One family of standard steel sizes.
 | --- | --- | --- | --- |
 | ` family ` | ` string ` | Yes | The family's letters, which its sizes' names start with (\`RSC\`). |
 | ` kind ` | ` string ` | Yes | The built-in profile kind its sizes are. |
-| ` names ` | ` array<string> ` | Yes | Every size's name, as \`profile.size\` takes it (\`RSC 203x89\`). |
+| ` names ` | ` array< `` string `` > ` | Yes | Every size's name, as \`profile.size\` takes it (\`RSC 203x89\`). |
 | ` source ` | ` string ` | Yes | The published table their dimensions were read from. |
 | ` standard ` | ` string ` | Yes | The standard the sizes come from. |
-| ` additional ` | ` array<string> ` | No | The sizes the table adds to the standard's own range. Left out when there are none. |
+| ` additional ` | ` array< `` string `` > ` | No | The sizes the table adds to the standard's own range. Left out when there are none. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

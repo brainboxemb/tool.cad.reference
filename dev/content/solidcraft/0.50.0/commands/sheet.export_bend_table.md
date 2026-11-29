@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sheet.export_bend_table.html"
 }
 
-Export Bend Table
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sheet.export_bend_table.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sheet.export_bend_table.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sheet.export_bend_table.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sheet.export_bend_table.json)
 
 ## Input JSON Schema
 
@@ -20,23 +16,23 @@ Export a sheet's bend table: a row per bend, in mm and degrees, with the rule an
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` body ` | ` string \| null ` | No | The sheet metal body. Default: the last sheet.; default: ` null ` |
-| ` format ` | ` BendTableFormat \| null ` | No | csv (a header and a row per bend, quoted body and rule names, CRLF line ends) or json (the flat pattern that \`sheet.flat\_pattern\` returns, as text). Default: csv. |
-| ` path ` | ` string \| null ` | No | The file to write. Default (or blank): no file; the reply holds the table's text.; default: ` null ` |
+| ` body ` | ` string \| null ` | No | The sheet metal body. Default: the last sheet. default: ` null ` |
+| ` format ` | [` BendTableFormat `](#input-json-schema-type-bendtableformat) \| ` null ` | No | csv (a header and a row per bend, quoted body and rule names, CRLF line ends) or json (the flat pattern that \`sheet.flat\_pattern\` returns, as text). Default: csv. |
+| ` path ` | ` string \| null ` | No | The file to write. Default (or blank): no file; the reply holds the table's text. default: ` null ` |
 
 
 ### Structure: ` format `
 
-- ` anyOf 1 ` — ` BendTableFormat `
+- ` anyOf 1 ` — [` BendTableFormat `](#input-json-schema-type-bendtableformat)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` BendTableFormat `
+#### Input JSON Schema type BendTableFormat
 
 ` string `
 
-csv or json, in any case.; pattern: ` "^([Cc][Ss][Vv]\|[Jj][Ss][Oo][Nn])$" `
+csv or json, in any case. pattern: ` "^([Cc][Ss][Vv]\|[Jj][Ss][Oo][Nn])$" `
 
 
 ### Exact Input JSON Schema
@@ -94,27 +90,27 @@ Required flags describe the current object only. The exact JSON Schema remains a
 What \`sheet.export\_bend\_table\` returns: the file it wrote, or the table's text.
 
 - ` anyOf 1 ` — ` object `: The table went to \`path\`.
-    - ` bends ` — ` integer ` (required in this object): How many rows the table has: one per bend, or per stretch of a bend that cut-outs split.; minimum: ` 0 `; format: ` "uint" `
+    - ` bends ` — ` integer ` (required in this object): How many rows the table has: one per bend, or per stretch of a bend that cut-outs split. minimum: ` 0 `; format: ` "uint" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` format ` — ` BendTableFormat ` (required in this object)
-    - ` param_warnings ` — ` array<string> `: In the warn parameter-check mode: what the call's parameters got wrong.
+    - ` format ` — [` BendTableFormat `](#output-json-schema-type-bendtableformat) (required in this object)
+    - ` param_warnings ` — ` array< `` string `` > `: In the warn parameter-check mode: what the call's parameters got wrong.
         - ` Array item ` — ` string `
     - ` path ` — ` string ` (required in this object)
 - ` anyOf 2 ` — ` object `: No \`path\`: the table's text.
-    - ` bends ` — ` integer ` (required in this object): How many rows the table has: one per bend, or per stretch of a bend that cut-outs split.; minimum: ` 0 `; format: ` "uint" `
+    - ` bends ` — ` integer ` (required in this object): How many rows the table has: one per bend, or per stretch of a bend that cut-outs split. minimum: ` 0 `; format: ` "uint" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` format ` — ` BendTableFormat ` (required in this object)
-    - ` param_warnings ` — ` array<string> `: In the warn parameter-check mode: what the call's parameters got wrong.
+    - ` format ` — [` BendTableFormat `](#output-json-schema-type-bendtableformat) (required in this object)
+    - ` param_warnings ` — ` array< `` string `` > `: In the warn parameter-check mode: what the call's parameters got wrong.
         - ` Array item ` — ` string `
     - ` text ` — ` string ` (required in this object)
 
 ### Referenced types
 
-#### ` BendTableFormat `
+#### Output JSON Schema type BendTableFormat
 
 ` string `
 
-The form of a bend table.; enum: ` ["csv", "json"] `
+The form of a bend table. enum: ` ["csv", "json"] `
 
 
 ### Exact Output JSON Schema

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/select.set.html"
 }
 
-Select
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/select.set.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/select.set.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/select.set.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/select.set.json)
 
 ## Input JSON Schema
 
@@ -20,48 +16,48 @@ Make what is selected the given items, or add them to it. Nothing changes when a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` add ` | ` boolean \| null ` | No | Add to the current selection instead of replacing it. Items already selected are not added twice. Default: false.; default: ` null ` |
+| ` add ` | ` boolean \| null ` | No | Add to the current selection instead of replacing it. Items already selected are not added twice. Default: false. default: ` null ` |
 | ` items ` | ` array \| null ` | No | What to select. Default: none (the selection is cleared, or left as it is with \`add\`). A face or edge may give just an \`index\` or just a \`point\`; the engine fills in the other. |
 
 
 ### Structure: ` items `
 
-- ` Array item ` — ` SelectItem `
+- ` Array item ` — [` SelectItem `](#input-json-schema-type-selectitem)
 
 ### Referenced types
 
-#### ` SelectItem `
+#### Input JSON Schema type SelectItem
 
-` object \| not specified \| not specified \| not specified \| not specified \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object `
+` object ` \| ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 What to select, by \`type\`. Keys a type doesn't read are ignored. A face or edge needs \`body\` and an \`index\` or a \`point\` (both are accepted); the engine finds the other.
 
 - ` anyOf 1 ` — ` object `: A body, by name.
     - ` name ` — ` string ` (required in this object)
     - ` type ` — ` "body" ` (required in this object)
-- ` anyOf 2 ` — ` not specified \| not specified `: A face of a body, by index or by a point on it (world mm, within Measure's pick tolerance).
+- ` anyOf 2 ` — ` not specified ` \| ` not specified `: A face of a body, by index or by a point on it (world mm, within Measure's pick tolerance).
     - ` body ` — ` string ` (required in this object)
     - ` index ` — ` integer `: minimum: ` 0 `
-    - ` point ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` point ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
     - ` type ` — ` "face" ` (required in this object)
     - ` anyOf 1 ` — ` not specified `
     - ` anyOf 2 ` — ` not specified `
-- ` anyOf 3 ` — ` not specified \| not specified `: An edge of a body, by index or by a point on it (world mm, within Measure's pick tolerance).
+- ` anyOf 3 ` — ` not specified ` \| ` not specified `: An edge of a body, by index or by a point on it (world mm, within Measure's pick tolerance).
     - ` body ` — ` string ` (required in this object)
     - ` index ` — ` integer `: minimum: ` 0 `
-    - ` point ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` point ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
     - ` type ` — ` "edge" ` (required in this object)
     - ` anyOf 1 ` — ` not specified `
     - ` anyOf 2 ` — ` not specified `
 - ` anyOf 4 ` — ` object `: A vertex of a body, at a point.
     - ` body ` — ` string ` (required in this object)
-    - ` point ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` point ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
     - ` type ` — ` "vertex" ` (required in this object)
 - ` anyOf 5 ` — ` object `: A placed component, by its path of occurrence ids.
-    - ` path ` — ` array<integer> ` (required in this object)
+    - ` path ` — ` array< `` integer `` > ` (required in this object)
         - ` Array item ` — ` integer `: minimum: ` 0 `
     - ` type ` — ` "occurrence" ` (required in this object)
 - ` anyOf 6 ` — ` object `: A timeline feature, by id.
@@ -490,9 +486,9 @@ What \`select.set\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` selected ` | ` integer ` | Yes | How many items are selected now.; minimum: ` 0 `; format: ` "uint" ` |
+| ` selected ` | ` integer ` | Yes | How many items are selected now. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/drawing.annotations.space.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.annotations.space.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.annotations.space.json)
+
 Space Annotations
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.annotations.space.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.annotations.space.json)
 
 ## Input JSON Schema
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/component.insert_design.html"
 }
 
-Insert Design
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/component.insert_design.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/component.insert_design.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/component.insert_design.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/component.insert_design.json)
 
 ## Input JSON Schema
 
@@ -20,49 +16,49 @@ Insert a design file as a new component linked to it: its solid bodies as placed
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | The design (\`.sc\`) to link, by file path.; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
-| ` configuration ` | ` RowRef \| null ` | No | Source configuration row, by name or stable id. Omitted or null follows the source's saved state. The link stores the resolved id, so renaming the row keeps the selection. |
-| ` name ` | ` string \| null ` | No | The component's name. Default: the design's name.; default: ` null ` |
-| ` parent ` | ` ComponentRef ` | No | The component to put it in, by id or name. Default: the active one. |
-| ` reuse ` | ` boolean \| null ` | No | Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false.; default: ` null ` |
-| ` translate ` | ` Translation \| null ` | No | Where to place it, in mm from the parent's origin. Default: \[0, 0, 0\], also with \`reuse\`. |
+| ` path ` | ` string ` | Yes | The design (\`.sc\`) to link, by file path. maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` configuration ` | [` RowRef `](#input-json-schema-type-rowref) \| ` null ` | No | Source configuration row, by name or stable id. Omitted or null follows the source's saved state. The link stores the resolved id, so renaming the row keeps the selection. |
+| ` name ` | ` string \| null ` | No | The component's name. Default: the design's name. default: ` null ` |
+| ` parent ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The component to put it in, by id or name. Default: the active one. |
+| ` reuse ` | ` boolean \| null ` | No | Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false. default: ` null ` |
+| ` translate ` | [` Translation `](#input-json-schema-type-translation) \| ` null ` | No | Where to place it, in mm from the parent's origin. Default: \[0, 0, 0\], also with \`reuse\`. |
 
 
 ### Structure: ` configuration `
 
-- ` anyOf 1 ` — ` RowRef `
+- ` anyOf 1 ` — [` RowRef `](#input-json-schema-type-rowref)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` translate `
 
-- ` anyOf 1 ` — ` Translation `
+- ` anyOf 1 ` — [` Translation `](#input-json-schema-type-translation)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
 A component's id (a number) or its name.
 
 
-#### ` RowRef `
+#### Input JSON Schema type RowRef
 
-` string \| integer `
+` string ` \| ` integer `
 
 A configuration row: its name, or its id as \`config.table\` lists it.
 
 - ` anyOf 1 ` — ` string `
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `
 
-#### ` Translation `
+#### Input JSON Schema type Translation
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A distance in mm, as \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -203,7 +199,7 @@ What \`component.insert\_design\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

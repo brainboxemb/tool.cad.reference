@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/sketch.draw.dimensioned.html"
 }
 
-Draw Dimensioned Sketch Geometry
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.draw.dimensioned.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.draw.dimensioned.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.draw.dimensioned.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.draw.dimensioned.json)
 
 ## Input JSON Schema
 
@@ -20,39 +16,39 @@ Draw a shape and dimension it in one undo step. \`command\` names the sketch cre
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` command ` | ` Creator ` | Yes | The sketch creation command to run: one of the listed creators. |
-| ` params ` | ` CreatorParams ` | Yes | The creator's own parameters, as it takes them (\`sketch\` among them, to draw in a sketch other than the active one). A \`sweep\` dimension replaces the creator's \`sweep\` and removes its \`end\`. |
-| ` as_drawn ` | ` boolean \| null ` | No | Also dimension every other size of the shape at its size as drawn. A radius or diameter given takes the place of the other (as an edge polygon's side length does its radius); a circle otherwise takes its diameter. Default: false.; default: ` null ` |
-| ` dimensions ` | ` DimensionValues ` | No | The sizes to place, by role. Required unless \`as\_drawn\` or \`locate\` is true. |
-| ` locate ` | ` boolean \| null ` | No | Then place the shape from the sketch origin until nothing of it is left free: horizontal and vertical distances from the origin to its points, centres first, each kept only where it removes freedom, so a shape anchored to the origin or to placed geometry gets none. A point on an axis goes onto that axis instead of getting a distance of 0. Default: false.; default: ` null ` |
+| ` command ` | [` Creator `](#input-json-schema-type-creator) | Yes | The sketch creation command to run: one of the listed creators. |
+| ` params ` | [` CreatorParams `](#input-json-schema-type-creatorparams) | Yes | The creator's own parameters, as it takes them (\`sketch\` among them, to draw in a sketch other than the active one). A \`sweep\` dimension replaces the creator's \`sweep\` and removes its \`end\`. |
+| ` as_drawn ` | ` boolean \| null ` | No | Also dimension every other size of the shape at its size as drawn. A radius or diameter given takes the place of the other (as an edge polygon's side length does its radius); a circle otherwise takes its diameter. Default: false. default: ` null ` |
+| ` dimensions ` | [` DimensionValues `](#input-json-schema-type-dimensionvalues) | No | The sizes to place, by role. Required unless \`as\_drawn\` or \`locate\` is true. |
+| ` locate ` | ` boolean \| null ` | No | Then place the shape from the sketch origin until nothing of it is left free: horizontal and vertical distances from the origin to its points, centres first, each kept only where it removes freedom, so a shape anchored to the origin or to placed geometry gets none. A point on an axis goes onto that axis instead of getting a distance of 0. Default: false. default: ` null ` |
 
 
 ### Referenced types
 
-#### ` AngleExpr `
+#### Input JSON Schema type AngleExpr
 
-` number \| string `
+` number ` \| ` string `
 
 An angle: a number of degrees, or an expression such as "30 deg" or "a / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Creator `
+#### Input JSON Schema type Creator
 
 ` string `
 
-A sketch creation command whose shape can be dimensioned.; enum: ` ["sketch.line", "sketch.line.midpoint", "sketch.rectangle.two_point", "sketch.rectangle.center", "sketch.rectangle.three_point", "sketch.rectangle.rounded", "sketch.circle.center", "sketch.circle.two_point", "sketch.circle.three_point", "sketch.arc.center_point", "sketch.ellipse", "sketch.slot.center_to_center", "sketch.slot.overall", "sketch.slot.center_point", "sketch.slot.arc_center", "sketch.slot.arc_three_point", "sketch.polygon.inscribed", "sketch.polygon.circumscribed", "sketch.polygon.edge"] `
+A sketch creation command whose shape can be dimensioned. enum: ` ["sketch.line", "sketch.line.midpoint", "sketch.rectangle.two_point", "sketch.rectangle.center", "sketch.rectangle.three_point", "sketch.rectangle.rounded", "sketch.circle.center", "sketch.circle.two_point", "sketch.circle.three_point", "sketch.arc.center_point", "sketch.ellipse", "sketch.slot.center_to_center", "sketch.slot.overall", "sketch.slot.center_point", "sketch.slot.arc_center", "sketch.slot.arc_three_point", "sketch.polygon.inscribed", "sketch.polygon.circumscribed", "sketch.polygon.edge"] `
 
 
-#### ` CreatorParams `
+#### Input JSON Schema type CreatorParams
 
 ` object `
 
 The parameters of the creator \`command\` names, as that command takes them. The creator checks them.
 
 
-#### ` DimensionValues `
+#### Input JSON Schema type DimensionValues
 
 ` object `
 
@@ -60,20 +56,20 @@ The sizes to place, each by its role: a number (in the design's unit) or an expr
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` angle ` | ` AngleExpr ` | No |  |
-| ` diameter ` | ` LengthExpr ` | No |  |
-| ` height ` | ` LengthExpr ` | No |  |
-| ` length ` | ` LengthExpr ` | No |  |
-| ` major_radius ` | ` LengthExpr ` | No |  |
-| ` minor_radius ` | ` LengthExpr ` | No |  |
-| ` radius ` | ` LengthExpr ` | No |  |
-| ` sweep ` | ` AngleExpr ` | No |  |
-| ` width ` | ` LengthExpr ` | No |  |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) | No |  |
+| ` diameter ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | No |  |
+| ` height ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | No |  |
+| ` length ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | No |  |
+| ` major_radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | No |  |
+| ` minor_radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | No |  |
+| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | No |  |
+| ` sweep ` | [` AngleExpr `](#input-json-schema-type-angleexpr) | No |  |
+| ` width ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | No |  |
 
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
@@ -266,13 +262,13 @@ What \`sketch.draw.dimensioned\` returns: what the creator returned, then the di
 | --- | --- | --- | --- |
 | ` dimensions ` | ` object ` | Yes | The \`sketch.dimension\` reply of each dimension placed, by role. |
 | ` centre_arc ` | ` string ` | No | A centre arc slot's middle arc. |
-| ` constraints ` | ` array<string> ` | No |  |
+| ` constraints ` | ` array< `` string `` > ` | No |  |
 | ` corners ` | ` object ` | No | A rectangle's corners \{bottom\_left, bottom\_right, top\_right, top\_left\}, point ids. |
 | ` created ` | ` object ` | No | What the creator added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` curves ` | ` array<string> ` | No |  |
-| ` defined ` | ` array<string> ` | No | The names of the user parameters a typed \`name = expression\` defined. Only when there are any. |
+| ` curves ` | ` array< `` string `` > ` | No |  |
+| ` defined ` | ` array< `` string `` > ` | No | The names of the user parameters a typed \`name = expression\` defined. Only when there are any. |
 | ` located ` | ` array \| null ` | No | With \`locate\`: the \`sketch.dimension\` or \`sketch.constraint.coincident\` replies of what placed the shape, in order (empty when nothing was left to place). |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. When the call itself is fine, the creator's own warnings about \`params\` are kept here. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. When the call itself is fine, the creator's own warnings about \`params\` are kept here. |
 | ` sides ` | ` object ` | No | A rectangle's sides \{bottom, right, top, left\}, line ids. |
 | ` sketch ` | ` object ` | No | The sketch's solve after the dimensions and any \`locate\` placement: \`\{solved, dof\}\`. |
 | ` support_circle ` | ` string ` | No | A polygon's construction circle. |

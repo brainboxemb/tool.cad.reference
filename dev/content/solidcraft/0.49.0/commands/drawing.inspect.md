@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.49.0/commands/drawing.inspect.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.inspect.json)
+
 Inspect Drawing
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.inspect.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.inspect.json)
 
 ## Input JSON Schema
 

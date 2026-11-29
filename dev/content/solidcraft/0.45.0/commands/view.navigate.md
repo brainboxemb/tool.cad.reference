@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/view.navigate.html"
 }
 
-Navigate View
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/view.navigate.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.navigate.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/view.navigate.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.navigate.json)
 
 ## Input JSON Schema
 
@@ -20,23 +16,23 @@ Navigate View
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` camera ` | ` Camera ` | Yes | The camera to move, as \`ui.inspect\` gives it. Its yaw and roll must also be within ±1e6 and its pitch within ±π/2. |
-| ` action ` | ` NavigateAction ` | No | A turn without \`direction\`: left, right, up or down turn the view \`degrees\`, clockwise and counterclockwise roll it a quarter turn, home shows the isometric view framed, fit frames the model. |
-| ` anchor ` | ` array<number> \| object ` | No | Zoom towards this point (mm). Default: the camera's target. |
-| ` degrees ` | ` number ` | No | How far left, right, up or down turn the view, above 0 and at most 180. Default: 90.; maximum: ` 180 `; exclusiveMinimum: ` 0 ` |
-| ` delta ` | ` array<number> \| object ` | No | Pan or orbit by this many pixels. |
-| ` direction ` | ` array<number> \| object ` | No | Look from this direction, in the camera's up-axis frame: a finite nonzero vector of length at most 2. |
-| ` factor ` | ` number ` | No | The zoom factor, 0.05 to 20.; minimum: ` 0.05 `; maximum: ` 20.0 `; format: ` "double" ` |
+| ` camera ` | [` Camera `](#input-json-schema-type-camera) | Yes | The camera to move, as \`ui.inspect\` gives it. Its yaw and roll must also be within ±1e6 and its pitch within ±π/2. |
+| ` action ` | [` NavigateAction `](#input-json-schema-type-navigateaction) | No | A turn without \`direction\`: left, right, up or down turn the view \`degrees\`, clockwise and counterclockwise roll it a quarter turn, home shows the isometric view framed, fit frames the model. |
+| ` anchor ` | ` array< `` number `` > ` \| ` object ` | No | Zoom towards this point (mm). Default: the camera's target. |
+| ` degrees ` | ` number ` | No | How far left, right, up or down turn the view, above 0 and at most 180. Default: 90. maximum: ` 180 `; exclusiveMinimum: ` 0 ` |
+| ` delta ` | ` array< `` number `` > ` \| ` object ` | No | Pan or orbit by this many pixels. |
+| ` direction ` | ` array< `` number `` > ` \| ` object ` | No | Look from this direction, in the camera's up-axis frame: a finite nonzero vector of length at most 2. |
+| ` factor ` | ` number ` | No | The zoom factor, 0.05 to 20. minimum: ` 0.05 `; maximum: ` 20.0 `; format: ` "double" ` |
 | ` fit ` | ` boolean ` | No | Also frame the whole model from the new direction, as home does. Not with \`motion\`. Default: false. |
 | ` free_orbit ` | ` boolean ` | No | Orbit through the poles. Default: false. |
-| ` motion ` | ` NavigateMotion ` | No | Direct manipulation: pan and orbit need \`delta\`, pan and an orbit about a \`pivot\` need \`viewport\`, zoom needs \`factor\`. |
-| ` pivot ` | ` array<number> \| object ` | No | Orbit about this point (mm) rather than the camera's target. |
-| ` viewport ` | ` array<number> \| object ` | No | The viewport's size in pixels, for a pan or an orbit about a pivot. |
+| ` motion ` | [` NavigateMotion `](#input-json-schema-type-navigatemotion) | No | Direct manipulation: pan and orbit need \`delta\`, pan and an orbit about a \`pivot\` need \`viewport\`, zoom needs \`factor\`. |
+| ` pivot ` | ` array< `` number `` > ` \| ` object ` | No | Orbit about this point (mm) rather than the camera's target. |
+| ` viewport ` | ` array< `` number `` > ` \| ` object ` | No | The viewport's size in pixels, for a pan or an orbit about a pivot. |
 
 
 ### Structure: ` anchor `
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -45,7 +41,7 @@ Navigate View
 
 ### Structure: ` delta `
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: minimum: ` -10000.0 `; maximum: ` 10000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): minimum: ` -10000.0 `; maximum: ` 10000.0 `
@@ -53,7 +49,7 @@ Navigate View
 
 ### Structure: ` direction `
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -62,7 +58,7 @@ Navigate View
 
 ### Structure: ` pivot `
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -71,7 +67,7 @@ Navigate View
 
 ### Structure: ` viewport `
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: minimum: ` 1.0 `; maximum: ` 1000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): minimum: ` 1.0 `; maximum: ` 1000000.0 `
@@ -79,7 +75,7 @@ Navigate View
 
 ### Referenced types
 
-#### ` Camera `
+#### Input JSON Schema type Camera
 
 ` object `
 
@@ -87,18 +83,18 @@ A camera orbiting a target point, as the view commands give it back. Angles are 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` distance ` | ` number ` | Yes | From the target to the eye, in mm.; exclusiveMinimum: ` 0 ` |
+| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. exclusiveMinimum: ` 0 ` |
 | ` pitch ` | ` number ` | Yes | Elevation above the ground plane, from -π/2 (looking up) to π/2 (looking down). |
-| ` target ` | ` array<number> ` | Yes | The point the camera looks at, in mm: \[x, y, z\].; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` target ` | ` array< `` number `` > ` | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` yaw ` | ` number ` | Yes | Turn about the up axis; 0 looks along +Y, from the front. |
-| ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0.; default: ` 0.0 `; minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
-| ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0.; default: ` 0.0 ` |
-| ` up ` | ` enum ` | No | The world's up axis. Default: z.; default: ` "z" `; enum: ` ["z", "y"] ` |
+| ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0. default: ` 0.0 `; minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
+| ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0. default: ` 0.0 ` |
+| ` up ` | ` enum ` | No | The world's up axis. Default: z. default: ` "z" `; enum: ` ["z", "y"] ` |
 
 
-#### ` NavigateAction `
+#### Input JSON Schema type NavigateAction
 
-` string \| "home" \| "fit" `
+` string ` \| ` "home" ` \| ` "fit" `
 
 What a navigation turns the camera by.
 
@@ -106,11 +102,11 @@ What a navigation turns the camera by.
 - ` oneOf 2 ` — ` "home" `: The isometric view, framed on the whole model.
 - ` oneOf 3 ` — ` "fit" `: Frame the whole model.
 
-#### ` NavigateMotion `
+#### Input JSON Schema type NavigateMotion
 
 ` string `
 
-A direct manipulation of the camera.; enum: ` ["pan", "orbit", "zoom"] `
+A direct manipulation of the camera. enum: ` ["pan", "orbit", "zoom"] `
 
 
 ### Exact Input JSON Schema
@@ -450,10 +446,10 @@ What \`view.navigate\` returns: the camera after the move, and whether the windo
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` camera ` | ` Camera ` | Yes | The camera now. |
+| ` camera ` | [` Camera `](#output-json-schema-type-camera) | Yes | The camera now. |
 | ` fit ` | ` boolean ` | Yes | Frame the whole model from the new direction. |
 | ` continuous ` | ` boolean \| null ` | No | True for a \`motion\`; absent for a turn. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -462,7 +458,7 @@ What \`view.navigate\` returns: the camera after the move, and whether the windo
 
 ### Referenced types
 
-#### ` Camera `
+#### Output JSON Schema type Camera
 
 ` object `
 
@@ -470,13 +466,13 @@ A camera orbiting a target point, as the view commands give it back. Angles are 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` distance ` | ` number ` | Yes | From the target to the eye, in mm.; exclusiveMinimum: ` 0 ` |
+| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. exclusiveMinimum: ` 0 ` |
 | ` pitch ` | ` number ` | Yes | Elevation above the ground plane, from -π/2 (looking up) to π/2 (looking down). |
-| ` target ` | ` array<number> ` | Yes | The point the camera looks at, in mm: \[x, y, z\].; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` target ` | ` array< `` number `` > ` | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` yaw ` | ` number ` | Yes | Turn about the up axis; 0 looks along +Y, from the front. |
-| ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0.; default: ` 0.0 `; minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
-| ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0.; default: ` 0.0 ` |
-| ` up ` | ` enum ` | No | The world's up axis. Default: z.; default: ` "z" `; enum: ` ["z", "y"] ` |
+| ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0. default: ` 0.0 `; minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
+| ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0. default: ` 0.0 ` |
+| ` up ` | ` enum ` | No | The world's up axis. Default: z. default: ` "z" `; enum: ` ["z", "y"] ` |
 
 
 ### Exact Output JSON Schema

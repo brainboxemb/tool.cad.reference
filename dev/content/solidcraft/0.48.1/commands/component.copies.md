@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/component.copies.html"
 }
 
-Find Identical Copies
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/component.copies.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/component.copies.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/component.copies.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/component.copies.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ Find the components, not linked, whose own history builds the same bodies as a l
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` ComponentRef ` | Yes | The linked component, by id or name. |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The linked component, by id or name. |
 
 
 ### Referenced types
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
@@ -70,14 +66,14 @@ What \`component.copies\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` copies ` | ` array<CopyInfo> ` | Yes | The components that build the same bodies, not linked. |
+| ` copies ` | ` array< `[` CopyInfo `](#output-json-schema-type-copyinfo)` > ` | Yes | The components that build the same bodies, not linked. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` copies `
 
-- ` Array item ` — ` CopyInfo `
+- ` Array item ` — [` CopyInfo `](#output-json-schema-type-copyinfo)
 
 ### Structure: ` param_warnings `
 
@@ -85,7 +81,7 @@ What \`component.copies\` returns.
 
 ### Referenced types
 
-#### ` CopyInfo `
+#### Output JSON Schema type CopyInfo
 
 ` object `
 
@@ -93,7 +89,7 @@ A component, by id and name.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string \| null ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 

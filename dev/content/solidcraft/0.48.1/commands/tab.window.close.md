@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/tab.window.close.html"
 }
 
-Close Window
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/tab.window.close.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/tab.window.close.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/tab.window.close.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/tab.window.close.json)
 
 ## Input JSON Schema
 
@@ -51,12 +47,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 The checked request from the engine or the returned views from its host.
 
-- ` anyOf 1 ` — ` TabWindowCloseResult `
-- ` anyOf 2 ` — ` TabWindowIdParams `
+- ` anyOf 1 ` — [` TabWindowCloseResult `](#output-json-schema-type-tabwindowcloseresult)
+- ` anyOf 2 ` — [` TabWindowIdParams `](#output-json-schema-type-tabwindowidparams)
 
 ### Referenced types
 
-#### ` TabWindowCloseResult `
+#### Output JSON Schema type TabWindowCloseResult
 
 ` object `
 
@@ -64,11 +60,11 @@ The views a closed window returned to the main window, in strip order.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` returned ` | ` array<integer> ` | Yes |  |
+| ` returned ` | ` array< `` integer `` > ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` TabWindowIdParams `
+#### Output JSON Schema type TabWindowIdParams
 
 ` object `
 

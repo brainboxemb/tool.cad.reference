@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/sketch.spline.remove_point.html"
 }
 
-Remove Spline Point
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.spline.remove_point.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.spline.remove_point.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.spline.remove_point.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.spline.remove_point.json)
 
 ## Input JSON Schema
 
@@ -22,12 +18,12 @@ Take one point out of a spline: it runs through (or over) its other points only,
 | --- | --- | --- | --- |
 | ` curve ` | ` string ` | Yes | The spline's curve id. |
 | ` point ` | ` string ` | Yes | One of the spline's points: a point id, or the curve's \`start\` or \`end\` (\`s1.end\`). |
-| ` sketch ` | ` SketchRef ` | No | The sketch (default: the one being edited). |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
 
 
 ### Referenced types
 
-#### ` SketchRef `
+#### Input JSON Schema type SketchRef
 
 ` number \| string `
 
@@ -85,7 +81,7 @@ What \`sketch.spline.remove\_point\` returns.
 | ` deleted ` | ` boolean ` | Yes | Whether the point went too; \`false\` when another curve still uses it. |
 | ` point ` | ` string ` | Yes | The id the point had. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

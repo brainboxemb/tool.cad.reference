@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/assembly.constraint.edit.html"
 }
 
-Edit Constraint
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/assembly.constraint.edit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/assembly.constraint.edit.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/assembly.constraint.edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/assembly.constraint.edit.json)
 
 ## Input JSON Schema
 
@@ -20,59 +16,59 @@ Change a constraint (a joint made with \`assembly.constraint.create\`) in place:
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraint ` | ` IdOrName ` | Yes | The constraint, by id or name. |
-| ` angle ` | ` AngleExpr \| null ` | No | An angle rule's angle: an angle, or an expression. Needed to change to angle. |
-| ` flip ` | ` boolean \| null ` | No | True turns b over: from the new rule's way after a type change, else from how it faces now.; default: ` null ` |
-| ` name ` | ` string \| null ` | No | The constraint's new name, at most 128 characters once surrounding spaces are cut (the constraint's own name is taken whatever its length). Blank text changes nothing.; default: ` null ` |
-| ` offset ` | ` LengthExpr \| null ` | No | The gap: a length, or an expression the constraint follows. Default: the gap it has. |
-| ` quiet ` | ` boolean \| null ` | No | Leave out the degrees of freedom and the fixed occurrences in the reply.; default: ` null ` |
-| ` suppressed ` | ` boolean \| null ` | No | Suppress the constraint (true) or bring it back (false).; default: ` null ` |
-| ` type ` | ` ConstraintType \| null ` | No | The new rule, as assembly.constraint.create takes it. Default: the rule it has. |
+| ` constraint ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The constraint, by id or name. |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | An angle rule's angle: an angle, or an expression. Needed to change to angle. |
+| ` flip ` | ` boolean \| null ` | No | True turns b over: from the new rule's way after a type change, else from how it faces now. default: ` null ` |
+| ` name ` | ` string \| null ` | No | The constraint's new name, at most 128 characters once surrounding spaces are cut (the constraint's own name is taken whatever its length). Blank text changes nothing. default: ` null ` |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The gap: a length, or an expression the constraint follows. Default: the gap it has. |
+| ` quiet ` | ` boolean \| null ` | No | Leave out the degrees of freedom and the fixed occurrences in the reply. default: ` null ` |
+| ` suppressed ` | ` boolean \| null ` | No | Suppress the constraint (true) or bring it back (false). default: ` null ` |
+| ` type ` | [` ConstraintType `](#input-json-schema-type-constrainttype) \| ` null ` | No | The new rule, as assembly.constraint.create takes it. Default: the rule it has. |
 
 
 ### Structure: ` angle `
 
-- ` anyOf 1 ` — ` AngleExpr `
+- ` anyOf 1 ` — [` AngleExpr `](#input-json-schema-type-angleexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` offset `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` type `
 
-- ` anyOf 1 ` — ` ConstraintType `
+- ` anyOf 1 ` — [` ConstraintType `](#input-json-schema-type-constrainttype)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` AngleExpr `
+#### Input JSON Schema type AngleExpr
 
-` number \| string `
+` number ` \| ` string `
 
 An angle: a number of degrees, or an expression such as "30 deg" or "a / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` ConstraintType `
+#### Input JSON Schema type ConstraintType
 
 ` string `
 
-The rule: mate (two planes against each other), flush (two planes facing the same way), distance (a plane or a point \`offset\` from a plane), concentric (two round faces on one axis), insert (two round edges at one centre: only a turn is left), parallel, perpendicular, angle (two planes or axes), tangent (a cylinder resting on a plane) or point\_on\_axis. Case, spaces, \`\_\` and \`-\` are ignored; coincident and axis are also taken.; minLength: ` 1 `
+The rule: mate (two planes against each other), flush (two planes facing the same way), distance (a plane or a point \`offset\` from a plane), concentric (two round faces on one axis), insert (two round edges at one centre: only a turn is left), parallel, perpendicular, angle (two planes or axes), tangent (a cylinder resting on a plane) or point\_on\_axis. Case, spaces, \`\_\` and \`-\` are ignored; coincident and axis are also taken. minLength: ` 1 `
 
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
 A feature's id (a number) or its name.
 
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
@@ -219,24 +215,24 @@ What \`joint.edit\` returns: the joints that disagree with the solved placement,
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` conflicts ` | ` array<JointProblem> ` | Yes |  |
-| ` errors ` | ` array<JointProblem> ` | Yes |  |
+| ` conflicts ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes |  |
+| ` errors ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes |  |
 | ` dof ` | ` array \| null ` | No |  |
 | ` fixed ` | ` array \| null ` | No |  |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` conflicts `
 
-- ` Array item ` — ` JointProblem `
+- ` Array item ` — [` JointProblem `](#output-json-schema-type-jointproblem)
 
 ### Structure: ` dof `
 
-- ` Array item ` — ` OccurrenceDof `
+- ` Array item ` — [` OccurrenceDof `](#output-json-schema-type-occurrencedof)
 
 ### Structure: ` errors `
 
-- ` Array item ` — ` JointProblem `
+- ` Array item ` — [` JointProblem `](#output-json-schema-type-jointproblem)
 
 ### Structure: ` fixed `
 
@@ -248,7 +244,7 @@ What \`joint.edit\` returns: the joints that disagree with the solved placement,
 
 ### Referenced types
 
-#### ` JointProblem `
+#### Output JSON Schema type JointProblem
 
 ` object `
 
@@ -256,12 +252,12 @@ A joint the solve reports: its id, name and why.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The joint's name. |
 | ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
 
 
-#### ` OccurrenceDof `
+#### Output JSON Schema type OccurrenceDof
 
 ` object `
 
@@ -269,8 +265,8 @@ The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root).; minimum: ` 0 `; format: ` "uint64" ` |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Exact Output JSON Schema

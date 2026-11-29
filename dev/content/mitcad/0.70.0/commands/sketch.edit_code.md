@@ -26,7 +26,7 @@ Changes a QR code. Its reference: model\_reference \{"command": "sketch.edit\_co
 | ` id ` | ` string ` | Yes | The code (t\<n\>) |
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` angle ` | ` number ` | No | Its angle, radians |
-| ` at ` | ` array<number> ` | No | Its lower left corner: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array< `` number `` > ` | No | Its lower left corner: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
 | ` ecc ` | ` string ` | No | The error correction level; enum: ` ["L", "M", "Q", "H"] ` |
 | ` module ` | ` number ` | No | A module's size, mm |
 | ` text ` | ` string ` | No | The content |

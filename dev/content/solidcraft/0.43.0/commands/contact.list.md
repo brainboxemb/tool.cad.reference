@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/contact.list.html"
 }
 
-List Contact Sets
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/contact.list.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/contact.list.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/contact.list.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/contact.list.json)
 
 ## Input JSON Schema
 
@@ -41,8 +37,8 @@ What \`contact.list\` returns.
 | --- | --- | --- | --- |
 | ` all ` | ` boolean ` | Yes | Whether every occurrence takes part, as one set, instead of \`sets\`. |
 | ` enabled ` | ` boolean ` | Yes | Whether contact is on. |
-| ` sets ` | ` array<ContactSetInfo> ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` sets ` | ` array< `[` ContactSetInfo `](#output-json-schema-type-contactsetinfo)` > ` | Yes |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -51,11 +47,11 @@ What \`contact.list\` returns.
 
 ### Structure: ` sets `
 
-- ` Array item ` — ` ContactSetInfo `
+- ` Array item ` — [` ContactSetInfo `](#output-json-schema-type-contactsetinfo)
 
 ### Referenced types
 
-#### ` ContactSetInfo `
+#### Output JSON Schema type ContactSetInfo
 
 ` object `
 
@@ -65,7 +61,7 @@ A contact set, as the design saves it.
 | --- | --- | --- | --- |
 | ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
-| ` occurrences ` | ` array<integer> ` | Yes | Its occurrences' ids. |
+| ` occurrences ` | ` array< `` integer `` > ` | Yes | Its occurrences' ids. |
 | ` suppressed ` | ` boolean ` | No | Present, and true, when the set is suppressed. |
 
 

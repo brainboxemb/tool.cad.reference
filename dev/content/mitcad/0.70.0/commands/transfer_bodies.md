@@ -22,7 +22,7 @@ Body Transfer: moves bodies into an existing component on the timeline. Result: 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | The bodies (body uids, F2.b0) |
+| ` bodies ` | ` array< `` string `` > ` | Yes | The bodies (body uids, F2.b0) |
 | ` cmd ` | ` "transfer_bodies" ` | Yes |  |
 | ` destination ` | ` object ` | Yes | The component they go into |
 | ` name ` | ` string ` | No | The transfer feature's name |

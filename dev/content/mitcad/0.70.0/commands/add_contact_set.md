@@ -23,7 +23,7 @@ Adds a contact set: occurrences whose bodies stop each other's motion. Result: n
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "add_contact_set" ` | Yes |  |
-| ` occurrences ` | ` array<string> ` | Yes | Its occurrences (paths of uids or names) |
+| ` occurrences ` | ` array< `` string `` > ` | Yes | Its occurrences (paths of uids or names) |
 | ` name ` | ` string ` | No | Its name, unique; default the next Contact Set \<n\> |
 | ` suppressed ` | ` boolean ` | No | Suppressed; default: ` false ` |
 

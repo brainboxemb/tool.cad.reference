@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/solid.offset_face.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/solid.offset_face.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/solid.offset_face.json)
+
 Offset Face
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/solid.offset_face.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/solid.offset_face.json)
 
 ## Input JSON Schema
 

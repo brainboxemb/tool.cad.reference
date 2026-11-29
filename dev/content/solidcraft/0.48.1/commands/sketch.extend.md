@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/sketch.extend.html"
 }
 
-Extend
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.extend.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.extend.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.extend.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.extend.json)
 
 ## Input JSON Schema
 
@@ -20,10 +16,10 @@ Extend a line or arc to the nearest curve in its way (\`curve\` and \`at\`), or 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` ExtendAt ` | No | With \`curve\`: a point near the end to extend. With \`curves\`: one point per curve, the end to grow (default: the end of each nearest the meeting point). |
+| ` at ` | [` ExtendAt `](#input-json-schema-type-extendat) | No | With \`curve\`: a point near the end to extend. With \`curves\`: one point per curve, the end to grow (default: the end of each nearest the meeting point). |
 | ` curve ` | ` string ` | No | The curve to extend, by id. Not with \`curves\`. |
-| ` curves ` | ` array<string> ` | No | Two lines or arcs of the sketch to grow until they meet, 2 ids, joined where they meet. Not with \`curve\`.; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` curves ` | ` array< `` string `` > ` | No | Two lines or arcs of the sketch to grow until they meet, 2 ids, joined where they meet. Not with \`curve\`. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` curves `
@@ -32,36 +28,36 @@ Extend a line or arc to the nearest curve in its way (\`curve\` and \`at\`), or 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` ExtendAt `
+#### Input JSON Schema type ExtendAt
 
-` Point2 \| array<Point2> `
+[` Point2 `](#input-json-schema-type-point2) \| ` array< `[` Point2 `](#input-json-schema-type-point2)` > `
 
 With \`curve\`: a point near the end to extend, \[x, y\] in mm. With \`curves\`: one point per curve, \[\[x, y\], \[x, y\]\].
 
-- ` anyOf 1 ` — ` Point2 `
-- ` anyOf 2 ` — ` array<Point2> `: minItems: ` 2 `; maxItems: ` 2 `
-    - ` Array item ` — ` Point2 `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
+- ` anyOf 2 ` — ` array< `[` Point2 `](#input-json-schema-type-point2)` > `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — [` Point2 `](#input-json-schema-type-point2)
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -204,7 +200,7 @@ What \`sketch.extend\` returns.
 | ` moved ` | ` string ` | Yes | What moved or was made: the id of the point the line's end moved to or the new curve's id for one curve; the meeting point's id for two. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

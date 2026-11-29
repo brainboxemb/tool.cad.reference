@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/explode.show.html"
 }
 
-Show Exploded View
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/explode.show.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/explode.show.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/explode.show.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/explode.show.json)
 
 ## Input JSON Schema
 
@@ -20,17 +16,17 @@ Show an exploded view in the model: the occurrences are drawn moved apart, and t
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` view ` | ` ViewRef \| null ` | No | The view to show, by id (a number) or name. Default: none, which shows the assembled placement; \`null\` and the text \`none\` (in any case) mean the same. |
+| ` view ` | [` ViewRef `](#input-json-schema-type-viewref) \| ` null ` | No | The view to show, by id (a number) or name. Default: none, which shows the assembled placement; \`null\` and the text \`none\` (in any case) mean the same. |
 
 
 ### Structure: ` view `
 
-- ` anyOf 1 ` — ` ViewRef `
+- ` anyOf 1 ` — [` ViewRef `](#input-json-schema-type-viewref)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` ViewRef `
+#### Input JSON Schema type ViewRef
 
 ` number \| string `
 
@@ -79,9 +75,9 @@ What \`explode.show\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` view ` | ` integer \| null ` | Yes | The view shown, by id; \`null\` when the assembled placement is shown.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` view ` | ` integer \| null ` | Yes | The view shown, by id; \`null\` when the assembled placement is shown. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string \| null ` | No | The view's name; not there when the assembled placement is shown. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

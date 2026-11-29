@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/view.isolate_others.html"
 }
 
-Show Isolated-Away Parts
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/view.isolate_others.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/view.isolate_others.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/view.isolate_others.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/view.isolate_others.json)
 
 ## Input JSON Schema
 
@@ -20,20 +16,20 @@ Show Isolated-Away Parts
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` pick ` | ` boolean \| null ` | No | Whether a click on a part shown transparent or wireframe selects it (true) or goes through it (false).; default: ` null ` |
-| ` show ` | ` IsolateShow \| null ` | No | How the parts show: hidden, transparent or wireframe.; default: ` null ` |
+| ` pick ` | ` boolean \| null ` | No | Whether a click on a part shown transparent or wireframe selects it (true) or goes through it (false). default: ` null ` |
+| ` show ` | [` IsolateShow `](#input-json-schema-type-isolateshow) \| ` null ` | No | How the parts show: hidden, transparent or wireframe. default: ` null ` |
 
 
 ### Structure: ` show `
 
-- ` anyOf 1 ` — ` IsolateShow `
+- ` anyOf 1 ` — [` IsolateShow `](#input-json-schema-type-isolateshow)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` IsolateShow `
+#### Input JSON Schema type IsolateShow
 
-` "hidden" \| "transparent" \| "wireframe" `
+` "hidden" ` \| ` "transparent" ` \| ` "wireframe" `
 
 How the view shows what an Isolate hid (#8120): not at all, see-through, or as its edges.
 
@@ -106,9 +102,9 @@ What \`view.isolate\_others\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` pick ` | ` boolean \| null ` | No |  |
-| ` show ` | ` IsolateShow \| null ` | No | What was set. |
+| ` show ` | [` IsolateShow `](#output-json-schema-type-isolateshow) \| ` null ` | No | What was set. |
 
 
 ### Structure: ` param_warnings `
@@ -117,14 +113,14 @@ What \`view.isolate\_others\` returns.
 
 ### Structure: ` show `
 
-- ` anyOf 1 ` — ` IsolateShow `
+- ` anyOf 1 ` — [` IsolateShow `](#output-json-schema-type-isolateshow)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` IsolateShow `
+#### Output JSON Schema type IsolateShow
 
-` "hidden" \| "transparent" \| "wireframe" `
+` "hidden" ` \| ` "transparent" ` \| ` "wireframe" `
 
 How the view shows what an Isolate hid (#8120): not at all, see-through, or as its edges.
 

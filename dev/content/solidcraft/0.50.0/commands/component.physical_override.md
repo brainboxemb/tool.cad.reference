@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/component.physical_override.html"
 }
 
-Mass Override
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/component.physical_override.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/component.physical_override.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/component.physical_override.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/component.physical_override.json)
 
 ## Input JSON Schema
 
@@ -20,10 +16,10 @@ Set or clear the mass values robot exports use for a component's own bodies (a b
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` IdOrName ` | Yes | The component, by id or name. Not the root design. |
-| ` com ` | ` array \| null ` | No | Centre of mass in mm, in the component's frame. Default: worked out from its bodies.; default: ` null `; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` inertia ` | ` array \| null ` | No | Inertia about the centre of mass, kg m², along the component's axes: xx, yy, zz, xy, xz, yz. Default: worked out from its bodies, scaled by the mass.; default: ` null `; minItems: ` 6 `; maxItems: ` 6 ` |
-| ` mass ` | ` number \| null ` | No | Mass in kg. Required with \`com\` or \`inertia\`.; default: ` null `; format: ` "double" ` |
+| ` component ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The component, by id or name. Not the root design. |
+| ` com ` | ` array \| null ` | No | Centre of mass in mm, in the component's frame. Default: worked out from its bodies. default: ` null `; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` inertia ` | ` array \| null ` | No | Inertia about the centre of mass, kg m², along the component's axes: xx, yy, zz, xy, xz, yz. Default: worked out from its bodies, scaled by the mass. default: ` null `; minItems: ` 6 `; maxItems: ` 6 ` |
+| ` mass ` | ` number \| null ` | No | Mass in kg. Required with \`com\` or \`inertia\`. default: ` null `; format: ` "double" ` |
 
 
 ### Structure: ` com `
@@ -36,7 +32,7 @@ Set or clear the mass values robot exports use for a component's own bodies (a b
 
 ### Referenced types
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
@@ -118,10 +114,10 @@ What \`component.physical\_override\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` mass ` | ` number \| null ` | No | The mass now saved in kg. Absent when cleared.; format: ` "double" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` mass ` | ` number \| null ` | No | The mass now saved in kg. Absent when cleared. format: ` "double" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

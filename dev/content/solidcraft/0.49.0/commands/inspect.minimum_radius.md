@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/inspect.minimum_radius.html"
 }
 
-Minimum Radius Analysis
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/inspect.minimum_radius.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/inspect.minimum_radius.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/inspect.minimum_radius.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/inspect.minimum_radius.json)
 
 ## Input JSON Schema
 
@@ -20,60 +16,60 @@ The smallest radius of curvature of each sketch curve, edge or face, and where i
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` StringList \| null ` | No | Sketch curve ids (the first 1000 are used). |
+| ` curves ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Sketch curve ids (the first 1000 are used). |
 | ` edges ` | ` array \| null ` | No | minItems: ` 0 ` |
 | ` faces ` | ` array \| null ` | No | minItems: ` 0 ` |
-| ` sketch ` | ` SketchRef \| null ` | No | The sketch the curves are in (default: the one being edited). Read only with \`curves\`. |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) \| ` null ` | No | The sketch the curves are in (default: the one being edited). Read only with \`curves\`. |
 
 
 ### Structure: ` curves `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` edges `
 
-- ` Array item ` — ` Point3 `
+- ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
 
 ### Structure: ` faces `
 
-- ` Array item ` — ` Point3 `
+- ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchRef `
+- ` anyOf 1 ` — [` SketchRef `](#input-json-schema-type-sketchref)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchRef `
+#### Input JSON Schema type SketchRef
 
 ` number \| string `
 
 A sketch's feature id (a number) or its name.
 
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array< `` string `` > `
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -204,11 +200,11 @@ What \`inspect.minimum\_radius\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array \| null ` | Yes | Where that is; \`null\` with it.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` items ` | ` array<RadiusItem> ` | Yes | Each curve, edge or face looked at. |
-| ` min_radius ` | ` number \| null ` | Yes | The smallest of them all (mm); \`null\` when everything is straight or flat.; format: ` "double" ` |
+| ` at ` | ` array \| null ` | Yes | Where that is; \`null\` with it. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` items ` | ` array< `[` RadiusItem `](#output-json-schema-type-radiusitem)` > ` | Yes | Each curve, edge or face looked at. |
+| ` min_radius ` | ` number \| null ` | Yes | The smallest of them all (mm); \`null\` when everything is straight or flat. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` at `
@@ -217,7 +213,7 @@ What \`inspect.minimum\_radius\` returns.
 
 ### Structure: ` items `
 
-- ` Array item ` — ` RadiusItem `
+- ` Array item ` — [` RadiusItem `](#output-json-schema-type-radiusitem)
 
 ### Structure: ` param_warnings `
 
@@ -225,7 +221,7 @@ What \`inspect.minimum\_radius\` returns.
 
 ### Referenced types
 
-#### ` RadiusItem `
+#### Output JSON Schema type RadiusItem
 
 ` object `
 
@@ -234,8 +230,8 @@ One curve, edge or face's smallest radius of curvature.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` item ` | ` string ` | Yes | A sketch curve's id, \`edge@x,y,z\`, \`face@x,y,z\` (the point given) or \`\<body\>:face\<n\>\`. |
-| ` min_radius ` | ` number \| null ` | Yes | Its smallest radius of curvature (mm); \`null\` when it is straight or flat.; format: ` "double" ` |
-| ` at ` | ` array \| null ` | No | Where that is; only with a radius.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min_radius ` | ` number \| null ` | Yes | Its smallest radius of curvature (mm); \`null\` when it is straight or flat. format: ` "double" ` |
+| ` at ` | ` array \| null ` | No | Where that is; only with a radius. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

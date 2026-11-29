@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/config.row.html"
 }
 
-Configuration Row
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/config.row.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/config.row.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/config.row.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/config.row.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ Add a row to the configuration table, change one, rename it or delete it. A new 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` string \| integer ` | Yes | The row, by name (1 to 128 bytes once spaces at either end are dropped) or by id. A name the table doesn't have adds a row (at most 2000); an id must be one of its rows. |
-| ` delete ` | ` boolean \| null ` | No | Delete the row instead; \`from\`, \`values\` and \`rename\` are then not used. The last row can't be deleted while the table has rules. Default: false.; default: ` null ` |
-| ` from ` | ` RowRef \| null ` | No | A row to copy the cells of, by name or id. Default: the row's own cells, or the design's current values for a new row. |
-| ` rename ` | ` string ` | No | A new name for the row, which must exist: 1 to 128 bytes once spaces at either end are dropped, not another row's.; minLength: ` 1 `; maxLength: ` 128 ` |
+| ` name ` | ` string ` \| ` integer ` | Yes | The row, by name (1 to 128 bytes once spaces at either end are dropped) or by id. A name the table doesn't have adds a row (at most 2000); an id must be one of its rows. |
+| ` delete ` | ` boolean \| null ` | No | Delete the row instead; \`from\`, \`values\` and \`rename\` are then not used. The last row can't be deleted while the table has rules. Default: false. default: ` null ` |
+| ` from ` | [` RowRef `](#input-json-schema-type-rowref) \| ` null ` | No | A row to copy the cells of, by name or id. Default: the row's own cells, or the design's current values for a new row. |
+| ` rename ` | ` string ` | No | A new name for the row, which must exist: 1 to 128 bytes once spaces at either end are dropped, not another row's. minLength: ` 1 `; maxLength: ` 128 ` |
 | ` values ` | ` object ` | No | Cells to set, by column key as \`config.table\` lists it (\`param:W\`, \`suppress:Block\`, \`material:Body1\`…), or by a parameter's or a suppressed feature's name. A cell is an expression for a parameter, true or false (suppressed) for a feature, a material's name for a material column, and a look's name or a look object for a look column; at most 4096 bytes. Each key must be a column the table has. |
 
 
 ### Structure: ` from `
 
-- ` anyOf 1 ` — ` RowRef `
+- ` anyOf 1 ` — [` RowRef `](#input-json-schema-type-rowref)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` name `
@@ -39,9 +35,9 @@ Add a row to the configuration table, change one, rename it or delete it. A new 
 
 ### Referenced types
 
-#### ` RowRef `
+#### Input JSON Schema type RowRef
 
-` string \| integer `
+` string ` \| ` integer `
 
 A configuration row: its name, or its id as \`config.table\` lists it.
 
@@ -139,14 +135,14 @@ What \`config.table\` and \`config.rules\` return.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` active ` | ` string \| null ` | Yes | The active row's name, or \`null\`. |
-| ` columns ` | ` array<string> ` | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
+| ` columns ` | ` array< `` string `` > ` | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
 | ` matches ` | ` boolean ` | Yes | Whether the design still has the active row's values. |
-| ` rows ` | ` array<ConfigTableRow> ` | Yes | The rows, in order. |
+| ` rows ` | ` array< `[` ConfigTableRow `](#output-json-schema-type-configtablerow)` > ` | Yes | The rows, in order. |
 | ` rules ` | ` array<any> ` | Yes | The rules, in the order they run: \`\{id, name, enabled, condition, effect\}\` each. |
 | ` style_error ` | ` string \| null ` | Yes | Why the style columns' state couldn't be worked out. |
 | ` style_status ` | ` array \| null ` | Yes | Each style column's state, when it could be worked out. |
-| ` targets ` | ` array<ConfigTarget> ` | Yes | Each column: its key, a label to show, and what it drives. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` targets ` | ` array< `[` ConfigTarget `](#output-json-schema-type-configtarget)` > ` | Yes | Each column: its key, a label to show, and what it drives. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` columns `
@@ -159,7 +155,7 @@ What \`config.table\` and \`config.rules\` return.
 
 ### Structure: ` rows `
 
-- ` Array item ` — ` ConfigTableRow `
+- ` Array item ` — [` ConfigTableRow `](#output-json-schema-type-configtablerow)
 
 ### Structure: ` rules `
 
@@ -171,11 +167,11 @@ What \`config.table\` and \`config.rules\` return.
 
 ### Structure: ` targets `
 
-- ` Array item ` — ` ConfigTarget `
+- ` Array item ` — [` ConfigTarget `](#output-json-schema-type-configtarget)
 
 ### Referenced types
 
-#### ` ConfigTableRow `
+#### Output JSON Schema type ConfigTableRow
 
 ` object `
 
@@ -183,12 +179,12 @@ One row of the table.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` id ` | ` integer ` | Yes | Its fixed id: a rename keeps it.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` id ` | ` integer ` | Yes | Its fixed id: a rename keeps it. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
 | ` values ` | ` object ` | Yes | Its cell for each column, by column key. |
 
 
-#### ` ConfigTarget `
+#### Output JSON Schema type ConfigTarget
 
 ` object `
 

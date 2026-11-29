@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/surface.sweep.html"
 }
 
-Surface Sweep
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/surface.sweep.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/surface.sweep.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/surface.sweep.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/surface.sweep.json)
 
 ## Input JSON Schema
 
@@ -20,207 +16,207 @@ Sweep sketch curves or profile boundaries along a path of sketch curves into a s
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
-| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
-| ` curves ` | ` StringList \| null ` | No | Curve ids to sweep, at most 1000: open or closed chains of curves meeting end to end. |
-| ` exact_regions ` | ` boolean \| null ` | No | Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face's projected outline) cuts into regions takes the whole drawn profile. The dialogs send \`true\`: they highlight the regions they pick.; default: ` null ` |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
-| ` orientation ` | ` SweepOrientation \| null ` | No | How the profile turns as it follows the path. Default: perpendicular. |
-| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` path ` | ` StringList ` | No | The path's curve ids, in order along the path: 1 to 1000. Not needed when the path is a body's edges. |
+| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
+| ` curves ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Curve ids to sweep, at most 1000: open or closed chains of curves meeting end to end. |
+| ` exact_regions ` | ` boolean \| null ` | No | Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face's projected outline) cuts into regions takes the whole drawn profile. The dialogs send \`true\`: they highlight the regions they pick. default: ` null ` |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
+| ` orientation ` | [` SweepOrientation `](#input-json-schema-type-sweeporientation) \| ` null ` | No | How the profile turns as it follows the path. Default: perpendicular. |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` path ` | [` StringList `](#input-json-schema-type-stringlist) | No | The path's curve ids, in order along the path: 1 to 1000. Not needed when the path is a body's edges. |
 | ` path_body ` | ` string \| null ` | No | The name of the body whose edges are the path, instead of a sketch's curves. |
-| ` path_edges ` | ` PathEdgePoints ` | No | The points on that body's edges that are the path, 1 to 1000. |
-| ` path_sketch ` | ` SketchRef ` | No | The sketch holding the path, by id or name. Not needed when the path is a body's edges. |
-| ` profiles ` | ` Profiles ` | No | Which of the sketch's profiles to sweep the boundaries of. Default: all of them when no \`curves\` are given, else none. |
-| ` rail_fit ` | ` RailFit \| null ` | No | How the rails reshape the profile. Default: scale. Used only with \`rails\`. |
-| ` rails ` | ` SweepRails \| null ` | No | Guide rails, each meeting every plane square to the path once along it, followed from the end nearest the path's start. One rail turns the profile so that its point where the rail starts stays on the rail, and scales it with the rail's distance from the path; two rails carry it between them, its points where they start staying on both. The path must have no sharp corners. |
-| ` scale ` | ` NumberExpr \| null ` | No | The profile's scale at the end of the path, changing linearly along it from 1 at the start: 0.01 to 100. Default: 1. |
-| ` sketch ` | ` IdOrName ` | No | The sketch holding the curves or profiles, by id or name. Default: the active sketch, else the last one. |
-| ` twist ` | ` AngleExpr \| null ` | No | How far the profile turns about the path over its length, from none at the start: within four turns (1440 deg) either way. Default: none. |
+| ` path_edges ` | [` PathEdgePoints `](#input-json-schema-type-pathedgepoints) | No | The points on that body's edges that are the path, 1 to 1000. |
+| ` path_sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch holding the path, by id or name. Not needed when the path is a body's edges. |
+| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | Which of the sketch's profiles to sweep the boundaries of. Default: all of them when no \`curves\` are given, else none. |
+| ` rail_fit ` | [` RailFit `](#input-json-schema-type-railfit) \| ` null ` | No | How the rails reshape the profile. Default: scale. Used only with \`rails\`. |
+| ` rails ` | [` SweepRails `](#input-json-schema-type-sweeprails) \| ` null ` | No | Guide rails, each meeting every plane square to the path once along it, followed from the end nearest the path's start. One rail turns the profile so that its point where the rail starts stays on the rail, and scales it with the rail's distance from the path; two rails carry it between them, its points where they start staying on both. The path must have no sharp corners. |
+| ` scale ` | [` NumberExpr `](#input-json-schema-type-numberexpr) \| ` null ` | No | The profile's scale at the end of the path, changing linearly along it from 1 at the start: 0.01 to 100. Default: 1. |
+| ` sketch ` | [` IdOrName `](#input-json-schema-type-idorname) | No | The sketch holding the curves or profiles, by id or name. Default: the active sketch, else the last one. |
+| ` twist ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | How far the profile turns about the path over its length, from none at the start: within four turns (1440 deg) either way. Default: none. |
 
 
 ### Structure: ` body_names `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` orientation `
 
-- ` anyOf 1 ` — ` SweepOrientation `
+- ` anyOf 1 ` — [` SweepOrientation `](#input-json-schema-type-sweeporientation)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` participants `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` rail_fit `
 
-- ` anyOf 1 ` — ` RailFit `
+- ` anyOf 1 ` — [` RailFit `](#input-json-schema-type-railfit)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` rails `
 
-- ` anyOf 1 ` — ` SweepRails `
+- ` anyOf 1 ` — [` SweepRails `](#input-json-schema-type-sweeprails)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` scale `
 
-- ` anyOf 1 ` — ` NumberExpr `
+- ` anyOf 1 ` — [` NumberExpr `](#input-json-schema-type-numberexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` twist `
 
-- ` anyOf 1 ` — ` AngleExpr `
+- ` anyOf 1 ` — [` AngleExpr `](#input-json-schema-type-angleexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` AngleExpr `
+#### Input JSON Schema type AngleExpr
 
-` number \| string `
+` number ` \| ` string `
 
 An angle: a number of degrees, or an expression such as "30 deg" or "a / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
 A feature's id (a number) or its name.
 
 
-#### ` NumberExpr `
+#### Input JSON Schema type NumberExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A number with no unit, or an expression such as "k / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` PathEdgePoints `
+#### Input JSON Schema type PathEdgePoints
 
-` array<Point3> `
+` array< `[` Point3 `](#input-json-schema-type-point3)` > `
 
-The points on the body's edges that are the path, one on each edge of the chain: 1 to 1000.; minItems: ` 1 `; maxItems: ` 1000 `
+The points on the body's edges that are the path, one on each edge of the chain: 1 to 1000. minItems: ` 1 `; maxItems: ` 1000 `
 
-- ` Array item ` — ` Point3 `
+- ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` Profiles `
+#### Input JSON Schema type Profiles
 
-` string \| integer \| array<integer> \| array<object> \| array<array<string> \| object \| object> \| object \| object \| object `
+` string ` \| ` integer ` \| ` array< `` integer `` > ` \| ` array< `` object `` > ` \| ` array< `` array< `` string `` > ` \| ` object ` \| ` object `` > ` \| ` object ` \| ` object ` \| ` object `
 
 Which sketch profiles to use: "all" (the default, any case), an index, or a list of indices, of \{"point": \[x, y\]\} inside a profile, or of curve selections (a list of curve ids, \{"curves": \[ids\]\} or \{"loops": \[...\]\}). Picks by index or point are stored by the curves around the profile.
 
 - ` anyOf 1 ` — ` string `: pattern: ` "^[Aa][Ll][Ll]$" `
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
-- ` anyOf 3 ` — ` array<integer> `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 3 ` — ` array< `` integer `` > `: minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
-- ` anyOf 4 ` — ` array<object> `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 4 ` — ` array< `` object `` > `: minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` object `
-        - ` point ` — ` Point2 ` (required in this object)
-- ` anyOf 5 ` — ` array<array<string> \| object \| object> `: minItems: ` 1 `; maxItems: ` 10000 `
-    - ` Array item ` — ` array<string> \| object \| object `
-        - ` anyOf 1 ` — ` array<string> `: minItems: ` 1 `
+        - ` point ` — [` Point2 `](#input-json-schema-type-point2) (required in this object)
+- ` anyOf 5 ` — ` array< `` array< `` string `` > ` \| ` object ` \| ` object `` > `: minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` array< `` string `` > ` \| ` object ` \| ` object `
+        - ` anyOf 1 ` — ` array< `` string `` > `: minItems: ` 1 `
             - ` Array item ` — ` string `
         - ` anyOf 2 ` — ` object `
-            - ` curves ` — ` string \| array<string> ` (required in this object)
+            - ` curves ` — ` string ` \| ` array< `` string `` > ` (required in this object)
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 3 ` — ` object `
-            - ` loops ` — ` array<object> ` (required in this object): minItems: ` 1 `
+            - ` loops ` — ` array< `` object `` > ` (required in this object): minItems: ` 1 `
                 - Further nesting: see exact JSON Schema.
-- ` anyOf 6 ` — ` object \| object \| object `: Internal selections written by the app.
+- ` anyOf 6 ` — ` object ` \| ` object ` \| ` object `: Internal selections written by the app.
     - ` anyOf 1 ` — ` object `
         - ` type ` — ` enum ` (required in this object): enum: ` ["whole_boundaries"] `
     - ` anyOf 2 ` — ` object `
-        - ` offset_boundaries ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+        - ` offset_boundaries ` — ` array< `` string `` > ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
             - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
     - ` anyOf 3 ` — ` object `
-        - ` associations ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+        - ` associations ` — ` array< `` string `` > ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
             - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
         - ` type ` — ` enum ` (required in this object): enum: ` ["offset_boundaries"] `
 
-#### ` RailFit `
+#### Input JSON Schema type RailFit
 
 ` string `
 
-How guide rails reshape the profile: scale (the default) grows and shrinks it evenly with the distance from the path to the rail (between the rails); stretch only across to the rail (between the rails). Matching ignores case.; enum: ` ["scale", "stretch"] `
+How guide rails reshape the profile: scale (the default) grows and shrinks it evenly with the distance from the path to the rail (between the rails); stretch only across to the rail (between the rails). Matching ignores case. enum: ` ["scale", "stretch"] `
 
 
-#### ` SketchRef `
+#### Input JSON Schema type SketchRef
 
 ` number \| string `
 
 A sketch's feature id (a number) or its name.
 
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array< `` string `` > `
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
-#### ` SweepOrientation `
+#### Input JSON Schema type SweepOrientation
 
-` string \| Point3 \| object `
+` string ` \| [` Point3 `](#input-json-schema-type-point3) \| ` object `
 
 How the profile turns as it follows the path: perpendicular (the default), square to the path and turning with it; parallel, as drawn, moving without turning (the path must keep crossing the profile's plane); or a direction, \[x, y, z\], \{"x", "y", "z"\} or \{"direction": \[x, y, z\]\}, not zero: square to the path, its turn about the path fixed so that the direction's projection onto the profile stays where it was at the start. Matching ignores case.
 
 - ` anyOf 1 ` — ` string `: enum: ` ["perpendicular", "parallel"] `
-- ` anyOf 2 ` — ` Point3 `
+- ` anyOf 2 ` — [` Point3 `](#input-json-schema-type-point3)
 - ` anyOf 3 ` — ` object `
-    - ` direction ` — ` Point3 ` (required in this object)
+    - ` direction ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 
-#### ` SweepRails `
+#### Input JSON Schema type SweepRails
 
-` array<object> `
+` array< `` object `` > `
 
-One or two guide rails, each \{"sketch"?: the sketch its curves are in (default: the path's sketch), "curves": its curve ids in order, 1 to 1000 (one id may be given as text)\}.; minItems: ` 1 `; maxItems: ` 2 `
+One or two guide rails, each \{"sketch"?: the sketch its curves are in (default: the path's sketch), "curves": its curve ids in order, 1 to 1000 (one id may be given as text)\}. minItems: ` 1 `; maxItems: ` 2 `
 
 - ` Array item ` — ` object `
-    - ` curves ` — ` string \| array<string> ` (required in this object)
+    - ` curves ` — ` string ` \| ` array< `` string `` > ` (required in this object)
         - ` anyOf 1 ` — ` string `
-        - ` anyOf 2 ` — ` array<string> `: minItems: ` 1 `; maxItems: ` 1000 `
+        - ` anyOf 2 ` — ` array< `` string `` > `: minItems: ` 1 `; maxItems: ` 1000 `
             - ` Array item ` — ` string `
-    - ` sketch ` — ` SketchRef \| null `
-        - ` anyOf 1 ` — ` SketchRef `
+    - ` sketch ` — [` SketchRef `](#input-json-schema-type-sketchref) \| ` null `
+        - ` anyOf 1 ` — [` SketchRef `](#input-json-schema-type-sketchref)
         - ` anyOf 2 ` — ` null `
 
 ### Exact Input JSON Schema
@@ -811,16 +807,16 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` bodies ` | ` array< `` string `` > ` | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array< `` string `` > ` | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -837,7 +833,7 @@ What a feature command returns.
 
 ### Structure: ` notice `
 
-- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 1 ` — [` FeatureNotice `](#output-json-schema-type-featurenotice)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -850,7 +846,7 @@ What a feature command returns.
 
 ### Referenced types
 
-#### ` FeatureNotice `
+#### Output JSON Schema type FeatureNotice
 
 ` object `
 
@@ -858,12 +854,12 @@ Something a feature's result tells the user without stopping them, with an actio
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
 | ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
 | ` message ` | ` string ` | Yes | The text to show. |
 
 
-#### ` NoticeAction `
+#### Output JSON Schema type NoticeAction
 
 ` object `
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/document.metadata.set.html"
 }
 
-Change Design Properties
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/document.metadata.set.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/document.metadata.set.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/document.metadata.set.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/document.metadata.set.json)
 
 ## Input JSON Schema
 
@@ -20,9 +16,9 @@ Change design properties in one undo step: \`key\` and \`value\`, or \`values\` 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` key ` | ` string \| null ` | No | The property to set: one of SolidCraft's keys (the ones \`document.metadata\`'s \`properties\` lists), which take text, or another tool's reverse-DNS key such as \`com.example.tool\`, which takes an object. \`bom\_type\` is a component's property and is refused here. Needs \`value\`; not with \`values\`.; default: ` null ` |
-| ` value ` | ` not specified ` | No | The value for \`key\`: text for SolidCraft's keys, an object for another tool's. \`""\` or null removes the key. Required with \`key\`.; default: ` null ` |
-| ` values ` | ` object \| null ` | No | Several properties at once, \`\{key: value, …\}\`, at most 256 keys, each as \`key\` and \`value\` take them. Not with \`key\`.; default: ` null ` |
+| ` key ` | ` string \| null ` | No | The property to set: one of SolidCraft's keys (the ones \`document.metadata\`'s \`properties\` lists), which take text, or another tool's reverse-DNS key such as \`com.example.tool\`, which takes an object. \`bom\_type\` is a component's property and is refused here. Needs \`value\`; not with \`values\`. default: ` null ` |
+| ` value ` | ` not specified ` | No | The value for \`key\`: text for SolidCraft's keys, an object for another tool's. \`""\` or null removes the key. Required with \`key\`. default: ` null ` |
+| ` values ` | ` object \| null ` | No | Several properties at once, \`\{key: value, …\}\`, at most 256 keys, each as \`key\` and \`value\` take them. Not with \`key\`. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -68,9 +64,9 @@ What \`document.metadata.set\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` changed ` | ` array<string> ` | Yes | The keys whose value changed, in key order. |
+| ` changed ` | ` array< `` string `` > ` | Yes | The keys whose value changed, in key order. |
 | ` metadata ` | ` object ` | Yes | The design's metadata object after the change. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` changed `

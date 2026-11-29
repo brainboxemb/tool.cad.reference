@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/appearance.library.html"
 }
 
-Appearance Library
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/appearance.library.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/appearance.library.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/appearance.library.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/appearance.library.json)
 
 ## Input JSON Schema
 
@@ -39,14 +35,14 @@ What \`appearance.library\` returns: every appearance \`appearance.assign\` take
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` appearances ` | ` array<LibraryAppearance> ` | Yes |  |
+| ` appearances ` | ` array< `[` LibraryAppearance `](#output-json-schema-type-libraryappearance)` > ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` appearances `
 
-- ` Array item ` — ` LibraryAppearance `
+- ` Array item ` — [` LibraryAppearance `](#output-json-schema-type-libraryappearance)
 
 ### Structure: ` param_warnings `
 
@@ -54,16 +50,16 @@ What \`appearance.library\` returns: every appearance \`appearance.assign\` take
 
 ### Referenced types
 
-#### ` LibraryAppearance `
+#### Output JSON Schema type LibraryAppearance
 
-` PlainAppearance \| StarterAppearance `
+[` PlainAppearance `](#output-json-schema-type-plainappearance) \| [` StarterAppearance `](#output-json-schema-type-starterappearance)
 
 One library entry: a plain appearance or finish, or a starter recipe.
 
-- ` anyOf 1 ` — ` PlainAppearance `
-- ` anyOf 2 ` — ` StarterAppearance `
+- ` anyOf 1 ` — [` PlainAppearance `](#output-json-schema-type-plainappearance)
+- ` anyOf 2 ` — [` StarterAppearance `](#output-json-schema-type-starterappearance)
 
-#### ` PbrReply `
+#### Output JSON Schema type PbrReply
 
 ` object `
 
@@ -77,7 +73,7 @@ A look's PBR response, as the appearance commands report it.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` PlainAppearance `
+#### Output JSON Schema type PlainAppearance
 
 ` object `
 
@@ -88,12 +84,12 @@ A legacy scalar appearance, or an opaque PBR finish (which has \`pbr\`).
 | ` category ` | ` string ` | Yes | The part of the name before \` - \`, such as \`Aluminum\`. |
 | ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
 | ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
-| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque).; format: ` "double" ` |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` pbr ` | ` PbrReply \| null ` | No | Its opaque PBR response, when it has one. |
+| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |
 
 
-#### ` StarterAppearance `
+#### Output JSON Schema type StarterAppearance
 
 ` object `
 
@@ -108,7 +104,7 @@ A starter recipe: its look, where it comes from and what showing it needs.
 | ` id ` | ` string ` | Yes | Its stable id, \`starter.\*\`, which \`appearance.assign\` takes as \`appearance\`. |
 | ` name ` | ` string ` | Yes |  |
 | ` opacity ` | ` number ` | Yes | format: ` "double" ` |
-| ` pbr ` | ` PbrReply \| null ` | Yes | Its opaque PBR response; \`null\` for a recipe that has none (glass). |
+| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | Yes | Its opaque PBR response; \`null\` for a recipe that has none (glass). |
 | ` preview_note ` | ` string ` | Yes |  |
 | ` provenance ` | ` not specified ` | Yes | Who made it and under which licence: \{author, license, source, kind\}. |
 | ` recipe ` | ` not specified ` | Yes | Its optical recipe: \{kind: opaque, color, metallic, roughness, dielectric\_ior\} or \{kind: glass, dielectric\_ior, transmission\_linear\_rgb, reference\_path\_mm, boundary\}. |

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/edit.repeat.html"
 }
 
-Repeat Last Command
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/edit.repeat.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/edit.repeat.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/edit.repeat.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/edit.repeat.json)
 
 ## Input JSON Schema
 

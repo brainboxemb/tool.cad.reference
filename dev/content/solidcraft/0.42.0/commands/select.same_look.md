@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.42.0/commands/select.same_look.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/select.same_look.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/select.same_look.json)
+
 Select Same Look
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/select.same_look.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/select.same_look.json)
 
 ## Input JSON Schema
 

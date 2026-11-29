@@ -8,18 +8,16 @@
   "url": "/solidcraft/0.48.1/commands/inspect.curvature_map.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/inspect.curvature_map.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/inspect.curvature_map.json)
+
 Curvature Map Analysis
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/inspect.curvature_map.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/inspect.curvature_map.json)
 
 ## Input JSON Schema
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` clear ` | ` boolean \| null ` | No |  |
-| ` radius ` | ` number \| null ` | No | Radius in mm shown red, greater than 1e-6 and less than 1e9. Default a tenth of the largest model diagonal, or 10 mm for an empty model.; format: ` "double" ` |
+| ` radius ` | ` number \| null ` | No | Radius in mm shown red, greater than 1e-6 and less than 1e9. Default a tenth of the largest model diagonal, or 10 mm for an empty model. format: ` "double" ` |
 
 
 ### Exact Input JSON Schema
@@ -55,14 +53,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` analysis ` | ` Analysis \| null ` | Yes |  |
+| ` analysis ` | [` Analysis `](#output-json-schema-type-analysis) \| ` null ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` analysis `
 
-- ` anyOf 1 ` — ` Analysis `
+- ` anyOf 1 ` — [` Analysis `](#output-json-schema-type-analysis)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -71,9 +69,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Referenced types
 
-#### ` Analysis `
+#### Output JSON Schema type Analysis
 
-` object \| object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 
 
@@ -84,7 +82,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 - ` oneOf 2 ` — ` object `
     - ` angle ` — ` number ` (required in this object): format: ` "double" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` pull ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` pull ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "draft" ` (required in this object)
 - ` oneOf 3 ` — ` object `
@@ -95,7 +93,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` type ` — ` "environment" ` (required in this object)
 - ` oneOf 5 ` — ` object `
-    - ` dir ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` dir ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` type ` — ` "access" ` (required in this object)

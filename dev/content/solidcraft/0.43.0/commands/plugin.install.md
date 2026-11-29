@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/plugin.install.html"
 }
 
-Install Plugin
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/plugin.install.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/plugin.install.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/plugin.install.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/plugin.install.json)
 
 ## Input JSON Schema
 
@@ -21,21 +17,21 @@ Install a plugin from a \`.zip\`: \`plugin.json\` and its component at the top o
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` path ` | ` string ` | Yes | The \`.zip\` to install; subject to the caller's file scope. |
-| ` approval ` | ` string \| null ` | No | Exact manifest-and-component hash from a reviewed dry run; a mismatch refuses installation.; default: ` null ` |
-| ` approve ` | ` InstallApproval \| null ` | No | Permissions approved by the host user. Omission grants nothing, even on replacement. |
-| ` archive ` | ` string \| null ` | No | Exact \`.zip\` hash (\`archive\`) from a reviewed dry run; any changed file in the archive refuses installation.; default: ` null ` |
-| ` dry_run ` | ` boolean ` | No | Check the \`.zip\` and describe the plugin; write nothing.; default: ` false ` |
-| ` replace ` | ` boolean ` | No | Replace an installed plugin with the same id. Without it, that is refused.; default: ` false ` |
+| ` approval ` | ` string \| null ` | No | Exact manifest-and-component hash from a reviewed dry run; a mismatch refuses installation. default: ` null ` |
+| ` approve ` | [` InstallApproval `](#input-json-schema-type-installapproval) \| ` null ` | No | Permissions approved by the host user. Omission grants nothing, even on replacement. |
+| ` archive ` | ` string \| null ` | No | Exact \`.zip\` hash (\`archive\`) from a reviewed dry run; any changed file in the archive refuses installation. default: ` null ` |
+| ` dry_run ` | ` boolean ` | No | Check the \`.zip\` and describe the plugin; write nothing. default: ` false ` |
+| ` replace ` | ` boolean ` | No | Replace an installed plugin with the same id. Without it, that is refused. default: ` false ` |
 
 
 ### Structure: ` approve `
 
-- ` anyOf 1 ` — ` InstallApproval `
+- ` anyOf 1 ` — [` InstallApproval `](#input-json-schema-type-installapproval)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` ApprovedFolder `
+#### Input JSON Schema type ApprovedFolder
 
 ` object `
 
@@ -49,7 +45,7 @@ Install a plugin from a \`.zip\`: \`plugin.json\` and its component at the top o
 | ` write ` | ` boolean ` | Yes |  |
 
 
-#### ` InstallApproval `
+#### Input JSON Schema type InstallApproval
 
 ` object `
 
@@ -57,9 +53,9 @@ A subset of the manifest's requested permissions; no unrequested access is accep
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` command_groups ` | ` array<string> ` | No | default: ` [] ` |
-| ` folders ` | ` array<ApprovedFolder> ` | No |  |
-| ` memory_mib ` | ` integer \| null ` | No | Memory in MiB to allow above the app's ceiling for plugins: exactly the manifest's \`runtime.limits.memory\_mib\`. Omitted: the plugin runs under the app's ceiling.; default: ` null `; minimum: ` 0 `; format: ` "uint" ` |
+| ` command_groups ` | ` array< `` string `` > ` | No | default: ` [] ` |
+| ` folders ` | ` array< `[` ApprovedFolder `](#input-json-schema-type-approvedfolder)` > ` | No |  |
+| ` memory_mib ` | ` integer \| null ` | No | Memory in MiB to allow above the app's ceiling for plugins: exactly the manifest's \`runtime.limits.memory\_mib\`. Omitted: the plugin runs under the app's ceiling. default: ` null `; minimum: ` 0 `; format: ` "uint" ` |
 
 
 ### Exact Input JSON Schema
@@ -186,20 +182,20 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` approval ` | ` string ` | Yes | SHA-256 of the exact manifest and component. Send it as \`approval\` after reviewing this reply. |
 | ` archive ` | ` string ` | Yes | SHA-256 of the whole \`.zip\`. Send it as \`archive\` after reviewing this reply. |
-| ` capabilities ` | ` array<string> ` | Yes | Host capabilities it needs, as \`name@major.minor\`. |
-| ` commands ` | ` array<string> ` | Yes | App commands it calls. |
+| ` capabilities ` | ` array< `` string `` > ` | Yes | Host capabilities it needs, as \`name@major.minor\`. |
+| ` commands ` | ` array< `` string `` > ` | Yes | App commands it calls. |
 | ` description ` | ` string ` | Yes |  |
-| ` entries ` | ` array<string> ` | Yes | Its entries, as namespaced commands (\`id.entry\`). |
-| ` entry_points ` | ` array<Entry> ` | Yes | Entry declarations, including where the host will show them. |
+| ` entries ` | ` array< `` string `` > ` | Yes | Its entries, as namespaced commands (\`id.entry\`). |
+| ` entry_points ` | ` array< `[` Entry `](#output-json-schema-type-entry)` > ` | Yes | Entry declarations, including where the host will show them. |
 | ` folder ` | ` string ` | Yes | Its folder. |
-| ` host_limits ` | ` HostLimits ` | Yes | The app's ceilings for plugins, before any approval. |
+| ` host_limits ` | [` HostLimits `](#output-json-schema-type-hostlimits) | Yes | The app's ceilings for plugins, before any approval. |
 | ` id ` | ` string ` | Yes |  |
 | ` installed ` | ` boolean ` | Yes | Whether it was written (false for a dry run). |
 | ` name ` | ` string ` | Yes |  |
-| ` permissions ` | ` Permissions ` | Yes | What it asks for: command groups, named folders, the clock. |
+| ` permissions ` | [` Permissions `](#output-json-schema-type-permissions) | Yes | What it asks for: command groups, named folders, the clock. |
 | ` version ` | ` string ` | Yes |  |
-| ` limits ` | ` Limits \| null ` | No | The fuel, memory and time it asks for. Memory above \`host\_limits\` is approved at install (\`approve.memory\_mib\`); fuel is not, and must fit \`host\_limits\`. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` limits ` | [` Limits `](#output-json-schema-type-limits) \| ` null ` | No | The fuel, memory and time it asks for. Memory above \`host\_limits\` is approved at install (\`approve.memory\_mib\`); fuel is not, and must fit \`host\_limits\`. |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 | ` replaces ` | ` string \| null ` | No | The installed plugin of the same id, \`name version\`, when there is one. |
 
 
@@ -217,11 +213,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` entry_points `
 
-- ` Array item ` — ` Entry `
+- ` Array item ` — [` Entry `](#output-json-schema-type-entry)
 
 ### Structure: ` limits `
 
-- ` anyOf 1 ` — ` Limits `
+- ` anyOf 1 ` — [` Limits `](#output-json-schema-type-limits)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -230,14 +226,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Referenced types
 
-#### ` Effect `
+#### Output JSON Schema type Effect
 
 ` string `
 
 enum: ` ["read", "edit"] `
 
 
-#### ` Entry `
+#### Output JSON Schema type Entry
 
 ` object `
 
@@ -245,13 +241,13 @@ enum: ` ["read", "edit"] `
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` effect ` | ` Effect ` | Yes |  |
+| ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |
 | ` input_schema ` | ` any ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` slots ` | ` array<UiSlot> ` | Yes |  |
+| ` slots ` | ` array< `[` UiSlot `](#output-json-schema-type-uislot)` > ` | Yes |  |
 
 
-#### ` FilePermission `
+#### Output JSON Schema type FilePermission
 
 ` object `
 
@@ -264,7 +260,7 @@ enum: ` ["read", "edit"] `
 | ` write ` | ` boolean ` | Yes | default: ` false ` |
 
 
-#### ` HostLimits `
+#### Output JSON Schema type HostLimits
 
 ` object `
 
@@ -276,7 +272,7 @@ User-owned ceilings, separate from the package's exact content-approved request.
 | ` max_memory_mib ` | ` integer ` | Yes | default: ` 128 `; minimum: ` 0 `; format: ` "uint" ` |
 
 
-#### ` Limits `
+#### Output JSON Schema type Limits
 
 ` object `
 
@@ -289,7 +285,7 @@ User-owned ceilings, separate from the package's exact content-approved request.
 | ` memory_mib ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 
 
-#### ` Permissions `
+#### Output JSON Schema type Permissions
 
 ` object `
 
@@ -298,14 +294,14 @@ User-owned ceilings, separate from the package's exact content-approved request.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` clock ` | ` boolean ` | Yes | default: ` false ` |
-| ` command_groups ` | ` array<string> ` | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's.; default: ` [] ` |
-| ` files ` | ` array<FilePermission> ` | Yes | default: ` [] ` |
-| ` net ` | ` boolean ` | Yes | Reserved: refused in this API regardless of app grants.; default: ` false ` |
+| ` command_groups ` | ` array< `` string `` > ` | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's. default: ` [] ` |
+| ` files ` | ` array< `[` FilePermission `](#output-json-schema-type-filepermission)` > ` | Yes | default: ` [] ` |
+| ` net ` | ` boolean ` | Yes | Reserved: refused in this API regardless of app grants. default: ` false ` |
 
 
-#### ` UiSlot `
+#### Output JSON Schema type UiSlot
 
-` object \| object `
+` object ` \| ` object `
 
 Apps decide which named slots exist. Plugins only declare placement preferences.
 

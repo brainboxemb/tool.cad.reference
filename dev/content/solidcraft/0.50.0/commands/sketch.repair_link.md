@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.repair_link.html"
 }
 
-Repair Link
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.repair_link.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.repair_link.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.repair_link.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.repair_link.json)
 
 ## Input JSON Schema
 
@@ -20,14 +16,14 @@ Point a link of the sketch being edited at a new source. Its curves and points k
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` link ` | ` RepairLinkId ` | Yes | The link to repair. |
+| ` link ` | [` RepairLinkId `](#input-json-schema-type-repairlinkid) | Yes | The link to repair. |
 | ` ref ` | ` not specified ` | Yes | The new source, as one entry of \`sketch.project\`'s \`refs\` takes it (\`\{edge: \[x,y,z\], body?, path?\}\`, \`\{face: …\}\`, \`\{vertex: …\}\`, \`\{body\}\`, \`\{sketch, curve\}\`, …); \`path\` names the exact occurrence placement by occurrence ids. |
-| ` body ` | ` string \| null ` | No | The body whose placement a pick is read in (read by the engine's frame mapping, before the command runs). Usually given inside \`ref\` instead.; default: ` null ` |
+| ` body ` | ` string \| null ` | No | The body whose placement a pick is read in (read by the engine's frame mapping, before the command runs). Usually given inside \`ref\` instead. default: ` null ` |
 
 
 ### Referenced types
 
-#### ` RepairLinkId `
+#### Input JSON Schema type RepairLinkId
 
 ` string `
 
@@ -81,13 +77,13 @@ What \`sketch.repair\_link\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array<string> ` | Yes | Its curves' ids now. |
-| ` dropped_constraints ` | ` array<string> ` | Yes | The constraints removed with geometry the new source doesn't have. |
+| ` curves ` | ` array< `` string `` > ` | Yes | Its curves' ids now. |
+| ` dropped_constraints ` | ` array< `` string `` > ` | Yes | The constraints removed with geometry the new source doesn't have. |
 | ` link ` | ` string ` | Yes | The link's id. |
-| ` points ` | ` array<string> ` | Yes | Its points' ids now. |
+| ` points ` | ` array< `` string `` > ` | Yes | Its points' ids now. |
 | ` rebuilt ` | ` boolean ` | Yes | The new geometry has another shape, so the link's curves were made again. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` curves `

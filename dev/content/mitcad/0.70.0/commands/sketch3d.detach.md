@@ -23,7 +23,7 @@ Removes points' attachments and their relations with reference curves. Its refer
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch3d.detach" ` | Yes |  |
-| ` points ` | ` array<string> ` | Yes | The points (p\<n\>) |
+| ` points ` | ` array< `` string `` > ` | Yes | The points (p\<n\>) |
 | ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 

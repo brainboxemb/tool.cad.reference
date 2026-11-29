@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/body.rename.html"
 }
 
-Rename Body
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/body.rename.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/body.rename.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/body.rename.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/body.rename.json)
 
 ## Input JSON Schema
 
@@ -20,29 +16,29 @@ Rename a body, or several bodies with one name (numbered after the first); the f
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` NewName ` | Yes | The new name, 1 to 128 characters once surrounding spaces are cut; no other body may have it. |
-| ` bodies ` | ` BodyNames ` | No | Several bodies renamed together, in place of \`body\` (#12341). |
-| ` body ` | ` BodyName ` | No |  |
+| ` name ` | [` NewName `](#input-json-schema-type-newname) | Yes | The new name, 1 to 128 characters once surrounding spaces are cut; no other body may have it. |
+| ` bodies ` | [` BodyNames `](#input-json-schema-type-bodynames) | No | Several bodies renamed together, in place of \`body\` (#12341). |
+| ` body ` | [` BodyName `](#input-json-schema-type-bodyname) | No |  |
 
 
 ### Referenced types
 
-#### ` BodyName `
+#### Input JSON Schema type BodyName
 
 ` string `
 
 A body's name. A placed copy's name (\`KB (K:2)\`) means the body it shows.
 
 
-#### ` BodyNames `
+#### Input JSON Schema type BodyNames
 
-` array<string> `
+` array< `` string `` > `
 
-Body names, as \`body\` takes one. The first body gets \`name\`, the next ones \`name (2)\`, \`name (3)\` and so on; a numbered name another body already has is skipped.; minItems: ` 1 `; maxItems: ` 1000 `
+Body names, as \`body\` takes one. The first body gets \`name\`, the next ones \`name (2)\`, \`name (3)\` and so on; a numbered name another body already has is skipped. minItems: ` 1 `; maxItems: ` 1000 `
 
 - ` Array item ` — ` string `
 
-#### ` NewName `
+#### Input JSON Schema type NewName
 
 ` string `
 
@@ -119,8 +115,8 @@ What \`body.rename\` returns.
 | ` body ` | ` string ` | Yes | The body's name before (the body a placed copy's name shows); with \`bodies\`, the first one's. |
 | ` name ` | ` string ` | Yes | Its name now, without surrounding spaces. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` renamed ` | ` array<RenamedBody> ` | No | With \`bodies\`: each body's name before and after, in the order given. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` renamed ` | ` array< `[` RenamedBody `](#output-json-schema-type-renamedbody)` > ` | No | With \`bodies\`: each body's name before and after, in the order given. |
 
 
 ### Structure: ` param_warnings `
@@ -129,11 +125,11 @@ What \`body.rename\` returns.
 
 ### Structure: ` renamed `
 
-- ` Array item ` — ` RenamedBody `
+- ` Array item ` — [` RenamedBody `](#output-json-schema-type-renamedbody)
 
 ### Referenced types
 
-#### ` RenamedBody `
+#### Output JSON Schema type RenamedBody
 
 ` object `
 

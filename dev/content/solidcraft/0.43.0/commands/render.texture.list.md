@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.43.0/commands/render.texture.list.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.43.0/commands/render.texture.list.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.texture.list.json)
+
 List Embedded Surface Images
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/render.texture.list.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.texture.list.json)
 
 ## Input JSON Schema
 
@@ -35,16 +33,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` encoded_bytes ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` resources ` | ` array<ResourceInfo> ` | Yes |  |
+| ` resources ` | ` array< `[` ResourceInfo `](#output-json-schema-type-resourceinfo)` > ` | Yes |  |
 
 
 ### Structure: ` resources `
 
-- ` Array item ` — ` ResourceInfo `
+- ` Array item ` — [` ResourceInfo `](#output-json-schema-type-resourceinfo)
 
 ### Referenced types
 
-#### ` ResourceInfo `
+#### Output JSON Schema type ResourceInfo
 
 ` object `
 
@@ -52,11 +50,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dimensions ` | ` array<integer> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` dimensions ` | ` array< `` integer `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` encoded_bytes ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` provenance ` | ` any ` | Yes |  |
 | ` sha256 ` | ` string ` | Yes |  |
-| ` users ` | ` array<string> ` | Yes |  |
+| ` users ` | ` array< `` string `` > ` | Yes |  |
 
 
 ### Exact Output JSON Schema

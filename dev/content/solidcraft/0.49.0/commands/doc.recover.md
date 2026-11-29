@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/doc.recover.html"
 }
 
-Recover Design
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/doc.recover.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/doc.recover.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/doc.recover.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/doc.recover.json)
 
 ## Input JSON Schema
 
@@ -21,9 +17,9 @@ Open an autosaved design, replacing the open design, with its file path and as u
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` id ` | ` string ` | Yes | The entry to open: an \`id\` from \`doc.recovery\_list\`. |
-| ` dir ` | ` string \| null ` | No | The recovery folder. Default: the app's own; a blank value, or one of 4096 bytes or more, counts as no value.; default: ` null ` |
-| ` discard ` | ` boolean \| null ` | No | Delete the entry once the design is open. Default: false.; default: ` null ` |
-| ` linked_bodies ` | ` string ` | No | For a design saved without the bodies of its linked designs, whose copy lacks the bodies of a link: which linked design files are read for them, as \`doc.open\`'s \`linked\_bodies\`. \`all\` (the default): every link's file the caller may read. \`folder\`: only files in the design's own folder or below it; the other links have no bodies until \`component.update\_links\` reads them. The reply's warnings name each link that was not read.; enum: ` ["all", "folder"] ` |
+| ` dir ` | ` string \| null ` | No | The recovery folder. Default: the app's own; a blank value, or one of 4096 bytes or more, counts as no value. default: ` null ` |
+| ` discard ` | ` boolean \| null ` | No | Delete the entry once the design is open. Default: false. default: ` null ` |
+| ` linked_bodies ` | ` string ` | No | For a design saved without the bodies of its linked designs, whose copy lacks the bodies of a link: which linked design files are read for them, as \`doc.open\`'s \`linked\_bodies\`. \`all\` (the default): every link's file the caller may read. \`folder\`: only files in the design's own folder or below it; the other links have no bodies until \`component.update\_links\` reads them. The reply's warnings name each link that was not read. enum: ` ["all", "folder"] ` |
 
 
 ### Exact Input JSON Schema
@@ -79,14 +75,14 @@ What \`doc.recover\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` errors ` | ` integer ` | Yes | How many of them failed to evaluate.; minimum: ` 0 `; format: ` "uint" ` |
-| ` features ` | ` integer ` | Yes | How many features the design has.; minimum: ` 0 `; format: ` "uint" ` |
+| ` errors ` | ` integer ` | Yes | How many of them failed to evaluate. minimum: ` 0 `; format: ` "uint" ` |
+| ` features ` | ` integer ` | Yes | How many features the design has. minimum: ` 0 `; format: ` "uint" ` |
 | ` id ` | ` string ` | Yes | The entry opened. |
 | ` name ` | ` string ` | Yes | The name the entry was saved under. |
 | ` path ` | ` string \| null ` | Yes | The design's file, or null when it never had one. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` warnings ` | ` array<string> ` | No | The links of a design saved without linked bodies that were not read, or whose file changed, each with why. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` warnings ` | ` array< `` string `` > ` | No | The links of a design saved without linked bodies that were not read, or whose file changed, each with why. |
 
 
 ### Structure: ` param_warnings `

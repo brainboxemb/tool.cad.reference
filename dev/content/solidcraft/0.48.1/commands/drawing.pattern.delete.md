@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/drawing.pattern.delete.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.pattern.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.pattern.delete.json)
+
 Delete Fill Pattern
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.pattern.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.pattern.delete.json)
 
 ## Input JSON Schema
 

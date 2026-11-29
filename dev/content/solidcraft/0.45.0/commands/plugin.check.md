@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/plugin.check.html"
 }
 
-Check Plugin
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/plugin.check.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/plugin.check.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/plugin.check.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/plugin.check.json)
 
 ## Input JSON Schema
 
@@ -52,19 +48,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` ok ` | ` boolean ` | Yes | Whether the package has no errors: it installs, and its component links to this app. |
 | ` path ` | ` string ` | Yes |  |
-| ` problems ` | ` array<CheckProblem> ` | Yes | Every problem found, errors first. |
+| ` problems ` | ` array< `[` CheckProblem `](#output-json-schema-type-checkproblem)` > ` | Yes | Every problem found, errors first. |
 | ` approval ` | ` string \| null ` | No | SHA-256 of the exact manifest and component, as \`plugin.inspect\` and \`plugin.install\` report it. |
-| ` entries ` | ` array<Entry> ` | No | The entries it declares. |
+| ` entries ` | ` array< `[` Entry `](#output-json-schema-type-entry)` > ` | No | The entries it declares. |
 | ` id ` | ` string \| null ` | No |  |
 | ` kind ` | ` string \| null ` | No | \`command\`, \`importer\`, or \`metadata\` for a manifest with no runtime. |
 | ` name ` | ` string \| null ` | No |  |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 | ` version ` | ` string \| null ` | No |  |
 
 
 ### Structure: ` entries `
 
-- ` Array item ` — ` Entry `
+- ` Array item ` — [` Entry `](#output-json-schema-type-entry)
 
 ### Structure: ` param_warnings `
 
@@ -72,11 +68,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` problems `
 
-- ` Array item ` — ` CheckProblem `
+- ` Array item ` — [` CheckProblem `](#output-json-schema-type-checkproblem)
 
 ### Referenced types
 
-#### ` CheckProblem `
+#### Output JSON Schema type CheckProblem
 
 ` object `
 
@@ -87,12 +83,12 @@ One thing wrong with a package, and how to fix it.
 | ` field ` | ` string ` | Yes | The manifest field (\`runtime.limits.fuel\`), \`plugin.json\`, \`package\` or \`component\`. |
 | ` fix ` | ` string ` | Yes | What to change. |
 | ` problem ` | ` string ` | Yes | What is wrong, as the app says it when it refuses the package. |
-| ` severity ` | ` Severity ` | Yes |  |
+| ` severity ` | [` Severity `](#output-json-schema-type-severity) | Yes |  |
 
 
-#### ` Effect `
+#### Output JSON Schema type Effect
 
-` "read" \| "edit" \| "open" `
+` "read" ` \| ` "edit" ` \| ` "open" `
 
 
 
@@ -100,7 +96,7 @@ One thing wrong with a package, and how to fix it.
 - ` oneOf 2 ` — ` "edit" `: Changes the open design.
 - ` oneOf 3 ` — ` "open" `: Opens a file as a new design and leaves the open one as it is: every importer's effect.
 
-#### ` Entry `
+#### Output JSON Schema type Entry
 
 ` object `
 
@@ -108,31 +104,31 @@ One thing wrong with a package, and how to fix it.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` effect ` | ` Effect ` | Yes |  |
-| ` extensions ` | ` array<string> ` | Yes | The file extensions an importer claims: lowercase, without the dot. Empty for a command. |
+| ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |
+| ` extensions ` | ` array< `` string `` > ` | Yes | The file extensions an importer claims: lowercase, without the dot. Empty for a command. |
 | ` input_schema ` | ` any ` | Yes |  |
-| ` kind ` | ` EntryKind ` | Yes |  |
+| ` kind ` | [` EntryKind `](#output-json-schema-type-entrykind) | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` slots ` | ` array<UiSlot> ` | Yes |  |
+| ` slots ` | ` array< `[` UiSlot `](#output-json-schema-type-uislot)` > ` | Yes |  |
 
 
-#### ` EntryKind `
-
-` string `
-
-What an entry is: a command the plugin runs on the open design, or an importer that turns a file of a claimed extension into a new design.; enum: ` ["command", "importer"] `
-
-
-#### ` Severity `
+#### Output JSON Schema type EntryKind
 
 ` string `
 
-How bad a problem is: an error stops the plugin installing or running; a warning does not.; enum: ` ["error", "warning"] `
+What an entry is: a command the plugin runs on the open design, or an importer that turns a file of a claimed extension into a new design. enum: ` ["command", "importer"] `
 
 
-#### ` UiSlot `
+#### Output JSON Schema type Severity
 
-` object \| object `
+` string `
+
+How bad a problem is: an error stops the plugin installing or running; a warning does not. enum: ` ["error", "warning"] `
+
+
+#### Output JSON Schema type UiSlot
+
+` object ` \| ` object `
 
 Apps decide which named slots exist. Plugins only declare placement preferences.
 

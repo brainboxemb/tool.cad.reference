@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/appearance.copy.html"
 }
 
-Copy Look
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/appearance.copy.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/appearance.copy.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/appearance.copy.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/appearance.copy.json)
 
 ## Input JSON Schema
 
@@ -20,14 +16,14 @@ Copy Look
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` target ` | ` ChainTarget ` | Yes | The body, face or component whose look to copy. |
+| ` target ` | [` ChainTarget `](#input-json-schema-type-chaintarget) | Yes | The body, face or component whose look to copy. |
 
 
 ### Referenced types
 
-#### ` ChainTarget `
+#### Input JSON Schema type ChainTarget
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 A body, one of its faces, or a component: \{body\}, \{body, face\} or \{component\}.
 
@@ -37,7 +33,7 @@ A body, one of its faces, or a component: \{body\}, \{body, face\} or \{componen
     - ` body ` — ` string ` (required in this object): minLength: ` 1 `; maxLength: ` 4096 `
     - ` face ` — ` integer ` (required in this object): minimum: ` 0 `
 - ` anyOf 3 ` — ` object `
-    - ` component ` — ` string \| integer ` (required in this object)
+    - ` component ` — ` string ` \| ` integer ` (required in this object)
         - ` anyOf 1 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `
         - ` anyOf 2 ` — ` integer `: minimum: ` 0 `
 
@@ -132,8 +128,8 @@ What a copy request answers: the look that went into the clipboard, which is wha
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` look ` | ` LookReply ` | Yes | The look that was copied. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` look ` | [` LookReply `](#output-json-schema-type-lookreply) | Yes | The look that was copied. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -142,7 +138,7 @@ What a copy request answers: the look that went into the clipboard, which is wha
 
 ### Referenced types
 
-#### ` LookReply `
+#### Output JSON Schema type LookReply
 
 ` object `
 
@@ -152,11 +148,11 @@ A look, as the appearance commands report it.
 | --- | --- | --- | --- |
 | ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
 | ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
-| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque).; format: ` "double" ` |
-| ` pbr ` | ` PbrReply \| null ` | No | Its opaque PBR response, when it has one. |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). format: ` "double" ` |
+| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |
 
 
-#### ` PbrReply `
+#### Output JSON Schema type PbrReply
 
 ` object `
 

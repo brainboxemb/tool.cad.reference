@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.50.0/commands/render.coat.bind.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/render.coat.bind.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/render.coat.bind.json)
+
 Save Clear Coat
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/render.coat.bind.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/render.coat.bind.json)
 
 ## Input JSON Schema
 
@@ -20,16 +18,16 @@ Save Clear Coat
 | --- | --- | --- | --- |
 | ` body_index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` body_name ` | ` string ` | Yes |  |
-| ` coat ` | ` CoatNumbers ` | Yes |  |
+| ` coat ` | [` CoatNumbers `](#input-json-schema-type-coatnumbers) | Yes |  |
 | ` expected_revision ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
 | ` replace ` | ` boolean ` | No | default: ` false ` |
-| ` set ` | ` not specified ` | No | Numerical shot snapshot; cannot replace existing coat bindings through this patch.; default: ` {} ` |
+| ` set ` | ` not specified ` | No | Numerical shot snapshot; cannot replace existing coat bindings through this patch. default: ` {} ` |
 
 
 ### Referenced types
 
-#### ` CoatNumbers `
+#### Input JSON Schema type CoatNumbers
 
 ` object `
 

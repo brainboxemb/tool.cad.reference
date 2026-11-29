@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/canvas.to_sketch.html"
 }
 
-Canvas to Sketch
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/canvas.to_sketch.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/canvas.to_sketch.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/canvas.to_sketch.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/canvas.to_sketch.json)
 
 ## Input JSON Schema
 
@@ -20,26 +16,26 @@ Trace a canvas or decal image into a new sketch lying exactly on its plane: the 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` Point2 \| null ` | No | A point on the canvas's plane, in mm, \[x, y\] (as \`canvas.calibrate\` takes them). Given, only the region of the picture around that point is traced: every pixel joined to it whose colour is within \`tolerance\` of the colour there, instead of the drawing told from the background. Refused when the point is off the image or the region is none of it or all of it. |
+| ` at ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | A point on the canvas's plane, in mm, \[x, y\] (as \`canvas.calibrate\` takes them). Given, only the region of the picture around that point is traced: every pixel joined to it whose colour is within \`tolerance\` of the colour there, instead of the drawing told from the background. Refused when the point is off the image or the region is none of it or all of it. |
 | ` canvas ` | ` number \| string \| null ` | No | The canvas, by id or name. Default: the last canvas in the design. |
-| ` name ` | ` string \| null ` | No | The new sketch's name. Default: \`\<the canvas's name\> sketch\`.; default: ` null ` |
-| ` tolerance ` | ` number \| null ` | No | With \`at\`: how far a pixel's colour may differ from the colour at \`at\` and still be part of the region, from 0 (the same colour only) to 100 (any colour). Default: 20.; default: ` null `; minimum: ` 0.0 `; maximum: ` 100.0 `; format: ` "double" ` |
+| ` name ` | ` string \| null ` | No | The new sketch's name. Default: \`\<the canvas's name\> sketch\`. default: ` null ` |
+| ` tolerance ` | ` number \| null ` | No | With \`at\`: how far a pixel's colour may differ from the colour at \`at\` and still be part of the region, from 0 (the same colour only) to 100 (any colour). Default: 20. default: ` null `; minimum: ` 0.0 `; maximum: ` 100.0 `; format: ` "double" ` |
 
 
 ### Structure: ` at `
 
-- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -141,20 +137,20 @@ What \`canvas.to\_sketch\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` canvas ` | ` integer ` | Yes | The canvas that was traced, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` curves ` | ` integer ` | Yes | How many curves the sketch was given.; minimum: ` 0 `; format: ` "uint" ` |
-| ` holes ` | ` integer ` | Yes | How many of them were holes.; minimum: ` 0 `; format: ` "uint" ` |
-| ` info ` | ` SketchSolve \| null ` | Yes | The sketch's solve: \`\{solved, dof\}\`; null when it was not solved again. |
+| ` canvas ` | ` integer ` | Yes | The canvas that was traced, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` curves ` | ` integer ` | Yes | How many curves the sketch was given. minimum: ` 0 `; format: ` "uint" ` |
+| ` holes ` | ` integer ` | Yes | How many of them were holes. minimum: ` 0 `; format: ` "uint" ` |
+| ` info ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve: \`\{solved, dof\}\`; null when it was not solved again. |
 | ` name ` | ` string ` | Yes | Its name. |
-| ` outlines ` | ` integer ` | Yes | How many outlines the image held.; minimum: ` 0 `; format: ` "uint" ` |
-| ` sketch ` | ` integer ` | Yes | The new sketch's feature id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` outlines ` | ` integer ` | Yes | How many outlines the image held. minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | ` integer ` | Yes | The new sketch's feature id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` info `
 
-- ` anyOf 1 ` — ` SketchSolve `
+- ` anyOf 1 ` — [` SketchSolve `](#output-json-schema-type-sketchsolve)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -163,7 +159,7 @@ What \`canvas.to\_sketch\` returns.
 
 ### Referenced types
 
-#### ` SketchSolve `
+#### Output JSON Schema type SketchSolve
 
 ` object `
 
@@ -171,10 +167,10 @@ The sketch's solve after an edit.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608).; minimum: ` 0 `; format: ` "uint" ` |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608). minimum: ` 0 `; format: ` "uint" ` |
 | ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
+| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
 | ` wires_solved ` | ` boolean \| null ` | No | For a sketch with drawn 3D curves: whether its 3D constraints hold. |
 
 

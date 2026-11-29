@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.slot.arc_three_point.html"
 }
 
-Three Point Arc Slot
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.slot.arc_three_point.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.slot.arc_three_point.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.slot.arc_three_point.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.slot.arc_three_point.json)
 
 ## Input JSON Schema
 
@@ -20,44 +16,44 @@ Draw a slot along an arc through three points on its centre arc. Returns \`centr
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` end ` | ` Point2 ` | Yes | The centre arc's end, \[x, y\] in mm. |
-| ` start ` | ` Point2 ` | Yes | The centre arc's start, \[x, y\] in mm. |
-| ` through ` | ` Point2 ` | Yes | A point the centre arc passes through, \[x, y\] in mm. |
-| ` width ` | ` LengthExpr ` | Yes | The slot's width, in mm: a number, or an expression over the design's parameters, which makes the width a dimension driven by them. Positive. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` end ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre arc's end, \[x, y\] in mm. |
+| ` start ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre arc's start, \[x, y\] in mm. |
+| ` through ` | [` Point2 `](#input-json-schema-type-point2) | Yes | A point the centre arc passes through, \[x, y\] in mm. |
+| ` width ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The slot's width, in mm: a number, or an expression over the design's parameters, which makes the width a dimension driven by them. Positive. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -184,13 +180,13 @@ What \`sketch.slot.arc\_three\_point\` and \`sketch.slot.arc\_center\` return.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` centre_arc ` | ` string \| null ` | Yes | The id of the construction arc along the slot's middle. |
-| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints made. |
-| ` curves ` | ` array<string> ` | Yes | The ids of the curves made. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | The ids of the constraints made. |
+| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the curves made. |
 | ` middle ` | ` string \| null ` | Yes | The point held halfway along the construction centre arc. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `

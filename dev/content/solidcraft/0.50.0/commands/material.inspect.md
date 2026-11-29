@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/material.inspect.html"
 }
 
-Inspect Physical Material
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/material.inspect.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/material.inspect.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/material.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/material.inspect.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ Read a material, built-in or this design's: its density, default look and physic
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` material ` | ` MaterialRef ` | Yes | A built-in material or one this design defines. |
+| ` material ` | [` MaterialRef `](#input-json-schema-type-materialref) | Yes | A built-in material or one this design defines. |
 
 
 ### Referenced types
 
-#### ` MaterialRef `
+#### Input JSON Schema type MaterialRef
 
 ` string `
 
@@ -67,25 +63,25 @@ What \`material.inspect\` returns. Unlike \[\`MaterialReply\`\], \`physical\_car
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` appearance ` | ` LookReply \| null ` | Yes | The default look; \`null\` when it has none. |
-| ` density_g_cm3 ` | ` number ` | Yes | The assigned density (g/cm³), the one masses use.; format: ` "double" ` |
+| ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | Yes | The default look; \`null\` when it has none. |
+| ` density_g_cm3 ` | ` number ` | Yes | The assigned density (g/cm³), the one masses use. format: ` "double" ` |
 | ` name ` | ` string ` | Yes |  |
 | ` physical_card ` | ` not specified ` | Yes | Its physical card; \`null\` when it has none. |
 | ` user ` | ` boolean ` | Yes | Whether this design defines it (\`false\`: a built-in material). |
-| ` density_comparison ` | ` DensityComparison \| null ` | No | How the card's measured density compares with the assigned one, when the card gives one. |
+| ` density_comparison ` | [` DensityComparison `](#output-json-schema-type-densitycomparison) \| ` null ` | No | How the card's measured density compares with the assigned one, when the card gives one. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` physical_validation ` | ` CardValidation \| null ` | No | The card's check, when it has a card. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` physical_validation ` | [` CardValidation `](#output-json-schema-type-cardvalidation) \| ` null ` | No | The card's check, when it has a card. |
 
 
 ### Structure: ` appearance `
 
-- ` anyOf 1 ` — ` LookReply `
+- ` anyOf 1 ` — [` LookReply `](#output-json-schema-type-lookreply)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` density_comparison `
 
-- ` anyOf 1 ` — ` DensityComparison `
+- ` anyOf 1 ` — [` DensityComparison `](#output-json-schema-type-densitycomparison)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -94,12 +90,12 @@ What \`material.inspect\` returns. Unlike \[\`MaterialReply\`\], \`physical\_car
 
 ### Structure: ` physical_validation `
 
-- ` anyOf 1 ` — ` CardValidation `
+- ` anyOf 1 ` — [` CardValidation `](#output-json-schema-type-cardvalidation)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` CardModuli `
+#### Output JSON Schema type CardModuli
 
 ` object `
 
@@ -112,7 +108,7 @@ The isotropic moduli a card's numbers imply.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` CardValidation `
+#### Output JSON Schema type CardValidation
 
 ` object `
 
@@ -121,17 +117,17 @@ What checking a card found.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` analysis_solver_available ` | ` boolean ` | Yes | Always false: there is no analysis solver. |
-| ` isotropic_moduli ` | ` CardModuli \| null ` | Yes | The shear and bulk moduli an isotropic card's numbers imply. |
+| ` isotropic_moduli ` | [` CardModuli `](#output-json-schema-type-cardmoduli) \| ` null ` | Yes | The shear and bulk moduli an isotropic card's numbers imply. |
 | ` missing_condition_fields ` | ` object ` | Yes | Per property kind: the condition fields it lacks. |
-| ` property_kinds ` | ` array<string> ` | Yes | The kinds of property the card gives. |
+| ` property_kinds ` | ` array< `` string `` > ` | Yes | The kinds of property the card gives. |
 | ` rendering_properties_available ` | ` boolean ` | Yes | Always false: a card holds no rendering properties. |
 | ` schema_version ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` source_review_required ` | ` array<string> ` | Yes | The sources the card's properties cite, which still need review. |
-| ` unspecified_conditions ` | ` array<string> ` | Yes | The property kinds given without every condition they hold at (temperature, state, and moisture for wood or strain rate for polymers). |
+| ` source_review_required ` | ` array< `` string `` > ` | Yes | The sources the card's properties cite, which still need review. |
+| ` unspecified_conditions ` | ` array< `` string `` > ` | Yes | The property kinds given without every condition they hold at (temperature, state, and moisture for wood or strain rate for polymers). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` DensityComparison `
+#### Output JSON Schema type DensityComparison
 
 ` object `
 
@@ -142,12 +138,12 @@ A card's measured density against the material's assigned one.
 | ` assigned_density_kg_m3 ` | ` number ` | Yes | format: ` "double" ` |
 | ` card_density_kg_m3 ` | ` number ` | Yes | format: ` "double" ` |
 | ` matches_within_relative_tolerance ` | ` boolean ` | Yes | Whether they agree within \`relative\_tolerance\`. |
-| ` relative_difference ` | ` number ` | Yes | Their difference as a share of the larger.; format: ` "double" ` |
-| ` relative_tolerance ` | ` number ` | Yes | Always 1e-9.; format: ` "double" ` |
+| ` relative_difference ` | ` number ` | Yes | Their difference as a share of the larger. format: ` "double" ` |
+| ` relative_tolerance ` | ` number ` | Yes | Always 1e-9. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` LookReply `
+#### Output JSON Schema type LookReply
 
 ` object `
 
@@ -157,12 +153,12 @@ A look, as the appearance commands report it.
 | --- | --- | --- | --- |
 | ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
 | ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
-| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque).; format: ` "double" ` |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` pbr ` | ` PbrReply \| null ` | No | Its opaque PBR response, when it has one. |
+| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |
 
 
-#### ` PbrReply `
+#### Output JSON Schema type PbrReply
 
 ` object `
 

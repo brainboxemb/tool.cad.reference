@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/file.insert_mesh.html"
 }
 
-Insert Mesh
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/file.insert_mesh.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/file.insert_mesh.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/file.insert_mesh.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/file.insert_mesh.json)
 
 ## Input JSON Schema
 
@@ -20,60 +16,60 @@ Insert a 3MF, STL, OBJ, PLY or glTF mesh file into the design as mesh bodies, in
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | The file to insert: \`.3mf\`, \`.stl\`, \`.obj\`, \`.ply\` (with faces), \`.glb\`, \`.gltf\`, or OpenUSD's \`.usd\`, \`.usda\`, \`.usdc\` or \`.usdz\` (any case), not blank and fewer than 4096 UTF-8 bytes. Any other kind of file is refused. Its meshes join the design as mesh bodies in a new component, placed in the active component.; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
-| ` crease_angle_degrees ` | ` number \| null ` | No | Shading crease angle in degrees, from 0 through 180. Zero clears imported normals for the previous flat-shading behavior; positive angles regenerate angle-weighted normals across manifold edges below this angle. Omitted or null keeps authored OBJ normals and smoothing groups, or flat shading when absent. Geometry stays unchanged.; minimum: ` 0.0 `; maximum: ` 180.0 `; format: ` "double" ` |
+| ` path ` | ` string ` | Yes | The file to insert: \`.3mf\`, \`.stl\`, \`.obj\`, \`.ply\` (with faces), \`.glb\`, \`.gltf\`, or OpenUSD's \`.usd\`, \`.usda\`, \`.usdc\` or \`.usdz\` (any case), not blank and fewer than 4096 UTF-8 bytes. Any other kind of file is refused. Its meshes join the design as mesh bodies in a new component, placed in the active component. maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` crease_angle_degrees ` | ` number \| null ` | No | Shading crease angle in degrees, from 0 through 180. Zero clears imported normals for the previous flat-shading behavior; positive angles regenerate angle-weighted normals across manifold edges below this angle. Omitted or null keeps authored OBJ normals and smoothing groups, or flat shading when absent. Geometry stays unchanged. minimum: ` 0.0 `; maximum: ` 180.0 `; format: ` "double" ` |
 | ` folder ` | ` not specified ` | No | Read only when \`up\` is given for a glTF or OpenUSD file, where it is checked and changes nothing: true or false. It is whether a STEP import goes into a history folder (\`file.insert\_step\`). |
-| ` geometry ` | ` GeometryParam \| null ` | No | For an OpenUSD file only (any other file is refused it): what it brings in. \`meshes\` (the default) reads its meshes as mesh bodies, as before; \`exact\` reads its exact B-rep where it has one (a \`BrepArray\`'s solids and shells) as B-rep bodies of an Import feature, and only its meshes with no B-rep as mesh bodies, the reply saying \`geometry: "exact"\` (\`crease\_angle\_degrees\` is refused with it). |
-| ` name ` | ` string \| null ` | No | The new component's name, and the feature's. Default (also when blank): the file's name without its extension.; default: ` null ` |
+| ` geometry ` | [` GeometryParam `](#input-json-schema-type-geometryparam) \| ` null ` | No | For an OpenUSD file only (any other file is refused it): what it brings in. \`meshes\` (the default) reads its meshes as mesh bodies, as before; \`exact\` reads its exact B-rep where it has one (a \`BrepArray\`'s solids and shells) as B-rep bodies of an Import feature, and only its meshes with no B-rep as mesh bodies, the reply saying \`geometry: "exact"\` (\`crease\_angle\_degrees\` is refused with it). |
+| ` name ` | ` string \| null ` | No | The new component's name, and the feature's. Default (also when blank): the file's name without its extension. default: ` null ` |
 | ` names ` | ` not specified ` | No | Read only when \`up\` is given for a glTF or OpenUSD file, where it is checked and changes nothing: \`auto\`, \`solid\`, \`product\` or \`instance\`, in any case. It is how a STEP file's bodies are named (\`file.insert\_step\`). |
 | ` origin ` | ` boolean \| null ` | No | Whether, once the mesh is read, scaled and stood up, the import's occurrence is moved so the box around its bodies is centred on X and Y of the active component with its lowest point on Z = 0 (the reply gives the shift as \`moved\_to\_origin\`). Default: false, so the mesh keeps the coordinates its file gives it. |
-| ` units ` | ` MeshUnits \| null ` | No | For an STL, OBJ or PLY file: the unit its coordinates are in, scaled to millimetres as the file is read: \`mm\`, \`cm\`, \`m\`, \`in\` or \`ft\`, in any case. Default: mm. A 3MF, glTF or OpenUSD file states its own, and is refused \`units\`. The design keeps the millimetre mesh and not the unit, so insert the file again to try another. |
-| ` up ` | ` UpAxis \| null ` | No | For a glTF or OpenUSD file only (any other file is refused it): \`y\` turns the import's component a quarter turn about X, so Y becomes Z, and the reply gives its occurrence as \`stand\_up\`; \`z\` keeps the file's axes. Any case. Default: \`y\` for glTF (glTF has Y up), and for OpenUSD the axis the file says is up (Y when it says nothing). |
+| ` units ` | [` MeshUnits `](#input-json-schema-type-meshunits) \| ` null ` | No | For an STL, OBJ or PLY file: the unit its coordinates are in, scaled to millimetres as the file is read: \`mm\`, \`cm\`, \`m\`, \`in\` or \`ft\`, in any case. Default: mm. A 3MF, glTF or OpenUSD file states its own, and is refused \`units\`. The design keeps the millimetre mesh and not the unit, so insert the file again to try another. |
+| ` up ` | [` UpAxis `](#input-json-schema-type-upaxis) \| ` null ` | No | For a glTF or OpenUSD file only (any other file is refused it): \`y\` turns the import's component a quarter turn about X, so Y becomes Z, and the reply gives its occurrence as \`stand\_up\`; \`z\` keeps the file's axes. Any case. Default: \`y\` for glTF (glTF has Y up), and for OpenUSD the axis the file says is up (Y when it says nothing). |
 
 
 ### Structure: ` geometry `
 
-- ` anyOf 1 ` — ` GeometryParam `
+- ` anyOf 1 ` — [` GeometryParam `](#input-json-schema-type-geometryparam)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` units `
 
-- ` anyOf 1 ` — ` MeshUnits `
+- ` anyOf 1 ` — [` MeshUnits `](#input-json-schema-type-meshunits)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` up `
 
-- ` anyOf 1 ` — ` UpAxis `
+- ` anyOf 1 ` — [` UpAxis `](#input-json-schema-type-upaxis)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` GeometryParam `
+#### Input JSON Schema type GeometryParam
 
 ` string `
 
-For an OpenUSD file: meshes (the default) reads its meshes as mesh bodies; exact reads its exact B-rep where it has one as B-rep bodies of an Import feature, and only its meshes with no B-rep as mesh bodies. Matching ignores case and surrounding spaces.; pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([mM][eE][sS][hH][eE][sS]\|[eE][xX][aA][cC][tT])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
+For an OpenUSD file: meshes (the default) reads its meshes as mesh bodies; exact reads its exact B-rep where it has one as B-rep bodies of an Import feature, and only its meshes with no B-rep as mesh bodies. Matching ignores case and surrounding spaces. pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([mM][eE][sS][hH][eE][sS]\|[eE][xX][aA][cC][tT])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
 
 
-#### ` MeshUnits `
-
-` string `
-
-\`mm\`, \`cm\`, \`m\`, \`in\` or \`ft\`, in any case.; pattern: ` "^([mM][mM]\|[cC][mM]\|[mM]\|[iI][nN]\|[fF][tT])$" `
-
-
-#### ` StepNamesParam `
+#### Input JSON Schema type MeshUnits
 
 ` string `
 
-\`auto\`, \`solid\`, \`product\` or \`instance\`, in any case.; pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([aA][uU][tT][oO]\|[sS][oO][lL][iI][dD]\|[pP][rR][oO][dD][uU][cC][tT]\|[iI][nN][sS][tT][aA][nN][cC][eE])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
+\`mm\`, \`cm\`, \`m\`, \`in\` or \`ft\`, in any case. pattern: ` "^([mM][mM]\|[cC][mM]\|[mM]\|[iI][nN]\|[fF][tT])$" `
 
 
-#### ` UpAxis `
+#### Input JSON Schema type StepNamesParam
 
 ` string `
 
-\`z\` (the file's axes are kept) or \`y\` (the file has Y up: its Y becomes Z), in any case.; pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([zZ]\|[yY])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
+\`auto\`, \`solid\`, \`product\` or \`instance\`, in any case. pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([aA][uU][tT][oO]\|[sS][oO][lL][iI][dD]\|[pP][rR][oO][dD][uU][cC][tT]\|[iI][nN][sS][tT][aA][nN][cC][eE])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
+
+
+#### Input JSON Schema type UpAxis
+
+` string `
+
+\`z\` (the file's axes are kept) or \`y\` (the file has Y up: its Y becomes Z), in any case. pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([zZ]\|[yY])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
 
 
 ### Exact Input JSON Schema
@@ -224,22 +220,22 @@ What \`file.insert\_mesh\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | The bodies the import made, by name. |
-| ` component ` | ` integer ` | Yes | The new component's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` bodies ` | ` array< `` string `` > ` | Yes | The bodies the import made, by name. |
+| ` component ` | ` integer ` | Yes | The new component's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` component_name ` | ` string ` | Yes | The new component's name. |
-| ` created_bodies ` | ` array<string> ` | Yes | The same names as \`bodies\`. |
-| ` feature ` | ` integer ` | Yes | The mesh import feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` created_bodies ` | ` array< `` string `` > ` | Yes | The same names as \`bodies\`. |
+| ` feature ` | ` integer ` | Yes | The mesh import feature's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The feature's name. |
-| ` occurrence ` | ` integer \| null ` | Yes | The component's occurrence in the active component; null when it has none.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` occurrence ` | ` integer \| null ` | Yes | The component's occurrence in the active component; null when it has none. minimum: ` 0 `; format: ` "uint64" ` |
 | ` path ` | ` string ` | Yes | The file, as given. |
-| ` warnings ` | ` array<string> ` | Yes | What the file reader noticed and put right. |
+| ` warnings ` | ` array< `` string `` > ` | Yes | What the file reader noticed and put right. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` geometry ` | ` string \| null ` | No | \`exact\` when an OpenUSD file was read for its exact geometry (\`geometry: "exact"\`): the feature is then an Import feature, its B-reps B-rep bodies. Absent for meshes. |
-| ` moved_to_origin ` | ` array \| null ` | No | With \`origin\`: the shift, \[x, y, z\] in mm, that moved the import to the origin; absent when it was not moved.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` rigid_members ` | ` integer \| null ` | No | How many occurrences its rigid group holds together. Only when \`subcomponents\` is given.; minimum: ` 0 `; format: ` "uint" ` |
-| ` stand_up ` | ` integer \| null ` | No | For a glTF file stood up from Y up to Z up: the occurrence that was turned.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` subcomponents ` | ` integer \| null ` | No | How many components were made below it (a glTF file's nodes). Only when there are some.; minimum: ` 0 `; format: ` "uint" ` |
+| ` moved_to_origin ` | ` array \| null ` | No | With \`origin\`: the shift, \[x, y, z\] in mm, that moved the import to the origin; absent when it was not moved. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` rigid_members ` | ` integer \| null ` | No | How many occurrences its rigid group holds together. Only when \`subcomponents\` is given. minimum: ` 0 `; format: ` "uint" ` |
+| ` stand_up ` | ` integer \| null ` | No | For a glTF file stood up from Y up to Z up: the occurrence that was turned. minimum: ` 0 `; format: ` "uint64" ` |
+| ` subcomponents ` | ` integer \| null ` | No | How many components were made below it (a glTF file's nodes). Only when there are some. minimum: ` 0 `; format: ` "uint" ` |
 | ` units ` | ` string \| null ` | No | The unit the file's coordinates were read in, when \`units\` was given. |
 
 

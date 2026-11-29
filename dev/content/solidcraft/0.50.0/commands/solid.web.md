@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/solid.web.html"
 }
 
-Web
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/solid.web.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/solid.web.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/solid.web.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/solid.web.json)
 
 ## Input JSON Schema
 
@@ -20,91 +16,91 @@ Add a rib or a web, thin walls from open sketch curves grown until they meet the
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` string \| array<string> ` | Yes | The sketch's open curves, by id: 1 to 1000. |
-| ` thickness ` | ` LengthExpr ` | Yes | The wall's thickness: across the sketch plane, or across the curves with \`direction: normal\`. |
-| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
-| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
-| ` depth ` | ` LengthExpr \| null ` | No | How far the wall grows. Default: until it meets the part. |
-| ` direction ` | ` RibDirectionParam \| null ` | No |  |
-| ` extend ` | ` boolean \| null ` | No | True: the curves' open ends run on in their own direction until they meet the part, so the wall reaches the face beyond them. Default: false.; default: ` null ` |
-| ` flip ` | ` boolean \| null ` | No | True: the wall grows to the other side of the curves. Default: false.; default: ` null ` |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
-| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` sketch ` | ` IdOrName ` | No | The sketch, by id or name. Default: the active sketch, else the last one. |
-| ` touching ` | ` Touching \| null ` | No | What the join makes of pieces that share no face. Default: separate. |
+| ` curves ` | ` string ` \| ` array< `` string `` > ` | Yes | The sketch's open curves, by id: 1 to 1000. |
+| ` thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The wall's thickness: across the sketch plane, or across the curves with \`direction: normal\`. |
+| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
+| ` depth ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | How far the wall grows. Default: until it meets the part. |
+| ` direction ` | [` RibDirectionParam `](#input-json-schema-type-ribdirectionparam) \| ` null ` | No |  |
+| ` extend ` | ` boolean \| null ` | No | True: the curves' open ends run on in their own direction until they meet the part, so the wall reaches the face beyond them. Default: false. default: ` null ` |
+| ` flip ` | ` boolean \| null ` | No | True: the wall grows to the other side of the curves. Default: false. default: ` null ` |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` sketch ` | [` IdOrName `](#input-json-schema-type-idorname) | No | The sketch, by id or name. Default: the active sketch, else the last one. |
+| ` touching ` | [` Touching `](#input-json-schema-type-touching) \| ` null ` | No | What the join makes of pieces that share no face. Default: separate. |
 
 
 ### Structure: ` body_names `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: minItems: ` 1 `; maxItems: ` 1000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: minItems: ` 1 `; maxItems: ` 1000 `
     - ` Array item ` — ` string `
 
 ### Structure: ` depth `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` direction `
 
-- ` anyOf 1 ` — ` RibDirectionParam `
+- ` anyOf 1 ` — [` RibDirectionParam `](#input-json-schema-type-ribdirectionparam)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` participants `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` touching `
 
-- ` anyOf 1 ` — ` Touching `
+- ` anyOf 1 ` — [` Touching `](#input-json-schema-type-touching)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
 A feature's id (a number) or its name.
 
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` RibDirectionParam `
+#### Input JSON Schema type RibDirectionParam
 
 ` string `
 
-Which way the wall grows from the curves: in\_plane (the default; plane is an alias), across the sketch plane, or normal, along the sketch plane's normal. Matching ignores case.; enum: ` ["in_plane", "plane", "normal"] `
+Which way the wall grows from the curves: in\_plane (the default; plane is an alias), across the sketch plane, or normal, along the sketch plane's normal. Matching ignores case. enum: ` ["in_plane", "plane", "normal"] `
 
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array< `` string `` > `
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
-#### ` Touching `
+#### Input JSON Schema type Touching
 
 ` string `
 
-What a join makes of pieces that share no face: separate (the default) makes each piece that touches another only along an edge or at a point a body of its own and keeps pieces that touch nothing in one body; one\_body keeps every piece in one body.; enum: ` ["separate", "one_body"] `
+What a join makes of pieces that share no face: separate (the default) makes each piece that touches another only along an edge or at a point a body of its own and keeps pieces that touch nothing in one body; one\_body keeps every piece in one body. enum: ` ["separate", "one_body"] `
 
 
 ### Exact Input JSON Schema
@@ -300,17 +296,17 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` bodies ` | ` array< `` string `` > ` | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array< `` string `` > ` | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -327,7 +323,7 @@ What a feature command returns.
 
 ### Structure: ` notice `
 
-- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 1 ` — [` FeatureNotice `](#output-json-schema-type-featurenotice)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -340,7 +336,7 @@ What a feature command returns.
 
 ### Referenced types
 
-#### ` FeatureNotice `
+#### Output JSON Schema type FeatureNotice
 
 ` object `
 
@@ -348,13 +344,13 @@ Something a feature's result tells the user without stopping them, with an actio
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
 | ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
 | ` message ` | ` string ` | Yes | The text to show. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` NoticeAction `
+#### Output JSON Schema type NoticeAction
 
 ` object `
 

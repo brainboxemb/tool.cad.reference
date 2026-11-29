@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.offset.html"
 }
 
-Offset
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.offset.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.offset.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.offset.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.offset.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ Offset a chain of sketch curves by a distance, as new curves driven by one dimen
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` StringList ` | Yes | The curves to offset, 1 to 500 ids (one id is taken as a list of one). |
-| ` distance ` | ` LengthExpr ` | Yes | The distance: a number in mm or a length expression (it creates an editable dimension). Positive is left of the chain, or toward \`side\`; negative is the other way. |
-| ` chain ` | ` boolean \| null ` | No | Offset the whole connected chain, ends that only coincide included. Default: true.; default: ` null ` |
-| ` direction ` | ` string \| null ` | No | \`one\_side\` (the default) or \`symmetric\` (the same distance each way; no \`side\`). Read without regard to case. Text that is not one of these, and \`negative\`, \`reverse\` and \`flip\`, which mean nothing here, are refused; a value that is not text is ignored.; default: ` null ` |
-| ` distance2 ` | ` LengthExpr ` | No | An independent distance the other way, as for \`solid.extrude\`: a number in mm or a positive length expression. Not with \`symmetric\`. |
-| ` flip ` | ` boolean \| null ` | No | Reverse the primary side. Default: false.; default: ` null ` |
-| ` instances ` | ` number \| string \| null ` | No | How many offsets stand one behind the other, 1 to 100 (a whole number or a unitless expression). Each instance after the first offsets the one before it by the same distance again. Default: 1.; default: ` null ` |
-| ` side ` | ` Point2 \| null ` | No | A point on the side to offset toward, in mm. Not with \`symmetric\`. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
-| ` symmetric ` | ` boolean \| null ` | No | The same distance each way, as \`direction: symmetric\` does; read unless \`direction\` is \`symmetric\`. Default: false.; default: ` null ` |
+| ` curves ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The curves to offset, 1 to 500 ids (one id is taken as a list of one). |
+| ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The distance: a number in mm or a length expression (it creates an editable dimension). Positive is left of the chain, or toward \`side\`; negative is the other way. |
+| ` chain ` | ` boolean \| null ` | No | Offset the whole connected chain, ends that only coincide included. Default: true. default: ` null ` |
+| ` direction ` | ` string \| null ` | No | \`one\_side\` (the default) or \`symmetric\` (the same distance each way; no \`side\`). Read without regard to case. Text that is not one of these, and \`negative\`, \`reverse\` and \`flip\`, which mean nothing here, are refused; a value that is not text is ignored. default: ` null ` |
+| ` distance2 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | No | An independent distance the other way, as for \`solid.extrude\`: a number in mm or a positive length expression. Not with \`symmetric\`. |
+| ` flip ` | ` boolean \| null ` | No | Reverse the primary side. Default: false. default: ` null ` |
+| ` instances ` | ` number ` \| ` string ` \| ` null ` | No | How many offsets stand one behind the other, 1 to 100 (a whole number or a unitless expression). Each instance after the first offsets the one before it by the same distance again. Default: 1. default: ` null ` |
+| ` side ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | A point on the side to offset toward, in mm. Not with \`symmetric\`. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| ` symmetric ` | ` boolean \| null ` | No | The same distance each way, as \`direction: symmetric\` does; read unless \`direction\` is \`symmetric\`. Default: false. default: ` null ` |
 
 
 ### Structure: ` instances `
@@ -40,54 +36,54 @@ Offset a chain of sketch curves by a distance, as new curves driven by one dimen
 
 ### Structure: ` side `
 
-- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
 - ` anyOf 1 ` — ` integer `: minimum: ` 0 `
 - ` anyOf 2 ` — ` string `
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array< `` string `` > `
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -278,17 +274,17 @@ What \`sketch.offset\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Every constraint it added. |
-| ` curves ` | ` array<string> ` | Yes | Every curve the offset made, side by side and instance by instance. |
-| ` instances ` | ` integer ` | Yes | How many instances were made.; minimum: ` 0 `; format: ` "uint" ` |
+| ` constraints ` | ` array< `` string `` > ` | Yes | Every constraint it added. |
+| ` curves ` | ` array< `` string `` > ` | Yes | Every curve the offset made, side by side and instance by instance. |
+| ` instances ` | ` integer ` | Yes | How many instances were made. minimum: ` 0 `; format: ` "uint" ` |
 | ` param ` | ` string \| null ` | Yes | The parameter that drives the primary distance; \`null\` when the offset made no distance of its own. |
-| ` sides ` | ` array<OffsetSide> ` | Yes | Each side of each instance. |
+| ` sides ` | ` array< `[` OffsetSide `](#output-json-schema-type-offsetside)` > ` | Yes | Each side of each instance. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` association ` | ` string \| null ` | No | The offset association, when the offset made one side only and has one; with two sides or several instances each side of \`sides\` has its own. |
-| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` param2 ` | ` string \| null ` | No | The parameter that drives \`distance2\`, when it was given and drives something. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `
@@ -297,7 +293,7 @@ What \`sketch.offset\` returns.
 
 ### Structure: ` created `
 
-- ` anyOf 1 ` — ` Created `
+- ` anyOf 1 ` — [` Created `](#output-json-schema-type-created)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
@@ -310,11 +306,11 @@ What \`sketch.offset\` returns.
 
 ### Structure: ` sides `
 
-- ` Array item ` — ` OffsetSide `
+- ` Array item ` — [` OffsetSide `](#output-json-schema-type-offsetside)
 
 ### Referenced types
 
-#### ` Created `
+#### Output JSON Schema type Created
 
 ` object `
 
@@ -322,15 +318,15 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array<string> ` | Yes | Curve ids. |
-| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
-| ` points ` | ` array<string> ` | Yes | Point ids. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array< `` string `` > ` | Yes | Curve ids. |
+| ` dimensions ` | ` array< `` string `` > ` | Yes | Dimension ids. |
+| ` points ` | ` array< `` string `` > ` | Yes | Point ids. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+| ` wires ` | ` array< `` string `` > ` | No | The ids of 3D curves, when the command made any. |
 
 
-#### ` OffsetSide `
+#### Output JSON Schema type OffsetSide
 
 ` object `
 
@@ -338,9 +334,9 @@ One side of an offset.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array<string> ` | Yes | The curves it made. |
-| ` distance ` | ` number ` | Yes | The signed distance of this side, in mm.; format: ` "double" ` |
-| ` instance ` | ` integer ` | Yes | Which instance it belongs to, counting from 1.; minimum: ` 0 `; format: ` "uint" ` |
+| ` curves ` | ` array< `` string `` > ` | Yes | The curves it made. |
+| ` distance ` | ` number ` | Yes | The signed distance of this side, in mm. format: ` "double" ` |
+| ` instance ` | ` integer ` | Yes | Which instance it belongs to, counting from 1. minimum: ` 0 `; format: ` "uint" ` |
 | ` param ` | ` string \| null ` | Yes | The parameter that drives it; \`null\` when this side has no distance of its own. |
 | ` association ` | ` string \| null ` | No | Its offset association, when the boundary has one. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |

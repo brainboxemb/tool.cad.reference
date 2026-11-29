@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/note.delete.html"
 }
 
-Delete Note
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/note.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/note.delete.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/note.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/note.delete.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Delete a note.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` note ` | ` integer ` | Yes | The note's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` note ` | ` integer ` | Yes | The note's id. minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Exact Input JSON Schema

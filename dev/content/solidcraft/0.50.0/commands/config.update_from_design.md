@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/config.update_from_design.html"
 }
 
-Update Configuration from Design
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/config.update_from_design.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/config.update_from_design.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/config.update_from_design.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/config.update_from_design.json)
 
 ## Input JSON Schema
 
@@ -20,19 +16,19 @@ Take the design's current values into a configuration row: each of its cells bec
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` row ` | ` RowRef \| null ` | No | The row, by name or id; the active row when left out. |
+| ` row ` | [` RowRef `](#input-json-schema-type-rowref) \| ` null ` | No | The row, by name or id; the active row when left out. |
 
 
 ### Structure: ` row `
 
-- ` anyOf 1 ` — ` RowRef `
+- ` anyOf 1 ` — [` RowRef `](#input-json-schema-type-rowref)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` RowRef `
+#### Input JSON Schema type RowRef
 
-` string \| integer `
+` string ` \| ` integer `
 
 A configuration row: its name, or its id as \`config.table\` lists it.
 
@@ -87,19 +83,19 @@ What \`config.update\_from\_design\` returns: the table after the update, and wh
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` active ` | ` string \| null ` | Yes | The active row's name, or \`null\`. |
-| ` columns ` | ` array<string> ` | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
-| ` driven_by_rule ` | ` array<string> ` | Yes | Columns a configuration rule drives: the design's value comes from the rule, so the cell keeps what it had. |
+| ` columns ` | ` array< `` string `` > ` | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
+| ` driven_by_rule ` | ` array< `` string `` > ` | Yes | Columns a configuration rule drives: the design's value comes from the rule, so the cell keeps what it had. |
 | ` matches ` | ` boolean ` | Yes | Whether the design still has the active row's values. |
-| ` not_captured ` | ` array<string> ` | Yes | Changes the table has no column for, since a row was last activated or updated in this session (or else since the design was opened or saved), as the column key that would hold each (\`suppress:\<feature\>\`, \`param:\<name\>\`). Every configuration shares them. |
+| ` not_captured ` | ` array< `` string `` > ` | Yes | Changes the table has no column for, since a row was last activated or updated in this session (or else since the design was opened or saved), as the column key that would hold each (\`suppress:\<feature\>\`, \`param:\<name\>\`). Every configuration shares them. |
 | ` row ` | ` string ` | Yes | The row that was updated, by name. |
-| ` rows ` | ` array<ConfigTableRow> ` | Yes | The rows, in order. |
+| ` rows ` | ` array< `[` ConfigTableRow `](#output-json-schema-type-configtablerow)` > ` | Yes | The rows, in order. |
 | ` rules ` | ` array<any> ` | Yes | The rules, in the order they run: \`\{id, name, enabled, condition, effect\}\` each. |
 | ` style_error ` | ` string \| null ` | Yes | Why the style columns' state couldn't be worked out. |
 | ` style_status ` | ` array \| null ` | Yes | Each style column's state, when it could be worked out. |
-| ` targets ` | ` array<ConfigTarget> ` | Yes | Each column: its key, a label to show, and what it drives. |
-| ` updated ` | ` array<string> ` | Yes | The columns whose cell changed, by column key. |
+| ` targets ` | ` array< `[` ConfigTarget `](#output-json-schema-type-configtarget)` > ` | Yes | Each column: its key, a label to show, and what it drives. |
+| ` updated ` | ` array< `` string `` > ` | Yes | The columns whose cell changed, by column key. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` columns `
@@ -120,7 +116,7 @@ What \`config.update\_from\_design\` returns: the table after the update, and wh
 
 ### Structure: ` rows `
 
-- ` Array item ` — ` ConfigTableRow `
+- ` Array item ` — [` ConfigTableRow `](#output-json-schema-type-configtablerow)
 
 ### Structure: ` rules `
 
@@ -132,7 +128,7 @@ What \`config.update\_from\_design\` returns: the table after the update, and wh
 
 ### Structure: ` targets `
 
-- ` Array item ` — ` ConfigTarget `
+- ` Array item ` — [` ConfigTarget `](#output-json-schema-type-configtarget)
 
 ### Structure: ` updated `
 
@@ -140,7 +136,7 @@ What \`config.update\_from\_design\` returns: the table after the update, and wh
 
 ### Referenced types
 
-#### ` ConfigTableRow `
+#### Output JSON Schema type ConfigTableRow
 
 ` object `
 
@@ -148,13 +144,13 @@ One row of the table.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` id ` | ` integer ` | Yes | Its fixed id: a rename keeps it.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` id ` | ` integer ` | Yes | Its fixed id: a rename keeps it. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
 | ` values ` | ` object ` | Yes | Its cell for each column, by column key. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` ConfigTarget `
+#### Output JSON Schema type ConfigTarget
 
 ` object `
 

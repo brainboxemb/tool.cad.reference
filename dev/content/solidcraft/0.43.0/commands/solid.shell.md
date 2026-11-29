@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.43.0/commands/solid.shell.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.43.0/commands/solid.shell.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/solid.shell.json)
+
 Shell
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/solid.shell.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/solid.shell.json)
 
 ## Input JSON Schema
 

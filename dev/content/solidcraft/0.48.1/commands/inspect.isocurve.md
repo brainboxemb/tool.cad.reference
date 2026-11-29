@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/inspect.isocurve.html"
 }
 
-Isocurve Analysis
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/inspect.isocurve.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/inspect.isocurve.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/inspect.isocurve.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/inspect.isocurve.json)
 
 ## Input JSON Schema
 
@@ -20,25 +16,25 @@ The isoparametric curves of faces, u = const and v = const of each face's surfac
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` add ` | ` boolean \| null ` | No | Keep the faces already shown.; default: ` null ` |
-| ` clear ` | ` boolean \| null ` | No | Turn the analysis off.; default: ` null ` |
-| ` count ` | ` integer \| null ` | No | How many curves each way (default 8; 1 to 100).; default: ` null `; minimum: ` 1 `; maximum: ` 100 ` |
+| ` add ` | ` boolean \| null ` | No | Keep the faces already shown. default: ` null ` |
+| ` clear ` | ` boolean \| null ` | No | Turn the analysis off. default: ` null ` |
+| ` count ` | ` integer \| null ` | No | How many curves each way (default 8; 1 to 100). default: ` null `; minimum: ` 1 `; maximum: ` 100 ` |
 | ` faces ` | ` array \| null ` | No | minItems: ` 1 `; maxItems: ` 100 ` |
 
 
 ### Structure: ` faces `
 
-- ` Array item ` — ` Point3 `
+- ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
 
 ### Referenced types
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -144,12 +140,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`inspect.isocurve\` returns: the curves, or the analysis turned off.
 
-- ` anyOf 1 ` — ` Isocurves `
-- ` anyOf 2 ` — ` AnalysisCleared `
+- ` anyOf 1 ` — [` Isocurves `](#output-json-schema-type-isocurves)
+- ` anyOf 2 ` — [` AnalysisCleared `](#output-json-schema-type-analysiscleared)
 
 ### Referenced types
 
-#### ` AnalysisCleared `
+#### Output JSON Schema type AnalysisCleared
 
 ` object `
 
@@ -160,10 +156,10 @@ What a view analysis's \`clear\` returns.
 | ` analysis ` | ` string ` | Yes | The analysis turned off. |
 | ` cleared ` | ` boolean ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
-#### ` IsoFace `
+#### Output JSON Schema type IsoFace
 
 ` object `
 
@@ -172,14 +168,14 @@ One face whose isocurves are shown.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body, by name. |
-| ` count ` | ` integer ` | Yes | Curves asked for each way.; minimum: ` 0 `; format: ` "uint" ` |
-| ` face ` | ` integer ` | Yes | The face's index in the body.; minimum: ` 0 `; format: ` "uint" ` |
-| ` u_curves ` | ` integer ` | Yes | Curves along u (v = const) and along v (u = const), as cut to the face.; minimum: ` 0 `; format: ` "uint" ` |
+| ` count ` | ` integer ` | Yes | Curves asked for each way. minimum: ` 0 `; format: ` "uint" ` |
+| ` face ` | ` integer ` | Yes | The face's index in the body. minimum: ` 0 `; format: ` "uint" ` |
+| ` u_curves ` | ` integer ` | Yes | Curves along u (v = const) and along v (u = const), as cut to the face. minimum: ` 0 `; format: ` "uint" ` |
 | ` v_curves ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Isocurves `
+#### Output JSON Schema type Isocurves
 
 ` object `
 
@@ -187,10 +183,10 @@ The isocurves of the faces \`inspect.isocurve\` picked.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array<array<array<number>>> ` | Yes | Each isoparametric curve as points along it, \`count\` each way per face. |
-| ` faces ` | ` array<IsoFace> ` | Yes | Each face picked. |
+| ` curves ` | ` array< `` array< `` array< `` number `` > `` > `` > ` | Yes | Each isoparametric curve as points along it, \`count\` each way per face. |
+| ` faces ` | ` array< `[` IsoFace `](#output-json-schema-type-isoface)` > ` | Yes | Each face picked. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Exact Output JSON Schema

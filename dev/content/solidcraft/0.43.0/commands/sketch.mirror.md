@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/sketch.mirror.html"
 }
 
-Mirror
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.mirror.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.mirror.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.mirror.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.mirror.json)
 
 ## Input JSON Schema
 
@@ -20,21 +16,21 @@ Mirror sketch curves and points across a line, as new copies, and add symmetry c
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` entities ` | ` StringList ` | Yes | The curves and points to mirror, by id (one id is taken as a list of one). |
-| ` line ` | ` MirrorLine ` | Yes | The mirror line. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` entities ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The curves and points to mirror, by id (one id is taken as a list of one). |
+| ` line ` | [` MirrorLine `](#input-json-schema-type-mirrorline) | Yes | The mirror line. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` MirrorLine `
+#### Input JSON Schema type MirrorLine
 
-` string \| object `
+` string ` \| ` object `
 
 A straight curve's id, or x / y for a sketch axis, or \{"axis": "X" \| "Y" \| "Z"\} for an origin axis (its projection into the sketch plane; an axis perpendicular to the plane is refused).
 
@@ -42,23 +38,23 @@ A straight curve's id, or x / y for a sketch axis, or \{"axis": "X" \| "Y" \| "Z
 - ` anyOf 2 ` — ` object `
     - ` axis ` — ` string `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
 - ` anyOf 1 ` — ` integer `: minimum: ` 0 `
 - ` anyOf 2 ` — ` string `
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array< `` string `` > `
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -151,11 +147,11 @@ What \`sketch.mirror\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The constraints added: symmetry between each point and its copy, equal circles, and a shared point held on the line. |
-| ` curves ` | ` array<string> ` | Yes | The copies of the curves, in order. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | The constraints added: symmetry between each point and its copy, equal circles, and a shared point held on the line. |
+| ` curves ` | ` array< `` string `` > ` | Yes | The copies of the curves, in order. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `
@@ -164,7 +160,7 @@ What \`sketch.mirror\` returns.
 
 ### Structure: ` created `
 
-- ` anyOf 1 ` — ` Created `
+- ` anyOf 1 ` — [` Created `](#output-json-schema-type-created)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
@@ -177,7 +173,7 @@ What \`sketch.mirror\` returns.
 
 ### Referenced types
 
-#### ` Created `
+#### Output JSON Schema type Created
 
 ` object `
 
@@ -185,11 +181,11 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array<string> ` | Yes | Curve ids. |
-| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
-| ` points ` | ` array<string> ` | Yes | Point ids. |
-| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array< `` string `` > ` | Yes | Curve ids. |
+| ` dimensions ` | ` array< `` string `` > ` | Yes | Dimension ids. |
+| ` points ` | ` array< `` string `` > ` | Yes | Point ids. |
+| ` wires ` | ` array< `` string `` > ` | No | The ids of 3D curves, when the command made any. |
 
 
 ### Exact Output JSON Schema

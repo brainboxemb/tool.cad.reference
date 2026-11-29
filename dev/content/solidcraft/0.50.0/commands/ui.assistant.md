@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/ui.assistant.html"
 }
 
-Toggle Assistant
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/ui.assistant.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/ui.assistant.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/ui.assistant.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/ui.assistant.json)
 
 ## Input JSON Schema
 

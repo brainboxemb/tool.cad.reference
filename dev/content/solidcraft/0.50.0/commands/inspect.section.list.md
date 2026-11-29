@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/inspect.section.list.html"
 }
 
-List Saved Section Analyses
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/inspect.section.list.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/inspect.section.list.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/inspect.section.list.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/inspect.section.list.json)
 
 ## Input JSON Schema
 
@@ -39,10 +35,10 @@ What \`inspect.section.list\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` sections ` | ` array<SectionEntry> ` | Yes | The design's saved sections, in the order they were made. |
+| ` sections ` | ` array< `[` SectionEntry `](#output-json-schema-type-sectionentry)` > ` | Yes | The design's saved sections, in the order they were made. |
 | ` shown ` | ` string \| null ` | Yes | The saved section the planes on show are exactly those of, if any. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` param_warnings `
@@ -51,11 +47,11 @@ What \`inspect.section.list\` returns.
 
 ### Structure: ` sections `
 
-- ` Array item ` — ` SectionEntry `
+- ` Array item ` — [` SectionEntry `](#output-json-schema-type-sectionentry)
 
 ### Referenced types
 
-#### ` SectionEntry `
+#### Output JSON Schema type SectionEntry
 
 ` object `
 
@@ -65,11 +61,11 @@ One saved section, as \`inspect.section.list\` gives it.
 | --- | --- | --- | --- |
 | ` hatch ` | ` boolean ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` planes ` | ` array<SectionPlaneState> ` | Yes |  |
+| ` planes ` | ` array< `[` SectionPlaneState `](#output-json-schema-type-sectionplanestate)` > ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` SectionPlaneState `
+#### Output JSON Schema type SectionPlaneState
 
 ` object `
 
@@ -79,8 +75,8 @@ One saved section, as \`inspect.section.list\` gives it.
 | --- | --- | --- | --- |
 | ` hidden ` | ` boolean ` | Yes |  |
 | ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` normal ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` normal ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

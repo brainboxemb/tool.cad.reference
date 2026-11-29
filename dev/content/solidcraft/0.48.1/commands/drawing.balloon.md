@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/drawing.balloon.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.balloon.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.balloon.json)
+
 Balloon
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.balloon.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.balloon.json)
 
 ## Input JSON Schema
 

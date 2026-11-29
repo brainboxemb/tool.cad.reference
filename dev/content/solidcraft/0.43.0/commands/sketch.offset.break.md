@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/sketch.offset.break.html"
 }
 
-Break Offset Association
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.offset.break.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.offset.break.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.offset.break.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.offset.break.json)
 
 ## Input JSON Schema
 
@@ -21,19 +17,19 @@ Break the association of an offset: its curves stay as ordinary geometry, with t
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` curve ` | ` string ` | Yes | A curve the offset made, by id. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -97,7 +93,7 @@ What \`sketch.offset.break\` returns.
 | ` curve ` | ` string ` | Yes | The curve that was named. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` curves ` | ` array \| null ` | No | Every curve that stopped being an offset output, when the association had several. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` curves `

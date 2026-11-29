@@ -26,7 +26,7 @@ Adds two pulleys in one undo step; when either is refused, neither. Result: uids
 | ` first ` | ` object ` | Yes | A pulley definition as add\_feature's def takes it, without type (model\_reference \{"feature": "pulley"\}), usually with its at placement |
 | ` second ` | ` object ` | Yes | A pulley definition as add\_feature's def takes it, without type (model\_reference \{"feature": "pulley"\}), usually with its at placement |
 | ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |
-| ` names ` | ` array<string> ` | No | The two features' names \[first, second\]; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` names ` | ` array< `` string `` > ` | No | The two features' names \[first, second\]; minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` names `

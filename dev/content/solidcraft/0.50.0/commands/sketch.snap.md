@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.snap.html"
 }
 
-Snap Inference
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.snap.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.snap.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.snap.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.snap.json)
 
 ## Input JSON Schema
 
@@ -20,30 +16,30 @@ What a click at a point in the sketch being edited would snap to or infer, best 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` Point2 \| null ` | Yes | The click, \[x, y\] in the sketch's coordinates, in mm. |
-| ` from ` | ` Point2 \| null ` | No | The previous click, \[x, y\]: horizontal and vertical alignment with it is offered. Default: none. |
-| ` radius ` | ` number \| null ` | No | The snap distance in mm (a number of 0 or less, or of 1e9 or more, is read as the default). Default: 1.; default: ` null `; format: ` "double" ` |
+| ` at ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | Yes | The click, \[x, y\] in the sketch's coordinates, in mm. |
+| ` from ` | [` Point2 `](#input-json-schema-type-point2) \| ` null ` | No | The previous click, \[x, y\]: horizontal and vertical alignment with it is offered. Default: none. |
+| ` radius ` | ` number \| null ` | No | The snap distance in mm (a number of 0 or less, or of 1e9 or more, is read as the default). Default: 1. default: ` null `; format: ` "double" ` |
 
 
 ### Structure: ` at `
 
-- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` from `
 
-- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -141,9 +137,9 @@ What \`sketch.snap\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` snaps ` | ` array<Snap> ` | Yes | At most eight, best first: the first is what a click would use. |
+| ` snaps ` | ` array< `[` Snap `](#output-json-schema-type-snap)` > ` | Yes | At most eight, best first: the first is what a click would use. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -152,41 +148,41 @@ What \`sketch.snap\` returns.
 
 ### Structure: ` snaps `
 
-- ` Array item ` — ` Snap `
+- ` Array item ` — [` Snap `](#output-json-schema-type-snap)
 
 ### Referenced types
 
-#### ` Snap `
+#### Output JSON Schema type Snap
 
-` object \| object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 One thing a click would snap to or infer.
 
 - ` oneOf 1 ` — ` object `: An existing point (an end point, a centre, the origin): the click is made coincident.
-    - ` at ` — ` array<number> ` (required in this object): Where it is, \[x, y\].; minItems: ` 2 `; maxItems: ` 2 `
+    - ` at ` — ` array< `` number `` > ` (required in this object): Where it is, \[x, y\]. minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` point ` — ` string ` (required in this object): The point's id.
     - ` type ` — ` "coincident" ` (required in this object)
 - ` oneOf 2 ` — ` object `: The middle of a line.
-    - ` at ` — ` array<number> ` (required in this object): The middle, \[x, y\].; minItems: ` 2 `; maxItems: ` 2 `
+    - ` at ` — ` array< `` number `` > ` (required in this object): The middle, \[x, y\]. minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` curve ` — ` string ` (required in this object): The line's id.
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` type ` — ` "midpoint" ` (required in this object)
 - ` oneOf 3 ` — ` object `: The nearest place on a curve.
-    - ` at ` — ` array<number> ` (required in this object): That place, \[x, y\].; minItems: ` 2 `; maxItems: ` 2 `
+    - ` at ` — ` array< `` number `` > ` (required in this object): That place, \[x, y\]. minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` curve ` — ` string ` (required in this object): The curve's id.
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` type ` — ` "on_curve" ` (required in this object)
 - ` oneOf 4 ` — ` object `: Level with the previous click (\`from\`).
-    - ` at ` — ` array<number> ` (required in this object): The click moved to that level, \[x, y\].; minItems: ` 2 `; maxItems: ` 2 `
+    - ` at ` — ` array< `` number `` > ` (required in this object): The click moved to that level, \[x, y\]. minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` type ` — ` "horizontal" ` (required in this object)
 - ` oneOf 5 ` — ` object `: Straight above or below the previous click (\`from\`).
-    - ` at ` — ` array<number> ` (required in this object): The click moved to that line, \[x, y\].; minItems: ` 2 `; maxItems: ` 2 `
+    - ` at ` — ` array< `` number `` > ` (required in this object): The click moved to that line, \[x, y\]. minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` type ` — ` "vertical" ` (required in this object)

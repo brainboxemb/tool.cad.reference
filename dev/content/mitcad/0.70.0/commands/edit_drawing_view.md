@@ -27,19 +27,19 @@ Changes a view; what is given changes. On a cut sheet a part is moved and turned
 | ` view ` | ` integer ` | Yes | The view by its id in the drawing (the drawing query lists them); minimum: ` 1 ` |
 | ` add_break ` | ` object ` | No | A break: two sheet points whose coordinates along direction bound the band taken out |
 | ` aligned ` | ` boolean ` | No | Kept in line with its parent |
-| ` breaks ` | ` array<object> ` | No | The breaks, all of them (an empty list removes them) |
-| ` center ` | ` array<number> ` | No | A detail's circle: its centre: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` breaks ` | ` array< `` object `` > ` | No | The breaks, all of them (an empty list removes them) |
+| ` center ` | ` array< `` number `` > ` | No | A detail's circle: its centre: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
 | ` center_marks ` | ` boolean ` | No | Centre marks and centre lines worked out from the model |
 | ` direction ` | ` string \| object ` | No | A base view's direction: a standard view (front, back, top, bottom, left, right, iso, iso\_top\_left, iso\_bottom\_right, iso\_bottom\_left), \{"toward\_eye": \[x, y, z\], "x\_axis": \[x, y, z\]\} or \{"toward\_eye", "up"\} (a camera's); the front when left out |
 | ` flip ` | ` boolean ` | No | A section seen the other way; default: ` false ` |
 | ` hatch ` | ` boolean ` | No | A section's cut faces hatched |
 | ` label ` | ` string ` | No | Its label; "" for the default |
-| ` label_move ` | ` array<number> ` | No | Its label moved by this on the sheet (a drag): \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` label_offset ` | ` array<number> ` | No | Where its label goes from under the middle of its box, sheet mm; \[0, 0\] puts it back: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` label_move ` | ` array< `` number `` > ` | No | Its label moved by this on the sheet (a drag): \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` label_offset ` | ` array< `` number `` > ` | No | Where its label goes from under the middle of its box, sheet mm; \[0, 0\] puts it back: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
 | ` letter ` | ` string ` | No | A section's or a detail's letter |
 | ` model_annotations ` | ` boolean ` | No | The model's annotations it sees square on |
-| ` move ` | ` array<number> ` | No | Moved by this (a drag): \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` place ` | ` array<number> ` | No | Its anchor's new place: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` move ` | ` array< `` number `` > ` | No | Moved by this (a drag): \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` place ` | ` array< `` number `` > ` | No | Its anchor's new place: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
 | ` radius ` | ` number ` | No | A detail's circle: its radius on the sheet, mm |
 | ` retrieved_dimensions ` | ` boolean ` | No | The sketch dimensions it sees square on |
 | ` rotation ` | ` number ` | No | How far it is turned on the sheet, degrees counter-clockwise |
@@ -52,20 +52,20 @@ Changes a view; what is given changes. On a cut sheet a part is moved and turned
 ### Structure: ` add_break `
 
 - ` direction ` — ` string ` (required in this object): enum: ` ["horizontal", "vertical"] `
-- ` from ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+- ` from ` — ` array< `` number `` > ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `
 - ` gap ` — ` number `: Paper left between the sides, mm (6)
-- ` to ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+- ` to ` — ` array< `` number `` > ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `
 
 ### Structure: ` breaks `
 
 - ` Array item ` — ` object `: A break: two sheet points whose coordinates along direction bound the band taken out
     - ` direction ` — ` string ` (required in this object): enum: ` ["horizontal", "vertical"] `
-    - ` from ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` from ` — ` array< `` number `` > ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `
     - ` gap ` — ` number `: Paper left between the sides, mm (6)
-    - ` to ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` to ` — ` array< `` number `` > ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `
 
 ### Structure: ` center `

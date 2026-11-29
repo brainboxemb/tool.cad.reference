@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.49.0/commands/component.copy_bodies.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.49.0/commands/component.copy_bodies.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/component.copy_bodies.json)
+
 Paste Bodies
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/component.copy_bodies.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/component.copy_bodies.json)
 
 ## Input JSON Schema
 

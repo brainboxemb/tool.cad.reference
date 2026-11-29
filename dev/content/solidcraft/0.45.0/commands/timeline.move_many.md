@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/timeline.move_many.html"
 }
 
-Move Timeline Items
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/timeline.move_many.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/timeline.move_many.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/timeline.move_many.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/timeline.move_many.json)
 
 ## Input JSON Schema
 
@@ -20,51 +16,51 @@ Move features and folders (with everything in them) to a place in the timeline a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` position ` | ` SlotNumber ` | Yes | Where the block goes: the insertion slot among the timeline's features, counted before the block is taken out. A number below 0 is 0, a fraction is cut to a whole number, and a number past the end is the end. |
+| ` position ` | [` SlotNumber `](#input-json-schema-type-slotnumber) | Yes | Where the block goes: the insertion slot among the timeline's features, counted before the block is taken out. A number below 0 is 0, a fraction is cut to a whole number, and a number past the end is the end. |
 | ` active ` | ` boolean \| null ` | No | True: the moved features end up before the history marker. False: behind it. Other features keep their state. Default: the marker stays where it is. \`null\` is read as absent. |
-| ` features ` | ` FeatureList ` | No | Features to move, by id or name. Default: none. |
-| ` group ` | ` FolderId \| null ` | No | The folder to move them into, by id. Default: the top level, also when \`null\`. |
-| ` groups ` | ` FolderIds ` | No | Folders to move, by id, with their features and nested folders. A folder can't go into itself or one of its own folders. Default: none. |
+| ` features ` | [` FeatureList `](#input-json-schema-type-featurelist) | No | Features to move, by id or name. Default: none. |
+| ` group ` | [` FolderId `](#input-json-schema-type-folderid) \| ` null ` | No | The folder to move them into, by id. Default: the top level, also when \`null\`. |
+| ` groups ` | [` FolderIds `](#input-json-schema-type-folderids) | No | Folders to move, by id, with their features and nested folders. A folder can't go into itself or one of its own folders. Default: none. |
 
 
 ### Structure: ` group `
 
-- ` anyOf 1 ` — ` FolderId `
+- ` anyOf 1 ` — [` FolderId `](#input-json-schema-type-folderid)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` FeatureList `
+#### Input JSON Schema type FeatureList
 
-` array<FeatureRef> `
+` array< `[` FeatureRef `](#input-json-schema-type-featureref)` > `
 
-Features, each by id or name.; minItems: ` 0 `; maxItems: ` 10000 `
+Features, each by id or name. minItems: ` 0 `; maxItems: ` 10000 `
 
-- ` Array item ` — ` FeatureRef `
+- ` Array item ` — [` FeatureRef `](#input-json-schema-type-featureref)
 
-#### ` FeatureRef `
+#### Input JSON Schema type FeatureRef
 
 ` integer \| string `
 
-A feature by id (a whole number) or by name.; minimum: ` 0 `
+A feature by id (a whole number) or by name. minimum: ` 0 `
 
 
-#### ` FolderId `
+#### Input JSON Schema type FolderId
 
 ` integer `
 
-A timeline folder, by id.; minimum: ` 0 `
+A timeline folder, by id. minimum: ` 0 `
 
 
-#### ` FolderIds `
+#### Input JSON Schema type FolderIds
 
-` array<integer> `
+` array< `` integer `` > `
 
-Timeline folder ids.; maxItems: ` 10000 `
+Timeline folder ids. maxItems: ` 10000 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `
 
-#### ` SlotNumber `
+#### Input JSON Schema type SlotNumber
 
 ` number `
 
@@ -176,11 +172,11 @@ What \`timeline.move\_many\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` features ` | ` array<integer> ` | Yes | The features moved, by id, in the order they now have: those given and those of the folders, each once. |
-| ` group ` | ` integer \| null ` | Yes | The folder they are in now, by id; \`null\` at the top level.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` groups ` | ` array<integer> ` | Yes | The folders moved, by id. |
-| ` position ` | ` integer ` | Yes | The slot asked for, as a whole number of at least 0.; minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` features ` | ` array< `` integer `` > ` | Yes | The features moved, by id, in the order they now have: those given and those of the folders, each once. |
+| ` group ` | ` integer \| null ` | Yes | The folder they are in now, by id; \`null\` at the top level. minimum: ` 0 `; format: ` "uint64" ` |
+| ` groups ` | ` array< `` integer `` > ` | Yes | The folders moved, by id. |
+| ` position ` | ` integer ` | Yes | The slot asked for, as a whole number of at least 0. minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` features `

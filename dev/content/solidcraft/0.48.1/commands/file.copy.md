@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/file.copy.html"
 }
 
-Copy Design File
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/file.copy.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/file.copy.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/file.copy.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/file.copy.json)
 
 ## Input JSON Schema
 
@@ -20,8 +16,8 @@ Copy or move a saved design file, as \`file.copy\` and \`file.move\` read their 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` destination ` | ` string ` | Yes | Where to put it, which also renames the file when the folder stays the same. Nothing is replaced: a call whose destination already exists is refused. Both ends must keep a supported design extension, and a design whose components or drawings link other files keeps those links pointing at the same originals in the new place.; minLength: ` 1 `; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
-| ` path ` | ` string ` | Yes | The saved design file to copy or move.; minLength: ` 1 `; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` destination ` | ` string ` | Yes | Where to put it, which also renames the file when the folder stays the same. Nothing is replaced: a call whose destination already exists is refused. Both ends must keep a supported design extension, and a design whose components or drawings link other files keeps those links pointing at the same originals in the new place. minLength: ` 1 `; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` path ` | ` string ` | Yes | The saved design file to copy or move. minLength: ` 1 `; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
 
 
 ### Exact Input JSON Schema
@@ -67,7 +63,7 @@ What \`file.copy\` and \`file.move\` return: the design file and where it is now
 | ` destination ` | ` string ` | Yes | Where that file is now. For a copy this is a second file with the same contents; for a move the original name is gone. |
 | ` path ` | ` string ` | Yes | The design file that was copied or moved. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

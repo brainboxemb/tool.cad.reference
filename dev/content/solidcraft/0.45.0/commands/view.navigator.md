@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/view.navigator.html"
 }
 
-Custom View Navigator
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/view.navigator.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.navigator.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/view.navigator.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.navigator.json)
 
 ## Input JSON Schema
 
@@ -23,34 +19,34 @@ Set the view navigator at the view's corner: its type, and for the custom one th
 | ` arrows ` | ` boolean \| null ` | No | The orbit and roll arrows around the custom navigator. Default: unchanged. |
 | ` body ` | ` string \| null ` | No | A body of the open design for the custom navigator to draw; the app keeps a snapshot of it, so it stays when the design closes. \`null\`: no body (the signed axes again). A body over 10,000 triangles, or whose thinnest width is under a fifth of its widest, is refused. Default: unchanged. |
 | ` home ` | ` boolean \| null ` | No | The Home button beside the custom navigator. Default: unchanged. |
-| ` style ` | ` NavigatorStyle \| null ` | No | The navigator: signed axes, or a custom body (the signed axes until a body is chosen). Default: unchanged. |
-| ` texture ` | ` NavigatorTexture \| null ` | No | The custom navigator's colours: the theme's (\`themed\`) or the body's own appearance and edge colour (\`modeled\`). Default: unchanged. |
+| ` style ` | [` NavigatorStyle `](#input-json-schema-type-navigatorstyle) \| ` null ` | No | The navigator: signed axes, or a custom body (the signed axes until a body is chosen). Default: unchanged. |
+| ` texture ` | [` NavigatorTexture `](#input-json-schema-type-navigatortexture) \| ` null ` | No | The custom navigator's colours: the theme's (\`themed\`) or the body's own appearance and edge colour (\`modeled\`). Default: unchanged. |
 
 
 ### Structure: ` style `
 
-- ` anyOf 1 ` — ` NavigatorStyle `
+- ` anyOf 1 ` — [` NavigatorStyle `](#input-json-schema-type-navigatorstyle)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` texture `
 
-- ` anyOf 1 ` — ` NavigatorTexture `
+- ` anyOf 1 ` — [` NavigatorTexture `](#input-json-schema-type-navigatortexture)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` NavigatorStyle `
+#### Input JSON Schema type NavigatorStyle
 
 ` string `
 
-A view navigator type.; enum: ` ["axes", "custom"] `
+A view navigator type. enum: ` ["axes", "custom"] `
 
 
-#### ` NavigatorTexture `
+#### Input JSON Schema type NavigatorTexture
 
 ` string `
 
-How the custom view navigator colours its body.; enum: ` ["themed", "modeled"] `
+How the custom view navigator colours its body. enum: ` ["themed", "modeled"] `
 
 
 ### Exact Input JSON Schema
@@ -139,34 +135,34 @@ Set the view navigator at the view's corner: its type, and for the custom one th
 | ` arrows ` | ` boolean \| null ` | No | The orbit and roll arrows around the custom navigator. Default: unchanged. |
 | ` body ` | ` string \| null ` | No | A body of the open design for the custom navigator to draw; the app keeps a snapshot of it, so it stays when the design closes. \`null\`: no body (the signed axes again). A body over 10,000 triangles, or whose thinnest width is under a fifth of its widest, is refused. Default: unchanged. |
 | ` home ` | ` boolean \| null ` | No | The Home button beside the custom navigator. Default: unchanged. |
-| ` style ` | ` NavigatorStyle \| null ` | No | The navigator: signed axes, or a custom body (the signed axes until a body is chosen). Default: unchanged. |
-| ` texture ` | ` NavigatorTexture \| null ` | No | The custom navigator's colours: the theme's (\`themed\`) or the body's own appearance and edge colour (\`modeled\`). Default: unchanged. |
+| ` style ` | [` NavigatorStyle `](#output-json-schema-type-navigatorstyle) \| ` null ` | No | The navigator: signed axes, or a custom body (the signed axes until a body is chosen). Default: unchanged. |
+| ` texture ` | [` NavigatorTexture `](#output-json-schema-type-navigatortexture) \| ` null ` | No | The custom navigator's colours: the theme's (\`themed\`) or the body's own appearance and edge colour (\`modeled\`). Default: unchanged. |
 
 
 ### Structure: ` style `
 
-- ` anyOf 1 ` — ` NavigatorStyle `
+- ` anyOf 1 ` — [` NavigatorStyle `](#output-json-schema-type-navigatorstyle)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` texture `
 
-- ` anyOf 1 ` — ` NavigatorTexture `
+- ` anyOf 1 ` — [` NavigatorTexture `](#output-json-schema-type-navigatortexture)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` NavigatorStyle `
+#### Output JSON Schema type NavigatorStyle
 
 ` string `
 
-A view navigator type.; enum: ` ["axes", "custom"] `
+A view navigator type. enum: ` ["axes", "custom"] `
 
 
-#### ` NavigatorTexture `
+#### Output JSON Schema type NavigatorTexture
 
 ` string `
 
-How the custom view navigator colours its body.; enum: ` ["themed", "modeled"] `
+How the custom view navigator colours its body. enum: ` ["themed", "modeled"] `
 
 
 ### Exact Output JSON Schema

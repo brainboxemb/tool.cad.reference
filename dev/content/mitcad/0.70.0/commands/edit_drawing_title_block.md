@@ -30,15 +30,15 @@ Sets a sheet's title block as the title block editor leaves it: its size, lines,
 
 ### Structure: ` title_block `
 
-- ` fields ` — ` array<object> `: Its fields: a label and the value shown
+- ` fields ` — ` array< `` object `` > `: Its fields: a label and the value shown
     - ` Array item ` — ` object `
 - ` height ` — ` number ` (required in this object)
-- ` images ` — ` array<object> `: Images such as a logo
+- ` images ` — ` array< `` object `` > `: Images such as a logo
     - ` Array item ` — ` object `
-- ` lines ` — ` array<array<number>> `: Thin lines \[x0, y0, x1, y1\]
-    - ` Array item ` — ` array<number> `: minItems: ` 4 `; maxItems: ` 4 `
+- ` lines ` — ` array< `` array< `` number `` > `` > `: Thin lines \[x0, y0, x1, y1\]
+    - ` Array item ` — ` array< `` number `` > `: minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` number `
-- ` projection_symbol ` — ` array<number> `: Where the projection symbol starts; minItems: ` 2 `; maxItems: ` 2 `
+- ` projection_symbol ` — ` array< `` number `` > `: Where the projection symbol starts; minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `
 - ` width ` — ` number ` (required in this object)
 

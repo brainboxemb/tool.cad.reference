@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/model.threads.html"
 }
 
-List Threads
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/model.threads.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/model.threads.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/model.threads.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/model.threads.json)
 
 ## Input JSON Schema
 
@@ -39,8 +35,8 @@ What \`model.threads\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` threads ` | ` array<ModelThread> ` | Yes | The cosmetic threads, in timeline order. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` threads ` | ` array< `[` ModelThread `](#output-json-schema-type-modelthread)` > ` | Yes | The cosmetic threads, in timeline order. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -49,11 +45,11 @@ What \`model.threads\` returns.
 
 ### Structure: ` threads `
 
-- ` Array item ` — ` ModelThread `
+- ` Array item ` — [` ModelThread `](#output-json-schema-type-modelthread)
 
 ### Referenced types
 
-#### ` ModelThread `
+#### Output JSON Schema type ModelThread
 
 ` object `
 
@@ -61,32 +57,32 @@ A cosmetic thread: on which cylinder, its size, and the threaded part of the axi
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` axis ` | ` array<number> ` | Yes | The axis direction, a unit vector.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` axis_point ` | ` array<number> ` | Yes | A point on the axis, which \`start\` and \`end\` are measured from.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` axis ` | ` array< `` number `` > ` | Yes | The axis direction, a unit vector. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` axis_point ` | ` array< `` number `` > ` | Yes | A point on the axis, which \`start\` and \`end\` are measured from. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` body ` | ` string ` | Yes | The body it is on. |
 | ` designation ` | ` string ` | Yes | Its size, such as \`M6x1\`. |
-| ` end ` | ` number ` | Yes | Where it ends (mm).; format: ` "double" ` |
-| ` feature ` | ` integer ` | Yes | The id of the thread feature.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` form ` | ` ThreadForm ` | Yes | Its form. |
-| ` hand ` | ` ThreadHand ` | Yes | Which way it turns. |
+| ` end ` | ` number ` | Yes | Where it ends (mm). format: ` "double" ` |
+| ` feature ` | ` integer ` | Yes | The id of the thread feature. minimum: ` 0 `; format: ` "uint64" ` |
+| ` form ` | [` ThreadForm `](#output-json-schema-type-threadform) | Yes | Its form. |
+| ` hand ` | [` ThreadHand `](#output-json-schema-type-threadhand) | Yes | Which way it turns. |
 | ` internal ` | ` boolean ` | Yes | Whether it is cut into a hole rather than on a shaft. |
-| ` major_diameter ` | ` number ` | Yes | Its major diameter (mm).; format: ` "double" ` |
-| ` pitch ` | ` number ` | Yes | Its pitch (mm).; format: ` "double" ` |
-| ` radius ` | ` number ` | Yes | The radius of the cylindrical face it is on (mm).; format: ` "double" ` |
-| ` start ` | ` number ` | Yes | Where the threaded part starts along the axis from \`axis\_point\` (mm).; format: ` "double" ` |
-| ` starts ` | ` integer ` | Yes | How many starts it has.; minimum: ` 0 `; format: ` "uint32" ` |
+| ` major_diameter ` | ` number ` | Yes | Its major diameter (mm). format: ` "double" ` |
+| ` pitch ` | ` number ` | Yes | Its pitch (mm). format: ` "double" ` |
+| ` radius ` | ` number ` | Yes | The radius of the cylindrical face it is on (mm). format: ` "double" ` |
+| ` start ` | ` number ` | Yes | Where the threaded part starts along the axis from \`axis\_point\` (mm). format: ` "double" ` |
+| ` starts ` | ` integer ` | Yes | How many starts it has. minimum: ` 0 `; format: ` "uint32" ` |
 
 
-#### ` ThreadForm `
+#### Output JSON Schema type ThreadForm
 
 ` string `
 
-A thread form: ISO metric 60°, metric trapezoidal 30°, Acme 29°, metric buttress 3°/30°, buttress inch 7°/45°, square, and the 55° and 60° pipe threads.; enum: ` ["metric", "trapezoidal", "acme", "buttress", "buttress_asme", "square", "bspp", "rp", "bspt", "npt"] `
+A thread form: ISO metric 60°, metric trapezoidal 30°, Acme 29°, metric buttress 3°/30°, buttress inch 7°/45°, square, and the 55° and 60° pipe threads. enum: ` ["metric", "trapezoidal", "acme", "buttress", "buttress_asme", "square", "bspp", "rp", "bspt", "npt"] `
 
 
-#### ` ThreadHand `
+#### Output JSON Schema type ThreadHand
 
-` string \| "both" `
+` string ` \| ` "both" `
 
 Which way a thread turns.
 

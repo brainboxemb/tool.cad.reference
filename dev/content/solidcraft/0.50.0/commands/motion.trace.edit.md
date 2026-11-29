@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/motion.trace.edit.html"
 }
 
-Edit Motion Trace
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/motion.trace.edit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/motion.trace.edit.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/motion.trace.edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/motion.trace.edit.json)
 
 ## Input JSON Schema
 
@@ -21,27 +17,27 @@ Change a kept associative trace's motion or sample count, or detach it, in one u
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` sketch ` | ` number \| string ` | Yes | The sketch Keep Motion Trace made, by id (a number) or name, which must still have its associative trace. |
-| ` auto_update ` | ` boolean \| null ` | No | False: the trace stops following, and its spline stays a fixed curve. Default: true.; default: ` null ` |
-| ` from ` | ` JointValue ` | No | With \`joint\`: the value the motion starts at. |
-| ` index ` | ` integer \| null ` | No | With \`joint\`: which of its values is driven (0 for a revolute's angle), below the joint's value count. Default: 0.; default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` joint ` | ` JointRef ` | No | The joint to drive, with \`from\` and \`to\`. |
-| ` samples ` | ` number ` | No | How many points the motion is sampled at: 2 to 500 (a fraction rounds). Default: the study's steps + 1, or 100 for a joint.; minimum: ` 2 `; maximum: ` 500.0 ` |
+| ` auto_update ` | ` boolean \| null ` | No | False: the trace stops following, and its spline stays a fixed curve. Default: true. default: ` null ` |
+| ` from ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | With \`joint\`: the value the motion starts at. |
+| ` index ` | ` integer \| null ` | No | With \`joint\`: which of its values is driven (0 for a revolute's angle), below the joint's value count. Default: 0. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` joint ` | [` JointRef `](#input-json-schema-type-jointref) | No | The joint to drive, with \`from\` and \`to\`. |
+| ` samples ` | ` number ` | No | How many points the motion is sampled at: 2 to 500 (a fraction rounds). Default: the study's steps + 1, or 100 for a joint. minimum: ` 2 `; maximum: ` 500.0 ` |
 | ` study ` | ` number \| string ` | No | The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. |
-| ` to ` | ` JointValue ` | No | With \`joint\`: the value the motion ends at. |
+| ` to ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | With \`joint\`: the value the motion ends at. |
 
 
 ### Referenced types
 
-#### ` JointRef `
+#### Input JSON Schema type JointRef
 
 ` number \| string `
 
 A joint's id (a number) or its name.
 
 
-#### ` JointValue `
+#### Input JSON Schema type JointValue
 
-` number \| string `
+` number ` \| ` string `
 
 A number (degrees for an angle, mm for a distance; below 1e9 in size), or an expression (text) over the design's parameters, such as "width / 2" or "30 deg".
 
@@ -146,9 +142,9 @@ What \`motion.trace.edit\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` auto_update ` | ` boolean ` | Yes | Whether the trace still follows: false once it was detached. |
-| ` sketch ` | ` integer ` | Yes | The trace's sketch, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` sketch ` | ` integer ` | Yes | The trace's sketch, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

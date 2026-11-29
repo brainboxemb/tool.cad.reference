@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/view.tool.html"
 }
 
-Navigation Tool
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/view.tool.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/view.tool.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/view.tool.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/view.tool.json)
 
 ## Input JSON Schema
 
@@ -20,14 +16,14 @@ Navigation Tool
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` tool ` | ` NavigationTool ` | Yes | \`orbit\`, \`pan\`, \`zoom\` or \`none\`. |
+| ` tool ` | [` NavigationTool `](#input-json-schema-type-navigationtool) | Yes | \`orbit\`, \`pan\`, \`zoom\` or \`none\`. |
 
 
 ### Referenced types
 
-#### ` NavigationTool `
+#### Input JSON Schema type NavigationTool
 
-` string \| "none" `
+` string ` \| ` "none" `
 
 The camera tool the viewport latches: \`view.tool\`'s \`tool\`.
 
@@ -83,9 +79,9 @@ What \`view.tool\` returns: the tool the window latches.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` tool ` | ` NavigationTool ` | Yes |  |
+| ` tool ` | [` NavigationTool `](#output-json-schema-type-navigationtool) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -94,9 +90,9 @@ What \`view.tool\` returns: the tool the window latches.
 
 ### Referenced types
 
-#### ` NavigationTool `
+#### Output JSON Schema type NavigationTool
 
-` string \| "none" `
+` string ` \| ` "none" `
 
 The camera tool the viewport latches: \`view.tool\`'s \`tool\`.
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/document.revision.html"
 }
 
-Design Revision
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/document.revision.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/document.revision.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/document.revision.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/document.revision.json)
 
 ## Input JSON Schema
 
@@ -40,8 +36,8 @@ What \`document.revision\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` document_id ` | ` string ` | Yes | This open design's id: kept while it stays open, another for each design started or opened. |
-| ` revision ` | ` integer ` | Yes | What the design was last seen under: a new number whenever the design, what is hidden or a component's uncaptured position changes, never on a selection or a view; from one counter for the whole run, so it never repeats.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` revision ` | ` integer ` | Yes | What the design was last seen under: a new number whenever the design, what is hidden or a component's uncaptured position changes, never on a selection or a view; from one counter for the whole run, so it never repeats. minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

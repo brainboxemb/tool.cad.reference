@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/render.effects.describe.html"
 }
 
-Lens and Creative Effects
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/render.effects.describe.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.effects.describe.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/render.effects.describe.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.effects.describe.json)
 
 ## Input JSON Schema
 
@@ -40,14 +36,14 @@ What \`render.effects.describe\` returns: the creative looks and photographic de
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` flare_source ` | ` string ` | Yes | Where lens flare takes its light from. |
-| ` limitations ` | ` array<string> ` | Yes |  |
-| ` looks ` | ` array<object> ` | Yes | One layer for each kind of look, with its default settings. |
-| ` maximum_look_layers ` | ` integer ` | Yes | The most look layers one job stacks.; minimum: ` 0 `; format: ` "uint32" ` |
+| ` limitations ` | ` array< `` string `` > ` | Yes |  |
+| ` looks ` | ` array< `` object `` > ` | Yes | One layer for each kind of look, with its default settings. |
+| ` maximum_look_layers ` | ` integer ` | Yes | The most look layers one job stacks. minimum: ` 0 `; format: ` "uint32" ` |
 | ` photographic_default ` | ` object ` | Yes | The photographic presentation's default settings. |
-| ` preserves ` | ` array<string> ` | Yes | What finishing never changes. |
+| ` preserves ` | ` array< `` string `` > ` | Yes | What finishing never changes. |
 | ` storage ` | ` string ` | Yes | Where a render job keeps its finishing. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` limitations `

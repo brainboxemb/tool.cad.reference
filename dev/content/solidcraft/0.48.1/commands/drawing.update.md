@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/drawing.update.html"
 }
 
-Update Drawing
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.update.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.update.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.update.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.update.json)
 
 ## Input JSON Schema
 
@@ -39,9 +35,9 @@ What \`drawing.update\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` waiting ` | ` integer ` | Yes | How many views wait to be drawn on the sheet page. For a deferred drawing a command that reads their sheet draws them too; an automatic drawing's scenes and exports draw from the model at once and leave this as it is.; minimum: ` 0 `; format: ` "uint" ` |
+| ` waiting ` | ` integer ` | Yes | How many views wait to be drawn on the sheet page. For a deferred drawing a command that reads their sheet draws them too; an automatic drawing's scenes and exports draw from the model at once and leave this as it is. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` param_warnings `

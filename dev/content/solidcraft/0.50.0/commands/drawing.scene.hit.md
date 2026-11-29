@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/drawing.scene.hit.html"
 }
 
-What Is Under a Point
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.scene.hit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.scene.hit.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.scene.hit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.scene.hit.json)
 
 ## Input JSON Schema
 
@@ -20,20 +16,20 @@ What is under a point of one sheet of the open drawing. Read-only.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` point_mm ` | ` Point2 ` | Yes | The point, in paper millimetres from the sheet's lower-left corner. |
+| ` point_mm ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The point, in paper millimetres from the sheet's lower-left corner. |
 | ` sheet ` | ` string ` | Yes | The sheet, by id or name. |
-| ` band_mm ` | ` number ` | No | How near a box's edge counts as on it, in paper millimetres: 0 or more (0 when not given).; default: ` 0.0 `; format: ` "double" ` |
+| ` band_mm ` | ` number ` | No | How near a box's edge counts as on it, in paper millimetres: 0 or more (0 when not given). default: ` 0.0 `; format: ` "double" ` |
 
 
 ### Referenced types
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -115,14 +111,14 @@ What \`drawing.scene.hit\` returns: the object, or null when the point hits noth
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` hit ` | ` HitResult \| null ` | Yes |  |
+| ` hit ` | [` HitResult `](#output-json-schema-type-hitresult) \| ` null ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` hit `
 
-- ` anyOf 1 ` — ` HitResult `
+- ` anyOf 1 ` — [` HitResult `](#output-json-schema-type-hitresult)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -131,7 +127,7 @@ What \`drawing.scene.hit\` returns: the object, or null when the point hits noth
 
 ### Referenced types
 
-#### ` HitResult `
+#### Output JSON Schema type HitResult
 
 ` object `
 

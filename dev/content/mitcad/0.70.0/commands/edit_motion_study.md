@@ -24,7 +24,7 @@ Renames a motion study, changes its steps or replaces its keys. Result: name. It
 | --- | --- | --- | --- |
 | ` cmd ` | ` "edit_motion_study" ` | Yes |  |
 | ` name ` | ` string ` | Yes | The motion study by its name |
-| ` keys ` | ` array<object> ` | No | Its keys, replacing all |
+| ` keys ` | ` array< `` object `` > ` | No | Its keys, replacing all |
 | ` new_name ` | ` string ` | No | Its new name |
 | ` steps ` | ` integer ` | No | Its number of steps; minimum: ` 1 ` |
 
@@ -34,7 +34,7 @@ Renames a motion study, changes its steps or replaces its keys. Result: name. It
 - ` Array item ` — ` object `
     - ` joint ` — ` string ` (required in this object): A joint by its uid or name
     - ` motion ` — ` string ` (required in this object): The joint's motion; enum: ` ["tx", "ty", "tz", "rx", "ry", "rz"] `
-    - ` points ` — ` array<array<not specified>> ` (required in this object): \[step, value\] points: the value (mm or radians, or an expression) at that step
+    - ` points ` — ` array< `` array<not specified> `` > ` (required in this object): \[step, value\] points: the value (mm or radians, or an expression) at that step
         - ` Array item ` — ` array<not specified> `: minItems: ` 2 `; maxItems: ` 2 `
             - ` Item 1 ` — ` number `
             - ` Item 2 ` — ` number \| string `

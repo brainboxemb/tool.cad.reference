@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/drawing.view.projected.html"
 }
 
-Projected View
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.view.projected.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.view.projected.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.view.projected.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.view.projected.json)
 
 ## Input JSON Schema
 
@@ -20,37 +16,37 @@ What \`drawing.view.projected\` takes: its parent, the side of it it sits on, an
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` parent ` | ` DrawingViewId ` | Yes |  |
-| ` side ` | ` ProjectedSide ` | Yes |  |
-| ` place ` | ` PlaceParam ` | No | Where it sits (when not given, lined up with its parent, a gap past the parent's boundary). |
+| ` parent ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
+| ` side ` | [` ProjectedSide `](#input-json-schema-type-projectedside) | Yes |  |
+| ` place ` | [` PlaceParam `](#input-json-schema-type-placeparam) | No | Where it sits (when not given, lined up with its parent, a gap past the parent's boundary). |
 
 
 ### Referenced types
 
-#### ` DrawingViewId `
+#### Input JSON Schema type DrawingViewId
 
 ` string `
 
-A view's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A view's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
-#### ` PlaceParam `
+#### Input JSON Schema type PlaceParam
 
-` object \| object `
+` object ` \| ` object `
 
 Where a saved view's centre sits on its sheet, in paper millimetres.
 
 - ` oneOf 1 ` — ` object `: At this point of the sheet, from its lower-left corner.
-    - ` at ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` at ` — ` array< `` number `` > ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
 - ` oneOf 2 ` — ` object `: Lined up with its parent, this far along the free axis (a projected view only).
     - ` aligned ` — ` number ` (required in this object): format: ` "double" `
 
-#### ` ProjectedSide `
+#### Input JSON Schema type ProjectedSide
 
 ` string `
 
-Where it sits by its parent: left, right, above or below for a projected view (the drawing's projection says which side of the model it shows), or above\_right, above\_left, below\_right or below\_left for an isometric (pictorial) view on that diagonal.; enum: ` ["left", "right", "above", "below", "above_right", "above_left", "below_right", "below_left"] `
+Where it sits by its parent: left, right, above or below for a projected view (the drawing's projection says which side of the model it shows), or above\_right, above\_left, below\_right or below\_left for an isometric (pictorial) view on that diagonal. enum: ` ["left", "right", "above", "below", "above_right", "above_left", "below_right", "below_left"] `
 
 
 ### Exact Input JSON Schema
@@ -148,19 +144,19 @@ What \`drawing.view.base\`, \`drawing.view.projected\`, \`drawing.view.auxiliary
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` boundary_mm ` | ` BoxResult ` | Yes |  |
-| ` scale ` | ` ScaleResult ` | Yes | The scale it draws at: given or fitted for a base or flat pattern view, its parent's for a projected one. |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
+| ` scale ` | [` ScaleResult `](#output-json-schema-type-scaleresult) | Yes | The scale it draws at: given or fitted for a base or flat pattern view, its parent's for a projected one. |
 | ` sheet ` | ` string ` | Yes |  |
 | ` view ` | ` string ` | Yes | The new view. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` letter ` | ` string \| null ` | No | The letter it was given, placed apart from its projection place. |
-| ` outside ` | ` array<OutsideResult> ` | No | It, when its boundary leaves the sheet's drawing space; it isn't moved back in. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` outside ` | ` array< `[` OutsideResult `](#output-json-schema-type-outsideresult)` > ` | No | It, when its boundary leaves the sheet's drawing space; it isn't moved back in. |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` outside `
 
-- ` Array item ` — ` OutsideResult `
+- ` Array item ` — [` OutsideResult `](#output-json-schema-type-outsideresult)
 
 ### Structure: ` param_warnings `
 
@@ -168,7 +164,7 @@ What \`drawing.view.base\`, \`drawing.view.projected\`, \`drawing.view.auxiliary
 
 ### Referenced types
 
-#### ` BoxResult `
+#### Output JSON Schema type BoxResult
 
 ` object `
 
@@ -176,12 +172,12 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` OutsideResult `
+#### Output JSON Schema type OutsideResult
 
 ` object `
 
@@ -189,13 +185,13 @@ A view whose boundary leaves its sheet's drawing space, and where it sits.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` boundary_mm ` | ` BoxResult ` | Yes |  |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
 | ` view ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |
 
 
-#### ` ScaleResult `
+#### Output JSON Schema type ScaleResult
 
 ` object `
 

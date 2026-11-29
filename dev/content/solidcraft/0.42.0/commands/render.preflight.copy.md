@@ -8,17 +8,15 @@
   "url": "/solidcraft/0.42.0/commands/render.preflight.copy.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/render.preflight.copy.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/render.preflight.copy.json)
+
 Copy Render Check Report
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/render.preflight.copy.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/render.preflight.copy.json)
 
 ## Input JSON Schema
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` text ` | ` string ` | Yes | Report text, bounded to 65536 UTF-8 bytes by the command handler.; minLength: ` 1 `; maxLength: ` 65536 ` |
+| ` text ` | ` string ` | Yes | Report text, bounded to 65536 UTF-8 bytes by the command handler. minLength: ` 1 `; maxLength: ` 65536 ` |
 
 
 ### Exact Input JSON Schema
@@ -49,7 +47,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` text ` | ` string ` | Yes | Report text, bounded to 65536 UTF-8 bytes by the command handler.; minLength: ` 1 `; maxLength: ` 65536 ` |
+| ` text ` | ` string ` | Yes | Report text, bounded to 65536 UTF-8 bytes by the command handler. minLength: ` 1 `; maxLength: ` 65536 ` |
 
 
 ### Exact Output JSON Schema

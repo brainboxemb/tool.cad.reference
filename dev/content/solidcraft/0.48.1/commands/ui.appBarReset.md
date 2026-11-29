@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/ui.appBarReset.html"
 }
 
-Reset App Bar
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/ui.appBarReset.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/ui.appBarReset.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/ui.appBarReset.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/ui.appBarReset.json)
 
 ## Input JSON Schema
 

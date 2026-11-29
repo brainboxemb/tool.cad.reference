@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/drawing.surface_texture.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.surface_texture.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.surface_texture.json)
+
 Surface Texture
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.surface_texture.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.surface_texture.json)
 
 ## Input JSON Schema
 

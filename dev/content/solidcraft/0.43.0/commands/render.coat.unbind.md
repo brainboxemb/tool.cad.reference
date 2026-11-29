@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.43.0/commands/render.coat.unbind.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.43.0/commands/render.coat.unbind.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.coat.unbind.json)
+
 Remove Clear Coat
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/render.coat.unbind.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.coat.unbind.json)
 
 ## Input JSON Schema
 

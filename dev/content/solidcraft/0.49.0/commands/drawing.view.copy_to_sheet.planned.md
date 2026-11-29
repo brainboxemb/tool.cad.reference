@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.49.0/commands/drawing.view.copy_to_sheet.planned.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.view.copy_to_sheet.planned.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.view.copy_to_sheet.planned.json)
+
 Copy to sheet
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.view.copy_to_sheet.planned.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.view.copy_to_sheet.planned.json)
 
 ## Input JSON Schema
 

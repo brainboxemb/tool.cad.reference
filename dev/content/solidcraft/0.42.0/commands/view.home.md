@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.42.0/commands/view.home.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/view.home.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/view.home.json)
+
 Home View
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/view.home.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/view.home.json)
 
 ## Input JSON Schema
 

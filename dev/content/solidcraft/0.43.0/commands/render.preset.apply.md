@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/render.preset.apply.html"
 }
 
-Apply Native Studio
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/render.preset.apply.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.preset.apply.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/render.preset.apply.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.preset.apply.json)
 
 ## Input JSON Schema
 
@@ -22,10 +18,10 @@ Fit a native studio to the visible product: its HDR environment, a ground, its l
 | --- | --- | --- | --- |
 | ` id ` | ` string ` | Yes | The native studio: \`NATIVE-STUDIO-\` and its number, as \`render.library.list\` with \`kind: native\_scenes\` gives it. |
 | ` name ` | ` string ` | Yes | The render setup to fit it into, saved or new. |
-| ` expected_revision ` | ` integer \| null ` | No | The design's revision when the caller resolved the studio, as \`render.preset.resolve\` gives it. If the design changed since, the call is refused: resolve it again. Apply needs it; resolve takes it to check the same way. Default: no check.; default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` replace_lighting_and_environment ` | ` boolean ` | No | Apply only: agree that the studio replaces the setup's lighting, environment and exposure. Apply refuses without it.; default: ` false ` |
-| ` replace_stage ` | ` boolean ` | No | Apply only: agree that the studio replaces a stage the setup already has. Apply refuses without it when the resolved studio says \`requires\_stage\_consent\`.; default: ` false ` |
-| ` set ` | ` object ` | No | Changes to the setup before the studio is fitted, as \`render.settings.set\` takes them: at most 15 of the setup's fields. The setup they make must render with the CPU or GPU path tracer. Default: none.; default: ` {} ` |
+| ` expected_revision ` | ` integer \| null ` | No | The design's revision when the caller resolved the studio, as \`render.preset.resolve\` gives it. If the design changed since, the call is refused: resolve it again. Apply needs it; resolve takes it to check the same way. Default: no check. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` replace_lighting_and_environment ` | ` boolean ` | No | Apply only: agree that the studio replaces the setup's lighting, environment and exposure. Apply refuses without it. default: ` false ` |
+| ` replace_stage ` | ` boolean ` | No | Apply only: agree that the studio replaces a stage the setup already has. Apply refuses without it when the resolved studio says \`requires\_stage\_consent\`. default: ` false ` |
+| ` set ` | ` object ` | No | Changes to the setup before the studio is fitted, as \`render.settings.set\` takes them: at most 15 of the setup's fields. The setup they make must render with the CPU or GPU path tracer. Default: none. default: ` {} ` |
 
 
 ### Structure: ` set `
@@ -128,19 +124,19 @@ What \`render.preset.resolve\` and \`render.preset.apply\` return: the fitted st
 | ` document_changed ` | ` boolean ` | Yes | Whether the design changed: always false for resolve; for apply, false when the setup already was the studio. |
 | ` executor ` | ` string ` | Yes | \`cpu-raytrace\` or \`gpu-path\`, matching the selected setup executor. |
 | ` id ` | ` string ` | Yes | The native studio. |
-| ` limitations ` | ` array<string> ` | Yes | The studio's limits, in sentences. |
+| ` limitations ` | ` array< `` string `` > ` | Yes | The studio's limits, in sentences. |
 | ` name ` | ` string ` | Yes | The render setup. |
-| ` preserves ` | ` array<string> ` | Yes | What it keeps. |
-| ` replaces ` | ` array<string> ` | Yes | What the studio replaces in the setup. |
+| ` preserves ` | ` array< `` string `` > ` | Yes | What it keeps. |
+| ` replaces ` | ` array< `` string `` > ` | Yes | What the studio replaces in the setup. |
 | ` requires_lighting_consent ` | ` boolean ` | Yes | Always true: applying needs \`replace\_lighting\_and\_environment\`. |
 | ` requires_stage_consent ` | ` boolean ` | Yes | Whether applying needs \`replace\_stage\`: the setup has a stage, or the patch gives one. |
 | ` resource_sha256 ` | ` string ` | Yes | The SHA-256 of the studio's HDR environment. |
-| ` revision ` | ` integer ` | Yes | The design's revision the studio was fitted at: give it to \`render.preset.apply\` as \`expected\_revision\`.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` revision ` | ` integer ` | Yes | The design's revision the studio was fitted at: give it to \`render.preset.apply\` as \`expected\_revision\`. minimum: ` 0 `; format: ` "uint64" ` |
 | ` rig_projection ` | ` not specified ` | Yes | How the studio's light rig was fitted, as \`render.library.studio.prepare\` reports it; \`null\` for a studio without a rig. |
 | ` setup ` | ` not specified ` | Yes | The setup with the studio fitted, as the render settings commands give it. |
 | ` source ` | ` object ` | Yes | The native studio's recipe, as \`render.library.describe\` gives it. |
 | ` status ` | ` string ` | Yes | Always \`resolved\_native\_projection\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` limitations `

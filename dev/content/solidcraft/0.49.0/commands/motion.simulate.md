@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/motion.simulate.html"
 }
 
-Simulate Motion
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/motion.simulate.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/motion.simulate.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/motion.simulate.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/motion.simulate.json)
 
 ## Input JSON Schema
 
@@ -20,10 +16,10 @@ Simulate the assembly's moving rigid groups as rigid bodies under gravity, throu
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` duration ` | ` number ` | Yes | Simulated time, s (\> 0, at most 3600).; format: ` "double" ` |
-| ` gravity ` | ` array \| null ` | No | Gravity, mm/s² (default \[0, 0, −9806.65\]: standard gravity along −Z).; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` output_interval ` | ` number \| null ` | No | Time between the samples returned, s (default: duration / 100, at least the step).; format: ` "double" ` |
-| ` step ` | ` number \| null ` | No | Integration step, s (default 0.001).; format: ` "double" ` |
+| ` duration ` | ` number ` | Yes | Simulated time, s (\> 0, at most 3600). format: ` "double" ` |
+| ` gravity ` | ` array \| null ` | No | Gravity, mm/s² (default \[0, 0, −9806.65\]: standard gravity along −Z). minItems: ` 3 `; maxItems: ` 3 ` |
+| ` output_interval ` | ` number \| null ` | No | Time between the samples returned, s (default: duration / 100, at least the step). format: ` "double" ` |
+| ` step ` | ` number \| null ` | No | Integration step, s (default 0.001). format: ` "double" ` |
 
 
 ### Structure: ` gravity `
@@ -89,21 +85,21 @@ What \`motion.simulate\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` groups ` | ` array<SimulatedGroup> ` | Yes |  |
-| ` joints ` | ` array<integer> ` | Yes | The joints simulated (between two rigid groups, one at least moving), by id. |
-| ` links ` | ` array<integer> ` | Yes | The motion links simulated, by index. |
-| ` max_constraint_error ` | ` number ` | Yes | Maximum absolute constraint-equation residual at output samples. Translation equations use mm. Angular links use radians, and axis alignment equations use dimensionless residuals.; format: ` "double" ` |
-| ` redundant_equations ` | ` integer ` | Yes | Joint equations that repeat others (a planar linkage of revolutes).; minimum: ` 0 `; format: ` "uint" ` |
-| ` samples ` | ` array<SimulationSample> ` | Yes |  |
-| ` steps ` | ` integer ` | Yes | Integration steps taken.; minimum: ` 0 `; format: ` "uint" ` |
+| ` groups ` | ` array< `[` SimulatedGroup `](#output-json-schema-type-simulatedgroup)` > ` | Yes |  |
+| ` joints ` | ` array< `` integer `` > ` | Yes | The joints simulated (between two rigid groups, one at least moving), by id. |
+| ` links ` | ` array< `` integer `` > ` | Yes | The motion links simulated, by index. |
+| ` max_constraint_error ` | ` number ` | Yes | Maximum absolute constraint-equation residual at output samples. Translation equations use mm. Angular links use radians, and axis alignment equations use dimensionless residuals. format: ` "double" ` |
+| ` redundant_equations ` | ` integer ` | Yes | Joint equations that repeat others (a planar linkage of revolutes). minimum: ` 0 `; format: ` "uint" ` |
+| ` samples ` | ` array< `[` SimulationSample `](#output-json-schema-type-simulationsample)` > ` | Yes |  |
+| ` steps ` | ` integer ` | Yes | Integration steps taken. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
-| ` warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` groups `
 
-- ` Array item ` — ` SimulatedGroup `
+- ` Array item ` — [` SimulatedGroup `](#output-json-schema-type-simulatedgroup)
 
 ### Structure: ` joints `
 
@@ -119,7 +115,7 @@ What \`motion.simulate\` returns.
 
 ### Structure: ` samples `
 
-- ` Array item ` — ` SimulationSample `
+- ` Array item ` — [` SimulationSample `](#output-json-schema-type-simulationsample)
 
 ### Structure: ` warnings `
 
@@ -127,7 +123,7 @@ What \`motion.simulate\` returns.
 
 ### Referenced types
 
-#### ` GroupPose `
+#### Output JSON Schema type GroupPose
 
 ` object `
 
@@ -136,14 +132,14 @@ A rigid group's frame at one time (world, mm): its origin and unit axes.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` group ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` origin ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` y ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` z ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` y ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` z ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` JointValues `
+#### Output JSON Schema type JointValues
 
 ` object `
 
@@ -152,11 +148,11 @@ A joint's values at one time, in the units \`joint.list\` gives (degrees and mm)
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` joint ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` values ` | ` array<number> ` | Yes |  |
+| ` values ` | ` array< `` number `` > ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` SimulatedGroup `
+#### Output JSON Schema type SimulatedGroup
 
 ` object `
 
@@ -166,11 +162,11 @@ A moving rigid group of the run.
 | --- | --- | --- | --- |
 | ` group ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` mass_kg ` | ` number ` | Yes | format: ` "double" ` |
-| ` occurrences ` | ` array<integer> ` | Yes | Its occurrences (as \`assembly.mass\_properties\` lists them). |
+| ` occurrences ` | ` array< `` integer `` > ` | Yes | Its occurrences (as \`assembly.mass\_properties\` lists them). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` SimulationEnergy `
+#### Output JSON Schema type SimulationEnergy
 
 ` object `
 
@@ -179,11 +175,11 @@ Energies at one time, J.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` kinetic ` | ` number ` | Yes | format: ` "double" ` |
-| ` potential ` | ` number ` | Yes | Gravity's potential energy, zero at the world origin.; format: ` "double" ` |
+| ` potential ` | ` number ` | Yes | Gravity's potential energy, zero at the world origin. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` SimulationSample `
+#### Output JSON Schema type SimulationSample
 
 ` object `
 
@@ -191,10 +187,10 @@ The assembly at one time.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` energy ` | ` SimulationEnergy ` | Yes |  |
-| ` groups ` | ` array<GroupPose> ` | Yes | Every moving rigid group's frame. |
-| ` joints ` | ` array<JointValues> ` | Yes |  |
-| ` time ` | ` number ` | Yes | s.; format: ` "double" ` |
+| ` energy ` | [` SimulationEnergy `](#output-json-schema-type-simulationenergy) | Yes |  |
+| ` groups ` | ` array< `[` GroupPose `](#output-json-schema-type-grouppose)` > ` | Yes | Every moving rigid group's frame. |
+| ` joints ` | ` array< `[` JointValues `](#output-json-schema-type-jointvalues)` > ` | Yes |  |
+| ` time ` | ` number ` | Yes | s. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

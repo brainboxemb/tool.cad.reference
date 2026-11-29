@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/view.render_stage.html"
 }
 
-Render Stage
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/view.render_stage.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/view.render_stage.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/view.render_stage.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/view.render_stage.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ Render Stage
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` stage ` | ` RenderStage ` | Yes | \`look\`, \`light\`, \`frame\` or \`output\`. |
+| ` stage ` | [` RenderStage `](#input-json-schema-type-renderstage) | Yes | \`look\`, \`light\`, \`frame\` or \`output\`. |
 
 
 ### Referenced types
 
-#### ` RenderStage `
+#### Input JSON Schema type RenderStage
 
 ` string `
 
-Which stage of the Render workspace's stage list the window shows. The names are the keys the window's own stages are kept under.; enum: ` ["look", "light", "frame", "output"] `
+Which stage of the Render workspace's stage list the window shows. The names are the keys the window's own stages are kept under. enum: ` ["look", "light", "frame", "output"] `
 
 
 ### Exact Input JSON Schema
@@ -73,17 +69,17 @@ What \`view.render\_stage\` returns: the stage the window shows. The command rea
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` stage ` | ` RenderStage ` | Yes |  |
+| ` stage ` | [` RenderStage `](#output-json-schema-type-renderstage) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
 ### Referenced types
 
-#### ` RenderStage `
+#### Output JSON Schema type RenderStage
 
 ` string `
 
-Which stage of the Render workspace's stage list the window shows. The names are the keys the window's own stages are kept under.; enum: ` ["look", "light", "frame", "output"] `
+Which stage of the Render workspace's stage list the window shows. The names are the keys the window's own stages are kept under. enum: ` ["look", "light", "frame", "output"] `
 
 
 ### Exact Output JSON Schema

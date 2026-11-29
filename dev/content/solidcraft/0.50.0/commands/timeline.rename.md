@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/timeline.rename.html"
 }
 
-Rename
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/timeline.rename.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/timeline.rename.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/timeline.rename.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/timeline.rename.json)
 
 ## Input JSON Schema
 
@@ -20,24 +16,24 @@ Rename a feature; references to it (a sketch used by an extrude, a body name in 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` feature ` | ` FeatureRef ` | Yes | The feature, by id or name. |
-| ` name ` | ` NewName ` | Yes | The new name. Another feature may not have it. |
+| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | Yes | The feature, by id or name. |
+| ` name ` | [` NewName `](#input-json-schema-type-newname) | Yes | The new name. Another feature may not have it. |
 
 
 ### Referenced types
 
-#### ` FeatureRef `
+#### Input JSON Schema type FeatureRef
 
 ` integer \| string `
 
-A feature by id (a whole number) or by name.; minimum: ` 0 `
+A feature by id (a whole number) or by name. minimum: ` 0 `
 
 
-#### ` NewName `
+#### Input JSON Schema type NewName
 
 ` string `
 
-Text with something in it besides whitespace, at most 128 characters long once the whitespace around it is trimmed.; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+Text with something in it besides whitespace, at most 128 characters long once the whitespace around it is trimmed. pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
 
 ### Exact Input JSON Schema
@@ -89,10 +85,10 @@ What \`timeline.rename\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` feature ` | ` integer ` | Yes | The feature, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` feature ` | ` integer ` | Yes | The feature, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | Its name now, without the whitespace around it. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

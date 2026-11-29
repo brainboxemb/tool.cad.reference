@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/sketch.finish.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.finish.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.finish.json)
+
 Finish Sketch
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.finish.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.finish.json)
 
 ## Input JSON Schema
 
@@ -44,12 +42,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Finish keeps the model reply and reports the drawing-owned receiver as a sheet reading.
 
-- ` anyOf 1 ` — ` FinishResult `
-- ` anyOf 2 ` — ` Reading `
+- ` anyOf 1 ` — [` FinishResult `](#output-json-schema-type-finishresult)
+- ` anyOf 2 ` — [` Reading `](#output-json-schema-type-reading)
 
 ### Referenced types
 
-#### ` FinishResult `
+#### Output JSON Schema type FinishResult
 
 ` object `
 
@@ -60,10 +58,10 @@ Finish keeps the model reply and reports the drawing-owned receiver as a sheet r
 | ` profiles ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` integer \| null ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
-#### ` Point `
+#### Output JSON Schema type Point
 
 ` object `
 
@@ -71,13 +69,13 @@ Finish keeps the model reply and reports the drawing-owned receiver as a sheet r
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` fixed ` | ` boolean ` | Yes |  |
 | ` id ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Reading `
+#### Output JSON Schema type Reading
 
 ` object `
 
@@ -85,18 +83,18 @@ Finish keeps the model reply and reports the drawing-owned receiver as a sheet r
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes |  |
-| ` curves ` | ` array<string> ` | Yes |  |
+| ` constraints ` | ` array< `` string `` > ` | Yes |  |
+| ` curves ` | ` array< `` string `` > ` | Yes |  |
 | ` dof ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` drawing ` | ` string ` | Yes |  |
 | ` editing ` | ` boolean ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` points ` | ` array<Point> ` | Yes |  |
+| ` points ` | ` array< `[` Point `](#output-json-schema-type-point)` > ` | Yes |  |
 | ` sheet ` | ` string ` | Yes |  |
 | ` sketch ` | ` string ` | Yes |  |
 | ` solved ` | ` boolean ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` sketching_view ` | ` integer \| null ` | No | Stable host Sheet tile; distinct from the drawing view owning the geometry.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` sketching_view ` | ` integer \| null ` | No | Stable host Sheet tile; distinct from the drawing view owning the geometry. minimum: ` 0 `; format: ` "uint64" ` |
 | ` view ` | ` string \| null ` | No | The view it belongs to; left out for a sheet's own sketch. |
 
 

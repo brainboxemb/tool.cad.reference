@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/note.add.html"
 }
 
-Add Note
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/note.add.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/note.add.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/note.add.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/note.add.json)
 
 ## Input JSON Schema
 
@@ -21,19 +17,19 @@ Anchor a new note to a point in model space.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` text ` | ` string ` | Yes | The note's text (may span lines). |
-| ` anchor ` | ` Point3 ` | No | The point the note is anchored to: \`\[x, y, z\]\` (mm). Without it the note lands where the selection points (the picked point, a body, a construction point or a sketch point), or at the origin when nothing is selected. |
-| ` hidden ` | ` boolean ` | No | Save the note hidden: kept with the design but not drawn.; default: ` false ` |
+| ` anchor ` | [` Point3 `](#input-json-schema-type-point3) | No | The point the note is anchored to: \`\[x, y, z\]\` (mm). Without it the note lands where the selection points (the picked point, a body, a construction point or a sketch point), or at the origin when nothing is selected. |
+| ` hidden ` | ` boolean ` | No | Save the note hidden: kept with the design but not drawn. default: ` false ` |
 
 
 ### Referenced types
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `

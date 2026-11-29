@@ -1,0 +1,38 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceKind": "change-detail",
+  "referenceVersion": "0.50.0",
+  "title": "canvas.to_sketch — registry changes",
+  "type": "reference",
+  "url": "/solidcraft/0.50.0/changes/registry-canvas.to_sketch.html"
+}
+
+**Changed** · 0.49.0 → 0.50.0
+
+[Back to version changes](../changes.md)
+
+[Previous command](../../0.49.0/commands/canvas.to_sketch.md)
+
+[Current command](../commands/canvas.to_sketch.md)
+
+## Registry fields
+
+| Field or JSON Pointer | 0.49.0 | 0.50.0 |
+| --- | --- | --- |
+| ` params ` | See value pair 1 | See value pair 1 |
+
+#### Value pair 1: ` params `
+
+**0.49.0**
+
+```json
+"canvas?: id or name (default: the last canvas); name?: the new sketch's name. Traces the canvas image (dark drawing on a light background, or the reverse) into a new sketch on the canvas plane, lying exactly on the image: lines, splines and holes"
+```
+
+**0.50.0**
+
+```json
+"canvas?: id or name (default: the last canvas); name?: the new sketch's name. Traces the canvas image (dark drawing on a light background, or the reverse) into a new sketch on the canvas plane, lying exactly on the image: lines, splines and holes. at?: [x, y] a point on the canvas plane (mm); given, only the region joined to that point whose colour is within tolerance of the colour there is traced; tolerance?: colour difference 0-100 (default 20), with at"
+```
+
+Native metadata comparison only; runtime compatibility is not verified.

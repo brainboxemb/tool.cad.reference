@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/component.rename.html"
 }
 
-Rename Component
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/component.rename.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/component.rename.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/component.rename.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/component.rename.json)
 
 ## Input JSON Schema
 
@@ -20,20 +16,20 @@ Rename a component, or the design itself (id 0). Placements still named after it
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` ComponentRef ` | Yes | The component, by id or name (0 or \`"root"\` for the design). |
-| ` name ` | ` ComponentName ` | Yes | The new name. |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component, by id or name (0 or \`"root"\` for the design). |
+| ` name ` | [` ComponentName `](#input-json-schema-type-componentname) | Yes | The new name. |
 
 
 ### Referenced types
 
-#### ` ComponentName `
+#### Input JSON Schema type ComponentName
 
 ` string `
 
-Text with something in it; once surrounding blanks are cut, at most 128 characters.; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+Text with something in it; once surrounding blanks are cut, at most 128 characters. pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
@@ -88,10 +84,10 @@ What \`component.rename\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | Its name now, trimmed. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

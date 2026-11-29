@@ -25,7 +25,7 @@ Where a dimension's value is shown. Its reference: model\_reference \{"command":
 | ` cmd ` | ` "sketch.set_dimension_text" ` | Yes |  |
 | ` dimension ` | ` string ` | Yes | The dimension (k\<n\>) |
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` text ` | ` array<number> ` | Yes | Where: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
+| ` text ` | ` array< `` number `` > ` | Yes | Where: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` text `

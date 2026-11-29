@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/drawing.view.inspect.html"
 }
 
-Inspect Drawing View
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.view.inspect.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.view.inspect.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.view.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.view.inspect.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ What \`drawing.view.inspect\` takes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` view ` | ` DrawingViewId ` | Yes |  |
+| ` view ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DrawingViewId `
+#### Input JSON Schema type DrawingViewId
 
 ` string `
 
-A view's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A view's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
 ### Exact Input JSON Schema
@@ -67,28 +63,28 @@ What \`drawing.view.inspect\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` balloons ` | ` array<string> ` | Yes | Its balloons' ids, in id order. |
-| ` boundary_mm ` | ` BoxResult ` | Yes | Where it sits on its sheet: its extents grown by \`reference\_shown\_percent\`, at its scale, with the model's middle on its centre; a placeholder 20 mm each way when there's nothing to measure. |
-| ` choices ` | ` ChoicesResult ` | Yes |  |
-| ` dimensions ` | ` array<string> ` | Yes | Its dimensions' ids, in id order. |
-| ` direction ` | ` ViewResult ` | Yes | Which way it looks, as resolved through its parents. |
-| ` extents ` | ` ExtentsResult ` | Yes | The extents on its plane of what it shows. |
+| ` balloons ` | ` array< `` string `` > ` | Yes | Its balloons' ids, in id order. |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes | Where it sits on its sheet: its extents grown by \`reference\_shown\_percent\`, at its scale, with the model's middle on its centre; a placeholder 20 mm each way when there's nothing to measure. |
+| ` choices ` | [` ChoicesResult `](#output-json-schema-type-choicesresult) | Yes |  |
+| ` dimensions ` | ` array< `` string `` > ` | Yes | Its dimensions' ids, in id order. |
+| ` direction ` | [` ViewResult `](#output-json-schema-type-viewresult) | Yes | Which way it looks, as resolved through its parents. |
+| ` extents ` | [` ExtentsResult `](#output-json-schema-type-extentsresult) | Yes | The extents on its plane of what it shows. |
 | ` kind ` | ` string ` | Yes | \`base\`, \`projected\`, \`section\`, \`pictorial\`, \`auxiliary\` or \`flat\`. |
-| ` place ` | ` PlaceParam ` | Yes |  |
+| ` place ` | [` PlaceParam `](#output-json-schema-type-placeparam) | Yes |  |
 | ` reference_shown_percent ` | ` number ` | Yes | format: ` "double" ` |
-| ` settings ` | ` SettingsResult ` | Yes |  |
+| ` settings ` | [` SettingsResult `](#output-json-schema-type-settingsresult) | Yes |  |
 | ` sheet ` | ` string ` | Yes |  |
 | ` source ` | ` string ` | Yes | The design it draws: its own source, or its base view's. |
 | ` view ` | ` string ` | Yes |  |
-| ` centre_lines ` | ` array<string> ` | No | Its manual centre lines, in id order; absent when there are none. |
-| ` centre_marks ` | ` array<string> ` | No | Its manual centre marks, in id order; absent when there are none. |
+| ` centre_lines ` | ` array< `` string `` > ` | No | Its manual centre lines, in id order; absent when there are none. |
+| ` centre_marks ` | ` array< `` string `` > ` | No | Its manual centre marks, in id order; absent when there are none. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` label ` | ` LabelResult \| null ` | No | Its label, when it has one. |
+| ` label ` | [` LabelResult `](#output-json-schema-type-labelresult) \| ` null ` | No | Its label, when it has one. |
 | ` linked ` | ` not specified ` | No | A projected or pictorial view's display settings: \`true\` when all follow its parent, \`false\` when none does, \`"partly"\` otherwise. None for a base view. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 | ` parent ` | ` string \| null ` | No |  |
 | ` side ` | ` string \| null ` | No | The side of its parent a projected view sits on, or the diagonal a pictorial view sits on. |
-| ` toward ` | ` array \| null ` | No | The side of its parent an auxiliary view sits on: a unit \`\[dx, dy\]\` on the parent's paper.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` toward ` | ` array \| null ` | No | The side of its parent an auxiliary view sits on: a unit \`\[dx, dy\]\` on the parent's paper. minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` balloons `
@@ -109,7 +105,7 @@ What \`drawing.view.inspect\` returns.
 
 ### Structure: ` label `
 
-- ` anyOf 1 ` — ` LabelResult `
+- ` anyOf 1 ` — [` LabelResult `](#output-json-schema-type-labelresult)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -122,7 +118,7 @@ What \`drawing.view.inspect\` returns.
 
 ### Referenced types
 
-#### ` BoxResult `
+#### Output JSON Schema type BoxResult
 
 ` object `
 
@@ -130,12 +126,12 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` ChoicesResult `
+#### Output JSON Schema type ChoicesResult
 
 ` object `
 
@@ -143,12 +139,12 @@ The values a window offers for a view's settings.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` scale ` | ` array<string> ` | Yes | ISO 5455's preset scales, largest first. |
-| ` visual_style ` | ` array<string> ` | Yes |  |
+| ` scale ` | ` array< `` string `` > ` | Yes | ISO 5455's preset scales, largest first. |
+| ` visual_style ` | ` array< `` string `` > ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` ConfigurationResult `
+#### Output JSON Schema type ConfigurationResult
 
 ` object `
 
@@ -156,16 +152,16 @@ A view's configuration as inspect shows it: the setting, and what it draws.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` drawn ` | ` DrawnRowResult \| null ` | Yes | The row it draws: the one it names, or for \`"active"\` the design's active row while the design matches it. Null when it draws none: the row is no longer in the design or can't be applied to it, or the design matches none of its rows. |
-| ` from ` | ` FromResult ` | Yes |  |
+| ` drawn ` | [` DrawnRowResult `](#output-json-schema-type-drawnrowresult) \| ` null ` | Yes | The row it draws: the one it names, or for \`"active"\` the design's active row while the design matches it. Null when it draws none: the row is no longer in the design or can't be applied to it, or the design matches none of its rows. |
+| ` from ` | [` FromResult `](#output-json-schema-type-fromresult) | Yes |  |
 | ` set ` | ` any ` | Yes |  |
 | ` value ` | ` any ` | Yes |  |
-| ` errors ` | ` array<string> ` | No | The features its row fails to build that the design builds, each as \`name: error\`, as \`config.activate\` lists them. |
+| ` errors ` | ` array< `` string `` > ` | No | The features its row fails to build that the design builds, each as \`name: error\`, as \`config.activate\` lists them. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` parent ` | ` string \| null ` | No |  |
 
 
-#### ` DrawnJointResult `
+#### Output JSON Schema type DrawnJointResult
 
 ` object `
 
@@ -175,11 +171,11 @@ One joint as a view in a position of its own draws it.
 | --- | --- | --- | --- |
 | ` joint ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
-| ` values ` | ` array<number> ` | Yes |  |
+| ` values ` | ` array< `` number `` > ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` DrawnRowResult `
+#### Output JSON Schema type DrawnRowResult
 
 ` object `
 
@@ -192,7 +188,7 @@ A row of the design's configuration table as a view draws it.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` ExtentsResult `
+#### Output JSON Schema type ExtentsResult
 
 ` object `
 
@@ -200,17 +196,17 @@ A view's extents on its own plane, in model millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` error_mm ` | ` number ` | Yes | How far the display mesh may lie inside a curved face: the largest display tolerance.; format: ` "double" ` |
-| ` max ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` error_mm ` | ` number ` | Yes | How far the display mesh may lie inside a curved face: the largest display tolerance. format: ` "double" ` |
+| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` provenance ` | ` string ` | Yes | \`display\_mesh\` or \`flat\_pattern\`; with a placeholder, why: \`past\_walk\_limit\`, \`no\_bodies\`, \`not\_placed\`, \`nothing\_chosen\` or \`no\_flat\`. |
 | ` status ` | ` string ` | Yes | \`approximate\`: measured on the display mesh; \`exact\`: a flat pattern view's flat; \`placeholder\`: nothing to measure, so the box is the placeholder's. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` FromResult `
+#### Output JSON Schema type FromResult
 
-` string \| "sheet" \| "drawing" `
+` string ` \| ` "sheet" ` \| ` "drawing" `
 
 Where a setting's value comes from.
 
@@ -218,7 +214,7 @@ Where a setting's value comes from.
 - ` oneOf 2 ` — ` "sheet" `: No view of the chain sets it: the view's sheet does.
 - ` oneOf 3 ` — ` "drawing" `: No view of the chain nor its sheet sets it: the drawing does.
 
-#### ` LabelResult `
+#### Output JSON Schema type LabelResult
 
 ` object `
 
@@ -235,26 +231,26 @@ A view's label as inspect answers it (#13044).
 | ` shown ` | ` boolean ` | Yes |  |
 | ` text ` | ` string \| null ` | Yes | What it reads on the sheet, a line for each part shown; null when it isn't drawn. |
 | ` words ` | ` string ` | Yes |  |
-| ` box_mm ` | ` BoxResult \| null ` | No | The box round it on the sheet, when it is drawn and its text is set. |
+| ` box_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) \| ` null ` | No | The box round it on the sheet, when it is drawn and its text is set. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` offset ` | ` array \| null ` | No | From the view's centre; none: above the view.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` offset ` | ` array \| null ` | No | From the view's centre; none: above the view. minItems: ` 2 `; maxItems: ` 2 ` |
 
 
-#### ` PlaceParam `
+#### Output JSON Schema type PlaceParam
 
-` object \| object `
+` object ` \| ` object `
 
 Where a saved view's centre sits on its sheet, in paper millimetres.
 
 - ` oneOf 1 ` — ` object `: At this point of the sheet, from its lower-left corner.
-    - ` at ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` at ` — ` array< `` number `` > ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 2 ` — ` object `: Lined up with its parent, this far along the free axis (a projected view only).
     - ` aligned ` — ` number ` (required in this object): format: ` "double" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 
-#### ` PoseResult `
+#### Output JSON Schema type PoseResult
 
 ` object `
 
@@ -262,17 +258,17 @@ A view's position as inspect shows it: the setting, and for a position of its ow
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` from ` | ` FromResult ` | Yes |  |
+| ` from ` | [` FromResult `](#output-json-schema-type-fromresult) | Yes |  |
 | ` set ` | ` any ` | Yes |  |
 | ` value ` | ` any ` | Yes |  |
 | ` drawn ` | ` array \| null ` | No | The joints it draws, at the values they take once driven (a value past a limit draws at the limit), in degrees and mm. Empty when the joints can't be driven. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` parent ` | ` string \| null ` | No |  |
 | ` skipped ` | ` array \| null ` | No | The ids of the joints it names that the design no longer has. |
-| ` study ` | ` StudyStepResult \| null ` | No | The motion study step it draws, for a step of a study the design has: a saved step past the study's end draws its last. |
+| ` study ` | [` StudyStepResult `](#output-json-schema-type-studystepresult) \| ` null ` | No | The motion study step it draws, for a step of a study the design has: a saved step past the study's end draws its last. |
 
 
-#### ` SettingResult `
+#### Output JSON Schema type SettingResult
 
 ` object `
 
@@ -280,14 +276,14 @@ One of a saved view's settings: its value, where it comes from (the parent's id 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` from ` | ` FromResult ` | Yes |  |
+| ` from ` | [` FromResult `](#output-json-schema-type-fromresult) | Yes |  |
 | ` set ` | ` string \| null ` | Yes |  |
 | ` value ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` parent ` | ` string \| null ` | No |  |
 
 
-#### ` SettingResult2 `
+#### Output JSON Schema type SettingResult2
 
 ` object `
 
@@ -295,14 +291,14 @@ One of a saved view's settings: its value, where it comes from (the parent's id 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` from ` | ` FromResult ` | Yes |  |
+| ` from ` | [` FromResult `](#output-json-schema-type-fromresult) | Yes |  |
 | ` set ` | ` boolean \| null ` | Yes |  |
 | ` value ` | ` boolean ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` parent ` | ` string \| null ` | No |  |
 
 
-#### ` SettingResult3 `
+#### Output JSON Schema type SettingResult3
 
 ` object `
 
@@ -310,14 +306,14 @@ One of a saved view's settings: its value, where it comes from (the parent's id 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` from ` | ` FromResult ` | Yes |  |
+| ` from ` | [` FromResult `](#output-json-schema-type-fromresult) | Yes |  |
 | ` set ` | ` array \| null ` | Yes |  |
 | ` value ` | ` array \| null ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` parent ` | ` string \| null ` | No |  |
 
 
-#### ` SettingResult4 `
+#### Output JSON Schema type SettingResult4
 
 ` object `
 
@@ -325,14 +321,14 @@ One of a saved view's settings: its value, where it comes from (the parent's id 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` from ` | ` FromResult ` | Yes |  |
+| ` from ` | [` FromResult `](#output-json-schema-type-fromresult) | Yes |  |
 | ` set ` | ` any ` | Yes |  |
 | ` value ` | ` any ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` parent ` | ` string \| null ` | No |  |
 
 
-#### ` SettingsResult `
+#### Output JSON Schema type SettingsResult
 
 ` object `
 
@@ -340,21 +336,21 @@ A saved view's settings.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` configuration ` | ` ConfigurationResult ` | Yes | The configuration of the design it draws: \`"active"\`, or \`\{"row": id\}\` for a row of the design's configuration table. |
-| ` exploded ` | ` SettingResult4 ` | Yes | The state of the assembly it draws: \`"assembled"\`, or \`\{"view": id\}\` for an exploded view. |
-| ` hide ` | ` SettingResult3 ` | Yes | Occurrence paths it leaves out, with everything under them: none when null. |
-| ` line_group ` | ` SettingResult ` | Yes | The ISO 128 line group it is drawn in, by its wide line. |
-| ` occurrences ` | ` SettingResult3 ` | Yes | The occurrence subtrees it draws: every body when null. |
-| ` pose ` | ` PoseResult ` | Yes | The position of its assembly it draws: \`"designed"\`, \`\{"joints": \[...\]\}\` as saved (radians and mm), or \`\{"study": \{"id": .., "step": ..\}\}\`. |
-| ` reference_hides_model ` | ` SettingResult2 ` | Yes |  |
-| ` reference_style ` | ` SettingResult ` | Yes |  |
-| ` scale ` | ` SettingResult ` | Yes |  |
-| ` tangent_edges ` | ` SettingResult ` | Yes |  |
-| ` visual_style ` | ` SettingResult ` | Yes |  |
+| ` configuration ` | [` ConfigurationResult `](#output-json-schema-type-configurationresult) | Yes | The configuration of the design it draws: \`"active"\`, or \`\{"row": id\}\` for a row of the design's configuration table. |
+| ` exploded ` | [` SettingResult4 `](#output-json-schema-type-settingresult4) | Yes | The state of the assembly it draws: \`"assembled"\`, or \`\{"view": id\}\` for an exploded view. |
+| ` hide ` | [` SettingResult3 `](#output-json-schema-type-settingresult3) | Yes | Occurrence paths it leaves out, with everything under them: none when null. |
+| ` line_group ` | [` SettingResult `](#output-json-schema-type-settingresult) | Yes | The ISO 128 line group it is drawn in, by its wide line. |
+| ` occurrences ` | [` SettingResult3 `](#output-json-schema-type-settingresult3) | Yes | The occurrence subtrees it draws: every body when null. |
+| ` pose ` | [` PoseResult `](#output-json-schema-type-poseresult) | Yes | The position of its assembly it draws: \`"designed"\`, \`\{"joints": \[...\]\}\` as saved (radians and mm), or \`\{"study": \{"id": .., "step": ..\}\}\`. |
+| ` reference_hides_model ` | [` SettingResult2 `](#output-json-schema-type-settingresult2) | Yes |  |
+| ` reference_style ` | [` SettingResult `](#output-json-schema-type-settingresult) | Yes |  |
+| ` scale ` | [` SettingResult `](#output-json-schema-type-settingresult) | Yes |  |
+| ` tangent_edges ` | [` SettingResult `](#output-json-schema-type-settingresult) | Yes |  |
+| ` visual_style ` | [` SettingResult `](#output-json-schema-type-settingresult) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` StudyStepResult `
+#### Output JSON Schema type StudyStepResult
 
 ` object `
 
@@ -368,7 +364,7 @@ A motion study's step as a view draws it.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` ViewResult `
+#### Output JSON Schema type ViewResult
 
 ` object `
 
@@ -376,10 +372,10 @@ The view's basis as resolved: its name when it has one, the line of sight and th
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` direction ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` y ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` direction ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` y ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` named ` | ` string \| null ` | No |  |
 

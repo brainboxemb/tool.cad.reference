@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/storage.set.html"
 }
 
-Set Plugin Data
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/storage.set.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/storage.set.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/storage.set.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/storage.set.json)
 
 ## Input JSON Schema
 
@@ -51,8 +47,8 @@ What a write left.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | The main document's size, written out.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` format ` | ` integer ` | Yes | The format the data is now saved in: the running plugin's.; minimum: ` 0 `; format: ` "uint32" ` |
+| ` bytes ` | ` integer ` | Yes | The main document's size, written out. minimum: ` 0 `; format: ` "uint64" ` |
+| ` format ` | ` integer ` | Yes | The format the data is now saved in: the running plugin's. minimum: ` 0 `; format: ` "uint32" ` |
 | ` plugin ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 

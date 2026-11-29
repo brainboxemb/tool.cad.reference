@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.50.0/commands/drawing.annotations.align.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.annotations.align.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.annotations.align.json)
+
 Align Annotations
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.annotations.align.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.annotations.align.json)
 
 ## Input JSON Schema
 

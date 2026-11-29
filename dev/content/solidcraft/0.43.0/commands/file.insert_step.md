@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/file.insert_step.html"
 }
 
-Insert STEP
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/file.insert_step.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/file.insert_step.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/file.insert_step.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/file.insert_step.json)
 
 ## Input JSON Schema
 
@@ -20,66 +16,66 @@ Insert a STEP, IGES, FreeCAD or Rhino file into the design as an Import base fea
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` path ` | ` string ` | Yes | The file to insert: \`.step\`, \`.stp\`, \`.igs\`, \`.iges\`, \`.fcstd\` or \`.3dm\` (any case), not blank and fewer than 4096 UTF-8 bytes. Any other kind of file is refused.; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` path ` | ` string ` | Yes | The file to insert: \`.step\`, \`.stp\`, \`.igs\`, \`.iges\`, \`.fcstd\` or \`.3dm\` (any case), not blank and fewer than 4096 UTF-8 bytes. Any other kind of file is refused. maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
 | ` folder ` | ` boolean \| null ` | No | true puts an import that brings more than one item into the history (its Import feature and the rigid joints holding its parts) into a new history folder named \`Group #N\`. Default: false. |
-| ` history ` | ` HistoryParam \| null ` | No | For a FreeCAD file: its sketches and features rebuilt as SolidCraft features (the default), or only its solids as one Import feature. |
-| ` matrix ` | ` MoveMatrixExprs \| null ` | No | Where the import goes in the active component, as a rigid move applied after \`up\`: a row-major 3×4 (12 numbers) or 4×4 (16 numbers) matrix, flat or as rows, as \`occurrence.move\` takes it; its translation column may be length expressions that name parameters, which the import then follows (#8192). The reply gives the placement it made as \`transform\`. |
-| ` name ` | ` string \| null ` | No | The Import feature's name, and the new component's. Default (also when blank): the root product's name in the file, else the file's.; default: ` null ` |
-| ` names ` | ` NamesParam \| null ` | No | What the file's bodies are named after: \`auto\` (the default), \`solid\`, \`product\` or \`instance\`. |
+| ` history ` | [` HistoryParam `](#input-json-schema-type-historyparam) \| ` null ` | No | For a FreeCAD file: its sketches and features rebuilt as SolidCraft features (the default), or only its solids as one Import feature. |
+| ` matrix ` | [` MoveMatrixExprs `](#input-json-schema-type-movematrixexprs) \| ` null ` | No | Where the import goes in the active component, as a rigid move applied after \`up\`: a row-major 3×4 (12 numbers) or 4×4 (16 numbers) matrix, flat or as rows, as \`occurrence.move\` takes it; its translation column may be length expressions that name parameters, which the import then follows (#8192). The reply gives the placement it made as \`transform\`. |
+| ` name ` | ` string \| null ` | No | The Import feature's name, and the new component's. Default (also when blank): the root product's name in the file, else the file's. default: ` null ` |
+| ` names ` | [` NamesParam `](#input-json-schema-type-namesparam) \| ` null ` | No | What the file's bodies are named after: \`auto\` (the default), \`solid\`, \`product\` or \`instance\`. |
 | ` tolerance ` | ` not specified ` | No | With \`matrix\` only: the largest accepted \|RᵀR − I\| per entry, above 0 and at most 0.001. Default: 1e-9. Read nowhere else, and \`matrix::rigid\` is the one that refuses both. |
-| ` up ` | ` UpParam \| null ` | No | Which way is up in the file: \`z\` (its axes are kept, the default) or \`y\` (the file has Y up, so the import's component is turned a quarter turn about X and its Y becomes Z). |
+| ` up ` | [` UpParam `](#input-json-schema-type-upparam) \| ` null ` | No | Which way is up in the file: \`z\` (its axes are kept, the default) or \`y\` (the file has Y up, so the import's component is turned a quarter turn about X and its Y becomes Z). |
 
 
 ### Structure: ` history `
 
-- ` anyOf 1 ` — ` HistoryParam `
+- ` anyOf 1 ` — [` HistoryParam `](#input-json-schema-type-historyparam)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` matrix `
 
-- ` anyOf 1 ` — ` MoveMatrixExprs `
+- ` anyOf 1 ` — [` MoveMatrixExprs `](#input-json-schema-type-movematrixexprs)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` names `
 
-- ` anyOf 1 ` — ` NamesParam `
+- ` anyOf 1 ` — [` NamesParam `](#input-json-schema-type-namesparam)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` up `
 
-- ` anyOf 1 ` — ` UpParam `
+- ` anyOf 1 ` — [` UpParam `](#input-json-schema-type-upparam)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` HistoryParam `
+#### Input JSON Schema type HistoryParam
 
-` "features" \| "solids" `
+` "features" ` \| ` "solids" `
 
 \`history\` of \`doc.open\`: rebuild a FreeCAD file's sketches and features, or bring in only its solids.
 
 - ` oneOf 1 ` — ` "features" `: The file's sketches and features, when every one rebuilds and they build what the file holds; otherwise the solids come in with a warning.
 - ` oneOf 2 ` — ` "solids" `: Only the file's solids, as one Import feature.
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` MatrixTolerance `
+#### Input JSON Schema type MatrixTolerance
 
 ` number `
 
-A number above 0 and at most 0.001.; maximum: ` 0.001 `; exclusiveMinimum: ` 0 `
+A number above 0 and at most 0.001. maximum: ` 0.001 `; exclusiveMinimum: ` 0 `
 
 
-#### ` MoveMatrixExprs `
+#### Input JSON Schema type MoveMatrixExprs
 
-` array<never> \| array<never> \| array<never> `
+` array<never> ` \| ` array<never> ` \| ` array<never> `
 
 A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4. The translation column (the 4th entry of each of the first three rows) may be a number in mm or a length expression; one that names a parameter is kept, and the occurrence follows the parameter.
 
@@ -88,29 +84,29 @@ A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or
     - ` Item 1 ` — ` number `
     - ` Item 2 ` — ` number `
     - ` Item 3 ` — ` number `
-    - ` Item 4 ` — ` LengthExpr `
+    - ` Item 4 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 5 ` — ` number `
     - ` Item 6 ` — ` number `
     - ` Item 7 ` — ` number `
-    - ` Item 8 ` — ` LengthExpr `
+    - ` Item 8 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 9 ` — ` number `
     - ` Item 10 ` — ` number `
     - ` Item 11 ` — ` number `
-    - ` Item 12 ` — ` LengthExpr `
+    - ` Item 12 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` array<never> `: minItems: ` 16 `; maxItems: ` 16 `
     - ` Array item ` — ` never `
     - ` Item 1 ` — ` number `
     - ` Item 2 ` — ` number `
     - ` Item 3 ` — ` number `
-    - ` Item 4 ` — ` LengthExpr `
+    - ` Item 4 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 5 ` — ` number `
     - ` Item 6 ` — ` number `
     - ` Item 7 ` — ` number `
-    - ` Item 8 ` — ` LengthExpr `
+    - ` Item 8 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 9 ` — ` number `
     - ` Item 10 ` — ` number `
     - ` Item 11 ` — ` number `
-    - ` Item 12 ` — ` LengthExpr `
+    - ` Item 12 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 13 ` — ` number `
     - ` Item 14 ` — ` number `
     - ` Item 15 ` — ` number `
@@ -122,34 +118,34 @@ A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or
         - ` Item 1 ` — ` number `
         - ` Item 2 ` — ` number `
         - ` Item 3 ` — ` number `
-        - ` Item 4 ` — ` LengthExpr `
+        - ` Item 4 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 2 ` — ` array<never> `: minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` never `
         - ` Item 1 ` — ` number `
         - ` Item 2 ` — ` number `
         - ` Item 3 ` — ` number `
-        - ` Item 4 ` — ` LengthExpr `
+        - ` Item 4 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 3 ` — ` array<never> `: minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` never `
         - ` Item 1 ` — ` number `
         - ` Item 2 ` — ` number `
         - ` Item 3 ` — ` number `
-        - ` Item 4 ` — ` LengthExpr `
-    - ` Item 4 ` — ` array<number> `: minItems: ` 4 `; maxItems: ` 4 `
+        - ` Item 4 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
+    - ` Item 4 ` — ` array< `` number `` > `: minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` number `
 
-#### ` NamesParam `
+#### Input JSON Schema type NamesParam
 
 ` string `
 
-auto (the default) keeps meaningful solid names and replaces placeholders with the nearest named product, else the instance's; solid is the solid's own name; product the part's name; instance the occurrence's name, else the product's. Matching ignores case and surrounding spaces.; enum: ` ["auto", "solid", "product", "instance"] `
+auto (the default) keeps meaningful solid names and replaces placeholders with the nearest named product, else the instance's; solid is the solid's own name; product the part's name; instance the occurrence's name, else the product's. Matching ignores case and surrounding spaces. enum: ` ["auto", "solid", "product", "instance"] `
 
 
-#### ` UpParam `
+#### Input JSON Schema type UpParam
 
 ` string `
 
-z keeps the file's axes (the default); y says the file has Y up, so what it brings is turned a quarter turn about X, its Y becoming Z. Matching ignores case and surrounding spaces.; enum: ` ["z", "y"] `
+z keeps the file's axes (the default); y says the file has Y up, so what it brings is turned a quarter turn about X, its Y becoming Z. Matching ignores case and surrounding spaces. enum: ` ["z", "y"] `
 
 
 ### Exact Input JSON Schema
@@ -507,28 +503,28 @@ What \`file.insert\_step\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | The bodies the import made, by name. |
-| ` component ` | ` integer ` | Yes | The new component's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` bodies ` | ` array< `` string `` > ` | Yes | The bodies the import made, by name. |
+| ` component ` | ` integer ` | Yes | The new component's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` component_name ` | ` string ` | Yes | The new component's name. |
 | ` content_sha256 ` | ` string ` | Yes | The SHA-256 of the file's exact bytes, as lower-case hex. |
-| ` created_bodies ` | ` array<string> ` | Yes | The same names as \`bodies\`. |
-| ` feature ` | ` integer ` | Yes | The Import feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` created_bodies ` | ` array< `` string `` > ` | Yes | The same names as \`bodies\`. |
+| ` feature ` | ` integer ` | Yes | The Import feature's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The feature's name. |
-| ` occurrence ` | ` integer \| null ` | Yes | The component's occurrence in the active component; null when it has none.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` occurrence ` | ` integer \| null ` | Yes | The component's occurrence in the active component; null when it has none. minimum: ` 0 `; format: ` "uint64" ` |
 | ` path ` | ` string ` | Yes | The file, as given. |
 | ` system ` | ` string ` | Yes | The program the file's header names as writing it. |
-| ` warnings ` | ` array<string> ` | Yes | What the file reader noticed and put right. |
+| ` warnings ` | ` array< `` string `` > ` | Yes | What the file reader noticed and put right. |
 | ` exporter ` | ` string \| null ` | No | The exporter the file names, and which way up its files are known to be (\`y\` or \`z\`). Only for a program whose files are known to need standing up. |
 | ` exporter_up ` | ` string \| null ` | No |  |
 | ` features_added ` | ` array \| null ` | No | FreeCAD only, with \`history: features\`: the ids of the features the rebuild added. |
-| ` group ` | ` integer \| null ` | No | With \`folder: true\`: the history folder the import's feature and joints went into. Only when the import has joints to put in one.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` group ` | ` integer \| null ` | No | With \`folder: true\`: the history folder the import's feature and joints went into. Only when the import has joints to put in one. minimum: ` 0 `; format: ` "uint64" ` |
 | ` history ` | ` string \| null ` | No | A FreeCAD file only: \`"features"\` when its sketches and features were rebuilt; absent when its solids came in as one Import feature. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` profile ` | ` ProfileReport \| null ` | No | While the profiler records: the import's share of what it recorded, as \`diagnostics.profile\` reports it. |
-| ` rigid_joints ` | ` integer \| null ` | No | How many rigid joints hold its contents together. Only when \`subcomponents\` is given.; minimum: ` 0 `; format: ` "uint" ` |
-| ` stand_up ` | ` integer \| null ` | No | With \`up: y\`: the occurrence that was turned.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` subcomponents ` | ` integer \| null ` | No | How many components were made below it (an assembly's parts and sub-assemblies). Only when there are some.; minimum: ` 0 `; format: ` "uint" ` |
-| ` transform ` | ` array \| null ` | No | With \`matrix\`: the import's placement in the active component after the move, as the design stores a placement: 4 rows of 4 numbers, its translation in the last row.; minItems: ` 4 `; maxItems: ` 4 ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` profile ` | [` ProfileReport `](#output-json-schema-type-profilereport) \| ` null ` | No | While the profiler records: the import's share of what it recorded, as \`diagnostics.profile\` reports it. |
+| ` rigid_joints ` | ` integer \| null ` | No | How many rigid joints hold its contents together. Only when \`subcomponents\` is given. minimum: ` 0 `; format: ` "uint" ` |
+| ` stand_up ` | ` integer \| null ` | No | With \`up: y\`: the occurrence that was turned. minimum: ` 0 `; format: ` "uint64" ` |
+| ` subcomponents ` | ` integer \| null ` | No | How many components were made below it (an assembly's parts and sub-assemblies). Only when there are some. minimum: ` 0 `; format: ` "uint" ` |
+| ` transform ` | ` array \| null ` | No | With \`matrix\`: the import's placement in the active component after the move, as the design stores a placement: 4 rows of 4 numbers, its translation in the last row. minItems: ` 4 `; maxItems: ` 4 ` |
 
 
 ### Structure: ` bodies `
@@ -549,12 +545,12 @@ What \`file.insert\_step\` returns.
 
 ### Structure: ` profile `
 
-- ` anyOf 1 ` — ` ProfileReport `
+- ` anyOf 1 ` — [` ProfileReport `](#output-json-schema-type-profilereport)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` transform `
 
-- ` Array item ` — ` array<number> `: minItems: ` 4 `; maxItems: ` 4 `
+- ` Array item ` — ` array< `` number `` > `: minItems: ` 4 `; maxItems: ` 4 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 ### Structure: ` warnings `
@@ -563,7 +559,7 @@ What \`file.insert\_step\` returns.
 
 ### Referenced types
 
-#### ` ProfileCategory `
+#### Output JSON Schema type ProfileCategory
 
 ` object `
 
@@ -573,10 +569,10 @@ One category's share of the recorded self time.
 | --- | --- | --- | --- |
 | ` category ` | ` string ` | Yes | \`solidcore\` (the kernel's own calls), \`kernel\`, \`feature\`, \`doc\`, \`command\`, \`import\`, \`io\`. |
 | ` self_ms ` | ` number ` | Yes | format: ` "double" ` |
-| ` share ` | ` number ` | Yes | Of all recorded self time, 0–1.; format: ` "double" ` |
+| ` share ` | ` number ` | Yes | Of all recorded self time, 0–1. format: ` "double" ` |
 
 
-#### ` ProfileReport `
+#### Output JSON Schema type ProfileReport
 
 ` object `
 
@@ -584,18 +580,18 @@ What the profiler recorded: the reply of \`diagnostics.profile\`, and an import'
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` by_category ` | ` array<ProfileCategory> ` | Yes | Self time per category, the most first. |
+| ` by_category ` | ` array< `[` ProfileCategory `](#output-json-schema-type-profilecategory)` > ` | Yes | Self time per category, the most first. |
 | ` compiled ` | ` boolean ` | Yes | The profiler is compiled into this build (the apps' \`profile\` feature). |
-| ` dropped ` | ` integer ` | Yes | Spans left out of the trace (past its cap); they are in the rows.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` dropped ` | ` integer ` | Yes | Spans left out of the trace (past its cap); they are in the rows. minimum: ` 0 `; format: ` "uint64" ` |
 | ` enabled ` | ` boolean ` | Yes | It is recording (after this call's \`enabled\`). |
-| ` rows ` | ` array<ProfileRow> ` | Yes | The span names with the most self time, the most first. |
-| ` rows_total ` | ` integer ` | Yes | Span names recorded (rows lists \`top\` of them).; minimum: ` 0 `; format: ` "uint" ` |
-| ` spans ` | ` integer ` | Yes | Spans recorded.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` wall_ms ` | ` number ` | Yes | Wall time the report covers.; format: ` "double" ` |
+| ` rows ` | ` array< `[` ProfileRow `](#output-json-schema-type-profilerow)` > ` | Yes | The span names with the most self time, the most first. |
+| ` rows_total ` | ` integer ` | Yes | Span names recorded (rows lists \`top\` of them). minimum: ` 0 `; format: ` "uint" ` |
+| ` spans ` | ` integer ` | Yes | Spans recorded. minimum: ` 0 `; format: ` "uint64" ` |
+| ` wall_ms ` | ` number ` | Yes | Wall time the report covers. format: ` "double" ` |
 | ` trace ` | ` string \| null ` | No | Where the Chrome trace was written, when \`trace\` asked for one. |
 
 
-#### ` ProfileRow `
+#### Output JSON Schema type ProfileRow
 
 ` object `
 
@@ -605,10 +601,10 @@ One span name's aggregate.
 | --- | --- | --- | --- |
 | ` category ` | ` string ` | Yes |  |
 | ` count ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` max_ms ` | ` number ` | Yes | Its longest single run.; format: ` "double" ` |
+| ` max_ms ` | ` number ` | Yes | Its longest single run. format: ` "double" ` |
 | ` name ` | ` string ` | Yes |  |
-| ` self_ms ` | ` number ` | Yes | Its time less the time of the spans inside it.; format: ` "double" ` |
-| ` total_ms ` | ` number ` | Yes | Its time, counting only its outermost occurrence on each thread's stack.; format: ` "double" ` |
+| ` self_ms ` | ` number ` | Yes | Its time less the time of the spans inside it. format: ` "double" ` |
+| ` total_ms ` | ` number ` | Yes | Its time, counting only its outermost occurrence on each thread's stack. format: ` "double" ` |
 
 
 ### Exact Output JSON Schema

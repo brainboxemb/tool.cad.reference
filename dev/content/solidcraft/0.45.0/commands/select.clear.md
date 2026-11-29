@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/select.clear.html"
 }
 
-Clear Selection
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/select.clear.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/select.clear.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/select.clear.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/select.clear.json)
 
 ## Input JSON Schema
 
@@ -39,8 +35,8 @@ What \`select.clear\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` selected ` | ` integer ` | Yes | How many items are selected now: always 0.; minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` selected ` | ` integer ` | Yes | How many items are selected now: always 0. minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

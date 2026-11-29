@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/solid.extrude.html"
 }
 
-Extrude
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/solid.extrude.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/solid.extrude.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/solid.extrude.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/solid.extrude.json)
 
 ## Input JSON Schema
 
@@ -20,265 +16,265 @@ Extrude sketch profiles (or a planar body face) into a solid.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` body ` | ` string \| null ` | No | With \`face\`, among placed instances: the body whose placement \`face\` is read in (read by the engine's frame mapping, before the command runs). Default: \`face\_body\`, else the body nearest the point.; default: ` null ` |
-| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
-| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
-| ` convention ` | ` ExtrudeConvention ` | No | How a symmetric distance is read. Default: total\_distance. |
-| ` curves ` | ` StringList \| null ` | No | With \`thin\`: the curves the wall follows. Default: every drawn curve of the sketch. |
-| ` direction ` | ` Direction \| null ` | No | Which way to extrude. Default: positive. |
-| ` distance ` | ` LengthExpr \| null ` | No | How far: the length one way; with \`direction: symmetric\`, the total thickness (per side with \`convention: legacy\_per\_side\`); with \`distance2\`, the first side's length. Required unless \`through\_all\` or \`to\` is given. |
-| ` distance2 ` | ` LengthExpr \| null ` | No | Two Sides: a second distance on the side \`direction\` leaves free; the first side may be \`through\_all\` or \`to\`. With \`direction: negative\` the first side goes against the normal and \`distance2\` along it. A negative distance only turns its own side over. |
-| ` exact_regions ` | ` boolean \| null ` | No | Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face's projected outline) cuts into regions takes the whole drawn profile. The dialogs send \`true\`: they highlight the regions they pick.; default: ` null ` |
-| ` extent ` | ` ExtentKeyword \| null ` | No | \`"through\_all"\`, the same as \`through\_all: true\`. |
-| ` face ` | ` Point3 ` | No | A point on a planar body face to extrude instead of a sketch profile. |
-| ` face_body ` | ` string \| null ` | No | The body whose face to use, where faces of several bodies meet at \`face\` (or \`faces\`).; default: ` null ` |
-| ` faces ` | ` Faces ` | No | Several coplanar faces of one body to extrude together, by a point on each. Not with \`face\`, \`sketch\` or \`profiles\`. |
-| ` fixed ` | ` boolean \| null ` | No | With \`face\` or \`faces\`: start on the face's plane as a fixed plane, which won't follow later changes to the face (for a face whose history can't keep an attachment, such as a converted mesh's).; default: ` null ` |
-| ` from ` | ` Point3 ` | No | Start at this face or point (From Object). On a flat face at a slant the start follows the face, and a distance moves it along the extrusion. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
-| ` operation ` | ` ExtrudeOperation \| null ` | No | How the extrusion combines with existing bodies. Default: new. |
-| ` participants ` | ` StringList \| null ` | No | The bodies taking part; overrides the default scope. |
-| ` profiles ` | ` Profiles ` | No | Which of the sketch's profiles to extrude. Default: all of them. Ignored when \`face\` is given; not allowed with \`thin\`. |
-| ` side ` | ` ThinSide \| null ` | No | With \`thin\`: which side of the curves the wall lies on. Default: center. |
-| ` sketch ` | ` IdOrName ` | No | The sketch to extrude, by id or name. Default: the active sketch, else the last one. Ignored when \`face\` is given. |
-| ` start_offset ` | ` LengthExpr \| null ` | No | Start this far from the sketch plane, along its normal. |
-| ` symmetric_offset ` | ` boolean \| null ` | No | When symmetric extrude is offset, offset both directions symmetrically away from the sketch plane, leaving a clearance gap between the two sides.; default: ` null ` |
-| ` taper ` | ` AngleExpr \| null ` | No | Draft angle of the side walls (positive: outward, so the far end is larger along the extrusion direction; negative: inward, so the far end is smaller). |
-| ` targets ` | ` StringList \| null ` | No | The bodies a join, cut or intersect works on. Default for a join from a body's face: that body. |
-| ` thickness ` | ` LengthExpr \| null ` | No | With \`thin\`: the wall's thickness. |
-| ` thickness2 ` | ` LengthExpr \| null ` | No | With \`thin\` and \`side: two\_sides\`: the thickness outside. |
+| ` body ` | ` string \| null ` | No | With \`face\`, among placed instances: the body whose placement \`face\` is read in (read by the engine's frame mapping, before the command runs). Default: \`face\_body\`, else the body nearest the point. default: ` null ` |
+| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
+| ` convention ` | [` ExtrudeConvention `](#input-json-schema-type-extrudeconvention) | No | How a symmetric distance is read. Default: total\_distance. |
+| ` curves ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | With \`thin\`: the curves the wall follows. Default: every drawn curve of the sketch. |
+| ` direction ` | [` Direction `](#input-json-schema-type-direction) \| ` null ` | No | Which way to extrude. Default: positive. |
+| ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | How far: the length one way; with \`direction: symmetric\`, the total thickness (per side with \`convention: legacy\_per\_side\`); with \`distance2\`, the first side's length. Required unless \`through\_all\` or \`to\` is given. |
+| ` distance2 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Two Sides: a second distance on the side \`direction\` leaves free; the first side may be \`through\_all\` or \`to\`. With \`direction: negative\` the first side goes against the normal and \`distance2\` along it. A negative distance only turns its own side over. |
+| ` exact_regions ` | ` boolean \| null ` | No | Each index or point pick is exactly the region it names. Without it, a pick on a drawn profile that reference geometry (a face's projected outline) cuts into regions takes the whole drawn profile. The dialogs send \`true\`: they highlight the regions they pick. default: ` null ` |
+| ` extent ` | [` ExtentKeyword `](#input-json-schema-type-extentkeyword) \| ` null ` | No | \`"through\_all"\`, the same as \`through\_all: true\`. |
+| ` face ` | [` Point3 `](#input-json-schema-type-point3) | No | A point on a planar body face to extrude instead of a sketch profile. |
+| ` face_body ` | ` string \| null ` | No | The body whose face to use, where faces of several bodies meet at \`face\` (or \`faces\`). default: ` null ` |
+| ` faces ` | [` Faces `](#input-json-schema-type-faces) | No | Several coplanar faces of one body to extrude together, by a point on each. Not with \`face\`, \`sketch\` or \`profiles\`. |
+| ` fixed ` | ` boolean \| null ` | No | With \`face\` or \`faces\`: start on the face's plane as a fixed plane, which won't follow later changes to the face (for a face whose history can't keep an attachment, such as a converted mesh's). default: ` null ` |
+| ` from ` | [` Point3 `](#input-json-schema-type-point3) | No | Start at this face or point (From Object). On a flat face at a slant the start follows the face, and a distance moves it along the extrusion. |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
+| ` operation ` | [` ExtrudeOperation `](#input-json-schema-type-extrudeoperation) \| ` null ` | No | How the extrusion combines with existing bodies. Default: new. |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part; overrides the default scope. |
+| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | Which of the sketch's profiles to extrude. Default: all of them. Ignored when \`face\` is given; not allowed with \`thin\`. |
+| ` side ` | [` ThinSide `](#input-json-schema-type-thinside) \| ` null ` | No | With \`thin\`: which side of the curves the wall lies on. Default: center. |
+| ` sketch ` | [` IdOrName `](#input-json-schema-type-idorname) | No | The sketch to extrude, by id or name. Default: the active sketch, else the last one. Ignored when \`face\` is given. |
+| ` start_offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Start this far from the sketch plane, along its normal. |
+| ` symmetric_offset ` | ` boolean \| null ` | No | When symmetric extrude is offset, offset both directions symmetrically away from the sketch plane, leaving a clearance gap between the two sides. default: ` null ` |
+| ` taper ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | Draft angle of the side walls (positive: outward, so the far end is larger along the extrusion direction; negative: inward, so the far end is smaller). |
+| ` targets ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies a join, cut or intersect works on. Default for a join from a body's face: that body. |
+| ` thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | With \`thin\`: the wall's thickness. |
+| ` thickness2 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | With \`thin\` and \`side: two\_sides\`: the thickness outside. |
 | ` thin ` | ` boolean ` | No | A thin wall along sketch curves instead of solid profiles. |
-| ` through_all ` | ` boolean \| null ` | No | Extrude through everything in the way.; default: ` null ` |
-| ` to ` | ` Point3 ` | No | Extrude up to this face, vertex or point (To Object). |
+| ` through_all ` | ` boolean \| null ` | No | Extrude through everything in the way. default: ` null ` |
+| ` to ` | [` Point3 `](#input-json-schema-type-point3) | No | Extrude up to this face, vertex or point (To Object). |
 | ` to_body_apart ` | ` boolean ` | No | On a Join To Object, leave the body the \`to\` pick is on as its own body, so the join changes only the bodies in \`targets\`. Needs a Join with \`to\`. Default: a call that names its targets leaves that body apart; a call that names none takes it too. |
-| ` to_offset ` | ` LengthExpr \| null ` | No | How far past \`to\` to go. |
-| ` touching ` | ` Touching \| null ` | No | What a join makes of pieces that share no face. Default: separate. |
+| ` to_offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | How far past \`to\` to go. |
+| ` touching ` | [` Touching `](#input-json-schema-type-touching) \| ` null ` | No | What a join makes of pieces that share no face. Default: separate. |
 
 
 ### Structure: ` body_names `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` direction `
 
-- ` anyOf 1 ` — ` Direction `
+- ` anyOf 1 ` — [` Direction `](#input-json-schema-type-direction)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` distance `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` distance2 `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` extent `
 
-- ` anyOf 1 ` — ` ExtentKeyword `
+- ` anyOf 1 ` — [` ExtentKeyword `](#input-json-schema-type-extentkeyword)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` operation `
 
-- ` anyOf 1 ` — ` ExtrudeOperation `
+- ` anyOf 1 ` — [` ExtrudeOperation `](#input-json-schema-type-extrudeoperation)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` participants `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` side `
 
-- ` anyOf 1 ` — ` ThinSide `
+- ` anyOf 1 ` — [` ThinSide `](#input-json-schema-type-thinside)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` start_offset `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` taper `
 
-- ` anyOf 1 ` — ` AngleExpr `
+- ` anyOf 1 ` — [` AngleExpr `](#input-json-schema-type-angleexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` targets `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` thickness `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` thickness2 `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` to_offset `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` touching `
 
-- ` anyOf 1 ` — ` Touching `
+- ` anyOf 1 ` — [` Touching `](#input-json-schema-type-touching)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` AngleExpr `
+#### Input JSON Schema type AngleExpr
 
-` number \| string `
+` number ` \| ` string `
 
 An angle: a number of degrees, or an expression such as "30 deg" or "a / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Direction `
+#### Input JSON Schema type Direction
 
 ` string `
 
-Which way to extrude: positive (the default), negative, or symmetric (the distance is the total thickness, split evenly around the start plane). one\_side is an alias of positive; reverse and flip of negative. Matching ignores case.; enum: ` ["positive", "negative", "symmetric", "one_side", "reverse", "flip"] `
+Which way to extrude: positive (the default), negative, or symmetric (the distance is the total thickness, split evenly around the start plane). one\_side is an alias of positive; reverse and flip of negative. Matching ignores case. enum: ` ["positive", "negative", "symmetric", "one_side", "reverse", "flip"] `
 
 
-#### ` ExtentKeyword `
-
-` string `
-
-"through\_all" (any case) is the same as through\_all: true.; enum: ` ["through_all"] `
-
-
-#### ` ExtrudeConvention `
+#### Input JSON Schema type ExtentKeyword
 
 ` string `
 
-total\_distance (the default): a symmetric distance is the total thickness. legacy\_per\_side keeps older designs' per-side meaning.; enum: ` ["total_distance", "legacy_per_side"] `
+"through\_all" (any case) is the same as through\_all: true. enum: ` ["through_all"] `
 
 
-#### ` ExtrudeOperation `
+#### Input JSON Schema type ExtrudeConvention
 
 ` string `
 
-How the extrusion combines with existing bodies: auto (cut into a body, otherwise join; new in an empty component), new, join, cut or intersect. The others are aliases. Matching ignores case, spaces, '\_' and '-' (only case for auto).; enum: ` ["auto", "new", "join", "cut", "intersect", "new_body", "newbody", "new_component", "newcomponent", "union", "add", "subtract", "difference", "intersection"] `
+total\_distance (the default): a symmetric distance is the total thickness. legacy\_per\_side keeps older designs' per-side meaning. enum: ` ["total_distance", "legacy_per_side"] `
 
 
-#### ` Faces `
+#### Input JSON Schema type ExtrudeOperation
 
-` array<Point3> `
+` string `
 
-Points in mm, one on each of the coplanar faces of one body to extrude together.; minItems: ` 1 `; maxItems: ` 1024 `
+How the extrusion combines with existing bodies: auto (cut into a body, otherwise join; new in an empty component), new, join, cut or intersect. The others are aliases. Matching ignores case, spaces, '\_' and '-' (only case for auto). enum: ` ["auto", "new", "join", "cut", "intersect", "new_body", "newbody", "new_component", "newcomponent", "union", "add", "subtract", "difference", "intersection"] `
 
-- ` Array item ` — ` Point3 `
 
-#### ` IdOrName `
+#### Input JSON Schema type Faces
+
+` array< `[` Point3 `](#input-json-schema-type-point3)` > `
+
+Points in mm, one on each of the coplanar faces of one body to extrude together. minItems: ` 1 `; maxItems: ` 1024 `
+
+- ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
+
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
 A feature's id (a number) or its name.
 
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` Profiles `
+#### Input JSON Schema type Profiles
 
-` string \| integer \| array<integer> \| array<object> \| array<array<string> \| object \| object> \| object \| object \| object `
+` string ` \| ` integer ` \| ` array< `` integer `` > ` \| ` array< `` object `` > ` \| ` array< `` array< `` string `` > ` \| ` object ` \| ` object `` > ` \| ` object ` \| ` object ` \| ` object `
 
 Which sketch profiles to use: "all" (the default, any case), an index, or a list of indices, of \{"point": \[x, y\]\} inside a profile, or of curve selections (a list of curve ids, \{"curves": \[ids\]\} or \{"loops": \[...\]\}). Picks by index or point are stored by the curves around the profile.
 
 - ` anyOf 1 ` — ` string `: pattern: ` "^[Aa][Ll][Ll]$" `
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
-- ` anyOf 3 ` — ` array<integer> `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 3 ` — ` array< `` integer `` > `: minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
-- ` anyOf 4 ` — ` array<object> `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 4 ` — ` array< `` object `` > `: minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` object `
-        - ` point ` — ` Point2 ` (required in this object)
-- ` anyOf 5 ` — ` array<array<string> \| object \| object> `: minItems: ` 1 `; maxItems: ` 10000 `
-    - ` Array item ` — ` array<string> \| object \| object `
-        - ` anyOf 1 ` — ` array<string> `: minItems: ` 1 `
+        - ` point ` — [` Point2 `](#input-json-schema-type-point2) (required in this object)
+- ` anyOf 5 ` — ` array< `` array< `` string `` > ` \| ` object ` \| ` object `` > `: minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` array< `` string `` > ` \| ` object ` \| ` object `
+        - ` anyOf 1 ` — ` array< `` string `` > `: minItems: ` 1 `
             - ` Array item ` — ` string `
         - ` anyOf 2 ` — ` object `
-            - ` curves ` — ` string \| array<string> ` (required in this object)
+            - ` curves ` — ` string ` \| ` array< `` string `` > ` (required in this object)
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 3 ` — ` object `
-            - ` loops ` — ` array<object> ` (required in this object): minItems: ` 1 `
+            - ` loops ` — ` array< `` object `` > ` (required in this object): minItems: ` 1 `
                 - Further nesting: see exact JSON Schema.
-- ` anyOf 6 ` — ` object \| object \| object `: Internal selections written by the app.
+- ` anyOf 6 ` — ` object ` \| ` object ` \| ` object `: Internal selections written by the app.
     - ` anyOf 1 ` — ` object `
         - ` type ` — ` enum ` (required in this object): enum: ` ["whole_boundaries"] `
     - ` anyOf 2 ` — ` object `
-        - ` offset_boundaries ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+        - ` offset_boundaries ` — ` array< `` string `` > ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
             - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
     - ` anyOf 3 ` — ` object `
-        - ` associations ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+        - ` associations ` — ` array< `` string `` > ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
             - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
         - ` type ` — ` enum ` (required in this object): enum: ` ["offset_boundaries"] `
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array< `` string `` > `
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
-#### ` ThinSide `
+#### Input JSON Schema type ThinSide
 
 ` string `
 
-Which side of the curves the wall lies on: center (the default), inside, outside or two\_sides. The others are aliases. Matching ignores case and surrounding spaces, and reads ' ' and '-' as '\_'.; enum: ` ["center", "inside", "outside", "two_sides", "centre", "centered", "centred", "symmetric", "side1", "side_1", "side2", "side_2", "both"] `
+Which side of the curves the wall lies on: center (the default), inside, outside or two\_sides. The others are aliases. Matching ignores case and surrounding spaces, and reads ' ' and '-' as '\_'. enum: ` ["center", "inside", "outside", "two_sides", "centre", "centered", "centred", "symmetric", "side1", "side_1", "side2", "side_2", "both"] `
 
 
-#### ` Touching `
+#### Input JSON Schema type Touching
 
 ` string `
 
-What a join makes of pieces that share no face: separate (the default) makes each piece that touches another only along an edge or at a point a body of its own and keeps pieces that touch nothing in one body; one\_body keeps every piece in one body.; enum: ` ["separate", "one_body"] `
+What a join makes of pieces that share no face: separate (the default) makes each piece that touches another only along an edge or at a point a body of its own and keeps pieces that touch nothing in one body; one\_body keeps every piece in one body. enum: ` ["separate", "one_body"] `
 
 
 ### Exact Input JSON Schema
@@ -999,17 +995,17 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` bodies ` | ` array< `` string `` > ` | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array< `` string `` > ` | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -1026,7 +1022,7 @@ What a feature command returns.
 
 ### Structure: ` notice `
 
-- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 1 ` — [` FeatureNotice `](#output-json-schema-type-featurenotice)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -1039,7 +1035,7 @@ What a feature command returns.
 
 ### Referenced types
 
-#### ` FeatureNotice `
+#### Output JSON Schema type FeatureNotice
 
 ` object `
 
@@ -1047,13 +1043,13 @@ Something a feature's result tells the user without stopping them, with an actio
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
 | ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
 | ` message ` | ` string ` | Yes | The text to show. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` NoticeAction `
+#### Output JSON Schema type NoticeAction
 
 ` object `
 

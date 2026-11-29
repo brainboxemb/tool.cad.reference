@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/model.body_features.html"
 }
 
-List Body Features
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/model.body_features.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/model.body_features.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/model.body_features.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/model.body_features.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ List the timeline features that built each body (#11945).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` body ` | ` string \| null ` | No | One body, by name (a placed copy's name means the body it shows); every body when left out.; default: ` null ` |
+| ` body ` | ` string \| null ` | No | One body, by name (a placed copy's name means the body it shows); every body when left out. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -53,14 +49,14 @@ What \`model.body\_features\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<BodyFeatures> ` | Yes | The bodies, in the model's order (the one asked for alone). |
+| ` bodies ` | ` array< `[` BodyFeatures `](#output-json-schema-type-bodyfeatures)` > ` | Yes | The bodies, in the model's order (the one asked for alone). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
 
-- ` Array item ` — ` BodyFeatures `
+- ` Array item ` — [` BodyFeatures `](#output-json-schema-type-bodyfeatures)
 
 ### Structure: ` param_warnings `
 
@@ -68,7 +64,7 @@ What \`model.body\_features\` returns.
 
 ### Referenced types
 
-#### ` BodyFeature `
+#### Output JSON Schema type BodyFeature
 
 ` object `
 
@@ -76,12 +72,12 @@ A timeline feature.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` id ` | ` integer ` | Yes | The feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` id ` | ` integer ` | Yes | The feature's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | Its name in the timeline. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` BodyFeatures `
+#### Output JSON Schema type BodyFeatures
 
 ` object `
 
@@ -90,7 +86,7 @@ A body and the features that built it.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body's name. |
-| ` features ` | ` array<BodyFeature> ` | Yes | In timeline order: the feature that created it, every later one that changed its geometry, and those of the bodies consumed into it (a Combine's tools, a body joined in). |
+| ` features ` | ` array< `[` BodyFeature `](#output-json-schema-type-bodyfeature)` > ` | Yes | In timeline order: the feature that created it, every later one that changed its geometry, and those of the bodies consumed into it (a Combine's tools, a body joined in). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

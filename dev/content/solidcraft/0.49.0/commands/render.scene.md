@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/render.scene.html"
 }
 
-Inspect Render Scene
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/render.scene.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.scene.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/render.scene.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.scene.json)
 
 ## Input JSON Schema
 
@@ -39,20 +35,20 @@ What \`render.scene\` returns: the product scene, without modelling overlays or 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<SceneBody> ` | Yes |  |
-| ` bounds ` | ` Bounds \| null ` | Yes | The bounds of every body, or \`null\` when there is none. |
+| ` bodies ` | ` array< `[` SceneBody `](#output-json-schema-type-scenebody)` > ` | Yes |  |
+| ` bounds ` | [` Bounds `](#output-json-schema-type-bounds) \| ` null ` | Yes | The bounds of every body, or \`null\` when there is none. |
 | ` overlays ` | ` boolean ` | Yes | Always false: modelling overlays (sketches, planes, handles) are never in the scene. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
 
-- ` Array item ` — ` SceneBody `
+- ` Array item ` — [` SceneBody `](#output-json-schema-type-scenebody)
 
 ### Structure: ` bounds `
 
-- ` anyOf 1 ` — ` Bounds `
+- ` anyOf 1 ` — [` Bounds `](#output-json-schema-type-bounds)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -61,7 +57,7 @@ What \`render.scene\` returns: the product scene, without modelling overlays or 
 
 ### Referenced types
 
-#### ` Bounds `
+#### Output JSON Schema type Bounds
 
 ` object `
 
@@ -69,12 +65,12 @@ An axis-aligned box, in world millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` min ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` SceneBody `
+#### Output JSON Schema type SceneBody
 
 ` object `
 
@@ -82,14 +78,14 @@ One body the renderer would draw.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bounds ` | ` Bounds ` | Yes |  |
-| ` color ` | ` array<integer> ` | Yes | Its colour, \[r, g, b\] from 0 to 255.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` face_appearances ` | ` integer ` | Yes | How many of its faces have an appearance of their own.; minimum: ` 0 `; format: ` "uint" ` |
+| ` bounds ` | [` Bounds `](#output-json-schema-type-bounds) | Yes |  |
+| ` color ` | ` array< `` integer `` > ` | Yes | Its colour, \[r, g, b\] from 0 to 255. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` face_appearances ` | ` integer ` | Yes | How many of its faces have an appearance of their own. minimum: ` 0 `; format: ` "uint" ` |
 | ` name ` | ` string ` | Yes | Its name: \`body\_name\` in those commands. |
-| ` opacity ` | ` number ` | Yes | How opaque it is: 1 is solid.; format: ` "double" ` |
-| ` ordinal ` | ` integer ` | Yes | Its place in the capture order: \`body\_index\` in the surface and optics commands.; minimum: ` 0 `; format: ` "uint" ` |
+| ` opacity ` | ` number ` | Yes | How opaque it is: 1 is solid. format: ` "double" ` |
+| ` ordinal ` | ` integer ` | Yes | Its place in the capture order: \`body\_index\` in the surface and optics commands. minimum: ` 0 `; format: ` "uint" ` |
 | ` stable_target ` | ` not specified ` | Yes | The stable definition, feature, component or occurrence target the saved bindings use for it, or \`null\` when it has none. |
-| ` triangles ` | ` integer ` | Yes | How many triangles its render mesh has.; minimum: ` 0 `; format: ` "uint" ` |
+| ` triangles ` | ` integer ` | Yes | How many triangles its render mesh has. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

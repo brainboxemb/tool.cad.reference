@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/sketch.constraint.polygon.html"
 }
 
-Polygon
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.constraint.polygon.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.constraint.polygon.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.constraint.polygon.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.constraint.polygon.json)
 
 ## Input JSON Schema
 
@@ -20,35 +16,35 @@ Make a closed chain of lines a regular polygon: the sides equal and every corner
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` lines ` | ` NameList \| null ` | Yes | The ids of the lines of the closed chain: 3 to 200 of them, each a line whose end points are shared with its neighbours. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` lines ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | Yes | The ids of the lines of the closed chain: 3 to 200 of them, each a line whose end points are shared with its neighbours. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` lines `
 
-- ` anyOf 1 ` — ` NameList `
+- ` anyOf 1 ` — [` NameList `](#input-json-schema-type-namelist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` NameList `
+#### Input JSON Schema type NameList
 
-` string \| array<string> `
+` string ` \| ` array< `` string `` > `
 
 A name, or a list of names (at most 10000).
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -131,10 +127,10 @@ What the polygon constraint returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The new constraints' ids: equal sides, then the corners on the circle. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | The new constraints' ids: equal sides, then the corners on the circle. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What the command added to its sketch, \`\{points, curves, constraints, dimensions\}\` (lists of ids): the session adds it to the reply of a sketch command, so the handler leaves it out. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `

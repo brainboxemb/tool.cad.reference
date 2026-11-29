@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/sketch.spline.insert_point.html"
 }
 
-Add Spline Point
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.spline.insert_point.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.spline.insert_point.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.spline.insert_point.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.spline.insert_point.json)
 
 ## Input JSON Schema
 
@@ -20,27 +16,27 @@ Add a point to a fit point spline, where the curve passes nearest to it, between
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` Point2 ` | Yes | Where the curve is to run through the new point: \`\[x, y\]\` or \`\{x, y\}\` in mm. Without \`end\`, the nearest place along the curve; with it, the new end's place. |
+| ` at ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Where the curve is to run through the new point: \`\[x, y\]\` or \`\{x, y\}\` in mm. Without \`end\`, the nearest place along the curve; with it, the new end's place. |
 | ` curve ` | ` string ` | Yes | The spline's curve id. |
-| ` end ` | ` enum ` | No | \`start\` or \`end\`: \`at\` becomes the spline's new first or last point instead, and the curve runs on to it.; enum: ` ["start", "end"] ` |
-| ` sketch ` | ` SketchRef ` | No | The sketch (default: the one being edited). |
+| ` end ` | ` enum ` | No | \`start\` or \`end\`: \`at\` becomes the spline's new first or last point instead, and the curve runs on to it. enum: ` ["start", "end"] ` |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
 
 
 ### Referenced types
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchRef `
+#### Input JSON Schema type SketchRef
 
 ` number \| string `
 
@@ -138,7 +134,7 @@ What \`sketch.spline.insert\_point\` returns.
 | ` curve ` | ` string ` | Yes | The spline's curve id (unchanged). |
 | ` point ` | ` string ` | Yes | The new point's id. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

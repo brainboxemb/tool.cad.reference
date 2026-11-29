@@ -27,8 +27,8 @@ A tangent arc with a radius dimension at a corner, or at several corners. Its re
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` a ` | ` string ` | No | A curve of the corner (c\<n\>) |
 | ` b ` | ` string ` | No | The other curve |
-| ` curves ` | ` array<string> ` | No | Several corners: where two of these lines end together |
-| ` points ` | ` array<string> ` | No | Several corners: these corner points (p\<n\>) |
+| ` curves ` | ` array< `` string `` > ` | No | Several corners: where two of these lines end together |
+| ` points ` | ` array< `` string `` > ` | No | Several corners: these corner points (p\<n\>) |
 
 
 ### Structure: ` curves `

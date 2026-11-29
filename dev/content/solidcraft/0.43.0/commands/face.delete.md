@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.43.0/commands/face.delete.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.43.0/commands/face.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/face.delete.json)
+
 Delete Face
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/face.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/face.delete.json)
 
 ## Input JSON Schema
 

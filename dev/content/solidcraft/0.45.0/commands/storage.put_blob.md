@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/storage.put_blob.html"
 }
 
-Write Plugin File
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/storage.put_blob.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/storage.put_blob.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/storage.put_blob.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/storage.put_blob.json)
 
 ## Input JSON Schema
 
@@ -22,8 +18,8 @@ Write one of the calling plugin's files: one undoable edit.
 | --- | --- | --- | --- |
 | ` data ` | ` string ` | Yes | The bytes, base64. |
 | ` name ` | ` string ` | Yes | A relative path of plain names (letters, digits, \`.\`, \`\_\`, \`-\`; none starting with \`.\`). |
-| ` append ` | ` boolean ` | No | Add the bytes to the end of the file instead of replacing it, to write a large file in parts.; default: ` false ` |
-| ` cache ` | ` boolean ` | No | A file the plugin can make again (a cached toolpath): a save may drop it.; default: ` false ` |
+| ` append ` | ` boolean ` | No | Add the bytes to the end of the file instead of replacing it, to write a large file in parts. default: ` false ` |
+| ` cache ` | ` boolean ` | No | A file the plugin can make again (a cached toolpath): a save may drop it. default: ` false ` |
 
 
 ### Exact Input JSON Schema
@@ -70,7 +66,7 @@ What \`storage.put\_blob\` left.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | The file's size now.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` bytes ` | ` integer ` | Yes | The file's size now. minimum: ` 0 `; format: ` "uint64" ` |
 | ` cache ` | ` boolean ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
 

@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/drawing.table.edit.planned.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.table.edit.planned.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.table.edit.planned.json)
+
 Edit Table
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.table.edit.planned.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.table.edit.planned.json)
 
 ## Input JSON Schema
 

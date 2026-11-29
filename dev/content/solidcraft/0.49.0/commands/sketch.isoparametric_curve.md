@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/sketch.isoparametric_curve.html"
 }
 
-Isoparametric Curve
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.isoparametric_curve.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.isoparametric_curve.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.isoparametric_curve.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.isoparametric_curve.json)
 
 ## Input JSON Schema
 
@@ -20,29 +16,29 @@ Add the curve of constant u or v through a point of a face to the active sketch,
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` face ` | ` Point3 ` | Yes | A point \[x, y, z\] in mm on the face: the curve passes through it. |
-| ` body ` | ` string \| null ` | No | The face's body. Default: any body the point is on. Text only; anything else is read as left out.; default: ` null ` |
-| ` direction ` | ` IsoDirection ` | No | Which way the curve runs: u or v, or a direction \[x, y, z\]. Default: u. |
+| ` face ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A point \[x, y, z\] in mm on the face: the curve passes through it. |
+| ` body ` | ` string \| null ` | No | The face's body. Default: any body the point is on. Text only; anything else is read as left out. default: ` null ` |
+| ` direction ` | [` IsoDirection `](#input-json-schema-type-isodirection) | No | Which way the curve runs: u or v, or a direction \[x, y, z\]. Default: u. |
 
 
 ### Referenced types
 
-#### ` IsoDirection `
+#### Input JSON Schema type IsoDirection
 
-` string \| Point3 `
+` string ` \| [` Point3 `](#input-json-schema-type-point3)
 
 u or v (any case): along the face's parametric direction; or a direction \[x, y, z\].
 
 - ` anyOf 1 ` — ` string `: enum: ` ["u", "v", "U", "V"] `
-- ` anyOf 2 ` — ` Point3 `
+- ` anyOf 2 ` — [` Point3 `](#input-json-schema-type-point3)
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -149,13 +145,13 @@ What \`sketch.intersection\_curve\`, \`sketch.spun\_profile\` and \`sketch.isopa
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array<string> ` | Yes | The ids of the curves it made. |
+| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the curves it made. |
 | ` link ` | ` string ` | Yes | The link's id (\`j1\`). |
-| ` points ` | ` array<string> ` | Yes | The ids of the points it made. |
-| ` wires ` | ` array<string> ` | Yes | The ids of the wires it made. |
+| ` points ` | ` array< `` string `` > ` | Yes | The ids of the points it made. |
+| ` wires ` | ` array< `` string `` > ` | Yes | The ids of the wires it made. |
 | ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` curves `

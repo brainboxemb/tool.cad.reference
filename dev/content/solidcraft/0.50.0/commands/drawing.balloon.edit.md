@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/drawing.balloon.edit.html"
 }
 
-Edit Balloon
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.balloon.edit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.balloon.edit.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.balloon.edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.balloon.edit.json)
 
 ## Input JSON Schema
 
@@ -20,13 +16,13 @@ What \`drawing.balloon.edit\` takes: the balloon, and what to change.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` balloon ` | ` DrawingBalloonId ` | Yes |  |
-| ` set ` | ` BalloonSet ` | Yes |  |
+| ` balloon ` | [` DrawingBalloonId `](#input-json-schema-type-drawingballoonid) | Yes |  |
+| ` set ` | [` BalloonSet `](#input-json-schema-type-balloonset) | Yes |  |
 
 
 ### Referenced types
 
-#### ` BalloonSet `
+#### Input JSON Schema type BalloonSet
 
 ` object `
 
@@ -34,22 +30,22 @@ What \`drawing.balloon.edit\` changes, each only when given. What a balloon poin
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array<number> ` | No | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` parts_list ` | ` DrawingTableId \| null ` | No | The parts list it reads, or \`null\` to read its sheet's only one, else the drawing's. |
+| ` at ` | ` array< `` number `` > ` | No | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` parts_list ` | [` DrawingTableId `](#input-json-schema-type-drawingtableid) \| ` null ` | No | The parts list it reads, or \`null\` to read its sheet's only one, else the drawing's. |
 
 
-#### ` DrawingBalloonId `
-
-` string `
-
-A balloon's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
-
-
-#### ` DrawingTableId `
+#### Input JSON Schema type DrawingBalloonId
 
 ` string `
 
-A table's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A balloon's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+
+
+#### Input JSON Schema type DrawingTableId
+
+` string `
+
+A table's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
 ### Exact Input JSON Schema
@@ -124,9 +120,9 @@ What \`drawing.balloon.edit\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` balloon ` | ` string ` | Yes |  |
-| ` changed ` | ` array<string> ` | Yes | The fields the edit changed. |
+| ` changed ` | ` array< `` string `` > ` | Yes | The fields the edit changed. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` changed `

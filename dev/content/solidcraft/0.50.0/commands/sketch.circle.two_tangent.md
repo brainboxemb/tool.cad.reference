@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.circle.two_tangent.html"
 }
 
-2-Tangent Circle
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.circle.two_tangent.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.circle.two_tangent.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.circle.two_tangent.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.circle.two_tangent.json)
 
 ## Input JSON Schema
 
@@ -20,65 +16,65 @@ Draw a circle tangent to two curves, with a radius or a diameter, near a point; 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` CurveIds2 ` | Yes | The two curves, by id: lines, circles or arcs of the sketch. |
-| ` near ` | ` Point2 ` | Yes | Which of the solutions: the circle whose centre is nearest this point, \[x, y\] in mm. |
-| ` diameter ` | ` Diameter ` | No | The diameter in mm, a number; used when there is no \`radius\`. |
-| ` radius ` | ` LengthExpr \| null ` | No | The radius: a number in mm or a length expression. Wins over \`diameter\`. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` curves ` | [` CurveIds2 `](#input-json-schema-type-curveids2) | Yes | The two curves, by id: lines, circles or arcs of the sketch. |
+| ` near ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Which of the solutions: the circle whose centre is nearest this point, \[x, y\] in mm. |
+| ` diameter ` | [` Diameter `](#input-json-schema-type-diameter) | No | The diameter in mm, a number; used when there is no \`radius\`. |
+| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The radius: a number in mm or a length expression. Wins over \`diameter\`. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` radius `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` CurveIds2 `
+#### Input JSON Schema type CurveIds2
 
-` array<string> `
+` array< `` string `` > `
 
 Exactly 2 curves of the sketch (lines, circles or arcs), by id.
 
-- ` anyOf 1 ` — ` array<string> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` string `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` string `
 
-#### ` Diameter `
+#### Input JSON Schema type Diameter
 
 ` number `
 
-A diameter in mm.; exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+A diameter in mm. exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -240,12 +236,12 @@ What the creation commands return: what they made and the sketch's solve.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints made. |
-| ` curves ` | ` array<string> ` | Yes | The ids of the curves made. |
+| ` constraints ` | ` array< `` string `` > ` | Yes | The ids of the constraints made. |
+| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the curves made. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `

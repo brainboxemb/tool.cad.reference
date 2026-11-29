@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/component.cycle_color.html"
 }
 
-Cycle Component Color
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/component.cycle_color.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/component.cycle_color.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/component.cycle_color.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/component.cycle_color.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ Give a component the next colour of the Component Colors palette (\`component.cy
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` ComponentRef ` | Yes | The component, by id or name. |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component, by id or name. |
 
 
 ### Referenced types
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
@@ -70,10 +66,10 @@ What \`component.cycle\_color\` returns: the component it changed and the colour
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` color ` | ` array<integer> ` | Yes | Its identification colour now, as red, green and blue.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` component ` | ` integer ` | Yes | The component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` color ` | ` array< `` integer `` > ` | Yes | Its identification colour now, as red, green and blue. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` color `

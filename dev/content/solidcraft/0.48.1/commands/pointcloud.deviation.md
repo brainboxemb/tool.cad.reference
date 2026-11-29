@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/pointcloud.deviation.html"
 }
 
-Point Cloud Deviation
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/pointcloud.deviation.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/pointcloud.deviation.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/pointcloud.deviation.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/pointcloud.deviation.json)
 
 ## Input JSON Schema
 
@@ -21,13 +17,13 @@ Measure how far each point of a point cloud lies from a body, on the body's exac
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body to measure against, by name. A mesh body is refused: its triangles are not exact faces. |
-| ` cloud ` | ` IdOrName ` | Yes | The point cloud, by id or name. |
-| ` faces ` | ` array \| null ` | No | Measure against only these faces of the body, by index as \`model.faces\` lists them. Default: every face. Distances to a face set are always unsigned.; default: ` null `; maxItems: ` 100000 ` |
-| ` max_samples ` | ` number \| null ` | No | The most points measured: 1 to 2000000 (default 100000). A cloud with more points is sampled at every n-th point, with n the smallest whole number that keeps the count within this limit, starting at the first point.; default: ` null `; minimum: ` 1.0 `; maximum: ` 2000000.0 ` |
-| ` per_point ` | ` boolean \| null ` | No | \`true\` adds \`distances\`: one entry per measured point, in the order the points were measured. Default: false.; default: ` null ` |
-| ` signed ` | ` boolean \| null ` | No | \`true\` gives each distance a sign: positive outside the body's material, negative inside it, zero on its boundary. Only a body that encloses a volume, measured on all its faces, has an inside; \`true\` is refused for any other. Default: \`true\` when the body encloses a volume and \`faces\` is not given, else \`false\`.; default: ` null ` |
-| ` tolerance ` | ` number \| null ` | No | A point within this distance of the body counts as within tolerance, in mm: 0.0001 to 1000 (default 0.1).; default: ` null `; minimum: ` 0.0001 `; maximum: ` 1000.0 ` |
-| ` worst ` | ` number \| null ` | No | How many of the farthest points to list in \`worst\`: 0 to 1000 (default 10).; default: ` null `; minimum: ` 0.0 `; maximum: ` 1000.0 ` |
+| ` cloud ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The point cloud, by id or name. |
+| ` faces ` | ` array \| null ` | No | Measure against only these faces of the body, by index as \`model.faces\` lists them. Default: every face. Distances to a face set are always unsigned. default: ` null `; maxItems: ` 100000 ` |
+| ` max_samples ` | ` number \| null ` | No | The most points measured: 1 to 2000000 (default 100000). A cloud with more points is sampled at every n-th point, with n the smallest whole number that keeps the count within this limit, starting at the first point. default: ` null `; minimum: ` 1.0 `; maximum: ` 2000000.0 ` |
+| ` per_point ` | ` boolean \| null ` | No | \`true\` adds \`distances\`: one entry per measured point, in the order the points were measured. Default: false. default: ` null ` |
+| ` signed ` | ` boolean \| null ` | No | \`true\` gives each distance a sign: positive outside the body's material, negative inside it, zero on its boundary. Only a body that encloses a volume, measured on all its faces, has an inside; \`true\` is refused for any other. Default: \`true\` when the body encloses a volume and \`faces\` is not given, else \`false\`. default: ` null ` |
+| ` tolerance ` | ` number \| null ` | No | A point within this distance of the body counts as within tolerance, in mm: 0.0001 to 1000 (default 0.1). default: ` null `; minimum: ` 0.0001 `; maximum: ` 1000.0 ` |
+| ` worst ` | ` number \| null ` | No | How many of the farthest points to list in \`worst\`: 0 to 1000 (default 10). default: ` null `; minimum: ` 0.0 `; maximum: ` 1000.0 ` |
 
 
 ### Structure: ` faces `
@@ -36,7 +32,7 @@ Measure how far each point of a point cloud lies from a body, on the body's exac
 
 ### Referenced types
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
@@ -146,33 +142,33 @@ What \`pointcloud.deviation\` returns. The statistics cover the measured points 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body, by name. |
-| ` body_tolerance_mm ` | ` number ` | Yes | The body's own tolerance (mm): the kernel solves each distance on the exact geometry, and a point within this distance of a face counts as on it.; format: ` "double" ` |
-| ` cloud ` | ` integer ` | Yes | The cloud, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` cloud_points ` | ` integer ` | Yes | How many points the cloud has.; minimum: ` 0 `; format: ` "uint" ` |
+| ` body_tolerance_mm ` | ` number ` | Yes | The body's own tolerance (mm): the kernel solves each distance on the exact geometry, and a point within this distance of a face counts as on it. format: ` "double" ` |
+| ` cloud ` | ` integer ` | Yes | The cloud, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` cloud_points ` | ` integer ` | Yes | How many points the cloud has. minimum: ` 0 `; format: ` "uint" ` |
 | ` faces ` | ` array \| null ` | Yes | The faces measured against, or \`null\` for every face. |
-| ` failed ` | ` integer ` | Yes | How many of them could not be measured: \`sampled\` = \`measured\` + \`failed\`.; minimum: ` 0 `; format: ` "uint" ` |
-| ` failures ` | ` array<DeviationFailure> ` | Yes | The first points that could not be measured (at most 100), with the reason. |
+| ` failed ` | ` integer ` | Yes | How many of them could not be measured: \`sampled\` = \`measured\` + \`failed\`. minimum: ` 0 `; format: ` "uint" ` |
+| ` failures ` | ` array< `[` DeviationFailure `](#output-json-schema-type-deviationfailure)` > ` | Yes | The first points that could not be measured (at most 100), with the reason. |
 | ` inside ` | ` integer \| null ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` max_abs_mm ` | ` number \| null ` | Yes | The largest distance without its sign among the measured points (mm). It is a sampled maximum: a point not in the cloud, or not sampled, may lie farther.; format: ` "double" ` |
-| ` mean_abs_mm ` | ` number \| null ` | Yes | The mean of the distances without their sign (mm).; format: ` "double" ` |
-| ` mean_signed_mm ` | ` number \| null ` | Yes | The mean of the signed distances (mm), or \`null\` when unsigned.; format: ` "double" ` |
-| ` measured ` | ` integer ` | Yes | How many of them were measured.; minimum: ` 0 `; format: ` "uint" ` |
+| ` max_abs_mm ` | ` number \| null ` | Yes | The largest distance without its sign among the measured points (mm). It is a sampled maximum: a point not in the cloud, or not sampled, may lie farther. format: ` "double" ` |
+| ` mean_abs_mm ` | ` number \| null ` | Yes | The mean of the distances without their sign (mm). format: ` "double" ` |
+| ` mean_signed_mm ` | ` number \| null ` | Yes | The mean of the signed distances (mm), or \`null\` when unsigned. format: ` "double" ` |
+| ` measured ` | ` integer ` | Yes | How many of them were measured. minimum: ` 0 `; format: ` "uint" ` |
 | ` on_boundary ` | ` integer \| null ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` outside ` | ` integer \| null ` | Yes | With a signed result: how many measured points lie outside the material, inside it and on its boundary. \`null\` when unsigned.; minimum: ` 0 `; format: ` "uint" ` |
-| ` point_precision_mm ` | ` number ` | Yes | How exactly the cloud stores its points (mm): its coordinates are 32-bit floats, so a point may lie this far from the value in its file.; format: ` "double" ` |
-| ` rms_mm ` | ` number \| null ` | Yes | The root mean square of the distances (mm).; format: ` "double" ` |
-| ` sample_step ` | ` integer ` | Yes | Every n-th point was taken: 1 when every point was.; minimum: ` 0 `; format: ` "uint" ` |
-| ` sampled ` | ` integer ` | Yes | How many points were taken to measure.; minimum: ` 0 `; format: ` "uint" ` |
+| ` outside ` | ` integer \| null ` | Yes | With a signed result: how many measured points lie outside the material, inside it and on its boundary. \`null\` when unsigned. minimum: ` 0 `; format: ` "uint" ` |
+| ` point_precision_mm ` | ` number ` | Yes | How exactly the cloud stores its points (mm): its coordinates are 32-bit floats, so a point may lie this far from the value in its file. format: ` "double" ` |
+| ` rms_mm ` | ` number \| null ` | Yes | The root mean square of the distances (mm). format: ` "double" ` |
+| ` sample_step ` | ` integer ` | Yes | Every n-th point was taken: 1 when every point was. minimum: ` 0 `; format: ` "uint" ` |
+| ` sampled ` | ` integer ` | Yes | How many points were taken to measure. minimum: ` 0 `; format: ` "uint" ` |
 | ` sign_convention ` | ` string \| null ` | Yes | What the sign means, or \`null\` for unsigned distances. |
 | ` signed ` | ` boolean ` | Yes | Whether the distances carry a sign. |
-| ` tolerance_mm ` | ` number ` | Yes | The tolerance used (mm).; format: ` "double" ` |
-| ` warnings ` | ` array<string> ` | Yes | What makes the result less certain or less complete. |
-| ` within_tolerance ` | ` integer ` | Yes | How many measured points lie within \`tolerance\_mm\` of the body.; minimum: ` 0 `; format: ` "uint" ` |
-| ` within_tolerance_fraction ` | ` number \| null ` | Yes | \`within\_tolerance\` / \`measured\`.; format: ` "double" ` |
-| ` worst ` | ` array<DeviationPoint> ` | Yes | The farthest measured points, farthest first. |
+| ` tolerance_mm ` | ` number ` | Yes | The tolerance used (mm). format: ` "double" ` |
+| ` warnings ` | ` array< `` string `` > ` | Yes | What makes the result less certain or less complete. |
+| ` within_tolerance ` | ` integer ` | Yes | How many measured points lie within \`tolerance\_mm\` of the body. minimum: ` 0 `; format: ` "uint" ` |
+| ` within_tolerance_fraction ` | ` number \| null ` | Yes | \`within\_tolerance\` / \`measured\`. format: ` "double" ` |
+| ` worst ` | ` array< `[` DeviationPoint `](#output-json-schema-type-deviationpoint)` > ` | Yes | The farthest measured points, farthest first. |
 | ` distances ` | ` array \| null ` | No | With \`per\_point\`: one distance per sampled point, in order (mm, signed as \`signed\` says), \`null\` for a point that could not be measured. Otherwise absent. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` distances `
@@ -185,7 +181,7 @@ What \`pointcloud.deviation\` returns. The statistics cover the measured points 
 
 ### Structure: ` failures `
 
-- ` Array item ` — ` DeviationFailure `
+- ` Array item ` — [` DeviationFailure `](#output-json-schema-type-deviationfailure)
 
 ### Structure: ` param_warnings `
 
@@ -197,11 +193,11 @@ What \`pointcloud.deviation\` returns. The statistics cover the measured points 
 
 ### Structure: ` worst `
 
-- ` Array item ` — ` DeviationPoint `
+- ` Array item ` — [` DeviationPoint `](#output-json-schema-type-deviationpoint)
 
 ### Referenced types
 
-#### ` DeviationFailure `
+#### Output JSON Schema type DeviationFailure
 
 ` object `
 
@@ -209,12 +205,12 @@ A point that could not be measured.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` index ` | ` integer ` | Yes | The point's index in the cloud.; minimum: ` 0 `; format: ` "uint" ` |
+| ` index ` | ` integer ` | Yes | The point's index in the cloud. minimum: ` 0 `; format: ` "uint" ` |
 | ` reason ` | ` string ` | Yes | Why the point has no distance. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` DeviationPoint `
+#### Output JSON Schema type DeviationPoint
 
 ` object `
 
@@ -222,10 +218,10 @@ One measured point.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` closest ` | ` array<number> ` | Yes | The closest point on the body's faces (mm).; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` distance_mm ` | ` number ` | Yes | The distance from \`point\` to \`closest\` (mm), with the sign of \`sign\_convention\` when the result is signed.; format: ` "double" ` |
-| ` index ` | ` integer ` | Yes | The point's index in the cloud.; minimum: ` 0 `; format: ` "uint" ` |
-| ` point ` | ` array<number> ` | Yes | The point in the design (mm).; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` closest ` | ` array< `` number `` > ` | Yes | The closest point on the body's faces (mm). minItems: ` 3 `; maxItems: ` 3 ` |
+| ` distance_mm ` | ` number ` | Yes | The distance from \`point\` to \`closest\` (mm), with the sign of \`sign\_convention\` when the result is signed. format: ` "double" ` |
+| ` index ` | ` integer ` | Yes | The point's index in the cloud. minimum: ` 0 `; format: ` "uint" ` |
+| ` point ` | ` array< `` number `` > ` | Yes | The point in the design (mm). minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

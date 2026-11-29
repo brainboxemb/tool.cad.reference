@@ -23,7 +23,7 @@ Merges one filament's separate materials into one with variants: the first takes
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "merge_materials" ` | Yes |  |
-| ` ids ` | ` array<string> ` | Yes | The materials, two or more: the first takes the others; minItems: ` 2 ` |
+| ` ids ` | ` array< `` string `` > ` | Yes | The materials, two or more: the first takes the others; minItems: ` 2 ` |
 | ` library ` | ` string ` | No | user or project: that library's items are merged; enum: ` ["user", "project"] ` |
 | ` project ` | ` string ` | No | The project's folder, when the design is in one (the project library's place) |
 

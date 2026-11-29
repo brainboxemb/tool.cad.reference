@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/timeline.inspect.html"
 }
 
-Inspect Feature
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/timeline.inspect.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/timeline.inspect.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/timeline.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/timeline.inspect.json)
 
 ## Input JSON Schema
 
@@ -20,24 +16,24 @@ Describe a timeline folder (\`group\`), or a feature (\`feature\`): its definiti
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` feature ` | ` FeatureRef ` | No | A feature, by id or name. Without \`group\`, needed; \`null\` is refused. |
-| ` group ` | ` FolderId ` | No | A timeline folder, by id. When the key is given (\`null\` too, which is refused), \`feature\` is ignored. |
+| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | No | A feature, by id or name. Without \`group\`, needed; \`null\` is refused. |
+| ` group ` | [` FolderId `](#input-json-schema-type-folderid) | No | A timeline folder, by id. When the key is given (\`null\` too, which is refused), \`feature\` is ignored. |
 
 
 ### Referenced types
 
-#### ` FeatureRef `
+#### Input JSON Schema type FeatureRef
 
 ` integer \| string `
 
-A feature by id (a whole number) or by name.; minimum: ` 0 `
+A feature by id (a whole number) or by name. minimum: ` 0 `
 
 
-#### ` FolderId `
+#### Input JSON Schema type FolderId
 
 ` integer `
 
-A timeline folder, by id.; minimum: ` 0 `
+A timeline folder, by id. minimum: ` 0 `
 
 
 ### Exact Input JSON Schema
@@ -98,7 +94,7 @@ What \`timeline.inspect\` returns: a folder, or a feature.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -107,7 +103,7 @@ What \`timeline.inspect\` returns: a folder, or a feature.
 
 ### Referenced types
 
-#### ` ErrorCodeReply `
+#### Output JSON Schema type ErrorCodeReply
 
 ` object `
 
@@ -116,12 +112,12 @@ A failed kernel call's stable code: equal for two failures of one kind at one pl
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` call ` | ` string ` | Yes | The kernel call that failed, such as \`blend\`. |
-| ` kind ` | ` integer ` | Yes | The kernel's number for the kind of failure, never reused; 0 for one the kernel's operations library decided itself.; minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
+| ` kind ` | ` integer ` | Yes | The kernel's number for the kind of failure, never reused; 0 for one the kernel's operations library decided itself. minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
 | ` operation ` | ` string ` | Yes | The kernel routine that failed (a module path), or for kind 0 the library's name of the error. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` FeatureInfo `
+#### Output JSON Schema type FeatureInfo
 
 ` object `
 
@@ -131,20 +127,20 @@ A feature as \`timeline.inspect\` describes it.
 | --- | --- | --- | --- |
 | ` definition ` | ` object ` | Yes | The fields \`timeline.edit\`'s \`set\` changes, with their values now. |
 | ` error ` | ` string \| null ` | Yes | Why the feature fails to build; null when it doesn't. |
-| ` id ` | ` integer ` | Yes | The feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` inputs ` | ` array<FeatureInput> ` | Yes | The named inputs \`parameters.change\` can also set. |
+| ` id ` | ` integer ` | Yes | The feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` inputs ` | ` array< `[` FeatureInput `](#output-json-schema-type-featureinput)` > ` | Yes | The named inputs \`parameters.change\` can also set. |
 | ` name ` | ` string ` | Yes |  |
-| ` omitted ` | ` array<OmittedField> ` | Yes | Fields left out of \`definition\` for their size, with what each holds. |
+| ` omitted ` | ` array< `[` OmittedField `](#output-json-schema-type-omittedfield)` > ` | Yes | Fields left out of \`definition\` for their size, with what each holds. |
 | ` rolled_back ` | ` boolean ` | Yes | Whether the feature is after the history marker, so it is not built. |
 | ` suppressed ` | ` boolean ` | Yes |  |
 | ` type ` | ` string ` | Yes | The feature's type key (as the command that made it names it). |
 | ` type_name ` | ` string ` | Yes | The type, in words. |
 | ` warning ` | ` string \| null ` | Yes | A warning the feature built with; null when there is none. |
-| ` error_code ` | ` ErrorCodeReply \| null ` | No | The stable code of the kernel call it fails with; present only when it fails with one. |
+| ` error_code ` | [` ErrorCodeReply `](#output-json-schema-type-errorcodereply) \| ` null ` | No | The stable code of the kernel call it fails with; present only when it fails with one. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` FeatureInput `
+#### Output JSON Schema type FeatureInput
 
 ` object `
 
@@ -159,7 +155,7 @@ One input of a feature.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` OmittedField `
+#### Output JSON Schema type OmittedField
 
 ` object `
 

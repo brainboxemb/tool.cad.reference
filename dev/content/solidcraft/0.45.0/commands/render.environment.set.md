@@ -8,20 +8,18 @@
   "url": "/solidcraft/0.45.0/commands/render.environment.set.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/render.environment.set.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/render.environment.set.json)
+
 Set Render Environment
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/render.environment.set.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/render.environment.set.json)
 
 ## Input JSON Schema
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes |  |
-| ` intensity ` | ` number \| null ` | No | Linear intensity: 0..64 for CPU and 0..100 for GPU.; format: ` "double" ` |
-| ` rotation_deg ` | ` number \| null ` | No | Finite degrees within +/- one million; wrapped to \[-180, 180).; format: ` "double" ` |
-| ` set ` | ` not specified ` | No | Complete numerical draft, validated before applying the requested edit.; default: ` {} ` |
+| ` intensity ` | ` number \| null ` | No | Linear intensity: 0..64 for CPU and 0..100 for GPU. format: ` "double" ` |
+| ` rotation_deg ` | ` number \| null ` | No | Finite degrees within +/- one million; wrapped to \[-180, 180). format: ` "double" ` |
+| ` set ` | ` not specified ` | No | Complete numerical draft, validated before applying the requested edit. default: ` {} ` |
 
 
 ### Exact Input JSON Schema

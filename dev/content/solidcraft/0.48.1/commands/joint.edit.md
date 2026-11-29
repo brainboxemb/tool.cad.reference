@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/joint.edit.html"
 }
 
-Edit Joint
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/joint.edit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/joint.edit.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/joint.edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/joint.edit.json)
 
 ## Input JSON Schema
 
@@ -20,123 +16,123 @@ Edit a joint in place. The sides \`a\` and \`b\` take a joint origin as joint.cr
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joint ` | ` IdOrName ` | Yes | The joint, by id or name. |
-| ` a ` | ` JointOrigin \| null ` | No | Side a: a joint origin, as joint.create takes it. Default: a keeps its place. |
-| ` a_alignment ` | ` SecondaryAlignment \| null ` | No | Secondary reference on side a; null clears it, omission keeps it.; default: ` null ` |
-| ` angle ` | ` AngleExpr \| null ` | No | The turn about that distance: an angle, or an expression the joint follows. |
-| ` b ` | ` JointOrigin \| null ` | No | Side b: a joint origin, as joint.create takes it. Default: b keeps its place. |
-| ` b_alignment ` | ` SecondaryAlignment \| null ` | No | Secondary reference on side b; null clears it, omission keeps it.; default: ` null ` |
-| ` flip ` | ` boolean \| null ` | No | Whether b's z lies along a's instead of against it, as joint.create's \`flip\`.; default: ` null ` |
-| ` name ` | ` string \| null ` | No | The joint's new name, at most 128 characters once surrounding spaces are cut (the joint's own name is taken whatever its length). Blank text changes nothing.; default: ` null ` |
-| ` offset ` | ` LengthExpr \| null ` | No | The distance from a's frame to b's along z: a length, or an expression the joint follows. |
-| ` offset_x ` | ` LengthExpr \| null ` | No | The lateral offset along a's frame x, in mm or an expression the joint follows. |
-| ` offset_y ` | ` LengthExpr \| null ` | No | The lateral offset along a's frame y, in mm or an expression the joint follows. |
-| ` quiet ` | ` boolean \| null ` | No | Leave out the degrees of freedom and the fixed occurrences in the reply.; default: ` null ` |
-| ` suppressed ` | ` boolean \| null ` | No | Suppress the joint (true) or bring it back (false).; default: ` null ` |
-| ` type ` | ` string \| null ` | No | The joint's type, as joint.create takes it (rigid, revolute, slider, ...).; default: ` null ` |
+| ` joint ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The joint, by id or name. |
+| ` a ` | [` JointOrigin `](#input-json-schema-type-jointorigin) \| ` null ` | No | Side a: a joint origin, as joint.create takes it. Default: a keeps its place. |
+| ` a_alignment ` | [` SecondaryAlignment `](#input-json-schema-type-secondaryalignment) \| ` null ` | No | Secondary reference on side a; null clears it, omission keeps it. default: ` null ` |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | The turn about that distance: an angle, or an expression the joint follows. |
+| ` b ` | [` JointOrigin `](#input-json-schema-type-jointorigin) \| ` null ` | No | Side b: a joint origin, as joint.create takes it. Default: b keeps its place. |
+| ` b_alignment ` | [` SecondaryAlignment `](#input-json-schema-type-secondaryalignment) \| ` null ` | No | Secondary reference on side b; null clears it, omission keeps it. default: ` null ` |
+| ` flip ` | ` boolean \| null ` | No | Whether b's z lies along a's instead of against it, as joint.create's \`flip\`. default: ` null ` |
+| ` name ` | ` string \| null ` | No | The joint's new name, at most 128 characters once surrounding spaces are cut (the joint's own name is taken whatever its length). Blank text changes nothing. default: ` null ` |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The distance from a's frame to b's along z: a length, or an expression the joint follows. |
+| ` offset_x ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The lateral offset along a's frame x, in mm or an expression the joint follows. |
+| ` offset_y ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The lateral offset along a's frame y, in mm or an expression the joint follows. |
+| ` quiet ` | ` boolean \| null ` | No | Leave out the degrees of freedom and the fixed occurrences in the reply. default: ` null ` |
+| ` suppressed ` | ` boolean \| null ` | No | Suppress the joint (true) or bring it back (false). default: ` null ` |
+| ` type ` | ` string \| null ` | No | The joint's type, as joint.create takes it (rigid, revolute, slider, ...). default: ` null ` |
 
 
 ### Structure: ` a `
 
-- ` anyOf 1 ` — ` JointOrigin `
+- ` anyOf 1 ` — [` JointOrigin `](#input-json-schema-type-jointorigin)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` a_alignment `
 
-- ` anyOf 1 ` — ` SecondaryAlignment `
+- ` anyOf 1 ` — [` SecondaryAlignment `](#input-json-schema-type-secondaryalignment)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` angle `
 
-- ` anyOf 1 ` — ` AngleExpr `
+- ` anyOf 1 ` — [` AngleExpr `](#input-json-schema-type-angleexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` b `
 
-- ` anyOf 1 ` — ` JointOrigin `
+- ` anyOf 1 ` — [` JointOrigin `](#input-json-schema-type-jointorigin)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` b_alignment `
 
-- ` anyOf 1 ` — ` SecondaryAlignment `
+- ` anyOf 1 ` — [` SecondaryAlignment `](#input-json-schema-type-secondaryalignment)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` offset `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` offset_x `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` offset_y `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` AngleExpr `
+#### Input JSON Schema type AngleExpr
 
-` number \| string `
+` number ` \| ` string `
 
 An angle: a number of degrees, or an expression such as "30 deg" or "a / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
 A feature's id (a number) or its name.
 
 
-#### ` JointOrigin `
+#### Input JSON Schema type JointOrigin
 
-` string \| not specified \| not specified & not specified \| not specified \| not specified \| not specified `
+` string ` \| ` not specified ` \| ` not specified ` & ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified `
 
 A joint origin, as joint.create takes a side: a joint origin's name, or an object with occurrence and face, circle, edge or point (world coordinates, or a face's name), with path?, z?, x?, end?, on?, corner?, or with a frame \{origin, z, x?\}.
 
 - ` anyOf 1 ` — ` string `: minLength: ` 1 `
-- ` anyOf 2 ` — ` not specified \| not specified & not specified \| not specified \| not specified \| not specified `
-    - ` allOf 1 ` — ` not specified \| not specified & not specified \| not specified \| not specified \| not specified `
+- ` anyOf 2 ` — ` not specified ` \| ` not specified ` & ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified `
+    - ` allOf 1 ` — ` not specified ` \| ` not specified ` & ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified `
         - ` anyOf 1 ` — ` not specified `
-        - ` anyOf 2 ` — ` not specified & not specified \| not specified \| not specified \| not specified `
+        - ` anyOf 2 ` — ` not specified ` & ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified `
             - ` allOf 1 ` — ` not specified `
                 - Further nesting: see exact JSON Schema.
-            - ` allOf 2 ` — ` not specified \| not specified \| not specified \| not specified `
+            - ` allOf 2 ` — ` not specified ` \| ` not specified ` \| ` not specified ` \| ` not specified `
                 - Further nesting: see exact JSON Schema.
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` SecondaryAlignment `
+#### Input JSON Schema type SecondaryAlignment
 
-` null \| object \| object `
+` null ` \| ` object ` \| ` object `
 
 
 
 - ` anyOf 1 ` — ` null `
 - ` anyOf 2 ` — ` object `
     - ` face ` — ` string ` (required in this object): minLength: ` 1 `; maxLength: ` 512 `
-    - ` occurrence ` — ` integer \| string `
+    - ` occurrence ` — ` integer ` \| ` string `
         - ` anyOf 1 ` — ` integer `: minimum: ` 0 `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `
     - ` reverse ` — ` boolean `
 - ` anyOf 3 ` — ` object `
-    - ` occurrence ` — ` integer \| string `
+    - ` occurrence ` — ` integer ` \| ` string `
         - ` anyOf 1 ` — ` integer `: minimum: ` 0 `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `
-    - ` reference ` — ` object \| object \| object \| object \| object \| object \| object \| object ` (required in this object)
+    - ` reference ` — ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` (required in this object)
         - ` anyOf 1 ` — ` object `
             - ` name ` — ` string ` (required in this object): minLength: ` 1 `; maxLength: ` 512 `
             - ` type ` — ` enum ` (required in this object): enum: ` ["edge"] `
@@ -973,25 +969,25 @@ What \`joint.edit\` returns: the joints that disagree with the solved placement,
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` conflicts ` | ` array<JointProblem> ` | Yes |  |
-| ` errors ` | ` array<JointProblem> ` | Yes |  |
+| ` conflicts ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes |  |
+| ` errors ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes |  |
 | ` dof ` | ` array \| null ` | No |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` fixed ` | ` array \| null ` | No |  |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` conflicts `
 
-- ` Array item ` — ` JointProblem `
+- ` Array item ` — [` JointProblem `](#output-json-schema-type-jointproblem)
 
 ### Structure: ` dof `
 
-- ` Array item ` — ` OccurrenceDof `
+- ` Array item ` — [` OccurrenceDof `](#output-json-schema-type-occurrencedof)
 
 ### Structure: ` errors `
 
-- ` Array item ` — ` JointProblem `
+- ` Array item ` — [` JointProblem `](#output-json-schema-type-jointproblem)
 
 ### Structure: ` fixed `
 
@@ -1003,7 +999,7 @@ What \`joint.edit\` returns: the joints that disagree with the solved placement,
 
 ### Referenced types
 
-#### ` JointProblem `
+#### Output JSON Schema type JointProblem
 
 ` object `
 
@@ -1011,13 +1007,13 @@ A joint the solve reports: its id, name and why.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The joint's name. |
 | ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` OccurrenceDof `
+#### Output JSON Schema type OccurrenceDof
 
 ` object `
 
@@ -1025,8 +1021,8 @@ The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root).; minimum: ` 0 `; format: ` "uint64" ` |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

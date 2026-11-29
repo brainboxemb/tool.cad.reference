@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/library.inspect.html"
 }
 
-Inspect Local Library
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/library.inspect.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/library.inspect.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/library.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/library.inspect.json)
 
 ## Input JSON Schema
 
@@ -53,14 +49,14 @@ What \`library.inspect\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` catalog ` | ` object ` | Yes | The library as read and checked. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` catalog `
 
-- ` entries ` — ` array<object> ` (required in this object): maxItems: ` 1024 `
+- ` entries ` — ` array< `` object `` > ` (required in this object): maxItems: ` 1024 `
     - ` Array item ` — ` object `
-        - ` definition ` — ` object \| object ` (required in this object)
+        - ` definition ` — ` object ` \| ` object ` (required in this object)
             - ` anyOf 1 ` — ` object `
                 - Further nesting: see exact JSON Schema.
             - ` anyOf 2 ` — ` object `

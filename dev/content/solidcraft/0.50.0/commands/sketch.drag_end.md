@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.drag_end.html"
 }
 
-End Sketch Drag
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.drag_end.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.drag_end.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.drag_end.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.drag_end.json)
 
 ## Input JSON Schema
 
@@ -20,23 +16,23 @@ End a drag made of \`sketch.drag\` frames with \`live: true\`: add the constrain
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraint ` | ` DragConstraint \| null ` | No | The constraint to add, \`\{command, params\}\`. Default: none. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch. Default: the one being edited. |
+| ` constraint ` | [` DragConstraint `](#input-json-schema-type-dragconstraint) \| ` null ` | No | The constraint to add, \`\{command, params\}\`. Default: none. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |
 
 
 ### Structure: ` constraint `
 
-- ` anyOf 1 ` — ` DragConstraint `
+- ` anyOf 1 ` — [` DragConstraint `](#input-json-schema-type-dragconstraint)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` DragConstraint `
+#### Input JSON Schema type DragConstraint
 
 ` object `
 
@@ -44,13 +40,13 @@ The constraint the drag let go on: a \`sketch.constraint.\*\` command and its pa
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` command ` | ` string ` | Yes | A sketch.constraint.\* command id.; pattern: ` "^sketch\\.constraint\\." ` |
+| ` command ` | ` string ` | Yes | A sketch.constraint.\* command id. pattern: ` "^sketch\\.constraint\\." ` |
 | ` params ` | ` not specified ` | No | The command's parameters. |
 
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -133,9 +129,9 @@ What \`sketch.drag\_end\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` constraint ` | ` not specified ` | Yes | What the constraint command returned; \`\{"error": message\}\` when it could not be added (it is not kept); null when no constraint was given. |
-| ` sketch ` | ` SketchSolve \| null ` | Yes | The sketch's solve; null when it was not solved again. |
+| ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -144,12 +140,12 @@ What \`sketch.drag\_end\` returns.
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchSolve `
+- ` anyOf 1 ` — [` SketchSolve `](#output-json-schema-type-sketchsolve)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchSolve `
+#### Output JSON Schema type SketchSolve
 
 ` object `
 
@@ -157,10 +153,10 @@ The sketch's solve after an edit.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608).; minimum: ` 0 `; format: ` "uint" ` |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608). minimum: ` 0 `; format: ` "uint" ` |
 | ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
+| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
 | ` wires_solved ` | ` boolean \| null ` | No | For a sketch with drawn 3D curves: whether its 3D constraints hold. |
 
 

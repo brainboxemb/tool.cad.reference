@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/view.graphics_preset.html"
 }
 
-Graphics Preset
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/view.graphics_preset.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/view.graphics_preset.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/view.graphics_preset.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/view.graphics_preset.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ Graphics Preset
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` preset ` | ` GraphicsPreset ` | Yes | \`performance\` or \`quality\`. |
+| ` preset ` | [` GraphicsPreset `](#input-json-schema-type-graphicspreset) | Yes | \`performance\` or \`quality\`. |
 
 
 ### Referenced types
 
-#### ` GraphicsPreset `
+#### Input JSON Schema type GraphicsPreset
 
 ` string `
 
-A graphics preset.; enum: ` ["performance", "quality"] `
+A graphics preset. enum: ` ["performance", "quality"] `
 
 
 ### Exact Input JSON Schema
@@ -71,12 +67,12 @@ What \`view.graphics\_preset\` returns: the preset and the settings it stands fo
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` display_quality ` | ` PresetQuality ` | Yes |  |
+| ` display_quality ` | [` PresetQuality `](#output-json-schema-type-presetquality) | Yes |  |
 | ` enabled ` | ` boolean ` | Yes | Ambient occlusion on or off. |
-| ` preset ` | ` GraphicsPreset ` | Yes |  |
-| ` supersampling ` | ` number ` | Yes | The supersampling factor: 2 for Quality, 1 for Performance.; format: ` "double" ` |
+| ` preset ` | [` GraphicsPreset `](#output-json-schema-type-graphicspreset) | Yes |  |
+| ` supersampling ` | ` number ` | Yes | The supersampling factor: 2 for Quality, 1 for Performance. format: ` "double" ` |
 | ` supersampling_adaptive ` | ` boolean ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -85,18 +81,18 @@ What \`view.graphics\_preset\` returns: the preset and the settings it stands fo
 
 ### Referenced types
 
-#### ` GraphicsPreset `
+#### Output JSON Schema type GraphicsPreset
 
 ` string `
 
-A graphics preset.; enum: ` ["performance", "quality"] `
+A graphics preset. enum: ` ["performance", "quality"] `
 
 
-#### ` PresetQuality `
+#### Output JSON Schema type PresetQuality
 
 ` string `
 
-The tessellation a graphics preset asks for.; enum: ` ["fine", "normal"] `
+The tessellation a graphics preset asks for. enum: ` ["fine", "normal"] `
 
 
 ### Exact Output JSON Schema

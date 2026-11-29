@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/file.export_urdf.html"
 }
 
-Export URDF
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/file.export_urdf.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/file.export_urdf.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/file.export_urdf.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/file.export_urdf.json)
 
 ## Input JSON Schema
 
@@ -21,9 +17,9 @@ Export the whole assembly as a robot description (URDF), with an STL mesh for ea
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` path ` | ` string ` | Yes | The \`.urdf\` file to write; the meshes go in its folder. |
-| ` effort ` | ` number \| null ` | No | Each joint's effort limit, a positive number. Default: 1000.; default: ` null `; format: ` "double" ` |
-| ` mesh_prefix ` | ` string \| null ` | No | Put before each mesh file name in the URDF, such as \`package://robot/meshes/\`. Default: none.; default: ` null ` |
-| ` velocity ` | ` number \| null ` | No | Each joint's velocity limit, a positive number. Default: 10.; default: ` null `; format: ` "double" ` |
+| ` effort ` | ` number \| null ` | No | Each joint's effort limit, a positive number. Default: 1000. default: ` null `; format: ` "double" ` |
+| ` mesh_prefix ` | ` string \| null ` | No | Put before each mesh file name in the URDF, such as \`package://robot/meshes/\`. Default: none. default: ` null ` |
+| ` velocity ` | ` number \| null ` | No | Each joint's velocity limit, a positive number. Default: 10. default: ` null `; format: ` "double" ` |
 
 
 ### Exact Input JSON Schema
@@ -81,13 +77,13 @@ What \`file.export\_urdf\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` files ` | ` array<string> ` | Yes | Every file written, the meshes first and the \`.urdf\` last. |
+| ` files ` | ` array< `` string `` > ` | Yes | Every file written, the meshes first and the \`.urdf\` last. |
 | ` format ` | ` string ` | Yes | Always Urdf. |
-| ` joints ` | ` integer ` | Yes | How many joints the robot has.; minimum: ` 0 `; format: ` "uint" ` |
-| ` links ` | ` integer ` | Yes | How many links the robot has.; minimum: ` 0 `; format: ` "uint" ` |
+| ` joints ` | ` integer ` | Yes | How many joints the robot has. minimum: ` 0 `; format: ` "uint" ` |
+| ` links ` | ` integer ` | Yes | How many links the robot has. minimum: ` 0 `; format: ` "uint" ` |
 | ` path ` | ` string ` | Yes | The \`.urdf\` file written. |
-| ` warnings ` | ` array<string> ` | Yes | What the export could not carry over as it is in the design. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` warnings ` | ` array< `` string `` > ` | Yes | What the export could not carry over as it is in the design. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` files `

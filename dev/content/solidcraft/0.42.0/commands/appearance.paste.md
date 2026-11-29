@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.42.0/commands/appearance.paste.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/appearance.paste.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/appearance.paste.json)
+
 Paste Look
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/appearance.paste.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/appearance.paste.json)
 
 ## Input JSON Schema
 

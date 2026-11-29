@@ -28,7 +28,7 @@ Defines an own property type. Result: name. Its reference: model\_reference \{"c
 | ` default ` | ` number \| string \| boolean ` | No | Its default value: a JSON number of a quantity is canonical (mm, mm², mm³, kg, radians); text is read in the type's unit, else the design's, unless it names its own ("1.2 m", "500 g") |
 | ` description ` | ` string ` | No | Its description; default: ` "" ` |
 | ` unit ` | ` string ` | No | A quantity's shown unit (m, deg, g); a number's label |
-| ` values ` | ` array<number \| string \| boolean> ` | No | The allowed values; a property of the type is then a choice |
+| ` values ` | ` array< `` number \| string \| boolean `` > ` | No | The allowed values; a property of the type is then a choice |
 
 
 ### Structure: ` values `

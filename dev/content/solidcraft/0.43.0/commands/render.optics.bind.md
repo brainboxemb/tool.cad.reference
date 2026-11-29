@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/render.optics.bind.html"
 }
 
-Save Optical Binding
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/render.optics.bind.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.optics.bind.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/render.optics.bind.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.optics.bind.json)
 
 ## Input JSON Schema
 
@@ -20,35 +16,35 @@ Bind a body of a render setup to optical numbers (glass, tinted media, subsurfac
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` body_index ` | ` integer ` | Yes | The body's place in the render scene, from 0, as \`render.library.targets\` gives it.; minimum: ` 0 `; format: ` "uint" ` |
+| ` body_index ` | ` integer ` | Yes | The body's place in the render scene, from 0, as \`render.library.targets\` gives it. minimum: ` 0 `; format: ` "uint" ` |
 | ` body_name ` | ` string ` | Yes | The body's name at that place; a body that moved in the list is refused. |
-| ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The render setup, saved or new. |
 | ` optics ` | ` object ` | Yes | The body's optical numbers, for the CPU or GPU renderer. Each field has a default: \`\{\}\` is clear glass with a refractive index of 1.5. These are render-only numbers, not an engineering material. |
-| ` replace ` | ` boolean ` | No | Replace optics the body already has. Without it, such a body is refused.; default: ` false ` |
-| ` set ` | ` object ` | No | Changes to the setup made with the binding, as \`render.settings.set\` takes them: at most 13 of the setup's fields. Default: none.; default: ` {} ` |
+| ` replace ` | ` boolean ` | No | Replace optics the body already has. Without it, such a body is refused. default: ` false ` |
+| ` set ` | ` object ` | No | Changes to the setup made with the binding, as \`render.settings.set\` takes them: at most 13 of the setup's fields. Default: none. default: ` {} ` |
 
 
 ### Structure: ` optics `
 
-- ` absorption_per_mm ` — ` array<number> `: How much light the inside absorbs per mm, as linear red, green and blue: each 0 or more. Default: none.; minItems: ` 3 `; maxItems: ` 3 `
+- ` absorption_per_mm ` — ` array< `` number `` > `: How much light the inside absorbs per mm, as linear red, green and blue: each 0 or more. Default: none. minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: minimum: ` 0 `
-- ` boundary ` — ` string `: How the body's surface bounds the medium: \`thin\_sheet\` (a sheet of \`thickness\_mm\`), \`closed\_box\` or \`closed\_mesh\` (the thickness comes from the geometry). Default: closed\_mesh.; enum: ` ["thin_sheet", "closed_box", "closed_mesh"] `
+- ` boundary ` — ` string `: How the body's surface bounds the medium: \`thin\_sheet\` (a sheet of \`thickness\_mm\`), \`closed\_box\` or \`closed\_mesh\` (the thickness comes from the geometry). Default: closed\_mesh. enum: ` ["thin_sheet", "closed_box", "closed_mesh"] `
 - ` ior ` — ` number `: Refractive index. Default: 1.5.
-- ` model ` — ` object \| null `: Advanced Glass interface. Default: null (no model). A model requires the interface IOR to stay in \[1, 3\], including the full 380 to 780 nm range when dispersion is enabled.; default: ` null `
-    - ` dispersion ` — ` object \| null `: Three-band chromatic dispersion. Default: null (no dispersion).; default: ` null `
-        - ` abbe_number ` — ` number ` (required in this object): Abbe number, from 5 to 200.; minimum: ` 5 `; maximum: ` 200 `
-    - ` roughness ` — ` number `: Isotropic roughness, from 0 (smooth) to 1. Very small positive values can exceed transport precision. Default: 0.; default: ` 0 `; minimum: ` 0 `; maximum: ` 1 `
-    - ` thin_film ` — ` object \| null `: One lossless film. Default: null (no film).; default: ` null `
-        - ` ior ` — ` number ` (required in this object): Film refractive index, from 1 to 3.; minimum: ` 1 `; maximum: ` 3 `
-        - ` thickness_nm ` — ` number ` (required in this object): Film thickness in nm, from 0 to 100000. Zero has no film effect.; minimum: ` 0 `; maximum: ` 100000 `
+- ` model ` — ` object \| null `: Advanced Glass interface. Default: null (no model). A model requires the interface IOR to stay in \[1, 3\], including the full 380 to 780 nm range when dispersion is enabled. default: ` null `
+    - ` dispersion ` — ` object \| null `: Three-band chromatic dispersion. Default: null (no dispersion). default: ` null `
+        - ` abbe_number ` — ` number ` (required in this object): Abbe number, from 5 to 200. minimum: ` 5 `; maximum: ` 200 `
+    - ` roughness ` — ` number `: Isotropic roughness, from 0 (smooth) to 1. Very small positive values can exceed transport precision. Default: 0. default: ` 0 `; minimum: ` 0 `; maximum: ` 1 `
+    - ` thin_film ` — ` object \| null `: One lossless film. Default: null (no film). default: ` null `
+        - ` ior ` — ` number ` (required in this object): Film refractive index, from 1 to 3. minimum: ` 1 `; maximum: ` 3 `
+        - ` thickness_nm ` — ` number ` (required in this object): Film thickness in nm, from 0 to 100000. Zero has no film effect. minimum: ` 0 `; maximum: ` 100000 `
 - ` shadow_transmission ` — ` boolean `: Let light through for shadows too. Default: false.
-- ` subsurface ` — ` object \| null `: Light scattering inside the body, as in wax or skin; \`null\` for none. Default: none.
+- ` subsurface ` — ` object ` \| ` null `: Light scattering inside the body, as in wax or skin; \`null\` for none. Default: none.
     - ` anyOf 1 ` — ` object `
-        - ` anisotropy ` — ` number `: Which way it scatters: -0.95 (back) to 0.95 (forward). Default: 0, every way alike.; minimum: ` -0.95 `; maximum: ` 0.95 `
-        - ` scattering_per_mm ` — ` number ` (required in this object): How often light scatters per mm: 0 to 100.; minimum: ` 0 `; maximum: ` 100 `
+        - ` anisotropy ` — ` number `: Which way it scatters: -0.95 (back) to 0.95 (forward). Default: 0, every way alike. minimum: ` -0.95 `; maximum: ` 0.95 `
+        - ` scattering_per_mm ` — ` number ` (required in this object): How often light scatters per mm: 0 to 100. minimum: ` 0 `; maximum: ` 100 `
     - ` anyOf 2 ` — ` null `
-- ` thickness_mm ` — ` number `: A thin sheet's thickness (mm); 0 for a closed boundary. Default: 0.; minimum: ` 0 `
+- ` thickness_mm ` — ` number `: A thin sheet's thickness (mm); 0 for a closed boundary. Default: 0. minimum: ` 0 `
 
 ### Structure: ` set `
 
@@ -281,7 +277,7 @@ What \`render.optics.bind\` returns.
 | ` geometry_and_engineering_unchanged ` | ` boolean ` | Yes | Always true: the design's geometry and engineering data don't change. |
 | ` name ` | ` string ` | Yes | The render setup. |
 | ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

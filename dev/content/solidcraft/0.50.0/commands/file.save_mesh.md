@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/file.save_mesh.html"
 }
 
-Save As Mesh
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/file.save_mesh.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/file.save_mesh.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/file.save_mesh.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/file.save_mesh.json)
 
 ## Input JSON Schema
 
@@ -20,75 +16,75 @@ Save bodies as a mesh file: binary or ASCII STL, 3MF, or 3MF with a face tag on 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` path ` | ` MeshPath ` | Yes | The file to write: not blank, fewer than 4096 UTF-8 bytes. |
+| ` path ` | [` MeshPath `](#input-json-schema-type-meshpath) | Yes | The file to write: not blank, fewer than 4096 UTF-8 bytes. |
 | ` ascii ` | ` not specified ` | No | STL only (read only when \`format\` is \`stl\`): true writes ASCII STL instead of binary. Default: false. |
-| ` bodies ` | ` MeshBodies \| null ` | No | The bodies to save, by name. Default: every body. |
-| ` format ` | ` MeshFormat \| null ` | No | The file format, in any case: \`stl\`, \`3mf\`, or \`3mf-tagged\` (3MF with a face tag on each triangle, docs/formats/3mf-face-tags.md). Default: from the extension of \`path\` (\`.3mf\` gives 3mf), else stl. |
-| ` lay_on_print_faces ` | ` boolean \| null ` | No | True saves each body with a print face (\`body.print\_face\`) laid on it, as a slicer export lays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each body is laid on its own, so several land on the origin together; a part of a 3MF object (\`objects: component\`) stays as it lies. A file sent to \`slicer\` is laid on them whatever this says. Default: false.; default: ` null ` |
-| ` objects ` | ` MeshObjects \| null ` | No | 3MF only: \`body\` is one object per body; \`component\` is one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts (other bodies stay objects of their own). \`component\` is refused for other formats. Default: body. |
-| ` quality ` | ` MeshQualityParam \| null ` | No | How closely the mesh follows curved faces (STL, OBJ and 3MF), in any case: \`standard\`, \`fine\` or \`finest\`, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body's size. Default: standard. |
+| ` bodies ` | [` MeshBodies `](#input-json-schema-type-meshbodies) \| ` null ` | No | The bodies to save, by name. Default: every body. |
+| ` format ` | [` MeshFormat `](#input-json-schema-type-meshformat) \| ` null ` | No | The file format, in any case: \`stl\`, \`3mf\`, or \`3mf-tagged\` (3MF with a face tag on each triangle, docs/formats/3mf-face-tags.md). Default: from the extension of \`path\` (\`.3mf\` gives 3mf), else stl. |
+| ` lay_on_print_faces ` | ` boolean \| null ` | No | True saves each body with a print face (\`body.print\_face\`) laid on it, as a slicer export lays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each body is laid on its own, so several land on the origin together; a part of a 3MF object (\`objects: component\`) stays as it lies. A file sent to \`slicer\` is laid on them whatever this says. Default: false. default: ` null ` |
+| ` objects ` | [` MeshObjects `](#input-json-schema-type-meshobjects) \| ` null ` | No | 3MF only: \`body\` is one object per body; \`component\` is one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts (other bodies stay objects of their own). \`component\` is refused for other formats. Default: body. |
+| ` quality ` | [` MeshQualityParam `](#input-json-schema-type-meshqualityparam) \| ` null ` | No | How closely the mesh follows curved faces (STL, OBJ and 3MF), in any case: \`standard\`, \`fine\` or \`finest\`, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body's size. Default: standard. |
 | ` single_instance ` | ` not specified ` | No | Read only when \`slicer\` is given: true opens the file in the window the slicer already has open, for slicers that load files that way (see \`file.send\_to\_slicer\`). Default: true. |
-| ` slicer ` | ` string \| null ` | No | A slicer to send the saved file to, after it is written where \`path\` says, through the same steps as \`file.send\_to\_slicer\`: an id or a name from \`file.slicers\`, the program path it lists, or a program the user added under Custom…. A slicer that has to be started first is waited for. Kept for scripts; may be deprecated later in favour of \`file.send\_to\_slicer\` or a Send to App workflow. Default: none.; default: ` null ` |
+| ` slicer ` | ` string \| null ` | No | A slicer to send the saved file to, after it is written where \`path\` says, through the same steps as \`file.send\_to\_slicer\`: an id or a name from \`file.slicers\`, the program path it lists, or a program the user added under Custom…. A slicer that has to be started first is waited for. Kept for scripts; may be deprecated later in favour of \`file.send\_to\_slicer\` or a Send to App workflow. Default: none. default: ` null ` |
 
 
 ### Structure: ` bodies `
 
-- ` anyOf 1 ` — ` MeshBodies `
+- ` anyOf 1 ` — [` MeshBodies `](#input-json-schema-type-meshbodies)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` format `
 
-- ` anyOf 1 ` — ` MeshFormat `
+- ` anyOf 1 ` — [` MeshFormat `](#input-json-schema-type-meshformat)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` objects `
 
-- ` anyOf 1 ` — ` MeshObjects `
+- ` anyOf 1 ` — [` MeshObjects `](#input-json-schema-type-meshobjects)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` quality `
 
-- ` anyOf 1 ` — ` MeshQualityParam `
+- ` anyOf 1 ` — [` MeshQualityParam `](#input-json-schema-type-meshqualityparam)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` MeshBodies `
+#### Input JSON Schema type MeshBodies
 
-` string \| array<string> `
+` string ` \| ` array< `` string `` > `
 
 A body name, or a list of body names (at most 10000).
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
-#### ` MeshFormat `
+#### Input JSON Schema type MeshFormat
 
 ` string `
 
-stl, 3mf or 3mf-tagged, in any case.; pattern: ` "^([Ss][Tt][Ll]\|3[Mm][Ff]\|3[Mm][Ff]-[Tt][Aa][Gg][Gg][Ee][Dd])$" `
+stl, 3mf or 3mf-tagged, in any case. pattern: ` "^([Ss][Tt][Ll]\|3[Mm][Ff]\|3[Mm][Ff]-[Tt][Aa][Gg][Gg][Ee][Dd])$" `
 
 
-#### ` MeshObjects `
-
-` string `
-
-body (one object per body) or component (one object for each placed component with two or more bodies, with those bodies as its parts). Lower case only.; enum: ` ["body", "component"] `
-
-
-#### ` MeshPath `
+#### Input JSON Schema type MeshObjects
 
 ` string `
 
-The file to write: not blank, fewer than 4096 UTF-8 bytes.; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+body (one object per body) or component (one object for each placed component with two or more bodies, with those bodies as its parts). Lower case only. enum: ` ["body", "component"] `
 
 
-#### ` MeshQualityParam `
+#### Input JSON Schema type MeshPath
 
 ` string `
 
-standard (a chord tolerance of 2e-4 of each body's size), fine (5e-5) or finest (1e-5), in any case.; pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Ss][Tt][Aa][Nn][Dd][Aa][Rr][Dd]\|[Ff][Ii][Nn][Ee]\|[Ff][Ii][Nn][Ee][Ss][Tt])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
+The file to write: not blank, fewer than 4096 UTF-8 bytes. maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+
+
+#### Input JSON Schema type MeshQualityParam
+
+` string `
+
+standard (a chord tolerance of 2e-4 of each body's size), fine (5e-5) or finest (1e-5), in any case. pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Ss][Tt][Aa][Nn][Dd][Aa][Rr][Dd]\|[Ff][Ii][Nn][Ee]\|[Ff][Ii][Nn][Ee][Ss][Tt])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
 
 
 ### Exact Input JSON Schema
@@ -294,18 +290,18 @@ What \`file.save\_mesh\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | Its size in bytes.; minimum: ` 0 `; format: ` "uint" ` |
+| ` bytes ` | ` integer ` | Yes | Its size in bytes. minimum: ` 0 `; format: ` "uint" ` |
 | ` format ` | ` string ` | Yes | The format written: StlBinary, StlAscii, ThreeMf or ThreeMfTagged. |
 | ` path ` | ` string ` | Yes | The file written, as given. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` print_faces ` | ` array<string> ` | No | With \`slicer\` or \`lay\_on\_print\_faces\` only: the bodies that were saved laid on their print face. |
-| ` skipped ` | ` array<string> ` | No | The bodies left out because they could not be meshed (each also has a line in \`warnings\`). |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` print_faces ` | ` array< `` string `` > ` | No | With \`slicer\` or \`lay\_on\_print\_faces\` only: the bodies that were saved laid on their print face. |
+| ` skipped ` | ` array< `` string `` > ` | No | The bodies left out because they could not be meshed (each also has a line in \`warnings\`). |
 | ` slicer ` | ` string \| null ` | No | The slicer's name: the file was opened there. |
 | ` slicer_error ` | ` string \| null ` | No | Why the program would not open the file. The file is saved either way. |
 | ` slicer_timeout ` | ` string \| null ` | No | The slicer's name: it was started but was not ready within 10 seconds, so the file was not sent. The file is saved. |
 | ` starting ` | ` string \| null ` | No | The slicer's name: the slicer had to be started first and was not ready (never for \`file.save\_mesh\`, which waits for it). |
-| ` warnings ` | ` array<string> ` | No | With \`slicer\` or \`lay\_on\_print\_faces\` only: a warning for each body that has a print face but was saved as it lies, and for each face the mesh path left short of its smallest angle or chord tolerance (led by its body's name). |
+| ` warnings ` | ` array< `` string `` > ` | No | With \`slicer\` or \`lay\_on\_print\_faces\` only: a warning for each body that has a print face but was saved as it lies, and for each face the mesh path left short of its smallest angle or chord tolerance (led by its body's name). |
 
 
 ### Structure: ` param_warnings `

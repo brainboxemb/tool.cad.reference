@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/plugin.remove.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/plugin.remove.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/plugin.remove.json)
+
 Remove Plugin
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/plugin.remove.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/plugin.remove.json)
 
 ## Input JSON Schema
 
@@ -49,7 +47,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` id ` | ` string ` | Yes |  |
 | ` removed ` | ` boolean ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` param_warnings `

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/view.next_tab.html"
 }
 
-Next Tab
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/view.next_tab.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/view.next_tab.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/view.next_tab.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/view.next_tab.json)
 
 ## Input JSON Schema
 
@@ -39,8 +35,8 @@ What \`view.next\_tab\` and \`view.previous\_tab\` return. The window shows the 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` step ` | ` integer ` | Yes | 1: the tab to the right; -1: the tab to the left.; minimum: ` -128 `; maximum: ` 127 `; format: ` "int8" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` step ` | ` integer ` | Yes | 1: the tab to the right; -1: the tab to the left. minimum: ` -128 `; maximum: ` 127 `; format: ` "int8" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

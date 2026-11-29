@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/document.metadata.remove.html"
 }
 
-Remove Design Property
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/document.metadata.remove.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/document.metadata.remove.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/document.metadata.remove.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/document.metadata.remove.json)
 
 ## Input JSON Schema
 
@@ -20,8 +16,8 @@ Remove design properties in one undo step: \`key\`, or \`keys\` for several. Any
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` key ` | ` string \| null ` | No | The property to remove. Not with \`keys\`.; default: ` null ` |
-| ` keys ` | ` array \| null ` | No | The properties to remove, at most 256. Not with \`key\`.; default: ` null ` |
+| ` key ` | ` string \| null ` | No | The property to remove. Not with \`keys\`. default: ` null ` |
+| ` keys ` | ` array \| null ` | No | The properties to remove, at most 256. Not with \`key\`. default: ` null ` |
 
 
 ### Structure: ` keys `
@@ -70,8 +66,8 @@ What \`document.metadata.remove\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` metadata ` | ` object ` | Yes | The design's metadata object after the change. |
-| ` removed ` | ` array<string> ` | Yes | The keys that were there and are removed, each once, in the order asked. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` removed ` | ` array< `` string `` > ` | Yes | The keys that were there and are removed, each once, in the order asked. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

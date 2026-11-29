@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.42.0/commands/solid.mirror.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/solid.mirror.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/solid.mirror.json)
+
 Mirror
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/solid.mirror.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/solid.mirror.json)
 
 ## Input JSON Schema
 

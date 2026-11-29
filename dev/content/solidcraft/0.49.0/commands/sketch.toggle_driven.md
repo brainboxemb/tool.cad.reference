@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/sketch.toggle_driven.html"
 }
 
-Toggle Driven Dimension
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.toggle_driven.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.toggle_driven.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.toggle_driven.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.toggle_driven.json)
 
 ## Input JSON Schema
 
@@ -20,33 +16,33 @@ Make a dimension driven (it measures, and is no longer a parameter) or driving a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraint ` | ` DimensionId \| null ` | Yes | The dimension's constraint id. |
-| ` driven ` | ` boolean \| null ` | No | \`true\` for driven, \`false\` for driving. Default: the other one from now.; default: ` null ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` constraint ` | [` DimensionId `](#input-json-schema-type-dimensionid) \| ` null ` | Yes | The dimension's constraint id. |
+| ` driven ` | ` boolean \| null ` | No | \`true\` for driven, \`false\` for driving. Default: the other one from now. default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` constraint `
 
-- ` anyOf 1 ` — ` DimensionId `
+- ` anyOf 1 ` — [` DimensionId `](#input-json-schema-type-dimensionid)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` DimensionId `
+#### Input JSON Schema type DimensionId
 
 ` string `
 
 A dimension's constraint id in the sketch.
 
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -131,7 +127,7 @@ What \`sketch.toggle\_driven\` returns.
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What the command added to its sketch, \`\{points, curves, constraints, dimensions\}\` (lists of ids): the session adds it to the reply of a sketch command, so the handler leaves it out. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

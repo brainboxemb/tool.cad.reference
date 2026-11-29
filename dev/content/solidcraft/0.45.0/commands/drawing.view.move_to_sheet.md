@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/drawing.view.move_to_sheet.html"
 }
 
-Move View to Sheet
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.view.move_to_sheet.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.view.move_to_sheet.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.view.move_to_sheet.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.view.move_to_sheet.json)
 
 ## Input JSON Schema
 
@@ -21,27 +17,27 @@ What \`drawing.view.move\_to\_sheet\` takes.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` sheet ` | ` string ` | Yes | The sheet, by id or name. |
-| ` view ` | ` DrawingViewId ` | Yes |  |
-| ` break_alignment ` | ` boolean ` | No | A view lined up with its parent moves only when this is true, and is then placed apart.; default: ` false ` |
-| ` position_mm ` | ` Point2 ` | No | Where its centre goes, in paper millimetres from the sheet's lower-left corner. |
+| ` view ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
+| ` break_alignment ` | ` boolean ` | No | A view lined up with its parent moves only when this is true, and is then placed apart. default: ` false ` |
+| ` position_mm ` | [` Point2 `](#input-json-schema-type-point2) | No | Where its centre goes, in paper millimetres from the sheet's lower-left corner. |
 
 
 ### Referenced types
 
-#### ` DrawingViewId `
+#### Input JSON Schema type DrawingViewId
 
 ` string `
 
-A view's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A view's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -132,14 +128,14 @@ What \`drawing.view.move\_to\_sheet\` and \`drawing.view.copy\_to\_sheet\` retur
 | --- | --- | --- | --- |
 | ` sheet ` | ` string ` | Yes |  |
 | ` view ` | ` string ` | Yes | The view moved, or its copy. |
-| ` views ` | ` array<string> ` | Yes | Every view moved or made: the view's first, then the views lined up with it. |
-| ` outside ` | ` array<OutsideResult> ` | No | Those of them whose boundary leaves the sheet's drawing space; none is moved back in. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` views ` | ` array< `` string `` > ` | Yes | Every view moved or made: the view's first, then the views lined up with it. |
+| ` outside ` | ` array< `[` OutsideResult `](#output-json-schema-type-outsideresult)` > ` | No | Those of them whose boundary leaves the sheet's drawing space; none is moved back in. |
+| ` param_warnings ` | ` array< `` string `` > ` | No |  |
 
 
 ### Structure: ` outside `
 
-- ` Array item ` — ` OutsideResult `
+- ` Array item ` — [` OutsideResult `](#output-json-schema-type-outsideresult)
 
 ### Structure: ` param_warnings `
 
@@ -151,7 +147,7 @@ What \`drawing.view.move\_to\_sheet\` and \`drawing.view.copy\_to\_sheet\` retur
 
 ### Referenced types
 
-#### ` BoxResult `
+#### Output JSON Schema type BoxResult
 
 ` object `
 
@@ -159,11 +155,11 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
-#### ` OutsideResult `
+#### Output JSON Schema type OutsideResult
 
 ` object `
 
@@ -171,7 +167,7 @@ A view whose boundary leaves its sheet's drawing space, and where it sits.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` boundary_mm ` | ` BoxResult ` | Yes |  |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
 | ` view ` | ` string ` | Yes |  |
 | ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |
 

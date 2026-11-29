@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/inspect.classify_points.html"
 }
 
-Classify Points
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/inspect.classify_points.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/inspect.classify_points.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/inspect.classify_points.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/inspect.classify_points.json)
 
 ## Input JSON Schema
 
@@ -20,35 +16,35 @@ Classify world-space points against an exact body at its modelling tolerance.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` body ` | ` string ` | Yes | The body's name (1–512 UTF-8 bytes), including a placed copy's name for an occurrence.; minLength: ` 1 `; maxLength: ` 512 ` |
-| ` points ` | ` array<Point3> ` | Yes | One to 256 world-space points in mm. Coordinates must be finite and below 1e9 in size.; minItems: ` 1 `; maxItems: ` 256 ` |
-| ` face ` | ` FaceRef ` | No | A face name from model.faces or a point on the face, in world coordinates. Default: the first face in model.faces order containing each boundary point. Selects the normal's face for every \`on\` point; inside/outside classes remain body-wide. |
+| ` body ` | ` string ` | Yes | The body's name (1–512 UTF-8 bytes), including a placed copy's name for an occurrence. minLength: ` 1 `; maxLength: ` 512 ` |
+| ` points ` | ` array< `[` Point3 `](#input-json-schema-type-point3)` > ` | Yes | One to 256 world-space points in mm. Coordinates must be finite and below 1e9 in size. minItems: ` 1 `; maxItems: ` 256 ` |
+| ` face ` | [` FaceRef `](#input-json-schema-type-faceref) | No | A face name from model.faces or a point on the face, in world coordinates. Default: the first face in model.faces order containing each boundary point. Selects the normal's face for every \`on\` point; inside/outside classes remain body-wide. |
 
 
 ### Structure: ` points `
 
-- ` Array item ` — ` Point3 `
+- ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
 
 ### Referenced types
 
-#### ` FaceRef `
+#### Input JSON Schema type FaceRef
 
-` Point3 \| object \| string `
+[` Point3 `](#input-json-schema-type-point3) \| ` object ` \| ` string `
 
 A face: a point in mm on it (\[x, y, z\], \{"x", "y", "z"\} or \{"point": \[x, y, z\]\}), or its name as model.faces lists it (at most 512 bytes of UTF-8).
 
-- ` anyOf 1 ` — ` Point3 `
+- ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
 - ` anyOf 2 ` — ` object `
-    - ` point ` — ` Point3 ` (required in this object)
+    - ` point ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 - ` anyOf 3 ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array< `` number `` > ` \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -167,9 +163,9 @@ Exact point classes, in input order.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body's world-space name. |
-| ` results ` | ` array<ClassifiedPoint> ` | Yes | One answer per input point. A cavity is outside the material. |
+| ` results ` | ` array< `[` ClassifiedPoint `](#output-json-schema-type-classifiedpoint)` > ` | Yes | One answer per input point. A cavity is outside the material. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -178,13 +174,13 @@ Exact point classes, in input order.
 
 ### Structure: ` results `
 
-- ` Array item ` — ` ClassifiedPoint `
+- ` Array item ` — [` ClassifiedPoint `](#output-json-schema-type-classifiedpoint)
 
 ### Referenced types
 
-#### ` ClassifiedPoint `
+#### Output JSON Schema type ClassifiedPoint
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 A point's relation to material, with the named face and outward unit normal on its boundary.
 
@@ -198,7 +194,7 @@ A point's relation to material, with the named face and outward unit normal on i
     - ` class ` — ` "on" ` (required in this object)
     - ` face ` — ` string ` (required in this object): Persistent face name, as model.faces lists it.
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` normal ` — ` array<number> ` (required in this object): Outward unit normal in world coordinates, away from material (into a hole).; minItems: ` 3 `; maxItems: ` 3 `
+    - ` normal ` — ` array< `` number `` > ` (required in this object): Outward unit normal in world coordinates, away from material (into a hole). minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
 
 ### Exact Output JSON Schema

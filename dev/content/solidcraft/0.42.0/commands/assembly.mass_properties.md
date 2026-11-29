@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/assembly.mass_properties.html"
 }
 
-Mass Properties
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/assembly.mass_properties.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/assembly.mass_properties.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/assembly.mass_properties.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/assembly.mass_properties.json)
 
 ## Input JSON Schema
 
@@ -39,19 +35,19 @@ What \`assembly.mass\_properties\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` groups ` | ` array<RigidGroupMass> ` | Yes | The rigid groups, in order of their lowest occurrence id. |
-| ` occurrences ` | ` array<OccurrenceMass> ` | Yes | Every occurrence, the design's own bodies (0) first, then by occurrence id. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` warnings ` | ` array<string> ` | No | Approximations made (open bodies, repeated subassemblies, scaled frames). |
+| ` groups ` | ` array< `[` RigidGroupMass `](#output-json-schema-type-rigidgroupmass)` > ` | Yes | The rigid groups, in order of their lowest occurrence id. |
+| ` occurrences ` | ` array< `[` OccurrenceMass `](#output-json-schema-type-occurrencemass)` > ` | Yes | Every occurrence, the design's own bodies (0) first, then by occurrence id. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` warnings ` | ` array< `` string `` > ` | No | Approximations made (open bodies, repeated subassemblies, scaled frames). |
 
 
 ### Structure: ` groups `
 
-- ` Array item ` — ` RigidGroupMass `
+- ` Array item ` — [` RigidGroupMass `](#output-json-schema-type-rigidgroupmass)
 
 ### Structure: ` occurrences `
 
-- ` Array item ` — ` OccurrenceMass `
+- ` Array item ` — [` OccurrenceMass `](#output-json-schema-type-occurrencemass)
 
 ### Structure: ` param_warnings `
 
@@ -63,7 +59,7 @@ What \`assembly.mass\_properties\` returns.
 
 ### Referenced types
 
-#### ` BodyMassEntry `
+#### Output JSON Schema type BodyMassEntry
 
 ` object `
 
@@ -76,10 +72,10 @@ One body of an occurrence.
 | ` mass_kg ` | ` number \| null ` | Yes | format: ` "double" ` |
 | ` material ` | ` string ` | Yes | Its physical material (the default material when none is assigned). |
 | ` name ` | ` string ` | Yes |  |
-| ` volume_mm3 ` | ` number \| null ` | Yes | Volume in mm³ and mass in kg, for a closed body only.; format: ` "double" ` |
+| ` volume_mm3 ` | ` number \| null ` | Yes | Volume in mm³ and mass in kg, for a closed body only. format: ` "double" ` |
 
 
-#### ` MassFrame `
+#### Output JSON Schema type MassFrame
 
 ` object `
 
@@ -87,13 +83,13 @@ A placed coordinate frame in world coordinates (mm): its origin and its unit axe
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` origin ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` y ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` z ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` y ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` z ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
-#### ` OccurrenceMass `
+#### Output JSON Schema type OccurrenceMass
 
 ` object `
 
@@ -101,19 +97,19 @@ One occurrence (0: the design's own bodies, which never move).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<BodyMassEntry> ` | Yes |  |
-| ` component ` | ` integer ` | Yes | The component it places.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` bodies ` | ` array< `[` BodyMassEntry `](#output-json-schema-type-bodymassentry)` > ` | Yes |  |
+| ` component ` | ` integer ` | Yes | The component it places. minimum: ` 0 `; format: ` "uint64" ` |
 | ` fixed ` | ` boolean ` | Yes | Grounded, or the design itself. |
-| ` frame ` | ` MassFrame ` | Yes | The occurrence's frame (its component's origin and axes as placed). |
-| ` group ` | ` integer ` | Yes | Index of its rigid group in \`groups\`.; minimum: ` 0 `; format: ` "uint" ` |
-| ` mass ` | ` RigidMass \| null ` | Yes | Its own bodies' totals in its frame; \`null\` when it holds no closed body. |
+| ` frame ` | [` MassFrame `](#output-json-schema-type-massframe) | Yes | The occurrence's frame (its component's origin and axes as placed). |
+| ` group ` | ` integer ` | Yes | Index of its rigid group in \`groups\`. minimum: ` 0 `; format: ` "uint" ` |
+| ` mass ` | [` RigidMass `](#output-json-schema-type-rigidmass) \| ` null ` | Yes | Its own bodies' totals in its frame; \`null\` when it holds no closed body. |
 | ` name ` | ` string ` | Yes |  |
 | ` occurrence ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` open_bodies_skipped ` | ` integer ` | Yes | Bodies left out because they are not closed solids.; minimum: ` 0 `; format: ` "uint" ` |
-| ` path ` | ` array<integer> ` | Yes | Occurrence ids from the top of the assembly down (empty for 0). |
+| ` open_bodies_skipped ` | ` integer ` | Yes | Bodies left out because they are not closed solids. minimum: ` 0 `; format: ` "uint" ` |
+| ` path ` | ` array< `` integer `` > ` | Yes | Occurrence ids from the top of the assembly down (empty for 0). |
 
 
-#### ` RigidGroupMass `
+#### Output JSON Schema type RigidGroupMass
 
 ` object `
 
@@ -122,14 +118,14 @@ Occurrences that move as one body.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` fixed ` | ` boolean ` | Yes | Holds the design itself or a grounded occurrence: it does not move. |
-| ` frame ` | ` MassFrame ` | Yes |  |
-| ` frame_occurrence ` | ` integer ` | Yes | The occurrence whose frame \`frame\` is: 0 (world) for a fixed group holding the design, else the group's lowest occurrence id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` group ` | ` integer ` | Yes | Its index in \`groups\`.; minimum: ` 0 `; format: ` "uint" ` |
-| ` mass ` | ` RigidMass \| null ` | Yes | Totals of all its occurrences in \`frame\` (parallel-axis theorem); \`null\` when massless. |
-| ` occurrences ` | ` array<integer> ` | Yes | The occurrences it holds, ascending (0: the design's own bodies). |
+| ` frame ` | [` MassFrame `](#output-json-schema-type-massframe) | Yes |  |
+| ` frame_occurrence ` | ` integer ` | Yes | The occurrence whose frame \`frame\` is: 0 (world) for a fixed group holding the design, else the group's lowest occurrence id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` group ` | ` integer ` | Yes | Its index in \`groups\`. minimum: ` 0 `; format: ` "uint" ` |
+| ` mass ` | [` RigidMass `](#output-json-schema-type-rigidmass) \| ` null ` | Yes | Totals of all its occurrences in \`frame\` (parallel-axis theorem); \`null\` when massless. |
+| ` occurrences ` | ` array< `` integer `` > ` | Yes | The occurrences it holds, ascending (0: the design's own bodies). |
 
 
-#### ` RigidMass `
+#### Output JSON Schema type RigidMass
 
 ` object `
 
@@ -137,11 +133,11 @@ Mass, centre of mass and inertia tensor of one rigid body (or of several taken a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` center_of_mass_local_mm ` | ` array<number> ` | Yes | Centre of mass in the frame's coordinates, mm.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` center_of_mass_mm ` | ` array<number> ` | Yes | Centre of mass in world coordinates, mm.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` inertia_local_kg_mm2 ` | ` array \| null ` | Yes | The same tensor in the frame's axes, kg·mm². \`null\` as above, or when the frame is scaled (its axes are not a rotation).; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` inertia_world_kg_mm2 ` | ` array \| null ` | Yes | Inertia tensor about the centre of mass, world axes, kg·mm², row by row: the moments on the diagonal (Ixx = ∫ (y² + z²) dm …), the negated products of inertia off it (−∫ x y dm …), as URDF and most dynamics libraries take it. \`null\` when a closed body's mesh does not close (a warning names it).; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` mass_kg ` | ` number ` | Yes | Mass in kg.; format: ` "double" ` |
+| ` center_of_mass_local_mm ` | ` array< `` number `` > ` | Yes | Centre of mass in the frame's coordinates, mm. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center_of_mass_mm ` | ` array< `` number `` > ` | Yes | Centre of mass in world coordinates, mm. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` inertia_local_kg_mm2 ` | ` array \| null ` | Yes | The same tensor in the frame's axes, kg·mm². \`null\` as above, or when the frame is scaled (its axes are not a rotation). minItems: ` 3 `; maxItems: ` 3 ` |
+| ` inertia_world_kg_mm2 ` | ` array \| null ` | Yes | Inertia tensor about the centre of mass, world axes, kg·mm², row by row: the moments on the diagonal (Ixx = ∫ (y² + z²) dm …), the negated products of inertia off it (−∫ x y dm …), as URDF and most dynamics libraries take it. \`null\` when a closed body's mesh does not close (a warning names it). minItems: ` 3 `; maxItems: ` 3 ` |
+| ` mass_kg ` | ` number ` | Yes | Mass in kg. format: ` "double" ` |
 
 
 ### Exact Output JSON Schema

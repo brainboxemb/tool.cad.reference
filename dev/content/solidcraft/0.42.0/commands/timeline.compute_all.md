@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/timeline.compute_all.html"
 }
 
-Compute All
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/timeline.compute_all.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/timeline.compute_all.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/timeline.compute_all.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/timeline.compute_all.json)
 
 ## Input JSON Schema
 
@@ -39,9 +35,9 @@ What \`timeline.compute\_all\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` errors ` | ` integer ` | Yes | How many of them failed to compute.; minimum: ` 0 `; format: ` "uint" ` |
-| ` features ` | ` integer ` | Yes | How many features the timeline holds.; minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` errors ` | ` integer ` | Yes | How many of them failed to compute. minimum: ` 0 `; format: ` "uint" ` |
+| ` features ` | ` integer ` | Yes | How many features the timeline holds. minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

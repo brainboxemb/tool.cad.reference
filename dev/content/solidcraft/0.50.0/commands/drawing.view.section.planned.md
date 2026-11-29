@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.50.0/commands/drawing.view.section.planned.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.view.section.planned.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.view.section.planned.json)
+
 Section View
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.view.section.planned.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.view.section.planned.json)
 
 ## Input JSON Schema
 

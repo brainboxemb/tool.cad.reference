@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/component.show_history.html"
 }
 
-Show Component History
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/component.show_history.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/component.show_history.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/component.show_history.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/component.show_history.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ Keep a component's features in the design but out of the History bar (\`componen
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` ComponentRef ` | Yes | The component, by id or name. |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component, by id or name. |
 
 
 ### Referenced types
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
@@ -70,9 +66,9 @@ What both commands return: the component they changed and how its history sits n
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` history_hidden ` | ` boolean ` | Yes | Whether its features are left out of the History bar now. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

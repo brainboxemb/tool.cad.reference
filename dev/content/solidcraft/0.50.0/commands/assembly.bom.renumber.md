@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.50.0/commands/assembly.bom.renumber.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/assembly.bom.renumber.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/assembly.bom.renumber.json)
+
 Renumber Items
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/assembly.bom.renumber.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/assembly.bom.renumber.json)
 
 ## Input JSON Schema
 
