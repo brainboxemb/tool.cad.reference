@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from cad_reference.pages import assemble
+from cad_reference_pages.assemble import assemble
 
 
 class PagesTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-from cad_reference.describe import parse_batch
+from cad_reference_solidcraft.describe import parse_batch
 
 
 class DescribeTests(unittest.TestCase):
@@ -17,7 +17,7 @@ class DescribeTests(unittest.TestCase):
         import hashlib
         import json
         from pathlib import Path
-        root = Path(__file__).resolve().parents[1] / "reference/solidcraft/versions/0.50.0"
+        root = Path(__file__).resolve().parents[3] / "reference/solidcraft/versions/0.50.0"
         manifest = json.loads((root / "DESCRIBE_SOURCE.json").read_text())
         registry = root / "commands.json"
         ids = {row["id"] for row in json.loads(registry.read_text())}

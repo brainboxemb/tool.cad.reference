@@ -3,10 +3,10 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from cad_reference.compare import compare, load_registry
+from cad_reference_comparison.registry import compare, load_registry
 from cad_reference.render import build
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 
 
 class ReferenceTests(unittest.TestCase):

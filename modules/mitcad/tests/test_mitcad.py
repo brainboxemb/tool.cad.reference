@@ -1,6 +1,6 @@
 import unittest
 
-from cad_reference.mitcad import validate_names, reference_pages
+from cad_reference_mitcad.capture import validate_names, reference_pages
 
 
 class MitcadCaptureTests(unittest.TestCase):

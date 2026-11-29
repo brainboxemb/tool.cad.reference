@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from cad_reference import publish as publication
-from cad_reference.publish import git, publish
+from cad_reference_publication import publish as publication
+from cad_reference_publication.publish import git, publish
 
 
 class PublishTests(unittest.TestCase):

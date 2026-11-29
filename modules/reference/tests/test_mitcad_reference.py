@@ -5,7 +5,7 @@ import unittest
 
 from cad_reference.mitcad_reference import validate_snapshot, build_backend, render_version, schema_for
 
-ROOT = Path(__file__).resolve().parents[1] / "reference/mitcad"
+ROOT = Path(__file__).resolve().parents[3] / "reference/mitcad"
 
 
 class MitcadReferenceTests(unittest.TestCase):

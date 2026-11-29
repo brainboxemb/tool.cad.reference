@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from cad_reference.schema_diff import compare_schemas, path_changes, schema_diff_html, load_complete
+from cad_reference_comparison.schema import compare_schemas, path_changes, schema_diff_html, load_complete
 
 
 class SchemaDiffTests(unittest.TestCase):

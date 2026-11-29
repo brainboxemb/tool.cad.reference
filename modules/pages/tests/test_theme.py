@@ -1,6 +1,6 @@
 from pathlib import Path
 import unittest
-from cad_reference.theme import content_entry, navigation_data
+from cad_reference_pages.theme import content_entry, navigation_data
 import json
 import tempfile
 from cad_reference.history import history_html
