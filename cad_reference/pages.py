@@ -6,6 +6,8 @@ from pathlib import Path
 import shutil
 
 from .command_pages import detail, catalog
+from .history import build_history
+from .theme import theme_scope
 from .schema_diff import schema_diff_html
 from .mitcad_reference import render_version as render_mitcad
 from .publish import git, remote_sha, fetch_parent, output_tree, publish_tree
@@ -32,12 +34,15 @@ def render_scope(source, target, lane):
     switch = '<a href="dev/">Development preview</a>' if lane == "main" else '<a href="../">Stable reference</a>'
     parts = [f"<nav>{switch} · <a href='index.json'>Machine index</a></nav>", f"<h1>CAD reference — {lane}</h1>", f"<p><small>Source commit: <code>{sha}</code></small></p>"]
     for backend, versions in index.items():
-        parts.append(f"<h2>{escape(backend)}</h2><ul>")
+        history = build_history(target / backend, versions) if backend == "solidcraft" else {}
+        backend_parts = [f'<nav><a href="../">Reference index</a></nav><h1>{escape(backend.title())}</h1><p>Select an exact captured release.</p><ul>']
+        parts.append(f'<h2><a href="{escape(backend)}/">{escape(backend.title())}</a></h2><ul>')
         for item in versions:
             version = item["version"]
             prefix = f"{backend}/{version}"
             if item.get("native_reference"):
                 parts.append(f'<li><a href="{escape(prefix)}/">{escape(version)}</a> — headless MCP reference</li>')
+                backend_parts.append(f'<li><a href="{escape(version)}/">{escape(version)}</a> — headless MCP reference</li>')
                 render_mitcad(target / prefix, item, page)
                 continue
             if not item["registry"]:
@@ -46,11 +51,12 @@ def render_scope(source, target, lane):
             base = target / prefix
             ids = json.loads((base / "index.json").read_text(encoding="utf-8"))
             parts.append(f'<li><a href="{escape(prefix)}/">{escape(version)}</a> — {len(ids)} commands</li>')
+            backend_parts.append(f'<li><a href="{escape(version)}/">{escape(version)}</a> — {len(ids)} commands</li>')
             records = []
             for key in ids:
                 record = json.loads((base / "commands" / f"{key}.json").read_text(encoding="utf-8"))
                 records.append(record)
-                detail(base, backend, version, record, versions, target, page)
+                detail(base, backend, version, record, versions, target, page, history.get(key, []))
             registry = catalog(records)
             if (base / "commands.json").is_file():
                 registry = '<p><a href="commands.json">Full command registry (JSON)</a></p>' + registry
@@ -74,25 +80,31 @@ def render_scope(source, target, lane):
             content = f'<nav><a href="../../">Reference index</a> · <a href="index.json">Command index (JSON)</a> · <a href="SOURCE.md">Source evidence</a></nav><h1>{escape(backend)} {escape(version)}</h1><p>{len(ids)} registered commands. Registry metadata does not prove runtime behavior.</p>{changes}{registry}'
             (base / "index.html").write_text(page(f"{backend} {version}", content), encoding="utf-8")
         parts.append("</ul>")
+        backend_parts.append("</ul>")
+        (target / backend / "index.html").write_text(page(backend.title(), "".join(backend_parts)), encoding="utf-8")
     (target / "index.html").write_text(page("CAD reference", "".join(parts)), encoding="utf-8")
 
 
-def assemble(build, out):
+def assemble(build, out, *, theme=None, base_url=None):
     if out.exists() and any(out.iterdir()):
         raise ValueError("Pages output must be empty")
     for lane in ("main", "dev"):
         if not (build / lane / "index.json").is_file():
             raise ValueError(f"Missing build scope {lane}")
     render_scope(build / "main", out, "main")
+    if theme is not None:
+        theme_scope(out, theme, base_url)
     render_scope(build / "dev", out / "dev", "dev")
+    if theme is not None:
+        theme_scope(out / "dev", theme, base_url.rstrip("/") + "/dev/")
     (out / ".nojekyll").write_text("", encoding="utf-8")
 
 
-def publish_pages(repo, build, out):
+def publish_pages(repo, build, out, *, theme=None, base_url=None):
     source = git(build, "rev-parse", "HEAD")
     if remote_sha(repo, "build") != source:
         raise RuntimeError("Build advanced; refusing stale Pages publication")
-    assemble(build, out)
+    assemble(build, out, theme=theme, base_url=base_url)
     (out / "BUILD_COMMIT.txt").write_text(source + "\n", encoding="utf-8")
     tree = output_tree(repo, out)
     parent = fetch_parent(repo, "gh-pages")
@@ -106,8 +118,13 @@ if __name__ == "__main__":
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--publish", action="store_true")
+    parser.add_argument("--theme", type=Path)
+    parser.add_argument("--base-url")
     args = parser.parse_args()
+    if bool(args.theme) != bool(args.base_url):
+        parser.error("--theme and --base-url are required together")
+    options = {"theme": args.theme.resolve() if args.theme else None, "base_url": args.base_url}
     if args.publish:
-        print(publish_pages(Path.cwd(), args.build.resolve(), args.out.resolve()))
+        print(publish_pages(Path.cwd(), args.build.resolve(), args.out.resolve(), **options))
     else:
-        assemble(args.build, args.out)
+        assemble(args.build, args.out, **options)
