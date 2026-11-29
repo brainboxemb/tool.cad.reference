@@ -9,7 +9,7 @@ Independent versioned engineering reference for SolidCraft and Mitcad. Raw evide
 - [Development plan](docs/plan.md)
 - [Research format](docs/research.md)
 
-Python 3.10+; no Python dependencies. Docker is needed only for live SolidCraft capture or verification. Run from the repository root:
+Python 3.10+; the website uses a pinned Markdown parser. Install with `python -m pip install -r requirements.txt`. Docker is needed only for live backend capture or verification. Run from the repository root:
 
 ```sh
 python -m unittest discover -s tests -v

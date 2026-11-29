@@ -6,11 +6,15 @@
 - Deterministic registry and input/output schema diffs, full registries, per-command machine JSON and readable HTML.
 - Shared build branch with main/ and dev/ scopes; separate gh-pages assembly and Pages deployment.
 
-## Next: Mitcad (#7)
+## Completed: Mitcad (#7)
 - Inspect the pinned 0.70.0 runtime's MCP reference resource, tools/list and upstream command/type sources.
 - Capture exact native machine data with provenance and explicit coverage; distinguish native declarations from tested contracts.
 - Add a dedicated adapter and tests; reuse shared views only where data contracts fit.
 - Generate developer and agent views and version diffs once comparable evidence exists.
+
+## Current: website layout qualification (#27, #30)
+- Hextra theme and exact route preservation; tune API catalogs and typed field views before promotion.
+- Browser checks and screenshot evidence at desktop and mobile sizes; retain full native JSON.
 
 ## Follow-up
 - Improve website presentation (Hugo/Hextra where useful), navigation and per-command cross-version history; no hand-authored duplicate API catalog.
