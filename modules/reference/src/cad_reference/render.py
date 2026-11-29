@@ -9,6 +9,7 @@ import shutil
 from cad_reference_comparison.registry import compare, load_registry, render_diff
 from cad_reference_comparison.schema import load_complete, compare_schemas, render_schema_diff
 from .mitcad_reference import build_backend as build_mitcad
+from .content import generate_content
 from cad_reference_solidcraft.capture import render_commands, normalized_registry
 
 
@@ -104,4 +105,6 @@ def build(source: Path, out: Path) -> None:
             else:
                 lines.append(f"- [{v}: historical evidence only]({prefix}/README.md)")
         lines.append("")
+    lines.extend(["## Developer documentation", "", "[Generated Markdown reference](content/_index.md)", ""])
     (out / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    generate_content(out)
