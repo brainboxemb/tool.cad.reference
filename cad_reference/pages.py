@@ -46,6 +46,8 @@ def render_scope(source, target, lane):
                 records.append(record)
                 detail(base, backend, version, record, versions, target, page)
             registry = catalog(records)
+            if (base / "commands.json").is_file():
+                registry = '<p><a href="commands.json">Full command registry (JSON)</a></p>' + registry
             changes = ""
             if "compared_to" in item:
                 old = item["compared_to"]
