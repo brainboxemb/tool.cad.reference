@@ -66,6 +66,10 @@
     wrapper.append(table);
   }
 
+  if (root.dataset.kind === 'overview') {
+    for (const table of body.querySelectorAll('table')) wrapTable(table, 'release-table');
+  }
+
   if (root.dataset.kind === 'catalog') {
     const solid = root.dataset.backend === 'solidcraft';
     const headings = [...body.children].filter(e => e.tagName === (solid ? 'H3' : 'H2'));
@@ -160,11 +164,28 @@
     }
   }
   if (root.dataset.kind === 'changes') {
+    const nav = document.createElement('nav');
+    nav.className = 'section-links change-links';
+    nav.setAttribute('aria-label', 'Jump to version changes');
     for (const heading of [...body.children].filter(e => e.tagName === 'H3')) {
+      const label = heading.textContent.trim();
       const group = disclosure(heading, 'api-disclosure change-group');
-      group.open = heading.textContent.includes(': changed');
+      // Keep nonempty command lists directly visible; users can collapse them.
+      group.open = !label.endsWith('(0)');
+      if (group.open) {
+        const match = label.match(/^(Registry|Typed schema): (added|removed|changed) /);
+        if (match) {
+          const anchor = group.id || match[1].toLowerCase().replace(' ', '-') + '-' + match[2];
+          group.id = anchor;
+          const link = document.createElement('a');
+          link.href = '#' + anchor;
+          link.textContent = label;
+          nav.append(link);
+        }
+      }
       for (const table of group.querySelectorAll('table')) wrapTable(table, 'change-table');
     }
+    if (nav.childElementCount) body.prepend(nav);
   }
   if (root.dataset.kind === 'change-detail') {
     for (const table of body.querySelectorAll('table')) {

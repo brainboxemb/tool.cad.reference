@@ -38,6 +38,27 @@ def verify(site, out):
                         assert metrics["content"] <= metrics["viewport"] + 2, (route, size, metrics)
                         results.append({"page":route,"size":size,**metrics})
                         page.screenshot(path=str(out / f"{size}-{label}.png"), animations="disabled")
+                    for lane in ("", "dev/"):
+                        scope = "dev" if lane else "stable"
+                        for route in ("", "solidcraft/"):
+                            visit(lane + route, scope + ("-overview" if route else "-home"))
+                            matrix = page.locator(".release-table").filter(has_text="Registry changes from")
+                            assert matrix.count() == 1
+                            rows = matrix.locator("tbody tr")
+                            assert rows.count() >= 6
+                            assert rows.first.locator("td").nth(0).inner_text() == "0.50.0"
+                            assert rows.first.locator("td").nth(1).inner_text() == "930"
+                            assert "864 / 862" in rows.first.inner_text()
+                            assert "+44 / −0 / 72 changed" in rows.first.inner_text()
+                            assert "Baseline" in rows.last.inner_text()
+                            href = base + lane + "solidcraft/0.50.0/changes.html"
+                            diff = rows.first.locator('a[href$="/0.50.0/changes.html"]').first
+                            assert diff.evaluate("(e) => e.href") == href
+                            assert page.request.get(href).ok
+                        visit(lane + "mitcad/", scope + "-mitcad-overview")
+                        native = page.locator(".release-table tbody tr").first
+                        assert "345 / 343" in native.inner_text()
+                        assert "Baseline" in native.inner_text()
                     visit("solidcraft/0.50.0/", "catalog")
                     sidebar = page.locator(".reference-sidebar")
                     assert sidebar.count() == 1
@@ -90,7 +111,14 @@ def verify(site, out):
                     assert page.locator(".native-markdown pre").count() >= 1
                     assert page.request.get(base + "dev/mitcad/0.70.0/commands/add_feature.json").ok
                     visit("solidcraft/0.50.0/changes.html", "changes")
+                    added = page.locator(".change-group").filter(has=page.locator("summary", has_text="Registry: added"))
+                    assert added.evaluate("(e) => e.open")
+                    assert added.locator("tbody tr:visible").count() == 44
+                    jump = page.locator(".change-links a").filter(has_text="Typed schema: changed")
+                    assert jump.count() == 1
+                    jump.click()
                     group = page.locator(".change-group").filter(has=page.locator("summary", has_text="Typed schema: changed"))
+                    assert group.evaluate("(e) => e.open")
                     assert group.count() == 1
                     detail = group.locator('a[href*="/changes/schema-"]').first
                     detail.click()
