@@ -18,7 +18,40 @@ def content_entry(relative, html):
     else:
         path = relative.with_suffix(".md")
         route = "/" + relative.as_posix()
-    return path, {"title": unescape(title), "type": "reference", "url": route, "referenceBody": body}
+    data = {"title": unescape(title), "type": "reference", "url": route, "referenceBody": body}
+    parts = relative.parts
+    if len(parts) >= 3 and parts[0] in {"solidcraft", "mitcad"}:
+        data["referenceBackend"], data["referenceVersion"] = parts[:2]
+        if len(parts) == 4:
+            data["referenceCategory"] = parts[2]
+            if parts[0] == "solidcraft" and parts[2] == "commands":
+                data["referenceCategory"] = relative.stem.split(".", 1)[0]
+    return path, data
+
+
+def navigation_data(target):
+    """Project only native names and counts; Hugo owns navigation presentation."""
+    index = json.loads((target / "index.json").read_text(encoding="utf-8"))
+    result = {}
+    for backend, versions in index.items():
+        releases = []
+        categories = {}
+        for item in reversed(versions):
+            version = item["version"]
+            if not (item.get("registry") or item.get("native_reference")):
+                continue
+            releases.append(version)
+            ids = json.loads((target / backend / version / "index.json").read_text(encoding="utf-8"))
+            counts = {}
+            if item.get("registry"):
+                for key in ids:
+                    group = key.split(".", 1)[0]
+                    counts[group] = counts.get(group, 0) + 1
+            else:
+                counts = {key: len(names) for key, names in ids.items()}
+            categories[version] = [{"name": name, "count": count} for name, count in sorted(counts.items())]
+        result[backend] = {"versions": releases, "categories": categories}
+    return result
 
 
 def theme_scope(target, template, base_url):
@@ -28,6 +61,9 @@ def theme_scope(target, template, base_url):
         site, output = root / "site", root / "public"
         shutil.copytree(template, site)
         static, content = site / "static", site / "content"
+        data_dir = site / "data"
+        data_dir.mkdir(exist_ok=True)
+        (data_dir / "reference_navigation.json").write_text(json.dumps(navigation_data(target), ensure_ascii=False, sort_keys=True), encoding="utf-8")
         static.mkdir(exist_ok=True)
         content.mkdir(exist_ok=True)
         routes = []

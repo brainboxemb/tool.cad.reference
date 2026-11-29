@@ -89,6 +89,10 @@ function filterCatalog() {
 }
 document.getElementById('filter').addEventListener('input', filterCatalog);
 document.getElementById('namespace').addEventListener('change', filterCatalog);
+const requestedNamespace = new URLSearchParams(location.search).get('namespace');
+if (requestedNamespace && Array.from(document.getElementById('namespace').options).some(option => option.value === requestedNamespace)) {
+  document.getElementById('namespace').value = requestedNamespace;
+}
 filterCatalog();
 </script>""")
     return "".join(parts)

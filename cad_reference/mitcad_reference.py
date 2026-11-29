@@ -111,7 +111,7 @@ def render_version(base, item, page):
              f'<p>{manifest["command_schema_count"]} native command schemas. <a href="reference.md">Original command reference (Markdown)</a> · <a href="resource.json">Exact MCP resource (JSON)</a> · <a href="outline.json">Native outline</a> · <a href="LICENSE">Upstream license</a></p>',
              '<label for="filter">Find a native name</label><br><input id="filter" type="search" placeholder="e.g. extrude, box, sketch">']
     for plural, names in index.items():
-        parts.append(f'<section class="group"><h2>{escape(plural.title())} ({len(names)})</h2><ul class="native-catalog">')
+        parts.append(f'<section class="group" id="category-{escape(plural)}"><h2>{escape(plural.title())} ({len(names)})</h2><ul class="native-catalog">')
         gaps = manifest["lookup_gaps"].get(plural, [])
         for key in names:
             file = base / plural / f"{key}.json"

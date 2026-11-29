@@ -34,3 +34,5 @@ No Forge dependency at runtime. Forge retains its existing copies until a separa
 ## Developer website
 
 The Pages workflow assembles both generated build scopes into one `gh-pages` tree. It renders a searchable catalog and individual command pages, including raw JSON and captured typed contracts where available. To activate public hosting, choose **Settings → Pages → Deploy from a branch → gh-pages → / (root)**, or **GitHub Actions**. The Pages workflow detects the selected source and avoids duplicate deployments. In Actions mode, run the **Pages** workflow from `main` to deploy. Subsequent source builds dispatch it automatically. If Pages is disabled, the generated `gh-pages` branch remains available without claiming a public deployment.
+
+See [website architecture](docs/website.md) for the separation between Python-generated reference content and Hugo/Hextra presentation.
