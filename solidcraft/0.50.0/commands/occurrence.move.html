@@ -9,19 +9,16 @@
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>occurrence.move – CAD Reference</title>
-  <meta name="description" content="Move Occurrence
-Registry JSON Exact engine.describe JSON Input JSON Schema Move an occurrence: by `translate`, or turned by `angle` about `axis` through `origin`, or by a rigid `matrix` instead of those. Nested occurrences’ definitions stay shared. A grounded occurrence refuses unless `move_grounded` is true. When joints hold it to something fixed and put it back, the reply says so (`reverted`).
-Field Type Required here Description / constraints occurrence OccurrenceRef Yes The occurrence, by id or name. angle MoveAngle No The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`. axis Point3 No The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`. base_transform BaseTransform No The transform the move starts from, in place of the occurrence’s current one (what a drag in the Browser passes). capture boolean | null No `true` makes the move the occurrence’s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`.; default: null matrix MoveMatrixExprs No A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192). move_grounded boolean | null No `true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses.; default: null origin PointExpr3 No The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`’s are). Default: the origin. Not with `matrix`. path OccurrencePath No The occurrence’s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once. space MoveSpace No The frame of the move: `local` is the parent’s (the placement’s own), `world` is world coordinates. Default: `local`. to MoveTo | null No Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`. to_matrix MoveMatrix No Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those. translate PointExpr3 No Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`. Structure: to anyOf 1 — MoveTo anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Referenced types BaseTransform array&lt;array&lt;number&gt;&gt;" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.50.0/commands/occurrence.move.html" itemprop="url" />
+  <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Move an occurrence: by `translate`, or turned by `angle` about `axis` through `origin`, or by a rigid `matrix` instead of those. Nested occurrences’ definitions stay shared. A grounded occurrence refuses unless `move_grounded` is true. When joints hold it to something fixed and put it back, the reply says so (`reverted`).
+Field Type Required here Description / constraints occurrence OccurrenceRef Yes The occurrence, by id or name. angle MoveAngle No The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`. axis Point3 No The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`. base_transform BaseTransform No The transform the move starts from, in place of the occurrence’s current one (what a drag in the Browser passes). capture boolean | null No `true` makes the move the occurrence’s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`. default: null matrix MoveMatrixExprs No A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192). move_grounded boolean | null No `true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses. default: null origin PointExpr3 No The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`’s are). Default: the origin. Not with `matrix`. path OccurrencePath No The occurrence’s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once. space MoveSpace No The frame of the move: `local` is the parent’s (the placement’s own), `world` is world coordinates. Default: `local`. to MoveTo | null No Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`. to_matrix MoveMatrix No Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those. translate PointExpr3 No Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`. Structure: to anyOf 1 — MoveTo anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Referenced types Input JSON Schema type BaseTransform array of (array of (number))" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.50.0/commands/occurrence.move.html" itemprop="url" />
 
 <meta property="og:title" content="occurrence.move">
 <meta
   property="og:description"
   content="
     
-      Move Occurrence
-Registry JSON
-
-Exact engine.describe JSON
+      Registry JSON
+ · Exact engine.describe JSON
 
 Input JSON Schema
     Move an occurrence: by `translate`, or turned by `angle` about `axis` through `origin`, or by a rigid `matrix` instead of those. Nested occurrences&rsquo; definitions stay shared. A grounded occurrence refuses unless `move_grounded` is true. When joints hold it to something fixed and put it back, the reply says so (`reverted`).
@@ -38,24 +35,28 @@ Input JSON Schema
 			
 					occurrence
 					OccurrenceRef
+
 					Yes
 					The occurrence, by id or name.
 			
 			
 					angle
 					MoveAngle
+
 					No
 					The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`.
 			
 			
 					axis
 					Point3
+
 					No
 					The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`.
 			
 			
 					base_transform
 					BaseTransform
+
 					No
 					The transform the move starts from, in place of the occurrence&rsquo;s current one (what a drag in the Browser passes).
 			
@@ -63,11 +64,12 @@ Input JSON Schema
 					capture
 					boolean | null
 					No
-					`true` makes the move the occurrence&rsquo;s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`.; default: null
+					`true` makes the move the occurrence&rsquo;s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`. default: null
 			
 			
 					matrix
 					MoveMatrixExprs
+
 					No
 					A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192).
 			
@@ -75,47 +77,54 @@ Input JSON Schema
 					move_grounded
 					boolean | null
 					No
-					`true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses.; default: null
+					`true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses. default: null
 			
 			
 					origin
 					PointExpr3
+
 					No
 					The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`&rsquo;s are). Default: the origin. Not with `matrix`.
 			
 			
 					path
 					OccurrencePath
+
 					No
 					The occurrence&rsquo;s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once.
 			
 			
 					space
 					MoveSpace
+
 					No
 					The frame of the move: `local` is the parent&rsquo;s (the placement&rsquo;s own), `world` is world coordinates. Default: `local`.
 			
 			
 					to
-					MoveTo | null
+					MoveTo
+ | null
 					No
 					Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`.
 			
 			
 					to_matrix
 					MoveMatrix
+
 					No
 					Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`.
 			
 			
 					tolerance
-					MatrixTolerance | null
+					MatrixTolerance
+ | null
 					No
 					With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those.
 			
 			
 					translate
 					PointExpr3
+
 					No
 					Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`.
 			
@@ -124,16 +133,18 @@ Input JSON Schema
 Structure: to
     
 anyOf 1 — MoveTo
+
 anyOf 2 — null
 
 Structure: tolerance
     
 anyOf 1 — MatrixTolerance
+
 anyOf 2 — null
 
 Referenced types
-    BaseTransform
-    array&lt;array&lt;number&gt;&gt;
+    Input JSON Schema type BaseTransform
+    array of (array of (number))
     
   ">
 <meta
@@ -147,18 +158,16 @@ Referenced types
 
 
 	<meta itemprop="name" content="occurrence.move">
-	<meta itemprop="description" content="Move Occurrence
-Registry JSON Exact engine.describe JSON Input JSON Schema Move an occurrence: by `translate`, or turned by `angle` about `axis` through `origin`, or by a rigid `matrix` instead of those. Nested occurrences’ definitions stay shared. A grounded occurrence refuses unless `move_grounded` is true. When joints hold it to something fixed and put it back, the reply says so (`reverted`).
-Field Type Required here Description / constraints occurrence OccurrenceRef Yes The occurrence, by id or name. angle MoveAngle No The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`. axis Point3 No The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`. base_transform BaseTransform No The transform the move starts from, in place of the occurrence’s current one (what a drag in the Browser passes). capture boolean | null No `true` makes the move the occurrence’s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`.; default: null matrix MoveMatrixExprs No A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192). move_grounded boolean | null No `true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses.; default: null origin PointExpr3 No The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`’s are). Default: the origin. Not with `matrix`. path OccurrencePath No The occurrence’s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once. space MoveSpace No The frame of the move: `local` is the parent’s (the placement’s own), `world` is world coordinates. Default: `local`. to MoveTo | null No Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`. to_matrix MoveMatrix No Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those. translate PointExpr3 No Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`. Structure: to anyOf 1 — MoveTo anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Referenced types BaseTransform array&lt;array&lt;number&gt;&gt;">
-	<meta itemprop="wordCount" content="3621">
+	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Move an occurrence: by `translate`, or turned by `angle` about `axis` through `origin`, or by a rigid `matrix` instead of those. Nested occurrences’ definitions stay shared. A grounded occurrence refuses unless `move_grounded` is true. When joints hold it to something fixed and put it back, the reply says so (`reverted`).
+Field Type Required here Description / constraints occurrence OccurrenceRef Yes The occurrence, by id or name. angle MoveAngle No The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`. axis Point3 No The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`. base_transform BaseTransform No The transform the move starts from, in place of the occurrence’s current one (what a drag in the Browser passes). capture boolean | null No `true` makes the move the occurrence’s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`. default: null matrix MoveMatrixExprs No A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192). move_grounded boolean | null No `true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses. default: null origin PointExpr3 No The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`’s are). Default: the origin. Not with `matrix`. path OccurrencePath No The occurrence’s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once. space MoveSpace No The frame of the move: `local` is the parent’s (the placement’s own), `world` is world coordinates. Default: `local`. to MoveTo | null No Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`. to_matrix MoveMatrix No Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those. translate PointExpr3 No Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`. Structure: to anyOf 1 — MoveTo anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Referenced types Input JSON Schema type BaseTransform array of (array of (number))">
+	<meta itemprop="wordCount" content="3714">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="occurrence.move">
-	<meta name="twitter:description" content="Move Occurrence
-Registry JSON Exact engine.describe JSON Input JSON Schema Move an occurrence: by `translate`, or turned by `angle` about `axis` through `origin`, or by a rigid `matrix` instead of those. Nested occurrences’ definitions stay shared. A grounded occurrence refuses unless `move_grounded` is true. When joints hold it to something fixed and put it back, the reply says so (`reverted`).
-Field Type Required here Description / constraints occurrence OccurrenceRef Yes The occurrence, by id or name. angle MoveAngle No The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`. axis Point3 No The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`. base_transform BaseTransform No The transform the move starts from, in place of the occurrence’s current one (what a drag in the Browser passes). capture boolean | null No `true` makes the move the occurrence’s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`.; default: null matrix MoveMatrixExprs No A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192). move_grounded boolean | null No `true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses.; default: null origin PointExpr3 No The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`’s are). Default: the origin. Not with `matrix`. path OccurrencePath No The occurrence’s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once. space MoveSpace No The frame of the move: `local` is the parent’s (the placement’s own), `world` is world coordinates. Default: `local`. to MoveTo | null No Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`. to_matrix MoveMatrix No Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those. translate PointExpr3 No Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`. Structure: to anyOf 1 — MoveTo anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Referenced types BaseTransform array&lt;array&lt;number&gt;&gt;">
+	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Move an occurrence: by `translate`, or turned by `angle` about `axis` through `origin`, or by a rigid `matrix` instead of those. Nested occurrences’ definitions stay shared. A grounded occurrence refuses unless `move_grounded` is true. When joints hold it to something fixed and put it back, the reply says so (`reverted`).
+Field Type Required here Description / constraints occurrence OccurrenceRef Yes The occurrence, by id or name. angle MoveAngle No The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`. axis Point3 No The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`. base_transform BaseTransform No The transform the move starts from, in place of the occurrence’s current one (what a drag in the Browser passes). capture boolean | null No `true` makes the move the occurrence’s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`. default: null matrix MoveMatrixExprs No A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192). move_grounded boolean | null No `true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses. default: null origin PointExpr3 No The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`’s are). Default: the origin. Not with `matrix`. path OccurrencePath No The occurrence’s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once. space MoveSpace No The frame of the move: `local` is the parent’s (the placement’s own), `world` is world coordinates. Default: `local`. to MoveTo | null No Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`. to_matrix MoveMatrix No Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those. translate PointExpr3 No Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`. Structure: to anyOf 1 — MoveTo anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Referenced types Input JSON Schema type BaseTransform array of (array of (number))">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
 
   
 
@@ -275,8 +284,8 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 
 
 <aside class="reference-sidebar" aria-label="API navigation">
-  <details open>
-    <summary>API navigation</summary>
+  <details>
+    <summary>API navigation · 0.50.0</summary>
     <nav>
       <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
       <p class="reference-nav-label">Version</p>
@@ -517,10 +526,8 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
   <h1>occurrence.move</h1>
   
   
-  <div class="reference-markdown"><p>Move Occurrence</p>
-<p><a href="/tool.cad.reference/solidcraft/0.50.0/commands/occurrence.move.json">Registry JSON</a>
-</p>
-<p><a href="/tool.cad.reference/solidcraft/0.50.0/describe/occurrence.move.json">Exact engine.describe JSON</a>
+  <div class="reference-markdown"><p><a href="/tool.cad.reference/solidcraft/0.50.0/commands/occurrence.move.json">Registry JSON</a>
+ · <a href="/tool.cad.reference/solidcraft/0.50.0/describe/occurrence.move.json">Exact engine.describe JSON</a>
 </p>
 <h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
     <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Move an occurrence: by `translate`, or turned by `angle` about `axis` through `origin`, or by a rigid `matrix` instead of those. Nested occurrences&rsquo; definitions stay shared. A grounded occurrence refuses unless `move_grounded` is true. When joints hold it to something fixed and put it back, the reply says so (`reverted`).</p>
@@ -536,25 +543,29 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 	<tbody>
 			<tr>
 					<td><code>occurrence</code></td>
-					<td><code>OccurrenceRef</code></td>
+					<td><a href="#input-json-schema-type-occurrenceref"><code>OccurrenceRef</code></a>
+</td>
 					<td>Yes</td>
 					<td>The occurrence, by id or name.</td>
 			</tr>
 			<tr>
 					<td><code>angle</code></td>
-					<td><code>MoveAngle</code></td>
+					<td><a href="#input-json-schema-type-moveangle"><code>MoveAngle</code></a>
+</td>
 					<td>No</td>
 					<td>The turn about `axis`: radians, or an angle expression. Default: 0. Not with `matrix`.</td>
 			</tr>
 			<tr>
 					<td><code>axis</code></td>
-					<td><code>Point3</code></td>
+					<td><a href="#input-json-schema-type-point3"><code>Point3</code></a>
+</td>
 					<td>No</td>
 					<td>The axis to turn about, not zero when `angle` is. Default: Z. Not with `matrix`.</td>
 			</tr>
 			<tr>
 					<td><code>base_transform</code></td>
-					<td><code>BaseTransform</code></td>
+					<td><a href="#input-json-schema-type-basetransform"><code>BaseTransform</code></a>
+</td>
 					<td>No</td>
 					<td>The transform the move starts from, in place of the occurrence&rsquo;s current one (what a drag in the Browser passes).</td>
 			</tr>
@@ -562,11 +573,12 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 					<td><code>capture</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>`true` makes the move the occurrence&rsquo;s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`.; default: <code>null</code></td>
+					<td>`true` makes the move the occurrence&rsquo;s placement now; `false` keeps it pending until `component.capture_position`. Default: `true`. default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>matrix</code></td>
-					<td><code>MoveMatrixExprs</code></td>
+					<td><a href="#input-json-schema-type-movematrixexprs"><code>MoveMatrixExprs</code></a>
+</td>
 					<td>No</td>
 					<td>A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a translation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192).</td>
 			</tr>
@@ -574,47 +586,54 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 					<td><code>move_grounded</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>`true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses.; default: <code>null</code></td>
+					<td>`true` moves a grounded occurrence, which stays grounded. Default: `false`, which refuses. default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>origin</code></td>
-					<td><code>PointExpr3</code></td>
+					<td><a href="#input-json-schema-type-pointexpr3"><code>PointExpr3</code></a>
+</td>
 					<td>No</td>
 					<td>The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as `translate`&rsquo;s are). Default: the origin. Not with `matrix`.</td>
 			</tr>
 			<tr>
 					<td><code>path</code></td>
-					<td><code>OccurrencePath</code></td>
+					<td><a href="#input-json-schema-type-occurrencepath"><code>OccurrencePath</code></a>
+</td>
 					<td>No</td>
 					<td>The occurrence&rsquo;s exact placement, as occurrence ids from the top of the design (1 to 64), ending in `occurrence`. Needed with `space: world` for a placement inside a component placed more than once.</td>
 			</tr>
 			<tr>
 					<td><code>space</code></td>
-					<td><code>MoveSpace</code></td>
+					<td><a href="#input-json-schema-type-movespace"><code>MoveSpace</code></a>
+</td>
 					<td>No</td>
 					<td>The frame of the move: `local` is the parent&rsquo;s (the placement&rsquo;s own), `world` is world coordinates. Default: `local`.</td>
 			</tr>
 			<tr>
 					<td><code>to</code></td>
-					<td><code>MoveTo | null</code></td>
+					<td><a href="#input-json-schema-type-moveto"><code>MoveTo</code></a>
+ | <code>null</code></td>
 					<td>No</td>
 					<td>Absolute placement (#12150): where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to_matrix` or `base_transform`.</td>
 			</tr>
 			<tr>
 					<td><code>to_matrix</code></td>
-					<td><code>MoveMatrix</code></td>
+					<td><a href="#input-json-schema-type-movematrix"><code>MoveMatrix</code></a>
+</td>
 					<td>No</td>
 					<td>Absolute placement as a rigid matrix, in the form `matrix` takes: where the occurrence goes in `space`, not a move. Not with `translate`, `axis`, `angle`, `origin`, `matrix`, `to` or `base_transform`.</td>
 			</tr>
 			<tr>
 					<td><code>tolerance</code></td>
-					<td><code>MatrixTolerance | null</code></td>
+					<td><a href="#input-json-schema-type-matrixtolerance"><code>MatrixTolerance</code></a>
+ | <code>null</code></td>
 					<td>No</td>
 					<td>With `matrix` or `to_matrix`: the largest accepted |RᵀR − I| per entry. Default: 1e-9. Read only with those.</td>
 			</tr>
 			<tr>
 					<td><code>translate</code></td>
-					<td><code>PointExpr3</code></td>
+					<td><a href="#input-json-schema-type-pointexpr3"><code>PointExpr3</code></a>
+</td>
 					<td>No</td>
 					<td>Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with `matrix`.</td>
 			</tr>
@@ -622,55 +641,57 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 </table>
 <h3 data-hextra-search-id="structure-to">Structure: <code>to</code><span class="hx:absolute hx:-mt-20" id="structure-to"></span>
     <a href="#structure-to" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>anyOf 1</code> — <code>MoveTo</code></li>
+<li><code>anyOf 1</code> — <a href="#input-json-schema-type-moveto"><code>MoveTo</code></a>
+</li>
 <li><code>anyOf 2</code> — <code>null</code></li>
 </ul>
 <h3 data-hextra-search-id="structure-tolerance">Structure: <code>tolerance</code><span class="hx:absolute hx:-mt-20" id="structure-tolerance"></span>
     <a href="#structure-tolerance" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>anyOf 1</code> — <code>MatrixTolerance</code></li>
+<li><code>anyOf 1</code> — <a href="#input-json-schema-type-matrixtolerance"><code>MatrixTolerance</code></a>
+</li>
 <li><code>anyOf 2</code> — <code>null</code></li>
 </ul>
 <h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
-    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="basetransform"><code>BaseTransform</code><span class="hx:absolute hx:-mt-20" id="basetransform"></span>
-    <a href="#basetransform" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;array&lt;number&gt;&gt;</code></p>
-<p>A 4x4 matrix as 4 columns of 4 numbers, as a placement&rsquo;s `transform` is given (the translation is the last column): finite, affine (the fourth number of the first three columns is 0, of the last column 1) and invertible.; minItems: <code>4</code>; maxItems: <code>4</code></p>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="input-json-schema-type-basetransform">Input JSON Schema type BaseTransform<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-basetransform"></span>
+    <a href="#input-json-schema-type-basetransform" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<code>array</code> of (<code>number</code>))</p>
+<p>A 4x4 matrix as 4 columns of 4 numbers, as a placement&rsquo;s `transform` is given (the translation is the last column): finite, affine (the fourth number of the first three columns is 0, of the last column 1) and invertible. minItems: <code>4</code>; maxItems: <code>4</code></p>
 <ul>
-<li><code>Array item</code> — <code>array&lt;number&gt;</code>: minItems: <code>4</code>; maxItems: <code>4</code>
+<li><code>Array item</code> — <code>array</code> of (<code>number</code>): minItems: <code>4</code>; maxItems: <code>4</code>
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>
 </li>
 </ul>
-<h4 data-hextra-search-id="lengthexpr"><code>LengthExpr</code><span class="hx:absolute hx:-mt-20" id="lengthexpr"></span>
-    <a href="#lengthexpr" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-lengthexpr">Input JSON Schema type LengthExpr<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-lengthexpr"></span>
+    <a href="#input-json-schema-type-lengthexpr" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number</code> | <code>string</code></p>
 <p>A length: a number in the design&rsquo;s length unit, or an expression such as &ldquo;w / 2&rdquo; or &ldquo;30 mm&rdquo;.</p>
 <ul>
 <li><code>anyOf 1</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
 <li><code>anyOf 2</code> — <code>string</code>: minLength: <code>1</code>; maxLength: <code>4096</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></li>
 </ul>
-<h4 data-hextra-search-id="matrixtolerance"><code>MatrixTolerance</code><span class="hx:absolute hx:-mt-20" id="matrixtolerance"></span>
-    <a href="#matrixtolerance" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number</code></p>
-<p>A number above 0 and at most 0.001.; maximum: <code>0.001</code>; exclusiveMinimum: <code>0</code></p>
-<h4 data-hextra-search-id="moveangle"><code>MoveAngle</code><span class="hx:absolute hx:-mt-20" id="moveangle"></span>
-    <a href="#moveangle" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-matrixtolerance">Input JSON Schema type MatrixTolerance<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-matrixtolerance"></span>
+    <a href="#input-json-schema-type-matrixtolerance" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number</code></p>
+<p>A number above 0 and at most 0.001. maximum: <code>0.001</code>; exclusiveMinimum: <code>0</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-moveangle">Input JSON Schema type MoveAngle<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-moveangle"></span>
+    <a href="#input-json-schema-type-moveangle" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
 <p>An angle in radians (a number) or an angle expression such as &ldquo;30 deg&rdquo;.</p>
-<h4 data-hextra-search-id="movematrix"><code>MoveMatrix</code><span class="hx:absolute hx:-mt-20" id="movematrix"></span>
-    <a href="#movematrix" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;number&gt; \| array&lt;number&gt; \| array&lt;array&lt;number&gt;&gt;</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-movematrix">Input JSON Schema type MoveMatrix<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-movematrix"></span>
+    <a href="#input-json-schema-type-movematrix" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<code>number</code>) | <code>array</code> of (<code>number</code>) | <code>array</code> of (<code>array</code> of (<code>number</code>))</p>
 <p>A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4.</p>
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>12</code>; maxItems: <code>12</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>12</code>; maxItems: <code>12</code>
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>
 </li>
-<li><code>anyOf 2</code> — <code>array&lt;number&gt;</code>: minItems: <code>16</code>; maxItems: <code>16</code>
+<li><code>anyOf 2</code> — <code>array</code> of (<code>number</code>): minItems: <code>16</code>; maxItems: <code>16</code>
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>
 </li>
-<li><code>anyOf 3</code> — <code>array&lt;array&lt;number&gt;&gt;</code>: minItems: <code>3</code>; maxItems: <code>4</code>
+<li><code>anyOf 3</code> — <code>array</code> of (<code>array</code> of (<code>number</code>)): minItems: <code>3</code>; maxItems: <code>4</code>
 <ul>
-<li><code>Array item</code> — <code>array&lt;number&gt;</code>: minItems: <code>4</code>; maxItems: <code>4</code>
+<li><code>Array item</code> — <code>array</code> of (<code>number</code>): minItems: <code>4</code>; maxItems: <code>4</code>
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>
@@ -678,8 +699,8 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 </ul>
 </li>
 </ul>
-<h4 data-hextra-search-id="movematrixexprs"><code>MoveMatrixExprs</code><span class="hx:absolute hx:-mt-20" id="movematrixexprs"></span>
-    <a href="#movematrixexprs" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;never&gt; \| array&lt;never&gt; \| array&lt;never&gt;</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-movematrixexprs">Input JSON Schema type MoveMatrixExprs<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-movematrixexprs"></span>
+    <a href="#input-json-schema-type-movematrixexprs" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;never&gt;</code> | <code>array&lt;never&gt;</code> | <code>array&lt;never&gt;</code></p>
 <p>A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4. The translation column (the 4th entry of each of the first three rows) may be a number in mm or a length expression; one that names a parameter is kept, and the occurrence follows the parameter.</p>
 <ul>
 <li><code>anyOf 1</code> — <code>array&lt;never&gt;</code>: minItems: <code>12</code>; maxItems: <code>12</code>
@@ -688,15 +709,18 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 <li><code>Item 1</code> — <code>number</code></li>
 <li><code>Item 2</code> — <code>number</code></li>
 <li><code>Item 3</code> — <code>number</code></li>
-<li><code>Item 4</code> — <code>LengthExpr</code></li>
+<li><code>Item 4</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 <li><code>Item 5</code> — <code>number</code></li>
 <li><code>Item 6</code> — <code>number</code></li>
 <li><code>Item 7</code> — <code>number</code></li>
-<li><code>Item 8</code> — <code>LengthExpr</code></li>
+<li><code>Item 8</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 <li><code>Item 9</code> — <code>number</code></li>
 <li><code>Item 10</code> — <code>number</code></li>
 <li><code>Item 11</code> — <code>number</code></li>
-<li><code>Item 12</code> — <code>LengthExpr</code></li>
+<li><code>Item 12</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 </ul>
 </li>
 <li><code>anyOf 2</code> — <code>array&lt;never&gt;</code>: minItems: <code>16</code>; maxItems: <code>16</code>
@@ -705,15 +729,18 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 <li><code>Item 1</code> — <code>number</code></li>
 <li><code>Item 2</code> — <code>number</code></li>
 <li><code>Item 3</code> — <code>number</code></li>
-<li><code>Item 4</code> — <code>LengthExpr</code></li>
+<li><code>Item 4</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 <li><code>Item 5</code> — <code>number</code></li>
 <li><code>Item 6</code> — <code>number</code></li>
 <li><code>Item 7</code> — <code>number</code></li>
-<li><code>Item 8</code> — <code>LengthExpr</code></li>
+<li><code>Item 8</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 <li><code>Item 9</code> — <code>number</code></li>
 <li><code>Item 10</code> — <code>number</code></li>
 <li><code>Item 11</code> — <code>number</code></li>
-<li><code>Item 12</code> — <code>LengthExpr</code></li>
+<li><code>Item 12</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 <li><code>Item 13</code> — <code>number</code></li>
 <li><code>Item 14</code> — <code>number</code></li>
 <li><code>Item 15</code> — <code>number</code></li>
@@ -729,7 +756,8 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 <li><code>Item 1</code> — <code>number</code></li>
 <li><code>Item 2</code> — <code>number</code></li>
 <li><code>Item 3</code> — <code>number</code></li>
-<li><code>Item 4</code> — <code>LengthExpr</code></li>
+<li><code>Item 4</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 </ul>
 </li>
 <li><code>Item 2</code> — <code>array&lt;never&gt;</code>: minItems: <code>4</code>; maxItems: <code>4</code>
@@ -738,7 +766,8 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 <li><code>Item 1</code> — <code>number</code></li>
 <li><code>Item 2</code> — <code>number</code></li>
 <li><code>Item 3</code> — <code>number</code></li>
-<li><code>Item 4</code> — <code>LengthExpr</code></li>
+<li><code>Item 4</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 </ul>
 </li>
 <li><code>Item 3</code> — <code>array&lt;never&gt;</code>: minItems: <code>4</code>; maxItems: <code>4</code>
@@ -747,10 +776,11 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 <li><code>Item 1</code> — <code>number</code></li>
 <li><code>Item 2</code> — <code>number</code></li>
 <li><code>Item 3</code> — <code>number</code></li>
-<li><code>Item 4</code> — <code>LengthExpr</code></li>
+<li><code>Item 4</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 </ul>
 </li>
-<li><code>Item 4</code> — <code>array&lt;number&gt;</code>: minItems: <code>4</code>; maxItems: <code>4</code>
+<li><code>Item 4</code> — <code>array</code> of (<code>number</code>): minItems: <code>4</code>; maxItems: <code>4</code>
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>
@@ -758,11 +788,11 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 </ul>
 </li>
 </ul>
-<h4 data-hextra-search-id="movespace"><code>MoveSpace</code><span class="hx:absolute hx:-mt-20" id="movespace"></span>
-    <a href="#movespace" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code></p>
-<p>Which frame `occurrence.move` reads its move in: `local` or `world`.; enum: <code>[&quot;local&quot;, &quot;world&quot;]</code></p>
-<h4 data-hextra-search-id="moveto"><code>MoveTo</code><span class="hx:absolute hx:-mt-20" id="moveto"></span>
-    <a href="#moveto" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-movespace">Input JSON Schema type MoveSpace<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-movespace"></span>
+    <a href="#input-json-schema-type-movespace" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code></p>
+<p>Which frame `occurrence.move` reads its move in: `local` or `world`. enum: <code>[&quot;local&quot;, &quot;world&quot;]</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-moveto">Input JSON Schema type MoveTo<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-moveto"></span>
+    <a href="#input-json-schema-type-moveto" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
 <p>`occurrence.move`&rsquo;s `to`: a placement as a position and a turn about an axis through it.</p>
 <table>
 	<thead>
@@ -776,38 +806,41 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 	<tbody>
 			<tr>
 					<td><code>position</code></td>
-					<td><code>Point3</code></td>
+					<td><a href="#input-json-schema-type-point3"><code>Point3</code></a>
+</td>
 					<td>Yes</td>
 					<td>Where the occurrence&rsquo;s origin goes, in mm.</td>
 			</tr>
 			<tr>
 					<td><code>angle</code></td>
-					<td><code>MoveAngle | null</code></td>
+					<td><a href="#input-json-schema-type-moveangle"><code>MoveAngle</code></a>
+ | <code>null</code></td>
 					<td>No</td>
 					<td>The turn about `axis`: radians, or an angle expression. Default: 0.</td>
 			</tr>
 			<tr>
 					<td><code>axis</code></td>
-					<td><code>Point3 | null</code></td>
+					<td><a href="#input-json-schema-type-point3"><code>Point3</code></a>
+ | <code>null</code></td>
 					<td>No</td>
 					<td>The axis of its turn from the frame&rsquo;s axes. Default: Z.</td>
 			</tr>
 	</tbody>
 </table>
-<h4 data-hextra-search-id="occurrencepath"><code>OccurrencePath</code><span class="hx:absolute hx:-mt-20" id="occurrencepath"></span>
-    <a href="#occurrencepath" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;integer&gt;</code></p>
-<p>An exact placement path: 1 to 64 occurrence ids from the root down.; minItems: <code>1</code>; maxItems: <code>64</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-occurrencepath">Input JSON Schema type OccurrencePath<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-occurrencepath"></span>
+    <a href="#input-json-schema-type-occurrencepath" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<code>integer</code>)</p>
+<p>An exact placement path: 1 to 64 occurrence ids from the root down. minItems: <code>1</code>; maxItems: <code>64</code></p>
 <ul>
 <li><code>Array item</code> — <code>integer</code>: minimum: <code>0</code>; maximum: <code>18446744073709551615</code></li>
 </ul>
-<h4 data-hextra-search-id="occurrenceref"><code>OccurrenceRef</code><span class="hx:absolute hx:-mt-20" id="occurrenceref"></span>
-    <a href="#occurrenceref" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-occurrenceref">Input JSON Schema type OccurrenceRef<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-occurrenceref"></span>
+    <a href="#input-json-schema-type-occurrenceref" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
 <p>An occurrence&rsquo;s id (a number) or its name.</p>
-<h4 data-hextra-search-id="point3"><code>Point3</code><span class="hx:absolute hx:-mt-20" id="point3"></span>
-    <a href="#point3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;number&gt; \| object</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-point3">Input JSON Schema type Point3<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-point3"></span>
+    <a href="#input-json-schema-type-point3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<code>number</code>) | <code>object</code></p>
 <p>A point in mm: [x, y, z] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;}.</p>
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
 </ul>
@@ -820,20 +853,26 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 </ul>
 </li>
 </ul>
-<h4 data-hextra-search-id="pointexpr3"><code>PointExpr3</code><span class="hx:absolute hx:-mt-20" id="pointexpr3"></span>
-    <a href="#pointexpr3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;LengthExpr&gt; \| object</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-pointexpr3">Input JSON Schema type PointExpr3<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-pointexpr3"></span>
+    <a href="#input-json-schema-type-pointexpr3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+) | <code>object</code></p>
 <p>A point: [x, y, z] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;}, each a number in mm or a length expression.</p>
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt;LengthExpr&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
-<li><code>Array item</code> — <code>LengthExpr</code></li>
+<li><code>Array item</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 </ul>
 </li>
 <li><code>anyOf 2</code> — <code>object</code>
 <ul>
-<li><code>x</code> — <code>LengthExpr</code> (required in this object)</li>
-<li><code>y</code> — <code>LengthExpr</code> (required in this object)</li>
-<li><code>z</code> — <code>LengthExpr</code> (required in this object)</li>
+<li><code>x</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+ (required in this object)</li>
+<li><code>y</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+ (required in this object)</li>
+<li><code>z</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+ (required in this object)</li>
 </ul>
 </li>
 </ul>
@@ -1490,7 +1529,7 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 					<td><code>occurrence</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The occurrence, by id.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The occurrence, by id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>pending</code></td>
@@ -1500,9 +1539,9 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 			</tr>
 			<tr>
 					<td><code>transform</code></td>
-					<td><code>array&lt;array&lt;number&gt;&gt;</code></td>
+					<td><code>array</code> of (<code>array</code> of (<code>number</code>))</td>
 					<td>Yes</td>
-					<td>Its placement in its parent now, as a 4×4 matrix (its pending one with `capture: false`).; minItems: <code>4</code>; maxItems: <code>4</code></td>
+					<td>Its placement in its parent now, as a 4×4 matrix (its pending one with `capture: false`). minItems: <code>4</code>; maxItems: <code>4</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
@@ -1512,7 +1551,7 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
-					<td><code>array&lt;string&gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
 			</tr>
@@ -1536,7 +1575,7 @@ Field Type Required here Description / constraints occurrence OccurrenceRef Yes 
 </ul>
 <h3 data-hextra-search-id="structure-transform">Structure: <code>transform</code><span class="hx:absolute hx:-mt-20" id="structure-transform"></span>
     <a href="#structure-transform" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>Array item</code> — <code>array&lt;number&gt;</code>: minItems: <code>4</code>; maxItems: <code>4</code>
+<li><code>Array item</code> — <code>array</code> of (<code>number</code>): minItems: <code>4</code>; maxItems: <code>4</code>
 <ul>
 <li><code>Array item</code> — <code>number</code>: format: <code>&quot;double&quot;</code></li>
 </ul>

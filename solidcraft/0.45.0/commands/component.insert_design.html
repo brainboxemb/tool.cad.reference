@@ -9,19 +9,16 @@
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>component.insert_design – CAD Reference</title>
-  <meta name="description" content="Insert Design
-Registry JSON Exact engine.describe JSON Input JSON Schema Insert a design file as a new component linked to it: its solid bodies as placed in that design, and a copy of its design properties. The link remembers the file, so `component.update_links` can read it again. One undo step. With `reuse`, a design already linked gets another placement instead of another link.
-Field Type Required here Description / constraints path string Yes The design (`.sc`) to link, by file path.; maxLength: 4095; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; angle MoveAngle No The turn about `axis`: radians (a number) or an angle expression such as “90 deg”. Default: 0. Not with `matrix` or `to_matrix`. axis Point3 No The axis to turn about. Default: [0, 0, 1]. Not with `matrix` or `to_matrix`. configuration RowRef | null No Source configuration row, by name or stable id. Omitted or null follows the source’s saved state. The link stores the resolved id, so renaming the row keeps the selection. matrix MoveMatrixExprs No A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `to_matrix`. name string | null No The component’s name. Default: the design’s name.; default: null origin Point3 No The point the turn is about, in mm. Default: [0, 0, 0]. Not with `matrix` or `to_matrix`. parent ComponentRef No The component to put it in, by id or name. Default: the active one. reuse boolean | null No Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false.; default: null to_matrix MoveMatrixExprs No Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `matrix`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: largest accepted |RᵀR − I| per entry (default 1e-9, at most 1e-3). translate Translation | null No Where to place it, in mm from the parent’s origin. Default: [0, 0, 0], also with `reuse`. Not with `matrix` or `to_matrix`. Structure: configuration anyOf 1 — RowRef anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Structure: translate anyOf 1 — Translation anyOf 2 — null Referenced types ComponentRef number \| string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.45.0/commands/component.insert_design.html" itemprop="url" />
+  <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert a design file as a new component linked to it: its solid bodies as placed in that design, and a copy of its design properties. The link remembers the file, so `component.update_links` can read it again. One undo step. With `reuse`, a design already linked gets another placement instead of another link.
+Field Type Required here Description / constraints path string Yes The design (`.sc`) to link, by file path. maxLength: 4095; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; angle MoveAngle No The turn about `axis`: radians (a number) or an angle expression such as “90 deg”. Default: 0. Not with `matrix` or `to_matrix`. axis Point3 No The axis to turn about. Default: [0, 0, 1]. Not with `matrix` or `to_matrix`. configuration RowRef | null No Source configuration row, by name or stable id. Omitted or null follows the source’s saved state. The link stores the resolved id, so renaming the row keeps the selection. matrix MoveMatrixExprs No A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `to_matrix`. name string | null No The component’s name. Default: the design’s name. default: null origin Point3 No The point the turn is about, in mm. Default: [0, 0, 0]. Not with `matrix` or `to_matrix`. parent ComponentRef No The component to put it in, by id or name. Default: the active one. reuse boolean | null No Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false. default: null to_matrix MoveMatrixExprs No Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `matrix`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: largest accepted |RᵀR − I| per entry (default 1e-9, at most 1e-3). translate Translation | null No Where to place it, in mm from the parent’s origin. Default: [0, 0, 0], also with `reuse`. Not with `matrix` or `to_matrix`. Structure: configuration anyOf 1 — RowRef anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Structure: translate anyOf 1 — Translation anyOf 2 — null Referenced types Input JSON Schema type ComponentRef number \| string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.45.0/commands/component.insert_design.html" itemprop="url" />
 
 <meta property="og:title" content="component.insert_design">
 <meta
   property="og:description"
   content="
     
-      Insert Design
-Registry JSON
-
-Exact engine.describe JSON
+      Registry JSON
+ · Exact engine.describe JSON
 
 Input JSON Schema
     Insert a design file as a new component linked to it: its solid bodies as placed in that design, and a copy of its design properties. The link remembers the file, so `component.update_links` can read it again. One undo step. With `reuse`, a design already linked gets another placement instead of another link.
@@ -39,29 +36,33 @@ Input JSON Schema
 					path
 					string
 					Yes
-					The design (`.sc`) to link, by file path.; maxLength: 4095; pattern: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;
+					The design (`.sc`) to link, by file path. maxLength: 4095; pattern: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;
 			
 			
 					angle
 					MoveAngle
+
 					No
 					The turn about `axis`: radians (a number) or an angle expression such as &ldquo;90 deg&rdquo;. Default: 0. Not with `matrix` or `to_matrix`.
 			
 			
 					axis
 					Point3
+
 					No
 					The axis to turn about. Default: [0, 0, 1]. Not with `matrix` or `to_matrix`.
 			
 			
 					configuration
-					RowRef | null
+					RowRef
+ | null
 					No
 					Source configuration row, by name or stable id. Omitted or null follows the source&rsquo;s saved state. The link stores the resolved id, so renaming the row keeps the selection.
 			
 			
 					matrix
 					MoveMatrixExprs
+
 					No
 					A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `to_matrix`.
 			
@@ -69,17 +70,19 @@ Input JSON Schema
 					name
 					string | null
 					No
-					The component&rsquo;s name. Default: the design&rsquo;s name.; default: null
+					The component&rsquo;s name. Default: the design&rsquo;s name. default: null
 			
 			
 					origin
 					Point3
+
 					No
 					The point the turn is about, in mm. Default: [0, 0, 0]. Not with `matrix` or `to_matrix`.
 			
 			
 					parent
 					ComponentRef
+
 					No
 					The component to put it in, by id or name. Default: the active one.
 			
@@ -87,23 +90,26 @@ Input JSON Schema
 					reuse
 					boolean | null
 					No
-					Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false.; default: null
+					Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false. default: null
 			
 			
 					to_matrix
 					MoveMatrixExprs
+
 					No
 					Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `matrix`.
 			
 			
 					tolerance
-					MatrixTolerance | null
+					MatrixTolerance
+ | null
 					No
 					With `matrix` or `to_matrix`: largest accepted |RᵀR − I| per entry (default 1e-9, at most 1e-3).
 			
 			
 					translate
-					Translation | null
+					Translation
+ | null
 					No
 					Where to place it, in mm from the parent&rsquo;s origin. Default: [0, 0, 0], also with `reuse`. Not with `matrix` or `to_matrix`.
 			
@@ -112,20 +118,23 @@ Input JSON Schema
 Structure: configuration
     
 anyOf 1 — RowRef
+
 anyOf 2 — null
 
 Structure: tolerance
     
 anyOf 1 — MatrixTolerance
+
 anyOf 2 — null
 
 Structure: translate
     
 anyOf 1 — Translation
+
 anyOf 2 — null
 
 Referenced types
-    ComponentRef
+    Input JSON Schema type ComponentRef
     number \| string
     
   ">
@@ -140,18 +149,16 @@ Referenced types
 
 
 	<meta itemprop="name" content="component.insert_design">
-	<meta itemprop="description" content="Insert Design
-Registry JSON Exact engine.describe JSON Input JSON Schema Insert a design file as a new component linked to it: its solid bodies as placed in that design, and a copy of its design properties. The link remembers the file, so `component.update_links` can read it again. One undo step. With `reuse`, a design already linked gets another placement instead of another link.
-Field Type Required here Description / constraints path string Yes The design (`.sc`) to link, by file path.; maxLength: 4095; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; angle MoveAngle No The turn about `axis`: radians (a number) or an angle expression such as “90 deg”. Default: 0. Not with `matrix` or `to_matrix`. axis Point3 No The axis to turn about. Default: [0, 0, 1]. Not with `matrix` or `to_matrix`. configuration RowRef | null No Source configuration row, by name or stable id. Omitted or null follows the source’s saved state. The link stores the resolved id, so renaming the row keeps the selection. matrix MoveMatrixExprs No A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `to_matrix`. name string | null No The component’s name. Default: the design’s name.; default: null origin Point3 No The point the turn is about, in mm. Default: [0, 0, 0]. Not with `matrix` or `to_matrix`. parent ComponentRef No The component to put it in, by id or name. Default: the active one. reuse boolean | null No Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false.; default: null to_matrix MoveMatrixExprs No Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `matrix`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: largest accepted |RᵀR − I| per entry (default 1e-9, at most 1e-3). translate Translation | null No Where to place it, in mm from the parent’s origin. Default: [0, 0, 0], also with `reuse`. Not with `matrix` or `to_matrix`. Structure: configuration anyOf 1 — RowRef anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Structure: translate anyOf 1 — Translation anyOf 2 — null Referenced types ComponentRef number \| string">
-	<meta itemprop="wordCount" content="2615">
+	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert a design file as a new component linked to it: its solid bodies as placed in that design, and a copy of its design properties. The link remembers the file, so `component.update_links` can read it again. One undo step. With `reuse`, a design already linked gets another placement instead of another link.
+Field Type Required here Description / constraints path string Yes The design (`.sc`) to link, by file path. maxLength: 4095; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; angle MoveAngle No The turn about `axis`: radians (a number) or an angle expression such as “90 deg”. Default: 0. Not with `matrix` or `to_matrix`. axis Point3 No The axis to turn about. Default: [0, 0, 1]. Not with `matrix` or `to_matrix`. configuration RowRef | null No Source configuration row, by name or stable id. Omitted or null follows the source’s saved state. The link stores the resolved id, so renaming the row keeps the selection. matrix MoveMatrixExprs No A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `to_matrix`. name string | null No The component’s name. Default: the design’s name. default: null origin Point3 No The point the turn is about, in mm. Default: [0, 0, 0]. Not with `matrix` or `to_matrix`. parent ComponentRef No The component to put it in, by id or name. Default: the active one. reuse boolean | null No Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false. default: null to_matrix MoveMatrixExprs No Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `matrix`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: largest accepted |RᵀR − I| per entry (default 1e-9, at most 1e-3). translate Translation | null No Where to place it, in mm from the parent’s origin. Default: [0, 0, 0], also with `reuse`. Not with `matrix` or `to_matrix`. Structure: configuration anyOf 1 — RowRef anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Structure: translate anyOf 1 — Translation anyOf 2 — null Referenced types Input JSON Schema type ComponentRef number \| string">
+	<meta itemprop="wordCount" content="2658">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="component.insert_design">
-	<meta name="twitter:description" content="Insert Design
-Registry JSON Exact engine.describe JSON Input JSON Schema Insert a design file as a new component linked to it: its solid bodies as placed in that design, and a copy of its design properties. The link remembers the file, so `component.update_links` can read it again. One undo step. With `reuse`, a design already linked gets another placement instead of another link.
-Field Type Required here Description / constraints path string Yes The design (`.sc`) to link, by file path.; maxLength: 4095; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; angle MoveAngle No The turn about `axis`: radians (a number) or an angle expression such as “90 deg”. Default: 0. Not with `matrix` or `to_matrix`. axis Point3 No The axis to turn about. Default: [0, 0, 1]. Not with `matrix` or `to_matrix`. configuration RowRef | null No Source configuration row, by name or stable id. Omitted or null follows the source’s saved state. The link stores the resolved id, so renaming the row keeps the selection. matrix MoveMatrixExprs No A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `to_matrix`. name string | null No The component’s name. Default: the design’s name.; default: null origin Point3 No The point the turn is about, in mm. Default: [0, 0, 0]. Not with `matrix` or `to_matrix`. parent ComponentRef No The component to put it in, by id or name. Default: the active one. reuse boolean | null No Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false.; default: null to_matrix MoveMatrixExprs No Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `matrix`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: largest accepted |RᵀR − I| per entry (default 1e-9, at most 1e-3). translate Translation | null No Where to place it, in mm from the parent’s origin. Default: [0, 0, 0], also with `reuse`. Not with `matrix` or `to_matrix`. Structure: configuration anyOf 1 — RowRef anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Structure: translate anyOf 1 — Translation anyOf 2 — null Referenced types ComponentRef number \| string">
+	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert a design file as a new component linked to it: its solid bodies as placed in that design, and a copy of its design properties. The link remembers the file, so `component.update_links` can read it again. One undo step. With `reuse`, a design already linked gets another placement instead of another link.
+Field Type Required here Description / constraints path string Yes The design (`.sc`) to link, by file path. maxLength: 4095; pattern: &#34;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&#34; angle MoveAngle No The turn about `axis`: radians (a number) or an angle expression such as “90 deg”. Default: 0. Not with `matrix` or `to_matrix`. axis Point3 No The axis to turn about. Default: [0, 0, 1]. Not with `matrix` or `to_matrix`. configuration RowRef | null No Source configuration row, by name or stable id. Omitted or null follows the source’s saved state. The link stores the resolved id, so renaming the row keeps the selection. matrix MoveMatrixExprs No A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `to_matrix`. name string | null No The component’s name. Default: the design’s name. default: null origin Point3 No The point the turn is about, in mm. Default: [0, 0, 0]. Not with `matrix` or `to_matrix`. parent ComponentRef No The component to put it in, by id or name. Default: the active one. reuse boolean | null No Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false. default: null to_matrix MoveMatrixExprs No Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `matrix`. tolerance MatrixTolerance | null No With `matrix` or `to_matrix`: largest accepted |RᵀR − I| per entry (default 1e-9, at most 1e-3). translate Translation | null No Where to place it, in mm from the parent’s origin. Default: [0, 0, 0], also with `reuse`. Not with `matrix` or `to_matrix`. Structure: configuration anyOf 1 — RowRef anyOf 2 — null Structure: tolerance anyOf 1 — MatrixTolerance anyOf 2 — null Structure: translate anyOf 1 — Translation anyOf 2 — null Referenced types Input JSON Schema type ComponentRef number \| string">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
 
   
 
@@ -268,8 +275,8 @@ Field Type Required here Description / constraints path string Yes The design (`
 
 
 <aside class="reference-sidebar" aria-label="API navigation">
-  <details open>
-    <summary>API navigation</summary>
+  <details>
+    <summary>API navigation · 0.45.0</summary>
     <nav>
       <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
       <p class="reference-nav-label">Version</p>
@@ -502,10 +509,8 @@ Field Type Required here Description / constraints path string Yes The design (`
   <h1>component.insert_design</h1>
   
   
-  <div class="reference-markdown"><p>Insert Design</p>
-<p><a href="/tool.cad.reference/solidcraft/0.45.0/commands/component.insert_design.json">Registry JSON</a>
-</p>
-<p><a href="/tool.cad.reference/solidcraft/0.45.0/describe/component.insert_design.json">Exact engine.describe JSON</a>
+  <div class="reference-markdown"><p><a href="/tool.cad.reference/solidcraft/0.45.0/commands/component.insert_design.json">Registry JSON</a>
+ · <a href="/tool.cad.reference/solidcraft/0.45.0/describe/component.insert_design.json">Exact engine.describe JSON</a>
 </p>
 <h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
     <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Insert a design file as a new component linked to it: its solid bodies as placed in that design, and a copy of its design properties. The link remembers the file, so `component.update_links` can read it again. One undo step. With `reuse`, a design already linked gets another placement instead of another link.</p>
@@ -523,29 +528,33 @@ Field Type Required here Description / constraints path string Yes The design (`
 					<td><code>path</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
-					<td>The design (`.sc`) to link, by file path.; maxLength: <code>4095</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
+					<td>The design (`.sc`) to link, by file path. maxLength: <code>4095</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>angle</code></td>
-					<td><code>MoveAngle</code></td>
+					<td><a href="#input-json-schema-type-moveangle"><code>MoveAngle</code></a>
+</td>
 					<td>No</td>
 					<td>The turn about `axis`: radians (a number) or an angle expression such as &ldquo;90 deg&rdquo;. Default: 0. Not with `matrix` or `to_matrix`.</td>
 			</tr>
 			<tr>
 					<td><code>axis</code></td>
-					<td><code>Point3</code></td>
+					<td><a href="#input-json-schema-type-point3"><code>Point3</code></a>
+</td>
 					<td>No</td>
 					<td>The axis to turn about. Default: [0, 0, 1]. Not with `matrix` or `to_matrix`.</td>
 			</tr>
 			<tr>
 					<td><code>configuration</code></td>
-					<td><code>RowRef | null</code></td>
+					<td><a href="#input-json-schema-type-rowref"><code>RowRef</code></a>
+ | <code>null</code></td>
 					<td>No</td>
 					<td>Source configuration row, by name or stable id. Omitted or null follows the source&rsquo;s saved state. The link stores the resolved id, so renaming the row keeps the selection.</td>
 			</tr>
 			<tr>
 					<td><code>matrix</code></td>
-					<td><code>MoveMatrixExprs</code></td>
+					<td><a href="#input-json-schema-type-movematrixexprs"><code>MoveMatrixExprs</code></a>
+</td>
 					<td>No</td>
 					<td>A rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `to_matrix`.</td>
 			</tr>
@@ -553,17 +562,19 @@ Field Type Required here Description / constraints path string Yes The design (`
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The component&rsquo;s name. Default: the design&rsquo;s name.; default: <code>null</code></td>
+					<td>The component&rsquo;s name. Default: the design&rsquo;s name. default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>origin</code></td>
-					<td><code>Point3</code></td>
+					<td><a href="#input-json-schema-type-point3"><code>Point3</code></a>
+</td>
 					<td>No</td>
 					<td>The point the turn is about, in mm. Default: [0, 0, 0]. Not with `matrix` or `to_matrix`.</td>
 			</tr>
 			<tr>
 					<td><code>parent</code></td>
-					<td><code>ComponentRef</code></td>
+					<td><a href="#input-json-schema-type-componentref"><code>ComponentRef</code></a>
+</td>
 					<td>No</td>
 					<td>The component to put it in, by id or name. Default: the active one.</td>
 			</tr>
@@ -571,23 +582,26 @@ Field Type Required here Description / constraints path string Yes The design (`
 					<td><code>reuse</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false.; default: <code>null</code></td>
+					<td>Reuse an existing link to the same file and configuration when there is one, placing another occurrence of it. Default: false. default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>to_matrix</code></td>
-					<td><code>MoveMatrixExprs</code></td>
+					<td><a href="#input-json-schema-type-movematrixexprs"><code>MoveMatrixExprs</code></a>
+</td>
 					<td>No</td>
 					<td>Absolute rigid placement as a row-major 3x4 or 4x4 matrix, flat or as rows, its translation column numbers or length expressions. Not with `translate`, `axis`, `angle`, `origin` or `matrix`.</td>
 			</tr>
 			<tr>
 					<td><code>tolerance</code></td>
-					<td><code>MatrixTolerance | null</code></td>
+					<td><a href="#input-json-schema-type-matrixtolerance"><code>MatrixTolerance</code></a>
+ | <code>null</code></td>
 					<td>No</td>
 					<td>With `matrix` or `to_matrix`: largest accepted |RᵀR − I| per entry (default 1e-9, at most 1e-3).</td>
 			</tr>
 			<tr>
 					<td><code>translate</code></td>
-					<td><code>Translation | null</code></td>
+					<td><a href="#input-json-schema-type-translation"><code>Translation</code></a>
+ | <code>null</code></td>
 					<td>No</td>
 					<td>Where to place it, in mm from the parent&rsquo;s origin. Default: [0, 0, 0], also with `reuse`. Not with `matrix` or `to_matrix`.</td>
 			</tr>
@@ -595,38 +609,41 @@ Field Type Required here Description / constraints path string Yes The design (`
 </table>
 <h3 data-hextra-search-id="structure-configuration">Structure: <code>configuration</code><span class="hx:absolute hx:-mt-20" id="structure-configuration"></span>
     <a href="#structure-configuration" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>anyOf 1</code> — <code>RowRef</code></li>
+<li><code>anyOf 1</code> — <a href="#input-json-schema-type-rowref"><code>RowRef</code></a>
+</li>
 <li><code>anyOf 2</code> — <code>null</code></li>
 </ul>
 <h3 data-hextra-search-id="structure-tolerance">Structure: <code>tolerance</code><span class="hx:absolute hx:-mt-20" id="structure-tolerance"></span>
     <a href="#structure-tolerance" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>anyOf 1</code> — <code>MatrixTolerance</code></li>
+<li><code>anyOf 1</code> — <a href="#input-json-schema-type-matrixtolerance"><code>MatrixTolerance</code></a>
+</li>
 <li><code>anyOf 2</code> — <code>null</code></li>
 </ul>
 <h3 data-hextra-search-id="structure-translate">Structure: <code>translate</code><span class="hx:absolute hx:-mt-20" id="structure-translate"></span>
     <a href="#structure-translate" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>anyOf 1</code> — <code>Translation</code></li>
+<li><code>anyOf 1</code> — <a href="#input-json-schema-type-translation"><code>Translation</code></a>
+</li>
 <li><code>anyOf 2</code> — <code>null</code></li>
 </ul>
 <h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
-    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="componentref"><code>ComponentRef</code><span class="hx:absolute hx:-mt-20" id="componentref"></span>
-    <a href="#componentref" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="input-json-schema-type-componentref">Input JSON Schema type ComponentRef<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-componentref"></span>
+    <a href="#input-json-schema-type-componentref" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
 <p>A component&rsquo;s id (a number) or its name.</p>
-<h4 data-hextra-search-id="lengthexpr"><code>LengthExpr</code><span class="hx:absolute hx:-mt-20" id="lengthexpr"></span>
-    <a href="#lengthexpr" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-lengthexpr">Input JSON Schema type LengthExpr<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-lengthexpr"></span>
+    <a href="#input-json-schema-type-lengthexpr" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number</code> | <code>string</code></p>
 <p>A length: a number in the design&rsquo;s length unit, or an expression such as &ldquo;w / 2&rdquo; or &ldquo;30 mm&rdquo;.</p>
 <ul>
 <li><code>anyOf 1</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
 <li><code>anyOf 2</code> — <code>string</code>: minLength: <code>1</code>; maxLength: <code>4096</code>; pattern: <code>&quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;</code></li>
 </ul>
-<h4 data-hextra-search-id="matrixtolerance"><code>MatrixTolerance</code><span class="hx:absolute hx:-mt-20" id="matrixtolerance"></span>
-    <a href="#matrixtolerance" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number</code></p>
-<p>A number above 0 and at most 0.001.; maximum: <code>0.001</code>; exclusiveMinimum: <code>0</code></p>
-<h4 data-hextra-search-id="moveangle"><code>MoveAngle</code><span class="hx:absolute hx:-mt-20" id="moveangle"></span>
-    <a href="#moveangle" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-matrixtolerance">Input JSON Schema type MatrixTolerance<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-matrixtolerance"></span>
+    <a href="#input-json-schema-type-matrixtolerance" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number</code></p>
+<p>A number above 0 and at most 0.001. maximum: <code>0.001</code>; exclusiveMinimum: <code>0</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-moveangle">Input JSON Schema type MoveAngle<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-moveangle"></span>
+    <a href="#input-json-schema-type-moveangle" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
 <p>An angle in radians (a number) or an angle expression such as &ldquo;30 deg&rdquo;.</p>
-<h4 data-hextra-search-id="movematrixexprs"><code>MoveMatrixExprs</code><span class="hx:absolute hx:-mt-20" id="movematrixexprs"></span>
-    <a href="#movematrixexprs" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;never&gt; \| array&lt;never&gt; \| array&lt;never&gt;</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-movematrixexprs">Input JSON Schema type MoveMatrixExprs<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-movematrixexprs"></span>
+    <a href="#input-json-schema-type-movematrixexprs" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;never&gt;</code> | <code>array&lt;never&gt;</code> | <code>array&lt;never&gt;</code></p>
 <p>A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4. The translation column (the 4th entry of each of the first three rows) may be a number in mm or a length expression; one that names a parameter is kept, and the occurrence follows the parameter.</p>
 <ul>
 <li><code>anyOf 1</code> — <code>array&lt;never&gt;</code>: minItems: <code>12</code>; maxItems: <code>12</code>
@@ -635,15 +652,18 @@ Field Type Required here Description / constraints path string Yes The design (`
 <li><code>Item 1</code> — <code>number</code></li>
 <li><code>Item 2</code> — <code>number</code></li>
 <li><code>Item 3</code> — <code>number</code></li>
-<li><code>Item 4</code> — <code>LengthExpr</code></li>
+<li><code>Item 4</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 <li><code>Item 5</code> — <code>number</code></li>
 <li><code>Item 6</code> — <code>number</code></li>
 <li><code>Item 7</code> — <code>number</code></li>
-<li><code>Item 8</code> — <code>LengthExpr</code></li>
+<li><code>Item 8</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 <li><code>Item 9</code> — <code>number</code></li>
 <li><code>Item 10</code> — <code>number</code></li>
 <li><code>Item 11</code> — <code>number</code></li>
-<li><code>Item 12</code> — <code>LengthExpr</code></li>
+<li><code>Item 12</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 </ul>
 </li>
 <li><code>anyOf 2</code> — <code>array&lt;never&gt;</code>: minItems: <code>16</code>; maxItems: <code>16</code>
@@ -652,15 +672,18 @@ Field Type Required here Description / constraints path string Yes The design (`
 <li><code>Item 1</code> — <code>number</code></li>
 <li><code>Item 2</code> — <code>number</code></li>
 <li><code>Item 3</code> — <code>number</code></li>
-<li><code>Item 4</code> — <code>LengthExpr</code></li>
+<li><code>Item 4</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 <li><code>Item 5</code> — <code>number</code></li>
 <li><code>Item 6</code> — <code>number</code></li>
 <li><code>Item 7</code> — <code>number</code></li>
-<li><code>Item 8</code> — <code>LengthExpr</code></li>
+<li><code>Item 8</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 <li><code>Item 9</code> — <code>number</code></li>
 <li><code>Item 10</code> — <code>number</code></li>
 <li><code>Item 11</code> — <code>number</code></li>
-<li><code>Item 12</code> — <code>LengthExpr</code></li>
+<li><code>Item 12</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 <li><code>Item 13</code> — <code>number</code></li>
 <li><code>Item 14</code> — <code>number</code></li>
 <li><code>Item 15</code> — <code>number</code></li>
@@ -676,7 +699,8 @@ Field Type Required here Description / constraints path string Yes The design (`
 <li><code>Item 1</code> — <code>number</code></li>
 <li><code>Item 2</code> — <code>number</code></li>
 <li><code>Item 3</code> — <code>number</code></li>
-<li><code>Item 4</code> — <code>LengthExpr</code></li>
+<li><code>Item 4</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 </ul>
 </li>
 <li><code>Item 2</code> — <code>array&lt;never&gt;</code>: minItems: <code>4</code>; maxItems: <code>4</code>
@@ -685,7 +709,8 @@ Field Type Required here Description / constraints path string Yes The design (`
 <li><code>Item 1</code> — <code>number</code></li>
 <li><code>Item 2</code> — <code>number</code></li>
 <li><code>Item 3</code> — <code>number</code></li>
-<li><code>Item 4</code> — <code>LengthExpr</code></li>
+<li><code>Item 4</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 </ul>
 </li>
 <li><code>Item 3</code> — <code>array&lt;never&gt;</code>: minItems: <code>4</code>; maxItems: <code>4</code>
@@ -694,10 +719,11 @@ Field Type Required here Description / constraints path string Yes The design (`
 <li><code>Item 1</code> — <code>number</code></li>
 <li><code>Item 2</code> — <code>number</code></li>
 <li><code>Item 3</code> — <code>number</code></li>
-<li><code>Item 4</code> — <code>LengthExpr</code></li>
+<li><code>Item 4</code> — <a href="#input-json-schema-type-lengthexpr"><code>LengthExpr</code></a>
+</li>
 </ul>
 </li>
-<li><code>Item 4</code> — <code>array&lt;number&gt;</code>: minItems: <code>4</code>; maxItems: <code>4</code>
+<li><code>Item 4</code> — <code>array</code> of (<code>number</code>): minItems: <code>4</code>; maxItems: <code>4</code>
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>
@@ -705,11 +731,11 @@ Field Type Required here Description / constraints path string Yes The design (`
 </ul>
 </li>
 </ul>
-<h4 data-hextra-search-id="point3"><code>Point3</code><span class="hx:absolute hx:-mt-20" id="point3"></span>
-    <a href="#point3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;number&gt; \| object</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-point3">Input JSON Schema type Point3<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-point3"></span>
+    <a href="#input-json-schema-type-point3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<code>number</code>) | <code>object</code></p>
 <p>A point in mm: [x, y, z] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;}.</p>
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
 </ul>
@@ -722,18 +748,18 @@ Field Type Required here Description / constraints path string Yes The design (`
 </ul>
 </li>
 </ul>
-<h4 data-hextra-search-id="rowref"><code>RowRef</code><span class="hx:absolute hx:-mt-20" id="rowref"></span>
-    <a href="#rowref" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string \| integer</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-rowref">Input JSON Schema type RowRef<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-rowref"></span>
+    <a href="#input-json-schema-type-rowref" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code> | <code>integer</code></p>
 <p>A configuration row: its name, or its id as `config.table` lists it.</p>
 <ul>
 <li><code>anyOf 1</code> — <code>string</code></li>
 <li><code>anyOf 2</code> — <code>integer</code>: minimum: <code>0</code></li>
 </ul>
-<h4 data-hextra-search-id="translation"><code>Translation</code><span class="hx:absolute hx:-mt-20" id="translation"></span>
-    <a href="#translation" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;number&gt; \| object</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-translation">Input JSON Schema type Translation<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-translation"></span>
+    <a href="#input-json-schema-type-translation" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<code>number</code>) | <code>object</code></p>
 <p>A distance in mm, as [x, y, z] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;}.</p>
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
 </ul>
@@ -1177,7 +1203,7 @@ Field Type Required here Description / constraints path string Yes The design (`
 	<tbody>
 			<tr>
 					<td><code>param_warnings</code></td>
-					<td><code>array&lt;string&gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
 			</tr>

@@ -9,19 +9,16 @@
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>parts.insert – CAD Reference</title>
-  <meta name="description" content="Insert Part
-Registry JSON Exact engine.describe JSON Input JSON Schema Insert a standard part as a new component: seated in holes with a rigid joint each (`at`), placed at a point (`point`), or at the origin. One undo step.
-Field Type Required here Description / constraints family string Yes The family, as `parts.library` lists it: socket_head_cap_screw, button_head_cap_screw, countersunk_socket_screw, hex_bolt, hex_nut, washer, set_screw, dowel_pin, bearing, hex_bolt_gost, socket_head_cap_screw_gost, set_screw_gost, hex_nut_gost, hex_nut_thin_gost, washer_gost, washer_large_gost, dowel_pin_gost, hex_cap_screw_inch, hex_nut_inch, washer_sae or washer_uss. size string Yes The size, as `parts.library` lists it: `M6`, `608` for a bearing, `1/2-13 UNC` for an inch screw or nut, `1/2` for an inch washer. at Point3 | array&lt;Point3&gt; | null No direction Point3 | null No With `point`: the direction the part’s &#43;Z turns to (default &#43;Z), a non-zero `[x, y, z]`. flip boolean | null No Turn the part over from the way it is placed: with `at`, head into the material and shank out of the face; with `point`, its &#43;Z against `direction` (default false).; default: null length number | null No For screws, bolts, set screws and pins: the length in mm, inch parts too (default: a standard length near 2.5 diameters).; default: null; maximum: 2000; exclusiveMinimum: 0 material string | null No Physical material for the generated solid (default: “Steel”).; default: null name string | null No The component’s name (default: the part’s, such as `Socket Head Cap Screw M6x20`).; default: null point Point3 | null No Without `at`: where the part’s origin goes, with no joint. thread string | null No For a part with a metric thread: `cosmetic` (default: recorded on the face, the body unchanged) or `modeled` (cut into the body over the standard’s thread length from the tip, the start chamfered; slower, and refused past 80 turns).; default: null Structure: at anyOf 1 — Point3 \| array&lt;Point3&gt;: A point on a hole’s rim or wall, or a list of them (one per hole, at most 1000): the part seats on each hole’s face with a rigid joint. anyOf 1 — Point3 anyOf 2 — array&lt;Point3&gt;: maxItems: 1000 Array item — Point3 Item 1 — array&lt;not specified&gt; &amp; Point3 allOf 1 — array&lt;not specified&gt; allOf 2 — Point3 anyOf 2 — null Structure: direction anyOf 1 — Point3 anyOf 2 — null Structure: point anyOf 1 — Point3 anyOf 2 — null Referenced types Point3 array&lt;number&gt; \| object" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.50.0/commands/parts.insert.html" itemprop="url" />
+  <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert a standard part as a new component: seated in holes with a rigid joint each (`at`), placed at a point (`point`), or at the origin. One undo step.
+Field Type Required here Description / constraints family string Yes The family, as `parts.library` lists it: socket_head_cap_screw, button_head_cap_screw, countersunk_socket_screw, hex_bolt, hex_nut, washer, set_screw, dowel_pin, bearing, hex_bolt_gost, socket_head_cap_screw_gost, set_screw_gost, hex_nut_gost, hex_nut_thin_gost, washer_gost, washer_large_gost, dowel_pin_gost, hex_cap_screw_inch, hex_nut_inch, washer_sae or washer_uss. size string Yes The size, as `parts.library` lists it: `M6`, `608` for a bearing, `1/2-13 UNC` for an inch screw or nut, `1/2` for an inch washer. at Point3 | array of (Point3 ) | null No direction Point3 | null No With `point`: the direction the part’s &#43;Z turns to (default &#43;Z), a non-zero `[x, y, z]`. flip boolean | null No Turn the part over from the way it is placed: with `at`, head into the material and shank out of the face; with `point`, its &#43;Z against `direction` (default false). default: null length number | null No For screws, bolts, set screws and pins: the length in mm, inch parts too (default: a standard length near 2.5 diameters). default: null; maximum: 2000; exclusiveMinimum: 0 material string | null No Physical material for the generated solid (default: “Steel”). default: null name string | null No The component’s name (default: the part’s, such as `Socket Head Cap Screw M6x20`). default: null point Point3 | null No Without `at`: where the part’s origin goes, with no joint. thread string | null No For a part with a metric thread: `cosmetic` (default: recorded on the face, the body unchanged) or `modeled` (cut into the body over the standard’s thread length from the tip, the start chamfered; slower, and refused past 80 turns). default: null Structure: at anyOf 1 — Point3 | array of (Point3 ): A point on a hole’s rim or wall, or a list of them (one per hole, at most 1000): the part seats on each hole’s face with a rigid joint. anyOf 1 — Point3 anyOf 2 — array of (Point3 ): maxItems: 1000 Array item — Point3 Item 1 — array&lt;not specified&gt; &amp; Point3 allOf 1 — array&lt;not specified&gt; allOf 2 — Point3 anyOf 2 — null Structure: direction anyOf 1 — Point3 anyOf 2 — null Structure: point anyOf 1 — Point3 anyOf 2 — null Referenced types Input JSON Schema type Point3 array of (number) | object" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.50.0/commands/parts.insert.html" itemprop="url" />
 
 <meta property="og:title" content="parts.insert">
 <meta
   property="og:description"
   content="
     
-      Insert Part
-Registry JSON
-
-Exact engine.describe JSON
+      Registry JSON
+ · Exact engine.describe JSON
 
 Input JSON Schema
     Insert a standard part as a new component: seated in holes with a rigid joint each (`at`), placed at a point (`point`), or at the origin. One undo step.
@@ -49,13 +46,16 @@ Input JSON Schema
 			
 			
 					at
-					Point3 | array&lt;Point3&gt; | null
+					Point3
+ | array of (Point3
+) | null
 					No
 					
 			
 			
 					direction
-					Point3 | null
+					Point3
+ | null
 					No
 					With `point`: the direction the part&rsquo;s &#43;Z turns to (default &#43;Z), a non-zero `[x, y, z]`.
 			
@@ -63,29 +63,30 @@ Input JSON Schema
 					flip
 					boolean | null
 					No
-					Turn the part over from the way it is placed: with `at`, head into the material and shank out of the face; with `point`, its &#43;Z against `direction` (default false).; default: null
+					Turn the part over from the way it is placed: with `at`, head into the material and shank out of the face; with `point`, its &#43;Z against `direction` (default false). default: null
 			
 			
 					length
 					number | null
 					No
-					For screws, bolts, set screws and pins: the length in mm, inch parts too (default: a standard length near 2.5 diameters).; default: null; maximum: 2000; exclusiveMinimum: 0
+					For screws, bolts, set screws and pins: the length in mm, inch parts too (default: a standard length near 2.5 diameters). default: null; maximum: 2000; exclusiveMinimum: 0
 			
 			
 					material
 					string | null
 					No
-					Physical material for the generated solid (default: &ldquo;Steel&rdquo;).; default: null
+					Physical material for the generated solid (default: &ldquo;Steel&rdquo;). default: null
 			
 			
 					name
 					string | null
 					No
-					The component&rsquo;s name (default: the part&rsquo;s, such as `Socket Head Cap Screw M6x20`).; default: null
+					The component&rsquo;s name (default: the part&rsquo;s, such as `Socket Head Cap Screw M6x20`). default: null
 			
 			
 					point
-					Point3 | null
+					Point3
+ | null
 					No
 					Without `at`: where the part&rsquo;s origin goes, with no joint.
 			
@@ -93,22 +94,29 @@ Input JSON Schema
 					thread
 					string | null
 					No
-					For a part with a metric thread: `cosmetic` (default: recorded on the face, the body unchanged) or `modeled` (cut into the body over the standard&rsquo;s thread length from the tip, the start chamfered; slower, and refused past 80 turns).; default: null
+					For a part with a metric thread: `cosmetic` (default: recorded on the face, the body unchanged) or `modeled` (cut into the body over the standard&rsquo;s thread length from the tip, the start chamfered; slower, and refused past 80 turns). default: null
 			
 	
 
 Structure: at
     
-anyOf 1 — Point3 \| array&lt;Point3&gt;: A point on a hole&rsquo;s rim or wall, or a list of them (one per hole, at most 1000): the part seats on each hole&rsquo;s face with a rigid joint.
+anyOf 1 — Point3
+ | array of (Point3
+): A point on a hole&rsquo;s rim or wall, or a list of them (one per hole, at most 1000): the part seats on each hole&rsquo;s face with a rigid joint.
 
 anyOf 1 — Point3
-anyOf 2 — array&lt;Point3&gt;: maxItems: 1000
+
+anyOf 2 — array of (Point3
+): maxItems: 1000
 
 Array item — Point3
+
 Item 1 — array&lt;not specified&gt; &amp; Point3
+
 
 allOf 1 — array&lt;not specified&gt;
 allOf 2 — Point3
+
 
 
 
@@ -120,16 +128,18 @@ anyOf 2 — null
 Structure: direction
     
 anyOf 1 — Point3
+
 anyOf 2 — null
 
 Structure: point
     
 anyOf 1 — Point3
+
 anyOf 2 — null
 
 Referenced types
-    Point3
-    array&lt;number&gt; \| object
+    Input JSON Schema type Point3
+    array of (number) | object
     
   ">
 <meta
@@ -143,18 +153,16 @@ Referenced types
 
 
 	<meta itemprop="name" content="parts.insert">
-	<meta itemprop="description" content="Insert Part
-Registry JSON Exact engine.describe JSON Input JSON Schema Insert a standard part as a new component: seated in holes with a rigid joint each (`at`), placed at a point (`point`), or at the origin. One undo step.
-Field Type Required here Description / constraints family string Yes The family, as `parts.library` lists it: socket_head_cap_screw, button_head_cap_screw, countersunk_socket_screw, hex_bolt, hex_nut, washer, set_screw, dowel_pin, bearing, hex_bolt_gost, socket_head_cap_screw_gost, set_screw_gost, hex_nut_gost, hex_nut_thin_gost, washer_gost, washer_large_gost, dowel_pin_gost, hex_cap_screw_inch, hex_nut_inch, washer_sae or washer_uss. size string Yes The size, as `parts.library` lists it: `M6`, `608` for a bearing, `1/2-13 UNC` for an inch screw or nut, `1/2` for an inch washer. at Point3 | array&lt;Point3&gt; | null No direction Point3 | null No With `point`: the direction the part’s &#43;Z turns to (default &#43;Z), a non-zero `[x, y, z]`. flip boolean | null No Turn the part over from the way it is placed: with `at`, head into the material and shank out of the face; with `point`, its &#43;Z against `direction` (default false).; default: null length number | null No For screws, bolts, set screws and pins: the length in mm, inch parts too (default: a standard length near 2.5 diameters).; default: null; maximum: 2000; exclusiveMinimum: 0 material string | null No Physical material for the generated solid (default: “Steel”).; default: null name string | null No The component’s name (default: the part’s, such as `Socket Head Cap Screw M6x20`).; default: null point Point3 | null No Without `at`: where the part’s origin goes, with no joint. thread string | null No For a part with a metric thread: `cosmetic` (default: recorded on the face, the body unchanged) or `modeled` (cut into the body over the standard’s thread length from the tip, the start chamfered; slower, and refused past 80 turns).; default: null Structure: at anyOf 1 — Point3 \| array&lt;Point3&gt;: A point on a hole’s rim or wall, or a list of them (one per hole, at most 1000): the part seats on each hole’s face with a rigid joint. anyOf 1 — Point3 anyOf 2 — array&lt;Point3&gt;: maxItems: 1000 Array item — Point3 Item 1 — array&lt;not specified&gt; &amp; Point3 allOf 1 — array&lt;not specified&gt; allOf 2 — Point3 anyOf 2 — null Structure: direction anyOf 1 — Point3 anyOf 2 — null Structure: point anyOf 1 — Point3 anyOf 2 — null Referenced types Point3 array&lt;number&gt; \| object">
-	<meta itemprop="wordCount" content="2079">
+	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert a standard part as a new component: seated in holes with a rigid joint each (`at`), placed at a point (`point`), or at the origin. One undo step.
+Field Type Required here Description / constraints family string Yes The family, as `parts.library` lists it: socket_head_cap_screw, button_head_cap_screw, countersunk_socket_screw, hex_bolt, hex_nut, washer, set_screw, dowel_pin, bearing, hex_bolt_gost, socket_head_cap_screw_gost, set_screw_gost, hex_nut_gost, hex_nut_thin_gost, washer_gost, washer_large_gost, dowel_pin_gost, hex_cap_screw_inch, hex_nut_inch, washer_sae or washer_uss. size string Yes The size, as `parts.library` lists it: `M6`, `608` for a bearing, `1/2-13 UNC` for an inch screw or nut, `1/2` for an inch washer. at Point3 | array of (Point3 ) | null No direction Point3 | null No With `point`: the direction the part’s &#43;Z turns to (default &#43;Z), a non-zero `[x, y, z]`. flip boolean | null No Turn the part over from the way it is placed: with `at`, head into the material and shank out of the face; with `point`, its &#43;Z against `direction` (default false). default: null length number | null No For screws, bolts, set screws and pins: the length in mm, inch parts too (default: a standard length near 2.5 diameters). default: null; maximum: 2000; exclusiveMinimum: 0 material string | null No Physical material for the generated solid (default: “Steel”). default: null name string | null No The component’s name (default: the part’s, such as `Socket Head Cap Screw M6x20`). default: null point Point3 | null No Without `at`: where the part’s origin goes, with no joint. thread string | null No For a part with a metric thread: `cosmetic` (default: recorded on the face, the body unchanged) or `modeled` (cut into the body over the standard’s thread length from the tip, the start chamfered; slower, and refused past 80 turns). default: null Structure: at anyOf 1 — Point3 | array of (Point3 ): A point on a hole’s rim or wall, or a list of them (one per hole, at most 1000): the part seats on each hole’s face with a rigid joint. anyOf 1 — Point3 anyOf 2 — array of (Point3 ): maxItems: 1000 Array item — Point3 Item 1 — array&lt;not specified&gt; &amp; Point3 allOf 1 — array&lt;not specified&gt; allOf 2 — Point3 anyOf 2 — null Structure: direction anyOf 1 — Point3 anyOf 2 — null Structure: point anyOf 1 — Point3 anyOf 2 — null Referenced types Input JSON Schema type Point3 array of (number) | object">
+	<meta itemprop="wordCount" content="2103">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="parts.insert">
-	<meta name="twitter:description" content="Insert Part
-Registry JSON Exact engine.describe JSON Input JSON Schema Insert a standard part as a new component: seated in holes with a rigid joint each (`at`), placed at a point (`point`), or at the origin. One undo step.
-Field Type Required here Description / constraints family string Yes The family, as `parts.library` lists it: socket_head_cap_screw, button_head_cap_screw, countersunk_socket_screw, hex_bolt, hex_nut, washer, set_screw, dowel_pin, bearing, hex_bolt_gost, socket_head_cap_screw_gost, set_screw_gost, hex_nut_gost, hex_nut_thin_gost, washer_gost, washer_large_gost, dowel_pin_gost, hex_cap_screw_inch, hex_nut_inch, washer_sae or washer_uss. size string Yes The size, as `parts.library` lists it: `M6`, `608` for a bearing, `1/2-13 UNC` for an inch screw or nut, `1/2` for an inch washer. at Point3 | array&lt;Point3&gt; | null No direction Point3 | null No With `point`: the direction the part’s &#43;Z turns to (default &#43;Z), a non-zero `[x, y, z]`. flip boolean | null No Turn the part over from the way it is placed: with `at`, head into the material and shank out of the face; with `point`, its &#43;Z against `direction` (default false).; default: null length number | null No For screws, bolts, set screws and pins: the length in mm, inch parts too (default: a standard length near 2.5 diameters).; default: null; maximum: 2000; exclusiveMinimum: 0 material string | null No Physical material for the generated solid (default: “Steel”).; default: null name string | null No The component’s name (default: the part’s, such as `Socket Head Cap Screw M6x20`).; default: null point Point3 | null No Without `at`: where the part’s origin goes, with no joint. thread string | null No For a part with a metric thread: `cosmetic` (default: recorded on the face, the body unchanged) or `modeled` (cut into the body over the standard’s thread length from the tip, the start chamfered; slower, and refused past 80 turns).; default: null Structure: at anyOf 1 — Point3 \| array&lt;Point3&gt;: A point on a hole’s rim or wall, or a list of them (one per hole, at most 1000): the part seats on each hole’s face with a rigid joint. anyOf 1 — Point3 anyOf 2 — array&lt;Point3&gt;: maxItems: 1000 Array item — Point3 Item 1 — array&lt;not specified&gt; &amp; Point3 allOf 1 — array&lt;not specified&gt; allOf 2 — Point3 anyOf 2 — null Structure: direction anyOf 1 — Point3 anyOf 2 — null Structure: point anyOf 1 — Point3 anyOf 2 — null Referenced types Point3 array&lt;number&gt; \| object">
+	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Insert a standard part as a new component: seated in holes with a rigid joint each (`at`), placed at a point (`point`), or at the origin. One undo step.
+Field Type Required here Description / constraints family string Yes The family, as `parts.library` lists it: socket_head_cap_screw, button_head_cap_screw, countersunk_socket_screw, hex_bolt, hex_nut, washer, set_screw, dowel_pin, bearing, hex_bolt_gost, socket_head_cap_screw_gost, set_screw_gost, hex_nut_gost, hex_nut_thin_gost, washer_gost, washer_large_gost, dowel_pin_gost, hex_cap_screw_inch, hex_nut_inch, washer_sae or washer_uss. size string Yes The size, as `parts.library` lists it: `M6`, `608` for a bearing, `1/2-13 UNC` for an inch screw or nut, `1/2` for an inch washer. at Point3 | array of (Point3 ) | null No direction Point3 | null No With `point`: the direction the part’s &#43;Z turns to (default &#43;Z), a non-zero `[x, y, z]`. flip boolean | null No Turn the part over from the way it is placed: with `at`, head into the material and shank out of the face; with `point`, its &#43;Z against `direction` (default false). default: null length number | null No For screws, bolts, set screws and pins: the length in mm, inch parts too (default: a standard length near 2.5 diameters). default: null; maximum: 2000; exclusiveMinimum: 0 material string | null No Physical material for the generated solid (default: “Steel”). default: null name string | null No The component’s name (default: the part’s, such as `Socket Head Cap Screw M6x20`). default: null point Point3 | null No Without `at`: where the part’s origin goes, with no joint. thread string | null No For a part with a metric thread: `cosmetic` (default: recorded on the face, the body unchanged) or `modeled` (cut into the body over the standard’s thread length from the tip, the start chamfered; slower, and refused past 80 turns). default: null Structure: at anyOf 1 — Point3 | array of (Point3 ): A point on a hole’s rim or wall, or a list of them (one per hole, at most 1000): the part seats on each hole’s face with a rigid joint. anyOf 1 — Point3 anyOf 2 — array of (Point3 ): maxItems: 1000 Array item — Point3 Item 1 — array&lt;not specified&gt; &amp; Point3 allOf 1 — array&lt;not specified&gt; allOf 2 — Point3 anyOf 2 — null Structure: direction anyOf 1 — Point3 anyOf 2 — null Structure: point anyOf 1 — Point3 anyOf 2 — null Referenced types Input JSON Schema type Point3 array of (number) | object">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
 
   
 
@@ -271,8 +279,8 @@ Field Type Required here Description / constraints family string Yes The family,
 
 
 <aside class="reference-sidebar" aria-label="API navigation">
-  <details open>
-    <summary>API navigation</summary>
+  <details>
+    <summary>API navigation · 0.50.0</summary>
     <nav>
       <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
       <p class="reference-nav-label">Version</p>
@@ -513,10 +521,8 @@ Field Type Required here Description / constraints family string Yes The family,
   <h1>parts.insert</h1>
   
   
-  <div class="reference-markdown"><p>Insert Part</p>
-<p><a href="/tool.cad.reference/solidcraft/0.50.0/commands/parts.insert.json">Registry JSON</a>
-</p>
-<p><a href="/tool.cad.reference/solidcraft/0.50.0/describe/parts.insert.json">Exact engine.describe JSON</a>
+  <div class="reference-markdown"><p><a href="/tool.cad.reference/solidcraft/0.50.0/commands/parts.insert.json">Registry JSON</a>
+ · <a href="/tool.cad.reference/solidcraft/0.50.0/describe/parts.insert.json">Exact engine.describe JSON</a>
 </p>
 <h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
     <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Insert a standard part as a new component: seated in holes with a rigid joint each (`at`), placed at a point (`point`), or at the origin. One undo step.</p>
@@ -544,13 +550,16 @@ Field Type Required here Description / constraints family string Yes The family,
 			</tr>
 			<tr>
 					<td><code>at</code></td>
-					<td><code>Point3 | array&lt;Point3&gt; | null</code></td>
+					<td><a href="#input-json-schema-type-point3"><code>Point3</code></a>
+ | <code>array</code> of (<a href="#input-json-schema-type-point3"><code>Point3</code></a>
+) | <code>null</code></td>
 					<td>No</td>
 					<td></td>
 			</tr>
 			<tr>
 					<td><code>direction</code></td>
-					<td><code>Point3 | null</code></td>
+					<td><a href="#input-json-schema-type-point3"><code>Point3</code></a>
+ | <code>null</code></td>
 					<td>No</td>
 					<td>With `point`: the direction the part&rsquo;s +Z turns to (default +Z), a non-zero `[x, y, z]`.</td>
 			</tr>
@@ -558,29 +567,30 @@ Field Type Required here Description / constraints family string Yes The family,
 					<td><code>flip</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Turn the part over from the way it is placed: with `at`, head into the material and shank out of the face; with `point`, its +Z against `direction` (default false).; default: <code>null</code></td>
+					<td>Turn the part over from the way it is placed: with `at`, head into the material and shank out of the face; with `point`, its +Z against `direction` (default false). default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>length</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>For screws, bolts, set screws and pins: the length in mm, inch parts too (default: a standard length near 2.5 diameters).; default: <code>null</code>; maximum: <code>2000</code>; exclusiveMinimum: <code>0</code></td>
+					<td>For screws, bolts, set screws and pins: the length in mm, inch parts too (default: a standard length near 2.5 diameters). default: <code>null</code>; maximum: <code>2000</code>; exclusiveMinimum: <code>0</code></td>
 			</tr>
 			<tr>
 					<td><code>material</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>Physical material for the generated solid (default: &ldquo;Steel&rdquo;).; default: <code>null</code></td>
+					<td>Physical material for the generated solid (default: &ldquo;Steel&rdquo;). default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The component&rsquo;s name (default: the part&rsquo;s, such as `Socket Head Cap Screw M6x20`).; default: <code>null</code></td>
+					<td>The component&rsquo;s name (default: the part&rsquo;s, such as `Socket Head Cap Screw M6x20`). default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>point</code></td>
-					<td><code>Point3 | null</code></td>
+					<td><a href="#input-json-schema-type-point3"><code>Point3</code></a>
+ | <code>null</code></td>
 					<td>No</td>
 					<td>Without `at`: where the part&rsquo;s origin goes, with no joint.</td>
 			</tr>
@@ -588,22 +598,29 @@ Field Type Required here Description / constraints family string Yes The family,
 					<td><code>thread</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>For a part with a metric thread: `cosmetic` (default: recorded on the face, the body unchanged) or `modeled` (cut into the body over the standard&rsquo;s thread length from the tip, the start chamfered; slower, and refused past 80 turns).; default: <code>null</code></td>
+					<td>For a part with a metric thread: `cosmetic` (default: recorded on the face, the body unchanged) or `modeled` (cut into the body over the standard&rsquo;s thread length from the tip, the start chamfered; slower, and refused past 80 turns). default: <code>null</code></td>
 			</tr>
 	</tbody>
 </table>
 <h3 data-hextra-search-id="structure-at">Structure: <code>at</code><span class="hx:absolute hx:-mt-20" id="structure-at"></span>
     <a href="#structure-at" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>anyOf 1</code> — <code>Point3 \| array&lt;Point3&gt;</code>: A point on a hole&rsquo;s rim or wall, or a list of them (one per hole, at most 1000): the part seats on each hole&rsquo;s face with a rigid joint.
+<li><code>anyOf 1</code> — <a href="#input-json-schema-type-point3"><code>Point3</code></a>
+ | <code>array</code> of (<a href="#input-json-schema-type-point3"><code>Point3</code></a>
+): A point on a hole&rsquo;s rim or wall, or a list of them (one per hole, at most 1000): the part seats on each hole&rsquo;s face with a rigid joint.
 <ul>
-<li><code>anyOf 1</code> — <code>Point3</code></li>
-<li><code>anyOf 2</code> — <code>array&lt;Point3&gt;</code>: maxItems: <code>1000</code>
+<li><code>anyOf 1</code> — <a href="#input-json-schema-type-point3"><code>Point3</code></a>
+</li>
+<li><code>anyOf 2</code> — <code>array</code> of (<a href="#input-json-schema-type-point3"><code>Point3</code></a>
+): maxItems: <code>1000</code>
 <ul>
-<li><code>Array item</code> — <code>Point3</code></li>
-<li><code>Item 1</code> — <code>array&lt;not specified&gt; &amp; Point3</code>
+<li><code>Array item</code> — <a href="#input-json-schema-type-point3"><code>Point3</code></a>
+</li>
+<li><code>Item 1</code> — <code>array&lt;not specified&gt;</code> &amp; <a href="#input-json-schema-type-point3"><code>Point3</code></a>
+
 <ul>
 <li><code>allOf 1</code> — <code>array&lt;not specified&gt;</code></li>
-<li><code>allOf 2</code> — <code>Point3</code></li>
+<li><code>allOf 2</code> — <a href="#input-json-schema-type-point3"><code>Point3</code></a>
+</li>
 </ul>
 </li>
 </ul>
@@ -614,20 +631,22 @@ Field Type Required here Description / constraints family string Yes The family,
 </ul>
 <h3 data-hextra-search-id="structure-direction">Structure: <code>direction</code><span class="hx:absolute hx:-mt-20" id="structure-direction"></span>
     <a href="#structure-direction" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>anyOf 1</code> — <code>Point3</code></li>
+<li><code>anyOf 1</code> — <a href="#input-json-schema-type-point3"><code>Point3</code></a>
+</li>
 <li><code>anyOf 2</code> — <code>null</code></li>
 </ul>
 <h3 data-hextra-search-id="structure-point">Structure: <code>point</code><span class="hx:absolute hx:-mt-20" id="structure-point"></span>
     <a href="#structure-point" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>anyOf 1</code> — <code>Point3</code></li>
+<li><code>anyOf 1</code> — <a href="#input-json-schema-type-point3"><code>Point3</code></a>
+</li>
 <li><code>anyOf 2</code> — <code>null</code></li>
 </ul>
 <h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
-    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="point3"><code>Point3</code><span class="hx:absolute hx:-mt-20" id="point3"></span>
-    <a href="#point3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array&lt;number&gt; \| object</code></p>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="input-json-schema-type-point3">Input JSON Schema type Point3<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-point3"></span>
+    <a href="#input-json-schema-type-point3" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>array</code> of (<code>number</code>) | <code>object</code></p>
 <p>A point in mm: [x, y, z] or {&ldquo;x&rdquo;, &ldquo;y&rdquo;, &ldquo;z&rdquo;}.</p>
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
 </ul>
@@ -832,7 +851,7 @@ Field Type Required here Description / constraints family string Yes The family,
 					<td><code>component</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new component&rsquo;s id.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new component&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
@@ -844,11 +863,11 @@ Field Type Required here Description / constraints family string Yes The family,
 					<td><code>occurrence</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Its first occurrence&rsquo;s id.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>Its first occurrence&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>directions</code></td>
-					<td><code>array&lt;array&lt;number&gt;&gt;</code></td>
+					<td><code>array</code> of (<code>array</code> of (<code>number</code>))</td>
 					<td>No</td>
 					<td>The way each placement&rsquo;s head points (its +Z, from the shank&rsquo;s tip toward the head), in world coordinates and in pick order: the direction that was chosen.</td>
 			</tr>
@@ -862,7 +881,7 @@ Field Type Required here Description / constraints family string Yes The family,
 					<td><code>joint</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>With `at`: the first hole&rsquo;s joint.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>With `at`: the first hole&rsquo;s joint. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>joints</code></td>
@@ -878,7 +897,7 @@ Field Type Required here Description / constraints family string Yes The family,
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
-					<td><code>array&lt;string&gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
 			</tr>
@@ -892,7 +911,7 @@ Field Type Required here Description / constraints family string Yes The family,
 </table>
 <h3 data-hextra-search-id="structure-directions">Structure: <code>directions</code><span class="hx:absolute hx:-mt-20" id="structure-directions"></span>
     <a href="#structure-directions" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>Array item</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>Array item</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code>: format: <code>&quot;double&quot;</code></li>
 </ul>

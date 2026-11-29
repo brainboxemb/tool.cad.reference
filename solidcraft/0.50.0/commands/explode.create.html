@@ -9,19 +9,16 @@
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>explode.create – CAD Reference</title>
-  <meta name="description" content="Exploded View
-Registry JSON Exact engine.describe JSON Input JSON Schema Make an exploded view: occurrences moved apart, shown with `explode.show`. The design keeps its placements. One undo step. With `moves`, each occurrence moves as given; without, every top-level occurrence is pushed away from the assembly’s centre by `scale` times its offset.
-Field Type Required here Description / constraints moves array&lt;object&gt; No The moves, instead of the automatic view (at most 10 000): each an `occurrence` (by id or name, or a component’s name for its first occurrence) and its `translate`, in mm, as [x, y, z] or {x, y, z}, less than 1e7 in length. An occurrence named twice is moved by the last.; maxItems: 10000 name string | null No The view’s name. Default: “Exploded View” and the first number no view’s name has.; default: null scale number No For the automatic view: how far each occurrence is pushed away from the assembly’s centre, as a multiple of its offset from it (a number from -100 to 100). Default: 1. Not read, and so not checked, when `moves` is given.; minimum: -100; maximum: 100 Structure: moves Array item — object occurrence — number \| string (required in this object) translate — array&lt;number&gt; \| object (required in this object) anyOf 1 — array&lt;number&gt;: minItems: 3; maxItems: 3 Array item — number: exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 anyOf 2 — object x — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 y — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 z — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Make an exploded view: occurrences moved apart, shown with `explode.show`. The design keeps\nits placements. One undo step. With `moves`, each occurrence moves as given; without, every\ntop-level occurrence is pushed away from the assembly&#39;s centre by `scale` times its offset.&#34;, &#34;properties&#34;: { &#34;moves&#34;: { &#34;description&#34;: &#34;The moves, instead of the automatic view (at most 10 000): each an `occurrence` (by id or\nname, or a component&#39;s name for its first occurrence) and its `translate`, in mm, as\n[x, y, z] or {x, y, z}, less than 1e7 in length. An occurrence named twice is moved by\nthe last.&#34;, &#34;items&#34;: { &#34;properties&#34;: { &#34;occurrence&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;translate&#34;: { &#34;anyOf&#34;: [ { &#34;items&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;properties&#34;: { &#34;x&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;y&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;z&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;x&#34;, &#34;y&#34;, &#34;z&#34; ], &#34;type&#34;: &#34;object&#34; } ] } }, &#34;required&#34;: [ &#34;occurrence&#34;, &#34;translate&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;maxItems&#34;: 10000, &#34;type&#34;: &#34;array&#34; }, &#34;name&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The view&#39;s name. Default: \&#34;Exploded View\&#34; and the first number no view&#39;s name has.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;scale&#34;: { &#34;description&#34;: &#34;For the automatic view: how far each occurrence is pushed away from the assembly&#39;s\ncentre, as a multiple of its offset from it (a number from -100 to 100). Default: 1.\nNot read, and so not checked, when `moves` is given.&#34;, &#34;maximum&#34;: 100, &#34;minimum&#34;: -100, &#34;type&#34;: &#34;number&#34; } }, &#34;title&#34;: &#34;ExplodeCreateParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.50.0/commands/explode.create.html" itemprop="url" />
+  <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Make an exploded view: occurrences moved apart, shown with `explode.show`. The design keeps its placements. One undo step. With `moves`, each occurrence moves as given; without, every top-level occurrence is pushed away from the assembly’s centre by `scale` times its offset.
+Field Type Required here Description / constraints moves array of (object) No The moves, instead of the automatic view (at most 10 000): each an `occurrence` (by id or name, or a component’s name for its first occurrence) and its `translate`, in mm, as [x, y, z] or {x, y, z}, less than 1e7 in length. An occurrence named twice is moved by the last. maxItems: 10000 name string | null No The view’s name. Default: “Exploded View” and the first number no view’s name has. default: null scale number No For the automatic view: how far each occurrence is pushed away from the assembly’s centre, as a multiple of its offset from it (a number from -100 to 100). Default: 1. Not read, and so not checked, when `moves` is given. minimum: -100; maximum: 100 Structure: moves Array item — object occurrence — number \| string (required in this object) translate — array of (number) | object (required in this object) anyOf 1 — array of (number): minItems: 3; maxItems: 3 Array item — number: exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 anyOf 2 — object x — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 y — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 z — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Make an exploded view: occurrences moved apart, shown with `explode.show`. The design keeps\nits placements. One undo step. With `moves`, each occurrence moves as given; without, every\ntop-level occurrence is pushed away from the assembly&#39;s centre by `scale` times its offset.&#34;, &#34;properties&#34;: { &#34;moves&#34;: { &#34;description&#34;: &#34;The moves, instead of the automatic view (at most 10 000): each an `occurrence` (by id or\nname, or a component&#39;s name for its first occurrence) and its `translate`, in mm, as\n[x, y, z] or {x, y, z}, less than 1e7 in length. An occurrence named twice is moved by\nthe last.&#34;, &#34;items&#34;: { &#34;properties&#34;: { &#34;occurrence&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;translate&#34;: { &#34;anyOf&#34;: [ { &#34;items&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;properties&#34;: { &#34;x&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;y&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;z&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;x&#34;, &#34;y&#34;, &#34;z&#34; ], &#34;type&#34;: &#34;object&#34; } ] } }, &#34;required&#34;: [ &#34;occurrence&#34;, &#34;translate&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;maxItems&#34;: 10000, &#34;type&#34;: &#34;array&#34; }, &#34;name&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The view&#39;s name. Default: \&#34;Exploded View\&#34; and the first number no view&#39;s name has.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;scale&#34;: { &#34;description&#34;: &#34;For the automatic view: how far each occurrence is pushed away from the assembly&#39;s\ncentre, as a multiple of its offset from it (a number from -100 to 100). Default: 1.\nNot read, and so not checked, when `moves` is given.&#34;, &#34;maximum&#34;: 100, &#34;minimum&#34;: -100, &#34;type&#34;: &#34;number&#34; } }, &#34;title&#34;: &#34;ExplodeCreateParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.50.0/commands/explode.create.html" itemprop="url" />
 
 <meta property="og:title" content="explode.create">
 <meta
   property="og:description"
   content="
     
-      Exploded View
-Registry JSON
-
-Exact engine.describe JSON
+      Registry JSON
+ · Exact engine.describe JSON
 
 Input JSON Schema
     Make an exploded view: occurrences moved apart, shown with `explode.show`. The design keeps its placements. One undo step. With `moves`, each occurrence moves as given; without, every top-level occurrence is pushed away from the assembly&rsquo;s centre by `scale` times its offset.
@@ -37,21 +34,21 @@ Input JSON Schema
 	
 			
 					moves
-					array&lt;object&gt;
+					array of (object)
 					No
-					The moves, instead of the automatic view (at most 10 000): each an `occurrence` (by id or name, or a component&rsquo;s name for its first occurrence) and its `translate`, in mm, as [x, y, z] or {x, y, z}, less than 1e7 in length. An occurrence named twice is moved by the last.; maxItems: 10000
+					The moves, instead of the automatic view (at most 10 000): each an `occurrence` (by id or name, or a component&rsquo;s name for its first occurrence) and its `translate`, in mm, as [x, y, z] or {x, y, z}, less than 1e7 in length. An occurrence named twice is moved by the last. maxItems: 10000
 			
 			
 					name
 					string | null
 					No
-					The view&rsquo;s name. Default: &ldquo;Exploded View&rdquo; and the first number no view&rsquo;s name has.; default: null
+					The view&rsquo;s name. Default: &ldquo;Exploded View&rdquo; and the first number no view&rsquo;s name has. default: null
 			
 			
 					scale
 					number
 					No
-					For the automatic view: how far each occurrence is pushed away from the assembly&rsquo;s centre, as a multiple of its offset from it (a number from -100 to 100). Default: 1. Not read, and so not checked, when `moves` is given.; minimum: -100; maximum: 100
+					For the automatic view: how far each occurrence is pushed away from the assembly&rsquo;s centre, as a multiple of its offset from it (a number from -100 to 100). Default: 1. Not read, and so not checked, when `moves` is given. minimum: -100; maximum: 100
 			
 	
 
@@ -60,9 +57,9 @@ Structure: moves
 Array item — object
 
 occurrence — number \| string (required in this object)
-translate — array&lt;number&gt; \| object (required in this object)
+translate — array of (number) | object (required in this object)
 
-anyOf 1 — array&lt;number&gt;: minItems: 3; maxItems: 3
+anyOf 1 — array of (number): minItems: 3; maxItems: 3
 
 Array item — number: exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0
 
@@ -184,18 +181,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 	<meta itemprop="name" content="explode.create">
-	<meta itemprop="description" content="Exploded View
-Registry JSON Exact engine.describe JSON Input JSON Schema Make an exploded view: occurrences moved apart, shown with `explode.show`. The design keeps its placements. One undo step. With `moves`, each occurrence moves as given; without, every top-level occurrence is pushed away from the assembly’s centre by `scale` times its offset.
-Field Type Required here Description / constraints moves array&lt;object&gt; No The moves, instead of the automatic view (at most 10 000): each an `occurrence` (by id or name, or a component’s name for its first occurrence) and its `translate`, in mm, as [x, y, z] or {x, y, z}, less than 1e7 in length. An occurrence named twice is moved by the last.; maxItems: 10000 name string | null No The view’s name. Default: “Exploded View” and the first number no view’s name has.; default: null scale number No For the automatic view: how far each occurrence is pushed away from the assembly’s centre, as a multiple of its offset from it (a number from -100 to 100). Default: 1. Not read, and so not checked, when `moves` is given.; minimum: -100; maximum: 100 Structure: moves Array item — object occurrence — number \| string (required in this object) translate — array&lt;number&gt; \| object (required in this object) anyOf 1 — array&lt;number&gt;: minItems: 3; maxItems: 3 Array item — number: exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 anyOf 2 — object x — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 y — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 z — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Make an exploded view: occurrences moved apart, shown with `explode.show`. The design keeps\nits placements. One undo step. With `moves`, each occurrence moves as given; without, every\ntop-level occurrence is pushed away from the assembly&#39;s centre by `scale` times its offset.&#34;, &#34;properties&#34;: { &#34;moves&#34;: { &#34;description&#34;: &#34;The moves, instead of the automatic view (at most 10 000): each an `occurrence` (by id or\nname, or a component&#39;s name for its first occurrence) and its `translate`, in mm, as\n[x, y, z] or {x, y, z}, less than 1e7 in length. An occurrence named twice is moved by\nthe last.&#34;, &#34;items&#34;: { &#34;properties&#34;: { &#34;occurrence&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;translate&#34;: { &#34;anyOf&#34;: [ { &#34;items&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;properties&#34;: { &#34;x&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;y&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;z&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;x&#34;, &#34;y&#34;, &#34;z&#34; ], &#34;type&#34;: &#34;object&#34; } ] } }, &#34;required&#34;: [ &#34;occurrence&#34;, &#34;translate&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;maxItems&#34;: 10000, &#34;type&#34;: &#34;array&#34; }, &#34;name&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The view&#39;s name. Default: \&#34;Exploded View\&#34; and the first number no view&#39;s name has.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;scale&#34;: { &#34;description&#34;: &#34;For the automatic view: how far each occurrence is pushed away from the assembly&#39;s\ncentre, as a multiple of its offset from it (a number from -100 to 100). Default: 1.\nNot read, and so not checked, when `moves` is given.&#34;, &#34;maximum&#34;: 100, &#34;minimum&#34;: -100, &#34;type&#34;: &#34;number&#34; } }, &#34;title&#34;: &#34;ExplodeCreateParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
-	<meta itemprop="wordCount" content="981">
+	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Make an exploded view: occurrences moved apart, shown with `explode.show`. The design keeps its placements. One undo step. With `moves`, each occurrence moves as given; without, every top-level occurrence is pushed away from the assembly’s centre by `scale` times its offset.
+Field Type Required here Description / constraints moves array of (object) No The moves, instead of the automatic view (at most 10 000): each an `occurrence` (by id or name, or a component’s name for its first occurrence) and its `translate`, in mm, as [x, y, z] or {x, y, z}, less than 1e7 in length. An occurrence named twice is moved by the last. maxItems: 10000 name string | null No The view’s name. Default: “Exploded View” and the first number no view’s name has. default: null scale number No For the automatic view: how far each occurrence is pushed away from the assembly’s centre, as a multiple of its offset from it (a number from -100 to 100). Default: 1. Not read, and so not checked, when `moves` is given. minimum: -100; maximum: 100 Structure: moves Array item — object occurrence — number \| string (required in this object) translate — array of (number) | object (required in this object) anyOf 1 — array of (number): minItems: 3; maxItems: 3 Array item — number: exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 anyOf 2 — object x — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 y — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 z — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Make an exploded view: occurrences moved apart, shown with `explode.show`. The design keeps\nits placements. One undo step. With `moves`, each occurrence moves as given; without, every\ntop-level occurrence is pushed away from the assembly&#39;s centre by `scale` times its offset.&#34;, &#34;properties&#34;: { &#34;moves&#34;: { &#34;description&#34;: &#34;The moves, instead of the automatic view (at most 10 000): each an `occurrence` (by id or\nname, or a component&#39;s name for its first occurrence) and its `translate`, in mm, as\n[x, y, z] or {x, y, z}, less than 1e7 in length. An occurrence named twice is moved by\nthe last.&#34;, &#34;items&#34;: { &#34;properties&#34;: { &#34;occurrence&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;translate&#34;: { &#34;anyOf&#34;: [ { &#34;items&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;properties&#34;: { &#34;x&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;y&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;z&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;x&#34;, &#34;y&#34;, &#34;z&#34; ], &#34;type&#34;: &#34;object&#34; } ] } }, &#34;required&#34;: [ &#34;occurrence&#34;, &#34;translate&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;maxItems&#34;: 10000, &#34;type&#34;: &#34;array&#34; }, &#34;name&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The view&#39;s name. Default: \&#34;Exploded View\&#34; and the first number no view&#39;s name has.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;scale&#34;: { &#34;description&#34;: &#34;For the automatic view: how far each occurrence is pushed away from the assembly&#39;s\ncentre, as a multiple of its offset from it (a number from -100 to 100). Default: 1.\nNot read, and so not checked, when `moves` is given.&#34;, &#34;maximum&#34;: 100, &#34;minimum&#34;: -100, &#34;type&#34;: &#34;number&#34; } }, &#34;title&#34;: &#34;ExplodeCreateParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="997">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="explode.create">
-	<meta name="twitter:description" content="Exploded View
-Registry JSON Exact engine.describe JSON Input JSON Schema Make an exploded view: occurrences moved apart, shown with `explode.show`. The design keeps its placements. One undo step. With `moves`, each occurrence moves as given; without, every top-level occurrence is pushed away from the assembly’s centre by `scale` times its offset.
-Field Type Required here Description / constraints moves array&lt;object&gt; No The moves, instead of the automatic view (at most 10 000): each an `occurrence` (by id or name, or a component’s name for its first occurrence) and its `translate`, in mm, as [x, y, z] or {x, y, z}, less than 1e7 in length. An occurrence named twice is moved by the last.; maxItems: 10000 name string | null No The view’s name. Default: “Exploded View” and the first number no view’s name has.; default: null scale number No For the automatic view: how far each occurrence is pushed away from the assembly’s centre, as a multiple of its offset from it (a number from -100 to 100). Default: 1. Not read, and so not checked, when `moves` is given.; minimum: -100; maximum: 100 Structure: moves Array item — object occurrence — number \| string (required in this object) translate — array&lt;number&gt; \| object (required in this object) anyOf 1 — array&lt;number&gt;: minItems: 3; maxItems: 3 Array item — number: exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 anyOf 2 — object x — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 y — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 z — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Make an exploded view: occurrences moved apart, shown with `explode.show`. The design keeps\nits placements. One undo step. With `moves`, each occurrence moves as given; without, every\ntop-level occurrence is pushed away from the assembly&#39;s centre by `scale` times its offset.&#34;, &#34;properties&#34;: { &#34;moves&#34;: { &#34;description&#34;: &#34;The moves, instead of the automatic view (at most 10 000): each an `occurrence` (by id or\nname, or a component&#39;s name for its first occurrence) and its `translate`, in mm, as\n[x, y, z] or {x, y, z}, less than 1e7 in length. An occurrence named twice is moved by\nthe last.&#34;, &#34;items&#34;: { &#34;properties&#34;: { &#34;occurrence&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;translate&#34;: { &#34;anyOf&#34;: [ { &#34;items&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;properties&#34;: { &#34;x&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;y&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;z&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;x&#34;, &#34;y&#34;, &#34;z&#34; ], &#34;type&#34;: &#34;object&#34; } ] } }, &#34;required&#34;: [ &#34;occurrence&#34;, &#34;translate&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;maxItems&#34;: 10000, &#34;type&#34;: &#34;array&#34; }, &#34;name&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The view&#39;s name. Default: \&#34;Exploded View\&#34; and the first number no view&#39;s name has.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;scale&#34;: { &#34;description&#34;: &#34;For the automatic view: how far each occurrence is pushed away from the assembly&#39;s\ncentre, as a multiple of its offset from it (a number from -100 to 100). Default: 1.\nNot read, and so not checked, when `moves` is given.&#34;, &#34;maximum&#34;: 100, &#34;minimum&#34;: -100, &#34;type&#34;: &#34;number&#34; } }, &#34;title&#34;: &#34;ExplodeCreateParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Make an exploded view: occurrences moved apart, shown with `explode.show`. The design keeps its placements. One undo step. With `moves`, each occurrence moves as given; without, every top-level occurrence is pushed away from the assembly’s centre by `scale` times its offset.
+Field Type Required here Description / constraints moves array of (object) No The moves, instead of the automatic view (at most 10 000): each an `occurrence` (by id or name, or a component’s name for its first occurrence) and its `translate`, in mm, as [x, y, z] or {x, y, z}, less than 1e7 in length. An occurrence named twice is moved by the last. maxItems: 10000 name string | null No The view’s name. Default: “Exploded View” and the first number no view’s name has. default: null scale number No For the automatic view: how far each occurrence is pushed away from the assembly’s centre, as a multiple of its offset from it (a number from -100 to 100). Default: 1. Not read, and so not checked, when `moves` is given. minimum: -100; maximum: 100 Structure: moves Array item — object occurrence — number \| string (required in this object) translate — array of (number) | object (required in this object) anyOf 1 — array of (number): minItems: 3; maxItems: 3 Array item — number: exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 anyOf 2 — object x — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 y — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 z — number (required in this object): exclusiveMinimum: -10000000.0; exclusiveMaximum: 10000000.0 Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Make an exploded view: occurrences moved apart, shown with `explode.show`. The design keeps\nits placements. One undo step. With `moves`, each occurrence moves as given; without, every\ntop-level occurrence is pushed away from the assembly&#39;s centre by `scale` times its offset.&#34;, &#34;properties&#34;: { &#34;moves&#34;: { &#34;description&#34;: &#34;The moves, instead of the automatic view (at most 10 000): each an `occurrence` (by id or\nname, or a component&#39;s name for its first occurrence) and its `translate`, in mm, as\n[x, y, z] or {x, y, z}, less than 1e7 in length. An occurrence named twice is moved by\nthe last.&#34;, &#34;items&#34;: { &#34;properties&#34;: { &#34;occurrence&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;translate&#34;: { &#34;anyOf&#34;: [ { &#34;items&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;properties&#34;: { &#34;x&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;y&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; }, &#34;z&#34;: { &#34;exclusiveMaximum&#34;: 10000000.0, &#34;exclusiveMinimum&#34;: -10000000.0, &#34;type&#34;: &#34;number&#34; } }, &#34;required&#34;: [ &#34;x&#34;, &#34;y&#34;, &#34;z&#34; ], &#34;type&#34;: &#34;object&#34; } ] } }, &#34;required&#34;: [ &#34;occurrence&#34;, &#34;translate&#34; ], &#34;type&#34;: &#34;object&#34; }, &#34;maxItems&#34;: 10000, &#34;type&#34;: &#34;array&#34; }, &#34;name&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The view&#39;s name. Default: \&#34;Exploded View\&#34; and the first number no view&#39;s name has.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;scale&#34;: { &#34;description&#34;: &#34;For the automatic view: how far each occurrence is pushed away from the assembly&#39;s\ncentre, as a multiple of its offset from it (a number from -100 to 100). Default: 1.\nNot read, and so not checked, when `moves` is given.&#34;, &#34;maximum&#34;: 100, &#34;minimum&#34;: -100, &#34;type&#34;: &#34;number&#34; } }, &#34;title&#34;: &#34;ExplodeCreateParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
 
   
 
@@ -312,8 +307,8 @@ Field Type Required here Description / constraints moves array&lt;object&gt; No 
 
 
 <aside class="reference-sidebar" aria-label="API navigation">
-  <details open>
-    <summary>API navigation</summary>
+  <details>
+    <summary>API navigation · 0.50.0</summary>
     <nav>
       <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
       <p class="reference-nav-label">Version</p>
@@ -554,10 +549,8 @@ Field Type Required here Description / constraints moves array&lt;object&gt; No 
   <h1>explode.create</h1>
   
   
-  <div class="reference-markdown"><p>Exploded View</p>
-<p><a href="/tool.cad.reference/solidcraft/0.50.0/commands/explode.create.json">Registry JSON</a>
-</p>
-<p><a href="/tool.cad.reference/solidcraft/0.50.0/describe/explode.create.json">Exact engine.describe JSON</a>
+  <div class="reference-markdown"><p><a href="/tool.cad.reference/solidcraft/0.50.0/commands/explode.create.json">Registry JSON</a>
+ · <a href="/tool.cad.reference/solidcraft/0.50.0/describe/explode.create.json">Exact engine.describe JSON</a>
 </p>
 <h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
     <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Make an exploded view: occurrences moved apart, shown with `explode.show`. The design keeps its placements. One undo step. With `moves`, each occurrence moves as given; without, every top-level occurrence is pushed away from the assembly&rsquo;s centre by `scale` times its offset.</p>
@@ -573,21 +566,21 @@ Field Type Required here Description / constraints moves array&lt;object&gt; No 
 	<tbody>
 			<tr>
 					<td><code>moves</code></td>
-					<td><code>array&lt;object&gt;</code></td>
+					<td><code>array</code> of (<code>object</code>)</td>
 					<td>No</td>
-					<td>The moves, instead of the automatic view (at most 10 000): each an `occurrence` (by id or name, or a component&rsquo;s name for its first occurrence) and its `translate`, in mm, as [x, y, z] or {x, y, z}, less than 1e7 in length. An occurrence named twice is moved by the last.; maxItems: <code>10000</code></td>
+					<td>The moves, instead of the automatic view (at most 10 000): each an `occurrence` (by id or name, or a component&rsquo;s name for its first occurrence) and its `translate`, in mm, as [x, y, z] or {x, y, z}, less than 1e7 in length. An occurrence named twice is moved by the last. maxItems: <code>10000</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The view&rsquo;s name. Default: &ldquo;Exploded View&rdquo; and the first number no view&rsquo;s name has.; default: <code>null</code></td>
+					<td>The view&rsquo;s name. Default: &ldquo;Exploded View&rdquo; and the first number no view&rsquo;s name has. default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>scale</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>For the automatic view: how far each occurrence is pushed away from the assembly&rsquo;s centre, as a multiple of its offset from it (a number from -100 to 100). Default: 1. Not read, and so not checked, when `moves` is given.; minimum: <code>-100</code>; maximum: <code>100</code></td>
+					<td>For the automatic view: how far each occurrence is pushed away from the assembly&rsquo;s centre, as a multiple of its offset from it (a number from -100 to 100). Default: 1. Not read, and so not checked, when `moves` is given. minimum: <code>-100</code>; maximum: <code>100</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -596,9 +589,9 @@ Field Type Required here Description / constraints moves array&lt;object&gt; No 
 <li><code>Array item</code> — <code>object</code>
 <ul>
 <li><code>occurrence</code> — <code>number \| string</code> (required in this object)</li>
-<li><code>translate</code> — <code>array&lt;number&gt; \| object</code> (required in this object)
+<li><code>translate</code> — <code>array</code> of (<code>number</code>) | <code>object</code> (required in this object)
 <ul>
-<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code>: exclusiveMinimum: <code>-10000000.0</code>; exclusiveMaximum: <code>10000000.0</code></li>
 </ul>
@@ -726,7 +719,8 @@ Field Type Required here Description / constraints moves array&lt;object&gt; No 
 	<tbody>
 			<tr>
 					<td><code>moves</code></td>
-					<td><code>array&lt;ExplodeMoveInfo&gt;</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-explodemoveinfo"><code>ExplodeMoveInfo</code></a>
+)</td>
 					<td>Yes</td>
 					<td></td>
 			</tr>
@@ -740,7 +734,7 @@ Field Type Required here Description / constraints moves array&lt;object&gt; No 
 					<td><code>view</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The new view&rsquo;s id.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The new view&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
@@ -750,7 +744,7 @@ Field Type Required here Description / constraints moves array&lt;object&gt; No 
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
-					<td><code>array&lt;string&gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
 			</tr>
@@ -758,15 +752,16 @@ Field Type Required here Description / constraints moves array&lt;object&gt; No 
 </table>
 <h3 data-hextra-search-id="structure-moves-1">Structure: <code>moves</code><span class="hx:absolute hx:-mt-20" id="structure-moves-1"></span>
     <a href="#structure-moves-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>Array item</code> — <code>ExplodeMoveInfo</code></li>
+<li><code>Array item</code> — <a href="#output-json-schema-type-explodemoveinfo"><code>ExplodeMoveInfo</code></a>
+</li>
 </ul>
 <h3 data-hextra-search-id="structure-param_warnings">Structure: <code>param_warnings</code><span class="hx:absolute hx:-mt-20" id="structure-param_warnings"></span>
     <a href="#structure-param_warnings" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li><code>Array item</code> — <code>string</code></li>
 </ul>
 <h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
-    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="explodemoveinfo"><code>ExplodeMoveInfo</code><span class="hx:absolute hx:-mt-20" id="explodemoveinfo"></span>
-    <a href="#explodemoveinfo" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="output-json-schema-type-explodemoveinfo">Output JSON Schema type ExplodeMoveInfo<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-explodemoveinfo"></span>
+    <a href="#output-json-schema-type-explodemoveinfo" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
 <p>One move of an exploded view.</p>
 <table>
 	<thead>
@@ -782,13 +777,13 @@ Field Type Required here Description / constraints moves array&lt;object&gt; No 
 					<td><code>occurrence</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The occurrence, by id.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The occurrence, by id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>translate</code></td>
-					<td><code>array&lt;number&gt;</code></td>
+					<td><code>array</code> of (<code>number</code>)</td>
 					<td>Yes</td>
-					<td>How far it moves, in mm (world).; minItems: <code>3</code>; maxItems: <code>3</code></td>
+					<td>How far it moves, in mm (world). minItems: <code>3</code>; maxItems: <code>3</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>

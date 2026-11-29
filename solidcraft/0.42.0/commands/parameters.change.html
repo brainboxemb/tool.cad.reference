@@ -9,19 +9,16 @@
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>parameters.change – CAD Reference</title>
-  <meta name="description" content="Change Parameters
-Registry JSON Exact engine.describe JSON Input JSON Schema What `parameters.change` takes, in the form it’s read in: see [`ParamChangeParams`].
-Field Type Required here Description / constraints changes object No Several existing parameters at once, `{name: expression}`: they are checked together and the design is rebuilt once, all or nothing. Renaming isn’t done this way. When given, no other key is read. comment string | null No A note to show with the parameter.; default: null delete string | null No Delete this user parameter (refused while something uses it). When given as text, no other key but `changes` is read.; default: null expression number | string | null No The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text parameter’s expression is its text, quotes round it optional. `name = value` renames the parameter to `name` and sets the value (or sets `name` when the value is just `name`). Needed unless `new_name`, `favorite` or `comment` is given.; default: null favorite boolean | null No List it with the favourites, first, or not.; default: null name string No The parameter to change, by name: a user parameter, a sketch dimension or a feature’s named input. Spaces at either end are dropped.; minLength: 1 new_name string | null No Rename the parameter: the expressions, feature inputs and dimensions that use it follow. With an `expression` the new value is set too.; default: null unit string | null No The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `&#34;&#34;` (no unit) or `text`. Default: the parameter’s own, or for a new one its value’s unit, a length in the design’s units.; default: null value number | string | null No Another name for `expression`, read when `expression` isn’t a number or text.; default: null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;anyOf&#34;: [ { &#34;required&#34;: [ &#34;changes&#34; ] }, { &#34;properties&#34;: { &#34;delete&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;delete&#34; ] }, { &#34;anyOf&#34;: [ { &#34;properties&#34;: { &#34;expression&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;expression&#34; ] }, { &#34;properties&#34;: { &#34;value&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;value&#34; ] }, { &#34;required&#34;: [ &#34;new_name&#34; ] }, { &#34;required&#34;: [ &#34;favorite&#34; ] }, { &#34;required&#34;: [ &#34;comment&#34; ] } ], &#34;properties&#34;: { &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;name&#34; ] } ], &#34;description&#34;: &#34;What `parameters.change` takes, in the form it&#39;s read in: see [`ParamChangeParams`].&#34;, &#34;properties&#34;: { &#34;changes&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;description&#34;: &#34;Several existing parameters at once, `{name: expression}`: they are checked together and\nthe design is rebuilt once, all or nothing. Renaming isn&#39;t done this way. When given,\nno other key is read.&#34;, &#34;minProperties&#34;: 1, &#34;type&#34;: &#34;object&#34; }, &#34;comment&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A note to show with the parameter.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;delete&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Delete this user parameter (refused while something uses it). When given as text, no\nother key but `changes` is read.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;expression&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text\nparameter&#39;s expression is its text, quotes round it optional. `name = value` renames\nthe parameter to `name` and sets the value (or sets `name` when the value is just\n`name`). Needed unless `new_name`, `favorite` or `comment` is given.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;favorite&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;List it with the favourites, first, or not.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;The parameter to change, by name: a user parameter, a sketch dimension or a feature&#39;s\nnamed input. Spaces at either end are dropped.&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;new_name&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Rename the parameter: the expressions, feature inputs and dimensions that use it follow.\nWith an `expression` the new value is set too.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;unit&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `\&#34;\&#34;` (no unit) or `text`. Default:\nthe parameter&#39;s own, or for a new one its value&#39;s unit, a length in the design&#39;s units.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;value&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Another name for `expression`, read when `expression` isn&#39;t a number or text.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;ParamChangeParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.42.0/commands/parameters.change.html" itemprop="url" />
+  <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema What `parameters.change` takes, in the form it’s read in: see [`ParamChangeParams`].
+Field Type Required here Description / constraints changes object No Several existing parameters at once, `{name: expression}`: they are checked together and the design is rebuilt once, all or nothing. Renaming isn’t done this way. When given, no other key is read. comment string | null No A note to show with the parameter. default: null delete string | null No Delete this user parameter (refused while something uses it). When given as text, no other key but `changes` is read. default: null expression number | string | null No The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text parameter’s expression is its text, quotes round it optional. `name = value` renames the parameter to `name` and sets the value (or sets `name` when the value is just `name`). Needed unless `new_name`, `favorite` or `comment` is given. default: null favorite boolean | null No List it with the favourites, first, or not. default: null name string No The parameter to change, by name: a user parameter, a sketch dimension or a feature’s named input. Spaces at either end are dropped. minLength: 1 new_name string | null No Rename the parameter: the expressions, feature inputs and dimensions that use it follow. With an `expression` the new value is set too. default: null unit string | null No The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `&#34;&#34;` (no unit) or `text`. Default: the parameter’s own, or for a new one its value’s unit, a length in the design’s units. default: null value number | string | null No Another name for `expression`, read when `expression` isn’t a number or text. default: null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;anyOf&#34;: [ { &#34;required&#34;: [ &#34;changes&#34; ] }, { &#34;properties&#34;: { &#34;delete&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;delete&#34; ] }, { &#34;anyOf&#34;: [ { &#34;properties&#34;: { &#34;expression&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;expression&#34; ] }, { &#34;properties&#34;: { &#34;value&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;value&#34; ] }, { &#34;required&#34;: [ &#34;new_name&#34; ] }, { &#34;required&#34;: [ &#34;favorite&#34; ] }, { &#34;required&#34;: [ &#34;comment&#34; ] } ], &#34;properties&#34;: { &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;name&#34; ] } ], &#34;description&#34;: &#34;What `parameters.change` takes, in the form it&#39;s read in: see [`ParamChangeParams`].&#34;, &#34;properties&#34;: { &#34;changes&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;description&#34;: &#34;Several existing parameters at once, `{name: expression}`: they are checked together and\nthe design is rebuilt once, all or nothing. Renaming isn&#39;t done this way. When given,\nno other key is read.&#34;, &#34;minProperties&#34;: 1, &#34;type&#34;: &#34;object&#34; }, &#34;comment&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A note to show with the parameter.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;delete&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Delete this user parameter (refused while something uses it). When given as text, no\nother key but `changes` is read.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;expression&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text\nparameter&#39;s expression is its text, quotes round it optional. `name = value` renames\nthe parameter to `name` and sets the value (or sets `name` when the value is just\n`name`). Needed unless `new_name`, `favorite` or `comment` is given.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;favorite&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;List it with the favourites, first, or not.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;The parameter to change, by name: a user parameter, a sketch dimension or a feature&#39;s\nnamed input. Spaces at either end are dropped.&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;new_name&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Rename the parameter: the expressions, feature inputs and dimensions that use it follow.\nWith an `expression` the new value is set too.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;unit&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `\&#34;\&#34;` (no unit) or `text`. Default:\nthe parameter&#39;s own, or for a new one its value&#39;s unit, a length in the design&#39;s units.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;value&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Another name for `expression`, read when `expression` isn&#39;t a number or text.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;ParamChangeParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.42.0/commands/parameters.change.html" itemprop="url" />
 
 <meta property="og:title" content="parameters.change">
 <meta
   property="og:description"
   content="
     
-      Change Parameters
-Registry JSON
-
-Exact engine.describe JSON
+      Registry JSON
+ · Exact engine.describe JSON
 
 Input JSON Schema
     What `parameters.change` takes, in the form it&rsquo;s read in: see [`ParamChangeParams`].
@@ -45,49 +42,49 @@ Input JSON Schema
 					comment
 					string | null
 					No
-					A note to show with the parameter.; default: null
+					A note to show with the parameter. default: null
 			
 			
 					delete
 					string | null
 					No
-					Delete this user parameter (refused while something uses it). When given as text, no other key but `changes` is read.; default: null
+					Delete this user parameter (refused while something uses it). When given as text, no other key but `changes` is read. default: null
 			
 			
 					expression
 					number | string | null
 					No
-					The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text parameter&rsquo;s expression is its text, quotes round it optional. `name = value` renames the parameter to `name` and sets the value (or sets `name` when the value is just `name`). Needed unless `new_name`, `favorite` or `comment` is given.; default: null
+					The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text parameter&rsquo;s expression is its text, quotes round it optional. `name = value` renames the parameter to `name` and sets the value (or sets `name` when the value is just `name`). Needed unless `new_name`, `favorite` or `comment` is given. default: null
 			
 			
 					favorite
 					boolean | null
 					No
-					List it with the favourites, first, or not.; default: null
+					List it with the favourites, first, or not. default: null
 			
 			
 					name
 					string
 					No
-					The parameter to change, by name: a user parameter, a sketch dimension or a feature&rsquo;s named input. Spaces at either end are dropped.; minLength: 1
+					The parameter to change, by name: a user parameter, a sketch dimension or a feature&rsquo;s named input. Spaces at either end are dropped. minLength: 1
 			
 			
 					new_name
 					string | null
 					No
-					Rename the parameter: the expressions, feature inputs and dimensions that use it follow. With an `expression` the new value is set too.; default: null
+					Rename the parameter: the expressions, feature inputs and dimensions that use it follow. With an `expression` the new value is set too. default: null
 			
 			
 					unit
 					string | null
 					No
-					The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `&quot;&quot;` (no unit) or `text`. Default: the parameter&rsquo;s own, or for a new one its value&rsquo;s unit, a length in the design&rsquo;s units.; default: null
+					The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `&quot;&quot;` (no unit) or `text`. Default: the parameter&rsquo;s own, or for a new one its value&rsquo;s unit, a length in the design&rsquo;s units. default: null
 			
 			
 					value
 					number | string | null
 					No
-					Another name for `expression`, read when `expression` isn&rsquo;t a number or text.; default: null
+					Another name for `expression`, read when `expression` isn&rsquo;t a number or text. default: null
 			
 	
 
@@ -267,18 +264,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 
 	<meta itemprop="name" content="parameters.change">
-	<meta itemprop="description" content="Change Parameters
-Registry JSON Exact engine.describe JSON Input JSON Schema What `parameters.change` takes, in the form it’s read in: see [`ParamChangeParams`].
-Field Type Required here Description / constraints changes object No Several existing parameters at once, `{name: expression}`: they are checked together and the design is rebuilt once, all or nothing. Renaming isn’t done this way. When given, no other key is read. comment string | null No A note to show with the parameter.; default: null delete string | null No Delete this user parameter (refused while something uses it). When given as text, no other key but `changes` is read.; default: null expression number | string | null No The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text parameter’s expression is its text, quotes round it optional. `name = value` renames the parameter to `name` and sets the value (or sets `name` when the value is just `name`). Needed unless `new_name`, `favorite` or `comment` is given.; default: null favorite boolean | null No List it with the favourites, first, or not.; default: null name string No The parameter to change, by name: a user parameter, a sketch dimension or a feature’s named input. Spaces at either end are dropped.; minLength: 1 new_name string | null No Rename the parameter: the expressions, feature inputs and dimensions that use it follow. With an `expression` the new value is set too.; default: null unit string | null No The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `&#34;&#34;` (no unit) or `text`. Default: the parameter’s own, or for a new one its value’s unit, a length in the design’s units.; default: null value number | string | null No Another name for `expression`, read when `expression` isn’t a number or text.; default: null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;anyOf&#34;: [ { &#34;required&#34;: [ &#34;changes&#34; ] }, { &#34;properties&#34;: { &#34;delete&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;delete&#34; ] }, { &#34;anyOf&#34;: [ { &#34;properties&#34;: { &#34;expression&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;expression&#34; ] }, { &#34;properties&#34;: { &#34;value&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;value&#34; ] }, { &#34;required&#34;: [ &#34;new_name&#34; ] }, { &#34;required&#34;: [ &#34;favorite&#34; ] }, { &#34;required&#34;: [ &#34;comment&#34; ] } ], &#34;properties&#34;: { &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;name&#34; ] } ], &#34;description&#34;: &#34;What `parameters.change` takes, in the form it&#39;s read in: see [`ParamChangeParams`].&#34;, &#34;properties&#34;: { &#34;changes&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;description&#34;: &#34;Several existing parameters at once, `{name: expression}`: they are checked together and\nthe design is rebuilt once, all or nothing. Renaming isn&#39;t done this way. When given,\nno other key is read.&#34;, &#34;minProperties&#34;: 1, &#34;type&#34;: &#34;object&#34; }, &#34;comment&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A note to show with the parameter.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;delete&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Delete this user parameter (refused while something uses it). When given as text, no\nother key but `changes` is read.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;expression&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text\nparameter&#39;s expression is its text, quotes round it optional. `name = value` renames\nthe parameter to `name` and sets the value (or sets `name` when the value is just\n`name`). Needed unless `new_name`, `favorite` or `comment` is given.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;favorite&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;List it with the favourites, first, or not.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;The parameter to change, by name: a user parameter, a sketch dimension or a feature&#39;s\nnamed input. Spaces at either end are dropped.&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;new_name&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Rename the parameter: the expressions, feature inputs and dimensions that use it follow.\nWith an `expression` the new value is set too.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;unit&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `\&#34;\&#34;` (no unit) or `text`. Default:\nthe parameter&#39;s own, or for a new one its value&#39;s unit, a length in the design&#39;s units.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;value&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Another name for `expression`, read when `expression` isn&#39;t a number or text.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;ParamChangeParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
-	<meta itemprop="wordCount" content="2109">
+	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema What `parameters.change` takes, in the form it’s read in: see [`ParamChangeParams`].
+Field Type Required here Description / constraints changes object No Several existing parameters at once, `{name: expression}`: they are checked together and the design is rebuilt once, all or nothing. Renaming isn’t done this way. When given, no other key is read. comment string | null No A note to show with the parameter. default: null delete string | null No Delete this user parameter (refused while something uses it). When given as text, no other key but `changes` is read. default: null expression number | string | null No The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text parameter’s expression is its text, quotes round it optional. `name = value` renames the parameter to `name` and sets the value (or sets `name` when the value is just `name`). Needed unless `new_name`, `favorite` or `comment` is given. default: null favorite boolean | null No List it with the favourites, first, or not. default: null name string No The parameter to change, by name: a user parameter, a sketch dimension or a feature’s named input. Spaces at either end are dropped. minLength: 1 new_name string | null No Rename the parameter: the expressions, feature inputs and dimensions that use it follow. With an `expression` the new value is set too. default: null unit string | null No The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `&#34;&#34;` (no unit) or `text`. Default: the parameter’s own, or for a new one its value’s unit, a length in the design’s units. default: null value number | string | null No Another name for `expression`, read when `expression` isn’t a number or text. default: null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;anyOf&#34;: [ { &#34;required&#34;: [ &#34;changes&#34; ] }, { &#34;properties&#34;: { &#34;delete&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;delete&#34; ] }, { &#34;anyOf&#34;: [ { &#34;properties&#34;: { &#34;expression&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;expression&#34; ] }, { &#34;properties&#34;: { &#34;value&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;value&#34; ] }, { &#34;required&#34;: [ &#34;new_name&#34; ] }, { &#34;required&#34;: [ &#34;favorite&#34; ] }, { &#34;required&#34;: [ &#34;comment&#34; ] } ], &#34;properties&#34;: { &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;name&#34; ] } ], &#34;description&#34;: &#34;What `parameters.change` takes, in the form it&#39;s read in: see [`ParamChangeParams`].&#34;, &#34;properties&#34;: { &#34;changes&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;description&#34;: &#34;Several existing parameters at once, `{name: expression}`: they are checked together and\nthe design is rebuilt once, all or nothing. Renaming isn&#39;t done this way. When given,\nno other key is read.&#34;, &#34;minProperties&#34;: 1, &#34;type&#34;: &#34;object&#34; }, &#34;comment&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A note to show with the parameter.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;delete&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Delete this user parameter (refused while something uses it). When given as text, no\nother key but `changes` is read.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;expression&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text\nparameter&#39;s expression is its text, quotes round it optional. `name = value` renames\nthe parameter to `name` and sets the value (or sets `name` when the value is just\n`name`). Needed unless `new_name`, `favorite` or `comment` is given.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;favorite&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;List it with the favourites, first, or not.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;The parameter to change, by name: a user parameter, a sketch dimension or a feature&#39;s\nnamed input. Spaces at either end are dropped.&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;new_name&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Rename the parameter: the expressions, feature inputs and dimensions that use it follow.\nWith an `expression` the new value is set too.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;unit&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `\&#34;\&#34;` (no unit) or `text`. Default:\nthe parameter&#39;s own, or for a new one its value&#39;s unit, a length in the design&#39;s units.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;value&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Another name for `expression`, read when `expression` isn&#39;t a number or text.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;ParamChangeParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta itemprop="wordCount" content="2132">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="parameters.change">
-	<meta name="twitter:description" content="Change Parameters
-Registry JSON Exact engine.describe JSON Input JSON Schema What `parameters.change` takes, in the form it’s read in: see [`ParamChangeParams`].
-Field Type Required here Description / constraints changes object No Several existing parameters at once, `{name: expression}`: they are checked together and the design is rebuilt once, all or nothing. Renaming isn’t done this way. When given, no other key is read. comment string | null No A note to show with the parameter.; default: null delete string | null No Delete this user parameter (refused while something uses it). When given as text, no other key but `changes` is read.; default: null expression number | string | null No The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text parameter’s expression is its text, quotes round it optional. `name = value` renames the parameter to `name` and sets the value (or sets `name` when the value is just `name`). Needed unless `new_name`, `favorite` or `comment` is given.; default: null favorite boolean | null No List it with the favourites, first, or not.; default: null name string No The parameter to change, by name: a user parameter, a sketch dimension or a feature’s named input. Spaces at either end are dropped.; minLength: 1 new_name string | null No Rename the parameter: the expressions, feature inputs and dimensions that use it follow. With an `expression` the new value is set too.; default: null unit string | null No The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `&#34;&#34;` (no unit) or `text`. Default: the parameter’s own, or for a new one its value’s unit, a length in the design’s units.; default: null value number | string | null No Another name for `expression`, read when `expression` isn’t a number or text.; default: null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;anyOf&#34;: [ { &#34;required&#34;: [ &#34;changes&#34; ] }, { &#34;properties&#34;: { &#34;delete&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;delete&#34; ] }, { &#34;anyOf&#34;: [ { &#34;properties&#34;: { &#34;expression&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;expression&#34; ] }, { &#34;properties&#34;: { &#34;value&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;value&#34; ] }, { &#34;required&#34;: [ &#34;new_name&#34; ] }, { &#34;required&#34;: [ &#34;favorite&#34; ] }, { &#34;required&#34;: [ &#34;comment&#34; ] } ], &#34;properties&#34;: { &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;name&#34; ] } ], &#34;description&#34;: &#34;What `parameters.change` takes, in the form it&#39;s read in: see [`ParamChangeParams`].&#34;, &#34;properties&#34;: { &#34;changes&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;description&#34;: &#34;Several existing parameters at once, `{name: expression}`: they are checked together and\nthe design is rebuilt once, all or nothing. Renaming isn&#39;t done this way. When given,\nno other key is read.&#34;, &#34;minProperties&#34;: 1, &#34;type&#34;: &#34;object&#34; }, &#34;comment&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A note to show with the parameter.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;delete&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Delete this user parameter (refused while something uses it). When given as text, no\nother key but `changes` is read.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;expression&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text\nparameter&#39;s expression is its text, quotes round it optional. `name = value` renames\nthe parameter to `name` and sets the value (or sets `name` when the value is just\n`name`). Needed unless `new_name`, `favorite` or `comment` is given.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;favorite&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;List it with the favourites, first, or not.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;The parameter to change, by name: a user parameter, a sketch dimension or a feature&#39;s\nnamed input. Spaces at either end are dropped.&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;new_name&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Rename the parameter: the expressions, feature inputs and dimensions that use it follow.\nWith an `expression` the new value is set too.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;unit&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `\&#34;\&#34;` (no unit) or `text`. Default:\nthe parameter&#39;s own, or for a new one its value&#39;s unit, a length in the design&#39;s units.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;value&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Another name for `expression`, read when `expression` isn&#39;t a number or text.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;ParamChangeParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
+	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema What `parameters.change` takes, in the form it’s read in: see [`ParamChangeParams`].
+Field Type Required here Description / constraints changes object No Several existing parameters at once, `{name: expression}`: they are checked together and the design is rebuilt once, all or nothing. Renaming isn’t done this way. When given, no other key is read. comment string | null No A note to show with the parameter. default: null delete string | null No Delete this user parameter (refused while something uses it). When given as text, no other key but `changes` is read. default: null expression number | string | null No The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text parameter’s expression is its text, quotes round it optional. `name = value` renames the parameter to `name` and sets the value (or sets `name` when the value is just `name`). Needed unless `new_name`, `favorite` or `comment` is given. default: null favorite boolean | null No List it with the favourites, first, or not. default: null name string No The parameter to change, by name: a user parameter, a sketch dimension or a feature’s named input. Spaces at either end are dropped. minLength: 1 new_name string | null No Rename the parameter: the expressions, feature inputs and dimensions that use it follow. With an `expression` the new value is set too. default: null unit string | null No The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `&#34;&#34;` (no unit) or `text`. Default: the parameter’s own, or for a new one its value’s unit, a length in the design’s units. default: null value number | string | null No Another name for `expression`, read when `expression` isn’t a number or text. default: null Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;anyOf&#34;: [ { &#34;required&#34;: [ &#34;changes&#34; ] }, { &#34;properties&#34;: { &#34;delete&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;delete&#34; ] }, { &#34;anyOf&#34;: [ { &#34;properties&#34;: { &#34;expression&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;expression&#34; ] }, { &#34;properties&#34;: { &#34;value&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] } }, &#34;required&#34;: [ &#34;value&#34; ] }, { &#34;required&#34;: [ &#34;new_name&#34; ] }, { &#34;required&#34;: [ &#34;favorite&#34; ] }, { &#34;required&#34;: [ &#34;comment&#34; ] } ], &#34;properties&#34;: { &#34;name&#34;: { &#34;type&#34;: &#34;string&#34; } }, &#34;required&#34;: [ &#34;name&#34; ] } ], &#34;description&#34;: &#34;What `parameters.change` takes, in the form it&#39;s read in: see [`ParamChangeParams`].&#34;, &#34;properties&#34;: { &#34;changes&#34;: { &#34;additionalProperties&#34;: { &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34; ] }, &#34;description&#34;: &#34;Several existing parameters at once, `{name: expression}`: they are checked together and\nthe design is rebuilt once, all or nothing. Renaming isn&#39;t done this way. When given,\nno other key is read.&#34;, &#34;minProperties&#34;: 1, &#34;type&#34;: &#34;object&#34; }, &#34;comment&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;A note to show with the parameter.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;delete&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Delete this user parameter (refused while something uses it). When given as text, no\nother key but `changes` is read.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;expression&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text\nparameter&#39;s expression is its text, quotes round it optional. `name = value` renames\nthe parameter to `name` and sets the value (or sets `name` when the value is just\n`name`). Needed unless `new_name`, `favorite` or `comment` is given.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] }, &#34;favorite&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;List it with the favourites, first, or not.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;name&#34;: { &#34;description&#34;: &#34;The parameter to change, by name: a user parameter, a sketch dimension or a feature&#39;s\nnamed input. Spaces at either end are dropped.&#34;, &#34;minLength&#34;: 1, &#34;type&#34;: &#34;string&#34; }, &#34;new_name&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Rename the parameter: the expressions, feature inputs and dimensions that use it follow.\nWith an `expression` the new value is set too.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;unit&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `\&#34;\&#34;` (no unit) or `text`. Default:\nthe parameter&#39;s own, or for a new one its value&#39;s unit, a length in the design&#39;s units.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;value&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Another name for `expression`, read when `expression` isn&#39;t a number or text.&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;string&#34;, &#34;null&#34; ] } }, &#34;title&#34;: &#34;ParamChangeParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
 
   
 
@@ -395,8 +390,8 @@ Field Type Required here Description / constraints changes object No Several exi
 
 
 <aside class="reference-sidebar" aria-label="API navigation">
-  <details open>
-    <summary>API navigation</summary>
+  <details>
+    <summary>API navigation · 0.42.0</summary>
     <nav>
       <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
       <p class="reference-nav-label">Version</p>
@@ -615,10 +610,8 @@ Field Type Required here Description / constraints changes object No Several exi
   <h1>parameters.change</h1>
   
   
-  <div class="reference-markdown"><p>Change Parameters</p>
-<p><a href="/tool.cad.reference/solidcraft/0.42.0/commands/parameters.change.json">Registry JSON</a>
-</p>
-<p><a href="/tool.cad.reference/solidcraft/0.42.0/describe/parameters.change.json">Exact engine.describe JSON</a>
+  <div class="reference-markdown"><p><a href="/tool.cad.reference/solidcraft/0.42.0/commands/parameters.change.json">Registry JSON</a>
+ · <a href="/tool.cad.reference/solidcraft/0.42.0/describe/parameters.change.json">Exact engine.describe JSON</a>
 </p>
 <h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
     <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>What `parameters.change` takes, in the form it&rsquo;s read in: see [`ParamChangeParams`].</p>
@@ -642,49 +635,49 @@ Field Type Required here Description / constraints changes object No Several exi
 					<td><code>comment</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>A note to show with the parameter.; default: <code>null</code></td>
+					<td>A note to show with the parameter. default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>delete</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>Delete this user parameter (refused while something uses it). When given as text, no other key but `changes` is read.; default: <code>null</code></td>
+					<td>Delete this user parameter (refused while something uses it). When given as text, no other key but `changes` is read. default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>expression</code></td>
 					<td><code>number | string | null</code></td>
 					<td>No</td>
-					<td>The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text parameter&rsquo;s expression is its text, quotes round it optional. `name = value` renames the parameter to `name` and sets the value (or sets `name` when the value is just `name`). Needed unless `new_name`, `favorite` or `comment` is given.; default: <code>null</code></td>
+					<td>The new value: a number, or an expression as text (`25 mm`, `W / 2`). A text parameter&rsquo;s expression is its text, quotes round it optional. `name = value` renames the parameter to `name` and sets the value (or sets `name` when the value is just `name`). Needed unless `new_name`, `favorite` or `comment` is given. default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>favorite</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>List it with the favourites, first, or not.; default: <code>null</code></td>
+					<td>List it with the favourites, first, or not. default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
 					<td><code>string</code></td>
 					<td>No</td>
-					<td>The parameter to change, by name: a user parameter, a sketch dimension or a feature&rsquo;s named input. Spaces at either end are dropped.; minLength: <code>1</code></td>
+					<td>The parameter to change, by name: a user parameter, a sketch dimension or a feature&rsquo;s named input. Spaces at either end are dropped. minLength: <code>1</code></td>
 			</tr>
 			<tr>
 					<td><code>new_name</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>Rename the parameter: the expressions, feature inputs and dimensions that use it follow. With an `expression` the new value is set too.; default: <code>null</code></td>
+					<td>Rename the parameter: the expressions, feature inputs and dimensions that use it follow. With an `expression` the new value is set too. default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>unit</code></td>
 					<td><code>string | null</code></td>
 					<td>No</td>
-					<td>The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `&quot;&quot;` (no unit) or `text`. Default: the parameter&rsquo;s own, or for a new one its value&rsquo;s unit, a length in the design&rsquo;s units.; default: <code>null</code></td>
+					<td>The unit: `mm`, `cm`, `m`, `in`, `ft`, `deg`, `rad`, `&quot;&quot;` (no unit) or `text`. Default: the parameter&rsquo;s own, or for a new one its value&rsquo;s unit, a length in the design&rsquo;s units. default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>value</code></td>
 					<td><code>number | string | null</code></td>
 					<td>No</td>
-					<td>Another name for `expression`, read when `expression` isn&rsquo;t a number or text.; default: <code>null</code></td>
+					<td>Another name for `expression`, read when `expression` isn&rsquo;t a number or text. default: <code>null</code></td>
 			</tr>
 	</tbody>
 </table>
@@ -870,7 +863,7 @@ Field Type Required here Description / constraints changes object No Several exi
 	<tbody>
 			<tr>
 					<td><code>param_warnings</code></td>
-					<td><code>array&lt;string&gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
 			</tr>
@@ -881,8 +874,8 @@ Field Type Required here Description / constraints changes object No Several exi
 <li><code>Array item</code> — <code>string</code></li>
 </ul>
 <h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
-    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="failedfeature"><code>FailedFeature</code><span class="hx:absolute hx:-mt-20" id="failedfeature"></span>
-    <a href="#failedfeature" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="output-json-schema-type-failedfeature">Output JSON Schema type FailedFeature<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-failedfeature"></span>
+    <a href="#output-json-schema-type-failedfeature" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
 <p>A feature that failed to rebuild: its name and error.</p>
 <table>
 	<thead>
@@ -908,8 +901,8 @@ Field Type Required here Description / constraints changes object No Several exi
 			</tr>
 	</tbody>
 </table>
-<h4 data-hextra-search-id="paramchangedone"><code>ParamChangedOne</code><span class="hx:absolute hx:-mt-20" id="paramchangedone"></span>
-    <a href="#paramchangedone" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<h4 data-hextra-search-id="output-json-schema-type-paramchangedone">Output JSON Schema type ParamChangedOne<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-paramchangedone"></span>
+    <a href="#output-json-schema-type-paramchangedone" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
 <p>What changing one parameter returns.</p>
 <table>
 	<thead>
@@ -925,11 +918,12 @@ Field Type Required here Description / constraints changes object No Several exi
 					<td><code>display_value</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>Its value in its own unit; `null` if it can&rsquo;t be worked out.; format: <code>&quot;double&quot;</code></td>
+					<td>Its value in its own unit; `null` if it can&rsquo;t be worked out. format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>errors</code></td>
-					<td><code>array&lt;FailedFeature&gt;</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-failedfeature"><code>FailedFeature</code></a>
+)</td>
 					<td>Yes</td>
 					<td>The features that failed to rebuild.</td>
 			</tr>
@@ -949,19 +943,19 @@ Field Type Required here Description / constraints changes object No Several exi
 					<td><code>recomputed</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many features were rebuilt.; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many features were rebuilt. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>restored</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many features reused an earlier result for the same inputs (a value set back).; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many features reused an earlier result for the same inputs (a value set back). minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>value</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>Its value in mm for a length and degrees for an angle, as in every reply; `null` if it can&rsquo;t be worked out.; format: <code>&quot;double&quot;</code></td>
+					<td>Its value in mm for a length and degrees for an angle, as in every reply; `null` if it can&rsquo;t be worked out. format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>changed_through</code></td>
@@ -971,13 +965,15 @@ Field Type Required here Description / constraints changes object No Several exi
 			</tr>
 			<tr>
 					<td><code>renamed</code></td>
-					<td><code>ParamRename | null</code></td>
+					<td><a href="#output-json-schema-type-paramrename"><code>ParamRename</code></a>
+ | <code>null</code></td>
 					<td>No</td>
 					<td>Set when the parameter was renamed (`new_name`, or `name = expression`).</td>
 			</tr>
 			<tr>
 					<td><code>switched</code></td>
-					<td><code>array&lt;SwitchedFeature&gt;</code></td>
+					<td><code>array</code> of (<a href="#output-json-schema-type-switchedfeature"><code>SwitchedFeature</code></a>
+)</td>
 					<td>No</td>
 					<td>The features the configuration rules switched, when they did.</td>
 			</tr>
@@ -989,8 +985,8 @@ Field Type Required here Description / constraints changes object No Several exi
 			</tr>
 	</tbody>
 </table>
-<h4 data-hextra-search-id="paramrename"><code>ParamRename</code><span class="hx:absolute hx:-mt-20" id="paramrename"></span>
-    <a href="#paramrename" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<h4 data-hextra-search-id="output-json-schema-type-paramrename">Output JSON Schema type ParamRename<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-paramrename"></span>
+    <a href="#output-json-schema-type-paramrename" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
 <p>A parameter that was renamed.</p>
 <table>
 	<thead>
@@ -1012,7 +1008,7 @@ Field Type Required here Description / constraints changes object No Several exi
 					<td><code>references_updated</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many expressions, feature inputs and dimensions were changed to use the new name.; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many expressions, feature inputs and dimensions were changed to use the new name. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>to</code></td>
@@ -1022,8 +1018,8 @@ Field Type Required here Description / constraints changes object No Several exi
 			</tr>
 	</tbody>
 </table>
-<h4 data-hextra-search-id="switchedfeature"><code>SwitchedFeature</code><span class="hx:absolute hx:-mt-20" id="switchedfeature"></span>
-    <a href="#switchedfeature" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<h4 data-hextra-search-id="output-json-schema-type-switchedfeature">Output JSON Schema type SwitchedFeature<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-switchedfeature"></span>
+    <a href="#output-json-schema-type-switchedfeature" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
 <p>A feature a configuration rule switched on or off.</p>
 <table>
 	<thead>
@@ -1039,7 +1035,7 @@ Field Type Required here Description / constraints changes object No Several exi
 					<td><code>feature</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The feature&rsquo;s id.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The feature&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>

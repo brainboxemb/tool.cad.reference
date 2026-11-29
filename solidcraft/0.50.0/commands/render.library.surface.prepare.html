@@ -9,19 +9,16 @@
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>render.library.surface.prepare – CAD Reference</title>
-  <meta name="description" content="Prepare Authored Surface Maps
-Registry JSON Exact engine.describe JSON Input JSON Schema Prepare a library surface’s original maps as a temporary planar binding on a body, for the GPU path tracer, and as the source `render.library.surface.bind` saves. Nothing in the design changes. Height and displacement maps and true anisotropy are not included. The body must be opaque.
-Field Type Required here Description / constraints body_index integer Yes The body’s place in the render scene, as `render.library.targets` gives it, from 0.; minimum: 0; format: &#34;uint&#34; body_name string Yes The body’s exact name, which must be the one at `body_index`. id string Yes The surface, as `render.library.list` gives its id (`SURF-…`).; pattern: &#34;^[A-Za-z0-9_-]{1,128}$&#34; origin array&lt;number&gt; | null No The point the maps start from, in mm. Default: the centre of the body’s bounds. plane Plane No The plane the maps lie in. Default: xy.; default: &#34;xy&#34; rotation_rad number No The grain’s rotation about the plane’s normal, in radians, positive around the normal: finite, within ±1000000. Default: 0.; default: 0.0; minimum: -1000000.0; maximum: 1000000.0; format: &#34;double&#34; scale number No The repeat scale: 0.001 to 1000. Default: 1.; default: 1.0; minimum: 0.001; maximum: 1000.0; format: &#34;double&#34; Structure: origin anyOf 1 — array&lt;number&gt;: minItems: 3; maxItems: 3 Array item — number: minimum: -1.7976931348623157e&#43;308; maximum: 1.7976931348623157e&#43;308 anyOf 2 — null Referenced types Plane &#34;xy&#34; \| &#34;yz&#34; \| &#34;zx&#34;" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.50.0/commands/render.library.surface.prepare.html" itemprop="url" />
+  <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Prepare a library surface’s original maps as a temporary planar binding on a body, for the GPU path tracer, and as the source `render.library.surface.bind` saves. Nothing in the design changes. Height and displacement maps and true anisotropy are not included. The body must be opaque.
+Field Type Required here Description / constraints body_index integer Yes The body’s place in the render scene, as `render.library.targets` gives it, from 0. minimum: 0; format: &#34;uint&#34; body_name string Yes The body’s exact name, which must be the one at `body_index`. id string Yes The surface, as `render.library.list` gives its id (`SURF-…`). pattern: &#34;^[A-Za-z0-9_-]{1,128}$&#34; origin array of (number) | null No The point the maps start from, in mm. Default: the centre of the body’s bounds. plane Plane No The plane the maps lie in. Default: xy. default: &#34;xy&#34; rotation_rad number No The grain’s rotation about the plane’s normal, in radians, positive around the normal: finite, within ±1000000. Default: 0. default: 0.0; minimum: -1000000.0; maximum: 1000000.0; format: &#34;double&#34; scale number No The repeat scale: 0.001 to 1000. Default: 1. default: 1.0; minimum: 0.001; maximum: 1000.0; format: &#34;double&#34; Structure: origin anyOf 1 — array of (number): minItems: 3; maxItems: 3 Array item — number: minimum: -1.7976931348623157e&#43;308; maximum: 1.7976931348623157e&#43;308 anyOf 2 — null Referenced types Input JSON Schema type Plane &#34;xy&#34; | &#34;yz&#34; | &#34;zx&#34;" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.50.0/commands/render.library.surface.prepare.html" itemprop="url" />
 
 <meta property="og:title" content="render.library.surface.prepare">
 <meta
   property="og:description"
   content="
     
-      Prepare Authored Surface Maps
-Registry JSON
-
-Exact engine.describe JSON
+      Registry JSON
+ · Exact engine.describe JSON
 
 Input JSON Schema
     Prepare a library surface&rsquo;s original maps as a temporary planar binding on a body, for the GPU path tracer, and as the source `render.library.surface.bind` saves. Nothing in the design changes. Height and displacement maps and true anisotropy are not included. The body must be opaque.
@@ -39,7 +36,7 @@ Input JSON Schema
 					body_index
 					integer
 					Yes
-					The body&rsquo;s place in the render scene, as `render.library.targets` gives it, from 0.; minimum: 0; format: &quot;uint&quot;
+					The body&rsquo;s place in the render scene, as `render.library.targets` gives it, from 0. minimum: 0; format: &quot;uint&quot;
 			
 			
 					body_name
@@ -51,37 +48,38 @@ Input JSON Schema
 					id
 					string
 					Yes
-					The surface, as `render.library.list` gives its id (`SURF-…`).; pattern: &quot;^[A-Za-z0-9_-]{1,128}$&quot;
+					The surface, as `render.library.list` gives its id (`SURF-…`). pattern: &quot;^[A-Za-z0-9_-]{1,128}$&quot;
 			
 			
 					origin
-					array&lt;number&gt; | null
+					array of (number) | null
 					No
 					The point the maps start from, in mm. Default: the centre of the body&rsquo;s bounds.
 			
 			
 					plane
 					Plane
+
 					No
-					The plane the maps lie in. Default: xy.; default: &quot;xy&quot;
+					The plane the maps lie in. Default: xy. default: &quot;xy&quot;
 			
 			
 					rotation_rad
 					number
 					No
-					The grain&rsquo;s rotation about the plane&rsquo;s normal, in radians, positive around the normal: finite, within ±1000000. Default: 0.; default: 0.0; minimum: -1000000.0; maximum: 1000000.0; format: &quot;double&quot;
+					The grain&rsquo;s rotation about the plane&rsquo;s normal, in radians, positive around the normal: finite, within ±1000000. Default: 0. default: 0.0; minimum: -1000000.0; maximum: 1000000.0; format: &quot;double&quot;
 			
 			
 					scale
 					number
 					No
-					The repeat scale: 0.001 to 1000. Default: 1.; default: 1.0; minimum: 0.001; maximum: 1000.0; format: &quot;double&quot;
+					The repeat scale: 0.001 to 1000. Default: 1. default: 1.0; minimum: 0.001; maximum: 1000.0; format: &quot;double&quot;
 			
 	
 
 Structure: origin
     
-anyOf 1 — array&lt;number&gt;: minItems: 3; maxItems: 3
+anyOf 1 — array of (number): minItems: 3; maxItems: 3
 
 Array item — number: minimum: -1.7976931348623157e&#43;308; maximum: 1.7976931348623157e&#43;308
 
@@ -89,8 +87,8 @@ Array item — number: minimum: -1.7976931348623157e&#43;308; maximum: 1.7976931
 anyOf 2 — null
 
 Referenced types
-    Plane
-    &quot;xy&quot; \| &quot;yz&quot; \| &quot;zx&quot;
+    Input JSON Schema type Plane
+    &quot;xy&quot; | &quot;yz&quot; | &quot;zx&quot;
     
   ">
 <meta
@@ -104,18 +102,16 @@ Referenced types
 
 
 	<meta itemprop="name" content="render.library.surface.prepare">
-	<meta itemprop="description" content="Prepare Authored Surface Maps
-Registry JSON Exact engine.describe JSON Input JSON Schema Prepare a library surface’s original maps as a temporary planar binding on a body, for the GPU path tracer, and as the source `render.library.surface.bind` saves. Nothing in the design changes. Height and displacement maps and true anisotropy are not included. The body must be opaque.
-Field Type Required here Description / constraints body_index integer Yes The body’s place in the render scene, as `render.library.targets` gives it, from 0.; minimum: 0; format: &#34;uint&#34; body_name string Yes The body’s exact name, which must be the one at `body_index`. id string Yes The surface, as `render.library.list` gives its id (`SURF-…`).; pattern: &#34;^[A-Za-z0-9_-]{1,128}$&#34; origin array&lt;number&gt; | null No The point the maps start from, in mm. Default: the centre of the body’s bounds. plane Plane No The plane the maps lie in. Default: xy.; default: &#34;xy&#34; rotation_rad number No The grain’s rotation about the plane’s normal, in radians, positive around the normal: finite, within ±1000000. Default: 0.; default: 0.0; minimum: -1000000.0; maximum: 1000000.0; format: &#34;double&#34; scale number No The repeat scale: 0.001 to 1000. Default: 1.; default: 1.0; minimum: 0.001; maximum: 1000.0; format: &#34;double&#34; Structure: origin anyOf 1 — array&lt;number&gt;: minItems: 3; maxItems: 3 Array item — number: minimum: -1.7976931348623157e&#43;308; maximum: 1.7976931348623157e&#43;308 anyOf 2 — null Referenced types Plane &#34;xy&#34; \| &#34;yz&#34; \| &#34;zx&#34;">
-	<meta itemprop="wordCount" content="1539">
+	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Prepare a library surface’s original maps as a temporary planar binding on a body, for the GPU path tracer, and as the source `render.library.surface.bind` saves. Nothing in the design changes. Height and displacement maps and true anisotropy are not included. The body must be opaque.
+Field Type Required here Description / constraints body_index integer Yes The body’s place in the render scene, as `render.library.targets` gives it, from 0. minimum: 0; format: &#34;uint&#34; body_name string Yes The body’s exact name, which must be the one at `body_index`. id string Yes The surface, as `render.library.list` gives its id (`SURF-…`). pattern: &#34;^[A-Za-z0-9_-]{1,128}$&#34; origin array of (number) | null No The point the maps start from, in mm. Default: the centre of the body’s bounds. plane Plane No The plane the maps lie in. Default: xy. default: &#34;xy&#34; rotation_rad number No The grain’s rotation about the plane’s normal, in radians, positive around the normal: finite, within ±1000000. Default: 0. default: 0.0; minimum: -1000000.0; maximum: 1000000.0; format: &#34;double&#34; scale number No The repeat scale: 0.001 to 1000. Default: 1. default: 1.0; minimum: 0.001; maximum: 1000.0; format: &#34;double&#34; Structure: origin anyOf 1 — array of (number): minItems: 3; maxItems: 3 Array item — number: minimum: -1.7976931348623157e&#43;308; maximum: 1.7976931348623157e&#43;308 anyOf 2 — null Referenced types Input JSON Schema type Plane &#34;xy&#34; | &#34;yz&#34; | &#34;zx&#34;">
+	<meta itemprop="wordCount" content="1554">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="render.library.surface.prepare">
-	<meta name="twitter:description" content="Prepare Authored Surface Maps
-Registry JSON Exact engine.describe JSON Input JSON Schema Prepare a library surface’s original maps as a temporary planar binding on a body, for the GPU path tracer, and as the source `render.library.surface.bind` saves. Nothing in the design changes. Height and displacement maps and true anisotropy are not included. The body must be opaque.
-Field Type Required here Description / constraints body_index integer Yes The body’s place in the render scene, as `render.library.targets` gives it, from 0.; minimum: 0; format: &#34;uint&#34; body_name string Yes The body’s exact name, which must be the one at `body_index`. id string Yes The surface, as `render.library.list` gives its id (`SURF-…`).; pattern: &#34;^[A-Za-z0-9_-]{1,128}$&#34; origin array&lt;number&gt; | null No The point the maps start from, in mm. Default: the centre of the body’s bounds. plane Plane No The plane the maps lie in. Default: xy.; default: &#34;xy&#34; rotation_rad number No The grain’s rotation about the plane’s normal, in radians, positive around the normal: finite, within ±1000000. Default: 0.; default: 0.0; minimum: -1000000.0; maximum: 1000000.0; format: &#34;double&#34; scale number No The repeat scale: 0.001 to 1000. Default: 1.; default: 1.0; minimum: 0.001; maximum: 1000.0; format: &#34;double&#34; Structure: origin anyOf 1 — array&lt;number&gt;: minItems: 3; maxItems: 3 Array item — number: minimum: -1.7976931348623157e&#43;308; maximum: 1.7976931348623157e&#43;308 anyOf 2 — null Referenced types Plane &#34;xy&#34; \| &#34;yz&#34; \| &#34;zx&#34;">
+	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Prepare a library surface’s original maps as a temporary planar binding on a body, for the GPU path tracer, and as the source `render.library.surface.bind` saves. Nothing in the design changes. Height and displacement maps and true anisotropy are not included. The body must be opaque.
+Field Type Required here Description / constraints body_index integer Yes The body’s place in the render scene, as `render.library.targets` gives it, from 0. minimum: 0; format: &#34;uint&#34; body_name string Yes The body’s exact name, which must be the one at `body_index`. id string Yes The surface, as `render.library.list` gives its id (`SURF-…`). pattern: &#34;^[A-Za-z0-9_-]{1,128}$&#34; origin array of (number) | null No The point the maps start from, in mm. Default: the centre of the body’s bounds. plane Plane No The plane the maps lie in. Default: xy. default: &#34;xy&#34; rotation_rad number No The grain’s rotation about the plane’s normal, in radians, positive around the normal: finite, within ±1000000. Default: 0. default: 0.0; minimum: -1000000.0; maximum: 1000000.0; format: &#34;double&#34; scale number No The repeat scale: 0.001 to 1000. Default: 1. default: 1.0; minimum: 0.001; maximum: 1000.0; format: &#34;double&#34; Structure: origin anyOf 1 — array of (number): minItems: 3; maxItems: 3 Array item — number: minimum: -1.7976931348623157e&#43;308; maximum: 1.7976931348623157e&#43;308 anyOf 2 — null Referenced types Input JSON Schema type Plane &#34;xy&#34; | &#34;yz&#34; | &#34;zx&#34;">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
 
   
 
@@ -232,8 +228,8 @@ Field Type Required here Description / constraints body_index integer Yes The bo
 
 
 <aside class="reference-sidebar" aria-label="API navigation">
-  <details open>
-    <summary>API navigation</summary>
+  <details>
+    <summary>API navigation · 0.50.0</summary>
     <nav>
       <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
       <p class="reference-nav-label">Version</p>
@@ -474,10 +470,8 @@ Field Type Required here Description / constraints body_index integer Yes The bo
   <h1>render.library.surface.prepare</h1>
   
   
-  <div class="reference-markdown"><p>Prepare Authored Surface Maps</p>
-<p><a href="/tool.cad.reference/solidcraft/0.50.0/commands/render.library.surface.prepare.json">Registry JSON</a>
-</p>
-<p><a href="/tool.cad.reference/solidcraft/0.50.0/describe/render.library.surface.prepare.json">Exact engine.describe JSON</a>
+  <div class="reference-markdown"><p><a href="/tool.cad.reference/solidcraft/0.50.0/commands/render.library.surface.prepare.json">Registry JSON</a>
+ · <a href="/tool.cad.reference/solidcraft/0.50.0/describe/render.library.surface.prepare.json">Exact engine.describe JSON</a>
 </p>
 <h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
     <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Prepare a library surface&rsquo;s original maps as a temporary planar binding on a body, for the GPU path tracer, and as the source `render.library.surface.bind` saves. Nothing in the design changes. Height and displacement maps and true anisotropy are not included. The body must be opaque.</p>
@@ -495,7 +489,7 @@ Field Type Required here Description / constraints body_index integer Yes The bo
 					<td><code>body_index</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The body&rsquo;s place in the render scene, as `render.library.targets` gives it, from 0.; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The body&rsquo;s place in the render scene, as `render.library.targets` gives it, from 0. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>body_name</code></td>
@@ -507,37 +501,38 @@ Field Type Required here Description / constraints body_index integer Yes The bo
 					<td><code>id</code></td>
 					<td><code>string</code></td>
 					<td>Yes</td>
-					<td>The surface, as `render.library.list` gives its id (`SURF-…`).; pattern: <code>&quot;^[A-Za-z0-9_-]{1,128}$&quot;</code></td>
+					<td>The surface, as `render.library.list` gives its id (`SURF-…`). pattern: <code>&quot;^[A-Za-z0-9_-]{1,128}$&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>origin</code></td>
-					<td><code>array&lt;number&gt; | null</code></td>
+					<td><code>array</code> of (<code>number</code>) | <code>null</code></td>
 					<td>No</td>
 					<td>The point the maps start from, in mm. Default: the centre of the body&rsquo;s bounds.</td>
 			</tr>
 			<tr>
 					<td><code>plane</code></td>
-					<td><code>Plane</code></td>
+					<td><a href="#input-json-schema-type-plane"><code>Plane</code></a>
+</td>
 					<td>No</td>
-					<td>The plane the maps lie in. Default: xy.; default: <code>&quot;xy&quot;</code></td>
+					<td>The plane the maps lie in. Default: xy. default: <code>&quot;xy&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>rotation_rad</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>The grain&rsquo;s rotation about the plane&rsquo;s normal, in radians, positive around the normal: finite, within ±1000000. Default: 0.; default: <code>0.0</code>; minimum: <code>-1000000.0</code>; maximum: <code>1000000.0</code>; format: <code>&quot;double&quot;</code></td>
+					<td>The grain&rsquo;s rotation about the plane&rsquo;s normal, in radians, positive around the normal: finite, within ±1000000. Default: 0. default: <code>0.0</code>; minimum: <code>-1000000.0</code>; maximum: <code>1000000.0</code>; format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>scale</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>The repeat scale: 0.001 to 1000. Default: 1.; default: <code>1.0</code>; minimum: <code>0.001</code>; maximum: <code>1000.0</code>; format: <code>&quot;double&quot;</code></td>
+					<td>The repeat scale: 0.001 to 1000. Default: 1. default: <code>1.0</code>; minimum: <code>0.001</code>; maximum: <code>1000.0</code>; format: <code>&quot;double&quot;</code></td>
 			</tr>
 	</tbody>
 </table>
 <h3 data-hextra-search-id="structure-origin">Structure: <code>origin</code><span class="hx:absolute hx:-mt-20" id="structure-origin"></span>
     <a href="#structure-origin" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code>: minimum: <code>-1.7976931348623157e+308</code>; maximum: <code>1.7976931348623157e+308</code></li>
 </ul>
@@ -545,8 +540,8 @@ Field Type Required here Description / constraints body_index integer Yes The bo
 <li><code>anyOf 2</code> — <code>null</code></li>
 </ul>
 <h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
-    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="plane"><code>Plane</code><span class="hx:absolute hx:-mt-20" id="plane"></span>
-    <a href="#plane" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>&quot;xy&quot; \| &quot;yz&quot; \| &quot;zx&quot;</code></p>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="input-json-schema-type-plane">Input JSON Schema type Plane<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-plane"></span>
+    <a href="#input-json-schema-type-plane" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>&quot;xy&quot;</code> | <code>&quot;yz&quot;</code> | <code>&quot;zx&quot;</code></p>
 <p>Which plane a surface&rsquo;s maps lie in.</p>
 <ul>
 <li><code>oneOf 1</code> — <code>&quot;xy&quot;</code>: The XY plane, repeating along X and Y.</li>
@@ -672,7 +667,7 @@ Field Type Required here Description / constraints body_index integer Yes The bo
 	<tbody>
 			<tr>
 					<td><code>compatible_saved_methods</code></td>
-					<td><code>array&lt;string&gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>The setups the maps can be saved in: both in a build with the bundled render library, none without.</td>
 			</tr>
@@ -702,7 +697,7 @@ Field Type Required here Description / constraints body_index integer Yes The bo
 			</tr>
 			<tr>
 					<td><code>omitted</code></td>
-					<td><code>array&lt;string&gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>Yes</td>
 					<td>What the binding leaves out.</td>
 			</tr>
@@ -716,7 +711,7 @@ Field Type Required here Description / constraints body_index integer Yes The bo
 					<td><code>revision</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The design&rsquo;s revision the body was read at.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The design&rsquo;s revision the body was read at. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>source_maps</code></td>
@@ -726,7 +721,8 @@ Field Type Required here Description / constraints body_index integer Yes The bo
 			</tr>
 			<tr>
 					<td><code>texture</code></td>
-					<td><code>PreparedTexture</code></td>
+					<td><a href="#output-json-schema-type-preparedtexture"><code>PreparedTexture</code></a>
+</td>
 					<td>Yes</td>
 					<td>The binding, as `render.library.surface.bind` and the GPU render take it.</td>
 			</tr>
@@ -744,7 +740,7 @@ Field Type Required here Description / constraints body_index integer Yes The bo
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
-					<td><code>array&lt;string&gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
 			</tr>
@@ -763,8 +759,8 @@ Field Type Required here Description / constraints body_index integer Yes The bo
 <li><code>Array item</code> — <code>string</code></li>
 </ul>
 <h3 data-hextra-search-id="referenced-types-1">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types-1"></span>
-    <a href="#referenced-types-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="preparedtexture"><code>PreparedTexture</code><span class="hx:absolute hx:-mt-20" id="preparedtexture"></span>
-    <a href="#preparedtexture" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+    <a href="#referenced-types-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="output-json-schema-type-preparedtexture">Output JSON Schema type PreparedTexture<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-preparedtexture"></span>
+    <a href="#output-json-schema-type-preparedtexture" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
 <p>A planar binding of a surface&rsquo;s maps to a body.</p>
 <table>
 	<thead>
@@ -792,7 +788,7 @@ Field Type Required here Description / constraints body_index integer Yes The bo
 					<td><code>body_index</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The body&rsquo;s place in the render scene.; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The body&rsquo;s place in the render scene. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>body_name</code></td>
@@ -828,7 +824,7 @@ Field Type Required here Description / constraints body_index integer Yes The bo
 					<td><code>normal_strength</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>Always 1.; format: <code>&quot;double&quot;</code></td>
+					<td>Always 1. format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>roughness_linear</code></td>

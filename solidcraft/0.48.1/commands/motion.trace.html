@@ -9,19 +9,16 @@
 <link rel="apple-touch-icon" href="/tool.cad.reference/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/site.webmanifest" rel="manifest" />
 <title>motion.trace – CAD Reference</title>
-  <meta name="description" content="Motion Trace
-Registry JSON Exact engine.describe JSON Input JSON Schema Trace a point on a part as a motion study plays or a joint is driven, on a copy: the design is not changed.
-Field Type Required here Description / constraints occurrence number | string | array&lt;integer&gt; Yes The part the point is on: an occurrence’s id (a number) or name (0 or “root”: the root), at its first placement, or an occurrence path of ids (one instance inside sub-assemblies, at most 64). point array&lt;number&gt; | object Yes The traced point, in world coordinates (mm) where the parts are placed now: [x, y, z] or {x, y, z}, smaller than 1e7 mm from the origin. from JointValue No With `joint`: the value the motion starts at. index integer | null No With `joint`: which of its values is driven (0 for a revolute’s angle), below the joint’s value count. Default: 0.; default: null; minimum: 0; format: &#34;uint64&#34; joint JointRef No The joint to drive, with `from` and `to`. samples number No How many points the motion is sampled at: 2 to 500 (a fraction rounds). Default: the study’s steps &#43; 1, or 100 for a joint.; minimum: 2; maximum: 500.0 study number | string No The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. to JointValue No With `joint`: the value the motion ends at. Structure: occurrence anyOf 1 — number \| string anyOf 2 — array&lt;integer&gt;: maxItems: 64 Array item — integer: minimum: 0 Structure: point anyOf 1 — array&lt;number&gt;: minItems: 3; maxItems: 3 Array item — number anyOf 2 — object x — number (required in this object) y — number (required in this object) z — number (required in this object) Referenced types JointRef number \| string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.48.1/commands/motion.trace.html" itemprop="url" />
+  <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Trace a point on a part as a motion study plays or a joint is driven, on a copy: the design is not changed.
+Field Type Required here Description / constraints occurrence number | string | array of (integer) Yes The part the point is on: an occurrence’s id (a number) or name (0 or “root”: the root), at its first placement, or an occurrence path of ids (one instance inside sub-assemblies, at most 64). point array of (number) | object Yes The traced point, in world coordinates (mm) where the parts are placed now: [x, y, z] or {x, y, z}, smaller than 1e7 mm from the origin. from JointValue No With `joint`: the value the motion starts at. index integer | null No With `joint`: which of its values is driven (0 for a revolute’s angle), below the joint’s value count. Default: 0. default: null; minimum: 0; format: &#34;uint64&#34; joint JointRef No The joint to drive, with `from` and `to`. samples number No How many points the motion is sampled at: 2 to 500 (a fraction rounds). Default: the study’s steps &#43; 1, or 100 for a joint. minimum: 2; maximum: 500.0 study number | string No The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. to JointValue No With `joint`: the value the motion ends at. Structure: occurrence anyOf 1 — number \| string anyOf 2 — array of (integer): maxItems: 64 Array item — integer: minimum: 0 Structure: point anyOf 1 — array of (number): minItems: 3; maxItems: 3 Array item — number anyOf 2 — object x — number (required in this object) y — number (required in this object) z — number (required in this object) Referenced types Input JSON Schema type JointRef number \| string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/solidcraft/0.48.1/commands/motion.trace.html" itemprop="url" />
 
 <meta property="og:title" content="motion.trace">
 <meta
   property="og:description"
   content="
     
-      Motion Trace
-Registry JSON
-
-Exact engine.describe JSON
+      Registry JSON
+ · Exact engine.describe JSON
 
 Input JSON Schema
     Trace a point on a part as a motion study plays or a joint is driven, on a copy: the design is not changed.
@@ -37,19 +34,20 @@ Input JSON Schema
 	
 			
 					occurrence
-					number | string | array&lt;integer&gt;
+					number | string | array of (integer)
 					Yes
 					The part the point is on: an occurrence&rsquo;s id (a number) or name (0 or &ldquo;root&rdquo;: the root), at its first placement, or an occurrence path of ids (one instance inside sub-assemblies, at most 64).
 			
 			
 					point
-					array&lt;number&gt; | object
+					array of (number) | object
 					Yes
 					The traced point, in world coordinates (mm) where the parts are placed now: [x, y, z] or {x, y, z}, smaller than 1e7 mm from the origin.
 			
 			
 					from
 					JointValue
+
 					No
 					With `joint`: the value the motion starts at.
 			
@@ -57,11 +55,12 @@ Input JSON Schema
 					index
 					integer | null
 					No
-					With `joint`: which of its values is driven (0 for a revolute&rsquo;s angle), below the joint&rsquo;s value count. Default: 0.; default: null; minimum: 0; format: &quot;uint64&quot;
+					With `joint`: which of its values is driven (0 for a revolute&rsquo;s angle), below the joint&rsquo;s value count. Default: 0. default: null; minimum: 0; format: &quot;uint64&quot;
 			
 			
 					joint
 					JointRef
+
 					No
 					The joint to drive, with `from` and `to`.
 			
@@ -69,7 +68,7 @@ Input JSON Schema
 					samples
 					number
 					No
-					How many points the motion is sampled at: 2 to 500 (a fraction rounds). Default: the study&rsquo;s steps &#43; 1, or 100 for a joint.; minimum: 2; maximum: 500.0
+					How many points the motion is sampled at: 2 to 500 (a fraction rounds). Default: the study&rsquo;s steps &#43; 1, or 100 for a joint. minimum: 2; maximum: 500.0
 			
 			
 					study
@@ -80,6 +79,7 @@ Input JSON Schema
 			
 					to
 					JointValue
+
 					No
 					With `joint`: the value the motion ends at.
 			
@@ -88,7 +88,7 @@ Input JSON Schema
 Structure: occurrence
     
 anyOf 1 — number \| string
-anyOf 2 — array&lt;integer&gt;: maxItems: 64
+anyOf 2 — array of (integer): maxItems: 64
 
 Array item — integer: minimum: 0
 
@@ -96,7 +96,7 @@ Array item — integer: minimum: 0
 
 Structure: point
     
-anyOf 1 — array&lt;number&gt;: minItems: 3; maxItems: 3
+anyOf 1 — array of (number): minItems: 3; maxItems: 3
 
 Array item — number
 
@@ -110,7 +110,7 @@ z — number (required in this object)
 
 
 Referenced types
-    JointRef
+    Input JSON Schema type JointRef
     number \| string
     
   ">
@@ -125,18 +125,16 @@ Referenced types
 
 
 	<meta itemprop="name" content="motion.trace">
-	<meta itemprop="description" content="Motion Trace
-Registry JSON Exact engine.describe JSON Input JSON Schema Trace a point on a part as a motion study plays or a joint is driven, on a copy: the design is not changed.
-Field Type Required here Description / constraints occurrence number | string | array&lt;integer&gt; Yes The part the point is on: an occurrence’s id (a number) or name (0 or “root”: the root), at its first placement, or an occurrence path of ids (one instance inside sub-assemblies, at most 64). point array&lt;number&gt; | object Yes The traced point, in world coordinates (mm) where the parts are placed now: [x, y, z] or {x, y, z}, smaller than 1e7 mm from the origin. from JointValue No With `joint`: the value the motion starts at. index integer | null No With `joint`: which of its values is driven (0 for a revolute’s angle), below the joint’s value count. Default: 0.; default: null; minimum: 0; format: &#34;uint64&#34; joint JointRef No The joint to drive, with `from` and `to`. samples number No How many points the motion is sampled at: 2 to 500 (a fraction rounds). Default: the study’s steps &#43; 1, or 100 for a joint.; minimum: 2; maximum: 500.0 study number | string No The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. to JointValue No With `joint`: the value the motion ends at. Structure: occurrence anyOf 1 — number \| string anyOf 2 — array&lt;integer&gt;: maxItems: 64 Array item — integer: minimum: 0 Structure: point anyOf 1 — array&lt;number&gt;: minItems: 3; maxItems: 3 Array item — number anyOf 2 — object x — number (required in this object) y — number (required in this object) z — number (required in this object) Referenced types JointRef number \| string">
-	<meta itemprop="wordCount" content="1669">
+	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Trace a point on a part as a motion study plays or a joint is driven, on a copy: the design is not changed.
+Field Type Required here Description / constraints occurrence number | string | array of (integer) Yes The part the point is on: an occurrence’s id (a number) or name (0 or “root”: the root), at its first placement, or an occurrence path of ids (one instance inside sub-assemblies, at most 64). point array of (number) | object Yes The traced point, in world coordinates (mm) where the parts are placed now: [x, y, z] or {x, y, z}, smaller than 1e7 mm from the origin. from JointValue No With `joint`: the value the motion starts at. index integer | null No With `joint`: which of its values is driven (0 for a revolute’s angle), below the joint’s value count. Default: 0. default: null; minimum: 0; format: &#34;uint64&#34; joint JointRef No The joint to drive, with `from` and `to`. samples number No How many points the motion is sampled at: 2 to 500 (a fraction rounds). Default: the study’s steps &#43; 1, or 100 for a joint. minimum: 2; maximum: 500.0 study number | string No The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. to JointValue No With `joint`: the value the motion ends at. Structure: occurrence anyOf 1 — number \| string anyOf 2 — array of (integer): maxItems: 64 Array item — integer: minimum: 0 Structure: point anyOf 1 — array of (number): minItems: 3; maxItems: 3 Array item — number anyOf 2 — object x — number (required in this object) y — number (required in this object) z — number (required in this object) Referenced types Input JSON Schema type JointRef number \| string">
+	<meta itemprop="wordCount" content="1700">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="motion.trace">
-	<meta name="twitter:description" content="Motion Trace
-Registry JSON Exact engine.describe JSON Input JSON Schema Trace a point on a part as a motion study plays or a joint is driven, on a copy: the design is not changed.
-Field Type Required here Description / constraints occurrence number | string | array&lt;integer&gt; Yes The part the point is on: an occurrence’s id (a number) or name (0 or “root”: the root), at its first placement, or an occurrence path of ids (one instance inside sub-assemblies, at most 64). point array&lt;number&gt; | object Yes The traced point, in world coordinates (mm) where the parts are placed now: [x, y, z] or {x, y, z}, smaller than 1e7 mm from the origin. from JointValue No With `joint`: the value the motion starts at. index integer | null No With `joint`: which of its values is driven (0 for a revolute’s angle), below the joint’s value count. Default: 0.; default: null; minimum: 0; format: &#34;uint64&#34; joint JointRef No The joint to drive, with `from` and `to`. samples number No How many points the motion is sampled at: 2 to 500 (a fraction rounds). Default: the study’s steps &#43; 1, or 100 for a joint.; minimum: 2; maximum: 500.0 study number | string No The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. to JointValue No With `joint`: the value the motion ends at. Structure: occurrence anyOf 1 — number \| string anyOf 2 — array&lt;integer&gt;: maxItems: 64 Array item — integer: minimum: 0 Structure: point anyOf 1 — array&lt;number&gt;: minItems: 3; maxItems: 3 Array item — number anyOf 2 — object x — number (required in this object) y — number (required in this object) z — number (required in this object) Referenced types JointRef number \| string">
+	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Trace a point on a part as a motion study plays or a joint is driven, on a copy: the design is not changed.
+Field Type Required here Description / constraints occurrence number | string | array of (integer) Yes The part the point is on: an occurrence’s id (a number) or name (0 or “root”: the root), at its first placement, or an occurrence path of ids (one instance inside sub-assemblies, at most 64). point array of (number) | object Yes The traced point, in world coordinates (mm) where the parts are placed now: [x, y, z] or {x, y, z}, smaller than 1e7 mm from the origin. from JointValue No With `joint`: the value the motion starts at. index integer | null No With `joint`: which of its values is driven (0 for a revolute’s angle), below the joint’s value count. Default: 0. default: null; minimum: 0; format: &#34;uint64&#34; joint JointRef No The joint to drive, with `from` and `to`. samples number No How many points the motion is sampled at: 2 to 500 (a fraction rounds). Default: the study’s steps &#43; 1, or 100 for a joint. minimum: 2; maximum: 500.0 study number | string No The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. to JointValue No With `joint`: the value the motion ends at. Structure: occurrence anyOf 1 — number \| string anyOf 2 — array of (integer): maxItems: 64 Array item — integer: minimum: 0 Structure: point anyOf 1 — array of (number): minItems: 3; maxItems: 3 Array item — number anyOf 2 — object x — number (required in this object) y — number (required in this object) z — number (required in this object) Referenced types Input JSON Schema type JointRef number \| string">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
 
   
 
@@ -253,8 +251,8 @@ Field Type Required here Description / constraints occurrence number | string | 
 
 
 <aside class="reference-sidebar" aria-label="API navigation">
-  <details open>
-    <summary>API navigation</summary>
+  <details>
+    <summary>API navigation · 0.48.1</summary>
     <nav>
       <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
       <p class="reference-nav-label">Version</p>
@@ -491,10 +489,8 @@ Field Type Required here Description / constraints occurrence number | string | 
   <h1>motion.trace</h1>
   
   
-  <div class="reference-markdown"><p>Motion Trace</p>
-<p><a href="/tool.cad.reference/solidcraft/0.48.1/commands/motion.trace.json">Registry JSON</a>
-</p>
-<p><a href="/tool.cad.reference/solidcraft/0.48.1/describe/motion.trace.json">Exact engine.describe JSON</a>
+  <div class="reference-markdown"><p><a href="/tool.cad.reference/solidcraft/0.48.1/commands/motion.trace.json">Registry JSON</a>
+ · <a href="/tool.cad.reference/solidcraft/0.48.1/describe/motion.trace.json">Exact engine.describe JSON</a>
 </p>
 <h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
     <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Trace a point on a part as a motion study plays or a joint is driven, on a copy: the design is not changed.</p>
@@ -510,19 +506,20 @@ Field Type Required here Description / constraints occurrence number | string | 
 	<tbody>
 			<tr>
 					<td><code>occurrence</code></td>
-					<td><code>number | string | array&lt;integer&gt;</code></td>
+					<td><code>number | string</code> | <code>array</code> of (<code>integer</code>)</td>
 					<td>Yes</td>
 					<td>The part the point is on: an occurrence&rsquo;s id (a number) or name (0 or &ldquo;root&rdquo;: the root), at its first placement, or an occurrence path of ids (one instance inside sub-assemblies, at most 64).</td>
 			</tr>
 			<tr>
 					<td><code>point</code></td>
-					<td><code>array&lt;number&gt; | object</code></td>
+					<td><code>array</code> of (<code>number</code>) | <code>object</code></td>
 					<td>Yes</td>
 					<td>The traced point, in world coordinates (mm) where the parts are placed now: [x, y, z] or {x, y, z}, smaller than 1e7 mm from the origin.</td>
 			</tr>
 			<tr>
 					<td><code>from</code></td>
-					<td><code>JointValue</code></td>
+					<td><a href="#input-json-schema-type-jointvalue"><code>JointValue</code></a>
+</td>
 					<td>No</td>
 					<td>With `joint`: the value the motion starts at.</td>
 			</tr>
@@ -530,11 +527,12 @@ Field Type Required here Description / constraints occurrence number | string | 
 					<td><code>index</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>With `joint`: which of its values is driven (0 for a revolute&rsquo;s angle), below the joint&rsquo;s value count. Default: 0.; default: <code>null</code>; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>With `joint`: which of its values is driven (0 for a revolute&rsquo;s angle), below the joint&rsquo;s value count. Default: 0. default: <code>null</code>; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>joint</code></td>
-					<td><code>JointRef</code></td>
+					<td><a href="#input-json-schema-type-jointref"><code>JointRef</code></a>
+</td>
 					<td>No</td>
 					<td>The joint to drive, with `from` and `to`.</td>
 			</tr>
@@ -542,7 +540,7 @@ Field Type Required here Description / constraints occurrence number | string | 
 					<td><code>samples</code></td>
 					<td><code>number</code></td>
 					<td>No</td>
-					<td>How many points the motion is sampled at: 2 to 500 (a fraction rounds). Default: the study&rsquo;s steps + 1, or 100 for a joint.; minimum: <code>2</code>; maximum: <code>500.0</code></td>
+					<td>How many points the motion is sampled at: 2 to 500 (a fraction rounds). Default: the study&rsquo;s steps + 1, or 100 for a joint. minimum: <code>2</code>; maximum: <code>500.0</code></td>
 			</tr>
 			<tr>
 					<td><code>study</code></td>
@@ -552,7 +550,8 @@ Field Type Required here Description / constraints occurrence number | string | 
 			</tr>
 			<tr>
 					<td><code>to</code></td>
-					<td><code>JointValue</code></td>
+					<td><a href="#input-json-schema-type-jointvalue"><code>JointValue</code></a>
+</td>
 					<td>No</td>
 					<td>With `joint`: the value the motion ends at.</td>
 			</tr>
@@ -561,7 +560,7 @@ Field Type Required here Description / constraints occurrence number | string | 
 <h3 data-hextra-search-id="structure-occurrence">Structure: <code>occurrence</code><span class="hx:absolute hx:-mt-20" id="structure-occurrence"></span>
     <a href="#structure-occurrence" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
 <li><code>anyOf 1</code> — <code>number \| string</code></li>
-<li><code>anyOf 2</code> — <code>array&lt;integer&gt;</code>: maxItems: <code>64</code>
+<li><code>anyOf 2</code> — <code>array</code> of (<code>integer</code>): maxItems: <code>64</code>
 <ul>
 <li><code>Array item</code> — <code>integer</code>: minimum: <code>0</code></li>
 </ul>
@@ -569,7 +568,7 @@ Field Type Required here Description / constraints occurrence number | string | 
 </ul>
 <h3 data-hextra-search-id="structure-point">Structure: <code>point</code><span class="hx:absolute hx:-mt-20" id="structure-point"></span>
     <a href="#structure-point" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>anyOf 1</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>anyOf 1</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>
@@ -583,11 +582,11 @@ Field Type Required here Description / constraints occurrence number | string | 
 </li>
 </ul>
 <h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
-    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="jointref"><code>JointRef</code><span class="hx:absolute hx:-mt-20" id="jointref"></span>
-    <a href="#jointref" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="input-json-schema-type-jointref">Input JSON Schema type JointRef<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-jointref"></span>
+    <a href="#input-json-schema-type-jointref" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
 <p>A joint&rsquo;s id (a number) or its name.</p>
-<h4 data-hextra-search-id="jointvalue"><code>JointValue</code><span class="hx:absolute hx:-mt-20" id="jointvalue"></span>
-    <a href="#jointvalue" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-jointvalue">Input JSON Schema type JointValue<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-jointvalue"></span>
+    <a href="#input-json-schema-type-jointvalue" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number</code> | <code>string</code></p>
 <p>A number (degrees for an angle, mm for a distance; below 1e9 in size), or an expression (text) over the design&rsquo;s parameters, such as &ldquo;width / 2&rdquo; or &ldquo;30 deg&rdquo;.</p>
 <ul>
 <li><code>anyOf 1</code> — <code>number</code>: exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></li>
@@ -749,7 +748,7 @@ Field Type Required here Description / constraints occurrence number | string | 
 			</tr>
 			<tr>
 					<td><code>points</code></td>
-					<td><code>array&lt;array&lt;number&gt;&gt;</code></td>
+					<td><code>array</code> of (<code>array</code> of (<code>number</code>))</td>
 					<td>Yes</td>
 					<td>The point&rsquo;s world positions, one per sample, in mm.</td>
 			</tr>
@@ -757,23 +756,25 @@ Field Type Required here Description / constraints occurrence number | string | 
 					<td><code>samples</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many samples were taken.; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many samples were taken. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>stopped_at</code></td>
 					<td><code>integer | null</code></td>
 					<td>Yes</td>
-					<td>The sample where the motion stopped short, or `null`: the trace ends there.; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>The sample where the motion stopped short, or `null`: the trace ends there. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>stopped_by_contact</code></td>
-					<td><code>ContactStop | null</code></td>
+					<td><a href="#output-json-schema-type-contactstop"><code>ContactStop</code></a>
+ | <code>null</code></td>
 					<td>Yes</td>
 					<td>Where contact stopped the joints, or `null`.</td>
 			</tr>
 			<tr>
 					<td><code>stopped_by_loop</code></td>
-					<td><code>LoopStop | null</code></td>
+					<td><a href="#output-json-schema-type-loopstop"><code>LoopStop</code></a>
+ | <code>null</code></td>
 					<td>Yes</td>
 					<td>Where a loop stopped the joints, or `null`.</td>
 			</tr>
@@ -785,7 +786,7 @@ Field Type Required here Description / constraints occurrence number | string | 
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
-					<td><code>array&lt;string&gt;</code></td>
+					<td><code>array</code> of (<code>string</code>)</td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
 			</tr>
@@ -797,7 +798,7 @@ Field Type Required here Description / constraints occurrence number | string | 
 </ul>
 <h3 data-hextra-search-id="structure-points">Structure: <code>points</code><span class="hx:absolute hx:-mt-20" id="structure-points"></span>
     <a href="#structure-points" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>Array item</code> — <code>array&lt;number&gt;</code>: minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>Array item</code> — <code>array</code> of (<code>number</code>): minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code>: format: <code>&quot;double&quot;</code></li>
 </ul>
@@ -805,17 +806,19 @@ Field Type Required here Description / constraints occurrence number | string | 
 </ul>
 <h3 data-hextra-search-id="structure-stopped_by_contact">Structure: <code>stopped_by_contact</code><span class="hx:absolute hx:-mt-20" id="structure-stopped_by_contact"></span>
     <a href="#structure-stopped_by_contact" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>anyOf 1</code> — <code>ContactStop</code></li>
+<li><code>anyOf 1</code> — <a href="#output-json-schema-type-contactstop"><code>ContactStop</code></a>
+</li>
 <li><code>anyOf 2</code> — <code>null</code></li>
 </ul>
 <h3 data-hextra-search-id="structure-stopped_by_loop">Structure: <code>stopped_by_loop</code><span class="hx:absolute hx:-mt-20" id="structure-stopped_by_loop"></span>
     <a href="#structure-stopped_by_loop" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>anyOf 1</code> — <code>LoopStop</code></li>
+<li><code>anyOf 1</code> — <a href="#output-json-schema-type-loopstop"><code>LoopStop</code></a>
+</li>
 <li><code>anyOf 2</code> — <code>null</code></li>
 </ul>
 <h3 data-hextra-search-id="referenced-types-1">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types-1"></span>
-    <a href="#referenced-types-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="contactstop"><code>ContactStop</code><span class="hx:absolute hx:-mt-20" id="contactstop"></span>
-    <a href="#contactstop" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+    <a href="#referenced-types-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="output-json-schema-type-contactstop">Output JSON Schema type ContactStop<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-contactstop"></span>
+    <a href="#output-json-schema-type-contactstop" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
 <p>Where contact stopped the joints: two parts touched.</p>
 <table>
 	<thead>
@@ -843,7 +846,7 @@ Field Type Required here Description / constraints occurrence number | string | 
 					<td><code>fraction</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>How far the joints got towards the values asked for, from 0 to 1.; format: <code>&quot;double&quot;</code></td>
+					<td>How far the joints got towards the values asked for, from 0 to 1. format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>finished_sketch</code></td>
@@ -853,8 +856,8 @@ Field Type Required here Description / constraints occurrence number | string | 
 			</tr>
 	</tbody>
 </table>
-<h4 data-hextra-search-id="loopstop"><code>LoopStop</code><span class="hx:absolute hx:-mt-20" id="loopstop"></span>
-    <a href="#loopstop" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<h4 data-hextra-search-id="output-json-schema-type-loopstop">Output JSON Schema type LoopStop<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-loopstop"></span>
+    <a href="#output-json-schema-type-loopstop" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
 <p>Where a closed loop of joints could no longer close.</p>
 <table>
 	<thead>
@@ -870,7 +873,7 @@ Field Type Required here Description / constraints occurrence number | string | 
 					<td><code>fraction</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>How far the joints got towards the values asked for, from 0 to 1.; format: <code>&quot;double&quot;</code></td>
+					<td>How far the joints got towards the values asked for, from 0 to 1. format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>joint</code></td>
