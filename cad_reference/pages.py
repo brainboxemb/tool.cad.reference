@@ -77,6 +77,9 @@ def render_scope(source, target, lane):
                 old = item["schema_compared_to"]
                 delta = json.loads((base / f"schema-changes-from-{old}.json").read_text(encoding="utf-8"))
                 changes += schema_diff_html(delta, old)
+            if changes:
+                (base / "changes.html").write_text(page(f"{backend} {version} changes", '<nav><a href="./">Version catalog</a></nav><h1>Version changes</h1>' + changes), encoding="utf-8")
+                changes = '<p><a class="api-button" href="changes.html">Compare with previous release →</a></p>'
             content = f'<nav><a href="../../">Reference index</a> · <a href="index.json">Command index (JSON)</a> · <a href="SOURCE.md">Source evidence</a></nav><h1>{escape(backend)} {escape(version)}</h1><p>{len(ids)} registered commands. Registry metadata does not prove runtime behavior.</p>{changes}{registry}'
             (base / "index.html").write_text(page(f"{backend} {version}", content), encoding="utf-8")
         parts.append("</ul>")
