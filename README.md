@@ -30,3 +30,7 @@ python -m cad_reference capture --image IMAGE --version X.Y.Z --upstream-commit 
 Use `python -m cad_reference --help` for verification, targeted describe capture and comparison. Never overwrite accepted evidence. Commit new snapshots through a PR; CI generates adjacent-version differences automatically. Registry changes do not prove behavioral or binary compatibility.
 
 No Forge dependency at runtime. Forge retains its existing copies until a separate consumer migration has been tested.
+
+## Developer website
+
+The Pages workflow assembles both generated build scopes into one `gh-pages` tree. It renders a searchable catalog and individual command pages, including raw JSON and captured typed contracts where available. To activate public hosting, set **Settings → Pages → Build and deployment → Source → GitHub Actions**, then run the **Pages** workflow from `main`. Subsequent source builds dispatch it automatically. If Pages is disabled, the generated `gh-pages` branch remains available without claiming a public deployment.

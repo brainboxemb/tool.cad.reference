@@ -46,6 +46,10 @@ def build(source: Path, out: Path) -> None:
                 previous = None
                 continue
             records = load_registry(registry)
+            shutil.copyfile(registry, dest / "commands.json")
+            descriptions = version / "describe"
+            if descriptions.is_dir():
+                shutil.copytree(descriptions, dest / "describe")
             if backend.name == "solidcraft":
                 (dest / "commands.md").write_text(render_commands(normalized_registry(list(records.values()))), encoding="utf-8")
             write_json(dest / "index.json", sorted(records))
