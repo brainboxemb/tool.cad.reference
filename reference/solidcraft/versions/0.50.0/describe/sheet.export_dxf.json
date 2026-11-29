@@ -1,0 +1,282 @@
+[
+  {
+    "id": "sheet.export_dxf",
+    "input": {
+      "$defs": {
+        "DxfCurves": {
+          "description": "exact or arcs, in any case.",
+          "pattern": "^([Ee][Xx][Aa][Cc][Tt]|[Aa][Rr][Cc][Ss])$",
+          "type": "string"
+        },
+        "DxfLayers": {
+          "description": "roles or single, in any case.",
+          "pattern": "^([Rr][Oo][Ll][Ee][Ss]|[Ss][Ii][Nn][Gg][Ll][Ee])$",
+          "type": "string"
+        },
+        "DxfNoteHeight": {
+          "description": "How high a bend note's letters are, in mm.",
+          "maximum": 100.0,
+          "minimum": 0.1,
+          "type": "number"
+        },
+        "DxfProfile": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "required": [
+                "format"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A DXF profile file's path, or the profile itself: {format: \"solidcraft-dxf-profile\", version?, name?, note?, roles?: {<role>: {on?, layer?, color?, linetype?}}}."
+        },
+        "DxfText": {
+          "description": "cut or etch, in any case.",
+          "pattern": "^([Cc][Uu][Tt]|[Ee][Tt][Cc][Hh])$",
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Export a sheet's flat pattern as a DXF drawing (AutoCAD 2000, mm): the outline, the cut-outs,\nthe letters, the bend lines and their notes, each on the layer for its role.",
+      "properties": {
+        "bend_lines": {
+          "default": null,
+          "description": "The bend lines on layers BEND_UP and BEND_DOWN. Default: true; false leaves them out, for\na cutter that would cut them.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "bend_notes": {
+          "default": null,
+          "description": "A note beside each bend line on layer BEND_NOTES, `B1 UP 90\u00b0 R1`. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "body": {
+          "default": null,
+          "description": "The sheet metal body. Default: the last sheet. Not with `per_body`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "curves": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DxfCurves"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "exact: an ellipse as ELLIPSE, splines, text outlines and the other B\u00e9ziers as SPLINE.\narcs: tangent arcs and lines within 0.001 mm, for machines that read only those.\nDefault: exact."
+        },
+        "layers": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DxfLayers"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "roles: the layer for each role. single: every entity on layer 0. Default: roles."
+        },
+        "note_height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DxfNoteHeight"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How high those notes' letters are, in mm. Default: 3; only a call with `bend_notes` uses\nit, but a value out of range is refused either way."
+        },
+        "path": {
+          "default": null,
+          "description": "The file to write. Default (or blank): no file, and the reply holds the DXF text. With\n`per_body`, one file per sheet body, `<path>-<body>.dxf`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "per_body": {
+          "default": null,
+          "description": "A file for every sheet body, or their DXF texts when there is no `path`. Not with `body`.\nDefault: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DxfProfile"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A DXF profile: which layer, colour and linetype each role is written with, and the roles\nleft out. A profile file's path, or the profile itself as an object\n(`docs/formats/dxf-profiles.md`). Default: the standard layers. Not with `layers: single`."
+        },
+        "text": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DxfText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "cut: the letters text cut through the sheet are cut contours on layer TEXT. etch: single\ncontours on layer ETCH, and the sheet keeps its material there. Text machined to a depth\nis always on ETCH. Default: cut."
+        }
+      },
+      "title": "ExportDxfParams",
+      "type": "object"
+    },
+    "label": "Export Flat Pattern as DXF",
+    "output": {
+      "$defs": {
+        "DxfFile": {
+          "description": "One sheet's DXF in a `per_body` reply: the file it wrote, or its text when there is no path.",
+          "properties": {
+            "bends": {
+              "description": "How many bend lines this drawing has.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "body": {
+              "description": "The sheet metal body this drawing is for.",
+              "type": "string"
+            },
+            "dxf": {
+              "description": "The DXF text. Left out when it went to a file.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "path": {
+              "description": "The file this drawing went to. Left out when there is no `path`.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "body",
+            "bends"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "anyOf": [
+        {
+          "description": "The DXF went to `path`.",
+          "properties": {
+            "bends": {
+              "description": "How many bend lines the drawing has, which its notes and bend layers describe.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "param_warnings": {
+              "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "bends"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "No `path`: the DXF text.",
+          "properties": {
+            "bends": {
+              "description": "How many bend lines the drawing has.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "dxf": {
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "param_warnings": {
+              "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "dxf",
+            "bends"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "`per_body`: one entry per sheet body, in the order the design lists them.",
+          "properties": {
+            "files": {
+              "items": {
+                "$ref": "#/$defs/DxfFile"
+              },
+              "type": "array"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "param_warnings": {
+              "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "files"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "What `sheet.export_dxf` returns: the file it wrote, the DXF text, or one of each per sheet body.",
+      "title": "ExportDxfResult"
+    },
+    "params": "body?, path?, curves?: exact|arcs (default exact: an ellipse as ELLIPSE, splines, text outlines and other B\u00e9ziers as SPLINE; arcs: tangent arcs and lines within 0.001 mm, for machines that read only those), text?: cut|etch (default cut: letters that text cut through the sheet are cut contours on layer TEXT; etch: single contours on layer ETCH and the sheet keeps its material there; text machined to a depth is always on ETCH), bend_notes?: bool (default false: a note beside each bend line on layer BEND_NOTES, `B1 UP 90\u00b0 R1`, its angle the included angle when the body's rule has angle_display: included), note_height?: mm (default 3), bend_lines?: bool (default true; false leaves BEND_UP and BEND_DOWN out, for a cutter that would cut them), layers?: roles|single (default roles, the layers below; single: every entity on layer 0), profile?: a DXF profile file's path, or the profile as an object (which layer, colour and linetype each role is written with, and the roles left out; docs/formats/dxf-profiles.md; default: the layers below; not with layers: single), per_body?: bool (a file for every sheet body, `<path>-<body>.dxf`, or their DXF texts without a path \u2192 files: [{body, path | dxf, bends}]; not with `body`) \u2192 DXF (AutoCAD 2000, mm): layers OUTLINE (the outer contour), CUT (what is cut out inside it), TEXT or ETCH (letters), BEND_UP and BEND_DOWN (dashed centre lines), BEND_NOTES, POCKET_<BOTTOM|TOP|INTERNAL>_Z<from>_TO_<to>_MM (one per side and depth), PERFORATION, and FORM_UP and FORM_DOWN (a bead's dashed centreline and footprint, its note `BEAD UP D2 W10` on BEND_NOTES); inner contours come before the outline"
+  }
+]

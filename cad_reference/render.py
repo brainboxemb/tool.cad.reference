@@ -50,6 +50,10 @@ def build(source: Path, out: Path) -> None:
             descriptions = version / "describe"
             if descriptions.is_dir():
                 shutil.copytree(descriptions, dest / "describe")
+            manifest = version / "DESCRIBE_SOURCE.json"
+            if manifest.is_file():
+                shutil.copyfile(manifest, dest / manifest.name)
+                entry["describe"] = json.loads(manifest.read_text(encoding="utf-8"))
             if backend.name == "solidcraft":
                 (dest / "commands.md").write_text(render_commands(normalized_registry(list(records.values()))), encoding="utf-8")
             write_json(dest / "index.json", sorted(records))
