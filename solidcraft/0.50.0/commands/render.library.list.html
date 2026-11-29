@@ -211,8 +211,8 @@ Field Type Required here Description / constraints availability string | null No
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema List a page of one catalog of the built-in render library: each resource’s id and name, its family, its source’s status, and what the app can do with it. Nothing is changed, read from a file or rendered.
 Field Type Required here Description / constraints availability string | null No Which resources: `all`, `usable` (the app can use them now), `specification` (described, not usable) or `blocked`. Physical profiles take only `all`, `usable` or `null`; the other catalogs don’t take `null`. Default: all. default: null; enum: [&#34;all&#34;, &#34;usable&#34;, &#34;specification&#34;, &#34;blocked&#34;, null] kind string No The catalog. Default: surfaces. default: &#34;surfaces&#34;; enum: [&#34;capabilities&#34;, &#34;environments&#34;, &#34;hdr&#34;, &#34;lighting&#34;, &#34;materials&#34;, &#34;native_scenes&#34;, &#34;physical_profiles&#34;, &#34;quality&#34;, &#34;rigs&#34;, &#34;scenes&#34;, &#34;selene_appearances&#34;, &#34;selene_shots&#34;, &#34;surface_manifest&#34;, &#34;surfaces&#34;] limit integer No The most resources on the page: 1 to 128. Default: 48. default: 48; minimum: 1; maximum: 128; format: &#34;uint&#34; offset integer No How many matching resources to skip: at most 4096. Default: 0. default: 0; minimum: 0; maximum: 4096; format: &#34;uint&#34; query string No Text to look for, ignoring case: in a resource’s id, name, family, description, domains, process, intended use and tags, or a physical profile’s id, designation, family and material form. At most 256 bytes, without control characters. Default: every resource. default: &#34;&#34; Exact Input JSON Schema { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;anyOf&#34;: [ { &#34;properties&#34;: { &#34;availability&#34;: { &#34;enum&#34;: [ &#34;all&#34;, &#34;usable&#34;, null ] }, &#34;kind&#34;: { &#34;enum&#34;: [ &#34;physical_profiles&#34; ] } }, &#34;required&#34;: [ &#34;kind&#34; ] }, { &#34;properties&#34;: { &#34;availability&#34;: { &#34;enum&#34;: [ &#34;all&#34;, &#34;usable&#34;, &#34;specification&#34;, &#34;blocked&#34; ] }, &#34;kind&#34;: { &#34;enum&#34;: [ &#34;capabilities&#34;, &#34;environments&#34;, &#34;hdr&#34;, &#34;lighting&#34;, &#34;materials&#34;, &#34;native_scenes&#34;, &#34;quality&#34;, &#34;rigs&#34;, &#34;scenes&#34;, &#34;selene_appearances&#34;, &#34;selene_shots&#34;, &#34;surface_manifest&#34;, &#34;surfaces&#34; ] } } } ], &#34;description&#34;: &#34;List a page of one catalog of the built-in render library: each resource&#39;s id and name, its\nfamily, its source&#39;s status, and what the app can do with it. Nothing is changed, read from a\nfile or rendered.&#34;, &#34;properties&#34;: { &#34;availability&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;Which resources: `all`, `usable` (the app can use them now), `specification` (described,\nnot usable) or `blocked`. Physical profiles take only `all`, `usable` or `null`; the other\ncatalogs don&#39;t take `null`. Default: all.&#34;, &#34;enum&#34;: [ &#34;all&#34;, &#34;usable&#34;, &#34;specification&#34;, &#34;blocked&#34;, null ], &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;kind&#34;: { &#34;default&#34;: &#34;surfaces&#34;, &#34;description&#34;: &#34;The catalog. Default: surfaces.&#34;, &#34;enum&#34;: [ &#34;capabilities&#34;, &#34;environments&#34;, &#34;hdr&#34;, &#34;lighting&#34;, &#34;materials&#34;, &#34;native_scenes&#34;, &#34;physical_profiles&#34;, &#34;quality&#34;, &#34;rigs&#34;, &#34;scenes&#34;, &#34;selene_appearances&#34;, &#34;selene_shots&#34;, &#34;surface_manifest&#34;, &#34;surfaces&#34; ], &#34;type&#34;: &#34;string&#34; }, &#34;limit&#34;: { &#34;default&#34;: 48, &#34;description&#34;: &#34;The most resources on the page: 1 to 128. Default: 48.&#34;, &#34;format&#34;: &#34;uint&#34;, &#34;maximum&#34;: 128, &#34;minimum&#34;: 1, &#34;type&#34;: &#34;integer&#34; }, &#34;offset&#34;: { &#34;default&#34;: 0, &#34;description&#34;: &#34;How many matching resources to skip: at most 4096. Default: 0.&#34;, &#34;format&#34;: &#34;uint&#34;, &#34;maximum&#34;: 4096, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;query&#34;: { &#34;default&#34;: &#34;&#34;, &#34;description&#34;: &#34;Text to look for, ignoring case: in a resource&#39;s id, name, family, description, domains,\nprocess, intended use and tags, or a physical profile&#39;s id, designation, family and\nmaterial form. At most 256 bytes, without control characters. Default: every resource.&#34;, &#34;type&#34;: &#34;string&#34; } }, &#34;title&#34;: &#34;LibraryListParams&#34;, &#34;type&#34;: &#34;object&#34; } Required flags describe the current object only. The exact JSON Schema remains authoritative.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.20c913f274ceb01d58f6404f08a8b16a020b03be28d1d7d017357ae086388525.css" as="style" integrity="sha256-IMkT8nTOsB1Y9kBPCKixagILA74o0dfQFzV64IY4hSU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.20c913f274ceb01d58f6404f08a8b16a020b03be28d1d7d017357ae086388525.css" rel="stylesheet" integrity="sha256-IMkT8nTOsB1Y9kBPCKixagILA74o0dfQFzV64IY4hSU=" />
 
   
 
@@ -333,6 +333,7 @@ Field Type Required here Description / constraints availability string | null No
     <summary>API navigation · 0.50.0</summary>
     <nav>
       <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
+      <a class="reference-category" href="/tool.cad.reference/solidcraft/">Version overview</a>
       <p class="reference-nav-label">Version</p>
       <div class="reference-release-links">
       
@@ -349,6 +350,9 @@ Field Type Required here Description / constraints availability string | null No
         <a href="/tool.cad.reference/solidcraft/0.42.0/">0.42.0</a>
       
       </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/changes.html">Version changes</a>
       
       <p class="reference-nav-label">Namespaces</p>
       <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/">All entries</a>
@@ -556,9 +560,6 @@ Field Type Required here Description / constraints availability string | null No
         
         
         <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/?namespace=window#commands"><span>window</span><small>1</small></a>
-      
-      
-        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.50.0/changes.html">Version changes</a>
       
     </nav>
   </details>

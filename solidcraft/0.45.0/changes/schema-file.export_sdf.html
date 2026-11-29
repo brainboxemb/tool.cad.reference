@@ -215,8 +215,8 @@ Back to version changes Current command Native metadata { &#34;input&#34;: { &#3
 	<meta name="twitter:description" content="Added · 0.43.0 → 0.45.0
 Back to version changes Current command Native metadata { &#34;input&#34;: { &#34;$defs&#34;: { &#34;MeshQualityParam&#34;: { &#34;description&#34;: &#34;How closely an exported mesh follows curved faces.&#34;, &#34;oneOf&#34;: [ { &#34;const&#34;: &#34;standard&#34;, &#34;description&#34;: &#34;A chord tolerance of 2e-4 of each body&#39;s size.&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;const&#34;: &#34;fine&#34;, &#34;description&#34;: &#34;5e-5 of each body&#39;s size.&#34;, &#34;type&#34;: &#34;string&#34; }, { &#34;const&#34;: &#34;finest&#34;, &#34;description&#34;: &#34;1e-5 of each body&#39;s size.&#34;, &#34;type&#34;: &#34;string&#34; } ] }, &#34;StringList&#34;: { &#34;anyOf&#34;: [ { &#34;type&#34;: &#34;string&#34; }, { &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;maxItems&#34;: 10000, &#34;type&#34;: &#34;array&#34; } ], &#34;description&#34;: &#34;A name, or a list of names.&#34; } }, &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Export the design as a Gazebo model folder (docs/sdf.md): `model.config`, `model.sdf`, an STL\nmesh for each body and, for each shown decal, its image and a textured COLLADA quad, which\n`model.sdf` names as the visual&#39;s mesh and its albedo map.&#34;, &#34;properties&#34;: { &#34;bodies&#34;: { &#34;anyOf&#34;: [ { &#34;$ref&#34;: &#34;#/$defs/StringList&#34; }, { &#34;type&#34;: &#34;null&#34; } ], &#34;description&#34;: &#34;The bodies to export, by name. Default: every body.&#34; }, &#34;model_uris&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;True names each file as `model://&lt;name&gt;/&lt;file&gt;`; false relative to `model.sdf`. Default:\nfalse.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] }, &#34;name&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;The model&#39;s name. Default: the folder&#39;s name.&#34;, &#34;type&#34;: [ &#34;string&#34;, &#34;null&#34; ] }, &#34;path&#34;: { &#34;description&#34;: &#34;The model folder to write, made if missing; a `.sdf` ending is dropped. Files of the model\nalready in it are replaced, other files are left alone.&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;quality&#34;: { &#34;anyOf&#34;: [ { &#34;$ref&#34;: &#34;#/$defs/MeshQualityParam&#34; }, { &#34;type&#34;: &#34;null&#34; } ], &#34;description&#34;: &#34;How closely the meshes follow curved faces. Default: standard.&#34; }, &#34;static&#34;: { &#34;default&#34;: null, &#34;description&#34;: &#34;True: scenery Gazebo never moves. False: the link has the bodies&#39; mass and inertia.\nDefault: true.&#34;, &#34;type&#34;: [ &#34;boolean&#34;, &#34;null&#34; ] } }, &#34;required&#34;: [ &#34;path&#34; ], &#34;title&#34;: &#34;ExportSdfParams&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;output&#34;: { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;description&#34;: &#34;What `file.export_sdf` returns.&#34;, &#34;properties&#34;: { &#34;bodies&#34;: { &#34;description&#34;: &#34;How many bodies and decals the model draws.&#34;, &#34;format&#34;: &#34;uint&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;decals&#34;: { &#34;format&#34;: &#34;uint&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;files&#34;: { &#34;description&#34;: &#34;Every file written, the meshes and images first, `model.config` and `model.sdf` last.&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;format&#34;: { &#34;description&#34;: &#34;Always Sdf.&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;name&#34;: { &#34;description&#34;: &#34;The model&#39;s name.&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;param_warnings&#34;: { &#34;description&#34;: &#34;In the warn parameter-check mode: what the call&#39;s parameters got wrong.&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;path&#34;: { &#34;description&#34;: &#34;The model folder written.&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;warnings&#34;: { &#34;description&#34;: &#34;What the export could not carry over as it is in the design.&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;path&#34;, &#34;format&#34;, &#34;name&#34;, &#34;files&#34;, &#34;bodies&#34;, &#34;decals&#34;, &#34;warnings&#34; ], &#34;title&#34;: &#34;SdfExportResult&#34;, &#34;type&#34;: &#34;object&#34; } } Native metadata comparison only; runtime compatibility is not verified.">
 
-    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
-    <link href="/tool.cad.reference/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link rel="preload" href="/tool.cad.reference/css/compiled/main.min.20c913f274ceb01d58f6404f08a8b16a020b03be28d1d7d017357ae086388525.css" as="style" integrity="sha256-IMkT8nTOsB1Y9kBPCKixagILA74o0dfQFzV64IY4hSU=" />
+    <link href="/tool.cad.reference/css/compiled/main.min.20c913f274ceb01d58f6404f08a8b16a020b03be28d1d7d017357ae086388525.css" rel="stylesheet" integrity="sha256-IMkT8nTOsB1Y9kBPCKixagILA74o0dfQFzV64IY4hSU=" />
 
   
 
@@ -337,6 +337,7 @@ Back to version changes Current command Native metadata { &#34;input&#34;: { &#3
     <summary>API navigation · 0.45.0</summary>
     <nav>
       <a class="reference-nav-heading" href="/tool.cad.reference/solidcraft/">SolidCraft</a>
+      <a class="reference-category" href="/tool.cad.reference/solidcraft/">Version overview</a>
       <p class="reference-nav-label">Version</p>
       <div class="reference-release-links">
       
@@ -353,6 +354,9 @@ Back to version changes Current command Native metadata { &#34;input&#34;: { &#3
         <a href="/tool.cad.reference/solidcraft/0.42.0/">0.42.0</a>
       
       </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/changes.html">Version changes</a>
       
       <p class="reference-nav-label">Namespaces</p>
       <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/">All entries</a>
@@ -552,9 +556,6 @@ Back to version changes Current command Native metadata { &#34;input&#34;: { &#3
         
         
         <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/?namespace=view#commands"><span>view</span><small>46</small></a>
-      
-      
-        <a class="reference-category" href="/tool.cad.reference/solidcraft/0.45.0/changes.html">Version changes</a>
       
     </nav>
   </details>
