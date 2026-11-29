@@ -6,10 +6,10 @@ from pathlib import Path
 import re
 import shutil
 
-from .compare import compare, load_registry, render_diff
-from .schema_diff import load_complete, compare_schemas, render_schema_diff
+from cad_reference_comparison.registry import compare, load_registry, render_diff
+from cad_reference_comparison.schema import load_complete, compare_schemas, render_schema_diff
 from .mitcad_reference import build_backend as build_mitcad
-from .solidcraft import render_commands, normalized_registry
+from cad_reference_solidcraft.capture import render_commands, normalized_registry
 
 
 def write_json(path: Path, value) -> None:

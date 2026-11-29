@@ -5,12 +5,12 @@ import json
 from pathlib import Path
 import shutil
 
-from .command_pages import detail, catalog
-from .history import build_history
+from cad_reference.command_pages import detail, catalog
+from cad_reference.history import build_history
 from .theme import theme_scope
-from .schema_diff import schema_diff_html
-from .mitcad_reference import render_version as render_mitcad
-from .publish import git, remote_sha, fetch_parent, output_tree, publish_tree
+from cad_reference_comparison.schema import schema_diff_html
+from cad_reference.mitcad_reference import render_version as render_mitcad
+from cad_reference_publication.publish import git, remote_sha, fetch_parent, output_tree, publish_tree
 
 
 def page(title, body):

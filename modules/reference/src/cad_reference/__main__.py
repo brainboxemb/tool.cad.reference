@@ -2,9 +2,9 @@
 import argparse
 from pathlib import Path
 
-from .compare import compare, load_registry, render_diff
+from cad_reference_comparison.registry import compare, load_registry, render_diff
 from .render import build, write_json
-from .solidcraft import capture_snapshot, verify_snapshot, capture_describe_snapshot
+from cad_reference_solidcraft.capture import capture_snapshot, verify_snapshot, capture_describe_snapshot
 
 
 def main():

@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 import shutil
 
-from .compare import compare
+from cad_reference_comparison.registry import compare
 from .schema_view import schema_section
-from .mitcad import KINDS, validate_names, write
+from cad_reference_mitcad.capture import KINDS, validate_names, write
 
 
 def read(path):
