@@ -6,6 +6,7 @@ Independent versioned engineering reference for SolidCraft and Mitcad. Raw evide
 
 - [SolidCraft versions](reference/solidcraft/README.md)
 - [Mitcad status](reference/mitcad/README.md)
+- [Handoff](docs/handoff.md)
 - [Development plan](docs/plan.md)
 - [Research format](docs/research.md)
 
@@ -19,7 +20,7 @@ python -m cad_reference build --out build/reference
 python -m cad_reference diff reference/solidcraft/versions/0.49.0/commands.json reference/solidcraft/versions/0.50.0/commands.json --out build/diff
 ```
 
-Open build/reference/README.md for generated navigation. A build creates a fresh output directory and refuses to overwrite a non-empty one. CI runs tests and uploads the complete generated reference as an artifact. On main/dev pushes the tested output is also published to the shared `build` branch, under [main/](https://github.com/brainboxemb/tool.cad.reference/tree/build/main) and [dev/](https://github.com/brainboxemb/tool.cad.reference/tree/build/dev) respectively. Each scope records SOURCE_COMMIT.txt; PRs never publish. A separate Pages workflow assembles both scopes into one `gh-pages` tree. Raw version snapshots are browsable directly on GitHub, including their original command catalogs.
+Open build/reference/README.md for generated navigation. A build creates a fresh output directory and refuses to overwrite a non-empty one. CI runs tests and uploads the complete generated reference as an artifact. On main/dev pushes that change build inputs, the tested output is also published to the shared `build` branch, under [main/](https://github.com/brainboxemb/tool.cad.reference/tree/build/main) and [dev/](https://github.com/brainboxemb/tool.cad.reference/tree/build/dev) respectively. Each scope records SOURCE_COMMIT.txt; PRs never publish. A separate Pages workflow assembles both scopes into one `gh-pages` tree. Raw version snapshots are browsable directly on GitHub, including their original command catalogs.
 
 ## New SolidCraft release
 
