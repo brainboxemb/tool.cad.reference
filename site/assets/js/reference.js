@@ -79,8 +79,8 @@
     const preview = document.createElement('span');
     preview.className = 'parameter-preview';
     // Avoid cutting through the middle of a word where a useful boundary exists.
-    const cut = full.lastIndexOf(' ', 160);
-    preview.textContent = full.slice(0, cut > 80 ? cut : 160) + '…';
+    const cut = full.lastIndexOf(' ', 120);
+    preview.textContent = full.slice(0, cut > 60 ? cut : 120) + '…';
     const action = document.createElement('span');
     action.className = 'parameter-action';
     const command = row.cells[0].textContent.trim();
