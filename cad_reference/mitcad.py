@@ -71,11 +71,17 @@ class Session:
 
     def reference(self, arguments):
         result = self.rpc("tools/call", {"name": "model_reference", "arguments": arguments})
-        if result.get("isError"):
-            raise RuntimeError(f"Native reference refused {arguments}: {result}")
         value = result.get("structuredContent")
         if not isinstance(value, dict):
             raise ValueError("Missing native structuredContent")
+        if result.get("isError"):
+            # Preserve documented vocabulary gaps as native error evidence only.
+            if not isinstance(value.get("error"), str) or not any(
+                value["error"].startswith(f"unknown {label} {arguments[kind]};")
+                for kind, label in (("command", "command"), ("query", "query"), ("feature", "feature type"))
+                if kind in arguments
+            ):
+                raise RuntimeError(f"Native reference refused {arguments}: {value}")
         return value
 
 
@@ -128,7 +134,9 @@ def collect(image):
             entries[plural] = {}
             for key in vocabulary[plural]:
                 result = reference_pages(session, {kind: key, "extended": True})
-                if any(page.get(kind) != key or page.get("permitted") is False for page in result):
+                if len(result) == 1 and isinstance(result[0].get("error"), str):
+                    print(f"Native lookup gap: {kind} {key}", flush=True)
+                elif any(page.get(kind) != key or page.get("permitted") is False for page in result):
                     raise ValueError(f"Wrong native reference entry: {kind} {key}")
                 entries[plural][key] = result
             print(f"Captured {len(entries[plural])} {plural}", flush=True)
@@ -155,7 +163,9 @@ def capture(image, version, upstream, out):
                 "runtime_image": image, "cli_version": cli, "profile": "headless MCP",
                 "protocol": PROTOCOL, "capture_method": "two equal independent sessions; read-only reference calls",
                 "counts": {kind: len(names) for kind, names in first["vocabulary"].items()},
-                "tool_count": len(first["tools"]["tools"])}
+                "tool_count": len(first["tools"]["tools"]),
+                "lookup_gaps": {plural: [key for key, pages in entries.items() if "error" in pages[0]] for plural, entries in first["entries"].items()},
+                "command_schema_count": sum(any(page.get("schema") is not None for page in pages) for pages in first["entries"]["commands"].values())}
     write(out / "SOURCE.json", manifest)
     print(json.dumps(manifest, indent=2), flush=True)
 
