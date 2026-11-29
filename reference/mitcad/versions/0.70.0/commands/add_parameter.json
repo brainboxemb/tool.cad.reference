@@ -1,0 +1,111 @@
+[
+  {
+    "brief": false,
+    "command": "add_parameter",
+    "path": "Commands > Timeline and parameters",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Adds a named user parameter. Its reference: model_reference {\"command\": \"add_parameter\"}.",
+      "examples": [
+        {
+          "cmd": "add_parameter",
+          "comment": "Width",
+          "name": "w",
+          "value": "40 mm"
+        },
+        {
+          "cmd": "add_parameter",
+          "expression": "w / 2",
+          "name": "half"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "add_parameter"
+        },
+        "comment": {
+          "default": "",
+          "description": "A comment",
+          "type": "string"
+        },
+        "expression": {
+          "description": "Instead of value: an expression",
+          "type": "string"
+        },
+        "group": {
+          "default": "",
+          "description": "Its group: a path nested with / (Cabinet/Doors), made when it does not exist; empty for none",
+          "type": "string"
+        },
+        "max": {
+          "description": "The greatest value (a value or an expression; null or \"\" removes it; model_reference {\"section\": \"Parameter limits\"})",
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "min": {
+          "description": "The least value (a value or an expression; null or \"\" removes it; model_reference {\"section\": \"Parameter limits\"})",
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Its name: not a unit, function or constant (round, mm, pi)",
+          "minLength": 1,
+          "type": "string"
+        },
+        "step": {
+          "description": "The step between allowed values (a value or an expression; null or \"\" removes it; model_reference {\"section\": \"Parameter limits\"})",
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "strict": {
+          "description": "Refuse values outside the limits instead of warning",
+          "type": "boolean"
+        },
+        "unit": {
+          "description": "Its unit (mm, in, deg, ...); left out: from the value",
+          "type": "string"
+        },
+        "value": {
+          "description": "Its value: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "values": {
+          "description": "The allowed values (expression texts or numbers); null or [] removes them",
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "cmd",
+        "name"
+      ],
+      "title": "add_parameter",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Timeline and parameters",
+    "sections": [],
+    "text": "Commands > Timeline and parameters\n\n| Command | Fields | Result |\n|---|---|---|\n| `add_parameter` | `name`, `value` (number in mm, or an expression) or `expression`, `unit` (optional), `comment`, `min`, `max`, `step`, `strict` ([Parameter limits](#parameter-limits)), `group` (a path nested with `/`, made when it does not exist; [Parameter groups](#parameter-groups-mitcad2180)) | |\n\n### Values > Formulas in the style of spreadsheets\n\n- Function names and `PI` are case-insensitive (`FLOOR`, `Floor`,\n  `floor`; `pi`); parameter names, units and `E` are not. A parameter\n  name that is a function or `PI` in any case (`Max`, `pi`, `Sum`) is\n  reserved: `add_parameter` and `rename_parameter` refuse it, and a design\n  file or an import with such a parameter renames it (`Max_1`, a load\n  warning or an import report row) and rewrites the expressions,\n  configuration rows and features that use it.\n\n### Commands > Timeline and parameters\n\n- `add_parameter` and `set_parameter` reject commands containing both\n  `value` and `expression`. `set_parameter` also accepts only `unit`,\n  `comment`, `favorite` or `group`; a unit-only edit keeps the existing expression.\n\n### Configurations: options, rows and rules > Allowed values\n\n- `add_parameter` and `set_parameter` take `values` as a list of\n  expression texts or numbers (in the parameter's unit); `null` or `[]`\n  removes it in `set_parameter`. The `parameters` query's `limits` has\n  `values` (as written, or null), `values_value` (evaluated: mm or rad for\n  a number, the texts for a text) and `values_text` (`[\"300 mm\", …]`).\n  The design file stores `values` with the parameter; undo, copies and\n  renames treat it as the other limits; the parameters CSV has a `values`\n  column (the list as a JSON array of expression texts, `[\"300\n  mm\",\"500 mm\"]`; empty for none).\n\n## Configurations and tables\n\n**Option values from a column.** A parameter's `values` limit\n([Allowed values](#allowed-values)) can be a table column instead of a\nlist: `\"values\": \"Screws.Size\"` in `add_parameter`, `set_parameter`, the\n`parameters` query and the design file (which also reads the list of that\none entry, `[\"Screws.Size\"]`; a column is a whole list, never mixed with\nlisted values).\n\n## Parameter limits\n\n`add_parameter` and `set_parameter` take `min`, `max` and `step` as an\nexpression text or a number (in the parameter's unit), `null` or `\"\"`\nremoving one in `set_parameter`, and `strict` as a boolean; fields left out\nkeep what the parameter has. `set_parameter` with limits and an\n`expression` (or `value`, `unit`) changes them in one undo step (`Change\nLimits of Width`), so that a new expression is checked against the new\nlimits; the same limits and expression again are no command.\n\n## Parameters as CSV\n\nAn import takes the rows as the `.f3d` import takes a design's\nparameters (`core/import-replay/src/params.rs`):\n\n- **Units.** The `unit` column's unit (`mm`, `in`, `deg`, `°`, `\"\"` for\n  unitless, any unit the [Values](#values) take); one that does not parse\n  refuses the row. Without a unit column a new parameter gets the unit of\n  its expression's value, as `add_parameter` gives it.\n\n## Text parameters\n\n- **Commands.** `add_parameter` with a text expression and no `unit` makes\n  a text parameter (`{\"cmd\": \"add_parameter\", \"name\": \"Label\",\n  \"expression\": \"'6qt'\"}`), as does `\"unit\": \"Text\"`. `set_parameter` with\n  `unit` `Text` makes a parameter a text one (its expression must give a\n  text), and another unit a number again; a parameter a sketch text\n  follows keeps its unit (`… Sketch1 uses it as a text`). A text\n  parameter has no limits: `min`, `max` or `step` for one is refused (\"a\n  text parameter has no minimum, maximum or step\").\n\n## References between the entries of a command array\n\nA plate w × h (60 × 40) with its bottom left corner at the origin, a top\nside that sags 10 mm inwards (a clockwise arc of radius 50), fully\nconstrained, extruded by t, in one array; changing w or h afterwards\nmoves the corners they drive ([Point coordinates as\nexpressions](#point-coordinates-as-expressions-mitcad1897)):\n\n```json\n[{\"cmd\": \"add_parameter\", \"name\": \"w\", \"value\": 60},\n {\"cmd\": \"add_parameter\", \"name\": \"h\", \"value\": 40},\n {\"cmd\": \"add_parameter\", \"name\": \"t\", \"value\": 5},\n {\"cmd\": \"sketch.create\", \"as\": \"sk\"},\n {\"cmd\": \"sketch.add_line\", \"sketch\": {\"ref\": \"sk.uid\"}, \"as\": \"l1\",\n  \"start\": [\"0\", \"0\"], \"end\": [\"w\", 0]},\n {\"cmd\": \"sketch.add_line\", \"sketch\": {\"ref\": \"sk.uid\"}, \"as\": \"l2\",\n  \"start\": {\"ref\": \"l1.end\"}, \"end\": [\"w\", \"h\"]},\n {\"cmd\": \"sketch.arc\", \"sketch\": {\"ref\": \"sk.uid\"}, \"as\": \"a1\", \"mode\": \"three_point\",\n  \"start\": {\"ref\": \"l2.end\"}, \"through\": [30, 30], \"end\": [0, \"h\"]},\n {\"cmd\": \"sketch.add_line\", \"sketch\": {\"ref\": \"sk.uid\"}, \"as\": \"l3\",\n  \"start\": {\"ref\": \"a1.end\"}, \"end\": {\"ref\": \"l1.start\"}},\n {\"cmd\": \"sketch.add_constraint\", \"sketch\": {\"ref\": \"sk.uid\"},\n  \"constraint\": {\"type\": \"horizontal\", \"line\": {\"ref\": \"l1.made.0\"}}},\n {\"cmd\": \"sketch.add_constraint\", \"sketch\": {\"ref\": \"sk.uid\"},\n  \"constraint\": {\"type\": \"vertical\", \"line\": {\"ref\": \"l3.made.0\"}}},\n {\"cmd\": \"sketch.add_dimension\", \"sketch\": {\"ref\": \"sk.uid\"},\n  \"dimension\": {\"type\": \"radius\", \"curve\": {\"ref\": \"a1.made.0\"}}},\n {\"cmd\": \"add_feature\", \"as\": \"body\",\n  \"def\": {\"type\": \"extrude\", \"profiles\": [{\"sketch\": {\"ref\": \"sk.uid\"}, \"point\": [30, 10]}],\n          \"extent\": {\"type\": \"distance\", \"distance\": \"t\"}, \"operation\": \"new_body\"}}]\n```\n\nThe arc's `end` is written before `l3` exists, so `l3` starts at\n`{\"ref\": \"a1.end\"}`, the point at (0, h), although the arc is stored from\nthere to (w, h); `l3` closes the outline on `{\"ref\": \"l1.start\"}`. The\ndimension's result has `\"status\": {\"dof\": 0, …}`.\n\n## Parameter groups\n\n- **A parameter is in at most one group.** `add_parameter` takes `group`\n  (in the same undo step; the group is made when it does not exist), and\n  `set_parameter`'s `group` moves a parameter (`\"\"` takes it out of its\n  group). `set_parameter_group` moves several in one undo step\n  (`{\"cmd\": \"set_parameter_group\", \"names\": [\"width\", \"depth\"], \"group\":\n  \"Cabinet\"}`, `Move 2 Parameters to Group Cabinet`). Only user\n  parameters have groups: a dimension's or a feature's parameter is\n  refused (`d1 is not a user parameter: only user parameters go in\n  groups`). A parameter that is deleted, or that a feature adopts, leaves\n  its group; a renamed one keeps it.\n\n## Refused expressions in words\n\nA parameter command refused for its expression or a limit (`add_parameter`,\n`set_parameter`: a syntax error, a name that is no parameter, a value of\nanother kind, a division by zero) says what is wrong and where in words,\nwithout the parser's byte offset and without a `parameter X:` before it;\nthe model's own text, with the offset, is the agents' detail, in the\nrefusal's last line ([Errors: message, places and\ndetail](#errors-message-places-and-detail)):\n\n```json\n{\"cmd\": \"add_parameter\", \"name\": \"cabinet_lenght\", \"expression\": \"table_lenght+sheet_thickness\", \"unit\": \"mm\"}\n```\n\nis refused with\n",
+    "truncated": false
+  }
+]

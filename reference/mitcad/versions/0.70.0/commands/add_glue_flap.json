@@ -1,0 +1,206 @@
+[
+  {
+    "brief": false,
+    "command": "add_glue_flap",
+    "path": "Sheet process profiles > Standard boxes",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Adds a glue flap: a flange whose wall is a trapezoid, its ends slanting in by the taper, made from the flange's profile sketch, in one undo step (mitcad#1939). Result: uid, profile. Its reference: model_reference {\"command\": \"add_glue_flap\"}.",
+      "examples": [
+        {
+          "cmd": "add_glue_flap",
+          "def": {
+            "angle": 1.5,
+            "body": "F3.b0",
+            "boundary": {
+              "curve": {
+                "segment": "c6[c5,c7]",
+                "sketch": "F2",
+                "type": "sketch"
+              },
+              "panel": {
+                "feature": "F3",
+                "slot": 0
+              }
+            },
+            "length": {
+              "mode": "tangent",
+              "value": 30
+            },
+            "position": "inside",
+            "type": "sheet_flange"
+          },
+          "taper": 15
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "add_glue_flap"
+        },
+        "def": {
+          "description": "A feature definition: its type and that type's fields. model_reference {\"feature\": \"<type>\"} gives a type's fields and an example definition.",
+          "properties": {
+            "type": {
+              "description": "The feature type",
+              "enum": [
+                "sketch",
+                "extrude",
+                "fillet",
+                "chamfer",
+                "shell",
+                "draft",
+                "offset_face",
+                "delete_face",
+                "replace_face",
+                "split_body",
+                "split_face",
+                "construction_plane",
+                "construction_axis",
+                "construction_point",
+                "base",
+                "revolve",
+                "hole",
+                "thread",
+                "rectangular_pattern",
+                "circular_pattern",
+                "path_pattern",
+                "mirror",
+                "combine",
+                "move",
+                "align",
+                "scale",
+                "box",
+                "cylinder",
+                "sphere",
+                "torus",
+                "sweep",
+                "loft",
+                "pipe",
+                "coil",
+                "rib",
+                "web",
+                "component_from_bodies",
+                "move_occurrence",
+                "capture_position",
+                "helix",
+                "joint",
+                "as_built_joint",
+                "joint_origin",
+                "rigid_group",
+                "constraint_set",
+                "placeholder",
+                "pattern_at_points",
+                "sheet_rules",
+                "sheet_face",
+                "sheet_flange",
+                "sheet_bend",
+                "sheet_fold",
+                "sheet_corner_round",
+                "sheet_corner_chamfer",
+                "sheet_unfold",
+                "sheet_refold",
+                "sheet_cut",
+                "remove_body",
+                "sheet_corner_relief",
+                "derive",
+                "derived_part",
+                "bound_length",
+                "sheet_contour",
+                "sheet_perforate",
+                "sheet_convert",
+                "motion_link",
+                "emboss",
+                "bounding_solid",
+                "boundary_fill",
+                "mesh_convert",
+                "patch",
+                "stitch",
+                "thicken",
+                "offset_surface",
+                "ruled_surface",
+                "extend_surface",
+                "trim_surface",
+                "untrim_surface",
+                "unstitch",
+                "reverse_normal",
+                "blend_surface",
+                "boundary_surface",
+                "match_surface",
+                "fair_surface",
+                "plastic_rule",
+                "boss",
+                "lip",
+                "groove",
+                "snap_fit",
+                "rest",
+                "body_transfer",
+                "gear",
+                "move_face",
+                "scale_pattern",
+                "pulley",
+                "printable_bearing",
+                "dogbone",
+                "mortise_tenon",
+                "envelope",
+                "intersection_curve",
+                "spatial_sketch",
+                "flex",
+                "coordinate_system",
+                "helix_curve",
+                "form",
+                "edge_frame",
+                "fill_cavity",
+                "press_pull",
+                "finger_joint",
+                "t_nut_slot",
+                "flat_pack",
+                "panelize",
+                "mesh_decimate",
+                "mesh_repair",
+                "mesh_remove",
+                "mesh_segment",
+                "mesh_fit_surface",
+                "cone"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object",
+          "x-mitcad-reference": "model_reference {\"feature\": \"<type>\"}"
+        },
+        "inset": {
+          "description": "How far the flap keeps in from each end of the edge, mm; 0 when left out",
+          "minimum": 0,
+          "type": "number"
+        },
+        "taper": {
+          "description": "How far each end slants in, degrees; 15 when left out",
+          "maximum": 60,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "cmd",
+        "def"
+      ],
+      "title": "add_glue_flap",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "def is a sheet_flange definition (model_reference {\"feature\": \"sheet_flange\"}).",
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Standard boxes",
+    "sections": [],
+    "text": "### Standard boxes\n\n```json\n{\"cmd\":\"add_standard_box\",\"style\":\"fefco_0201\",\"length\":300,\"width\":200,\"height\":150,\n \"board\":\"c_flute\"}\n```\n\nA board box of a standard style from its options (`sheet_process.rs`):\nboard rules (`process` `board`, a measured `bend_deduction`), the blank's\noutline as a sketch, its creases as another, a Face of the blank and a\nFold at every crease, and the Flat Pattern item; one undo step \"Standard\nBox\". The answer names the `rules`, `outline`, `creases`, `face`, `body`\nand `folds`. `length`, `width` and `height` are inside sizes, mm. The board\nis `board`, one of `sheet_process`'s `boards` (folding carton 0.5 mm, E, B,\nC flute and BC double wall corrugated board, corrugated polypropylene 3, 4\nand 5 mm), whose thickness, flute and crease deduction are taken unless\n`thickness`, `flute` or `deduction` are given (the deductions are starting\nvalues: calibrate them from a folded sample); without a board, `thickness`\nis needed and the deduction defaults to the thickness. `radius` (the\ncreases' inside radius) defaults to an eighth of the thickness,\n`glue_flap` to 30 mm, `tuck` to a third of the height, at most 20 mm.\n`\"folded\": false` leaves the blank flat with its creases.\n\nStyles: `fefco_0201`, the regular slotted box (four flaps at each end,\neach half the width deep less the thickness); `ecma_a20`, the reverse tuck\nend carton (a closing panel with its tuck at the top of one long side and\nat the bottom of the other, dust flaps on the short sides: its tuck and\nlock flaps). The blank (`blank`): the four side panels along x (short,\nlong, short, long) and the glue flap after the last; creases fold at their\nmiddle, so two creases are a wall's straight plus one allowance apart; the\nlong panels' end creases lie a thickness further out than the short\npanels', so their flaps fold over the short panels'; the glue flap folds\nunder the first panel's free edge and touches it inside; slots between\nthe flaps are a thickness wider than the creases' strips. The folds run:\nthe short panels' flaps, then the long panels' (a stack outermost first,\ntucks before their closing panels), the glue flap, then the walls from the\nfar end, so that each crease lies on the flat remainder of the blank's\npanel when it folds and no earlier bend's seam lies past a crease outside\nits ends (a fold refuses that). The slots reach half a crease strip into\nthe band, and the walls' creases run past the blank at both ends, through\nthe slots, so the whole side past a wall's crease folds with it. Sheets\nthat lie against each other in the folded box keep a seam gap (a tenth of\nthe thickness, at least 0.05 mm), since a sheet body holds no two walls\ntouching over a face: the long panels' flaps over the short panels', the\nglue flap inside the first panel, a tuck inside its wall. The first\npanel's flaps keep half a slot off its free edge, the glue flap and its\ncrease a thickness clear of the flaps' creases, and a tuck end's dust flaps\nclear of the tucks. Flaps that touch each other or a panel\n(the glue flap, a tuck inside the opposite wall) build: `cli.sheet_board_box`\nand `cli.sheet_board_polypropylene` fold and unfold both styles. Its options\nare kept in its rules (`standard_box`: style, sizes, board and the rest but\n`folded` and `component`), so the box is a part with options:\n\n```json\n{\"cmd\":\"edit_standard_box\",\"rules\":\"F1\",\"height\":200}\n```\n\n`edit_standard_box` makes the box's rules, blank outline and creases again\nfrom its options with those given changed (null takes an option away),\none undo step \"Edit Standard Box\"; its Face and Folds name the same curves\nand follow. Options that change the blank's shape (another style) are\nrefused: \"these options change the shape of the box's blank: make the box\nagain\". With `\"component\": true`, `add_standard_box` makes the box in a new\ncomponent of its own, activated (`FEFCO 0201 Box`, `ECMA A20 Carton`): a\npart to save into a library; the answer names it as `component`.\n\nA **Glue Flap** is a Flange whose wall is tapered, as glue flaps are:\n\n```json\n{\"cmd\":\"add_glue_flap\",\"taper\":15,\"inset\":2,\"def\":{\"type\":\"sheet_flange\",\"body\":\"F3.b0\",\n \"boundary\":{\"panel\":{\"feature\":\"F3\",\"slot\":0},\"curve\":{\"type\":\"sketch\",\"sketch\":\"F2\",\"segment\":\"c6[c5,c7]\"}},\n \"angle\":1.5707963267948966,\"length\":{\"mode\":\"tangent\",\"value\":30},\"position\":\"inside\"}}\n```\n\n`add_glue_flap` makes the flange's profile sketch on its wall\n(`sheet_flange_profile`), turns its rectangle into a trapezoid (its root\nalong the edge `inset`, default 0, in from each end, its sides slanting in\nby `taper` degrees, default 15, 0 to 60) and adds the flange with that\n`profile`, one undo step \"Glue Flap\"; the answer has the flange's `uid` and\nits `profile`. A taper and inset that leave no flap are refused in words.\nOCCT: `cli.sheet_glue_flap`; a **reverse crease** is a fold whose inside is on the\nsheet's back: its crease row is matched as `inner`/`outer` by its side, and\nthe die line writes it on `CREASE_REVERSE`.\n\n",
+    "truncated": false
+  }
+]

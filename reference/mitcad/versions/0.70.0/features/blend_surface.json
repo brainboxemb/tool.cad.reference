@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"blend_surface\",\n \"from\": {\"body\": \"F2.b0\", \"openings\": [{\"opening\": {\"faces\": [\"F2:side(c1)\"]}, \"at\": [[10, 0, 5]]}],\n          \"continuity\": \"g1\", \"bulge\": 0},\n \"to\": {\"body\": \"F4.b0\", \"edges\": [\"E{F4:bottom|F4:side0}\"], \"face\": \"F4:side0\", \"continuity\": \"g2\"},\n \"stitch\": false}",
+    "feature": "blend_surface",
+    "path": "Surface modelling > blend_surface",
+    "permitted": true,
+    "section": "blend_surface",
+    "text": "### blend_surface\n\n```json\n{\"type\": \"blend_surface\",\n \"from\": {\"body\": \"F2.b0\", \"openings\": [{\"opening\": {\"faces\": [\"F2:side(c1)\"]}, \"at\": [[10, 0, 5]]}],\n          \"continuity\": \"g1\", \"bulge\": 0},\n \"to\": {\"body\": \"F4.b0\", \"edges\": [\"E{F4:bottom|F4:side0}\"], \"face\": \"F4:side0\", \"continuity\": \"g2\"},\n \"stitch\": false}\n```\n\nA new surface body of one face `<feature>:blend` bridging the chains\n`from` and `to` (both open or both closed; a closed pair starts the\nsecond where it is nearest the first's start). Each end leaves its chain\nthrough the edges (`g0`: straight towards the other end), tangent to the\nface beside it (`g1`, the default) or also curved as it (`g2`), with a\nspeed of the chord between the chains times `1 + bulge` (`bulge` 0 the\nplain bridge, more fuller, down to -0.9 flatter). The chains are sampled\nby length (about a station a millimetre, 16 to 200) and the surface,\ncubic across (quintic with a `g2` end), is fitted through the stations:\nits edges lie within a few micrometres of the chains. With `stitch` the\nblend is sewn onto both bodies within 0.01 mm, into `from`'s body, which\nkeeps its id; `to`'s body (when another) is consumed and no new body is\nmade.\n",
+    "truncated": false
+  }
+]

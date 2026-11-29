@@ -1,0 +1,52 @@
+[
+  {
+    "brief": false,
+    "command": "set_print_bed_face",
+    "path": "Print bed faces",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Sets the planar face of a body that lies on the print bed, or takes it away. Its reference: model_reference {\"command\": \"set_print_bed_face\"}.",
+      "examples": [
+        {
+          "cmd": "set_print_bed_face",
+          "face": "F1:top",
+          "uid": "F2.b0"
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "set_print_bed_face"
+        },
+        "face": {
+          "description": "A planar face of the body at the marker by its topological name; null or left out takes it away",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uid": {
+          "description": "The body (its uid, F2.b0)",
+          "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "uid"
+      ],
+      "title": "set_print_bed_face",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Print bed faces",
+    "sections": [],
+    "text": "Print bed faces\n\n| Command | Fields | Result |\n|---|---|---|\n| `set_print_bed_face` | `uid` (body), `face` (a topological name of a planar face of the body at the marker; null or left out takes it away) | undo step `Set Print Bed Face of Body1` / `Clear Print Bed Face of Body1` unless nothing changes; it recomputes nothing but print-shaped holes ([hole](#hole) `print_shape`, mitcad#1515), whose roofs point away from it. A body that is not there or is no solid or mesh body (a surface body is not printed), a name that is no face name or names no face of the body, and a face that is not planar are refused |\n\n### Feature definitions > hole\n\n- `print_shape` (optional, mitcad#1515): how a hole printed lying is\n  shaped, for FDM printing: `round` (the default), `teardrop` or\n  `flat_roof`. A round hole whose axis lies parallel to the print bed\n  prints with an unsupported roof that sags, out-of-round and undersized.\n  Over the hole's cylindrical part (and a counterbore's or counterdrill's\n  wider one) its upper arc then gives way to two sides at 45° to the\n  bed's normal, tangent to the circle: a `teardrop` meets them at a point\n  the radius × √2 above the axis; a `flat_roof` cuts them short with a\n  flat roof that bridges, `roof_sag` above the circle so that the bridge\n  sags onto it (a roof above the point leaves the point). The lower arc\n  keeps the diameter.\n  - The bed is the participant bodies' [print bed\n    faces](#print-bed-faces) (`set_print_bed_face`): the first participant\n    that has one, as it is found before the hole, its outward normal\n    down; the design's −Z is down when none has one (as the 3D print\n    export and Print Analysis take it). Each hole whose axis lies\n    parallel to the bed gets its roof pointing away from it; a hole whose\n    axis does not stays round (all of them round: an information on the\n    feature). A bed face the participants have that is not found before\n    the hole leaves the holes round, with a warning. Setting or clearing\n    a print bed face evaluates print-shaped holes again.\n  - `roof_sag` (`flat_roof` only, greater than zero, 0.4 mm when left\n    out): usually the [printed fit parameter](#printed-fit-parameters)\n    `hole_roof_sag` (0.4 mm, created when a field names it).\n  - Only the solid is shaped: the hole keeps its `diameter`, its callout\n    and the drawing's size (`hole_callouts`). Not with a `press_fit`, a\n    `taper`, or a modelled or tapering thread (a cosmetic thread is fine:\n    its bore takes the roof).\n  - Faces besides the round hole's: `hole<i>.roof0` and `hole<i>.roof1`\n    (the sides, counterclockwise about the hole's direction after the\n    wall), `hole<i>.roof` (the flat roof), `hole<i>.roof_end` (the roof's\n    end where the cylindrical part ends; on a flat bottom the bottom, also\n    `hole<i>.tip`), and a counterbore's `hole<i>.cbore_roof0`,\n    `cbore_roof1`, `cbore_roof` and `cbore_roof_end`.\n  - Tests: `print_shape_hole_tests` (core/model-tests/features-profile),\n    `test_print_shapes` (geometry/tests/test_hole.cpp).\n\n## Print bed faces\n\n```json\n{\"cmd\": \"set_print_bed_face\", \"uid\": \"F2.b0\", \"face\": \"F2:end(r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]})\"}\n{\"cmd\": \"export\", \"path\": \"print.3mf\", \"bodies\": [\"F2.b0\"], \"on_bed\": true, \"dialect\": \"bambu_studio\"}\n```\n\nPrint Analysis starts from the bed face as the export does: the\napplication's panel fills its Bed face with it when exactly one of the\nanalysed bodies has a usable one ([Print analysis](#print-analysis)); the\nanalysis keeps its own `bed_face`.\n",
+    "truncated": false
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "brief": false,
+    "path": "A parameter's range tried on a copy",
+    "permitted": true,
+    "query": "parameter_range",
+    "section": "A parameter's range tried on a copy",
+    "sections": [],
+    "text": "A parameter's range tried on a copy\n\n| Query | Fields | Result |\n|---|---|---|\n| `parameter_range` | `parameter` (name); optional `values` (1 to 50 numbers in mm, radians or plain numbers, as `set_parameter`'s `value`) or `steps` (2 to 50 values evenly from its min to its max, both included; 2 when neither is given), `time_limit_s` (1 to 600 seconds for all values together, default 30) | `parameter`; `current` (`value`, `text`, `body_count`, `bodies`, `failed_features`, `feature_warnings`); `values`, one per value: `value`, `text`, then `changed`, `body_count`, `body_count_change`, `bodies` (`uid`, `name`, `volume`, `bbox` {`min`, `max`}, and `volume_change` and `bbox_change` {`min`, `max`} against the same body now, or `new`; `changed`), `removed_bodies` (`uid`, `name`), `failed_features` (`feature`, `name`, `error`, `new` when it does not fail now), `new_warnings` (`feature`, `name`, `warning` as the feature gives it, `message` as a person reads it), `applied`, `applied_text` and `limited` when the limits held the parameter at another value; or `error` when `set_parameter` refused the value; or `timed_out`; `timing_ms` each; `timed_out`, `timing_ms` and `time_limit_s` of the whole query; changes nothing |\n\n## A parameter's range tried on a copy\n\nThe `parameter_range` query (mitcad#1730) evaluates the design at values\nof one parameter, by default its min and its max ([Parameter\nlimits](#parameter-limits)), without changing the document: each value\nis set with `set_parameter` on a copy of the document that recomputes\nfrom its cached results, and the answer compares the design there with\nthe design at the current value. The document, its undo history, its\nresults and its revision stay as they were. One parameter at a time.\n\n```json\n{\"query\": \"parameter_range\", \"parameter\": \"HoleOffset\", \"steps\": 3}\n```\n",
+    "truncated": false
+  }
+]

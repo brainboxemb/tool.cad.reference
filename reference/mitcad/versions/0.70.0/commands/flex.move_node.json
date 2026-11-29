@@ -1,0 +1,66 @@
+[
+  {
+    "brief": false,
+    "command": "flex.move_node",
+    "path": "Flex > Commands",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Moves a node: a free node to the point, an attached one to the point of its face, edge or point nearest to it (it stays attached). Result: flex, node (the node made or changed), nodes (the ids in order), length, warnings. model_reference {\"section\": \"Flex (mitcad#1713)\"}. Its reference: model_reference {\"command\": \"flex.move_node\"}.",
+      "examples": [
+        {
+          "at": [
+            30,
+            15,
+            20
+          ],
+          "cmd": "flex.move_node",
+          "flex": "F7",
+          "node": "n2"
+        }
+      ],
+      "properties": {
+        "at": {
+          "description": "Where it goes, [x, y, z] in mm",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "cmd": {
+          "const": "flex.move_node"
+        },
+        "flex": {
+          "description": "The Flex item (the feature's uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "node": {
+          "description": "The node (n<k>)",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "cmd",
+        "flex",
+        "node",
+        "at"
+      ],
+      "title": "flex.move_node",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Commands",
+    "sections": [],
+    "text": "Flex > Commands\n\n| Command | Fields | Result |\n|---|---|---|\n| `flex.move_node` | `flex`, `node`, `at` [x, y, z] | the node put there: a free node at the point, an attached one at the point of its face, edge or point nearest to it (its attachment stays) |",
+    "truncated": false
+  }
+]

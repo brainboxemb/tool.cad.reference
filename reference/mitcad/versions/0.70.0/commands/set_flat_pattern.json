@@ -1,0 +1,94 @@
+[
+  {
+    "brief": false,
+    "command": "set_flat_pattern",
+    "path": "Sheet Unfold, Refold and Flat Pattern > Flat Pattern",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Creates or changes a sheet-metal body's Flat Pattern; a field left out keeps its setting (a new one needs stationary). Its reference: model_reference {\"command\": \"set_flat_pattern\"}.",
+      "examples": [
+        {
+          "body": "F3.b0",
+          "cmd": "set_flat_pattern",
+          "reference_side": "front",
+          "stationary": {
+            "feature": "F3",
+            "slot": 0
+          }
+        }
+      ],
+      "properties": {
+        "body": {
+          "description": "The sheet-metal body (its uid, F2.b0)",
+          "pattern": "^F(0|[1-9][0-9]*)\\.b(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "cmd": {
+          "const": "set_flat_pattern"
+        },
+        "reference_side": {
+          "default": "front",
+          "description": "The material side the drawing looks at; back mirrors it",
+          "enum": [
+            "front",
+            "back"
+          ],
+          "type": "string"
+        },
+        "shown": {
+          "description": "The view shows the developed solid in place of the body",
+          "type": "boolean"
+        },
+        "stationary": {
+          "description": "The panel that stays fixed and gives the 2D frame (as the sheet query names panels)",
+          "properties": {
+            "feature": {
+              "description": "The sheet feature (F3)",
+              "type": "string"
+            },
+            "slot": {
+              "description": "The panel's number in it",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "feature",
+            "slot"
+          ],
+          "type": "object"
+        },
+        "x_axis": {
+          "additionalProperties": false,
+          "description": "The 2D x axis: the fixed panel's own material x axis",
+          "properties": {
+            "type": {
+              "const": "panel_x"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "cmd",
+        "body"
+      ],
+      "title": "set_flat_pattern",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "Flat Pattern",
+    "sections": [],
+    "text": "### Flat Pattern\n\nA Flat Pattern is a derived document item, one per sheet-metal body, saved in\nthe design file (`flat_patterns`). It is not a timeline feature and never a\nbody: body lists, occurrences and physical properties do not see it, and all\noccurrences of a component share it. It is evaluated on demand at the timeline\nmarker from the body's current sheet state, so edits made after it was set are\nincluded.\n\n```json\n{\"cmd\":\"set_flat_pattern\",\"body\":\"F3.b0\",\"stationary\":{\"feature\":\"F3\",\"slot\":0},\n \"x_axis\":{\"type\":\"panel_x\"},\"reference_side\":\"front\"}\n{\"cmd\":\"remove_flat_pattern\",\"body\":\"F3.b0\"}\n```\n\n`set_flat_pattern` creates or changes the item; omitted fields keep their\nprevious values, and a new item fixes the body's first panel, the panel's own x\naxis and the front side. It fails for a body that has no sheet state at the\nmarker or a panel the sheet does not have. Setting the same values again is no\nundo step; each change and `remove_flat_pattern` is one undo step that\nrecomputes nothing.\n\nPaste New and inserting a copy of a design (mitcad#125) copy the items of the\ncopied bodies, split pieces `F<cut>.b<k>` included, with their settings and the\nfixed panel's feature mapped to its copy; each copy has its own item. A\ncomponent copied as bodies (made from bodies, or linked) has no sheet state\nand no item.\n\n```json\n{\"query\":\"flat_pattern\",\"body\":\"F3.b0\"}\n```\n\nEvery bend is developed while the fixed panel stays where it is. The drawing\nis in the fixed panel's material coordinates (its chart), so it does not move\nwith the body and does not depend on which bends the timeline has opened.\n`reference_side: \"back\"` views the back surface: the drawing is mirrored\n(`x -> -x`). A valid answer has `status: \"valid\"`, the source `sheet_version`,\n`stationary`, `x_axis`, `reference_side`, `thickness`, the 3D `frame` of the\ndrawing on the viewed surface in the body's coordinates (`origin`, `x_axis`,\n`y_axis`, `normal`), `regions` (the union of all developed charts: one closed\nmaterial region, exterior loop first, then holes, as exact bounded curves),\nthe developed `area`, the developed solid's `volume`, 2D `bounds`, `domains`\n(`domain` and `to_flat`, each chart's isometry into the drawing) and `bends`.\nEach bend has `bend`, signed `angle`, `radius`, `k_factor`, `allowance`,\n`direction` (`up` when its inside is on the viewed side, otherwise `down`),\n`centerlines` at `u = BA/2` and `tangents` at `u = 0` and `u = BA`, each line\nclipped to the bend's remaining material. A sheet without a body or sheet state\nat the marker gives `status: \"unavailable\"`; an invalid sheet, a stale or\ninconsistent development, a self-overlap or a developed solid that does not\nbuild gives `invalid`; a later failure that blocks the sheet gives `blocked`.\nThey return `diagnostics` and no `regions`, so nothing can be exported from\nthem. For an invalid or blocked sheet the one diagnostic says why in words,\nas a sheet feature on that sheet does (mitcad#1636): the feature that took\nthe sheet meaning away by its name, its reason and a pointer to Sheet Cut\n(`this body is no longer sheet metal: Extrude3 changed it in a way its sheet\nmetal cannot hold (it adds material where it crosses a bend); to cut across\nbends, use Sheet Cut instead`), or the feature that failed on a blocked\nsheet (`this body's sheet metal is blocked: Move1 failed on it`), without\ninternal ids; the browser's Flat Pattern row shows it. The sheet's stored\ndiagnostics with the features' ids are its `causes` (`feature`, `message`),\nfor agents. Every other diagnostic is in words too (mitcad#1639): the body\nis \"this body\", the walls a failed development names are named by their\nfeatures as the timeline names them (`SheetFlange3`, `SheetFlange3 (wall\n2)`, `SheetFlange1 (bend)`), the feature of an overlay by its name; the\nsame diagnostics with the ids (`body F3.b0 has no Flat Pattern`, `panel F6\nslot 0 does not develop flat: …`) are its `details`, given only where they\ndiffer. Omitting `body` lists every item. Repeated queries reuse the evaluation\nwhile the sheet state, rules, settings and algorithm are unchanged.\n\n```json\n{\"query\":\"flat_point\",\"body\":\"F3.b0\",\"flat\":[2.8,10]}\n{\"query\":\"flat_point\",\"body\":\"F3.b0\",\"model\":[3.5,10,-0.5]}\n```\n\n`flat_point` maps a drawing position to the body (`model`, on the front\nsurface), or a point of the body (inside its material) to the drawing (`flat`),\nboth with the `domain`, its `chart` coordinates and the material `depth` from\nthe front surface. A point outside the material fails. Both queries are\navailable through MCP's read-only query interface. The DXF export and what\nthe command UI asks follow (mitcad#210).\n\n\n### Sheet-metal command UI and Flat Pattern DXF > Showing the Flat Pattern\n\n`set_flat_pattern` takes `shown` (default: as before, false for a new item):\nthe application then shows the developed solid in place of the folded body. It\nis a display choice saved with the item (`flat_patterns[].shown`): an undo step\nlabelled `Show Flat Pattern` or `Show Folded Body` that evaluates nothing\nagain (it is not part of the evaluation's fingerprint). The solid comes from\n`analysis_shape` `{\"shape\":\"flat_pattern\",\"body\":\"F3.b0\"}`, in the body's\ncoordinates (the fixed panel where it is folded); null for a pattern that is\nnot valid.\n\n### Sheet-metal command UI and Flat Pattern DXF > DXF export\n\nWrites the body's (uid or name) Flat Pattern to a `.dxf` file: the item's\nsettings, or those a new item would get when the body has none (its lowest\npanel, the panel's x axis, the front); `reference_side` views the other side\nfor this file only. Only a valid pattern is written; an invalid, blocked or\nunavailable one fails with its reasons and writes nothing. The refusal a\nperson reads names the body as the browser does, or says \"this body\" or\n\"this sheet\" when it has no name at the marker, never by its uid\n(mitcad#1639, the rule of mitcad#1327): `the Flat Pattern of Bracket is\ninvalid: this body is no longer sheet metal: Scale1 changed it …`; its\ndetail for agents (the text after the error's `[placed: …]` line) has the\nbody's uid, the reasons with their ids and each cause as `[F5: …]`. The\nFlat Pattern's own refusals (`set_flat_pattern`, `remove_flat_pattern`) do\nthe same (`Bracket has no Flat Pattern`, `the chosen fixed panel is not a\npanel of Bracket`). The drawing is made\nfrom the evaluated outline and bend lines, never from the solid: each cut\ncontour once (no front/back duplicates), with consecutive pieces of one line or\ncircle that chart seams split joined again (a straight edge across a bend is\none `LINE`, a hole one `CIRCLE`); exact arcs, ellipses and splines are kept.\n\nAll four (five) layers are declared even when empty. Coordinates are the\npattern's frame (the fixed panel's material axes on the viewed side; `back`\nmirrors `x`), so the drawing stays put when the body is edited, and are\nwritten in `units` (the design's length unit when left out, mitcad#1408;\n`mm`, `cm`, `m`, `in`, `ft` and the other units `set_units` reads; `unit` is\nits older name) with `$INSUNITS` and `$MEASUREMENT` set\n([DXF units](#the-length-unit-of-dxf-exports-mitcad1408)).\n`version` is `r2000` (default) or `r12`. The answer has `path`, `body`, `unit`\nand `units` (both the unit written), `stationary`, `reference_side`, `entities`, `layers` (`name`, `entities`),\n`bends` (`up`, `down`) and `bounds` (in the unit). `mitcad-cli export-flat`\nruns it; MCP's `model_export` takes `format: \"dxf\"` with `flat_pattern` (the\nbody) instead of `sketch`. The `sheet_reference`, `sheet_seam` and\n`sheet_bodies` queries are MCP read-only queries, and the sheet feature types\nand `set_flat_pattern`/`remove_flat_pattern` are MCP model commands.\n",
+    "truncated": false
+  }
+]
