@@ -4,6 +4,34 @@
   const body = root?.querySelector('.reference-markdown');
   if (!body) return;
 
+  // Without JS the native disclosure stays usable at every viewport.
+  const sidebar = document.querySelector('.reference-sidebar > details');
+  const desktop = matchMedia('(min-width: 901px)');
+  const setSidebar = () => { if (sidebar) sidebar.open = desktop.matches; };
+  setSidebar();
+  desktop.addEventListener('change', setSidebar);
+
+  function revealAnchor() {
+    if (!location.hash) return;
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+    const target = document.getElementById(id);
+    if (!target || !body.contains(target)) return;
+    for (let node = target; node && node !== body; node = node.parentElement) {
+      if (node.tagName === 'DETAILS') node.open = true;
+    }
+    requestAnimationFrame(() => (target.closest('h2,h3,h4,h5,h6') || target).scrollIntoView({block: 'start'}));
+  }
+  window.addEventListener('hashchange', revealAnchor);
+  body.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || !link.hash || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!document.getElementById(decodeURIComponent(link.hash.slice(1)))) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    revealAnchor();
+  });
+
   function groupHeading(heading, tag, className) {
     const group = document.createElement(tag);
     group.className = className;
@@ -130,4 +158,15 @@
       body.prepend(nav);
     }
   }
+  if (root.dataset.kind === 'changes') {
+    for (const heading of [...body.children].filter(e => e.tagName === 'H3')) {
+      const group = disclosure(heading, 'api-disclosure change-group');
+      group.open = heading.textContent.includes(': changed');
+      for (const table of group.querySelectorAll('table')) wrapTable(table, 'change-table');
+    }
+  }
+  if (root.dataset.kind === 'change-detail') {
+    for (const table of body.querySelectorAll('table')) wrapTable(table, 'change-table');
+  }
+  revealAnchor();
 })();
