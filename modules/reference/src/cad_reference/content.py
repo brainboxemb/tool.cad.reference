@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from .history import build_history
+from .changes_markdown import comparison_pages
 from .markdown import fence, link, read, table, text, write_page
 from .schema_markdown import schema_markdown
 from cad_reference_mitcad.snapshot import schema_for
@@ -76,9 +77,10 @@ def solidcraft_content(out, content, item, history):
             if field in item:
                 old = item[field]
                 name = filename + old
-                changes.extend([f"## {'Typed schema' if field.startswith('schema') else 'Registry'} changes from {old}", "",
-                                link("Exact JSON diff", native_link(prefix / "changes.md", prefix / (name + ".json"))), "",
-                                (base / (name + ".md")).read_text(encoding="utf-8").strip(), ""])
+                changes.extend([link(f"Exact {('typed schema' if field.startswith('schema') else 'registry')} JSON diff",
+                                     native_link(prefix / "changes.md", prefix / (name + ".json"))), "",
+                                *comparison_pages(content, prefix, old, version, read(base / (name + ".json")),
+                                                  typed=field.startswith("schema"))])
         write_page(content, prefix / "changes.md", f"SolidCraft {version} changes", changes, referenceBackend="solidcraft", referenceVersion=version, referenceKind="changes")
     lines.extend(["## Command registry", ""])
     for group, records in sorted(groups.items()):

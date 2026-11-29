@@ -89,6 +89,14 @@ def verify(site, out):
                     assert page.locator(".native-markdown pre").count() >= 1
                     assert page.request.get(base + "dev/mitcad/0.70.0/commands/add_feature.json").ok
                     visit("solidcraft/0.50.0/changes.html", "changes")
+                    group = page.locator(".change-group").filter(has=page.locator("summary", has_text="Typed schema: changed"))
+                    assert group.count() == 1
+                    detail = group.locator('a[href*="/changes/schema-"]').first
+                    detail.click()
+                    page.wait_for_url("**/changes/schema-*.html")
+                    assert page.locator(".change-table").count() >= 1
+                    assert page.locator(".change-table th").first.inner_text() == "Field or JSON Pointer"
+                    page.screenshot(path=str(out / f"{size}-change-detail.png"), animations="disabled")
                     context.close()
                 browser.close()
         finally:

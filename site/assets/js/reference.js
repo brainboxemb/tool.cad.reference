@@ -158,5 +158,15 @@
       body.prepend(nav);
     }
   }
+  if (root.dataset.kind === 'changes') {
+    for (const heading of [...body.children].filter(e => e.tagName === 'H3')) {
+      const group = disclosure(heading, 'api-disclosure change-group');
+      group.open = heading.textContent.includes(': changed');
+      for (const table of group.querySelectorAll('table')) wrapTable(table, 'change-table');
+    }
+  }
+  if (root.dataset.kind === 'change-detail') {
+    for (const table of body.querySelectorAll('table')) wrapTable(table, 'change-table');
+  }
   revealAnchor();
 })();
