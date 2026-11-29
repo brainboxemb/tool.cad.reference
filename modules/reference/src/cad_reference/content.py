@@ -110,6 +110,14 @@ def mitcad_content(out, content, item):
              link("Original command reference", native_link(relative, prefix / "reference.md")), "",
              link("Capture provenance", native_link(relative, prefix / "SOURCE.json")), "",
              link("Upstream license", native_link(relative, prefix / "LICENSE")), ""]
+    if "native_compared_to" in item:
+        old = item["native_compared_to"]
+        lines.extend([f"## Native changes from {old}", "",
+                      link("Exact native JSON diff", native_link(relative, prefix / f"native-changes-from-{old}.json")), "",
+                      *table(("Category", "Added", "Removed", "Changed"), [
+                          (text(kind), str(delta["added"]), str(delta["removed"]), str(delta["changed"]))
+                          for kind, delta in sorted(item["native_changes"].items())
+                      ])])
     for category, names in sorted(index.items()):
         lines.extend([f"## {category.title()} ({len(names)})", ""])
         gaps = manifest["lookup_gaps"].get(category, [])
@@ -142,9 +150,6 @@ def mitcad_content(out, content, item):
             write_page(content, doc, key, body, referenceBackend="mitcad", referenceVersion=version, referenceCategory=category, referenceKind="command")
             lines.append("- " + link(key, f"{category}/{key}.md") + (" — native lookup gap" if key in gaps else ""))
         lines.append("")
-    if "native_compared_to" in item:
-        old = item["native_compared_to"]
-        lines.extend([link(f"Native changes from {old}", native_link(relative, prefix / f"native-changes-from-{old}.json")), "", fence(item["native_changes"])])
     write_page(content, relative, f"Mitcad {version}", lines, referenceBackend="mitcad", referenceVersion=version, referenceKind="catalog")
     return [{"name": category, "count": len(names)} for category, names in sorted(index.items())]
 
