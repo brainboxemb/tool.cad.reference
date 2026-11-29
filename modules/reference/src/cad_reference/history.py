@@ -1,6 +1,5 @@
 """Version history from captured registries and adjacent verified schema comparisons."""
 from collections import defaultdict
-from html import escape
 import json
 
 
@@ -39,19 +38,3 @@ def build_history(root, versions):
                                  "schema": fields, "schema_compared": schemas is not None and present and key in (previous or set())})
         previous = ids
     return dict(history)
-
-
-def history_html(rows, current, key):
-    parts = ["<h2>Version history</h2><p>Adjacent captured releases; metadata changes are not a compatibility guarantee.</p>",
-             "<table><thead><tr><th>Version</th><th>Registry</th><th>Typed schema</th></tr></thead><tbody>"]
-    for row in reversed(rows):
-        version = escape(row["version"])
-        title = version + (" (current)" if row["version"] == current else "")
-        if row["present"] and row["version"] != current:
-            title = f'<a href="../../{version}/commands/{escape(key)}.html">{title}</a>'
-        schema = ", ".join(f"{field}: {state}" for field, state in row["schema"].items())
-        if not schema:
-            schema = "unchanged" if row["schema_compared"] else "not compared"
-        parts.append(f'<tr><td>{title}</td><td>{escape(row["registry"])}</td><td>{escape(schema)}</td></tr>')
-    parts.append("</tbody></table>")
-    return "".join(parts)

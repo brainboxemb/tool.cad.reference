@@ -1,0 +1,12 @@
+{{- $dest := .Destination -}}
+{{- if and .PageInner.File (not (hasPrefix $dest "/")) (findRE `^[a-zA-Z0-9_./-]+$` $dest) -}}
+  {{- $resolved := path.Join "content" .PageInner.File.Dir $dest -}}
+  {{- if hasPrefix $resolved "content/" -}}
+    {{- if isset site.Data.reference_routes $resolved -}}
+      {{- $dest = relURL (index site.Data.reference_routes $resolved) -}}
+    {{- end -}}
+  {{- else if and (not (hasPrefix $resolved "../")) (fileExists (printf "static/%s" $resolved)) -}}
+    {{- $dest = relURL $resolved -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $dest }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>

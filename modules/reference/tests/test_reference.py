@@ -58,6 +58,21 @@ class ReferenceTests(unittest.TestCase):
                     self.assertEqual(entry["schema_changes"]["changed"], len(delta["changed"]))
                     self.assertEqual(delta["unchanged"] + len(delta["changed"]) + len(delta["added"]), count)
                 previous = version
+            self.assertEqual(json.loads((a / "REFERENCE_FORMAT.json").read_text()), {"content":"markdown","version":1})
+            self.assertFalse(list(a.rglob("*.html")))
+            nav = json.loads((a / "data/reference_navigation.json").read_text())
+            self.assertEqual(sum(row["count"] for row in nav["solidcraft"]["categories"]["0.50.0"]), 930)
+            self.assertEqual(len(list((a / "content/solidcraft/0.50.0/commands").glob("*.md"))), 930)
+            self.assertEqual(len(list((a / "content/mitcad/0.70.0/features").glob("*.md"))), 118)
+            doc = a / "content/solidcraft/0.50.0/commands/solid.box.md"
+            front, end = json.JSONDecoder().raw_decode(doc.read_text())
+            self.assertEqual(front["url"], "/solidcraft/0.50.0/commands/solid.box.html")
+            self.assertNotIn("referenceBody", front)
+            body = doc.read_text()[end:]
+            for needle in ("## Input JSON Schema", "## Output JSON Schema", "## Version history", "LengthExpr", "Required here"):
+                self.assertIn(needle, body)
+            self.assertNotIn("<table", body)
+            self.assertTrue((doc.parent / "../../../../solidcraft/0.50.0/describe/solid.box.json").resolve().is_file())
             files = sorted(p.relative_to(a) for p in a.rglob("*") if p.is_file())
             self.assertEqual(files, sorted(p.relative_to(b) for p in b.rglob("*") if p.is_file()))
             for path in files:

@@ -1,6 +1,5 @@
 """Compare exact native input/output schemas, with explicit capture coverage."""
 import hashlib
-from html import escape
 import json
 
 from cad_reference_solidcraft.describe import parse_batch
@@ -74,23 +73,3 @@ def render_schema_diff(delta, old, new):
         lines.append("")
     lines.append(f"Unchanged: {delta['unchanged']}. See JSON for exact before/after values and JSON Pointer paths.")
     return "\n".join(lines) + "\n"
-
-
-def schema_diff_html(delta, old):
-    version = escape(old)
-    parts = [f'<h2>Typed schema changes from {version}</h2><p><a href="schema-changes-from-{version}.json">Exact JSON diff</a> · <a href="schema-changes-from-{version}.md">Markdown summary</a>. Metadata changes are not necessarily breaking changes.</p>']
-    for category in ("added", "removed", "changed"):
-        records = delta[category]
-        parts.append(f'<details><summary>Schema records {category} ({len(records)})</summary><ul>')
-        for key, fields in records.items():
-            href = f'../{version}/commands/{escape(key)}.html' if category == "removed" else f'commands/{escape(key)}.html'
-            parts.append(f'<li><a href="{href}"><code>{escape(key)}</code></a>')
-            if category == "changed":
-                for field, info in fields.items():
-                    parts.append(f'<details><summary>{escape(field)}: {escape(info["state"])} ({len(info["paths"])} paths)</summary>')
-                    for change in info["paths"]:
-                        parts.append(f'<p><code>{escape(change["path"] or "(root)")}</code></p><pre>{escape(json.dumps({"before":change["before"],"after":change["after"]}, indent=2, ensure_ascii=False))}</pre>')
-                    parts.append("</details>")
-            parts.append("</li>")
-        parts.append("</ul></details>")
-    return "".join(parts)

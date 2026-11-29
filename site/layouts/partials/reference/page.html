@@ -1,0 +1,17 @@
+{{ $scoped := .Params.referenceVersion }}
+{{ if $scoped }}<div class="reference-shell">
+  {{ partial "reference/navigation.html" . }}
+{{ end }}
+<main id="content" class="reference-body hx:w-full hx:px-6 hx:py-8{{ if not $scoped }} hx:mx-auto{{ end }}" data-kind="{{ .Params.referenceKind }}" data-backend="{{ .Params.referenceBackend }}">
+  {{ if $scoped }}<nav class="api-eyebrow"><a href="{{ site.Home.RelPermalink }}">Reference</a> / <a href="{{ relURL (printf "%s/" .Params.referenceBackend) }}">{{ .Params.referenceBackend }}</a> / <a href="{{ relURL (printf "%s/%s/" .Params.referenceBackend .Params.referenceVersion) }}">{{ .Params.referenceVersion }}</a></nav>{{ end }}
+  <h1>{{ .Title }}</h1>
+  {{ if .IsHome }}
+    <nav>{{ if strings.HasSuffix site.BaseURL "/dev/" }}<a href="../">Stable reference</a>{{ else }}<a href="dev/">Development preview</a>{{ end }}</nav>
+  {{ end }}
+  {{ if eq .Params.referenceKind "catalog" }}
+    {{ partial "reference/catalog-controls.html" . }}
+  {{ end }}
+  <div class="reference-markdown">{{ .Content }}</div>
+</main>
+{{ if $scoped }}</div>{{ end }}
+{{ with resources.Get "js/reference.js" }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}

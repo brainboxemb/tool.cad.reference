@@ -1,0 +1,12 @@
+<div class="catalog-toolbar">
+  <label>Search commands or parameters<input id="filter" type="search" placeholder="e.g. sketch, extrude, radius"></label>
+  {{ if eq .Params.referenceBackend "solidcraft" }}
+  <label>Namespace<select id="namespace"><option value="">All namespaces</option>
+  {{ $entry := index site.Data.reference_navigation "solidcraft" }}
+  {{ range index $entry.categories .Params.referenceVersion }}
+    <option value="{{ .name }}">{{ .name }} ({{ .count }})</option>
+  {{ end }}
+  </select></label>
+  {{ end }}
+  <p id="result-count" role="status"></p>
+</div>
