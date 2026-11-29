@@ -9,21 +9,136 @@
 <link rel="apple-touch-icon" href="/tool.cad.reference/dev/apple-touch-icon.png" sizes="180x180" />
 <link fetchpriority="low" href="/tool.cad.reference/dev/site.webmanifest" rel="manifest" />
 <title>joint.sweep – CAD Reference</title>
-  <meta name="description" content="Sweep Joint
-Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a joint from `from` toward `to` on a copy of the design, and stop at the first contact between the parts checked (bisected to `refine`), where a closed loop can’t close, or at a limit. Closed loops follow; contact sets don’t stop it. The design is not changed unless `apply` is true." /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.43.0/commands/joint.sweep.html" itemprop="url" />
+  <meta name="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Drive one value of a joint from `from` toward `to` on a copy of the design, and stop at the first contact between the parts checked (bisected to `refine`), where a closed loop can’t close, or at a limit. Closed loops follow; contact sets don’t stop it. The design is not changed unless `apply` is true.
+Field Type Required here Description / constraints from JointValue Yes Where the sweep starts. joint JointRef Yes to JointValue Yes Where the sweep heads. against array | null No The parts that stay: each of `occurrences` is checked only against these. apply boolean | null No Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed. default: null budget_s number | null No Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, `stopped_by` `budget`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way. default: null; maximum: 86400.0; exclusiveMinimum: 0 contact_sets boolean | null No Check the pairs of the design’s contact sets instead (not with `occurrences`). default: null exclude_pairs array | null No Pairs left out, such as a pin in its hole: `[a, b]`, each an occurrence’s id or name; a pair of bodies is left out when one is under `a` and the other under `b`. Default: none. index integer | null No Which value (0 for a revolute’s angle). Default: 0. default: null; minimum: 0; format: &#34;uint64&#34; occurrences array&lt;PartRef &gt; No The parts checked against each other. Default: every occurrence. refine number | null No mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01. default: null; maximum: 1000.0; exclusiveMinimum: 0 report_gaps boolean | null No Report the nearest gap at every sample, and the nearest each part came to another (`min_gap`). Default: false. default: null step number | null No Between samples, in the value’s unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two. default: null; maximum: 1000000000.0; exclusiveMinimum: 0 Structure: against Array item — PartRef Structure: exclude_pairs Array item — array&lt;PartRef &gt;: minItems: 2; maxItems: 2 Array item — PartRef Structure: occurrences Array item — PartRef Referenced types Input JSON Schema type JointRef number \| string" /><link rel="canonical" href="https://brainboxemb.github.io/tool.cad.reference/dev/solidcraft/0.43.0/commands/joint.sweep.html" itemprop="url" />
 
 <meta property="og:title" content="joint.sweep">
 <meta
   property="og:description"
   content="
     
-      Sweep Joint
-Registry JSON
-
-Exact engine.describe JSON
+      Registry JSON
+ · Exact engine.describe JSON
 
 Input JSON Schema
     Drive one value of a joint from `from` toward `to` on a copy of the design, and stop at the first contact between the parts checked (bisected to `refine`), where a closed loop can&rsquo;t close, or at a limit. Closed loops follow; contact sets don&rsquo;t stop it. The design is not changed unless `apply` is true.
+
+	
+			
+					Field
+					Type
+					Required here
+					Description / constraints
+			
+	
+	
+			
+					from
+					JointValue
+
+					Yes
+					Where the sweep starts.
+			
+			
+					joint
+					JointRef
+
+					Yes
+					
+			
+			
+					to
+					JointValue
+
+					Yes
+					Where the sweep heads.
+			
+			
+					against
+					array | null
+					No
+					The parts that stay: each of `occurrences` is checked only against these.
+			
+			
+					apply
+					boolean | null
+					No
+					Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed. default: null
+			
+			
+					budget_s
+					number | null
+					No
+					Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, `stopped_by` `budget`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way. default: null; maximum: 86400.0; exclusiveMinimum: 0
+			
+			
+					contact_sets
+					boolean | null
+					No
+					Check the pairs of the design&rsquo;s contact sets instead (not with `occurrences`). default: null
+			
+			
+					exclude_pairs
+					array | null
+					No
+					Pairs left out, such as a pin in its hole: `[a, b]`, each an occurrence&rsquo;s id or name; a pair of bodies is left out when one is under `a` and the other under `b`. Default: none.
+			
+			
+					index
+					integer | null
+					No
+					Which value (0 for a revolute&rsquo;s angle). Default: 0. default: null; minimum: 0; format: &quot;uint64&quot;
+			
+			
+					occurrences
+					array&lt;PartRef
+&gt;
+					No
+					The parts checked against each other. Default: every occurrence.
+			
+			
+					refine
+					number | null
+					No
+					mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01. default: null; maximum: 1000.0; exclusiveMinimum: 0
+			
+			
+					report_gaps
+					boolean | null
+					No
+					Report the nearest gap at every sample, and the nearest each part came to another (`min_gap`). Default: false. default: null
+			
+			
+					step
+					number | null
+					No
+					Between samples, in the value&rsquo;s unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two. default: null; maximum: 1000000000.0; exclusiveMinimum: 0
+			
+	
+
+Structure: against
+    
+Array item — PartRef
+
+
+Structure: exclude_pairs
+    
+Array item — array&lt;PartRef
+&gt;: minItems: 2; maxItems: 2
+
+Array item — PartRef
+
+
+
+
+Structure: occurrences
+    
+Array item — PartRef
+
+
+Referenced types
+    Input JSON Schema type JointRef
+    number \| string
     
   ">
 <meta
@@ -37,16 +152,16 @@ Input JSON Schema
 
 
 	<meta itemprop="name" content="joint.sweep">
-	<meta itemprop="description" content="Sweep Joint
-Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a joint from `from` toward `to` on a copy of the design, and stop at the first contact between the parts checked (bisected to `refine`), where a closed loop can’t close, or at a limit. Closed loops follow; contact sets don’t stop it. The design is not changed unless `apply` is true.">
-	<meta itemprop="wordCount" content="3488">
+	<meta itemprop="description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Drive one value of a joint from `from` toward `to` on a copy of the design, and stop at the first contact between the parts checked (bisected to `refine`), where a closed loop can’t close, or at a limit. Closed loops follow; contact sets don’t stop it. The design is not changed unless `apply` is true.
+Field Type Required here Description / constraints from JointValue Yes Where the sweep starts. joint JointRef Yes to JointValue Yes Where the sweep heads. against array | null No The parts that stay: each of `occurrences` is checked only against these. apply boolean | null No Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed. default: null budget_s number | null No Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, `stopped_by` `budget`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way. default: null; maximum: 86400.0; exclusiveMinimum: 0 contact_sets boolean | null No Check the pairs of the design’s contact sets instead (not with `occurrences`). default: null exclude_pairs array | null No Pairs left out, such as a pin in its hole: `[a, b]`, each an occurrence’s id or name; a pair of bodies is left out when one is under `a` and the other under `b`. Default: none. index integer | null No Which value (0 for a revolute’s angle). Default: 0. default: null; minimum: 0; format: &#34;uint64&#34; occurrences array&lt;PartRef &gt; No The parts checked against each other. Default: every occurrence. refine number | null No mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01. default: null; maximum: 1000.0; exclusiveMinimum: 0 report_gaps boolean | null No Report the nearest gap at every sample, and the nearest each part came to another (`min_gap`). Default: false. default: null step number | null No Between samples, in the value’s unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two. default: null; maximum: 1000000000.0; exclusiveMinimum: 0 Structure: against Array item — PartRef Structure: exclude_pairs Array item — array&lt;PartRef &gt;: minItems: 2; maxItems: 2 Array item — PartRef Structure: occurrences Array item — PartRef Referenced types Input JSON Schema type JointRef number \| string">
+	<meta itemprop="wordCount" content="3557">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="joint.sweep">
-	<meta name="twitter:description" content="Sweep Joint
-Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a joint from `from` toward `to` on a copy of the design, and stop at the first contact between the parts checked (bisected to `refine`), where a closed loop can’t close, or at a limit. Closed loops follow; contact sets don’t stop it. The design is not changed unless `apply` is true.">
+	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Drive one value of a joint from `from` toward `to` on a copy of the design, and stop at the first contact between the parts checked (bisected to `refine`), where a closed loop can’t close, or at a limit. Closed loops follow; contact sets don’t stop it. The design is not changed unless `apply` is true.
+Field Type Required here Description / constraints from JointValue Yes Where the sweep starts. joint JointRef Yes to JointValue Yes Where the sweep heads. against array | null No The parts that stay: each of `occurrences` is checked only against these. apply boolean | null No Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed. default: null budget_s number | null No Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, `stopped_by` `budget`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way. default: null; maximum: 86400.0; exclusiveMinimum: 0 contact_sets boolean | null No Check the pairs of the design’s contact sets instead (not with `occurrences`). default: null exclude_pairs array | null No Pairs left out, such as a pin in its hole: `[a, b]`, each an occurrence’s id or name; a pair of bodies is left out when one is under `a` and the other under `b`. Default: none. index integer | null No Which value (0 for a revolute’s angle). Default: 0. default: null; minimum: 0; format: &#34;uint64&#34; occurrences array&lt;PartRef &gt; No The parts checked against each other. Default: every occurrence. refine number | null No mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01. default: null; maximum: 1000.0; exclusiveMinimum: 0 report_gaps boolean | null No Report the nearest gap at every sample, and the nearest each part came to another (`min_gap`). Default: false. default: null step number | null No Between samples, in the value’s unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two. default: null; maximum: 1000000000.0; exclusiveMinimum: 0 Structure: against Array item — PartRef Structure: exclude_pairs Array item — array&lt;PartRef &gt;: minItems: 2; maxItems: 2 Array item — PartRef Structure: occurrences Array item — PartRef Referenced types Input JSON Schema type JointRef number \| string">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" as="style" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" rel="stylesheet" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
 
   
 
@@ -163,8 +278,8 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 
 
 <aside class="reference-sidebar" aria-label="API navigation">
-  <details open>
-    <summary>API navigation</summary>
+  <details>
+    <summary>API navigation · 0.43.0</summary>
     <nav>
       <a class="reference-nav-heading" href="/tool.cad.reference/dev/solidcraft/">SolidCraft</a>
       <p class="reference-nav-label">Version</p>
@@ -389,10 +504,8 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
   <h1>joint.sweep</h1>
   
   
-  <div class="reference-markdown"><p>Sweep Joint</p>
-<p><a href="/tool.cad.reference/dev/solidcraft/0.43.0/commands/joint.sweep.json">Registry JSON</a>
-</p>
-<p><a href="/tool.cad.reference/dev/solidcraft/0.43.0/describe/joint.sweep.json">Exact engine.describe JSON</a>
+  <div class="reference-markdown"><p><a href="/tool.cad.reference/dev/solidcraft/0.43.0/commands/joint.sweep.json">Registry JSON</a>
+ · <a href="/tool.cad.reference/dev/solidcraft/0.43.0/describe/joint.sweep.json">Exact engine.describe JSON</a>
 </p>
 <h2 data-hextra-search-id="input-json-schema">Input JSON Schema<span class="hx:absolute hx:-mt-20" id="input-json-schema"></span>
     <a href="#input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Drive one value of a joint from `from` toward `to` on a copy of the design, and stop at the first contact between the parts checked (bisected to `refine`), where a closed loop can&rsquo;t close, or at a limit. Closed loops follow; contact sets don&rsquo;t stop it. The design is not changed unless `apply` is true.</p>
@@ -408,19 +521,22 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 	<tbody>
 			<tr>
 					<td><code>from</code></td>
-					<td><code>JointValue</code></td>
+					<td><a href="#input-json-schema-type-jointvalue"><code>JointValue</code></a>
+</td>
 					<td>Yes</td>
 					<td>Where the sweep starts.</td>
 			</tr>
 			<tr>
 					<td><code>joint</code></td>
-					<td><code>JointRef</code></td>
+					<td><a href="#input-json-schema-type-jointref"><code>JointRef</code></a>
+</td>
 					<td>Yes</td>
 					<td></td>
 			</tr>
 			<tr>
 					<td><code>to</code></td>
-					<td><code>JointValue</code></td>
+					<td><a href="#input-json-schema-type-jointvalue"><code>JointValue</code></a>
+</td>
 					<td>Yes</td>
 					<td>Where the sweep heads.</td>
 			</tr>
@@ -434,19 +550,19 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 					<td><code>apply</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed.; default: <code>null</code></td>
+					<td>Leave the design where the sweep stopped, in one undo step. Default: false: the design is not changed. default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>budget_s</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, `stopped_by` `budget`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way.; default: <code>null</code>; maximum: <code>86400.0</code>; exclusiveMinimum: <code>0</code></td>
+					<td>Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what it found, `stopped_by` `budget`, and its work is then not capped. Default: no time budget; the work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the same way. default: <code>null</code>; maximum: <code>86400.0</code>; exclusiveMinimum: <code>0</code></td>
 			</tr>
 			<tr>
 					<td><code>contact_sets</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Check the pairs of the design&rsquo;s contact sets instead (not with `occurrences`).; default: <code>null</code></td>
+					<td>Check the pairs of the design&rsquo;s contact sets instead (not with `occurrences`). default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>exclude_pairs</code></td>
@@ -458,11 +574,12 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 					<td><code>index</code></td>
 					<td><code>integer | null</code></td>
 					<td>No</td>
-					<td>Which value (0 for a revolute&rsquo;s angle). Default: 0.; default: <code>null</code>; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>Which value (0 for a revolute&rsquo;s angle). Default: 0. default: <code>null</code>; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>occurrences</code></td>
-					<td><code>array&lt;PartRef&gt;</code></td>
+					<td><code>array&lt;</code><a href="#input-json-schema-type-partref"><code>PartRef</code></a>
+<code>&gt;</code></td>
 					<td>No</td>
 					<td>The parts checked against each other. Default: every occurrence.</td>
 			</tr>
@@ -470,47 +587,51 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 					<td><code>refine</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01.; default: <code>null</code>; maximum: <code>1000.0</code>; exclusiveMinimum: <code>0</code></td>
+					<td>mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01. default: <code>null</code>; maximum: <code>1000.0</code>; exclusiveMinimum: <code>0</code></td>
 			</tr>
 			<tr>
 					<td><code>report_gaps</code></td>
 					<td><code>boolean | null</code></td>
 					<td>No</td>
-					<td>Report the nearest gap at every sample, and the nearest each part came to another (`min_gap`). Default: false.; default: <code>null</code></td>
+					<td>Report the nearest gap at every sample, and the nearest each part came to another (`min_gap`). Default: false. default: <code>null</code></td>
 			</tr>
 			<tr>
 					<td><code>step</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>Between samples, in the value&rsquo;s unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two.; default: <code>null</code>; maximum: <code>1000000000.0</code>; exclusiveMinimum: <code>0</code></td>
+					<td>Between samples, in the value&rsquo;s unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two. default: <code>null</code>; maximum: <code>1000000000.0</code>; exclusiveMinimum: <code>0</code></td>
 			</tr>
 	</tbody>
 </table>
 <h3 data-hextra-search-id="structure-against">Structure: <code>against</code><span class="hx:absolute hx:-mt-20" id="structure-against"></span>
     <a href="#structure-against" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>Array item</code> — <code>PartRef</code></li>
+<li><code>Array item</code> — <a href="#input-json-schema-type-partref"><code>PartRef</code></a>
+</li>
 </ul>
 <h3 data-hextra-search-id="structure-exclude_pairs">Structure: <code>exclude_pairs</code><span class="hx:absolute hx:-mt-20" id="structure-exclude_pairs"></span>
     <a href="#structure-exclude_pairs" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>Array item</code> — <code>array&lt;PartRef&gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
+<li><code>Array item</code> — <code>array&lt;</code><a href="#input-json-schema-type-partref"><code>PartRef</code></a>
+<code>&gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
 <ul>
-<li><code>Array item</code> — <code>PartRef</code></li>
+<li><code>Array item</code> — <a href="#input-json-schema-type-partref"><code>PartRef</code></a>
+</li>
 </ul>
 </li>
 </ul>
 <h3 data-hextra-search-id="structure-occurrences">Structure: <code>occurrences</code><span class="hx:absolute hx:-mt-20" id="structure-occurrences"></span>
     <a href="#structure-occurrences" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>Array item</code> — <code>PartRef</code></li>
+<li><code>Array item</code> — <a href="#input-json-schema-type-partref"><code>PartRef</code></a>
+</li>
 </ul>
 <h3 data-hextra-search-id="referenced-types">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types"></span>
-    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="jointref"><code>JointRef</code><span class="hx:absolute hx:-mt-20" id="jointref"></span>
-    <a href="#jointref" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+    <a href="#referenced-types" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="input-json-schema-type-jointref">Input JSON Schema type JointRef<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-jointref"></span>
+    <a href="#input-json-schema-type-jointref" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
 <p>A joint&rsquo;s id (a number) or its name.</p>
-<h4 data-hextra-search-id="jointvalue"><code>JointValue</code><span class="hx:absolute hx:-mt-20" id="jointvalue"></span>
-    <a href="#jointvalue" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
-<p>A joint value: a number, in degrees for an angle and in mm for a distance, smaller than 1e9 in size, or an expression (`&ldquo;90 deg&rdquo;`, `&ldquo;Opening&rdquo;`).; exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></p>
-<h4 data-hextra-search-id="partref"><code>PartRef</code><span class="hx:absolute hx:-mt-20" id="partref"></span>
-    <a href="#partref" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-jointvalue">Input JSON Schema type JointValue<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-jointvalue"></span>
+    <a href="#input-json-schema-type-jointvalue" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
+<p>A joint value: a number, in degrees for an angle and in mm for a distance, smaller than 1e9 in size, or an expression (`&ldquo;90 deg&rdquo;`, `&ldquo;Opening&rdquo;`). exclusiveMinimum: <code>-1000000000.0</code>; exclusiveMaximum: <code>1000000000.0</code></p>
+<h4 data-hextra-search-id="input-json-schema-type-partref">Input JSON Schema type PartRef<span class="hx:absolute hx:-mt-20" id="input-json-schema-type-partref"></span>
+    <a href="#input-json-schema-type-partref" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>number \| string</code></p>
 <p>An occurrence&rsquo;s id (a number) or its name.</p>
 <h3 data-hextra-search-id="exact-input-json-schema">Exact Input JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-input-json-schema"></span>
     <a href="#exact-input-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
@@ -707,7 +828,7 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 					<td><code>budget_s</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>The time budget asked for, in seconds, or `null`.; format: <code>&quot;double&quot;</code></td>
+					<td>The time budget asked for, in seconds, or `null`. format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>from</code></td>
@@ -725,19 +846,19 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 					<td><code>gap_tolerance_mm</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>How far those can be off: 0 when every face is flat.; format: <code>&quot;double&quot;</code></td>
+					<td>How far those can be off: 0 when every face is flat. format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>index</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>Which value was swept.; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>Which value was swept. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>joint</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>The joint&rsquo;s id.; minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
+					<td>The joint&rsquo;s id. minimum: <code>0</code>; format: <code>&quot;uint64&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>name</code></td>
@@ -749,7 +870,7 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 					<td><code>pairs</code></td>
 					<td><code>integer</code></td>
 					<td>Yes</td>
-					<td>How many pairs of parts were checked.; minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
+					<td>How many pairs of parts were checked. minimum: <code>0</code>; format: <code>&quot;uint&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>refine_mm</code></td>
@@ -759,7 +880,8 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 			</tr>
 			<tr>
 					<td><code>samples</code></td>
-					<td><code>array&lt;SweepSample&gt;</code></td>
+					<td><code>array&lt;</code><a href="#output-json-schema-type-sweepsample"><code>SweepSample</code></a>
+<code>&gt;</code></td>
 					<td>Yes</td>
 					<td>The values tested, `from` excluded, before the bisection.</td>
 			</tr>
@@ -767,11 +889,12 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 					<td><code>stopped_at</code></td>
 					<td><code>number | null</code></td>
 					<td>Yes</td>
-					<td>The last value clear of contact, or where a loop, limit or budget stopped it; `null`: it reached `to`.; format: <code>&quot;double&quot;</code></td>
+					<td>The last value clear of contact, or where a loop, limit or budget stopped it; `null`: it reached `to`. format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>stopped_by</code></td>
-					<td><code>Stop | null</code></td>
+					<td><a href="#output-json-schema-type-stop"><code>Stop</code></a>
+ | <code>null</code></td>
 					<td>Yes</td>
 					<td>What stopped it (two parts touching, a loop, a limit or a budget), or `null`.</td>
 			</tr>
@@ -783,13 +906,14 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 			</tr>
 			<tr>
 					<td><code>touching_at_start</code></td>
-					<td><code>array&lt;array&lt;string&gt;&gt;</code></td>
+					<td><code>array&lt; `` array&lt; `` string `` &gt; `` &gt;</code></td>
 					<td>Yes</td>
 					<td>Pairs of parts touching at `from`, such as parts joined face to face: they stop it only once they pass into each other deeper than they start.</td>
 			</tr>
 			<tr>
 					<td><code>touching_parts</code></td>
-					<td><code>array&lt;array&lt;PartPlace&gt;&gt;</code></td>
+					<td><code>array&lt; `` array&lt;</code><a href="#output-json-schema-type-partplace"><code>PartPlace</code></a>
+<code>&gt; `` &gt;</code></td>
 					<td>Yes</td>
 					<td>Where the bodies of each of `touching_at_start` sit, in the same order.</td>
 			</tr>
@@ -807,7 +931,7 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 			</tr>
 			<tr>
 					<td><code>param_warnings</code></td>
-					<td><code>array&lt;string&gt;</code></td>
+					<td><code>array&lt; `` string `` &gt;</code></td>
 					<td>No</td>
 					<td>In the warn parameter-check mode: what the call&rsquo;s parameters got wrong.</td>
 			</tr>
@@ -819,16 +943,18 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 </ul>
 <h3 data-hextra-search-id="structure-samples">Structure: <code>samples</code><span class="hx:absolute hx:-mt-20" id="structure-samples"></span>
     <a href="#structure-samples" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>Array item</code> — <code>SweepSample</code></li>
+<li><code>Array item</code> — <a href="#output-json-schema-type-sweepsample"><code>SweepSample</code></a>
+</li>
 </ul>
 <h3 data-hextra-search-id="structure-stopped_by">Structure: <code>stopped_by</code><span class="hx:absolute hx:-mt-20" id="structure-stopped_by"></span>
     <a href="#structure-stopped_by" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>anyOf 1</code> — <code>Stop</code></li>
+<li><code>anyOf 1</code> — <a href="#output-json-schema-type-stop"><code>Stop</code></a>
+</li>
 <li><code>anyOf 2</code> — <code>null</code></li>
 </ul>
 <h3 data-hextra-search-id="structure-touching_at_start">Structure: <code>touching_at_start</code><span class="hx:absolute hx:-mt-20" id="structure-touching_at_start"></span>
     <a href="#structure-touching_at_start" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>Array item</code> — <code>array&lt;string&gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
+<li><code>Array item</code> — <code>array&lt; `` string `` &gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
 <ul>
 <li><code>Array item</code> — <code>string</code></li>
 </ul>
@@ -836,15 +962,17 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 </ul>
 <h3 data-hextra-search-id="structure-touching_parts">Structure: <code>touching_parts</code><span class="hx:absolute hx:-mt-20" id="structure-touching_parts"></span>
     <a href="#structure-touching_parts" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
-<li><code>Array item</code> — <code>array&lt;PartPlace&gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
+<li><code>Array item</code> — <code>array&lt;</code><a href="#output-json-schema-type-partplace"><code>PartPlace</code></a>
+<code>&gt;</code>: minItems: <code>2</code>; maxItems: <code>2</code>
 <ul>
-<li><code>Array item</code> — <code>PartPlace</code></li>
+<li><code>Array item</code> — <a href="#output-json-schema-type-partplace"><code>PartPlace</code></a>
+</li>
 </ul>
 </li>
 </ul>
 <h3 data-hextra-search-id="referenced-types-1">Referenced types<span class="hx:absolute hx:-mt-20" id="referenced-types-1"></span>
-    <a href="#referenced-types-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="nearestgap"><code>NearestGap</code><span class="hx:absolute hx:-mt-20" id="nearestgap"></span>
-    <a href="#nearestgap" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+    <a href="#referenced-types-1" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="output-json-schema-type-nearestgap">Output JSON Schema type NearestGap<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-nearestgap"></span>
+    <a href="#output-json-schema-type-nearestgap" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
 <p>The nearest one part came to another along the sweep.</p>
 <table>
 	<thead>
@@ -860,13 +988,13 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 					<td><code>at_value</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The joint value where it was, in `unit`.; format: <code>&quot;double&quot;</code></td>
+					<td>The joint value where it was, in `unit`. format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>mm</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The gap, in mm.; format: <code>&quot;double&quot;</code></td>
+					<td>The gap, in mm. format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>to</code></td>
@@ -876,8 +1004,8 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 			</tr>
 	</tbody>
 </table>
-<h4 data-hextra-search-id="partplace"><code>PartPlace</code><span class="hx:absolute hx:-mt-20" id="partplace"></span>
-    <a href="#partplace" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<h4 data-hextra-search-id="output-json-schema-type-partplace">Output JSON Schema type PartPlace<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-partplace"></span>
+    <a href="#output-json-schema-type-partplace" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
 <p>Where a body of a reported pair sits in the assembly: in an assembly of copies, which copy.</p>
 <table>
 	<thead>
@@ -897,39 +1025,43 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 			</tr>
 			<tr>
 					<td><code>path</code></td>
-					<td><code>array&lt;string&gt;</code></td>
+					<td><code>array&lt; `` string `` &gt;</code></td>
 					<td>Yes</td>
 					<td>The occurrences it is placed through, from the top: their names.</td>
 			</tr>
 			<tr>
 					<td><code>path_ids</code></td>
-					<td><code>array&lt;integer&gt;</code></td>
+					<td><code>array&lt; `` integer `` &gt;</code></td>
 					<td>Yes</td>
 					<td>The same occurrences&rsquo; ids.</td>
 			</tr>
 	</tbody>
 </table>
-<h4 data-hextra-search-id="stop"><code>Stop</code><span class="hx:absolute hx:-mt-20" id="stop"></span>
-    <a href="#stop" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object \| Why</code></p>
+<h4 data-hextra-search-id="output-json-schema-type-stop">Output JSON Schema type Stop<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-stop"></span>
+    <a href="#output-json-schema-type-stop" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code> | <a href="#output-json-schema-type-why"><code>Why</code></a>
+</p>
 <p>What stopped one side of a sweep.</p>
 <ul>
 <li><code>anyOf 1</code> — <code>object</code>: Two parts touch.
 <ul>
 <li><code>a</code> — <code>string</code> (required in this object)</li>
-<li><code>a_part</code> — <code>PartPlace</code> (required in this object): Where `a`&rsquo;s touching body sits in the assembly.</li>
-<li><code>at</code> — <code>array&lt;number&gt;</code> (required in this object): Where they touch (world, mm).; minItems: <code>3</code>; maxItems: <code>3</code>
+<li><code>a_part</code> — <a href="#output-json-schema-type-partplace"><code>PartPlace</code></a>
+ (required in this object): Where `a`&rsquo;s touching body sits in the assembly.</li>
+<li><code>at</code> — <code>array&lt; `` number `` &gt;</code> (required in this object): Where they touch (world, mm). minItems: <code>3</code>; maxItems: <code>3</code>
 <ul>
 <li><code>Array item</code> — <code>number</code>: format: <code>&quot;double&quot;</code></li>
 </ul>
 </li>
 <li><code>b</code> — <code>string</code> (required in this object)</li>
-<li><code>b_part</code> — <code>PartPlace</code> (required in this object): Where `b`&rsquo;s touching body sits in the assembly.</li>
+<li><code>b_part</code> — <a href="#output-json-schema-type-partplace"><code>PartPlace</code></a>
+ (required in this object): Where `b`&rsquo;s touching body sits in the assembly.</li>
 </ul>
 </li>
-<li><code>anyOf 2</code> — <code>Why</code>: `loop`: a closed loop can no longer close; `limit`: the limit of another of the joint&rsquo;s values, or of another joint through a motion link; `turn`: no contact within one turn, so the side is a turn from the other; `range`: no contact within the parts&rsquo; reach (a distance), so the side has no limit; `budget`: a time or work budget ran out first, so the side is the last value checked clear.</li>
+<li><code>anyOf 2</code> — <a href="#output-json-schema-type-why"><code>Why</code></a>
+: `loop`: a closed loop can no longer close; `limit`: the limit of another of the joint&rsquo;s values, or of another joint through a motion link; `turn`: no contact within one turn, so the side is a turn from the other; `range`: no contact within the parts&rsquo; reach (a distance), so the side has no limit; `budget`: a time or work budget ran out first, so the side is the last value checked clear.</li>
 </ul>
-<h4 data-hextra-search-id="sweepsample"><code>SweepSample</code><span class="hx:absolute hx:-mt-20" id="sweepsample"></span>
-    <a href="#sweepsample" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
+<h4 data-hextra-search-id="output-json-schema-type-sweepsample">Output JSON Schema type SweepSample<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-sweepsample"></span>
+    <a href="#output-json-schema-type-sweepsample" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>object</code></p>
 <p>One sample of the sweep.</p>
 <table>
 	<thead>
@@ -945,31 +1077,31 @@ Registry JSON Exact engine.describe JSON Input JSON Schema Drive one value of a 
 					<td><code>value</code></td>
 					<td><code>number</code></td>
 					<td>Yes</td>
-					<td>The joint value, in `unit`.; format: <code>&quot;double&quot;</code></td>
+					<td>The joint value, in `unit`. format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>min_gap_mm</code></td>
 					<td><code>number | null</code></td>
 					<td>No</td>
-					<td>The smallest gap between two parts checked, in mm, or `null` when no two come near.; format: <code>&quot;double&quot;</code></td>
+					<td>The smallest gap between two parts checked, in mm, or `null` when no two come near. format: <code>&quot;double&quot;</code></td>
 			</tr>
 			<tr>
 					<td><code>pair</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
-					<td>The two parts with that gap, or `null`.; minItems: <code>2</code>; maxItems: <code>2</code></td>
+					<td>The two parts with that gap, or `null`. minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
 			<tr>
 					<td><code>parts</code></td>
 					<td><code>array | null</code></td>
 					<td>No</td>
-					<td>Where those two parts&rsquo; bodies sit in the assembly, or `null`.; minItems: <code>2</code>; maxItems: <code>2</code></td>
+					<td>Where those two parts&rsquo; bodies sit in the assembly, or `null`. minItems: <code>2</code>; maxItems: <code>2</code></td>
 			</tr>
 	</tbody>
 </table>
-<h4 data-hextra-search-id="why"><code>Why</code><span class="hx:absolute hx:-mt-20" id="why"></span>
-    <a href="#why" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code></p>
-<p>Why a side stopped short of contact.; enum: <code>[&quot;loop&quot;, &quot;limit&quot;, &quot;turn&quot;, &quot;range&quot;, &quot;budget&quot;]</code></p>
+<h4 data-hextra-search-id="output-json-schema-type-why">Output JSON Schema type Why<span class="hx:absolute hx:-mt-20" id="output-json-schema-type-why"></span>
+    <a href="#output-json-schema-type-why" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p><code>string</code></p>
+<p>Why a side stopped short of contact. enum: <code>[&quot;loop&quot;, &quot;limit&quot;, &quot;turn&quot;, &quot;range&quot;, &quot;budget&quot;]</code></p>
 <h3 data-hextra-search-id="exact-output-json-schema">Exact Output JSON Schema<span class="hx:absolute hx:-mt-20" id="exact-output-json-schema"></span>
     <a href="#exact-output-json-schema" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
 

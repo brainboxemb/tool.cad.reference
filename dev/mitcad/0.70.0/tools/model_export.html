@@ -36,14 +36,14 @@ Export geometry to a new file inside the workspace. Defaults are metric. Files: 
 	<meta itemprop="name" content="model_export">
 	<meta itemprop="description" content="Tools · headless MCP
 Native JSON Export geometry to a new file inside the workspace. Defaults are metric. Files: an existing file is replaced only with overwrite: true (each file the export writes, checked before any is written). Bodies and mesh: optionally select bodies; refinement sets the mesh of STL, OBJ, 3MF and USDZ (low, medium by default, high, or {“deviation”: mm, “angle”: radians}; model_reference {“section”: “Mesh refinement”}). DXF: a sketch handle, or a sheet-metal body whose Flat Pattern is written, instead of bodies, unless drawing or cut_sheet is given; cut_sheet writes a cut sheet kept in the design (DXF or SVG at 1:1; model_reference {“section”: “Cut sheets”}). Drawings: PDF and SVG (and DXF with drawing) draw the bodies: views with hidden lines removed, overall dimensions, hole diameters, a hole table and a title block; drawing holds the export_drawing options (sheet, orientation, scale, projection, views, section, hidden_lines, …; model_reference {“section”: “Drawings”}). 3MF for a slicer: plates writes the design’s print plates (one_file: every plate in one file, for Bambu Studio, OrcaSlicer, QIDI Studio and PrusaSlicer 2.9&#43;; file_per_plate: a file per plate beside path, for Cura and older PrusaSlicer; model_reference {“section”: “Print plates”}), plate one of them, dialect the slicer whose settings go with the bodies (bambu_studio, orcaslicer, qidi_studio, prusaslicer, cura); on_bed, center, drop, auto_orient, bed_face and spacing lay the pieces on the print bed (also STL and OBJ; model_reference {“section”: “Print bed faces”}), occurrences and whole pick placements. USDZ: animation writes a mechanism’s motion as time-sampled placements (poses per occurrence or body, or a motion study; model_reference {“section”: “Animated USDZ”}). Result: the export command’s (plates with each plate’s path, origin, bed and warnings, and files).">
-	<meta itemprop="wordCount" content="2694">
+	<meta itemprop="wordCount" content="2722">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="model_export">
 	<meta name="twitter:description" content="Tools · headless MCP
 Native JSON Export geometry to a new file inside the workspace. Defaults are metric. Files: an existing file is replaced only with overwrite: true (each file the export writes, checked before any is written). Bodies and mesh: optionally select bodies; refinement sets the mesh of STL, OBJ, 3MF and USDZ (low, medium by default, high, or {“deviation”: mm, “angle”: radians}; model_reference {“section”: “Mesh refinement”}). DXF: a sketch handle, or a sheet-metal body whose Flat Pattern is written, instead of bodies, unless drawing or cut_sheet is given; cut_sheet writes a cut sheet kept in the design (DXF or SVG at 1:1; model_reference {“section”: “Cut sheets”}). Drawings: PDF and SVG (and DXF with drawing) draw the bodies: views with hidden lines removed, overall dimensions, hole diameters, a hole table and a title block; drawing holds the export_drawing options (sheet, orientation, scale, projection, views, section, hidden_lines, …; model_reference {“section”: “Drawings”}). 3MF for a slicer: plates writes the design’s print plates (one_file: every plate in one file, for Bambu Studio, OrcaSlicer, QIDI Studio and PrusaSlicer 2.9&#43;; file_per_plate: a file per plate beside path, for Cura and older PrusaSlicer; model_reference {“section”: “Print plates”}), plate one of them, dialect the slicer whose settings go with the bodies (bambu_studio, orcaslicer, qidi_studio, prusaslicer, cura); on_bed, center, drop, auto_orient, bed_face and spacing lay the pieces on the print bed (also STL and OBJ; model_reference {“section”: “Print bed faces”}), occurrences and whole pick placements. USDZ: animation writes a mechanism’s motion as time-sampled placements (poses per occurrence or body, or a motion study; model_reference {“section”: “Animated USDZ”}). Result: the export command’s (plates with each plate’s path, origin, bed and warnings, and files).">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" as="style" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.2453f55935d773cc2e30fd3c5a08ca8035394b29aa556a0867886bd298fd28b5.css" rel="stylesheet" integrity="sha256-JFP1WTXXc8wuMP08WgjKgDU5SymqVWoIZ4hr0pj9KLU=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" as="style" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.30672f448f26e44332242ae6ff93c2e7890f0ae092eba017fa794daa5624cbf6.css" rel="stylesheet" integrity="sha256-MGcvRI8m5EMyJCrm/5PC54kPCuCS66AX&#43;nlNqlYky/Y=" />
 
   
 
@@ -160,8 +160,8 @@ Native JSON Export geometry to a new file inside the workspace. Defaults are met
 
 
 <aside class="reference-sidebar" aria-label="API navigation">
-  <details open>
-    <summary>API navigation</summary>
+  <details>
+    <summary>API navigation · 0.70.0</summary>
     <nav>
       <a class="reference-nav-heading" href="/tool.cad.reference/dev/mitcad/">Mitcad</a>
       <p class="reference-nav-label">Version</p>
@@ -255,7 +255,7 @@ Native JSON Export geometry to a new file inside the workspace. Defaults are met
 			</tr>
 			<tr>
 					<td><code>bodies</code></td>
-					<td><code>array&lt;string&gt;</code></td>
+					<td><code>array&lt; `` string `` &gt;</code></td>
 					<td>No</td>
 					<td>Optional body identities, for example F7.b0</td>
 			</tr>
@@ -375,7 +375,7 @@ Native JSON Export geometry to a new file inside the workspace. Defaults are met
 			</tr>
 			<tr>
 					<td><code>whole</code></td>
-					<td><code>array&lt;string&gt;</code></td>
+					<td><code>array&lt; `` string `` &gt;</code></td>
 					<td>No</td>
 					<td>3MF on the print bed: occurrences sent whole, each one object as assembled</td>
 			</tr>
@@ -389,21 +389,21 @@ Native JSON Export geometry to a new file inside the workspace. Defaults are met
 <li><code>space</code> — <code>string</code>: tracks: parent (an occurrence&rsquo;s placement in its parent occurrence, a body&rsquo;s motion in its component) or design (where it is in the design); default: <code>&quot;parent&quot;</code>; enum: <code>[&quot;parent&quot;, &quot;design&quot;]</code></li>
 <li><code>start</code> — <code>number</code>: The first frame&rsquo;s time code (default 0); the others follow one apart</li>
 <li><code>study</code> — <code>string</code>: A saved motion study&rsquo;s name: its keyed joints solved at each frame&rsquo;s step, as play_study solves them; minLength: <code>1</code>; maxLength: <code>1024</code></li>
-<li><code>times</code> — <code>array&lt;number&gt;</code>: Each frame&rsquo;s time code, increasing (instead of start); minItems: <code>1</code>; maxItems: <code>100000</code>
+<li><code>times</code> — <code>array&lt; `` number `` &gt;</code>: Each frame&rsquo;s time code, increasing (instead of start); minItems: <code>1</code>; maxItems: <code>100000</code>
 <ul>
 <li><code>Array item</code> — <code>number</code></li>
 </ul>
 </li>
 <li><code>to</code> — <code>number</code>: study: the last frame&rsquo;s step (default the study&rsquo;s steps)</li>
-<li><code>tracks</code> — <code>array&lt;object&gt;</code>: Poses given: each an occurrence or a body and its transforms; minItems: <code>1</code>; maxItems: <code>10000</code>
+<li><code>tracks</code> — <code>array&lt; `` object `` &gt;</code>: Poses given: each an occurrence or a body and its transforms; minItems: <code>1</code>; maxItems: <code>10000</code>
 <ul>
 <li><code>Array item</code> — <code>object</code>
 <ul>
 <li><code>body</code> — <code>string</code>: A body (uid or name) written by one placement; one written by several is refused: name the occurrence; minLength: <code>1</code>; maxLength: <code>1024</code></li>
 <li><code>occurrence</code> — <code>string</code>: An occurrence path (&ldquo;O1/O4&rdquo; or &ldquo;Arm:1/Pin:2&rdquo;): each placement of a repeated or nested component moves on its own; minLength: <code>1</code>; maxLength: <code>1024</code></li>
-<li><code>transforms</code> — <code>array&lt;array&lt;array \| number&gt;&gt;</code> (required in this object): One pose per frame; every track has as many; minItems: <code>1</code>; maxItems: <code>100000</code>
+<li><code>transforms</code> — <code>array&lt; `` array&lt; `` array \| number `` &gt; `` &gt;</code> (required in this object): One pose per frame; every track has as many; minItems: <code>1</code>; maxItems: <code>100000</code>
 <ul>
-<li><code>Array item</code> — <code>array&lt;array \| number&gt;</code>: Rows of the rotation with the translation last, [[r00, r01, r02, tx], [r10, r11, r12, ty], [r20, r21, r22, tz]] (a fourth row [0, 0, 0, 1] optional; p&rsquo; = M p), or the same 12 or 16 numbers row by row; a rotation and a translation only; minItems: <code>3</code>; maxItems: <code>16</code>
+<li><code>Array item</code> — <code>array&lt; `` array \| number `` &gt;</code>: Rows of the rotation with the translation last, [[r00, r01, r02, tx], [r10, r11, r12, ty], [r20, r21, r22, tz]] (a fourth row [0, 0, 0, 1] optional; p&rsquo; = M p), or the same 12 or 16 numbers row by row; a rotation and a translation only; minItems: <code>3</code>; maxItems: <code>16</code>
 <ul>
 <li>Further nesting: see exact JSON Schema.</li>
 </ul>
