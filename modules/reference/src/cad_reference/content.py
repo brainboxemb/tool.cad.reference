@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 from .history import build_history
-from .markdown import code, fence, link, read, table, text, write_page
+from .markdown import fence, link, read, table, text, write_page
 from .schema_markdown import schema_markdown
 from .mitcad_reference import schema_for
 
@@ -56,7 +56,7 @@ def solidcraft_content(out, content, item, history):
                     lines.extend(schema_markdown(matches[0][field], f"{field.title()} JSON Schema"))
         else:
             lines.extend(["Typed schema not captured for this version and command.", ""])
-        lines.extend(["## Registry metadata", "", fence(record), "", *schema_history(history.get(key, []), version, key)])
+        lines.extend(["## Registry metadata", "", "Native parameter summary:", "", fence(str(record.get("params", "")), "text"), "", fence(record), "", *schema_history(history.get(key, []), version, key)])
         write_page(content, doc, key, lines, referenceBackend="solidcraft", referenceVersion=version, referenceCategory=group, referenceKind="command")
     lines = [f"{len(ids)} registered commands.", "", link("Full registry JSON", native_link(relative, prefix / "commands.json")), "",
              link("Source evidence", native_link(relative, prefix / "SOURCE.md")), ""]

@@ -1,0 +1,23 @@
+{{- $dest := .Destination -}}
+{{- $url := urls.Parse $dest -}}
+{{- if and .Page.File (not $url.IsAbs) (not $url.Host) $url.Path (not (hasPrefix $url.Path "/")) -}}
+  {{- $resolved := path.Join "content" .Page.File.Dir $url.Path -}}
+  {{- if hasPrefix $resolved "content/" -}}
+    {{- $path := strings.TrimPrefix "content/" $resolved -}}
+    {{- if hasSuffix $path "/_index.md" -}}
+      {{- $path = strings.TrimSuffix "/_index.md" $path -}}
+    {{- else if hasSuffix $path ".md" -}}
+      {{- $path = strings.TrimSuffix ".md" $path -}}
+    {{- end -}}
+    {{- with site.GetPage (printf "/%s" $path) -}}
+      {{- $dest = .RelPermalink -}}
+      {{- with $url.RawQuery }}{{ $dest = printf "%s?%s" $dest . }}{{ end -}}
+      {{- with $url.Fragment }}{{ $dest = printf "%s#%s" $dest . }}{{ end -}}
+    {{- end -}}
+  {{- else if and (not (hasPrefix $resolved "../")) (fileExists (printf "static/%s" $resolved)) -}}
+    {{- $dest = relURL $resolved -}}
+    {{- with $url.RawQuery }}{{ $dest = printf "%s?%s" $dest . }}{{ end -}}
+    {{- with $url.Fragment }}{{ $dest = printf "%s#%s" $dest . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $dest }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
