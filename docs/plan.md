@@ -12,7 +12,7 @@
 - Investigate Mitcad release/source capture, define coverage and native type schema, add adapter and tests.
 
 ## 3. Publication
-- Build on build/dev and build/main; publish developer navigation via Hugo/Hextra and agent indexes via stable GitHub paths.
+- Use one generated build branch with main/ and dev/ scopes. Assemble one gh-pages branch separately, stable at / and development at /dev/. Start with generated HTML; refine presentation via Hugo/Hextra separately if needed.
 - Keep publication separate from capture; no generated output on main/dev.
 - Add controlled new-release detection; discovery does not auto-accept unverified runtime snapshots.
 
@@ -21,4 +21,4 @@
 - Migrate Forge and other consumers only after compatibility and access are verified.
 - Evaluate CLI search and optional MCP after file-based access is stable.
 
-Block 1 offline CI passed. Build-branch publication is implemented in block 3; verify actual push before claiming publication. Runtime Docker capture, Mitcad capture and the website remain outstanding.
+Baseline offline CI passed; publication is being aligned with the CAD template under #9. Historical live capture and registry equality verification for SolidCraft 0.42.0 and 0.43.0 passed in run 46243920906. Remaining: Mitcad, typed-contract comparison, developer website and consumer integration.

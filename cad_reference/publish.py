@@ -1,4 +1,4 @@
-"""Publish generated files to a separate Git branch, without touching source."""
+"""Publish one generated scope to the shared build branch, preserving other scopes."""
 import argparse
 import os
 from pathlib import Path
@@ -11,9 +11,46 @@ def git(repo, *args, env=None):
 
 
 def remote_sha(repo, branch):
-    ref = f"refs/heads/{branch}"
-    result = git(repo, "ls-remote", "--heads", "origin", ref)
+    result = git(repo, "ls-remote", "--heads", "origin", f"refs/heads/{branch}")
     return result.split()[0] if result else None
+
+
+def output_tree(repo, output):
+    gitdir = git(repo, "rev-parse", "--absolute-git-dir")
+    with tempfile.TemporaryDirectory() as temp:
+        env = dict(os.environ, GIT_INDEX_FILE=str(Path(temp) / "index"))
+        args = (f"--git-dir={gitdir}", f"--work-tree={output}")
+        git(output, *args, "read-tree", "--empty", env=env)
+        git(output, *args, "add", "-f", "-A", "--", ".", env=env)
+        return git(output, *args, "write-tree", env=env)
+
+
+def fetch_parent(repo, branch):
+    parent = remote_sha(repo, branch)
+    if parent:
+        git(repo, "fetch", "--no-tags", "origin", f"refs/heads/{branch}")
+        parent = git(repo, "rev-parse", "FETCH_HEAD")
+    return parent
+
+
+def scope_tree(repo, parent, lane, tree):
+    with tempfile.TemporaryDirectory() as temp:
+        env = dict(os.environ, GIT_INDEX_FILE=str(Path(temp) / "index"))
+        git(repo, "read-tree", parent or "--empty", env=env)
+        git(repo, "rm", "-r", "-f", "--cached", "--ignore-unmatch", "--", lane, env=env)
+        git(repo, "read-tree", f"--prefix={lane}/", tree, env=env)
+        return git(repo, "write-tree", env=env)
+
+
+def publish_tree(repo, branch, tree, parent, message):
+    if parent and git(repo, "rev-parse", f"{parent}^{{tree}}") == tree:
+        return parent
+    args = ["commit-tree", tree, "-m", message]
+    if parent:
+        args += ["-p", parent]
+    commit = git(repo, *args)
+    git(repo, "push", "origin", f"{commit}:refs/heads/{branch}")
+    return commit
 
 
 def publish(repo: Path, output: Path, lane: str):
@@ -23,33 +60,22 @@ def publish(repo: Path, output: Path, lane: str):
     if not (output / "index.json").is_file() or not (output / "README.md").is_file():
         raise ValueError("Expected a complete generated reference")
     source = git(repo, "rev-parse", "HEAD")
-    if remote_sha(repo, lane) != source:
-        raise RuntimeError("Source branch advanced; refusing to publish stale checkout")
-    branch = f"build/{lane}"
-    parent = remote_sha(repo, branch)
-    if parent:
-        git(repo, "fetch", "--no-tags", "origin", f"refs/heads/{branch}")
-        if git(repo, "rev-parse", "FETCH_HEAD") != parent:
-            raise RuntimeError("Build branch advanced; rerun publication")
     (output / "SOURCE_COMMIT.txt").write_text(source + "\n", encoding="utf-8")
-    gitdir = git(repo, "rev-parse", "--absolute-git-dir")
-    with tempfile.TemporaryDirectory() as temp:
-        env = os.environ.copy()
-        env["GIT_INDEX_FILE"] = str(Path(temp) / "index")
-        args = (f"--git-dir={gitdir}", f"--work-tree={output}")
-        git(output, *args, "read-tree", "--empty", env=env)
-        git(output, *args, "add", "-f", "-A", "--", ".", env=env)
-        tree = git(output, *args, "write-tree", env=env)
-    if parent and git(repo, "rev-parse", f"{parent}^{{tree}}") == tree:
-        return parent
-    args = ["commit-tree", tree, "-m", f"Reference build from {lane} {source}"]
-    if parent:
-        args += ["-p", parent]
-    commit = git(repo, *args)
-    if remote_sha(repo, lane) != source:
-        raise RuntimeError("Source branch advanced during build; rerun publication")
-    git(repo, "push", "origin", f"{commit}:refs/heads/{branch}")
-    return commit
+    tree = output_tree(repo, output)
+    for attempt in range(5):
+        if remote_sha(repo, lane) != source:
+            raise RuntimeError("Source branch advanced; refusing to publish stale checkout")
+        parent = fetch_parent(repo, "build")
+        merged = scope_tree(repo, parent, lane, tree)
+        if remote_sha(repo, lane) != source:
+            raise RuntimeError("Source branch advanced during build")
+        try:
+            return publish_tree(repo, "build", merged, parent, f"Reference build from {lane} {source}")
+        except subprocess.CalledProcessError:
+            if remote_sha(repo, "build") == parent or attempt == 4:
+                raise
+            # Another lane won the push; reapply only our scope to its new tree.
+    raise RuntimeError("Publication retries exhausted")
 
 
 if __name__ == "__main__":

@@ -32,16 +32,24 @@ def build(source: Path, out: Path) -> None:
         for version in versions:
             dest = out / backend.name / version.name
             dest.mkdir(parents=True)
-            registry = version / "commands.json"
+            evidence = version / "canonical" if (version / "canonical" / "commands.json").is_file() else version
+            registry = evidence / "commands.json"
             entry = {"version": version.name, "registry": registry.is_file()}
             index[backend.name].append(entry)
-            if (version / "SOURCE.md").is_file():
-                shutil.copyfile(version / "SOURCE.md", dest / "SOURCE.md")
+            if (evidence / "SOURCE.md").is_file():
+                shutil.copyfile(evidence / "SOURCE.md", dest / "SOURCE.md")
+            if evidence != version:
+                shutil.copyfile(version / "SOURCE.md", dest / "HISTORICAL_SOURCE.md")
+                entry["historical_source"] = True
             if not registry.is_file():
                 (dest / "README.md").write_text("# Historical evidence only\n\nNo machine-readable registry; automatic diff unavailable.\n", encoding="utf-8")
                 previous = None
                 continue
             records = load_registry(registry)
+            shutil.copyfile(registry, dest / "commands.json")
+            descriptions = version / "describe"
+            if descriptions.is_dir():
+                shutil.copytree(descriptions, dest / "describe")
             if backend.name == "solidcraft":
                 (dest / "commands.md").write_text(render_commands(normalized_registry(list(records.values()))), encoding="utf-8")
             write_json(dest / "index.json", sorted(records))

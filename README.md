@@ -17,7 +17,7 @@ python -m cad_reference build --out build/reference
 python -m cad_reference diff reference/solidcraft/versions/0.49.0/commands.json reference/solidcraft/versions/0.50.0/commands.json --out build/diff
 ```
 
-Open build/reference/README.md for generated navigation. A build creates a fresh output directory and refuses to overwrite a non-empty one. CI runs tests and uploads the complete generated reference as an artifact. On main/dev pushes the tested output is also published to the corresponding build branch: [stable](https://github.com/brainboxemb/tool.cad.reference/tree/build/main) and [dev](https://github.com/brainboxemb/tool.cad.reference/tree/build/dev). Each records SOURCE_COMMIT.txt; PRs never publish. Raw version snapshots are browsable directly on GitHub, including their original command catalogs.
+Open build/reference/README.md for generated navigation. A build creates a fresh output directory and refuses to overwrite a non-empty one. CI runs tests and uploads the complete generated reference as an artifact. On main/dev pushes the tested output is also published to the shared `build` branch, under [main/](https://github.com/brainboxemb/tool.cad.reference/tree/build/main) and [dev/](https://github.com/brainboxemb/tool.cad.reference/tree/build/dev) respectively. Each scope records SOURCE_COMMIT.txt; PRs never publish. A separate Pages workflow assembles both scopes into one `gh-pages` tree. Raw version snapshots are browsable directly on GitHub, including their original command catalogs.
 
 ## New SolidCraft release
 
@@ -30,3 +30,7 @@ python -m cad_reference capture --image IMAGE --version X.Y.Z --upstream-commit 
 Use `python -m cad_reference --help` for verification, targeted describe capture and comparison. Never overwrite accepted evidence. Commit new snapshots through a PR; CI generates adjacent-version differences automatically. Registry changes do not prove behavioral or binary compatibility.
 
 No Forge dependency at runtime. Forge retains its existing copies until a separate consumer migration has been tested.
+
+## Developer website
+
+The Pages workflow assembles both generated build scopes into one `gh-pages` tree. It renders a searchable catalog and individual command pages, including raw JSON and captured typed contracts where available. To activate public hosting, set **Settings → Pages → Build and deployment → Source → GitHub Actions**, then run the **Pages** workflow from `main`. Subsequent source builds dispatch it automatically. If Pages is disabled, the generated `gh-pages` branch remains available without claiming a public deployment.

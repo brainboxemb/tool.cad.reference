@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: reference-publication-${{ github.ref }}
   cancel-in-progress: false
@@ -31,3 +32,12 @@ jobs:
           name: cad-reference
           path: build/reference
           if-no-files-found: error
+      - name: Dispatch Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh workflow view pages.yml --ref main >/dev/null 2>&1; then
+            gh workflow run pages.yml --ref main
+          else
+            echo "Pages workflow not yet available on main; initial migration"
+          fi
