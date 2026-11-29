@@ -9,6 +9,7 @@ Independent versioned engineering reference for SolidCraft and Mitcad. Raw evide
 - [Handoff](docs/handoff.md)
 - [Development plan](docs/plan.md)
 - [Research format](docs/research.md)
+- [Agent reference access](docs/agent-reference.md)
 
 Python 3.10+; install the owned local Python packages. Install with `python -m pip install -r requirements.txt`. Docker is needed only for live backend capture or verification. Run from the repository root:
 
