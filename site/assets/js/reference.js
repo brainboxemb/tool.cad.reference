@@ -22,7 +22,8 @@
     const group = groupHeading(heading, 'details', className);
     const summary = document.createElement('summary');
     summary.textContent = heading.textContent;
-    if (heading.id) group.id = heading.id;
+    const anchor = heading.id || heading.querySelector("[id]")?.id;
+    if (anchor) group.id = anchor;
     heading.remove();
     group.prepend(summary);
     return group;

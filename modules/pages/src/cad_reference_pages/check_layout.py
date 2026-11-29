@@ -47,7 +47,7 @@ def verify(site, out):
                     page.locator("#namespace").select_option("solid")
                     page.locator("#filter").fill("solid.box")
                     assert page.locator(".command:visible").count() >= 1
-                    link = page.locator('a[href="commands/solid.box.html"]:visible')
+                    link = page.locator('.command a[href$="/commands/solid.box.html"]:visible')
                     assert link.count() == 1
                     link.click()
                     page.wait_for_url("**/solid.box.html")
@@ -55,13 +55,16 @@ def verify(site, out):
                     assert not page.locator("#input .raw-schema").evaluate("(e) => e.open")
                     page.locator("#input .raw-schema summary").click()
                     assert page.locator("#input .raw-schema").evaluate("(e) => e.open")
+                    raw = page.locator('a[href$="/describe/solid.box.json"]').first
+                    assert raw.count() == 1
+                    assert page.request.get(raw.evaluate("(e) => e.href")).ok
                     visit("solidcraft/0.50.0/commands/solid.box.html", "box")
                     visit("solidcraft/0.50.0/commands/config.rule.html", "config")
                     if size == "mobile":
                         assert page.locator("#input > .table-scroll").evaluate("(e) => e.scrollWidth <= e.clientWidth + 2")
-                    rule = page.locator("#input > .table-scroll > table > tbody > tr").filter(has=page.locator("td:first-child > code", has_text="rule")).first
-                    rule.locator(".nested-schema summary").click()
-                    assert rule.locator(".nested-schema").evaluate("(e) => e.open")
+                    rule = page.locator("#input .nested-schema").filter(has=page.locator("summary", has_text="Structure: rule")).first
+                    rule.locator("summary").click()
+                    assert rule.evaluate("(e) => e.open")
                     page.screenshot(path=str(out / f"{size}-nested-rule.png"), animations="disabled")
                     visit("dev/mitcad/0.70.0/commands/add_feature.html", "mitcad-command")
                     page.locator('.reference-sidebar a[href$="#category-features"]').click()
@@ -69,6 +72,7 @@ def verify(site, out):
                     assert page.locator("#category-features").count() == 1
                     visit("dev/mitcad/0.70.0/features/box.html", "mitcad-feature")
                     assert page.locator(".native-markdown pre").count() >= 1
+                    assert page.request.get(base + "dev/mitcad/0.70.0/commands/add_feature.json").ok
                     visit("solidcraft/0.50.0/changes.html", "changes")
                     context.close()
                 browser.close()

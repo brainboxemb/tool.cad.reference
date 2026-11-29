@@ -34,7 +34,7 @@ jobs:
           cp -a build/reference prepared-build/dev
           git rev-parse HEAD > prepared-build/main/SOURCE_COMMIT.txt
           git rev-parse HEAD > prepared-build/dev/SOURCE_COMMIT.txt
-          python -m cad_reference_pages.assemble --build prepared-build --out generated-site --theme site --base-url "https://brainboxemb.github.io/tool.cad.reference/"
+          python -m cad_reference_pages.assemble --build prepared-build --out generated-site --theme site --dev-theme site --base-url "https://brainboxemb.github.io/tool.cad.reference/"
           grep -Fq 'Version history' generated-site/solidcraft/0.50.0/commands/solid.box.html
           grep -Fq 'Native command JSON Schema' generated-site/dev/mitcad/0.70.0/commands/add_feature.html
       - name: Install Chromium layout checker

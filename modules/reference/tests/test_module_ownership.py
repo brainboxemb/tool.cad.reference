@@ -23,8 +23,11 @@ class ModuleOwnershipTests(unittest.TestCase):
             self.assertTrue((base / "pyproject.toml").is_file())
             self.assertTrue(any((base / "tests").glob("test_*.py")))
             for file in (base / "src").rglob("*.py"):
-                for node in ast.walk(ast.parse(file.read_text(encoding="utf-8"))):
-                    self.assertNotIn("referenceBody", file.read_text(encoding="utf-8")) if owner == "reference" else None
+                source = file.read_text(encoding="utf-8")
+                if owner in {"reference", "comparison", "solidcraft", "mitcad"}:
+                    self.assertNotIn("referenceBody", source)
+                    self.assertNotIn("from html import", source)
+                for node in ast.walk(ast.parse(source)):
                     imports = ([alias.name for alias in node.names] if isinstance(node, ast.Import)
                                else [node.module] if isinstance(node, ast.ImportFrom) and node.level == 0 else [])
                     for module in imports:

@@ -1,6 +1,6 @@
 {{- $dest := .Destination -}}
-{{- if and .Page.File (not (hasPrefix $dest "/")) (findRE `^[a-zA-Z0-9_./-]+$` $dest) -}}
-  {{- $resolved := path.Join "content" .Page.File.Dir $dest -}}
+{{- if and .PageInner.File (not (hasPrefix $dest "/")) (findRE `^[a-zA-Z0-9_./-]+$` $dest) -}}
+  {{- $resolved := path.Join "content" .PageInner.File.Dir $dest -}}
   {{- if hasPrefix $resolved "content/" -}}
     {{- if isset site.Data.reference_routes $resolved -}}
       {{- $dest = relURL (index site.Data.reference_routes $resolved) -}}
