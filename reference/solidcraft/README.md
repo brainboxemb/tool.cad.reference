@@ -19,4 +19,15 @@ Both missing registries were captured and independently re-read for equality in 
 
 ## Full typed contracts
 
-0.50.0 now includes 930 independently re-read `engine.describe` responses (864 input and 862 output schemas; null means the native runtime does not expose a typed contract for that field). See [capture provenance](versions/0.50.0/DESCRIBE_SOURCE.json). Reproduce with `python -m cad_reference.describe --version 0.50.0 --image ghcr.io/brainboxemb/cad-solidcraft:v0.3.8 --version-dir reference/solidcraft/versions/0.50.0`. Accepted targeted captures are preserved unchanged. Historical full-contract capture and contract diffs remain follow-ups.
+0.50.0 now includes 930 independently re-read `engine.describe` responses (864 input and 862 output schemas; null means the native runtime does not expose a typed contract for that field). See [capture provenance](versions/0.50.0/DESCRIBE_SOURCE.json). Reproduce with `python -m cad_reference.describe --version 0.50.0 --image ghcr.io/brainboxemb/cad-solidcraft:v0.3.8 --version-dir reference/solidcraft/versions/0.50.0`. Accepted targeted captures are preserved unchanged. All five historical runtimes were captured and independently re-read for equality in [run 46246594154](https://github.com/brainboxemb/tool.cad.reference/actions/runs/46246594154). Reproduce with `python -m scripts.capture_historical_describe`.
+
+| Version | Describe records | Input schemas | Output schemas |
+| --- | ---: | ---: | ---: |
+| 0.42.0 | 647 | 612 | 612 |
+| 0.43.0 | 658 | 628 | 628 |
+| 0.45.0 | 819 | 738 | 736 |
+| 0.48.1 | 866 | 801 | 799 |
+| 0.49.0 | 886 | 821 | 819 |
+| 0.50.0 | 930 | 864 | 862 |
+
+Schema comparison is implemented separately.
