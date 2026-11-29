@@ -27,7 +27,7 @@ def verify(site, out):
             with sync_playwright() as pw:
                 browser = pw.chromium.launch()
                 for size, width, height in (("desktop", 1440, 960), ("mobile", 390, 844)):
-                    context = browser.new_context(viewport={"width":width,"height":height}, device_scale_factor=1)
+                    context = browser.new_context(viewport={"width":width,"height":height}, device_scale_factor=1, color_scheme="light")
                     page = context.new_page()
                     def visit(route, label):
                         response = page.goto(base + route, wait_until="networkidle")
@@ -38,6 +38,27 @@ def verify(site, out):
                         assert metrics["content"] <= metrics["viewport"] + 2, (route, size, metrics)
                         results.append({"page":route,"size":size,**metrics})
                         page.screenshot(path=str(out / f"{size}-{label}.png"), animations="disabled")
+                    def check_palette(label):
+                        # Test both theme states independently of the OS preference.
+                        for dark, canvas, header, ink in (
+                            (False, "rgb(246, 248, 251)", "rgb(255, 255, 255)", "rgb(24, 34, 53)"),
+                            (True, "rgb(12, 20, 32)", "rgb(16, 24, 39)", "rgb(226, 232, 240)"),
+                        ):
+                            page.evaluate("(dark) => document.documentElement.classList.toggle('dark', dark)", dark)
+                            palette = page.evaluate("""() => ({
+                                canvas: getComputedStyle(document.body).backgroundColor,
+                                header: getComputedStyle(document.querySelector('.hextra-nav-container-blur')).backgroundColor,
+                                ink: getComputedStyle(document.querySelector('.reference-body')).color,
+                                width: document.documentElement.scrollWidth,
+                                viewport: innerWidth
+                            })""")
+                            assert palette["canvas"] == canvas, (size, label, palette)
+                            assert palette["header"] == header, (size, label, palette)
+                            assert palette["ink"] == ink, (size, label, palette)
+                            assert palette["width"] <= palette["viewport"] + 2, palette
+                            page.screenshot(path=str(out / f"{size}-{label}-{'dark' if dark else 'light'}.png"), animations="disabled")
+                        page.evaluate("document.documentElement.classList.remove('dark')")
+
                     for lane in ("", "dev/"):
                         scope = "dev" if lane else "stable"
                         for route in ("", "solidcraft/"):
@@ -55,11 +76,14 @@ def verify(site, out):
                             diff = rows.first.locator('a[href$="/0.50.0/changes.html"]').first
                             assert diff.evaluate("(e) => e.href") == href
                             assert page.request.get(href).ok
+                            if not lane and not route:
+                                check_palette("family-home")
                         visit(lane + "mitcad/", scope + "-mitcad-overview")
                         native = page.locator(".release-table tbody tr").first
                         assert "345 / 343" in native.inner_text()
                         assert "Baseline" in native.inner_text()
                     visit("solidcraft/0.50.0/", "catalog")
+                    check_palette("family-catalog")
                     sidebar = page.locator(".reference-sidebar")
                     assert sidebar.count() == 1
                     nav = sidebar.locator("details")
@@ -71,6 +95,35 @@ def verify(site, out):
                     page.wait_for_url("**/?namespace=solid#commands")
                     assert page.locator("#namespace").input_value() == "solid"
                     page.locator("#namespace").select_option("solid")
+                    page.locator("#filter").fill("solid.align")
+                    align = page.locator(".command:visible").filter(has=page.locator('a[href$="/commands/solid.align.html"]'))
+                    assert align.count() == 1
+                    summary = align.locator(".parameter-summary")
+                    assert not summary.evaluate("(e) => e.open")
+                    assert summary.locator(".parameter-preview").is_visible()
+                    assert not summary.locator(".parameter-full").is_visible()
+                    full_text = summary.locator(".parameter-full").text_content()
+                    assert len(full_text) > 400
+                    # Search a phrase near the end, not present in the collapsed preview.
+                    search_term = "target’s direction" if "target’s direction" in full_text else "target's direction"
+                    assert search_term in full_text
+                    assert search_term not in summary.locator(".parameter-preview").text_content()
+                    page.locator("#filter").fill(search_term)
+                    assert align.is_visible()
+                    page.locator("#filter").fill("solid.align")
+                    align.scroll_into_view_if_needed()
+                    collapsed = align.bounding_box()["height"]
+                    assert collapsed < 120, (size, collapsed)
+                    page.screenshot(path=str(out / f"{size}-compact-parameters.png"), animations="disabled")
+                    summary.locator("summary").focus()
+                    page.keyboard.press("Enter")
+                    assert summary.evaluate("(e) => e.open")
+                    assert summary.locator(".parameter-full").is_visible()
+                    assert summary.locator(".parameter-full").text_content() == full_text
+                    assert align.bounding_box()["height"] > collapsed * 2
+                    page.screenshot(path=str(out / f"{size}-expanded-parameters.png"), animations="disabled")
+                    summary.locator("summary").click()
+                    assert not summary.evaluate("(e) => e.open")
                     page.locator("#filter").fill("solid.box")
                     assert page.locator(".command:visible").count() >= 1
                     link = page.locator('.command a[href$="/commands/solid.box.html"]:visible')
@@ -85,6 +138,7 @@ def verify(site, out):
                     assert raw.count() == 1
                     assert page.request.get(raw.evaluate("(e) => e.href")).ok
                     visit("solidcraft/0.50.0/commands/solid.box.html", "box")
+                    check_palette("family-command")
                     type_link = page.locator('#input .field-table a[href="#input-json-schema-type-lengthexpr"]').first
                     type_link.click()
                     page.wait_for_function("location.hash === '#input-json-schema-type-lengthexpr'")
