@@ -1,0 +1,132 @@
+/* Progressive enhancement of ordinary Goldmark-rendered Markdown. */
+(() => {
+  const root = document.querySelector('.reference-body');
+  const body = root?.querySelector('.reference-markdown');
+  if (!body) return;
+
+  function groupHeading(heading, tag, className) {
+    const group = document.createElement(tag);
+    group.className = className;
+    const level = Number(heading.tagName.slice(1));
+    heading.before(group);
+    group.append(heading);
+    while (group.nextElementSibling) {
+      const next = group.nextElementSibling;
+      if (/^H[1-6]$/.test(next.tagName) && Number(next.tagName.slice(1)) <= level) break;
+      group.append(next);
+    }
+    return group;
+  }
+
+  function disclosure(heading, className) {
+    const group = groupHeading(heading, 'details', className);
+    const summary = document.createElement('summary');
+    summary.textContent = heading.textContent;
+    if (heading.id) group.id = heading.id;
+    heading.remove();
+    group.prepend(summary);
+    return group;
+  }
+
+  function wrapTable(table, className) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'table-scroll';
+    table.classList.add(className);
+    table.before(wrapper);
+    wrapper.append(table);
+  }
+
+  if (root.dataset.kind === 'catalog') {
+    const solid = root.dataset.backend === 'solidcraft';
+    const headings = [...body.children].filter(e => e.tagName === (solid ? 'H3' : 'H2'));
+    const groups = headings.map(heading => {
+      const name = heading.textContent.split(' (')[0].trim();
+      const group = groupHeading(heading, 'section', 'group');
+      group.dataset.namespace = name;
+      if (!solid) group.id = 'category-' + name.toLowerCase();
+      if (solid) {
+        group.querySelectorAll('tbody tr').forEach(row => row.classList.add('command'));
+        group.querySelectorAll('table').forEach(t => wrapTable(t, 'catalog-table'));
+      } else {
+        group.querySelectorAll(':scope > ul').forEach(ul => {
+          ul.classList.add('native-catalog');
+          ul.querySelectorAll(':scope > li').forEach(li => li.classList.add('entry'));
+        });
+      }
+      return group;
+    });
+    const commands = [...body.children].find(e => e.tagName === 'H2' && e.textContent.trim() === 'Command registry');
+    if (commands) commands.id = 'commands';
+    const filter = document.getElementById('filter');
+    const ns = document.getElementById('namespace');
+    const requested = new URLSearchParams(location.search).get('namespace');
+    if (ns && requested && [...ns.options].some(o => o.value === requested)) ns.value = requested;
+    function apply() {
+      const q = filter.value.trim().toLowerCase();
+      let total = 0;
+      for (const group of groups) {
+        let count = 0;
+        group.querySelectorAll(solid ? '.command' : '.entry').forEach(row => {
+          row.hidden = !!(ns?.value && ns.value !== group.dataset.namespace) || !row.textContent.toLowerCase().includes(q);
+          if (!row.hidden) count++;
+        });
+        group.hidden = !count;
+        total += count;
+      }
+      document.getElementById('result-count').textContent = total + ' matching entries';
+    }
+    filter.addEventListener('input', apply);
+    ns?.addEventListener('change', apply);
+    apply();
+  }
+
+  if (root.dataset.kind === 'command') {
+    for (const heading of [...body.children].filter(e => e.tagName === 'H2')) {
+      const name = heading.textContent.trim();
+      if (name === 'Input JSON Schema' || name === 'Output JSON Schema') {
+        const section = groupHeading(heading, 'section', 'api-section');
+        section.id = name.startsWith('Input') ? 'input' : 'output';
+      } else if (name === 'Registry metadata') {
+        disclosure(heading, 'api-disclosure').id = 'registry';
+      } else if (name === 'Version history') {
+        groupHeading(heading, 'section', 'api-section').id = 'history';
+      } else if (name === 'Native reference text') {
+        groupHeading(heading, 'section', 'native-markdown');
+      }
+    }
+    for (const heading of [...body.querySelectorAll('h3')]) {
+      const name = heading.textContent.trim();
+      if (name.startsWith('Structure:')) disclosure(heading, 'api-disclosure nested-schema');
+      else if (name === 'Referenced types') disclosure(heading, 'api-disclosure');
+      else if (name.startsWith('Exact ')) disclosure(heading, 'api-disclosure raw-schema');
+    }
+    for (const table of body.querySelectorAll('table')) {
+      const labels = [...table.querySelectorAll('th')].map(th => th.textContent.trim());
+      if (labels.join('|') === 'Field|Type|Required here|Description / constraints') {
+        for (const row of table.querySelectorAll('tbody tr')) {
+          const cells = row.cells;
+          if (cells.length !== 4) continue;
+          const badge = document.createElement('span');
+          const required = cells[2].textContent.trim() === 'Yes';
+          badge.className = required ? 'required-badge' : 'optional-badge';
+          badge.textContent = required ? 'Required' : 'Not required here';
+          cells[0].append(document.createElement('br'), badge);
+          cells[2].remove();
+        }
+        table.querySelector('thead tr').cells[2].remove();
+        wrapTable(table, 'field-table');
+      } else wrapTable(table, 'reference-table');
+    }
+    if (body.querySelector('#input')) {
+      const nav = document.createElement('nav');
+      nav.className = 'section-links';
+      for (const [id,label] of [['input','Input'],['output','Output'],['registry','Registry'],['history','Version history']]) {
+        if (!body.querySelector('#'+id)) continue;
+        const a = document.createElement('a');
+        a.href = '#'+id; a.textContent = label;
+        nav.append(a);
+      }
+      body.prepend(nav);
+    }
+  }
+})();

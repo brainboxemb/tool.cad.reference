@@ -163,4 +163,9 @@ def generate_content(out):
     data = out / "data"
     data.mkdir()
     (data / "reference_navigation.json").write_text(json.dumps(navigation, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    routes = {}
+    for page in sorted(content.rglob("*.md")):
+        front, _ = json.JSONDecoder().raw_decode(page.read_text(encoding="utf-8"))
+        routes[page.relative_to(out).as_posix()] = front["url"].lstrip("/")
+    (data / "reference_routes.json").write_text(json.dumps(routes, sort_keys=True) + "\n", encoding="utf-8")
     (out / "REFERENCE_FORMAT.json").write_text('{"content": "markdown", "version": 1}\n', encoding="utf-8")
