@@ -15,7 +15,7 @@ class SchemaDiffTests(unittest.TestCase):
         self.assertEqual(list(result["removed"]), ["b"])
         self.assertEqual(result["changed"]["a"]["input"]["state"], "introduced")
         self.assertNotIn("output", result["changed"]["a"])
-        self.assertIn("introduced", schema_diff_html(result, "1.0.0"))
+        self.assertIn("introduced", render_schema_diff(result, "1.0.0", "2.0.0"))
     def test_pointer_and_missing_vs_null(self):
         result = path_changes({"x/y": {"a~b": None}}, {"x/y": {}})
         self.assertEqual(result[0]["path"], "/x~1y/a~0b")
