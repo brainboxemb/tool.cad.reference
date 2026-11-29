@@ -144,3 +144,18 @@
 @media (max-width: 640px) {
   .reference-body[data-kind="change-detail"] .change-table { min-width: 28rem; }
 }
+
+/* Keep linked definitions below the sticky header, and both diff values visible. */
+.reference-markdown :is(h2,h3,h4,h5,h6) { scroll-margin-top: calc(var(--hextra-navbar-height, 64px) + 1.25rem); }
+.reference-markdown h4 { font-size: 1.05rem; font-weight: 650; margin: 1.25rem 0 .45rem; }
+.reference-body .change-cell-label { display: none; }
+@media (max-width: 640px) {
+  .reference-body[data-kind="change-detail"] .change-table { min-width: 0; display: block; width: 100%; }
+  .reference-body[data-kind="change-detail"] .change-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .reference-body[data-kind="change-detail"] .change-table tbody { display: block; }
+  .reference-body[data-kind="change-detail"] .change-table tr { display: grid; grid-template-columns: minmax(0, 1fr); margin: .6rem 0 1rem; border: 1px solid rgb(128 128 128 / .25); border-radius: .4rem; overflow: hidden; }
+  .reference-body[data-kind="change-detail"] .change-table td { width: auto; min-width: 0; padding: .65rem; border: 0; overflow-wrap: anywhere; }
+  .reference-body[data-kind="change-detail"] .change-table td:first-child { width: auto; font-weight: 600; }
+  .reference-body[data-kind="change-detail"] .change-table td code { white-space: normal; overflow-wrap: anywhere; }
+  .reference-body .change-cell-label { display: block; font-size: .75rem; font-weight: 650; margin-bottom: .3rem; }
+}

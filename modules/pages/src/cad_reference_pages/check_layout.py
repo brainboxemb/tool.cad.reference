@@ -71,6 +71,7 @@ def verify(site, out):
                     assert target.count() == 1
                     assert target.evaluate("(e) => e.closest('details').open")
                     assert target.locator("..").is_visible()
+                    page.wait_for_function("""() => { const h = document.getElementById("input-json-schema-type-lengthexpr").closest("h4"); const r = h.getBoundingClientRect(); return r.top >= 56 && r.top < innerHeight; }""")
                     page.screenshot(path=str(out / f"{size}-type-definition.png"), animations="disabled")
                     visit("solidcraft/0.50.0/commands/config.rule.html", "config")
                     if size == "mobile":
@@ -95,7 +96,12 @@ def verify(site, out):
                     detail.click()
                     page.wait_for_url("**/changes/schema-*.html")
                     assert page.locator(".change-table").count() >= 1
-                    assert page.locator(".change-table th").first.inner_text() == "Field or JSON Pointer"
+                    assert page.locator(".change-table th").first.text_content() == "Field or JSON Pointer"
+                    if size == "mobile":
+                        assert page.locator(".change-table").first.evaluate("(e) => e.scrollWidth <= e.clientWidth + 2")
+                        row = page.locator(".change-table tbody tr").first
+                        assert row.locator("td").nth(2).locator(".change-cell-label").inner_text() == "0.50.0"
+                        assert row.locator("td").nth(2).bounding_box()["y"] > row.locator("td").nth(1).bounding_box()["y"]
                     page.screenshot(path=str(out / f"{size}-change-detail.png"), animations="disabled")
                     context.close()
                 browser.close()
