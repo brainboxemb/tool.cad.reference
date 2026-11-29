@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/surface.patch.html"
 }
 
-Patch
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/surface.patch.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/surface.patch.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/surface.patch.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/surface.patch.json)
 
 ## Input JSON Schema
 
@@ -20,53 +16,53 @@ A planar face on a sketch's regions or on its planar 3D-sketch loops, or one fac
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` body ` | ` string \| null ` | No | The body whose edges \`edges\` picks. Default: the only body, else the last one.; default: ` null ` |
-| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
-| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
-| ` continuity ` | ` string \| array<object> \| object ` | No | How the patch meets the faces beside the loop (a patch on a loop of edges only): one word for every edge — g0 (the default), g1 their tangent planes, g2 also their curvature, g3 also its rate of change, g4 the change of that rate —, a list of \{"edge": a point on it, "g": the word\} for those edges (the rest g0), or \{"all": the word, "edges": that list\}. |
-| ` crown ` | ` number ` | No | How much fuller a fitted patch's middle is made, -0.9 flattest to 3 fullest (a patch on a loop of edges only). The bump vanishes on the loop. Default: 0.; minimum: ` -0.9 `; maximum: ` 3.0 ` |
-| ` edges ` | ` array<Point3> \| null ` | No | Points on a closed loop of a body's edges: one face on them, planar when the loop is, else a smooth B-spline surface. Up to 10 000. With \`edges\`, \`sketch\`, \`profiles\` and \`profiles\_3d\` do nothing. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
-| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` points ` | ` array<Point3> ` | No | Points the patch passes through: at most 64 (a patch on a loop of edges only).; maxItems: ` 64 ` |
-| ` profiles ` | ` Profiles ` | No | Which of the sketch's planar regions to patch. Default: all of them — unless \`profiles\_3d\` is given without \`profiles\`, which leaves the sketch's own-plane profiles untouched. |
-| ` profiles_3d ` | ` array<integer> ` | No | Indices of the sketch's planar 3D-sketch loops to patch, each in its own plane, as \`sketch.inspect\` lists them under \`profiles\_3d\`: 1 to 128. Without \`profiles\`, the sketch's own-plane profiles stay untouched.; minItems: ` 1 `; maxItems: ` 128 ` |
-| ` sketch ` | ` IdOrName ` | No | The sketch to patch, by id or name. Default: the active sketch, else the last sketch. Ignored when \`edges\` is given. |
+| ` body ` | ` string \| null ` | No | The body whose edges \`edges\` picks. Default: the only body, else the last one. default: ` null ` |
+| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
+| ` continuity ` | ` string ` \| ` array ` of (` object `) \| ` object ` | No | How the patch meets the faces beside the loop (a patch on a loop of edges only): one word for every edge — g0 (the default), g1 their tangent planes, g2 also their curvature, g3 also its rate of change, g4 the change of that rate —, a list of \{"edge": a point on it, "g": the word\} for those edges (the rest g0), or \{"all": the word, "edges": that list\}. |
+| ` crown ` | ` number ` | No | How much fuller a fitted patch's middle is made, -0.9 flattest to 3 fullest (a patch on a loop of edges only). The bump vanishes on the loop. Default: 0. minimum: ` -0.9 `; maximum: ` 3.0 ` |
+| ` edges ` | ` array ` of ([` Point3 `](#input-json-schema-type-point3)) \| ` null ` | No | Points on a closed loop of a body's edges: one face on them, planar when the loop is, else a smooth B-spline surface. Up to 10 000. With \`edges\`, \`sketch\`, \`profiles\` and \`profiles\_3d\` do nothing. |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` points ` | ` array ` of ([` Point3 `](#input-json-schema-type-point3)) | No | Points the patch passes through: at most 64 (a patch on a loop of edges only). maxItems: ` 64 ` |
+| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | Which of the sketch's planar regions to patch. Default: all of them — unless \`profiles\_3d\` is given without \`profiles\`, which leaves the sketch's own-plane profiles untouched. |
+| ` profiles_3d ` | ` array ` of (` integer `) | No | Indices of the sketch's planar 3D-sketch loops to patch, each in its own plane, as \`sketch.inspect\` lists them under \`profiles\_3d\`: 1 to 128. Without \`profiles\`, the sketch's own-plane profiles stay untouched. minItems: ` 1 `; maxItems: ` 128 ` |
+| ` sketch ` | [` IdOrName `](#input-json-schema-type-idorname) | No | The sketch to patch, by id or name. Default: the active sketch, else the last sketch. Ignored when \`edges\` is given. |
 
 
 ### Structure: ` body_names `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` continuity `
 
 - ` anyOf 1 ` — ` string `: pattern: ` "^\\s*[gG][0-4]\\s*$" `
-- ` anyOf 2 ` — ` array<object> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` object `): maxItems: ` 10000 `
     - ` Array item ` — ` object `
-        - ` edge ` — ` Point3 ` (required in this object)
+        - ` edge ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
         - ` g ` — ` string ` (required in this object): pattern: ` "^\\s*[gG][0-4]\\s*$" `
 - ` anyOf 3 ` — ` object `
     - ` all ` — ` string `: pattern: ` "^\\s*[gG][0-4]\\s*$" `
-    - ` edges ` — ` array<object> `: maxItems: ` 10000 `
+    - ` edges ` — ` array ` of (` object `): maxItems: ` 10000 `
         - ` Array item ` — ` object `
-            - ` edge ` — ` Point3 ` (required in this object)
+            - ` edge ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
             - ` g ` — ` string ` (required in this object): pattern: ` "^\\s*[gG][0-4]\\s*$" `
 
 ### Structure: ` edges `
 
-- ` anyOf 1 ` — ` array<Point3> `: maxItems: ` 10000 `
-    - ` Array item ` — ` Point3 `
+- ` anyOf 1 ` — ` array ` of ([` Point3 `](#input-json-schema-type-point3)): maxItems: ` 10000 `
+    - ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` participants `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` points `
 
-- ` Array item ` — ` Point3 `
+- ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
 
 ### Structure: ` profiles_3d `
 
@@ -74,80 +70,80 @@ A planar face on a sketch's regions or on its planar 3D-sketch loops, or one fac
 
 ### Referenced types
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
 A feature's id (a number) or its name.
 
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` Profiles `
+#### Input JSON Schema type Profiles
 
-` string \| integer \| array<integer> \| array<object> \| array<array<string> \| object \| object> \| object \| object \| object `
+` string ` \| ` integer ` \| ` array ` of (` integer `) \| ` array ` of (` object `) \| ` array ` of (` array ` of (` string `) \| ` object ` \| ` object `) \| ` object ` \| ` object ` \| ` object `
 
 Which sketch profiles to use: "all" (the default, any case), an index, or a list of indices, of \{"point": \[x, y\]\} inside a profile, or of curve selections (a list of curve ids, \{"curves": \[ids\]\} or \{"loops": \[...\]\}). Picks by index or point are stored by the curves around the profile.
 
 - ` anyOf 1 ` — ` string `: pattern: ` "^[Aa][Ll][Ll]$" `
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
-- ` anyOf 3 ` — ` array<integer> `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 3 ` — ` array ` of (` integer `): minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
-- ` anyOf 4 ` — ` array<object> `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 4 ` — ` array ` of (` object `): minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` object `
-        - ` point ` — ` Point2 ` (required in this object)
-- ` anyOf 5 ` — ` array<array<string> \| object \| object> `: minItems: ` 1 `; maxItems: ` 10000 `
-    - ` Array item ` — ` array<string> \| object \| object `
-        - ` anyOf 1 ` — ` array<string> `: minItems: ` 1 `
+        - ` point ` — [` Point2 `](#input-json-schema-type-point2) (required in this object)
+- ` anyOf 5 ` — ` array ` of (` array ` of (` string `) \| ` object ` \| ` object `): minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` array ` of (` string `) \| ` object ` \| ` object `
+        - ` anyOf 1 ` — ` array ` of (` string `): minItems: ` 1 `
             - ` Array item ` — ` string `
         - ` anyOf 2 ` — ` object `
-            - ` curves ` — ` string \| array<string> ` (required in this object)
+            - ` curves ` — ` string ` \| ` array ` of (` string `) (required in this object)
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 3 ` — ` object `
-            - ` loops ` — ` array<object> ` (required in this object): minItems: ` 1 `
+            - ` loops ` — ` array ` of (` object `) (required in this object): minItems: ` 1 `
                 - Further nesting: see exact JSON Schema.
-- ` anyOf 6 ` — ` object \| object \| object `: Internal selections written by the app.
+- ` anyOf 6 ` — ` object ` \| ` object ` \| ` object `: Internal selections written by the app.
     - ` anyOf 1 ` — ` object `
         - ` type ` — ` enum ` (required in this object): enum: ` ["whole_boundaries"] `
     - ` anyOf 2 ` — ` object `
-        - ` offset_boundaries ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+        - ` offset_boundaries ` — ` array ` of (` string `) (required in this object): minItems: ` 1 `; maxItems: ` 128 `
             - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
     - ` anyOf 3 ` — ` object `
-        - ` associations ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+        - ` associations ` — ` array ` of (` string `) (required in this object): minItems: ` 1 `; maxItems: ` 128 `
             - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
         - ` type ` — ` enum ` (required in this object): enum: ` ["offset_boundaries"] `
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -631,19 +627,19 @@ What \`surface.patch\` returns: \[\`FeatureResult\`\]'s fields, plus the crown a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
 | ` continuity ` | ` object ` | Yes | How the patch meets the faces beside its loop: \`all\` when it is not g0, and the edges picked with their own \`g\`; \`\{\}\` when every edge is g0. |
-| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
-| ` crown ` | ` number ` | Yes | How much fuller a fitted patch's middle was made (the call's \`crown\`, 0 by default).; format: ` "double" ` |
-| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
+| ` crown ` | ` number ` | Yes | How much fuller a fitted patch's middle was made (the call's \`crown\`, 0 by default). format: ` "double" ` |
+| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -657,9 +653,9 @@ What \`surface.patch\` returns: \[\`FeatureResult\`\]'s fields, plus the crown a
 ### Structure: ` continuity `
 
 - ` all ` — ` string `: pattern: ` "^\\s*[gG][0-4]\\s*$" `
-- ` edges ` — ` array<object> `
+- ` edges ` — ` array ` of (` object `)
     - ` Array item ` — ` object `
-        - ` edge ` — ` Point3 ` (required in this object)
+        - ` edge ` — [` Point3 `](#output-json-schema-type-point3) (required in this object)
         - ` g ` — ` string ` (required in this object): pattern: ` "^\\s*[gG][0-4]\\s*$" `
 
 ### Structure: ` created_bodies `
@@ -668,7 +664,7 @@ What \`surface.patch\` returns: \[\`FeatureResult\`\]'s fields, plus the crown a
 
 ### Structure: ` notice `
 
-- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 1 ` — [` FeatureNotice `](#output-json-schema-type-featurenotice)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -681,7 +677,7 @@ What \`surface.patch\` returns: \[\`FeatureResult\`\]'s fields, plus the crown a
 
 ### Referenced types
 
-#### ` FeatureNotice `
+#### Output JSON Schema type FeatureNotice
 
 ` object `
 
@@ -689,13 +685,13 @@ Something a feature's result tells the user without stopping them, with an actio
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
 | ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
 | ` message ` | ` string ` | Yes | The text to show. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` NoticeAction `
+#### Output JSON Schema type NoticeAction
 
 ` object `
 
@@ -709,13 +705,13 @@ A command a notice offers to run.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Point3 `
+#### Output JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.

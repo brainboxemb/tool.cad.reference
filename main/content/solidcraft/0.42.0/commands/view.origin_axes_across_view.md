@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/view.origin_axes_across_view.html"
 }
 
-Origin Axes Across the Whole View
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/view.origin_axes_across_view.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/view.origin_axes_across_view.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/view.origin_axes_across_view.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/view.origin_axes_across_view.json)
 
 ## Input JSON Schema
 
@@ -53,7 +49,7 @@ The accepted origin-axis display setting, applied by the app.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` enabled ` | ` boolean ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `

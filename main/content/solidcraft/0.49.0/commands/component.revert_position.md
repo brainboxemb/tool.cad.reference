@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/component.revert_position.html"
 }
 
-Revert Position
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/component.revert_position.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/component.revert_position.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/component.revert_position.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/component.revert_position.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ Drop pending occurrence moves, putting the occurrences back where they were capt
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` occurrences ` | ` OccurrenceIds ` | No | The occurrences to put back, by id. Default: every one with a pending move. |
+| ` occurrences ` | [` OccurrenceIds `](#input-json-schema-type-occurrenceids) | No | The occurrences to put back, by id. Default: every one with a pending move. |
 
 
 ### Referenced types
 
-#### ` OccurrenceIds `
+#### Input JSON Schema type OccurrenceIds
 
-` array<integer> `
+` array ` of (` integer `)
 
-1 to 10000 occurrence ids.; minItems: ` 1 `; maxItems: ` 10000 `
+1 to 10000 occurrence ids. minItems: ` 1 `; maxItems: ` 10000 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 
@@ -72,10 +68,10 @@ What \`component.revert\_position\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joints ` | ` integer ` | Yes | How many joints went back to the values Capture Position saved (clamped to their limits). Only when every occurrence is reverted (no \`occurrences\`).; minimum: ` 0 `; format: ` "uint" ` |
-| ` reverted ` | ` integer ` | Yes | How many pending moves were dropped.; minimum: ` 0 `; format: ` "uint" ` |
+| ` joints ` | ` integer ` | Yes | How many joints went back to the values Capture Position saved (clamped to their limits). Only when every occurrence is reverted (no \`occurrences\`). minimum: ` 0 `; format: ` "uint" ` |
+| ` reverted ` | ` integer ` | Yes | How many pending moves were dropped. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

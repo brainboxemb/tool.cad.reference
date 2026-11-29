@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/view.save.html"
 }
 
-New Named View
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/view.save.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/view.save.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/view.save.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/view.save.json)
 
 ## Input JSON Schema
 
@@ -20,25 +16,25 @@ Keep the camera as a named view of the design. One undo step. A view of the same
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` camera ` | ` ViewCamera ` | Yes | The camera to keep: \`\{target: \[x, y, z\], yaw, pitch, distance, fov?, roll?, up?\}\`, finite, with a distance above 0. Up is "z" or "y". |
-| ` name ` | ` SavedViewName \| null ` | No | The view's name, at most 128 characters once surrounding spaces are cut. Default: "Named View" and the first number no view's name has. A value that is not text is reported, though the handler would read it as left out. |
+| ` camera ` | [` ViewCamera `](#input-json-schema-type-viewcamera) | Yes | The camera to keep: \`\{target: \[x, y, z\], yaw, pitch, distance, fov?, roll?, up?\}\`, finite, with a distance above 0. Up is "z" or "y". |
+| ` name ` | [` SavedViewName `](#input-json-schema-type-savedviewname) \| ` null ` | No | The view's name, at most 128 characters once surrounding spaces are cut. Default: "Named View" and the first number no view's name has. A value that is not text is reported, though the handler would read it as left out. |
 
 
 ### Structure: ` name `
 
-- ` anyOf 1 ` — ` SavedViewName `
+- ` anyOf 1 ` — [` SavedViewName `](#input-json-schema-type-savedviewname)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SavedViewName `
+#### Input JSON Schema type SavedViewName
 
 ` string `
 
 A name of at most 128 characters once surrounding spaces are cut.
 
 
-#### ` ViewCamera `
+#### Input JSON Schema type ViewCamera
 
 ` object `
 
@@ -46,13 +42,13 @@ An orbit camera. Angles are in radians, about the up axis.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` distance ` | ` number ` | Yes | From the target to the eye, in mm.; exclusiveMinimum: ` 0 ` |
+| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. exclusiveMinimum: ` 0 ` |
 | ` pitch ` | ` number ` | Yes | Elevation of the eye above the ground plane. |
-| ` target ` | ` array<number> ` | Yes | The point the camera looks at, in mm: \[x, y, z\].; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` yaw ` | ` number ` | Yes | Turn about the up axis; 0 looks along +Y, from the front. |
-| ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0.; default: ` 0.0 ` |
-| ` roll ` | ` number ` | No | Rotation about the view direction, in radians. Default: 0.; default: ` 0.0 ` |
-| ` up ` | ` string ` | No | The world axis pointing up. Default: z.; default: ` "z" `; enum: ` ["z", "y"] ` |
+| ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0. default: ` 0.0 ` |
+| ` roll ` | ` number ` | No | Rotation about the view direction, in radians. Default: 0. default: ` 0.0 ` |
+| ` up ` | ` string ` | No | The world axis pointing up. Default: z. default: ` "z" `; enum: ` ["z", "y"] ` |
 
 
 ### Exact Input JSON Schema
@@ -156,7 +152,7 @@ What \`view.save\` returns.
 | --- | --- | --- | --- |
 | ` view ` | ` string ` | Yes | The name the view was kept under. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

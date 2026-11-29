@@ -26,20 +26,20 @@ Makes a new empty component with one occurrence in the active component. Result:
 | ` activate ` | ` boolean ` | No | Activate the new component; default: ` true ` |
 | ` name ` | ` string ` | No | Its name; default the next Component\<n\> |
 | ` policy ` | ` string \| object ` | No | Its design policy: a preset (hybrid, part or assembly) or an object of settings (true or false) over the general defaults: sketches, features, components, attach\_to\_others, attachments\_from\_others, first\_sketch\_attaches, first\_sketch\_attachments\_from\_others, reference\_others, references\_from\_others; the general defaults when left out |
-| ` transform ` | ` array<array<number>> \| object ` | No | Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or \{"translation": \[x, y, z\] (mm, default 0), "rotation": \{"axis": \[x, y, z\], "angle": radians, right-handed\}\} (the rotation about an axis through the origin, applied first) |
+| ` transform ` | ` array ` of (` array ` of (` number `)) \| ` object ` | No | Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or \{"translation": \[x, y, z\] (mm, default 0), "rotation": \{"axis": \[x, y, z\], "angle": radians, right-handed\}\} (the rotation about an axis through the origin, applied first) |
 
 
 ### Structure: ` transform `
 
-- ` oneOf 1 ` — ` array<array<number>> `: minItems: ` 3 `; maxItems: ` 4 `
-    - ` Array item ` — ` array<number> `: minItems: ` 4 `; maxItems: ` 4 `
+- ` oneOf 1 ` — ` array ` of (` array ` of (` number `)): minItems: ` 3 `; maxItems: ` 4 `
+    - ` Array item ` — ` array ` of (` number `): minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` number `
 - ` oneOf 2 ` — ` object `
     - ` rotation ` — ` object `
         - ` angle ` — ` number ` (required in this object)
-        - ` axis ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` axis ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
-    - ` translation ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` translation ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
 
 ### Upstream examples (not replay-verified)

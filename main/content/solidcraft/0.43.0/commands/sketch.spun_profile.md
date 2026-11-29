@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/sketch.spun_profile.html"
 }
 
-Spun Profile
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.spun_profile.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.spun_profile.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.spun_profile.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.spun_profile.json)
 
 ## Input JSON Schema
 
@@ -20,20 +16,20 @@ Add the outline of a body, revolved about an axis, to the active sketch as a lin
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` axis ` | ` SpunAxis ` | Yes | The axis to revolve about: X, Y or Z, or the id of a line of the active sketch. |
-| ` body ` | ` BodyName ` | Yes | The body to revolve. |
+| ` axis ` | [` SpunAxis `](#input-json-schema-type-spunaxis) | Yes | The axis to revolve about: X, Y or Z, or the id of a line of the active sketch. |
+| ` body ` | [` BodyName `](#input-json-schema-type-bodyname) | Yes | The body to revolve. |
 
 
 ### Referenced types
 
-#### ` BodyName `
+#### Input JSON Schema type BodyName
 
 ` string `
 
 A body's name.
 
 
-#### ` SpunAxis `
+#### Input JSON Schema type SpunAxis
 
 ` string `
 
@@ -84,12 +80,12 @@ What \`sketch.intersection\_curve\`, \`sketch.spun\_profile\` and \`sketch.isopa
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array<string> ` | Yes | The ids of the curves it made. |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves it made. |
 | ` link ` | ` string ` | Yes | The link's id (\`j1\`). |
-| ` points ` | ` array<string> ` | Yes | The ids of the points it made. |
-| ` wires ` | ` array<string> ` | Yes | The ids of the wires it made. |
+| ` points ` | ` array ` of (` string `) | Yes | The ids of the points it made. |
+| ` wires ` | ` array ` of (` string `) | Yes | The ids of the wires it made. |
 | ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` curves `

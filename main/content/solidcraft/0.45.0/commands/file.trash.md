@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/file.trash.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/file.trash.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/file.trash.json)
+
 Move Design File to Trash
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/file.trash.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/file.trash.json)
 
 ## Input JSON Schema
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/tab.window.rename.html"
 }
 
-Rename Window
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/tab.window.rename.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/tab.window.rename.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/tab.window.rename.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/tab.window.rename.json)
 
 ## Input JSON Schema
 

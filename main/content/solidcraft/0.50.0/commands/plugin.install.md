@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/plugin.install.html"
 }
 
-Install Plugin
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/plugin.install.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/plugin.install.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/plugin.install.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/plugin.install.json)
 
 ## Input JSON Schema
 
@@ -21,21 +17,21 @@ Install a plugin from a \`.zip\`: \`plugin.json\` and its component at the top o
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` path ` | ` string ` | Yes | The \`.zip\` to install; subject to the caller's file scope. |
-| ` approval ` | ` string \| null ` | No | Exact manifest-and-component hash from a reviewed dry run; a mismatch refuses installation.; default: ` null ` |
-| ` approve ` | ` InstallApproval \| null ` | No | Permissions approved by the host user. Omission grants nothing, even on replacement. |
-| ` archive ` | ` string \| null ` | No | Exact \`.zip\` hash (\`archive\`) from a reviewed dry run; any changed file in the archive refuses installation.; default: ` null ` |
-| ` dry_run ` | ` boolean ` | No | Check the \`.zip\` and describe the plugin; write nothing.; default: ` false ` |
-| ` replace ` | ` boolean ` | No | Replace an installed plugin with the same id. Without it, that is refused.; default: ` false ` |
+| ` approval ` | ` string \| null ` | No | Exact manifest-and-component hash from a reviewed dry run; a mismatch refuses installation. default: ` null ` |
+| ` approve ` | [` InstallApproval `](#input-json-schema-type-installapproval) \| ` null ` | No | Permissions approved by the host user. Omission grants nothing, even on replacement. |
+| ` archive ` | ` string \| null ` | No | Exact \`.zip\` hash (\`archive\`) from a reviewed dry run; any changed file in the archive refuses installation. default: ` null ` |
+| ` dry_run ` | ` boolean ` | No | Check the \`.zip\` and describe the plugin; write nothing. default: ` false ` |
+| ` replace ` | ` boolean ` | No | Replace an installed plugin with the same id. Without it, that is refused. default: ` false ` |
 
 
 ### Structure: ` approve `
 
-- ` anyOf 1 ` — ` InstallApproval `
+- ` anyOf 1 ` — [` InstallApproval `](#input-json-schema-type-installapproval)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` ApprovedFolder `
+#### Input JSON Schema type ApprovedFolder
 
 ` object `
 
@@ -49,7 +45,7 @@ Install a plugin from a \`.zip\`: \`plugin.json\` and its component at the top o
 | ` write ` | ` boolean ` | Yes |  |
 
 
-#### ` InstallApproval `
+#### Input JSON Schema type InstallApproval
 
 ` object `
 
@@ -57,11 +53,11 @@ A subset of the manifest's requested permissions; no unrequested access is accep
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` command_groups ` | ` array<string> ` | No | default: ` [] ` |
-| ` folders ` | ` array<ApprovedFolder> ` | No |  |
-| ` fuel ` | ` integer \| null ` | No | Fuel to allow above Max plugin fuel: exactly the manifest's \`runtime.limits.fuel\`, at most 10,000,000,000,000. Omitted: the plugin runs under the app's default limit.; default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` input_folder ` | ` boolean ` | No | Let an importer read the other files in the folder of the file it opens; only when its manifest asks for \`input\_folder\`.; default: ` false ` |
-| ` memory_mib ` | ` integer \| null ` | No | Memory in MiB to allow above the app's ceiling for plugins: exactly the manifest's \`runtime.limits.memory\_mib\`. Omitted: the plugin runs under the app's ceiling.; default: ` null `; minimum: ` 0 `; format: ` "uint" ` |
+| ` command_groups ` | ` array ` of (` string `) | No | default: ` [] ` |
+| ` folders ` | ` array ` of ([` ApprovedFolder `](#input-json-schema-type-approvedfolder)) | No |  |
+| ` fuel ` | ` integer \| null ` | No | Fuel to allow above Max plugin fuel: exactly the manifest's \`runtime.limits.fuel\`, at most 10,000,000,000,000. Omitted: the plugin runs under the app's default limit. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` input_folder ` | ` boolean ` | No | Let an importer read the other files in the folder of the file it opens; only when its manifest asks for \`input\_folder\`. default: ` false ` |
+| ` memory_mib ` | ` integer \| null ` | No | Memory in MiB to allow above the app's ceiling for plugins: exactly the manifest's \`runtime.limits.memory\_mib\`. Omitted: the plugin runs under the app's ceiling. default: ` null `; minimum: ` 0 `; format: ` "uint" ` |
 
 
 ### Exact Input JSON Schema
@@ -203,34 +199,34 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` approval ` | ` string ` | Yes | SHA-256 of the exact manifest and component. Send it as \`approval\` after reviewing this reply. |
 | ` archive ` | ` string ` | Yes | SHA-256 of the whole \`.zip\`. Send it as \`archive\` after reviewing this reply. |
-| ` capabilities ` | ` array<string> ` | Yes | Host capabilities it needs, as \`name@major.minor\`. |
-| ` commands ` | ` array<string> ` | Yes | App commands it calls. |
+| ` capabilities ` | ` array ` of (` string `) | Yes | Host capabilities it needs, as \`name@major.minor\`. |
+| ` commands ` | ` array ` of (` string `) | Yes | App commands it calls. |
 | ` description ` | ` string ` | Yes |  |
-| ` entries ` | ` array<string> ` | Yes | Its entries, as namespaced commands (\`id.entry\`). |
-| ` entry_points ` | ` array<Entry> ` | Yes | Entry declarations, including where the host will show them. |
+| ` entries ` | ` array ` of (` string `) | Yes | Its entries, as namespaced commands (\`id.entry\`). |
+| ` entry_points ` | ` array ` of ([` Entry `](#output-json-schema-type-entry)) | Yes | Entry declarations, including where the host will show them. |
 | ` folder ` | ` string ` | Yes | Its folder. |
-| ` granted_capabilities ` | ` array<string> ` | Yes | Required capabilities and the optional capabilities this host supports; grants no permissions. |
-| ` host_limits ` | ` HostLimits ` | Yes | The app's ceilings for plugins, before any approval. |
+| ` granted_capabilities ` | ` array ` of (` string `) | Yes | Required capabilities and the optional capabilities this host supports; grants no permissions. |
+| ` host_limits ` | [` HostLimits `](#output-json-schema-type-hostlimits) | Yes | The app's ceilings for plugins, before any approval. |
 | ` id ` | ` string ` | Yes |  |
 | ` installed ` | ` boolean ` | Yes | Whether it was written (false for a dry run). |
 | ` name ` | ` string ` | Yes |  |
-| ` permissions ` | ` Permissions ` | Yes | What it asks for: command groups, named folders, the clock. |
+| ` permissions ` | [` Permissions `](#output-json-schema-type-permissions) | Yes | What it asks for: command groups, named folders, the clock. |
 | ` version ` | ` string ` | Yes |  |
 | ` extensions ` | ` object ` | No | Optional metadata reserved for future hosts; never grants permissions. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` limits ` | ` Limits \| null ` | No | The fuel, memory and time it asks for. Fuel and memory above \`host\_limits\` can be approved at install (\`approve.fuel\`, up to \`MAX\_APPROVED\_FUEL\`, and \`approve.memory\_mib\`). |
-| ` listeners ` | ` array<Listener> ` | No | Read-only entries automatically called after design changes, covered by package approval. |
+| ` limits ` | [` Limits `](#output-json-schema-type-limits) \| ` null ` | No | The fuel, memory and time it asks for. Fuel and memory above \`host\_limits\` can be approved at install (\`approve.fuel\`, up to \`MAX\_APPROVED\_FUEL\`, and \`approve.memory\_mib\`). |
+| ` listeners ` | ` array ` of ([` Listener `](#output-json-schema-type-listener)) | No | Read-only entries automatically called after design changes, covered by package approval. |
 | ` min_host_version ` | ` string \| null ` | No | Oldest SolidCraft version it supports, when declared. |
-| ` opens ` | ` array<string> ` | No | For an importer: the file extensions it opens, lowercase, without the dot. |
-| ` optional_capabilities ` | ` array<string> ` | No | Capabilities it uses when available, as \`name@major.minor\`. |
-| ` panel_shaders ` | ` array<string> ` | No | Its panel shaders (\`shaders@0.2\`), as \`id/shader\`, checked the same way. |
-| ` panels ` | ` array<PanelSpec> ` | No | Host-drawn panels declared by the plugin, shown during permission review. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` opens ` | ` array ` of (` string `) | No | For an importer: the file extensions it opens, lowercase, without the dot. |
+| ` optional_capabilities ` | ` array ` of (` string `) | No | Capabilities it uses when available, as \`name@major.minor\`. |
+| ` panel_shaders ` | ` array ` of (` string `) | No | Its panel shaders (\`shaders@0.2\`), as \`id/shader\`, checked the same way. |
+| ` panels ` | ` array ` of ([` PanelSpec `](#output-json-schema-type-panelspec)) | No | Host-drawn panels declared by the plugin, shown during permission review. |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 | ` replaces ` | ` string \| null ` | No | The installed plugin of the same id, \`name version\`, when there is one. |
-| ` shaders ` | ` array<string> ` | No | Its view backgrounds (\`shaders@0.1\`), as \`id/shader\`, each checked and compiled at install. |
-| ` themes ` | ` array<ThemeDecl> ` | No | For a plugin with \`themes@0.1\`: the colour themes it adds to the theme picker. |
-| ` tints ` | ` array<string> ` | No | Its tints for the ribbon and panels (\`shaders@0.2\`), as \`id/shader\`, checked the same way. |
-| ` writes ` | ` array<string> ` | No | For an exporter: the file extensions it writes, lowercase, without the dot. |
+| ` shaders ` | ` array ` of (` string `) | No | Its view backgrounds (\`shaders@0.1\`), as \`id/shader\`, each checked and compiled at install. |
+| ` themes ` | ` array ` of ([` ThemeDecl `](#output-json-schema-type-themedecl)) | No | For a plugin with \`themes@0.1\`: the colour themes it adds to the theme picker. |
+| ` tints ` | ` array ` of (` string `) | No | Its tints for the ribbon and panels (\`shaders@0.2\`), as \`id/shader\`, checked the same way. |
+| ` writes ` | ` array ` of (` string `) | No | For an exporter: the file extensions it writes, lowercase, without the dot. |
 
 
 ### Structure: ` capabilities `
@@ -247,7 +243,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` entry_points `
 
-- ` Array item ` — ` Entry `
+- ` Array item ` — [` Entry `](#output-json-schema-type-entry)
 
 ### Structure: ` granted_capabilities `
 
@@ -255,12 +251,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` limits `
 
-- ` anyOf 1 ` — ` Limits `
+- ` anyOf 1 ` — [` Limits `](#output-json-schema-type-limits)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` listeners `
 
-- ` Array item ` — ` Listener `
+- ` Array item ` — [` Listener `](#output-json-schema-type-listener)
 
 ### Structure: ` opens `
 
@@ -276,7 +272,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` panels `
 
-- ` Array item ` — ` PanelSpec `
+- ` Array item ` — [` PanelSpec `](#output-json-schema-type-panelspec)
 
 ### Structure: ` param_warnings `
 
@@ -288,7 +284,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` themes `
 
-- ` Array item ` — ` ThemeDecl `
+- ` Array item ` — [` ThemeDecl `](#output-json-schema-type-themedecl)
 
 ### Structure: ` tints `
 
@@ -300,7 +296,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Referenced types
 
-#### ` ButtonSpec `
+#### Output JSON Schema type ButtonSpec
 
 ` object `
 
@@ -314,14 +310,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` ChartKind `
+#### Output JSON Schema type ChartKind
 
 ` string `
 
 enum: ` ["line", "bar", "scatter"] `
 
 
-#### ` ChartSeries `
+#### Output JSON Schema type ChartSeries
 
 ` object `
 
@@ -330,13 +326,13 @@ enum: ` ["line", "bar", "scatter"] `
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` label ` | ` string ` | Yes |  |
-| ` role ` | ` ColorRole ` | Yes |  |
+| ` role ` | [` ColorRole `](#output-json-schema-type-colorrole) | Yes |  |
 | ` x ` | ` string ` | Yes |  |
 | ` y ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` ChartSpec `
+#### Output JSON Schema type ChartSpec
 
 ` object `
 
@@ -344,19 +340,19 @@ enum: ` ["line", "bar", "scatter"] `
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` kind ` | ` ChartKind ` | Yes |  |
-| ` series ` | ` array<ChartSeries> ` | Yes |  |
+| ` kind ` | [` ChartKind `](#output-json-schema-type-chartkind) | Yes |  |
+| ` series ` | ` array ` of ([` ChartSeries `](#output-json-schema-type-chartseries)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` ColorRole `
+#### Output JSON Schema type ColorRole
 
 ` string `
 
 enum: ` ["accent", "ok", "warn", "danger", "dim", "series-1", "series-2", "series-3", "series-4", "series-5", "series-6", "series-7", "series-8"] `
 
 
-#### ` Column `
+#### Output JSON Schema type Column
 
 ` object `
 
@@ -370,16 +366,16 @@ enum: ` ["accent", "ok", "warn", "danger", "dim", "series-1", "series-2", "serie
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` DockZone `
+#### Output JSON Schema type DockZone
 
 ` string `
 
 enum: ` ["left", "right", "bottom"] `
 
 
-#### ` Effect `
+#### Output JSON Schema type Effect
 
-` "read" \| "edit" \| "open" `
+` "read" ` \| ` "edit" ` \| ` "open" `
 
 
 
@@ -387,7 +383,7 @@ enum: ` ["left", "right", "bottom"] `
 - ` oneOf 2 ` — ` "edit" `: Changes the open design.
 - ` oneOf 3 ` — ` "open" `: Opens a file as a new design and leaves the open one as it is: every importer's effect.
 
-#### ` Entry `
+#### Output JSON Schema type Entry
 
 ` object `
 
@@ -396,13 +392,13 @@ enum: ` ["left", "right", "bottom"] `
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` dialog_hook ` | ` boolean ` | Yes | Opt in to the read-only dialog-provider export (dialog@0.1). |
-| ` effect ` | ` Effect ` | Yes |  |
-| ` extensions ` | ` array<string> ` | Yes | The file extensions an import or export slot claims: lowercase, without the dot. Empty for a command. |
+| ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |
+| ` extensions ` | ` array ` of (` string `) | Yes | The file extensions an import or export slot claims: lowercase, without the dot. Empty for a command. |
 | ` input_schema ` | ` not specified ` | Yes | The entry's options, as an object schema. A format slot's options are drawn as a form before the import or export. |
 | ` job ` | ` boolean ` | Yes | A long job: it runs for up to \[\`JOB\_DEADLINE\_SECONDS\`\] instead of the runtime's \`deadline\_ms\`, and shows its progress in the app's operations. |
-| ` kind ` | ` EntryKind ` | Yes |  |
+| ` kind ` | [` EntryKind `](#output-json-schema-type-entrykind) | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` slots ` | ` array<UiSlot> ` | Yes |  |
+| ` slots ` | ` array ` of ([` UiSlot `](#output-json-schema-type-uislot)) | Yes |  |
 | ` file_first ` | ` boolean ` | No | Importers only: File \> Open, a drop and the importer's menu entry choose the file first and then show the options, so they can match it. Absent or false shows the options first. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` input_property_order ` | ` object ` | No | Property names in declaration order, keyed by the object schema's JSON Pointer (the empty string for the root). Host metadata keeps that order across entry round trips; ordinary JSON maps remain sorted. Missing keys use the dialog's usual field order. |
@@ -410,14 +406,14 @@ enum: ` ["left", "right", "bottom"] `
 | ` needs_plugin_data ` | ` boolean ` | No | Export slots only: the export also reads the design's own data of this plugin (RFC 0015 §5). Accepted now; the data is passed once per-design plugin data lands. |
 
 
-#### ` EntryKind `
+#### Output JSON Schema type EntryKind
 
 ` string `
 
-What an entry is: a command the plugin runs on the open design, or a file-format slot (RFC 0015 §4): an importer turns a file of a claimed extension into a new design, and an exporter writes the open design as a file of a claimed extension.; enum: ` ["command", "importer", "exporter"] `
+What an entry is: a command the plugin runs on the open design, or a file-format slot (RFC 0015 §4): an importer turns a file of a claimed extension into a new design, and an exporter writes the open design as a file of a claimed extension. enum: ` ["command", "importer", "exporter"] `
 
 
-#### ` Field `
+#### Output JSON Schema type Field
 
 ` object `
 
@@ -425,22 +421,22 @@ What an entry is: a command the plugin runs on the open design, or a file-format
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` choices ` | ` array<string> ` | Yes |  |
+| ` choices ` | ` array ` of (` string `) | Yes |  |
 | ` key ` | ` string ` | Yes |  |
-| ` kind ` | ` FieldKind ` | Yes |  |
+| ` kind ` | [` FieldKind `](#output-json-schema-type-fieldkind) | Yes |  |
 | ` label ` | ` string ` | Yes |  |
 | ` on_change ` | ` string \| null ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` FieldKind `
+#### Output JSON Schema type FieldKind
 
 ` string `
 
 enum: ` ["number", "length", "angle", "text", "toggle", "choice", "selection"] `
 
 
-#### ` FilePermission `
+#### Output JSON Schema type FilePermission
 
 ` object `
 
@@ -454,7 +450,7 @@ enum: ` ["number", "length", "angle", "text", "toggle", "choice", "selection"] `
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` FormSpec `
+#### Output JSON Schema type FormSpec
 
 ` object `
 
@@ -463,11 +459,11 @@ enum: ` ["number", "length", "angle", "text", "toggle", "choice", "selection"] `
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` bind ` | ` string ` | Yes |  |
-| ` fields ` | ` array<Field> ` | Yes |  |
+| ` fields ` | ` array ` of ([` Field `](#output-json-schema-type-field)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` HostLimits `
+#### Output JSON Schema type HostLimits
 
 ` object `
 
@@ -480,7 +476,7 @@ User-owned ceilings, separate from the package's exact content-approved request.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Layout `
+#### Output JSON Schema type Layout
 
 ` object `
 
@@ -488,12 +484,12 @@ User-owned ceilings, separate from the package's exact content-approved request.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` nodes ` | ` array<Node> ` | Yes |  |
+| ` nodes ` | ` array ` of ([` Node `](#output-json-schema-type-node)) | Yes |  |
 | ` root ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Limits `
+#### Output JSON Schema type Limits
 
 ` object `
 
@@ -505,10 +501,10 @@ User-owned ceilings, separate from the package's exact content-approved request.
 | ` fuel ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` memory_mib ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` stack_kib ` | ` integer \| null ` | No | The guest stack in KiB, when the default is too small (a real decoder needed about 16 MiB).; minimum: ` 0 `; format: ` "uint32" ` |
+| ` stack_kib ` | ` integer \| null ` | No | The guest stack in KiB, when the default is too small (a real decoder needed about 16 MiB). minimum: ` 0 `; format: ` "uint32" ` |
 
 
-#### ` ListSpec `
+#### Output JSON Schema type ListSpec
 
 ` object `
 
@@ -521,7 +517,7 @@ User-owned ceilings, separate from the package's exact content-approved request.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Listener `
+#### Output JSON Schema type Listener
 
 ` object `
 
@@ -530,11 +526,11 @@ A read-only entry called after a coalesced design or linked-file invalidation. L
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` entry ` | ` string ` | Yes |  |
-| ` on ` | ` array<string> ` | Yes |  |
+| ` on ` | ` array ` of (` string `) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Node `
+#### Output JSON Schema type Node
 
 ` object `
 
@@ -542,11 +538,11 @@ A read-only entry called after a coalesced design or linked-file invalidation. L
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` widget ` | ` Widget ` | Yes |  |
+| ` widget ` | [` Widget `](#output-json-schema-type-widget) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` PanelSpec `
+#### Output JSON Schema type PanelSpec
 
 ` object `
 
@@ -555,13 +551,13 @@ A read-only entry called after a coalesced design or linked-file invalidation. L
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` id ` | ` string ` | Yes |  |
-| ` layout ` | ` Layout ` | Yes |  |
+| ` layout ` | [` Layout `](#output-json-schema-type-layout) | Yes |  |
 | ` title ` | ` string ` | Yes |  |
-| ` zones ` | ` array<DockZone> ` | Yes |  |
+| ` zones ` | ` array ` of ([` DockZone `](#output-json-schema-type-dockzone)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Permissions `
+#### Output JSON Schema type Permissions
 
 ` object `
 
@@ -570,21 +566,21 @@ A read-only entry called after a coalesced design or linked-file invalidation. L
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` clock ` | ` boolean ` | Yes | default: ` false ` |
-| ` command_groups ` | ` array<string> ` | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's.; default: ` [] ` |
-| ` files ` | ` array<FilePermission> ` | Yes | default: ` [] ` |
-| ` input_folder ` | ` boolean ` | Yes | An importer may read the other files in the folder of the file it imports (an assembly's parts), through \`source\`. Nothing outside that folder, and only during that one import.; default: ` false ` |
-| ` net ` | ` boolean ` | Yes | Reserved: refused in this API regardless of app grants.; default: ` false ` |
+| ` command_groups ` | ` array ` of (` string `) | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's. default: ` [] ` |
+| ` files ` | ` array ` of ([` FilePermission `](#output-json-schema-type-filepermission)) | Yes | default: ` [] ` |
+| ` input_folder ` | ` boolean ` | Yes | An importer may read the other files in the folder of the file it imports (an assembly's parts), through \`source\`. Nothing outside that folder, and only during that one import. default: ` false ` |
+| ` net ` | ` boolean ` | Yes | Reserved: refused in this API regardless of app grants. default: ` false ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` SelectionMode `
+#### Output JSON Schema type SelectionMode
 
 ` string `
 
 enum: ` ["none", "single", "multi"] `
 
 
-#### ` SplitSpec `
+#### Output JSON Schema type SplitSpec
 
 ` object `
 
@@ -598,7 +594,7 @@ enum: ` ["none", "single", "multi"] `
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Tab `
+#### Output JSON Schema type Tab
 
 ` object `
 
@@ -611,7 +607,7 @@ enum: ` ["none", "single", "multi"] `
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` TableSpec `
+#### Output JSON Schema type TableSpec
 
 ` object `
 
@@ -620,15 +616,15 @@ enum: ` ["none", "single", "multi"] `
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` bind ` | ` string ` | Yes |  |
-| ` columns ` | ` array<Column> ` | Yes |  |
+| ` columns ` | ` array ` of ([` Column `](#output-json-schema-type-column)) | Yes |  |
 | ` on_edit ` | ` string \| null ` | Yes |  |
 | ` on_select ` | ` string \| null ` | Yes |  |
 | ` row_id ` | ` string ` | Yes |  |
-| ` select ` | ` SelectionMode ` | Yes |  |
+| ` select ` | [` SelectionMode `](#output-json-schema-type-selectionmode) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` ThemeDecl `
+#### Output JSON Schema type ThemeDecl
 
 ` object `
 
@@ -641,7 +637,7 @@ One theme in a plugin's manifest (\`"themes": \[...\]\`).
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` TreeSpec `
+#### Output JSON Schema type TreeSpec
 
 ` object `
 
@@ -654,9 +650,9 @@ One theme in a plugin's manifest (\`"themes": \[...\]\`).
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` UiSlot `
+#### Output JSON Schema type UiSlot
 
-` object \| object `
+` object ` \| ` object `
 
 Apps decide which named slots exist. Plugins only declare placement preferences.
 
@@ -669,45 +665,45 @@ Apps decide which named slots exist. Plugins only declare placement preferences.
     - ` kind ` — ` "ribbon" ` (required in this object)
     - ` name ` — ` string ` (required in this object)
 
-#### ` Widget `
+#### Output JSON Schema type Widget
 
-` string \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object \| object `
+` string ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 
 
 - ` oneOf 1 ` — ` string `: enum: ` ["unknown"] `
 - ` oneOf 2 ` — ` object `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` group ` — ` array<integer> ` (required in this object)
+    - ` group ` — ` array ` of (` integer `) (required in this object)
         - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint32" `
 - ` oneOf 3 ` — ` object `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` tabs ` — ` array<Tab> ` (required in this object)
-        - ` Array item ` — ` Tab `
+    - ` tabs ` — ` array ` of ([` Tab `](#output-json-schema-type-tab)) (required in this object)
+        - ` Array item ` — [` Tab `](#output-json-schema-type-tab)
 - ` oneOf 4 ` — ` object `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` split ` — ` SplitSpec ` (required in this object)
+    - ` split ` — [` SplitSpec `](#output-json-schema-type-splitspec) (required in this object)
 - ` oneOf 5 ` — ` object `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` toolbar ` — ` array<ButtonSpec> ` (required in this object)
-        - ` Array item ` — ` ButtonSpec `
+    - ` toolbar ` — ` array ` of ([` ButtonSpec `](#output-json-schema-type-buttonspec)) (required in this object)
+        - ` Array item ` — [` ButtonSpec `](#output-json-schema-type-buttonspec)
 - ` oneOf 6 ` — ` object `
-    - ` button ` — ` ButtonSpec ` (required in this object)
+    - ` button ` — [` ButtonSpec `](#output-json-schema-type-buttonspec) (required in this object)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 7 ` — ` object `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` form ` — ` FormSpec ` (required in this object)
+    - ` form ` — [` FormSpec `](#output-json-schema-type-formspec) (required in this object)
 - ` oneOf 8 ` — ` object `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` item-list ` — ` ListSpec ` (required in this object)
+    - ` item-list ` — [` ListSpec `](#output-json-schema-type-listspec) (required in this object)
 - ` oneOf 9 ` — ` object `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` item-tree ` — ` TreeSpec ` (required in this object)
+    - ` item-tree ` — [` TreeSpec `](#output-json-schema-type-treespec) (required in this object)
 - ` oneOf 10 ` — ` object `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` table ` — ` TableSpec ` (required in this object)
+    - ` table ` — [` TableSpec `](#output-json-schema-type-tablespec) (required in this object)
 - ` oneOf 11 ` — ` object `
-    - ` chart ` — ` ChartSpec ` (required in this object)
+    - ` chart ` — [` ChartSpec `](#output-json-schema-type-chartspec) (required in this object)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 12 ` — ` object `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.

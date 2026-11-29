@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/sketch.rectangle.center.html"
 }
 
-Center Rectangle
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.rectangle.center.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.rectangle.center.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.rectangle.center.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.rectangle.center.json)
 
 ## Input JSON Schema
 
@@ -20,72 +16,72 @@ Draw an axis-aligned rectangle from its centre and one corner, with construction
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` center ` | ` CornerOrSnap ` | Yes | The centre. A coordinate typed as an expression holds the centre where the parameters put it; a snap holds it on the curve, midpoint, crossing or model vertex it names. |
-| ` corner ` | ` CornerOrSnap ` | Yes | One corner, in any quadrant round the centre, given as \`center\` is. It must differ from \`center\` in both x and y. |
-| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true.; default: ` null ` |
-| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false.; default: ` null ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
+| ` center ` | [` CornerOrSnap `](#input-json-schema-type-cornerorsnap) | Yes | The centre. A coordinate typed as an expression holds the centre where the parameters put it; a snap holds it on the curve, midpoint, crossing or model vertex it names. |
+| ` corner ` | [` CornerOrSnap `](#input-json-schema-type-cornerorsnap) | Yes | One corner, in any quadrant round the centre, given as \`center\` is. It must differ from \`center\` in both x and y. |
+| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. default: ` null ` |
+| ` construction ` | ` boolean \| null ` | No | Draw construction geometry, which is not part of a profile. Default: false. default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` CornerOrSnap `
+#### Input JSON Schema type CornerOrSnap
 
-` Point2 \| array<LengthExpr> \| string \| object \| object `
+[` Point2 `](#input-json-schema-type-point2) \| ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)) \| ` string ` \| ` object ` \| ` object `
 
 A corner: \[x, y\] or \{x, y\} in mm, or \[x, y\] where a coordinate is an expression over the design's parameters and the sketch's other points ("p1.x"), such as \["w / 2", 5\]: the corner is then fixed and follows the parameters; text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the corner. Or a snap that holds the corner there: "mid:\<line\>" (the line's midpoint), "on:\<curve\>:x,y" (on the curve, near x,y), "x:\<a\>+\<b\>:x,y" (at the crossing of two curves, near x,y), "vertex:x,y,z" or \{vertex: \[x,y,z\]\} (a model vertex, projected) or \{on\_edge: \[x,y,z\]\} (a point on a model edge, projected). Not a point's id.
 
-- ` anyOf 1 ` — ` Point2 `
-- ` anyOf 2 ` — ` array<LengthExpr> `: minItems: ` 2 `; maxItems: ` 2 `
-    - ` Array item ` — ` LengthExpr `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
+- ` anyOf 2 ` — ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)): minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 3 ` — ` string `: pattern: ` "^(mid:\|on:\|x:\|vertex:)" `
 - ` anyOf 4 ` — ` object `
-    - ` vertex ` — ` Point3 ` (required in this object)
+    - ` vertex ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 - ` anyOf 5 ` — ` object `
-    - ` on_edge ` — ` Point3 ` (required in this object)
+    - ` on_edge ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -299,14 +295,14 @@ What \`sketch.rectangle.two\_point\` and \`sketch.rectangle.center\` return.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints added: horizontal and vertical sides, a coincident for a corner that landed on an existing point, the centre rectangle's midpoint. |
-| ` corners ` | ` RectCorners ` | Yes | The corners by place. |
-| ` curves ` | ` array<string> ` | Yes | The ids of the four sides, counter-clockwise from the bottom side. |
-| ` sides ` | ` RectSides ` | Yes | The sides by place, so a caller can dimension them without inspecting the sketch. |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added: horizontal and vertical sides, a coincident for a corner that landed on an existing point, the centre rectangle's midpoint. |
+| ` corners ` | [` RectCorners `](#output-json-schema-type-rectcorners) | Yes | The corners by place. |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the four sides, counter-clockwise from the bottom side. |
+| ` sides ` | [` RectSides `](#output-json-schema-type-rectsides) | Yes | The sides by place, so a caller can dimension them without inspecting the sketch. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `
@@ -315,7 +311,7 @@ What \`sketch.rectangle.two\_point\` and \`sketch.rectangle.center\` return.
 
 ### Structure: ` created `
 
-- ` anyOf 1 ` — ` Created `
+- ` anyOf 1 ` — [` Created `](#output-json-schema-type-created)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
@@ -328,7 +324,7 @@ What \`sketch.rectangle.two\_point\` and \`sketch.rectangle.center\` return.
 
 ### Referenced types
 
-#### ` Created `
+#### Output JSON Schema type Created
 
 ` object `
 
@@ -336,15 +332,15 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array<string> ` | Yes | Curve ids. |
-| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
-| ` points ` | ` array<string> ` | Yes | Point ids. |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
 
 
-#### ` RectCorners `
+#### Output JSON Schema type RectCorners
 
 ` object `
 
@@ -359,7 +355,7 @@ An axis-aligned rectangle's corners by place, as point ids.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` RectSides `
+#### Output JSON Schema type RectSides
 
 ` object `
 

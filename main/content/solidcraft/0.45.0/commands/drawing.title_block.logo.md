@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/drawing.title_block.logo.html"
 }
 
-Title Block Logo
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.title_block.logo.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.title_block.logo.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.title_block.logo.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.title_block.logo.json)
 
 ## Input JSON Schema
 
@@ -22,7 +18,7 @@ What \`drawing.title\_block.logo\` takes.
 | --- | --- | --- | --- |
 | ` cell ` | ` string ` | Yes | A text cell's name in a sheet's title block. |
 | ` file ` | ` string ` | Yes | The PNG or JPEG file to show in place of the cell's text, or null for its text again. Its bytes are saved in the design and its path isn't. |
-| ` sheets ` | ` array \| null ` | No | The sheets, by id or name: every sheet whose block has the cell when not given.; default: ` null ` |
+| ` sheets ` | ` array \| null ` | No | The sheets, by id or name: every sheet whose block has the cell when not given. default: ` null ` |
 
 
 ### Structure: ` sheets `
@@ -75,8 +71,8 @@ What \`drawing.title\_block.logo\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` image ` | ` string \| null ` | Yes | The image file the cell shows; null when it shows its text. |
-| ` sheets ` | ` array<string> ` | Yes | The sheets it set. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` sheets ` | ` array ` of (` string `) | Yes | The sheets it set. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/doc.recover.html"
 }
 
-Recover Design
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/doc.recover.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/doc.recover.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/doc.recover.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/doc.recover.json)
 
 ## Input JSON Schema
 
@@ -21,8 +17,8 @@ Open an autosaved design, replacing the open design, with its file path and as u
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` id ` | ` string ` | Yes | The entry to open: an \`id\` from \`doc.recovery\_list\`. |
-| ` dir ` | ` string \| null ` | No | The recovery folder. Default: the app's own; a blank value, or one of 4096 bytes or more, counts as no value.; default: ` null ` |
-| ` discard ` | ` boolean \| null ` | No | Delete the entry once the design is open. Default: false.; default: ` null ` |
+| ` dir ` | ` string \| null ` | No | The recovery folder. Default: the app's own; a blank value, or one of 4096 bytes or more, counts as no value. default: ` null ` |
+| ` discard ` | ` boolean \| null ` | No | Delete the entry once the design is open. Default: false. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -70,12 +66,12 @@ What \`doc.recover\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` errors ` | ` integer ` | Yes | How many of them failed to evaluate.; minimum: ` 0 `; format: ` "uint" ` |
-| ` features ` | ` integer ` | Yes | How many features the design has.; minimum: ` 0 `; format: ` "uint" ` |
+| ` errors ` | ` integer ` | Yes | How many of them failed to evaluate. minimum: ` 0 `; format: ` "uint" ` |
+| ` features ` | ` integer ` | Yes | How many features the design has. minimum: ` 0 `; format: ` "uint" ` |
 | ` id ` | ` string ` | Yes | The entry opened. |
 | ` name ` | ` string ` | Yes | The name the entry was saved under. |
 | ` path ` | ` string \| null ` | Yes | The design's file, or null when it never had one. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

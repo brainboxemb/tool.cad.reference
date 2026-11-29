@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.42.0/commands/view.perspective.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/view.perspective.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/view.perspective.json)
+
 Perspective view
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/view.perspective.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/view.perspective.json)
 
 ## Input JSON Schema
 

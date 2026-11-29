@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/drawing.view.pictorial.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.view.pictorial.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.view.pictorial.json)
+
 Pictorial View
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.view.pictorial.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.view.pictorial.json)
 
 ## Input JSON Schema
 

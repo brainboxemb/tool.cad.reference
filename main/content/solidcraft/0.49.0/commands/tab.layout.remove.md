@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/tab.layout.remove.html"
 }
 
-Remove Saved View Layout
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/tab.layout.remove.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/tab.layout.remove.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/tab.layout.remove.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/tab.layout.remove.json)
 
 ## Input JSON Schema
 

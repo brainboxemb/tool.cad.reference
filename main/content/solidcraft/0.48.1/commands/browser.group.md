@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/browser.group.html"
 }
 
-New Group
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/browser.group.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/browser.group.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/browser.group.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/browser.group.json)
 
 ## Input JSON Schema
 
@@ -20,51 +16,51 @@ Make a group in a Browser folder, of the items given or empty. One undo step.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer \| null ` | No | The component whose folder it is. Default: 0, the design.; default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` folder ` | ` BrowserFolder ` | No | The folder: bodies, sketches or construction. Needed unless \`parent\` gives it. |
-| ` items ` | ` GroupedItems ` | No | The items to put in it, by key; they leave the other groups they were in. |
-| ` name ` | ` GroupName \| null ` | No | The group's name, at most 128 characters. Default: "Group" and the next number in the folder. |
-| ` parent ` | ` GroupId \| null ` | No | The group the new one nests in, which gives it its component and folder (at most 8 levels). |
+| ` component ` | ` integer \| null ` | No | The component whose folder it is. Default: 0, the design. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` folder ` | [` BrowserFolder `](#input-json-schema-type-browserfolder) | No | The folder: bodies, sketches or construction. Needed unless \`parent\` gives it. |
+| ` items ` | [` GroupedItems `](#input-json-schema-type-groupeditems) | No | The items to put in it, by key; they leave the other groups they were in. |
+| ` name ` | [` GroupName `](#input-json-schema-type-groupname) \| ` null ` | No | The group's name, at most 128 characters. Default: "Group" and the next number in the folder. |
+| ` parent ` | [` GroupId `](#input-json-schema-type-groupid) \| ` null ` | No | The group the new one nests in, which gives it its component and folder (at most 8 levels). |
 
 
 ### Structure: ` name `
 
-- ` anyOf 1 ` — ` GroupName `
+- ` anyOf 1 ` — [` GroupName `](#input-json-schema-type-groupname)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` parent `
 
-- ` anyOf 1 ` — ` GroupId `
+- ` anyOf 1 ` — [` GroupId `](#input-json-schema-type-groupid)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` BrowserFolder `
+#### Input JSON Schema type BrowserFolder
 
 ` string `
 
-A browser folder: bodies, sketches or construction.; enum: ` ["bodies", "sketches", "construction"] `
+A browser folder: bodies, sketches or construction. enum: ` ["bodies", "sketches", "construction"] `
 
 
-#### ` GroupId `
+#### Input JSON Schema type GroupId
 
 ` integer `
 
-A browser group's id (see \`browser.group\`).; minimum: ` 0 `
+A browser group's id (see \`browser.group\`). minimum: ` 0 `
 
 
-#### ` GroupName `
+#### Input JSON Schema type GroupName
 
 ` string `
 
 A name of at most 128 characters once surrounding spaces are cut.
 
 
-#### ` GroupedItems `
+#### Input JSON Schema type GroupedItems
 
-` array<string> `
+` array ` of (` string `)
 
-Item keys (strings).; minItems: ` 0 `; maxItems: ` 10000 `
+Item keys (strings). minItems: ` 0 `; maxItems: ` 10000 `
 
 - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 256 `
 
@@ -161,11 +157,11 @@ What \`browser.group\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` group ` | ` integer ` | Yes | The new group's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` group ` | ` integer ` | Yes | The new group's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
-| ` parent ` | ` integer \| null ` | Yes | The group it is in, or \`null\` at the folder's top level.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` parent ` | ` integer \| null ` | Yes | The group it is in, or \`null\` at the folder's top level. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

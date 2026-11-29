@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/view.navigation_bar.html"
 }
 
-Navigation Bar
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/view.navigation_bar.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/view.navigation_bar.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/view.navigation_bar.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/view.navigation_bar.json)
 
 ## Input JSON Schema
 
@@ -50,7 +46,7 @@ What \`view.navigation\_bar\` answers: the flag it was given, and nothing when t
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` visible ` | ` boolean \| null ` | No |  |
 
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/drawing.note.inspect.html"
 }
 
-Inspect Note
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.note.inspect.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.note.inspect.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.note.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.note.inspect.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ What \`drawing.note.inspect\` takes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` note ` | ` DrawingNoteId ` | Yes |  |
+| ` note ` | [` DrawingNoteId `](#input-json-schema-type-drawingnoteid) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DrawingNoteId `
+#### Input JSON Schema type DrawingNoteId
 
 ` string `
 
@@ -71,26 +67,26 @@ A note as the model has it now.
 | ` record ` | ` not specified ` | Yes | The record, as the drawing saves it. |
 | ` status ` | ` string ` | Yes | \`ok\`, \`ambiguous\`, \`suppressed\` or \`lost\`. A note that points at nothing is always \`ok\`. |
 | ` text ` | ` string ` | Yes | What it says now, each field read for its sheet: a field with no value says nothing. |
-| ` branches ` | ` array<BranchResult> ` | No | Each branch, in order, as the model has it now: one lost loses only its own leader. |
-| ` candidates ` | ` array<CandidateResult> ` | No |  |
-| ` fields ` | ` array<FieldResult> ` | No | Each field it reads, in order, as its sheet reads it now. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` warnings ` | ` array<string> ` | No | What to know about it: a view edited since to leave out what its leader points at. |
+| ` branches ` | ` array ` of ([` BranchResult `](#output-json-schema-type-branchresult)) | No | Each branch, in order, as the model has it now: one lost loses only its own leader. |
+| ` candidates ` | ` array ` of ([` CandidateResult `](#output-json-schema-type-candidateresult)) | No |  |
+| ` fields ` | ` array ` of ([` FieldResult `](#output-json-schema-type-fieldresult)) | No | Each field it reads, in order, as its sheet reads it now. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` warnings ` | ` array ` of (` string `) | No | What to know about it: a view edited since to leave out what its leader points at. |
 | ` why ` | ` string \| null ` | No | Why it is lost. |
 
 
 ### Structure: ` branches `
 
-- ` Array item ` — ` BranchResult `
+- ` Array item ` — [` BranchResult `](#output-json-schema-type-branchresult)
 
 ### Structure: ` candidates `
 
-- ` Array item ` — ` CandidateResult `
+- ` Array item ` — [` CandidateResult `](#output-json-schema-type-candidateresult)
 
 ### Structure: ` fields `
 
-- ` Array item ` — ` FieldResult `
+- ` Array item ` — [` FieldResult `](#output-json-schema-type-fieldresult)
 
 ### Structure: ` param_warnings `
 
@@ -106,7 +102,7 @@ A note as the model has it now.
 
 ### Referenced types
 
-#### ` BranchResult `
+#### Output JSON Schema type BranchResult
 
 ` object `
 
@@ -116,14 +112,14 @@ One branch of a note, as the model has it now.
 | --- | --- | --- | --- |
 | ` exact ` | ` boolean ` | Yes | What it points at was found by exact history. |
 | ` status ` | ` string ` | Yes | \`ok\`, \`ambiguous\`, \`suppressed\` or \`lost\`. |
-| ` candidates ` | ` array<CandidateResult> ` | No |  |
-| ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` candidates ` | ` array ` of ([` CandidateResult `](#output-json-schema-type-candidateresult)) | No |  |
+| ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` why ` | ` string \| null ` | No | Why it is lost. |
 
 
-#### ` CandidateResult `
+#### Output JSON Schema type CandidateResult
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 One of the things an ambiguous reference's name finds, or a lead a lost one lists: as it stands, a repair's pick.
 
@@ -132,14 +128,14 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
         - ` body ` — ` string ` (required in this object)
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
 - ` oneOf 2 ` — ` object `: A point where the named edges meet, in the design's frame.
-    - ` corner ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` corner ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
 - ` oneOf 3 ` — ` object `: A face, as \`\{body, index\}\` names it.
     - ` face ` — ` object ` (required in this object)
         - ` body ` — ` string ` (required in this object)
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
 
-#### ` FieldResult `
+#### Output JSON Schema type FieldResult
 
 ` object `
 

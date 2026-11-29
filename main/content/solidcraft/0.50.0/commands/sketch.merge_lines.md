@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.merge_lines.html"
 }
 
-Merge Lines
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.merge_lines.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.merge_lines.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.merge_lines.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.merge_lines.json)
 
 ## Input JSON Schema
 
@@ -20,35 +16,35 @@ Merge lines joined end to end on one straight line into one line.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` NameList \| null ` | No | The lines, by id: at least two, joined end to end on one straight line. The first keeps its id and runs the whole length; the others go. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch: its feature id or name. Default: the one being edited. |
+| ` curves ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | The lines, by id: at least two, joined end to end on one straight line. The first keeps its id and runs the whole length; the others go. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch: its feature id or name. Default: the one being edited. |
 
 
 ### Structure: ` curves `
 
-- ` anyOf 1 ` — ` NameList `
+- ` anyOf 1 ` — [` NameList `](#input-json-schema-type-namelist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` NameList `
+#### Input JSON Schema type NameList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names (at most 10000).
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -129,17 +125,17 @@ What \`sketch.merge\_lines\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` line ` | ` string ` | Yes | The id of the merged line: the first line given. |
-| ` removed ` | ` array<string> ` | Yes | The ids of the lines merged into it, now gone. |
+| ` removed ` | ` array ` of (` string `) | Yes | The ids of the lines merged into it, now gone. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` frames ` | ` array<string> ` | No | The Frame Members built on the run whose line lists now name the merged line instead, and the Rotate steps that now turn it. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` frames ` | ` array ` of (` string `) | No | The Frame Members built on the run whose line lists now name the merged line instead, and the Rotate steps that now turn it. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` created `
 
-- ` anyOf 1 ` — ` Created `
+- ` anyOf 1 ` — [` Created `](#output-json-schema-type-created)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` frames `
@@ -156,7 +152,7 @@ What \`sketch.merge\_lines\` returns.
 
 ### Referenced types
 
-#### ` Created `
+#### Output JSON Schema type Created
 
 ` object `
 
@@ -164,12 +160,12 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array<string> ` | Yes | Curve ids. |
-| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
-| ` points ` | ` array<string> ` | Yes | Point ids. |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
 
 
 ### Exact Output JSON Schema

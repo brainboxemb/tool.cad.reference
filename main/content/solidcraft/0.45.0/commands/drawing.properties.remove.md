@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/drawing.properties.remove.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.properties.remove.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.properties.remove.json)
+
 Remove Drawing Property
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.properties.remove.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.properties.remove.json)
 
 ## Input JSON Schema
 

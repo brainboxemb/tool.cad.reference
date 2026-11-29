@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/material.delete.html"
 }
 
-Delete Physical Material
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/material.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/material.delete.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/material.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/material.delete.json)
 
 ## Input JSON Schema
 
@@ -20,13 +16,13 @@ Delete a physical material this design defines. One undo step.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` material ` | ` MaterialRef ` | Yes | The material, one this design defines. |
-| ` replace ` | ` string \| null ` | No | Another material, built-in or this design's, for the bodies and configuration cells that use the deleted one. Without it, a material in use is refused.; default: ` null ` |
+| ` material ` | [` MaterialRef `](#input-json-schema-type-materialref) | Yes | The material, one this design defines. |
+| ` replace ` | ` string \| null ` | No | Another material, built-in or this design's, for the bodies and configuration cells that use the deleted one. Without it, a material in use is refused. default: ` null ` |
 
 
 ### Referenced types
 
-#### ` MaterialRef `
+#### Input JSON Schema type MaterialRef
 
 ` string `
 
@@ -76,11 +72,11 @@ What \`material.delete\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | The bodies that used it. |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that used it. |
 | ` deleted ` | ` string ` | Yes | The deleted material's name. |
 | ` replaced_by ` | ` string \| null ` | Yes | The material its bodies and configuration cells now use; \`null\` when it wasn't in use. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

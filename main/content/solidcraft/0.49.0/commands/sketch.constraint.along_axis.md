@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/sketch.constraint.along_axis.html"
 }
 
-Along Axis
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.constraint.along_axis.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.constraint.along_axis.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.constraint.along_axis.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.constraint.along_axis.json)
 
 ## Input JSON Schema
 
@@ -20,10 +16,10 @@ Make drawn 3D lines parallel to an axis.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` axis ` | ` AxisName ` | Yes | The axis of the sketch's 3D space (its component's, for a sketch in a component). |
-| ` line ` | ` string \| null ` | No | A drawn 3D line's id.; default: ` null ` |
-| ` lines ` | ` array \| null ` | No | Several drawn 3D lines' ids, each made parallel to the axis.; default: ` null ` |
-| ` sketch ` | ` SketchRef ` | No | The sketch (default: the one being edited). |
+| ` axis ` | [` AxisName `](#input-json-schema-type-axisname) | Yes | The axis of the sketch's 3D space (its component's, for a sketch in a component). |
+| ` line ` | ` string \| null ` | No | A drawn 3D line's id. default: ` null ` |
+| ` lines ` | ` array \| null ` | No | Several drawn 3D lines' ids, each made parallel to the axis. default: ` null ` |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` lines `
@@ -32,14 +28,14 @@ Make drawn 3D lines parallel to an axis.
 
 ### Referenced types
 
-#### ` AxisName `
+#### Input JSON Schema type AxisName
 
 ` string `
 
-x, y or z, in any case.; pattern: ` "^[XxYyZz]$" `
+x, y or z, in any case. pattern: ` "^[XxYyZz]$" `
 
 
-#### ` SketchRef `
+#### Input JSON Schema type SketchRef
 
 ` number \| string `
 
@@ -112,10 +108,10 @@ What \`sketch.constraint.along\_axis\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The constraint ids, one per line (an existing one when the line already had it). |
+| ` constraints ` | ` array ` of (` string `) | Yes | The constraint ids, one per line (an existing one when the line already had it). |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `

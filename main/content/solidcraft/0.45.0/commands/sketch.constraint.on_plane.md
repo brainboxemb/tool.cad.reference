@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/sketch.constraint.on_plane.html"
 }
 
-On Plane
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.constraint.on_plane.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.constraint.on_plane.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.constraint.on_plane.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.constraint.on_plane.json)
 
 ## Input JSON Schema
 
@@ -20,10 +16,10 @@ Hold 3D points on an origin plane.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` plane ` | ` PlaneName ` | Yes | The origin plane of the sketch's 3D space. |
-| ` point ` | ` string \| null ` | No | A 3D point ref: \`\<curve\>.start\`, \`.end\`, \`.through\`, \`.\<n\>\`, or a 3D point's id.; default: ` null ` |
-| ` points ` | ` array \| null ` | No | Several 3D point refs, each held on the plane.; default: ` null ` |
-| ` sketch ` | ` SketchRef ` | No | The sketch (default: the one being edited). |
+| ` plane ` | [` PlaneName `](#input-json-schema-type-planename) | Yes | The origin plane of the sketch's 3D space. |
+| ` point ` | ` string \| null ` | No | A 3D point ref: \`\<curve\>.start\`, \`.end\`, \`.through\`, \`.\<n\>\`, or a 3D point's id. default: ` null ` |
+| ` points ` | ` array \| null ` | No | Several 3D point refs, each held on the plane. default: ` null ` |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` points `
@@ -32,14 +28,14 @@ Hold 3D points on an origin plane.
 
 ### Referenced types
 
-#### ` PlaneName `
+#### Input JSON Schema type PlaneName
 
 ` string `
 
-xy, yz or xz, in any case and either order.; pattern: ` "^([XxYy][XxYy]\|[YyZz][YyZz]\|[XxZz][XxZz])$" `
+xy, yz or xz, in any case and either order. pattern: ` "^([XxYy][XxYy]\|[YyZz][YyZz]\|[XxZz][XxZz])$" `
 
 
-#### ` SketchRef `
+#### Input JSON Schema type SketchRef
 
 ` number \| string `
 
@@ -112,9 +108,9 @@ What \`sketch.constraint.on\_plane\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The constraint ids, one per point (an existing one when the point already had it). |
+| ` constraints ` | ` array ` of (` string `) | Yes | The constraint ids, one per point (an existing one when the point already had it). |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `

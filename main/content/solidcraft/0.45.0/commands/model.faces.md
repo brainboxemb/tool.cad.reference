@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/model.faces.html"
 }
 
-List Faces
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/model.faces.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/model.faces.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/model.faces.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/model.faces.json)
 
 ## Input JSON Schema
 
@@ -53,13 +49,13 @@ What \`model.faces\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body's name. |
-| ` faces ` | ` array<ModelFace> ` | Yes | Its faces, in the kernel's order. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` faces ` | ` array ` of ([` ModelFace `](#output-json-schema-type-modelface)) | Yes | Its faces, in the kernel's order. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` faces `
 
-- ` Array item ` — ` ModelFace `
+- ` Array item ` — [` ModelFace `](#output-json-schema-type-modelface)
 
 ### Structure: ` param_warnings `
 
@@ -67,7 +63,7 @@ What \`model.faces\` returns.
 
 ### Referenced types
 
-#### ` FaceCylinder `
+#### Output JSON Schema type FaceCylinder
 
 ` object `
 
@@ -75,12 +71,12 @@ A cylindrical face's axis and radius.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` axis ` | ` array<number> ` | Yes | The axis direction, a unit vector.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array<number> ` | Yes | A point on the axis.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` radius ` | ` number ` | Yes | The radius (mm).; format: ` "double" ` |
+| ` axis ` | ` array ` of (` number `) | Yes | The axis direction, a unit vector. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | A point on the axis. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` radius ` | ` number ` | Yes | The radius (mm). format: ` "double" ` |
 
 
-#### ` ModelFace `
+#### Output JSON Schema type ModelFace
 
 ` object `
 
@@ -88,14 +84,14 @@ One face of a body.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` area ` | ` number ` | Yes | Its area (mm²).; format: ` "double" ` |
-| ` centroid ` | ` array<number> ` | Yes | Its centroid, which isn't always on the face.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` area ` | ` number ` | Yes | Its area (mm²). format: ` "double" ` |
+| ` centroid ` | ` array ` of (` number `) | Yes | Its centroid, which isn't always on the face. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` exact ` | ` boolean ` | Yes | Whether the name follows the face's exact history; \`false\` when it was worked out from the geometry, which an edit earlier in the timeline can fool. |
-| ` index ` | ` integer ` | Yes | Its index, which changes when the body is rebuilt differently.; minimum: ` 0 `; format: ` "uint" ` |
+| ` index ` | ` integer ` | Yes | Its index, which changes when the body is rebuilt differently. minimum: ` 0 `; format: ` "uint" ` |
 | ` name ` | ` string \| null ` | Yes | Its name: what \`face.delete\`, \`sheet.convert\`'s \`face\`, \`solid.shell\` and others take in place of a point. \`null\` when it has none. |
-| ` plane_normal ` | ` array \| null ` | Yes | Its outward unit normal if it is planar, else \`null\`.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` point ` | ` array \| null ` | Yes | A point on the face that picks it; \`null\` when none was found.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` cylinder ` | ` FaceCylinder \| null ` | No | For a cylindrical face: its axis and radius. |
+| ` plane_normal ` | ` array \| null ` | Yes | Its outward unit normal if it is planar, else \`null\`. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array \| null ` | Yes | A point on the face that picks it; \`null\` when none was found. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` cylinder ` | [` FaceCylinder `](#output-json-schema-type-facecylinder) \| ` null ` | No | For a cylindrical face: its axis and radius. |
 | ` sheet_face ` | ` string \| null ` | No | For a flat-model sheet's face: \`sheet:\<body\>:\<panel\>:\<side\>\`, the side \`top\`, \`bottom\`, \`rim.\<edge\>\`, \`bend.inner\` or \`bend.outer\`. It is taken wherever a face name is. A sheet made from surfaces has none: its faces' names are the model's, after what made each. |
 
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/file.export_stl.html"
 }
 
-Export STL
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/file.export_stl.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/file.export_stl.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/file.export_stl.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/file.export_stl.json)
 
 ## Input JSON Schema
 
@@ -21,33 +17,33 @@ Export bodies as a binary STL file (\`file.export\_stl\`), whatever the path's e
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` path ` | ` string ` | Yes | The file to write. |
-| ` ascii ` | ` boolean \| null ` | No | True writes ASCII STL instead of binary. Default: false.; default: ` null ` |
-| ` bodies ` | ` StringList \| null ` | No | The bodies to export, by name. Default: every body. |
-| ` lay_on_print_faces ` | ` boolean \| null ` | No | True writes each body with a print face (\`body.print\_face\`) laid on it, as a slicer export lays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each body is laid on its own, so several land on the origin together. Default: false, every body as it lies in the design.; default: ` null ` |
-| ` quality ` | ` MeshQualityParam \| null ` | No | How closely the mesh follows curved faces. Default: standard. |
-| ` solids ` | ` SolidsParam \| null ` | No | \`body\` (the default) writes one solid for the file; \`face\` writes one \`solid \<name\>\` block for each B-rep face, named by the face's persistent name, for CFD meshers (docs/formats/stl-face-solids.md). \`face\` needs \`ascii: true\`. |
+| ` ascii ` | ` boolean \| null ` | No | True writes ASCII STL instead of binary. Default: false. default: ` null ` |
+| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies to export, by name. Default: every body. |
+| ` lay_on_print_faces ` | ` boolean \| null ` | No | True writes each body with a print face (\`body.print\_face\`) laid on it, as a slicer export lays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each body is laid on its own, so several land on the origin together. Default: false, every body as it lies in the design. default: ` null ` |
+| ` quality ` | [` MeshQualityParam `](#input-json-schema-type-meshqualityparam) \| ` null ` | No | How closely the mesh follows curved faces. Default: standard. |
+| ` solids ` | [` SolidsParam `](#input-json-schema-type-solidsparam) \| ` null ` | No | \`body\` (the default) writes one solid for the file; \`face\` writes one \`solid \<name\>\` block for each B-rep face, named by the face's persistent name, for CFD meshers (docs/formats/stl-face-solids.md). \`face\` needs \`ascii: true\`. |
 
 
 ### Structure: ` bodies `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` quality `
 
-- ` anyOf 1 ` — ` MeshQualityParam `
+- ` anyOf 1 ` — [` MeshQualityParam `](#input-json-schema-type-meshqualityparam)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` solids `
 
-- ` anyOf 1 ` — ` SolidsParam `
+- ` anyOf 1 ` — [` SolidsParam `](#input-json-schema-type-solidsparam)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` MeshQualityParam `
+#### Input JSON Schema type MeshQualityParam
 
-` "standard" \| "fine" \| "finest" `
+` "standard" ` \| ` "fine" ` \| ` "finest" `
 
 How closely an exported mesh follows curved faces.
 
@@ -55,23 +51,23 @@ How closely an exported mesh follows curved faces.
 - ` oneOf 2 ` — ` "fine" `: 5e-5 of each body's size.
 - ` oneOf 3 ` — ` "finest" `: 1e-5 of each body's size.
 
-#### ` SolidsParam `
+#### Input JSON Schema type SolidsParam
 
-` "body" \| "face" `
+` "body" ` \| ` "face" `
 
 What \`solids\` splits an STL export into.
 
 - ` oneOf 1 ` — ` "body" `: One solid for the file, as always.
 - ` oneOf 2 ` — ` "face" `: One named solid for each B-rep face (ASCII STL only).
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -204,15 +200,15 @@ What \`file.export\_step\`, \`file.export\_stl\`, \`file.export\_3mf\` and \`fil
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | Its size in bytes.; minimum: ` 0 `; format: ` "uint" ` |
+| ` bytes ` | ` integer ` | Yes | Its size in bytes. minimum: ` 0 `; format: ` "uint" ` |
 | ` format ` | ` string ` | Yes | The format written: Step, StlBinary, ThreeMf or Obj (and for \`file.export\` and \`file.save\_mesh\` also StlAscii or ThreeMfTagged, and for \`file.export\` also Design, Glb, Usd and Rhino). |
 | ` path ` | ` string ` | Yes | The file written. |
-| ` files ` | ` array<string> ` | No | OBJ only: every file written, the material library first and the mesh file last. |
+| ` files ` | ` array ` of (` string `) | No | OBJ only: every file written, the material library first and the mesh file last. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` print_faces ` | ` array<string> ` | No | With \`lay\_on\_print\_faces\` only: the bodies that were written laid on their print face. |
-| ` skipped ` | ` array<string> ` | No | Bodies that could not be meshed and were skipped in the export (#18780). |
-| ` warnings ` | ` array<string> ` | No | STL, OBJ and 3MF: a warning for each face the mesh path left short of its smallest angle or chord tolerance (and each edge whose sampling stopped off it), led by its body's name. With \`lay\_on\_print\_faces\`, also one for each body that has a print face but was written as it lies. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` print_faces ` | ` array ` of (` string `) | No | With \`lay\_on\_print\_faces\` only: the bodies that were written laid on their print face. |
+| ` skipped ` | ` array ` of (` string `) | No | Bodies that could not be meshed and were skipped in the export (#18780). |
+| ` warnings ` | ` array ` of (` string `) | No | STL, OBJ and 3MF: a warning for each face the mesh path left short of its smallest angle or chord tolerance (and each edge whose sampling stopped off it), led by its body's name. With \`lay\_on\_print\_faces\`, also one for each body that has a print face but was written as it lies. |
 
 
 ### Structure: ` files `

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/component.break_link.html"
 }
 
-Break Link
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/component.break_link.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/component.break_link.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/component.break_link.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/component.break_link.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ Forget a component's link to its design file and keep its bodies as they are. On
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` ComponentRef ` | Yes | The linked component, by id or name. |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The linked component, by id or name. |
 
 
 ### Referenced types
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
@@ -70,10 +66,10 @@ What \`component.break\_link\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` path ` | ` string ` | Yes | The file it was linked to, as the link stored it. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

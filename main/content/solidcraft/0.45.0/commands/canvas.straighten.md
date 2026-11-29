@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/canvas.straighten.html"
 }
 
-Straighten Canvas
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/canvas.straighten.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/canvas.straighten.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/canvas.straighten.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/canvas.straighten.json)
 
 ## Input JSON Schema
 
@@ -20,43 +16,43 @@ Turn a canvas so that a line drawn on its image, from \`a\` to \`b\`, gets the d
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` a ` | ` Point2 ` | Yes | A point on the canvas's plane, in mm, \[x, y\], on the line: the one the image turns about. |
-| ` b ` | ` Point2 ` | Yes | Another point on the line, in mm, \[x, y\], not the same as \`a\`. |
-| ` canvas ` | ` CanvasRef ` | Yes | The canvas, by id or name. |
-| ` angle ` | ` StraightenAngle \| null ` | No | The direction the line should have on the plane, in degrees from the plane's x axis, counter-clockwise: 0 horizontal, 90 vertical. Default: 0. |
+| ` a ` | [` Point2 `](#input-json-schema-type-point2) | Yes | A point on the canvas's plane, in mm, \[x, y\], on the line: the one the image turns about. |
+| ` b ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Another point on the line, in mm, \[x, y\], not the same as \`a\`. |
+| ` canvas ` | [` CanvasRef `](#input-json-schema-type-canvasref) | Yes | The canvas, by id or name. |
+| ` angle ` | [` StraightenAngle `](#input-json-schema-type-straightenangle) \| ` null ` | No | The direction the line should have on the plane, in degrees from the plane's x axis, counter-clockwise: 0 horizontal, 90 vertical. Default: 0. |
 
 
 ### Structure: ` angle `
 
-- ` anyOf 1 ` — ` StraightenAngle `
+- ` anyOf 1 ` — [` StraightenAngle `](#input-json-schema-type-straightenangle)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` CanvasRef `
+#### Input JSON Schema type CanvasRef
 
 ` number \| string `
 
 A canvas's id (a number) or its name.
 
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` StraightenAngle `
+#### Input JSON Schema type StraightenAngle
 
 ` number `
 
-A direction in degrees from the plane's x axis, counter-clockwise: 0 horizontal, 90 vertical (below 1 000 000 000 in size).; exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+A direction in degrees from the plane's x axis, counter-clockwise: 0 horizontal, 90 vertical (below 1 000 000 000 in size). exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
 
 ### Exact Input JSON Schema
@@ -158,10 +154,10 @@ What \`canvas.straighten\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` angle ` | ` number ` | Yes | Its rotation on the plane now, in degrees: above -180, at most 180.; format: ` "double" ` |
-| ` canvas ` | ` integer ` | Yes | The canvas's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` turned ` | ` number ` | Yes | How far it turned, in degrees, counter-clockwise; above -90, at most 90.; format: ` "double" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` angle ` | ` number ` | Yes | Its rotation on the plane now, in degrees: above -180, at most 180. format: ` "double" ` |
+| ` canvas ` | ` integer ` | Yes | The canvas's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` turned ` | ` number ` | Yes | How far it turned, in degrees, counter-clockwise; above -90, at most 90. format: ` "double" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

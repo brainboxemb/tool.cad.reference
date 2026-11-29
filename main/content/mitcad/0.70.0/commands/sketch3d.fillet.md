@@ -27,7 +27,7 @@ Rounds corners between lines. Its reference: model\_reference \{"command": "sket
 | ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` a ` | ` string ` | No | A line of the corner (c\<n\>) |
 | ` b ` | ` string ` | No | The other line |
-| ` points ` | ` array<string> ` | No | Corners: points where two ordinary lines end |
+| ` points ` | ` array ` of (` string `) | No | Corners: points where two ordinary lines end |
 
 
 ### Structure: ` points `

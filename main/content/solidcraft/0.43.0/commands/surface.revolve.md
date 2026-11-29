@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.43.0/commands/surface.revolve.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.43.0/commands/surface.revolve.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/surface.revolve.json)
+
 Surface Revolve
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/surface.revolve.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/surface.revolve.json)
 
 ## Input JSON Schema
 

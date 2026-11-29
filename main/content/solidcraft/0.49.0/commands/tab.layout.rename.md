@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/tab.layout.rename.html"
 }
 
-Rename Saved View Layout
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/tab.layout.rename.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/tab.layout.rename.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/tab.layout.rename.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/tab.layout.rename.json)
 
 ## Input JSON Schema
 

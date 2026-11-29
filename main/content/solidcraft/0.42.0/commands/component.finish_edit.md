@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/component.finish_edit.html"
 }
 
-Finish Edit
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/component.finish_edit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/component.finish_edit.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/component.finish_edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/component.finish_edit.json)
 
 ## Input JSON Schema
 
@@ -39,7 +35,7 @@ What \`component.finish\_edit\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` queued ` | ` boolean ` | No | In the app window, asked while the part's agent is in its turn: the edit finishes once the turn ends (Stop cancels it). |
 
 

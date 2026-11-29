@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/render.stage.ground.html"
 }
 
-Save Render Ground
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/render.stage.ground.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/render.stage.ground.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/render.stage.ground.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/render.stage.ground.json)
 
 ## Input JSON Schema
 
@@ -21,11 +17,11 @@ Fit one ground panel under the visible product, a little below its lowest point,
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The render setup, saved or new. |
-| ` gap_mm ` | ` number ` | No | The gap between the product's lowest point and the ground (mm): 0.0001 to 1000. Default: 0.1.; default: ` 0.1 `; minimum: ` 0.0001 `; maximum: ` 1000.0 `; format: ` "double" ` |
-| ` margin_fraction ` | ` number ` | No | How far the ground reaches past the product on each side, as a share of the product's largest size: 0 to 10. Default: 0.25.; default: ` 0.25 `; minimum: ` 0.0 `; maximum: ` 10.0 `; format: ` "double" ` |
-| ` reflectance_linear ` | ` array<number> ` | No | How much light the ground reflects, as linear red, green and blue: each 0 to 1. Default: 0.18 each.; default: ` [0.18, 0.18, 0.18] `; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` replace_stage ` | ` boolean ` | No | Replace a stage the setup already has. Without it, such a setup is refused.; default: ` false ` |
-| ` set ` | ` object ` | No | Changes to the setup before the ground is fitted, as \`render.settings.set\` takes them: an object of at most 13 setup fields. Default: none.; default: ` {} ` |
+| ` gap_mm ` | ` number ` | No | The gap between the product's lowest point and the ground (mm): 0.0001 to 1000. Default: 0.1. default: ` 0.1 `; minimum: ` 0.0001 `; maximum: ` 1000.0 `; format: ` "double" ` |
+| ` margin_fraction ` | ` number ` | No | How far the ground reaches past the product on each side, as a share of the product's largest size: 0 to 10. Default: 0.25. default: ` 0.25 `; minimum: ` 0.0 `; maximum: ` 10.0 `; format: ` "double" ` |
+| ` reflectance_linear ` | ` array ` of (` number `) | No | How much light the ground reflects, as linear red, green and blue: each 0 to 1. Default: 0.18 each. default: ` [0.18, 0.18, 0.18] `; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` replace_stage ` | ` boolean ` | No | Replace a stage the setup already has. Without it, such a setup is refused. default: ` false ` |
+| ` set ` | ` object ` | No | Changes to the setup before the ground is fitted, as \`render.settings.set\` takes them: an object of at most 13 setup fields. Default: none. default: ` {} ` |
 
 
 ### Structure: ` reflectance_linear `
@@ -112,7 +108,7 @@ What \`render.stage.ground\`, \`render.stage.backdrop\` and \`render.stage.clear
 | ` geometry_kind ` | ` string \| null ` | No | A backdrop's shape: \`finite\_floor\_and\_wall\` or \`24\_segment\_polygonal\_cyclorama\`. |
 | ` light_transport ` | ` string \| null ` | No | A backdrop's part in the lighting. |
 | ` limitations ` | ` array \| null ` | No | A backdrop's limits, in sentences. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` limitations `

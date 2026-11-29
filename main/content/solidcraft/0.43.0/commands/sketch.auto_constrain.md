@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/sketch.auto_constrain.html"
 }
 
-AutoConstrain
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.auto_constrain.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.auto_constrain.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.auto_constrain.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.auto_constrain.json)
 
 ## Input JSON Schema
 
@@ -20,23 +16,23 @@ Infer the constraints the sketch's geometry nearly has (coincident points, horiz
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` angle_tolerance ` | ` number \| null ` | No | How far a line may be from horizontal or vertical, or a joint from tangent, in degrees (a number of 0 or less, or of 1e9 or more, is read as the default). Default: 1.; default: ` null `; format: ` "double" ` |
-| ` datum ` | ` string \| null ` | No | The point the position dimensions are measured from: a point id or a name the sketch resolves (as \`sketch.auto\_constrain\_from\_datum\` takes it). Default: the sketch origin.; default: ` null ` |
-| ` dimensions ` | ` boolean \| null ` | No | Add dimensions (lengths, radii, diameters, distances from the datum). Default: true.; default: ` null ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
-| ` tolerance ` | ` number \| null ` | No | How close two points must be to be made coincident, in mm (a number of 0 or less, or of 1e9 or more, is read as the default). Default: 0.01.; default: ` null `; format: ` "double" ` |
+| ` angle_tolerance ` | ` number \| null ` | No | How far a line may be from horizontal or vertical, or a joint from tangent, in degrees (a number of 0 or less, or of 1e9 or more, is read as the default). Default: 1. default: ` null `; format: ` "double" ` |
+| ` datum ` | ` string \| null ` | No | The point the position dimensions are measured from: a point id or a name the sketch resolves (as \`sketch.auto\_constrain\_from\_datum\` takes it). Default: the sketch origin. default: ` null ` |
+| ` dimensions ` | ` boolean \| null ` | No | Add dimensions (lengths, radii, diameters, distances from the datum). Default: true. default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| ` tolerance ` | ` number \| null ` | No | How close two points must be to be made coincident, in mm (a number of 0 or less, or of 1e9 or more, is read as the default). Default: 0.01. default: ` null `; format: ` "double" ` |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -124,11 +120,11 @@ What the Auto Constrain commands return.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` added ` | ` array<string> ` | Yes | The ids of the constraints and dimensions it added. |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left (0: fully constrained).; minimum: ` 0 `; format: ` "uint" ` |
+| ` added ` | ` array ` of (` string `) | Yes | The ids of the constraints and dimensions it added. |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left (0: fully constrained). minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What the command added to its sketch, \`\{points, curves, constraints, dimensions\}\` (lists of ids): the session adds it to the reply of a sketch command, so the handler leaves it out. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` added `

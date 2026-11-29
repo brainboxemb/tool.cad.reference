@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/select.same_look.html"
 }
 
-Select Same Look
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/select.same_look.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/select.same_look.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/select.same_look.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/select.same_look.json)
 
 ## Input JSON Schema
 
@@ -21,7 +17,7 @@ Select the objects that use the same appearance as a body, or as one face of it.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string \| null ` | No | The name of a body in the design. Default: the body of the current selection. |
-| ` face ` | ` integer \| null ` | No | Which face of that body to take the appearance from. Default: the face of the current selection, when the call doesn't name another body.; minimum: ` 0 `; format: ` "uint" ` |
+| ` face ` | ` integer \| null ` | No | Which face of that body to take the appearance from. Default: the face of the current selection, when the call doesn't name another body. minimum: ` 0 `; format: ` "uint" ` |
 
 
 ### Exact Input JSON Schema
@@ -62,8 +58,8 @@ What \`select.set\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` selected ` | ` integer ` | Yes | How many items are selected now.; minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` selected ` | ` integer ` | Yes | How many items are selected now. minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/inspect.clearance.html"
 }
 
-Clearance
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/inspect.clearance.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/inspect.clearance.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/inspect.clearance.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/inspect.clearance.json)
 
 ## Input JSON Schema
 
@@ -20,36 +16,36 @@ Find the solid bodies that overlap, and those closer than \`clearance\`, in worl
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` against ` | ` StringList \| null ` | No | Only pairs with one body in \`bodies\` and the other here. |
-| ` bodies ` | ` StringList \| null ` | No | The bodies to check (default: every solid body but those in \`against\`). |
-| ` clearance ` | ` number \| null ` | No | Report pairs closer than this, in mm: 0 to 1 000 000 (default 0).; default: ` null `; minimum: ` 0 `; maximum: ` 1000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
-| ` envelopes ` | ` boolean \| null ` | No | Component envelopes (\`solid.bounding\_solid\` with \`component\`) are left out unless named (the default, false); true checks each one instead of the bodies inside it, and a body named inside one means it. An envelope is never paired with a body inside it.; default: ` null ` |
-| ` min_volume ` | ` number \| null ` | No | Smaller overlaps count as contact, in mm³ (default 0.01).; default: ` null `; minimum: ` 0 `; maximum: ` 1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
-| ` nearest ` | ` number \| null ` | No | Each body of \`bodies\` gets its this many nearest others, 0 to 1000 (default 0); a fraction is rounded down.; default: ` null `; minimum: ` 0 `; maximum: ` 1000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
-| ` skip_within ` | ` enum ` | No | Pairs not to check: of bodies of one occurrence (\`occurrence\`), or inside one placed component, its subcomponents included (\`component\`). null checks every pair.; enum: ` ["occurrence", "component", null] ` |
-| ` tolerance ` | ` number \| null ` | No | A gap below this is contact, 0, in mm: 0 to 1 (default 1e-6).; default: ` null `; minimum: ` 0 `; maximum: ` 1.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` against ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Only pairs with one body in \`bodies\` and the other here. |
+| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies to check (default: every solid body but those in \`against\`). |
+| ` clearance ` | ` number \| null ` | No | Report pairs closer than this, in mm: 0 to 1 000 000 (default 0). default: ` null `; minimum: ` 0 `; maximum: ` 1000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` envelopes ` | ` boolean \| null ` | No | Component envelopes (\`solid.bounding\_solid\` with \`component\`) are left out unless named (the default, false); true checks each one instead of the bodies inside it, and a body named inside one means it. An envelope is never paired with a body inside it. default: ` null ` |
+| ` min_volume ` | ` number \| null ` | No | Smaller overlaps count as contact, in mm³ (default 0.01). default: ` null `; minimum: ` 0 `; maximum: ` 1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` nearest ` | ` number \| null ` | No | Each body of \`bodies\` gets its this many nearest others, 0 to 1000 (default 0); a fraction is rounded down. default: ` null `; minimum: ` 0 `; maximum: ` 1000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` skip_within ` | ` enum ` | No | Pairs not to check: of bodies of one occurrence (\`occurrence\`), or inside one placed component, its subcomponents included (\`component\`). null checks every pair. enum: ` ["occurrence", "component", null] ` |
+| ` tolerance ` | ` number \| null ` | No | A gap below this is contact, 0, in mm: 0 to 1 (default 1e-6). default: ` null `; minimum: ` 0 `; maximum: ` 1.0 `; exclusiveMaximum: ` 1000000000.0 ` |
 
 
 ### Structure: ` against `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` bodies `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -173,27 +169,27 @@ What \`inspect.clearance\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` integer ` | Yes | How many solid bodies were checked.; minimum: ` 0 `; format: ` "uint" ` |
-| ` ms ` | ` number ` | Yes | How long it took (ms).; format: ` "double" ` |
-| ` near ` | ` array<NearPair> ` | Yes | Pairs closer than \`clearance\`, nearest first; a pair in contact is at 0. |
+| ` bodies ` | ` integer ` | Yes | How many solid bodies were checked. minimum: ` 0 `; format: ` "uint" ` |
+| ` ms ` | ` number ` | Yes | How long it took (ms). format: ` "double" ` |
+| ` near ` | ` array ` of ([` NearPair `](#output-json-schema-type-nearpair)) | Yes | Pairs closer than \`clearance\`, nearest first; a pair in contact is at 0. |
 | ` nearest ` | ` object ` | Yes | With \`nearest\`: each body of \`bodies\`, with its nearest others (pairs in \`unchecked\` are omitted). |
-| ` overlaps ` | ` array<Overlap> ` | Yes | Pairs that share at least \`min\_volume\`. |
+| ` overlaps ` | ` array ` of ([` Overlap `](#output-json-schema-type-overlap)) | Yes | Pairs that share at least \`min\_volume\`. |
 | ` pairs_checked ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` pairs_pruned ` | ` integer ` | Yes | Pairs ruled out by their boxes.; minimum: ` 0 `; format: ` "uint" ` |
-| ` pairs_reused ` | ` integer ` | Yes | Of those, the pairs measured by an earlier call: neither body changed or moved since.; minimum: ` 0 `; format: ` "uint" ` |
+| ` pairs_pruned ` | ` integer ` | Yes | Pairs ruled out by their boxes. minimum: ` 0 `; format: ` "uint" ` |
+| ` pairs_reused ` | ` integer ` | Yes | Of those, the pairs measured by an earlier call: neither body changed or moved since. minimum: ` 0 `; format: ` "uint" ` |
 | ` truncated ` | ` boolean ` | Yes | Whether there were more pairs than one call measures. |
-| ` unchecked ` | ` array<Unchecked> ` | Yes | Pairs whose overlap couldn't be worked out, and each mesh body, which isn't measured (\`b\` is then \`null\`). |
+| ` unchecked ` | ` array ` of ([` Unchecked `](#output-json-schema-type-unchecked)) | Yes | Pairs whose overlap couldn't be worked out, and each mesh body, which isn't measured (\`b\` is then \`null\`). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` near `
 
-- ` Array item ` — ` NearPair `
+- ` Array item ` — [` NearPair `](#output-json-schema-type-nearpair)
 
 ### Structure: ` overlaps `
 
-- ` Array item ` — ` Overlap `
+- ` Array item ` — [` Overlap `](#output-json-schema-type-overlap)
 
 ### Structure: ` param_warnings `
 
@@ -201,11 +197,11 @@ What \`inspect.clearance\` returns.
 
 ### Structure: ` unchecked `
 
-- ` Array item ` — ` Unchecked `
+- ` Array item ` — [` Unchecked `](#output-json-schema-type-unchecked)
 
 ### Referenced types
 
-#### ` NearPair `
+#### Output JSON Schema type NearPair
 
 ` object `
 
@@ -216,14 +212,14 @@ Two bodies closer than \`clearance\`.
 | ` a ` | ` string ` | Yes |  |
 | ` b ` | ` string ` | Yes |  |
 | ` distance_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` from ` | ` array<number> ` | Yes | The nearest point on \`a\`.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` to ` | ` array<number> ` | Yes | The nearest point on \`b\`.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` from ` | ` array ` of (` number `) | Yes | The nearest point on \`a\`. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` to ` | ` array ` of (` number `) | Yes | The nearest point on \`b\`. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` exact ` | ` boolean \| null ` | No | \`false\` when measured on the meshes; absent when measured on the exact faces and edges. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` overlap_mm3 ` | ` number \| null ` | No | For a contact: the volume they share, below \`min\_volume\` (mm³).; format: ` "double" ` |
+| ` overlap_mm3 ` | ` number \| null ` | No | For a contact: the volume they share, below \`min\_volume\` (mm³). format: ` "double" ` |
 
 
-#### ` Neighbour `
+#### Output JSON Schema type Neighbour
 
 ` object `
 
@@ -236,7 +232,7 @@ One of a body's nearest others.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Overlap `
+#### Output JSON Schema type Overlap
 
 ` object `
 
@@ -245,15 +241,15 @@ Two bodies that overlap.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` a ` | ` string ` | Yes |  |
-| ` area_mm2 ` | ` number ` | Yes | The area of the shared volume's surface (mm²).; format: ` "double" ` |
+| ` area_mm2 ` | ` number ` | Yes | The area of the shared volume's surface (mm²). format: ` "double" ` |
 | ` b ` | ` string ` | Yes |  |
-| ` bbox ` | ` OverlapBounds ` | Yes |  |
-| ` center ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` volume_mm3 ` | ` number ` | Yes | The volume they share (mm³).; format: ` "double" ` |
+| ` bbox ` | [` OverlapBounds `](#output-json-schema-type-overlapbounds) | Yes |  |
+| ` center ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` volume_mm3 ` | ` number ` | Yes | The volume they share (mm³). format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` OverlapBounds `
+#### Output JSON Schema type OverlapBounds
 
 ` object `
 
@@ -261,12 +257,12 @@ A box, by its corners.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` min ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Unchecked `
+#### Output JSON Schema type Unchecked
 
 ` object `
 

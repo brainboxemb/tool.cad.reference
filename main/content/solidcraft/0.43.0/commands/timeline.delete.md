@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/timeline.delete.html"
 }
 
-Delete
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/timeline.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/timeline.delete.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/timeline.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/timeline.delete.json)
 
 ## Input JSON Schema
 
@@ -20,40 +16,40 @@ Delete features, and the timeline folders given with their features, joints and 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` feature ` | ` FeatureRef ` | No | One feature, by id or name. \`null\` is refused. |
-| ` features ` | ` FeatureKeys \| null ` | No | Features, by name or id: one name, or a list. \`null\` is read as absent. |
-| ` groups ` | ` FolderIds ` | No | Timeline folders, by id. Each goes with all its features, joints and nested folders. |
+| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | No | One feature, by id or name. \`null\` is refused. |
+| ` features ` | [` FeatureKeys `](#input-json-schema-type-featurekeys) \| ` null ` | No | Features, by name or id: one name, or a list. \`null\` is read as absent. |
+| ` groups ` | [` FolderIds `](#input-json-schema-type-folderids) | No | Timeline folders, by id. Each goes with all its features, joints and nested folders. |
 
 
 ### Structure: ` features `
 
-- ` anyOf 1 ` — ` FeatureKeys `
+- ` anyOf 1 ` — [` FeatureKeys `](#input-json-schema-type-featurekeys)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` FeatureKeys `
+#### Input JSON Schema type FeatureKeys
 
-` string \| array<integer \| string> `
+` string ` \| ` array ` of (` integer \| string `)
 
 One feature name, or a list of feature names and ids.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<integer \| string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` integer \| string `): maxItems: ` 10000 `
     - ` Array item ` — ` integer \| string `: minimum: ` 0 `
 
-#### ` FeatureRef `
+#### Input JSON Schema type FeatureRef
 
 ` integer \| string `
 
-A feature by id (a whole number) or by name.; minimum: ` 0 `
+A feature by id (a whole number) or by name. minimum: ` 0 `
 
 
-#### ` FolderIds `
+#### Input JSON Schema type FolderIds
 
-` array<integer> `
+` array ` of (` integer `)
 
-Timeline folder ids.; maxItems: ` 10000 `
+Timeline folder ids. maxItems: ` 10000 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `
 
@@ -153,11 +149,11 @@ What \`timeline.delete\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` deleted ` | ` array<integer> ` | Yes | The features deleted, by id: those asked for, those that went with them and the features of the folders. |
+| ` deleted ` | ` array ` of (` integer `) | Yes | The features deleted, by id: those asked for, those that went with them and the features of the folders. |
 | ` failing ` | ` array \| null ` | No | Later features that worked before and fail now. Absent when there are none. |
 | ` groups ` | ` array \| null ` | No | The folders deleted, by id, nested ones included. Absent when there are none. |
 | ` joints ` | ` array \| null ` | No | The joints deleted with the folders, by id. Absent when there are none. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` deleted `
@@ -166,7 +162,7 @@ What \`timeline.delete\` returns.
 
 ### Structure: ` failing `
 
-- ` Array item ` — ` FailingFeature `
+- ` Array item ` — [` FailingFeature `](#output-json-schema-type-failingfeature)
 
 ### Structure: ` groups `
 
@@ -182,7 +178,7 @@ What \`timeline.delete\` returns.
 
 ### Referenced types
 
-#### ` FailingFeature `
+#### Output JSON Schema type FailingFeature
 
 ` object `
 

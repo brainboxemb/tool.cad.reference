@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/render.settings.set.html"
 }
 
-Save Render Settings
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/render.settings.set.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/render.settings.set.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/render.settings.set.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/render.settings.set.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Change a render setup's fields, or make a new setup from the defaults with them;
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The setup, by name: trimmed, at most 128 bytes, with no control characters.; minLength: ` 1 `; maxLength: ` 128 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` name ` | ` string ` | Yes | The setup, by name: trimmed, at most 128 bytes, with no control characters. minLength: ` 1 `; maxLength: ` 128 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
 | ` set ` | ` object ` | Yes | The fields to change: at most 15 of the setup's fields, as \`render.settings.get\` gives them. \`job\`: \`null\` clears it, an object replaces it whole. |
 
 
@@ -101,7 +97,7 @@ What \`render.settings.set\` returns: the setup as saved.
 | ` name ` | ` string ` | Yes |  |
 | ` setup ` | ` object ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.42.0/commands/component.cycle_color.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/component.cycle_color.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/component.cycle_color.json)
+
 Cycle Component Color
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/component.cycle_color.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/component.cycle_color.json)
 
 ## Input JSON Schema
 

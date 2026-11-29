@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.spline.control_polygon.html"
 }
 
-Add Control Polygon
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.spline.control_polygon.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.spline.control_polygon.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.spline.control_polygon.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.spline.control_polygon.json)
 
 ## Input JSON Schema
 
@@ -21,12 +17,12 @@ Expose an editable control point spline’s polygon as construction segments.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` curve ` | ` string ` | Yes | The spline's curve id. |
-| ` sketch ` | ` SketchRef ` | No | The sketch (default: the one being edited). |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
 
 
 ### Referenced types
 
-#### ` SketchRef `
+#### Input JSON Schema type SketchRef
 
 ` number \| string `
 
@@ -75,12 +71,12 @@ What the creation commands return: what they made and the sketch's solve.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints made. |
-| ` curves ` | ` array<string> ` | Yes | The ids of the curves made. |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/drawing.template.save.html"
 }
 
-Save as Drawing Template
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.template.save.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.template.save.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.template.save.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.template.save.json)
 
 ## Input JSON Schema
 
@@ -52,9 +48,9 @@ What \`drawing.template.save\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | How many bytes it holds.; minimum: ` 0 `; format: ` "uint" ` |
+| ` bytes ` | ` integer ` | Yes | How many bytes it holds. minimum: ` 0 `; format: ` "uint" ` |
 | ` path ` | ` string ` | Yes | The file written. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -1,0 +1,38 @@
+{
+  "referenceBackend": "solidcraft",
+  "referenceKind": "change-detail",
+  "referenceVersion": "0.45.0",
+  "title": "sketch.point — registry changes",
+  "type": "reference",
+  "url": "/solidcraft/0.45.0/changes/registry-sketch.point.html"
+}
+
+**Changed** · 0.43.0 → 0.45.0
+
+[Back to version changes](../changes.md)
+
+[Previous command](../../0.43.0/commands/sketch.point.md)
+
+[Current command](../commands/sketch.point.md)
+
+## Registry fields
+
+| Field or JSON Pointer | 0.43.0 | 0.45.0 |
+| --- | --- | --- |
+| ` params ` | See value pair 1 | See value pair 1 |
+
+#### Value pair 1: ` params `
+
+**0.43.0**
+
+```json
+"point: [x,y] (each a number or an expression over the design's parameters: the point is then fixed where it comes to and follows them; text naming no parameter, such as \"5\", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point) or a snap: \"mid:<line>\" (held at the line's midpoint), \"on:<curve>:x,y\" (on the curve near x,y), \"x:<a>+<b>:x,y\" (at the crossing of two curves near x,y), {vertex: [x,y,z]} or {on_edge: [x,y,z]} of the model; id?; connect?: bool (default true: a new point landing exactly on an existing point, the origin too, is made coincident with it). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)"
+```
+
+**0.45.0**
+
+```json
+"point: [x,y] (each a number or an expression over the design's parameters and the sketch's other points (\"p1.x\"): the point is then fixed where it comes to and follows them; text naming no parameter, such as \"5\", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point) or a snap: \"mid:<line>\" (held at the line's midpoint), \"on:<curve>:x,y\" (on the curve near x,y), \"x:<a>+<b>:x,y\" (at the crossing of two curves near x,y), {vertex: [x,y,z]} or {on_edge: [x,y,z]} of the model; id?; connect?: bool (default true: a new point landing exactly on an existing point, the origin too, is made coincident with it). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)"
+```
+
+Native metadata comparison only; runtime compatibility is not verified.

@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.50.0/commands/drawing.pattern.inspect.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.pattern.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.pattern.inspect.json)
+
 Inspect Fill Pattern
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.pattern.inspect.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.pattern.inspect.json)
 
 ## Input JSON Schema
 
@@ -47,17 +45,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` drawing ` | ` string ` | Yes |  |
-| ` patterns ` | ` array<PatternReading> ` | Yes |  |
+| ` patterns ` | ` array ` of ([` PatternReading `](#output-json-schema-type-patternreading)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
 ### Structure: ` patterns `
 
-- ` Array item ` — ` PatternReading `
+- ` Array item ` — [` PatternReading `](#output-json-schema-type-patternreading)
 
 ### Referenced types
 
-#### ` Family `
+#### Output JSON Schema type Family
 
 ` object `
 
@@ -66,14 +64,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` angle ` | ` number ` | Yes | format: ` "double" ` |
-| ` dashes ` | ` array<number> ` | Yes |  |
+| ` dashes ` | ` array ` of (` number `) | Yes |  |
 | ` delta_x ` | ` number ` | Yes | format: ` "double" ` |
 | ` delta_y ` | ` number ` | Yes | format: ` "double" ` |
-| ` origin ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` PatternReading `
+#### Output JSON Schema type PatternReading
 
 ` object `
 
@@ -82,7 +80,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` description ` | ` string ` | Yes |  |
-| ` families ` | ` array<Family> ` | Yes |  |
+| ` families ` | ` array ` of ([` Family `](#output-json-schema-type-family)) | Yes |  |
 | ` id ` | ` string ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |

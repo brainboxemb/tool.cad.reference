@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/drawing.sheet.set.html"
 }
 
-Sheet Settings
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.sheet.set.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.sheet.set.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.sheet.set.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.sheet.set.json)
 
 ## Input JSON Schema
 
@@ -22,9 +18,9 @@ Change a sheet's settings, the rest kept: one undo step, none when nothing chang
 | --- | --- | --- | --- |
 | ` sheet ` | ` string ` | Yes | The sheet, by id or name. |
 | ` documents ` | ` not specified ` | No | The component it documents, \`\{"source": id, "component": id\}\` (component 0, the default, is the design itself), or \`null\` for none. |
-| ` dpi ` | ` number ` | No | The resolution its pictures are rendered at: 25 to 2400 dots per inch.; format: ` "double" ` |
+| ` dpi ` | ` number ` | No | The resolution its pictures are rendered at: 25 to 2400 dots per inch. format: ` "double" ` |
 | ` excluded ` | ` object ` | No | What it leaves out, \`\{"count"?: true\|false, "print"?: true\|false\}\`: from the bill of materials' counts, from printing. A flag not given is kept. |
-| ` line_group ` | ` LineGroup \| null ` | No | The ISO 128 line group its views are drawn in, by its wide line: \`"0.25"\`, \`"0.35"\`, \`"0.5"\`, \`"0.7"\`, \`"1"\`, \`"1.4"\` or \`"2"\`; \`null\` for the drawing's. A view may choose another. |
+| ` line_group ` | [` LineGroup `](#input-json-schema-type-linegroup) \| ` null ` | No | The ISO 128 line group its views are drawn in, by its wide line: \`"0.25"\`, \`"0.35"\`, \`"0.5"\`, \`"0.7"\`, \`"1"\`, \`"1.4"\` or \`"2"\`; \`null\` for the drawing's. A view may choose another. |
 | ` name ` | ` string ` | No | Its name: 1 to 256 bytes, not only spaces. Names may repeat (a sheet is then named by id). |
 | ` orientation ` | ` string ` | No | \`landscape\` or \`portrait\`. |
 | ` size ` | ` not specified ` | No | Its paper: \`\{"standard": "a3"\}\` (ISO A0 to A4, B and C sizes, US letter and the like) or \`\{"custom": \{"sides\_mm": \[w, h\]\}\}\`, each side above 0 and at most 5000 mm. Its border must lay out on it. |
@@ -34,16 +30,16 @@ Change a sheet's settings, the rest kept: one undo step, none when nothing chang
 
 ### Structure: ` line_group `
 
-- ` anyOf 1 ` — ` LineGroup `
+- ` anyOf 1 ` — [` LineGroup `](#input-json-schema-type-linegroup)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` LineGroup `
+#### Input JSON Schema type LineGroup
 
 ` string `
 
-An ISO 128 line group, by its wide line in millimetres.; enum: ` ["0.25", "0.35", "0.5", "0.7", "1", "1.4", "2"] `
+An ISO 128 line group, by its wide line in millimetres. enum: ` ["0.25", "0.35", "0.5", "0.7", "1", "1.4", "2"] `
 
 
 ### Exact Input JSON Schema
@@ -131,11 +127,11 @@ What the sheet commands return: the drawing's sheets in order, the new sheet's i
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` sheets ` | ` array<SheetName> ` | Yes |  |
+| ` sheets ` | ` array ` of ([` SheetName `](#output-json-schema-type-sheetname)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` lost ` | ` array<string> ` | No | After a new title block from \`drawing.sheet.set\`, the cells whose typed text it drops: it has no text cell of that name. |
-| ` outside ` | ` array<OutsideResult> ` | No | After a change of paper or title block, the sheet's views whose boundary leaves its drawing space or lies over its title block. None is moved: what goes where stays the drawing's author's choice. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` lost ` | ` array ` of (` string `) | No | After a new title block from \`drawing.sheet.set\`, the cells whose typed text it drops: it has no text cell of that name. |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | After a change of paper or title block, the sheet's views whose boundary leaves its drawing space or lies over its title block. None is moved: what goes where stays the drawing's author's choice. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` sheet ` | ` string \| null ` | No |  |
 
 
@@ -145,7 +141,7 @@ What the sheet commands return: the drawing's sheets in order, the new sheet's i
 
 ### Structure: ` outside `
 
-- ` Array item ` — ` OutsideResult `
+- ` Array item ` — [` OutsideResult `](#output-json-schema-type-outsideresult)
 
 ### Structure: ` param_warnings `
 
@@ -153,11 +149,11 @@ What the sheet commands return: the drawing's sheets in order, the new sheet's i
 
 ### Structure: ` sheets `
 
-- ` Array item ` — ` SheetName `
+- ` Array item ` — [` SheetName `](#output-json-schema-type-sheetname)
 
 ### Referenced types
 
-#### ` BoxResult `
+#### Output JSON Schema type BoxResult
 
 ` object `
 
@@ -165,12 +161,12 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` OutsideResult `
+#### Output JSON Schema type OutsideResult
 
 ` object `
 
@@ -178,13 +174,13 @@ A view whose boundary leaves its sheet's drawing space, and where it sits.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` boundary_mm ` | ` BoxResult ` | Yes |  |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
 | ` view ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |
 
 
-#### ` SheetName `
+#### Output JSON Schema type SheetName
 
 ` object `
 

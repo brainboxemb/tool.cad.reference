@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.42.0/commands/render.effects.describe.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/render.effects.describe.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/render.effects.describe.json)
+
 Lens and Creative Effects
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/render.effects.describe.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/render.effects.describe.json)
 
 ## Input JSON Schema
 

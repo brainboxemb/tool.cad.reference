@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/joint.drive.html"
 }
 
-Drive Joints
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/joint.drive.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/joint.drive.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/joint.drive.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/joint.drive.json)
 
 ## Input JSON Schema
 
@@ -20,45 +16,45 @@ Set a joint's values by hand, as far as its limits, contact sets and closed loop
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joint ` | ` JointKey ` | Yes | The joint, by id or name. A rigid joint does not move. |
-| ` continuous ` | ` boolean \| null ` | No | A frame of a drag: the reply says \`continuous\`, and the app's command line doesn't echo it. Default: false.; default: ` null ` |
-| ` index ` | ` integer ` | No | Drive only this coordinate, counted from zero (0 for a revolute joint's angle); the others follow. Goes with \`value\`, not \`values\`.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false.; default: ` null ` |
-| ` stop_at_budget ` | ` boolean \| null ` | No | Where a contact check runs past its sample or work budget: false fails the drive; true stops it at the last placement checked clear (\`stopped\_by\_budget\`). Default: false.; default: ` null ` |
-| ` value ` | ` JointValue ` | No | One value: the joint's first coordinate, or with \`index\` the one that \`index\` names. Used when \`values\` is not a list; ignored (and not checked) when it is. |
-| ` values ` | ` JointValues \| null ` | No | The values to drive to: one per coordinate (angles in degrees, distances in mm, or expressions worked out once). A value not given keeps its own. Not with \`index\`. |
+| ` joint ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The joint, by id or name. A rigid joint does not move. |
+| ` continuous ` | ` boolean \| null ` | No | A frame of a drag: the reply says \`continuous\`, and the app's command line doesn't echo it. Default: false. default: ` null ` |
+| ` index ` | ` integer ` | No | Drive only this coordinate, counted from zero (0 for a revolute joint's angle); the others follow. Goes with \`value\`, not \`values\`. minimum: ` 0 `; format: ` "uint64" ` |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. default: ` null ` |
+| ` stop_at_budget ` | ` boolean \| null ` | No | Where a contact check runs past its sample or work budget: false fails the drive; true stops it at the last placement checked clear (\`stopped\_by\_budget\`). Default: false. default: ` null ` |
+| ` value ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | One value: the joint's first coordinate, or with \`index\` the one that \`index\` names. Used when \`values\` is not a list; ignored (and not checked) when it is. |
+| ` values ` | [` JointValues `](#input-json-schema-type-jointvalues) \| ` null ` | No | The values to drive to: one per coordinate (angles in degrees, distances in mm, or expressions worked out once). A value not given keeps its own. Not with \`index\`. |
 
 
 ### Structure: ` values `
 
-- ` anyOf 1 ` — ` JointValues `
+- ` anyOf 1 ` — [` JointValues `](#input-json-schema-type-jointvalues)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` JointKey `
+#### Input JSON Schema type JointKey
 
 ` number \| string `
 
 A joint's id (a number) or its name.
 
 
-#### ` JointValue `
+#### Input JSON Schema type JointValue
 
-` number \| string `
+` number ` \| ` string `
 
 A number (degrees for an angle, mm for a distance; below 1e9 in size), or an expression (text) over the design's parameters, such as "width / 2" or "30 deg".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `
 
-#### ` JointValues `
+#### Input JSON Schema type JointValues
 
-` array<JointValue> `
+` array ` of ([` JointValue `](#input-json-schema-type-jointvalue))
 
 A list of values, one for each of the joint's coordinates in order (the angle first for a cylindrical joint). Angles in degrees, distances in mm, or expressions.
 
-- ` Array item ` — ` JointValue `
+- ` Array item ` — [` JointValue `](#input-json-schema-type-jointvalue)
 
 ### Exact Input JSON Schema
 
@@ -181,35 +177,35 @@ What \`joint.drive\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` conflicts ` | ` array<JointProblem> ` | Yes | The joints that disagree with the placement found through others. |
-| ` errors ` | ` array<JointProblem> ` | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
-| ` joint ` | ` integer ` | Yes | The joint driven, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
+| ` joint ` | ` integer ` | Yes | The joint driven, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` moved ` | ` boolean ` | Yes | Whether any occurrence moved. |
-| ` stopped_by_contact ` | ` ContactStop \| null ` | Yes | The bodies that touched, when contact stopped the drive short; \`null\` otherwise. |
-| ` stopped_by_loop ` | ` LoopStop \| null ` | Yes | The closed loop that stopped the drive short; \`null\` otherwise. |
+| ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | The bodies that touched, when contact stopped the drive short; \`null\` otherwise. |
+| ` stopped_by_loop ` | [` LoopStop `](#output-json-schema-type-loopstop) \| ` null ` | Yes | The closed loop that stopped the drive short; \`null\` otherwise. |
 | ` values ` | ` array \| null ` | Yes | Its values now, as joint.list gives them. |
 | ` continuous ` | ` boolean \| null ` | No | True for a \`continuous\` call; left out otherwise. |
 | ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
 | ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
 | ` held ` | ` array \| null ` | No | Each driven value that ended up elsewhere than asked, and why. Left out when there is none. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` reason ` | ` string \| null ` | No | Why the joint can move nothing: it is suppressed, its origins are lost, its chain joins nothing grounded, or, when nothing moved, the first held value's reason. |
 | ` requested ` | ` array \| null ` | No | The values asked for, in the same form as \`values\`. |
-| ` stopped_by_budget ` | ` BudgetStop \| null ` | No | With \`stop\_at\_budget\`: the budget that stopped the drive short; left out otherwise. |
+| ` stopped_by_budget ` | [` BudgetStop `](#output-json-schema-type-budgetstop) \| ` null ` | No | With \`stop\_at\_budget\`: the budget that stopped the drive short; left out otherwise. |
 | ` unconnected ` | ` string \| null ` | No | The occurrence joined to nothing grounded, when that is the reason. |
 
 
 ### Structure: ` conflicts `
 
-- ` Array item ` — ` JointProblem `
+- ` Array item ` — [` JointProblem `](#output-json-schema-type-jointproblem)
 
 ### Structure: ` dof `
 
-- ` Array item ` — ` OccurrenceDof `
+- ` Array item ` — [` OccurrenceDof `](#output-json-schema-type-occurrencedof)
 
 ### Structure: ` errors `
 
-- ` Array item ` — ` JointProblem `
+- ` Array item ` — [` JointProblem `](#output-json-schema-type-jointproblem)
 
 ### Structure: ` fixed `
 
@@ -217,7 +213,7 @@ What \`joint.drive\` returns.
 
 ### Structure: ` held `
 
-- ` Array item ` — ` HeldValue `
+- ` Array item ` — [` HeldValue `](#output-json-schema-type-heldvalue)
 
 ### Structure: ` param_warnings `
 
@@ -225,30 +221,30 @@ What \`joint.drive\` returns.
 
 ### Structure: ` requested `
 
-- ` Array item ` — ` NamedValue `
+- ` Array item ` — [` NamedValue `](#output-json-schema-type-namedvalue)
 
 ### Structure: ` stopped_by_budget `
 
-- ` anyOf 1 ` — ` BudgetStop `
+- ` anyOf 1 ` — [` BudgetStop `](#output-json-schema-type-budgetstop)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` stopped_by_contact `
 
-- ` anyOf 1 ` — ` ContactStop `
+- ` anyOf 1 ` — [` ContactStop `](#output-json-schema-type-contactstop)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` stopped_by_loop `
 
-- ` anyOf 1 ` — ` LoopStop `
+- ` anyOf 1 ` — [` LoopStop `](#output-json-schema-type-loopstop)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` values `
 
-- ` Array item ` — ` NamedValue `
+- ` Array item ` — [` NamedValue `](#output-json-schema-type-namedvalue)
 
 ### Referenced types
 
-#### ` BudgetStop `
+#### Output JSON Schema type BudgetStop
 
 ` object `
 
@@ -257,10 +253,10 @@ Where a contact check's budget stopped a drive (\`stop\_at\_budget\`).
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` budget ` | ` string ` | Yes | Which budget ran out: \`samples\`, \`work\` or \`intersections\`. |
-| ` fraction ` | ` number ` | Yes | How far from the start to the asked-for values the drive got (0 to 1).; format: ` "double" ` |
+| ` fraction ` | ` number ` | Yes | How far from the start to the asked-for values the drive got (0 to 1). format: ` "double" ` |
 
 
-#### ` ContactStop `
+#### Output JSON Schema type ContactStop
 
 ` object `
 
@@ -270,10 +266,10 @@ Where contact stopped a drive.
 | --- | --- | --- | --- |
 | ` a ` | ` string ` | Yes | One of the bodies that touch. |
 | ` b ` | ` string ` | Yes | The other. |
-| ` fraction ` | ` number ` | Yes | How far from the start to the asked-for values the drive got (0 to 1).; format: ` "double" ` |
+| ` fraction ` | ` number ` | Yes | How far from the start to the asked-for values the drive got (0 to 1). format: ` "double" ` |
 
 
-#### ` HeldValue `
+#### Output JSON Schema type HeldValue
 
 ` object `
 
@@ -282,13 +278,13 @@ One driven value that ended up elsewhere than asked.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The coordinate's name. |
-| ` requested ` | ` number ` | Yes | The value asked for, in \`unit\`.; format: ` "double" ` |
-| ` unit ` | ` ValueUnit ` | Yes | \`deg\` or \`mm\`. |
-| ` value ` | ` number ` | Yes | The value it has, in \`unit\`.; format: ` "double" ` |
+| ` requested ` | ` number ` | Yes | The value asked for, in \`unit\`. format: ` "double" ` |
+| ` unit ` | [` ValueUnit `](#output-json-schema-type-valueunit) | Yes | \`deg\` or \`mm\`. |
+| ` value ` | ` number ` | Yes | The value it has, in \`unit\`. format: ` "double" ` |
 | ` why ` | ` string ` | Yes | Why: a motion link sets it, a limit holds it, contact or a closed loop stopped it. |
 
 
-#### ` JointProblem `
+#### Output JSON Schema type JointProblem
 
 ` object `
 
@@ -296,12 +292,12 @@ A joint the solve reports: its id, name and why.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The joint's name. |
 | ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
 
 
-#### ` LoopStop `
+#### Output JSON Schema type LoopStop
 
 ` object `
 
@@ -309,11 +305,11 @@ Where a closed loop stopped a drive.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` fraction ` | ` number ` | Yes | How far from the start to the asked-for values the drive got (0 to 1).; format: ` "double" ` |
+| ` fraction ` | ` number ` | Yes | How far from the start to the asked-for values the drive got (0 to 1). format: ` "double" ` |
 | ` joint ` | ` string ` | Yes | The joint whose loop opens first, by name. |
 
 
-#### ` NamedValue `
+#### Output JSON Schema type NamedValue
 
 ` object `
 
@@ -321,13 +317,13 @@ One of a joint's values, as \`joint.list\` gives it (rounded for reading).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` limits ` | ` array \| null ` | Yes | Its limits \[min, max\] in \`unit\`, or \`null\` for none.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` limits ` | ` array \| null ` | Yes | Its limits \[min, max\] in \`unit\`, or \`null\` for none. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` name ` | ` string ` | Yes | The coordinate's name (angle, distance, slide, …). |
-| ` unit ` | ` ValueUnit ` | Yes | \`deg\` for an angle, \`mm\` for a distance. |
-| ` value ` | ` number ` | Yes | Its value, in \`unit\`.; format: ` "double" ` |
+| ` unit ` | [` ValueUnit `](#output-json-schema-type-valueunit) | Yes | \`deg\` for an angle, \`mm\` for a distance. |
+| ` value ` | ` number ` | Yes | Its value, in \`unit\`. format: ` "double" ` |
 
 
-#### ` OccurrenceDof `
+#### Output JSON Schema type OccurrenceDof
 
 ` object `
 
@@ -335,13 +331,13 @@ The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root).; minimum: ` 0 `; format: ` "uint64" ` |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
 
 
-#### ` ValueUnit `
+#### Output JSON Schema type ValueUnit
 
-` "deg" \| "mm" `
+` "deg" ` \| ` "mm" `
 
 The unit of a joint value.
 

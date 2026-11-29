@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/file.copy.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/file.copy.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/file.copy.json)
+
 Copy Design File
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/file.copy.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/file.copy.json)
 
 ## Input JSON Schema
 

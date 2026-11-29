@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/timeline.rename_group.html"
 }
 
-Rename Feature Folder
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/timeline.rename_group.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/timeline.rename_group.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/timeline.rename_group.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/timeline.rename_group.json)
 
 ## Input JSON Schema
 
@@ -20,24 +16,24 @@ Rename a timeline folder (the one that holds features and joints).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` group ` | ` FolderId ` | Yes | The folder, by id. |
-| ` name ` | ` NewName ` | Yes | The new name. |
+| ` group ` | [` FolderId `](#input-json-schema-type-folderid) | Yes | The folder, by id. |
+| ` name ` | [` NewName `](#input-json-schema-type-newname) | Yes | The new name. |
 
 
 ### Referenced types
 
-#### ` FolderId `
+#### Input JSON Schema type FolderId
 
 ` integer `
 
-A timeline folder, by id.; minimum: ` 0 `
+A timeline folder, by id. minimum: ` 0 `
 
 
-#### ` NewName `
+#### Input JSON Schema type NewName
 
 ` string `
 
-Text with something in it besides whitespace, at most 128 bytes long once the whitespace around it is trimmed (the bytes of its UTF-8, so fewer characters when some are not ASCII).; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+Text with something in it besides whitespace, at most 128 bytes long once the whitespace around it is trimmed (the bytes of its UTF-8, so fewer characters when some are not ASCII). pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
 
 ### Exact Input JSON Schema
@@ -86,9 +82,9 @@ What \`timeline.rename\_group\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` group ` | ` integer ` | Yes | The folder, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` group ` | ` integer ` | Yes | The folder, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | Its name now, without the whitespace around it. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

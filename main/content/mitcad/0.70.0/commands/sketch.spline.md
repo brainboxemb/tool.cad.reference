@@ -23,7 +23,7 @@ A spline through its points, or with degree by its control points. Its reference
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.spline" ` | Yes |  |
-| ` points ` | ` array<string \| array<number \| string>> ` | Yes | Its points in order; minItems: ` 2 ` |
+| ` points ` | ` array ` of (` string ` \| ` array ` of (` number \| string `)) | Yes | Its points in order; minItems: ` 2 ` |
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` closed ` | ` boolean ` | No | Fit points only: closed and smooth through the first point; default: ` false ` |
 | ` construction ` | ` boolean ` | No | A construction spline; default: ` false ` |
@@ -32,9 +32,9 @@ A spline through its points, or with degree by its control points. Its reference
 
 ### Structure: ` points `
 
-- ` Array item ` — ` string \| array<number \| string> `: A point: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\})
+- ` Array item ` — ` string ` \| ` array ` of (` number \| string `): A point: an existing point "p\<n\>", or \[x, y\] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\})
     - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-    - ` oneOf 2 ` — ` array<number \| string> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` oneOf 2 ` — ` array ` of (` number \| string `): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number \| string `
 
 ### Upstream examples (not replay-verified)

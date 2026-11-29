@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/sketch.polygon.circumscribed.html"
 }
 
-Circumscribed Polygon
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.polygon.circumscribed.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.polygon.circumscribed.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.polygon.circumscribed.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.polygon.circumscribed.json)
 
 ## Input JSON Schema
 
@@ -20,61 +16,61 @@ Draw a regular polygon whose sides touch a circle round its centre.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` center ` | ` Point2 ` | Yes | The centre, as \[x, y\] or \{x, y\} in mm. An expression, a point's id or a snap is not taken. |
+| ` center ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The centre, as \[x, y\] or \{x, y\} in mm. An expression, a point's id or a snap is not taken. |
 | ` angle ` | ` number \| null ` | No | The direction of the middle of the first side from the centre, in degrees counter-clockwise from the sketch's x axis. Default: 90 (straight up). |
-| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true.; default: ` null ` |
-| ` diameter ` | ` LengthExpr \| null ` | No | Twice the distance from the centre to the middle of each side (the width across flats), in mm, as \`radius\` is given. Used when \`radius\` is not. |
-| ` radius ` | ` LengthExpr \| null ` | No | The distance from the centre to the middle of each side, in mm: a number, or an expression over the design's parameters, which makes the size a dimension driven by them so the polygon follows them. Positive. Wins over \`diameter\`. Give one of the two. |
-| ` sides ` | ` LengthExpr \| null ` | No | The number of sides: a whole number from 3 to 200, or an expression over the design's parameters that comes to one. It is read when the polygon is drawn and does not follow a later change of the parameter. Default: 6. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
+| ` connect ` | ` boolean \| null ` | No | Make a new point that lands exactly on an existing point (the origin too) coincident with it. Default: true. default: ` null ` |
+| ` diameter ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Twice the distance from the centre to the middle of each side (the width across flats), in mm, as \`radius\` is given. Used when \`radius\` is not. |
+| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The distance from the centre to the middle of each side, in mm: a number, or an expression over the design's parameters, which makes the size a dimension driven by them so the polygon follows them. Positive. Wins over \`diameter\`. Give one of the two. |
+| ` sides ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The number of sides: a whole number from 3 to 200, or an expression over the design's parameters that comes to one. It is read when the polygon is drawn and does not follow a later change of the parameter. Default: 6. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch to draw in: its feature id or name. Default: the one being edited. |
 
 
 ### Structure: ` diameter `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` radius `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sides `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -233,13 +229,13 @@ What the polygon commands return.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints added: equal sides, the corners on their construction circle (and, round a circumscribed polygon, its tangent side), a coincident for a corner that landed on an existing point. |
-| ` curves ` | ` array<string> ` | Yes | The ids of the sides, in order round the polygon. |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added: equal sides, the corners on their construction circle (and, round a circumscribed polygon, its tangent side), a coincident for a corner that landed on an existing point. |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the sides, in order round the polygon. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` support_circle ` | ` string ` | Yes | The id of the construction circle that holds the polygon to its centre: through the corners of an inscribed or edge polygon, touching the sides of a circumscribed one. |
-| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `
@@ -248,7 +244,7 @@ What the polygon commands return.
 
 ### Structure: ` created `
 
-- ` anyOf 1 ` — ` Created `
+- ` anyOf 1 ` — [` Created `](#output-json-schema-type-created)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
@@ -261,7 +257,7 @@ What the polygon commands return.
 
 ### Referenced types
 
-#### ` Created `
+#### Output JSON Schema type Created
 
 ` object `
 
@@ -269,12 +265,12 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array<string> ` | Yes | Curve ids. |
-| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
-| ` points ` | ` array<string> ` | Yes | Point ids. |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
 
 
 ### Exact Output JSON Schema

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/occurrence.move.html"
 }
 
-Move Occurrence
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/occurrence.move.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/occurrence.move.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/occurrence.move.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/occurrence.move.json)
 
 ## Input JSON Schema
 
@@ -20,83 +16,83 @@ Move an occurrence: by \`translate\`, or turned by \`angle\` about \`axis\` thro
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` occurrence ` | ` OccurrenceRef ` | Yes | The occurrence, by id or name. |
-| ` angle ` | ` MoveAngle ` | No | The turn about \`axis\`: radians, or an angle expression. Default: 0. Not with \`matrix\`. |
-| ` axis ` | ` Point3 ` | No | The axis to turn about, not zero when \`angle\` is. Default: Z. Not with \`matrix\`. |
-| ` base_transform ` | ` BaseTransform ` | No | The transform the move starts from, in place of the occurrence's current one (what a drag in the Browser passes). |
-| ` capture ` | ` boolean \| null ` | No | \`true\` makes the move the occurrence's placement now; \`false\` keeps it pending until \`component.capture\_position\`. Default: \`true\`.; default: ` null ` |
-| ` matrix ` | ` MoveMatrixExprs ` | No | A rigid move instead of \`translate\`, \`axis\`, \`angle\` and \`origin\`: a rotation and a translation. One that is a rotation only up to \`tolerance\` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192). |
-| ` move_grounded ` | ` boolean \| null ` | No | \`true\` moves a grounded occurrence, which stays grounded. Default: \`false\`, which refuses.; default: ` null ` |
-| ` origin ` | ` PointExpr3 ` | No | The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as \`translate\`'s are). Default: the origin. Not with \`matrix\`. |
-| ` path ` | ` OccurrencePath ` | No | The occurrence's exact placement, as occurrence ids from the top of the design (1 to 64), ending in \`occurrence\`. Needed with \`space: world\` for a placement inside a component placed more than once. |
-| ` space ` | ` MoveSpace ` | No | The frame of the move: \`local\` is the parent's (the placement's own), \`world\` is world coordinates. Default: \`local\`. |
-| ` to ` | ` MoveTo \| null ` | No | Absolute placement (#12150): where the occurrence goes in \`space\`, not a move. Not with \`translate\`, \`axis\`, \`angle\`, \`origin\`, \`matrix\`, \`to\_matrix\` or \`base\_transform\`. |
-| ` to_matrix ` | ` MoveMatrix ` | No | Absolute placement as a rigid matrix, in the form \`matrix\` takes: where the occurrence goes in \`space\`, not a move. Not with \`translate\`, \`axis\`, \`angle\`, \`origin\`, \`matrix\`, \`to\` or \`base\_transform\`. |
-| ` tolerance ` | ` MatrixTolerance \| null ` | No | With \`matrix\` or \`to\_matrix\`: the largest accepted \|RᵀR − I\| per entry. Default: 1e-9. Read only with those. |
-| ` translate ` | ` PointExpr3 ` | No | Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with \`matrix\`. |
+| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | Yes | The occurrence, by id or name. |
+| ` angle ` | [` MoveAngle `](#input-json-schema-type-moveangle) | No | The turn about \`axis\`: radians, or an angle expression. Default: 0. Not with \`matrix\`. |
+| ` axis ` | [` Point3 `](#input-json-schema-type-point3) | No | The axis to turn about, not zero when \`angle\` is. Default: Z. Not with \`matrix\`. |
+| ` base_transform ` | [` BaseTransform `](#input-json-schema-type-basetransform) | No | The transform the move starts from, in place of the occurrence's current one (what a drag in the Browser passes). |
+| ` capture ` | ` boolean \| null ` | No | \`true\` makes the move the occurrence's placement now; \`false\` keeps it pending until \`component.capture\_position\`. Default: \`true\`. default: ` null ` |
+| ` matrix ` | [` MoveMatrixExprs `](#input-json-schema-type-movematrixexprs) | No | A rigid move instead of \`translate\`, \`axis\`, \`angle\` and \`origin\`: a rotation and a translation. One that is a rotation only up to \`tolerance\` is made exact; a scale, shear or mirror is refused. Its translation column may be length expressions (#8192). |
+| ` move_grounded ` | ` boolean \| null ` | No | \`true\` moves a grounded occurrence, which stays grounded. Default: \`false\`, which refuses. default: ` null ` |
+| ` origin ` | [` PointExpr3 `](#input-json-schema-type-pointexpr3) | No | The point the turn is about, in mm, numbers or length expressions (kept when they name parameters, as \`translate\`'s are). Default: the origin. Not with \`matrix\`. |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The occurrence's exact placement, as occurrence ids from the top of the design (1 to 64), ending in \`occurrence\`. Needed with \`space: world\` for a placement inside a component placed more than once. |
+| ` space ` | [` MoveSpace `](#input-json-schema-type-movespace) | No | The frame of the move: \`local\` is the parent's (the placement's own), \`world\` is world coordinates. Default: \`local\`. |
+| ` to ` | [` MoveTo `](#input-json-schema-type-moveto) \| ` null ` | No | Absolute placement (#12150): where the occurrence goes in \`space\`, not a move. Not with \`translate\`, \`axis\`, \`angle\`, \`origin\`, \`matrix\`, \`to\_matrix\` or \`base\_transform\`. |
+| ` to_matrix ` | [` MoveMatrix `](#input-json-schema-type-movematrix) | No | Absolute placement as a rigid matrix, in the form \`matrix\` takes: where the occurrence goes in \`space\`, not a move. Not with \`translate\`, \`axis\`, \`angle\`, \`origin\`, \`matrix\`, \`to\` or \`base\_transform\`. |
+| ` tolerance ` | [` MatrixTolerance `](#input-json-schema-type-matrixtolerance) \| ` null ` | No | With \`matrix\` or \`to\_matrix\`: the largest accepted \|RᵀR − I\| per entry. Default: 1e-9. Read only with those. |
+| ` translate ` | [` PointExpr3 `](#input-json-schema-type-pointexpr3) | No | Move by this much, in mm: numbers or length expressions. An occurrence moved by expressions that name parameters keeps them and moves with them. Default: no move. Not with \`matrix\`. |
 
 
 ### Structure: ` to `
 
-- ` anyOf 1 ` — ` MoveTo `
+- ` anyOf 1 ` — [` MoveTo `](#input-json-schema-type-moveto)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` tolerance `
 
-- ` anyOf 1 ` — ` MatrixTolerance `
+- ` anyOf 1 ` — [` MatrixTolerance `](#input-json-schema-type-matrixtolerance)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` BaseTransform `
+#### Input JSON Schema type BaseTransform
 
-` array<array<number>> `
+` array ` of (` array ` of (` number `))
 
-A 4x4 matrix as 4 columns of 4 numbers, as a placement's \`transform\` is given (the translation is the last column): finite, affine (the fourth number of the first three columns is 0, of the last column 1) and invertible.; minItems: ` 4 `; maxItems: ` 4 `
+A 4x4 matrix as 4 columns of 4 numbers, as a placement's \`transform\` is given (the translation is the last column): finite, affine (the fourth number of the first three columns is 0, of the last column 1) and invertible. minItems: ` 4 `; maxItems: ` 4 `
 
-- ` Array item ` — ` array<number> `: minItems: ` 4 `; maxItems: ` 4 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 4 `; maxItems: ` 4 `
     - ` Array item ` — ` number `
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` MatrixTolerance `
+#### Input JSON Schema type MatrixTolerance
 
 ` number `
 
-A number above 0 and at most 0.001.; maximum: ` 0.001 `; exclusiveMinimum: ` 0 `
+A number above 0 and at most 0.001. maximum: ` 0.001 `; exclusiveMinimum: ` 0 `
 
 
-#### ` MoveAngle `
+#### Input JSON Schema type MoveAngle
 
 ` number \| string `
 
 An angle in radians (a number) or an angle expression such as "30 deg".
 
 
-#### ` MoveMatrix `
+#### Input JSON Schema type MoveMatrix
 
-` array<number> \| array<number> \| array<array<number>> `
+` array ` of (` number `) \| ` array ` of (` number `) \| ` array ` of (` array ` of (` number `))
 
 A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 12 `; maxItems: ` 12 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 12 `; maxItems: ` 12 `
     - ` Array item ` — ` number `
-- ` anyOf 2 ` — ` array<number> `: minItems: ` 16 `; maxItems: ` 16 `
+- ` anyOf 2 ` — ` array ` of (` number `): minItems: ` 16 `; maxItems: ` 16 `
     - ` Array item ` — ` number `
-- ` anyOf 3 ` — ` array<array<number>> `: minItems: ` 3 `; maxItems: ` 4 `
-    - ` Array item ` — ` array<number> `: minItems: ` 4 `; maxItems: ` 4 `
+- ` anyOf 3 ` — ` array ` of (` array ` of (` number `)): minItems: ` 3 `; maxItems: ` 4 `
+    - ` Array item ` — ` array ` of (` number `): minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` number `
 
-#### ` MoveMatrixExprs `
+#### Input JSON Schema type MoveMatrixExprs
 
-` array<never> \| array<never> \| array<never> `
+` array<never> ` \| ` array<never> ` \| ` array<never> `
 
 A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4. The translation column (the 4th entry of each of the first three rows) may be a number in mm or a length expression; one that names a parameter is kept, and the occurrence follows the parameter.
 
@@ -105,29 +101,29 @@ A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or
     - ` Item 1 ` — ` number `
     - ` Item 2 ` — ` number `
     - ` Item 3 ` — ` number `
-    - ` Item 4 ` — ` LengthExpr `
+    - ` Item 4 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 5 ` — ` number `
     - ` Item 6 ` — ` number `
     - ` Item 7 ` — ` number `
-    - ` Item 8 ` — ` LengthExpr `
+    - ` Item 8 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 9 ` — ` number `
     - ` Item 10 ` — ` number `
     - ` Item 11 ` — ` number `
-    - ` Item 12 ` — ` LengthExpr `
+    - ` Item 12 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` array<never> `: minItems: ` 16 `; maxItems: ` 16 `
     - ` Array item ` — ` never `
     - ` Item 1 ` — ` number `
     - ` Item 2 ` — ` number `
     - ` Item 3 ` — ` number `
-    - ` Item 4 ` — ` LengthExpr `
+    - ` Item 4 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 5 ` — ` number `
     - ` Item 6 ` — ` number `
     - ` Item 7 ` — ` number `
-    - ` Item 8 ` — ` LengthExpr `
+    - ` Item 8 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 9 ` — ` number `
     - ` Item 10 ` — ` number `
     - ` Item 11 ` — ` number `
-    - ` Item 12 ` — ` LengthExpr `
+    - ` Item 12 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 13 ` — ` number `
     - ` Item 14 ` — ` number `
     - ` Item 15 ` — ` number `
@@ -139,30 +135,30 @@ A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or
         - ` Item 1 ` — ` number `
         - ` Item 2 ` — ` number `
         - ` Item 3 ` — ` number `
-        - ` Item 4 ` — ` LengthExpr `
+        - ` Item 4 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 2 ` — ` array<never> `: minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` never `
         - ` Item 1 ` — ` number `
         - ` Item 2 ` — ` number `
         - ` Item 3 ` — ` number `
-        - ` Item 4 ` — ` LengthExpr `
+        - ` Item 4 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
     - ` Item 3 ` — ` array<never> `: minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` never `
         - ` Item 1 ` — ` number `
         - ` Item 2 ` — ` number `
         - ` Item 3 ` — ` number `
-        - ` Item 4 ` — ` LengthExpr `
-    - ` Item 4 ` — ` array<number> `: minItems: ` 4 `; maxItems: ` 4 `
+        - ` Item 4 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
+    - ` Item 4 ` — ` array ` of (` number `): minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` number `
 
-#### ` MoveSpace `
+#### Input JSON Schema type MoveSpace
 
 ` string `
 
-Which frame \`occurrence.move\` reads its move in: \`local\` or \`world\`.; enum: ` ["local", "world"] `
+Which frame \`occurrence.move\` reads its move in: \`local\` or \`world\`. enum: ` ["local", "world"] `
 
 
-#### ` MoveTo `
+#### Input JSON Schema type MoveTo
 
 ` object `
 
@@ -170,51 +166,51 @@ Which frame \`occurrence.move\` reads its move in: \`local\` or \`world\`.; enum
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` position ` | ` Point3 ` | Yes | Where the occurrence's origin goes, in mm. |
-| ` angle ` | ` MoveAngle \| null ` | No | The turn about \`axis\`: radians, or an angle expression. Default: 0. |
-| ` axis ` | ` Point3 \| null ` | No | The axis of its turn from the frame's axes. Default: Z. |
+| ` position ` | [` Point3 `](#input-json-schema-type-point3) | Yes | Where the occurrence's origin goes, in mm. |
+| ` angle ` | [` MoveAngle `](#input-json-schema-type-moveangle) \| ` null ` | No | The turn about \`axis\`: radians, or an angle expression. Default: 0. |
+| ` axis ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | The axis of its turn from the frame's axes. Default: Z. |
 
 
-#### ` OccurrencePath `
+#### Input JSON Schema type OccurrencePath
 
-` array<integer> `
+` array ` of (` integer `)
 
-An exact placement path: 1 to 64 occurrence ids from the root down.; minItems: ` 1 `; maxItems: ` 64 `
+An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 
-#### ` OccurrenceRef `
+#### Input JSON Schema type OccurrenceRef
 
 ` number \| string `
 
 An occurrence's id (a number) or its name.
 
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` PointExpr3 `
+#### Input JSON Schema type PointExpr3
 
-` array<LengthExpr> \| object `
+` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)) \| ` object `
 
 A point: \[x, y, z\] or \{"x", "y", "z"\}, each a number in mm or a length expression.
 
-- ` anyOf 1 ` — ` array<LengthExpr> `: minItems: ` 3 `; maxItems: ` 3 `
-    - ` Array item ` — ` LengthExpr `
+- ` anyOf 1 ` — ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)): minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` object `
-    - ` x ` — ` LengthExpr ` (required in this object)
-    - ` y ` — ` LengthExpr ` (required in this object)
-    - ` z ` — ` LengthExpr ` (required in this object)
+    - ` x ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
+    - ` y ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
+    - ` z ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
 
 ### Exact Input JSON Schema
 
@@ -851,11 +847,11 @@ What \`occurrence.move\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` pending ` | ` boolean ` | Yes | Whether the move is pending, not captured. |
-| ` transform ` | ` array<array<number>> ` | Yes | Its placement in its parent now, as a 4×4 matrix (its pending one with \`capture: false\`).; minItems: ` 4 `; maxItems: ` 4 ` |
+| ` transform ` | ` array ` of (` array ` of (` number `)) | Yes | Its placement in its parent now, as a 4×4 matrix (its pending one with \`capture: false\`). minItems: ` 4 `; maxItems: ` 4 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` reverted ` | ` boolean ` | No | Present, and \`true\`, when joints hold the occurrence to something fixed and put it back: \`transform\` is where it is. |
 | ` warning ` | ` string \| null ` | No | With \`reverted\`: the joint that holds it and what to change instead. |
 
@@ -866,7 +862,7 @@ What \`occurrence.move\` returns.
 
 ### Structure: ` transform `
 
-- ` Array item ` — ` array<number> `: minItems: ` 4 `; maxItems: ` 4 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 4 `; maxItems: ` 4 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 ### Exact Output JSON Schema

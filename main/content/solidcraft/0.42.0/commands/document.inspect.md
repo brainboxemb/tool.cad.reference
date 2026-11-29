@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/document.inspect.html"
 }
 
-Inspect Design
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/document.inspect.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/document.inspect.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/document.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/document.inspect.json)
 
 ## Input JSON Schema
 
@@ -20,36 +16,36 @@ Read the design: its name, units, properties, parameters, timeline, bodies and s
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` BodiesDetail \| null ` | No | How much of each body to give: true (the default) as \`measure\` says; \`"names"\` only their names, nothing measured; false leaves \`bodies\` out. |
-| ` measure ` | ` boolean \| null ` | No | Measure each body too (volume, area, centre of mass, box, counts, as \`inspect.measure\` does), in place of its feature. Default: false.; default: ` null ` |
-| ` sketch_counts ` | ` boolean \| null ` | No | Give each sketch also its plane and its number of points and constraints. Default: false.; default: ` null ` |
-| ` timeline ` | ` TimelineDetail \| null ` | No | How much of the timeline to give: true (the default) each feature with its state and timing; \`"summary"\` each as its id, name and type, with \`error\`, \`warning\`, \`suppressed\` and \`rolled\_back\` only when it has them (a reply a large design keeps small); false leaves \`timeline\` out. |
+| ` bodies ` | [` BodiesDetail `](#input-json-schema-type-bodiesdetail) \| ` null ` | No | How much of each body to give: true (the default) as \`measure\` says; \`"names"\` only their names, nothing measured; false leaves \`bodies\` out. |
+| ` measure ` | ` boolean \| null ` | No | Measure each body too (volume, area, centre of mass, box, counts, as \`inspect.measure\` does), in place of its feature. Default: false. default: ` null ` |
+| ` sketch_counts ` | ` boolean \| null ` | No | Give each sketch also its plane and its number of points and constraints. Default: false. default: ` null ` |
+| ` timeline ` | [` TimelineDetail `](#input-json-schema-type-timelinedetail) \| ` null ` | No | How much of the timeline to give: true (the default) each feature with its state and timing; \`"summary"\` each as its id, name and type, with \`error\`, \`warning\`, \`suppressed\` and \`rolled\_back\` only when it has them (a reply a large design keeps small); false leaves \`timeline\` out. |
 
 
 ### Structure: ` bodies `
 
-- ` anyOf 1 ` — ` BodiesDetail `
+- ` anyOf 1 ` — [` BodiesDetail `](#input-json-schema-type-bodiesdetail)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` timeline `
 
-- ` anyOf 1 ` — ` TimelineDetail `
+- ` anyOf 1 ` — [` TimelineDetail `](#input-json-schema-type-timelinedetail)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` BodiesDetail `
+#### Input JSON Schema type BodiesDetail
 
-` boolean \| string `
+` boolean ` \| ` string `
 
 true: each body as \`measure\` says; "names": only the body names, nothing measured; false: no bodies.
 
 - ` anyOf 1 ` — ` boolean `
 - ` anyOf 2 ` — ` string `: enum: ` ["names"] `
 
-#### ` TimelineDetail `
+#### Input JSON Schema type TimelineDetail
 
-` boolean \| string `
+` boolean ` \| ` string `
 
 true: every feature with its state and timing; "summary": id, name and type, with error, warning, suppressed and rolled\_back only when set; false: no timeline.
 
@@ -146,28 +142,28 @@ What \`document.inspect\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` active_sketch ` | ` integer \| null ` | Yes | The sketch being edited, by feature id; \`null\` when none.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` active_sketch ` | ` integer \| null ` | Yes | The sketch being edited, by feature id; \`null\` when none. minimum: ` 0 `; format: ` "uint64" ` |
 | ` dirty ` | ` boolean ` | Yes | Whether it has changes that are not saved. |
-| ` hidden_origin ` | ` array<string> ` | Yes | The parts of the origin that are hidden, by name. |
-| ` marker ` | ` integer ` | Yes | The timeline marker: features from this index on are rolled back.; minimum: ` 0 `; format: ` "uint" ` |
+| ` hidden_origin ` | ` array ` of (` string `) | Yes | The parts of the origin that are hidden, by name. |
+| ` marker ` | ` integer ` | Yes | The timeline marker: features from this index on are rolled back. minimum: ` 0 `; format: ` "uint" ` |
 | ` metadata ` | ` object ` | Yes | Its metadata object as saved, other tools' keys included. |
 | ` name ` | ` string ` | Yes | The design's name. |
-| ` params ` | ` array<DocumentParam> ` | Yes | The design's parameters. |
+| ` params ` | ` array ` of ([` DocumentParam `](#output-json-schema-type-documentparam)) | Yes | The design's parameters. |
 | ` path ` | ` string \| null ` | Yes | The file it is saved in; \`null\` when it has none. |
-| ` redo ` | ` integer ` | Yes | How many redo steps there are.; minimum: ` 0 `; format: ` "uint" ` |
-| ` revision ` | ` integer ` | Yes | How many times the session's design changed.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` selection ` | ` array<object> ` | Yes | What is selected, each as the selection commands take it. |
-| ` sketches ` | ` array<DocumentSketch> ` | Yes | Its sketches. |
-| ` undo ` | ` integer ` | Yes | How many undo steps there are.; minimum: ` 0 `; format: ` "uint" ` |
+| ` redo ` | ` integer ` | Yes | How many redo steps there are. minimum: ` 0 `; format: ` "uint" ` |
+| ` revision ` | ` integer ` | Yes | How many times the session's design changed. minimum: ` 0 `; format: ` "uint64" ` |
+| ` selection ` | ` array ` of (` object `) | Yes | What is selected, each as the selection commands take it. |
+| ` sketches ` | ` array ` of ([` DocumentSketch `](#output-json-schema-type-documentsketch)) | Yes | Its sketches. |
+| ` undo ` | ` integer ` | Yes | How many undo steps there are. minimum: ` 0 `; format: ` "uint" ` |
 | ` units ` | ` string ` | Yes | Its length unit. |
-| ` bodies ` | ` DocumentBodies \| null ` | No | Its bodies (only their names with \`bodies: "names"\`); left out with \`bodies: false\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` bodies ` | [` DocumentBodies `](#output-json-schema-type-documentbodies) \| ` null ` | No | Its bodies (only their names with \`bodies: "names"\`); left out with \`bodies: false\`. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` timeline ` | ` array \| null ` | No | Its features, in timeline order (in short with \`timeline: "summary"\`); left out with \`timeline: false\`. |
 
 
 ### Structure: ` bodies `
 
-- ` anyOf 1 ` — ` DocumentBodies `
+- ` anyOf 1 ` — [` DocumentBodies `](#output-json-schema-type-documentbodies)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` hidden_origin `
@@ -180,7 +176,7 @@ What \`document.inspect\` returns.
 
 ### Structure: ` params `
 
-- ` Array item ` — ` DocumentParam `
+- ` Array item ` — [` DocumentParam `](#output-json-schema-type-documentparam)
 
 ### Structure: ` selection `
 
@@ -188,15 +184,15 @@ What \`document.inspect\` returns.
 
 ### Structure: ` sketches `
 
-- ` Array item ` — ` DocumentSketch `
+- ` Array item ` — [` DocumentSketch `](#output-json-schema-type-documentsketch)
 
 ### Structure: ` timeline `
 
-- ` Array item ` — ` TimelineRow `
+- ` Array item ` — [` TimelineRow `](#output-json-schema-type-timelinerow)
 
 ### Referenced types
 
-#### ` BodyFailure `
+#### Output JSON Schema type BodyFailure
 
 ` object `
 
@@ -206,11 +202,11 @@ Why a body has no measurement.
 | --- | --- | --- | --- |
 | ` error ` | ` string ` | Yes |  |
 | ` edges ` | ` integer \| null ` | No | format: ` "int64" ` |
-| ` faces ` | ` integer \| null ` | No | \`inspect.measure\` only, for a sheet metal body: its hole-corrected count, which has nothing to correct.; format: ` "int64" ` |
+| ` faces ` | ` integer \| null ` | No | \`inspect.measure\` only, for a sheet metal body: its hole-corrected count, which has nothing to correct. format: ` "int64" ` |
 | ` vertices ` | ` integer \| null ` | No | format: ` "int64" ` |
 
 
-#### ` BodyFigures `
+#### Output JSON Schema type BodyFigures
 
 ` object `
 
@@ -218,23 +214,23 @@ The measurements of a body.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` area_mm2 ` | ` number ` | Yes | Its surface area (mm²).; format: ` "double" ` |
-| ` bbox ` | ` BoundingBox ` | Yes |  |
-| ` center_of_mass ` | ` array \| null ` | Yes | Its centre of mass at uniform density; \`null\` unless it is closed.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` area_mm2 ` | ` number ` | Yes | Its surface area (mm²). format: ` "double" ` |
+| ` bbox ` | [` BoundingBox `](#output-json-schema-type-boundingbox) | Yes |  |
+| ` center_of_mass ` | ` array \| null ` | Yes | Its centre of mass at uniform density; \`null\` unless it is closed. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` closed ` | ` boolean ` | Yes | Whether it encloses a volume. |
 | ` edges ` | ` integer ` | Yes | format: ` "int64" ` |
 | ` face_types ` | ` object ` | Yes | The merged faces by kind of surface. |
-| ` faces ` | ` integer ` | Yes | Faces, with split pieces of one analytic surface counted once (a sheet metal body's in \`inspect.measure\`: with its round holes counted as the design shows them).; format: ` "int64" ` |
-| ` kernel ` | ` KernelCounts ` | Yes | The kernel's own counts, which split closed curves and surfaces. |
+| ` faces ` | ` integer ` | Yes | Faces, with split pieces of one analytic surface counted once (a sheet metal body's in \`inspect.measure\`: with its round holes counted as the design shows them). format: ` "int64" ` |
+| ` kernel ` | [` KernelCounts `](#output-json-schema-type-kernelcounts) | Yes | The kernel's own counts, which split closed curves and surfaces. |
 | ` measured_by ` | ` string ` | Yes | What volume, area and centre come from: \`smlib\` (exact) or \`mesh\` (a mesh body's own triangles). |
-| ` notes ` | ` array<string> ` | Yes | Anything the measurement says about itself. |
+| ` notes ` | ` array ` of (` string `) | Yes | Anything the measurement says about itself. |
 | ` vertices ` | ` integer ` | Yes | format: ` "int64" ` |
-| ` volume_mm3 ` | ` number \| null ` | Yes | Its volume (mm³); \`null\` unless it is closed.; format: ` "double" ` |
+| ` volume_mm3 ` | ` number \| null ` | Yes | Its volume (mm³); \`null\` unless it is closed. format: ` "double" ` |
 
 
-#### ` BodyMeasurement `
+#### Output JSON Schema type BodyMeasurement
 
-` BodyFigures \| BodyFailure `
+[` BodyFigures `](#output-json-schema-type-bodyfigures) \| [` BodyFailure `](#output-json-schema-type-bodyfailure)
 
 One body measured: its name and the measurement or why there is none.
 
@@ -243,7 +239,7 @@ One body measured: its name and the measurement or why there is none.
 | ` name ` | ` string ` | Yes |  |
 
 
-#### ` BoundingBox `
+#### Output JSON Schema type BoundingBox
 
 ` object `
 
@@ -251,24 +247,24 @@ An axis-aligned box (mm).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` min ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
-#### ` DocumentBodies `
+#### Output JSON Schema type DocumentBodies
 
-` array<DocumentBody> \| array<string> `
+` array ` of ([` DocumentBody `](#output-json-schema-type-documentbody)) \| ` array ` of (` string `)
 
 \`document.inspect\`'s bodies: each in full, or only their names with \`bodies: "names"\`.
 
-- ` anyOf 1 ` — ` array<DocumentBody> `
-    - ` Array item ` — ` DocumentBody `
-- ` anyOf 2 ` — ` array<string> `
+- ` anyOf 1 ` — ` array ` of ([` DocumentBody `](#output-json-schema-type-documentbody))
+    - ` Array item ` — [` DocumentBody `](#output-json-schema-type-documentbody)
+- ` anyOf 2 ` — ` array ` of (` string `)
     - ` Array item ` — ` string `
 
-#### ` DocumentBody `
+#### Output JSON Schema type DocumentBody
 
-` object \| BodyMeasurement `
+` object ` \| [` BodyMeasurement `](#output-json-schema-type-bodymeasurement)
 
 A body of the design: measured with \`measure\`, else with the feature that made it.
 
@@ -278,7 +274,7 @@ A body of the design: measured with \`measure\`, else with the feature that made
 | ` removed_later ` | ` boolean \| null ` | No | Present, and true, when the timeline is rolled back and the body is deleted further on. |
 
 
-#### ` DocumentParam `
+#### Output JSON Schema type DocumentParam
 
 ` object `
 
@@ -292,10 +288,10 @@ A parameter of the design.
 | ` model ` | ` boolean ` | Yes | Whether a dimension or feature made it, not the user. |
 | ` name ` | ` string ` | Yes |  |
 | ` unit ` | ` string ` | Yes | \`mm\`, \`deg\` or empty (no unit). |
-| ` value ` | ` number \| null ` | Yes | What the expression comes to; \`null\` when it doesn't evaluate.; format: ` "double" ` |
+| ` value ` | ` number \| null ` | Yes | What the expression comes to; \`null\` when it doesn't evaluate. format: ` "double" ` |
 
 
-#### ` DocumentSketch `
+#### Output JSON Schema type DocumentSketch
 
 ` object `
 
@@ -303,19 +299,19 @@ A sketch of the design, in short.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` integer ` | Yes | How many curves it has.; minimum: ` 0 `; format: ` "uint" ` |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom (0: fully constrained).; minimum: ` 0 `; format: ` "uint" ` |
-| ` id ` | ` integer ` | Yes | Its feature id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` curves ` | ` integer ` | Yes | How many curves it has. minimum: ` 0 `; format: ` "uint" ` |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom (0: fully constrained). minimum: ` 0 `; format: ` "uint" ` |
+| ` id ` | ` integer ` | Yes | Its feature id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
-| ` profiles ` | ` integer ` | Yes | How many profiles it closes.; minimum: ` 0 `; format: ` "uint" ` |
-| ` status ` | ` SketchStatus ` | Yes |  |
+| ` profiles ` | ` integer ` | Yes | How many profiles it closes. minimum: ` 0 `; format: ` "uint" ` |
+| ` status ` | [` SketchStatus `](#output-json-schema-type-sketchstatus) | Yes |  |
 | ` visible ` | ` boolean ` | Yes | Whether it is shown. |
-| ` constraints ` | ` integer \| null ` | No | With \`sketch\_counts\`: how many constraints it has.; minimum: ` 0 `; format: ` "uint" ` |
+| ` constraints ` | ` integer \| null ` | No | With \`sketch\_counts\`: how many constraints it has. minimum: ` 0 `; format: ` "uint" ` |
 | ` plane ` | ` object \| null ` | No | With \`sketch\_counts\`: where it lies. |
-| ` points ` | ` integer \| null ` | No | With \`sketch\_counts\`: how many points it has.; minimum: ` 0 `; format: ` "uint" ` |
+| ` points ` | ` integer \| null ` | No | With \`sketch\_counts\`: how many points it has. minimum: ` 0 `; format: ` "uint" ` |
 
 
-#### ` KernelCounts `
+#### Output JSON Schema type KernelCounts
 
 ` object `
 
@@ -329,14 +325,14 @@ A body's topology counts as the kernel has them.
 | ` vertices ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 
 
-#### ` SketchStatus `
+#### Output JSON Schema type SketchStatus
 
 ` string `
 
-Whether a sketch's constraints solved.; enum: ` ["solved", "failed"] `
+Whether a sketch's constraints solved. enum: ` ["solved", "failed"] `
 
 
-#### ` TimelineEntry `
+#### Output JSON Schema type TimelineEntry
 
 ` object `
 
@@ -346,7 +342,7 @@ A feature of the timeline.
 | --- | --- | --- | --- |
 | ` error ` | ` string \| null ` | Yes | Why it failed; \`null\` when it did not. |
 | ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long it took to evaluate (ms); \`null\` when it has no result.; format: ` "double" ` |
+| ` ms ` | ` number \| null ` | Yes | How long it took to evaluate (ms); \`null\` when it has no result. format: ` "double" ` |
 | ` name ` | ` string ` | Yes |  |
 | ` rolled_back ` | ` boolean ` | Yes | Whether the timeline marker has rolled it back. |
 | ` suppressed ` | ` boolean ` | Yes |  |
@@ -354,16 +350,16 @@ A feature of the timeline.
 | ` warning ` | ` string \| null ` | Yes |  |
 
 
-#### ` TimelineRow `
+#### Output JSON Schema type TimelineRow
 
-` TimelineEntry \| TimelineSummary `
+[` TimelineEntry `](#output-json-schema-type-timelineentry) \| [` TimelineSummary `](#output-json-schema-type-timelinesummary)
 
 A feature of \`document.inspect\`'s timeline: in full, or in short with \`timeline: "summary"\`.
 
-- ` anyOf 1 ` — ` TimelineEntry `
-- ` anyOf 2 ` — ` TimelineSummary `
+- ` anyOf 1 ` — [` TimelineEntry `](#output-json-schema-type-timelineentry)
+- ` anyOf 2 ` — [` TimelineSummary `](#output-json-schema-type-timelinesummary)
 
-#### ` TimelineSummary `
+#### Output JSON Schema type TimelineSummary
 
 ` object `
 

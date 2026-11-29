@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.43.0/commands/plugin.run.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.43.0/commands/plugin.run.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/plugin.run.json)
+
 Run Plugin
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/plugin.run.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/plugin.run.json)
 
 ## Input JSON Schema
 
@@ -62,8 +60,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` result ` | ` any ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No |  |
-| ` sketch_exits ` | ` array<integer \| null> ` | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| ` sketch_exits ` | ` array ` of (` integer \| null `) | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |
 
 
 ### Structure: ` param_warnings `

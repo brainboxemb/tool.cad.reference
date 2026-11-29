@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.49.0/commands/drawing.parts_list.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.parts_list.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.parts_list.json)
+
 Parts List
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.parts_list.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.parts_list.json)
 
 ## Input JSON Schema
 

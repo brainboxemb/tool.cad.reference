@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/view.visual_style.html"
 }
 
-Visual Style
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/view.visual_style.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/view.visual_style.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/view.visual_style.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/view.visual_style.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ Visual Style
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` style ` | ` VisualStyle ` | Yes | \`shaded\_with\_edges\`, \`shaded\`, \`wireframe\` or \`shaded\_with\_hidden\_edges\`. |
+| ` style ` | [` VisualStyle `](#input-json-schema-type-visualstyle) | Yes | \`shaded\_with\_edges\`, \`shaded\`, \`wireframe\` or \`shaded\_with\_hidden\_edges\`. |
 
 
 ### Referenced types
 
-#### ` VisualStyle `
+#### Input JSON Schema type VisualStyle
 
 ` string `
 
-How the model is drawn in the viewport: \`view.visual\_style\`'s \`style\`. The order of the variants is the index the window uses for the style.; enum: ` ["shaded_with_edges", "shaded", "wireframe", "shaded_with_hidden_edges"] `
+How the model is drawn in the viewport: \`view.visual\_style\`'s \`style\`. The order of the variants is the index the window uses for the style. enum: ` ["shaded_with_edges", "shaded", "wireframe", "shaded_with_hidden_edges"] `
 
 
 ### Exact Input JSON Schema
@@ -73,10 +69,10 @@ What \`view.visual\_style\` returns: the style asked for and the index the windo
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` index ` | ` integer ` | Yes | 0 for \`shaded\_with\_edges\`, 1 for \`shaded\`, 2 for \`wireframe\`, 3 for \`shaded\_with\_hidden\_edges\`.; minimum: ` 0 `; maximum: ` 255 `; format: ` "uint8" ` |
-| ` style ` | ` VisualStyle ` | Yes |  |
+| ` index ` | ` integer ` | Yes | 0 for \`shaded\_with\_edges\`, 1 for \`shaded\`, 2 for \`wireframe\`, 3 for \`shaded\_with\_hidden\_edges\`. minimum: ` 0 `; maximum: ` 255 `; format: ` "uint8" ` |
+| ` style ` | [` VisualStyle `](#output-json-schema-type-visualstyle) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -85,11 +81,11 @@ What \`view.visual\_style\` returns: the style asked for and the index the windo
 
 ### Referenced types
 
-#### ` VisualStyle `
+#### Output JSON Schema type VisualStyle
 
 ` string `
 
-How the model is drawn in the viewport: \`view.visual\_style\`'s \`style\`. The order of the variants is the index the window uses for the style.; enum: ` ["shaded_with_edges", "shaded", "wireframe", "shaded_with_hidden_edges"] `
+How the model is drawn in the viewport: \`view.visual\_style\`'s \`style\`. The order of the variants is the index the window uses for the style. enum: ` ["shaded_with_edges", "shaded", "wireframe", "shaded_with_hidden_edges"] `
 
 
 ### Exact Output JSON Schema

@@ -25,15 +25,15 @@ Adds a view to a sheet: a base view of the model, or a projected, section or det
 | ` cmd ` | ` "add_drawing_view" ` | Yes |  |
 | ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
 | ` type ` | ` string ` | Yes | The view's type; enum: ` ["base", "projected", "section", "detail"] ` |
-| ` at ` | ` array<number> ` | No | Where the view's middle goes (a detail's centre); beside its parent or in the sheet's middle when left out: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` center ` | ` array<number> ` | No | A detail's circle on its parent: its centre: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | No | Where the view's middle goes (a detail's centre); beside its parent or in the sheet's middle when left out: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` center ` | ` array ` of (` number `) | No | A detail's circle on its parent: its centre: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
 | ` center_marks ` | ` boolean ` | No | Centre marks and centre lines worked out from the model (on when left out) |
 | ` direction ` | ` string \| object ` | No | A base view's direction: a standard view (front, back, top, bottom, left, right, iso, iso\_top\_left, iso\_bottom\_right, iso\_bottom\_left), \{"toward\_eye": \[x, y, z\], "x\_axis": \[x, y, z\]\} or \{"toward\_eye", "up"\} (a camera's); the front when left out |
 | ` flip ` | ` boolean ` | No | A section seen the other way; default: ` false ` |
 | ` hatch ` | ` boolean ` | No | A section's cut faces hatched (on when left out) |
 | ` label ` | ` string ` | No | Its label; the default when left out |
 | ` letter ` | ` string ` | No | A section's or a detail's letter; the next free one when left out |
-| ` line ` | ` array<array<number>> ` | No | A section's line on its parent: two sheet points \[\[x, y\], \[x, y\]\]; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` line ` | ` array ` of (` array ` of (` number `)) | No | A section's line on its parent: two sheet points \[\[x, y\], \[x, y\]\]; minItems: ` 2 `; maxItems: ` 2 ` |
 | ` model_annotations ` | ` boolean ` | No | The model's annotations it sees square on (off when left out) |
 | ` parent ` | ` integer ` | No | The view it comes from (projected, section and detail views) |
 | ` radius ` | ` number ` | No | A detail's circle on its parent: its radius on the sheet, mm |
@@ -55,7 +55,7 @@ Adds a view to a sheet: a base view of the model, or a projected, section or det
 
 ### Structure: ` line `
 
-- ` Array item ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `
 
 ### Structure: ` style `

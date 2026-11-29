@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/tab.window.clean.html"
 }
 
-Clean Window (Present)
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/tab.window.clean.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/tab.window.clean.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/tab.window.clean.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/tab.window.clean.json)
 
 ## Input JSON Schema
 
@@ -21,7 +17,7 @@ Show or hide a design window's chrome for presentation.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` on ` | ` boolean \| null ` | No | True enters presentation mode. If omitted, toggle the current mode. |
-| ` window ` | ` integer \| null ` | No | The target window. Defaults to the last focused window.; minimum: ` 0 `; format: ` "uint32" ` |
+| ` window ` | ` integer \| null ` | No | The target window. Defaults to the last focused window. minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Exact Input JSON Schema
@@ -64,7 +60,7 @@ Show or hide a design window's chrome for presentation.
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` on ` | ` boolean \| null ` | No | True enters presentation mode. If omitted, toggle the current mode. |
-| ` window ` | ` integer \| null ` | No | The target window. Defaults to the last focused window.; minimum: ` 0 `; format: ` "uint32" ` |
+| ` window ` | ` integer \| null ` | No | The target window. Defaults to the last focused window. minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Exact Output JSON Schema

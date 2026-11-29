@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/component.create.html"
 }
 
-New Component
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/component.create.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/component.create.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/component.create.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/component.create.json)
 
 ## Input JSON Schema
 
@@ -20,29 +16,29 @@ Make a new component, in the active component unless \`parent\` says another, an
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` activate ` | ` boolean \| null ` | No | Make it the active component. Default: \`true\`.; default: ` null ` |
-| ` bom_quantity ` | ` string \| null ` | No | What one placement means in a bill of materials, as an expression (\`component.metadata.set\`'s \`bom\_quantity\`). Default: one.; default: ` null ` |
+| ` activate ` | ` boolean \| null ` | No | Make it the active component. Default: \`true\`. default: ` null ` |
+| ` bom_quantity ` | ` string \| null ` | No | What one placement means in a bill of materials, as an expression (\`component.metadata.set\`'s \`bom\_quantity\`). Default: one. default: ` null ` |
 | ` grounded ` | ` boolean ` | No | Ground its placement. Default: \`true\` for the design's first part, \`false\` otherwise. |
-| ` name ` | ` string \| null ` | No | The new component's name. Default: a name made from the design's naming.; default: ` null ` |
-| ` parent ` | ` ComponentRef ` | No | The component to put it in, by id or name. Default: the active one. |
-| ` parent_path ` | ` ParentPath ` | No | The exact placement of the parent to place it by, as occurrence ids from the top of the design (up to 63; none is the design itself). It must belong to the parent. Default: the active placement when the parent is the active component, else the parent's first. |
-| ` virtual ` | ` boolean \| null ` | No | A component with no geometry (grease, paint, a label): listed in bills of materials with its quantity, never active, and nothing can be put in it. Only \`true\`. Default: not virtual.; default: ` null ` |
+| ` name ` | ` string \| null ` | No | The new component's name. Default: a name made from the design's naming. default: ` null ` |
+| ` parent ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The component to put it in, by id or name. Default: the active one. |
+| ` parent_path ` | [` ParentPath `](#input-json-schema-type-parentpath) | No | The exact placement of the parent to place it by, as occurrence ids from the top of the design (up to 63; none is the design itself). It must belong to the parent. Default: the active placement when the parent is the active component, else the parent's first. |
+| ` virtual ` | ` boolean \| null ` | No | A component with no geometry (grease, paint, a label): listed in bills of materials with its quantity, never active, and nothing can be put in it. Only \`true\`. Default: not virtual. default: ` null ` |
 
 
 ### Referenced types
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
 A component's id (a number) or its name.
 
 
-#### ` ParentPath `
+#### Input JSON Schema type ParentPath
 
-` array<integer> `
+` array ` of (` integer `)
 
-An exact placement path: up to 63 occurrence ids from the root down; empty for the design itself.; maxItems: ` 63 `
+An exact placement path: up to 63 occurrence ids from the root down; empty for the design itself. maxItems: ` 63 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 
@@ -131,13 +127,13 @@ What \`component.create\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The new component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer ` | Yes | The new component, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` grounded ` | ` boolean ` | Yes | Whether its placement is grounded. |
 | ` name ` | ` string ` | Yes | Its name. |
-| ` occurrence ` | ` integer \| null ` | Yes | Its placement, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` parent ` | ` integer ` | Yes | The component it is in, by id (0 is the design).; minimum: ` 0 `; format: ` "uint64" ` |
+| ` occurrence ` | ` integer \| null ` | Yes | Its placement, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` parent ` | ` integer ` | Yes | The component it is in, by id (0 is the design). minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

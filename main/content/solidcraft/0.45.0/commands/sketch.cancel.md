@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/sketch.cancel.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.cancel.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.cancel.json)
+
 Cancel Sketch
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.cancel.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.cancel.json)
 
 ## Input JSON Schema
 
@@ -44,12 +42,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 The one Cancel command reports the active receiver's existing reply, without converting model feature ids into drawing object ids or adding a wire tag.
 
-- ` anyOf 1 ` — ` CancelResult `
-- ` anyOf 2 ` — ` Cancelled `
+- ` anyOf 1 ` — [` CancelResult `](#output-json-schema-type-cancelresult)
+- ` anyOf 2 ` — [` Cancelled `](#output-json-schema-type-cancelled)
 
 ### Referenced types
 
-#### ` CancelResult `
+#### Output JSON Schema type CancelResult
 
 ` object `
 
@@ -59,10 +57,10 @@ The one Cancel command reports the active receiver's existing reply, without con
 | --- | --- | --- | --- |
 | ` removed ` | ` boolean ` | Yes |  |
 | ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
-#### ` Cancelled `
+#### Output JSON Schema type Cancelled
 
 ` object `
 

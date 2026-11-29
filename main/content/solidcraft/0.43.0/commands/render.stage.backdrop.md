@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/render.stage.backdrop.html"
 }
 
-Save Physical Render Background
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/render.stage.backdrop.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.stage.backdrop.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/render.stage.backdrop.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.stage.backdrop.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ Fit a floor and a wall, or a curved cyclorama of 24 flat strips, behind the visi
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` kind ` | ` BackdropKind ` | Yes |  |
+| ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry. minimum: ` 0 `; format: ` "uint64" ` |
+| ` kind ` | [` BackdropKind `](#input-json-schema-type-backdropkind) | Yes |  |
 | ` name ` | ` string ` | Yes | The render setup, saved or new. |
-| ` reflectance_linear ` | ` array<number> ` | No | How much light the panels reflect, as linear red, green and blue: each 0 to 1. Default: 0.18 each.; default: ` [0.18, 0.18, 0.18] `; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` replace_stage ` | ` boolean ` | No | Replace a stage the setup already has. Without it, such a setup is refused.; default: ` false ` |
-| ` set ` | ` object ` | No | Changes to the setup before the backdrop is fitted, as \`render.settings.set\` takes them: an object of at most 13 setup fields. Default: none.; default: ` {} ` |
+| ` reflectance_linear ` | ` array ` of (` number `) | No | How much light the panels reflect, as linear red, green and blue: each 0 to 1. Default: 0.18 each. default: ` [0.18, 0.18, 0.18] `; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` replace_stage ` | ` boolean ` | No | Replace a stage the setup already has. Without it, such a setup is refused. default: ` false ` |
+| ` set ` | ` object ` | No | Changes to the setup before the backdrop is fitted, as \`render.settings.set\` takes them: an object of at most 13 setup fields. Default: none. default: ` {} ` |
 
 
 ### Structure: ` reflectance_linear `
@@ -34,9 +30,9 @@ Fit a floor and a wall, or a curved cyclorama of 24 flat strips, behind the visi
 
 ### Referenced types
 
-#### ` BackdropKind `
+#### Input JSON Schema type BackdropKind
 
-` "floor_wall" \| "cyclorama" `
+` "floor_wall" ` \| ` "cyclorama" `
 
 The backdrop's shape.
 
@@ -135,7 +131,7 @@ What \`render.stage.ground\`, \`render.stage.backdrop\` and \`render.stage.clear
 | ` geometry_kind ` | ` string \| null ` | No | A backdrop's shape: \`finite\_floor\_and\_wall\` or \`24\_segment\_polygonal\_cyclorama\`. |
 | ` light_transport ` | ` string \| null ` | No | A backdrop's part in the lighting. |
 | ` limitations ` | ` array \| null ` | No | A backdrop's limits, in sentences. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` limitations `

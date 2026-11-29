@@ -26,9 +26,9 @@ Moves, turns or reorients a part; what is given changes. Its reference: model\_r
 | ` drawing ` | ` string ` | Yes | The cut sheet: its id (D1) or name |
 | ` part ` | ` integer ` | Yes | The part by its id |
 | ` face ` | ` string \| null ` | No | A planar face of its body it is seen along, by its topological name; null for the largest |
-| ` marks ` | ` array<object> ` | No | Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along |
-| ` move ` | ` array<number> ` | No | Moved by this: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` place ` | ` array<number> ` | No | Its new place: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` marks ` | ` array ` of (` object `) | No | Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along |
+| ` move ` | ` array ` of (` number `) | No | Moved by this: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` place ` | ` array ` of (` number `) | No | Its new place: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
 | ` rotation ` | ` number ` | No | Its angle, degrees counter-clockwise |
 | ` turn ` | ` number ` | No | Turned by this many degrees more (90: a quarter turn left) |
 

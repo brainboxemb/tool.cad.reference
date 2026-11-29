@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/body.print_faces.html"
 }
 
-Check Print Faces
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/body.print_faces.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/body.print_faces.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/body.print_faces.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/body.print_faces.json)
 
 ## Input JSON Schema
 
@@ -20,24 +16,24 @@ Say whether bodies have a print face (\`body.print\_face\`), without changing an
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` StringList \| null ` | No | The bodies to check: a name or a list of names. Default: every body of the design. |
+| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies to check: a name or a list of names. Default: every body of the design. |
 
 
 ### Structure: ` bodies `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -91,14 +87,14 @@ What \`body.print\_faces\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` all_set ` | ` boolean ` | Yes | True when at least one body was checked and every one has the status \`set\`. |
-| ` bodies ` | ` array<BodyPrintFace> ` | Yes | Each body checked, in the order asked for (the design's order by default). |
+| ` bodies ` | ` array ` of ([` BodyPrintFace `](#output-json-schema-type-bodyprintface)) | Yes | Each body checked, in the order asked for (the design's order by default). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
 
-- ` Array item ` — ` BodyPrintFace `
+- ` Array item ` — [` BodyPrintFace `](#output-json-schema-type-bodyprintface)
 
 ### Structure: ` param_warnings `
 
@@ -106,7 +102,7 @@ What \`body.print\_faces\` returns.
 
 ### Referenced types
 
-#### ` BodyPrintFace `
+#### Output JSON Schema type BodyPrintFace
 
 ` object `
 
@@ -115,15 +111,15 @@ One body's print face.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body. |
-| ` status ` | ` PrintFaceStatus ` | Yes | Whether it has a print face. |
+| ` status ` | [` PrintFaceStatus `](#output-json-schema-type-printfacestatus) | Yes | Whether it has a print face. |
 | ` face ` | ` string \| null ` | No | The persistent name of the face marked as its print face. Absent for \`none\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` problem ` | ` string \| null ` | No | For \`lost\` only: why the face can't be found. |
 
 
-#### ` PrintFaceStatus `
+#### Output JSON Schema type PrintFaceStatus
 
-` "set" \| "none" \| "lost" `
+` "set" ` \| ` "none" ` \| ` "lost" `
 
 Whether a body has a print face.
 

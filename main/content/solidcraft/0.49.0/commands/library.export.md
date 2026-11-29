@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/library.export.html"
 }
 
-Export Design Library
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/library.export.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/library.export.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/library.export.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/library.export.json)
 
 ## Input JSON Schema
 
@@ -21,11 +17,11 @@ Write the looks assigned in this design and its own physical materials to a libr
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` path ` | ` string ` | Yes | Where to write it: a \`.json\` file. |
-| ` format ` | ` string ` | No | The file format. \`solidcraft-library/1\` refuses a design whose looks or materials have PBR or physical cards, before writing anything.; default: ` "solidcraft-library/2" `; enum: ` ["solidcraft-library/2", "solidcraft-library/1"] ` |
-| ` id ` | ` string ` | No | The library's id, which qualifies each entry's id: lowercase letters, digits, \`.\`, \`\_\` and \`-\`, starting with a letter, at most 64.; default: ` "user.local" ` |
-| ` name ` | ` string ` | No | The library's name: 1 to 128 bytes, without surrounding spaces or control characters.; default: ` "My library" ` |
-| ` overwrite ` | ` boolean ` | No | Replace the file if it exists. Without it, an existing file is refused and left as it is.; default: ` false ` |
-| ` provenance ` | ` object ` | No | Where the entries come from, saved with each entry.; default: ` {"license": "LicenseRef-User-Provided"} ` |
+| ` format ` | ` string ` | No | The file format. \`solidcraft-library/1\` refuses a design whose looks or materials have PBR or physical cards, before writing anything. default: ` "solidcraft-library/2" `; enum: ` ["solidcraft-library/2", "solidcraft-library/1"] ` |
+| ` id ` | ` string ` | No | The library's id, which qualifies each entry's id: lowercase letters, digits, \`.\`, \`\_\` and \`-\`, starting with a letter, at most 64. default: ` "user.local" ` |
+| ` name ` | ` string ` | No | The library's name: 1 to 128 bytes, without surrounding spaces or control characters. default: ` "My library" ` |
+| ` overwrite ` | ` boolean ` | No | Replace the file if it exists. Without it, an existing file is refused and left as it is. default: ` false ` |
+| ` provenance ` | ` object ` | No | Where the entries come from, saved with each entry. default: ` {"license": "LicenseRef-User-Provided"} ` |
 
 
 ### Structure: ` provenance `
@@ -112,19 +108,19 @@ What \`library.export\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | Its size in bytes.; minimum: ` 0 `; format: ` "uint" ` |
+| ` bytes ` | ` integer ` | Yes | Its size in bytes. minimum: ` 0 `; format: ` "uint" ` |
 | ` catalog ` | ` object ` | Yes | The library as written. |
-| ` entries ` | ` integer ` | Yes | How many entries it holds.; minimum: ` 0 `; format: ` "uint" ` |
+| ` entries ` | ` integer ` | Yes | How many entries it holds. minimum: ` 0 `; format: ` "uint" ` |
 | ` path ` | ` string ` | Yes | The file written. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` catalog `
 
-- ` entries ` — ` array<object> ` (required in this object): maxItems: ` 1024 `
+- ` entries ` — ` array ` of (` object `) (required in this object): maxItems: ` 1024 `
     - ` Array item ` — ` object `
-        - ` definition ` — ` object \| object ` (required in this object)
+        - ` definition ` — ` object ` \| ` object ` (required in this object)
             - ` anyOf 1 ` — ` object `
                 - Further nesting: see exact JSON Schema.
             - ` anyOf 2 ` — ` object `

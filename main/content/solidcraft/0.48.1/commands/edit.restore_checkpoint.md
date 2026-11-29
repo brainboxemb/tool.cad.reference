@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/edit.restore_checkpoint.html"
 }
 
-Restore Checkpoint
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/edit.restore_checkpoint.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/edit.restore_checkpoint.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/edit.restore_checkpoint.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/edit.restore_checkpoint.json)
 
 ## Input JSON Schema
 
@@ -20,17 +16,17 @@ Go back to a checkpoint, undo history included; or, with \`forget\`, drop it wit
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` checkpoint ` | ` CheckpointId ` | Yes | The checkpoint, by the id \`edit.checkpoint\` returned. |
-| ` forget ` | ` boolean \| null ` | No | True to drop the checkpoint without going back; later checkpoints stay. Default: false.; default: ` null ` |
+| ` checkpoint ` | [` CheckpointId `](#input-json-schema-type-checkpointid) | Yes | The checkpoint, by the id \`edit.checkpoint\` returned. |
+| ` forget ` | ` boolean \| null ` | No | True to drop the checkpoint without going back; later checkpoints stay. Default: false. default: ` null ` |
 
 
 ### Referenced types
 
-#### ` CheckpointId `
+#### Input JSON Schema type CheckpointId
 
 ` integer `
 
-A checkpoint's id, from edit.checkpoint.; minimum: ` 0 `
+A checkpoint's id, from edit.checkpoint. minimum: ` 0 `
 
 
 ### Exact Input JSON Schema
@@ -77,9 +73,9 @@ What \`edit.checkpoint\` and \`edit.restore\_checkpoint\` return.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` checkpoint ` | ` integer ` | Yes | The checkpoint's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` checkpoint ` | ` integer ` | Yes | The checkpoint's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` restored ` | ` boolean \| null ` | No | \`edit.restore\_checkpoint\` only: true when the design went back to it, false when it was dropped (\`forget\`). |
 
 

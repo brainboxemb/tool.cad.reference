@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/drawing.revision.tag.add.html"
 }
 
-Add Revision Tag
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.revision.tag.add.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.revision.tag.add.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.revision.tag.add.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.revision.tag.add.json)
 
 ## Input JSON Schema
 
@@ -20,10 +16,10 @@ What \`drawing.revision.tag.add\` takes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array<number> ` | Yes | Its centre, in paper millimetres from the sheet's lower-left corner.; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` row ` | ` RevisionRowId ` | Yes |  |
+| ` at ` | ` array ` of (` number `) | Yes | Its centre, in paper millimetres from the sheet's lower-left corner. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` row ` | [` RevisionRowId `](#input-json-schema-type-revisionrowid) | Yes |  |
 | ` sheet ` | ` string ` | Yes | The sheet, by id or name. |
-| ` size_mm ` | ` number ` | No | The length of its side, 1 to 50 mm (default 8.3, which shows a revision 2.5 mm high).; format: ` "double" ` |
+| ` size_mm ` | ` number ` | No | The length of its side, 1 to 50 mm (default 8.3, which shows a revision 2.5 mm high). format: ` "double" ` |
 | ` text ` | ` string ` | No | Shown in place of its row's revision. |
 
 
@@ -33,11 +29,11 @@ What \`drawing.revision.tag.add\` takes.
 
 ### Referenced types
 
-#### ` RevisionRowId `
+#### Input JSON Schema type RevisionRowId
 
 ` string `
 
-A revision row's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A revision row's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
 ### Exact Input JSON Schema
@@ -101,17 +97,17 @@ What the revision commands return.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` next ` | ` string \| null ` | Yes | The revision the next row gets, or none when nothing follows the highest. |
-| ` rows ` | ` array<RowResult> ` | Yes | Every row, the oldest first: the newest is the drawing's revision. |
-| ` changed ` | ` array<string> ` | No | What an edit changed. |
+| ` rows ` | ` array ` of ([` RowResult `](#output-json-schema-type-rowresult)) | Yes | Every row, the oldest first: the newest is the drawing's revision. |
+| ` changed ` | ` array ` of (` string `) | No | What an edit changed. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` issued ` | ` array<RowResult> ` | No | The issued history, the oldest first: each copy as it read when issued. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` issued ` | ` array ` of ([` RowResult `](#output-json-schema-type-rowresult)) | No | The issued history, the oldest first: each copy as it read when issued. |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 | ` row ` | ` string \| null ` | No | The row added, changed or deleted. |
 | ` tag ` | ` string \| null ` | No | The tag added, changed or deleted. |
-| ` tags ` | ` array<TagResult> ` | No | Every revision tag on the drawing's sheets. |
-| ` tags_lost ` | ` array<string> ` | No | The tags a deleted row leaves showing the revision they had, marked lost. |
-| ` version ` | ` VersionResult \| null ` | No | What \`drawing.revise\` issued against, when there is a version to name. |
-| ` warnings ` | ` array<string> ` | No | A revision in letters with a letter the lettering skips, kept as typed. |
+| ` tags ` | ` array ` of ([` TagResult `](#output-json-schema-type-tagresult)) | No | Every revision tag on the drawing's sheets. |
+| ` tags_lost ` | ` array ` of (` string `) | No | The tags a deleted row leaves showing the revision they had, marked lost. |
+| ` version ` | [` VersionResult `](#output-json-schema-type-versionresult) \| ` null ` | No | What \`drawing.revise\` issued against, when there is a version to name. |
+| ` warnings ` | ` array ` of (` string `) | No | A revision in letters with a letter the lettering skips, kept as typed. |
 
 
 ### Structure: ` changed `
@@ -120,7 +116,7 @@ What the revision commands return.
 
 ### Structure: ` issued `
 
-- ` Array item ` — ` RowResult `
+- ` Array item ` — [` RowResult `](#output-json-schema-type-rowresult)
 
 ### Structure: ` param_warnings `
 
@@ -128,11 +124,11 @@ What the revision commands return.
 
 ### Structure: ` rows `
 
-- ` Array item ` — ` RowResult `
+- ` Array item ` — [` RowResult `](#output-json-schema-type-rowresult)
 
 ### Structure: ` tags `
 
-- ` Array item ` — ` TagResult `
+- ` Array item ` — [` TagResult `](#output-json-schema-type-tagresult)
 
 ### Structure: ` tags_lost `
 
@@ -140,7 +136,7 @@ What the revision commands return.
 
 ### Structure: ` version `
 
-- ` anyOf 1 ` — ` VersionResult `
+- ` anyOf 1 ` — [` VersionResult `](#output-json-schema-type-versionresult)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` warnings `
@@ -149,7 +145,7 @@ What the revision commands return.
 
 ### Referenced types
 
-#### ` RowResult `
+#### Output JSON Schema type RowResult
 
 ` object `
 
@@ -165,10 +161,10 @@ One row, as the revision table shows it.
 | ` revision ` | ` string ` | Yes |  |
 | ` row ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` version ` | ` VersionResult \| null ` | No | An issued copy's: the design it was issued from, when there is a version to name. |
+| ` version ` | [` VersionResult `](#output-json-schema-type-versionresult) \| ` null ` | No | An issued copy's: the design it was issued from, when there is a version to name. |
 
 
-#### ` TagResult `
+#### Output JSON Schema type TagResult
 
 ` object `
 
@@ -176,7 +172,7 @@ One revision tag.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` lost ` | ` boolean ` | Yes | Its row was deleted. |
 | ` row ` | ` string ` | Yes |  |
 | ` sheet ` | ` string ` | Yes |  |
@@ -186,7 +182,7 @@ One revision tag.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` VersionResult `
+#### Output JSON Schema type VersionResult
 
 ` object `
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/explode.list.html"
 }
 
-List Exploded Views
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/explode.list.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/explode.list.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/explode.list.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/explode.list.json)
 
 ## Input JSON Schema
 
@@ -39,8 +35,8 @@ What \`explode.list\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` views ` | ` array<ExplodedViewInfo> ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` views ` | ` array ` of ([` ExplodedViewInfo `](#output-json-schema-type-explodedviewinfo)) | Yes |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -49,11 +45,11 @@ What \`explode.list\` returns.
 
 ### Structure: ` views `
 
-- ` Array item ` — ` ExplodedViewInfo `
+- ` Array item ` — [` ExplodedViewInfo `](#output-json-schema-type-explodedviewinfo)
 
 ### Referenced types
 
-#### ` ExplodedViewInfo `
+#### Output JSON Schema type ExplodedViewInfo
 
 ` object `
 
@@ -62,7 +58,7 @@ An exploded view, as the design saves it.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` moves ` | ` array<array<not specified>> ` | Yes | \[occurrence id, translation in mm\] pairs. |
+| ` moves ` | ` array ` of (` array<not specified> `) | Yes | \[occurrence id, translation in mm\] pairs. |
 | ` name ` | ` string ` | Yes |  |
 
 

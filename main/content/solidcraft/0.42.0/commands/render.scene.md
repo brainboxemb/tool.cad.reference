@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.42.0/commands/render.scene.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/render.scene.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/render.scene.json)
+
 Inspect Render Scene
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/render.scene.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/render.scene.json)
 
 ## Input JSON Schema
 

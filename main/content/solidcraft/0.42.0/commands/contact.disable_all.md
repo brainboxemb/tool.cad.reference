@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/contact.disable_all.html"
 }
 
-Disable Contact
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/contact.disable_all.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/contact.disable_all.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/contact.disable_all.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/contact.disable_all.json)
 
 ## Input JSON Schema
 
@@ -41,7 +37,7 @@ What \`contact.enable\_sets\`, \`contact.enable\_all\` and \`contact.disable\_al
 | --- | --- | --- | --- |
 | ` enabled ` | ` boolean ` | Yes | Whether contact is on. |
 | ` all ` | ` boolean \| null ` | No | From \`contact.enable\_all\`: always true, every occurrence takes part. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

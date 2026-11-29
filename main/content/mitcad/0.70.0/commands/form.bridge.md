@@ -23,7 +23,7 @@ Joins two openings, or two runs of open edges of as many edges each, with a stri
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "form.bridge" ` | Yes |  |
-| ` edges ` | ` array<array<integer>> ` | Yes | The boundary edges of both sides; the runs they make along the boundary are the two sides |
+| ` edges ` | ` array ` of (` array ` of (` integer `)) | Yes | The boundary edges of both sides; the runs they make along the boundary are the two sides |
 | ` form ` | ` string ` | Yes | The Form (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` loops ` | ` boolean ` | No | Each edge stands for the whole opening it lies on: one edge a side is enough; default: ` false ` |
 | ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag; default: ` false ` |
@@ -32,7 +32,7 @@ Joins two openings, or two runs of open edges of as many edges each, with a stri
 
 ### Structure: ` edges `
 
-- ` Array item ` — ` array<integer> `: An edge: \[a, b\], its two vertices' ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them); minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of (` integer `): An edge: \[a, b\], its two vertices' ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them); minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` integer `
 
 ### Upstream examples (not replay-verified)

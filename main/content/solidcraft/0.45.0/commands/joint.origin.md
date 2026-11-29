@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/joint.origin.html"
 }
 
-Joint Origin
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/joint.origin.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/joint.origin.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/joint.origin.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/joint.origin.json)
 
 ## Input JSON Schema
 
@@ -20,85 +16,85 @@ Make a named joint origin: a frame on a face, a round edge, an edge, a point, or
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` axis ` | ` OriginAxis ` | No | The axis to sit on: \`X\`, \`Y\` or \`Z\`, \`o:\<ids\>/origin/\<item\>\` (a placement's origin axis), a construction axis's name, or an axis definition object. Read when no \`edge\` or \`point\` is given, after \`plane\`. |
-| ` body ` | ` string \| null ` | No | With a face or circle given by its name: the body the face is on.; default: ` null ` |
-| ` circle ` | ` OriginFace ` | No | The centre of a round end: a point on its wall or rim, the end's centre, or the round face's name. |
-| ` corner ` | ` WorldPoint \| null ` | No | With \`edge\`: a point near one end of the edge, for the corner there (x and y along its two edges into the face), found again by name. |
-| ` edge ` | ` WorldPoint ` | No | A point on an edge of a planar face: the edge's middle, z out of the face, y into it. |
+| ` axis ` | [` OriginAxis `](#input-json-schema-type-originaxis) | No | The axis to sit on: \`X\`, \`Y\` or \`Z\`, \`o:\<ids\>/origin/\<item\>\` (a placement's origin axis), a construction axis's name, or an axis definition object. Read when no \`edge\` or \`point\` is given, after \`plane\`. |
+| ` body ` | ` string \| null ` | No | With a face or circle given by its name: the body the face is on. default: ` null ` |
+| ` circle ` | [` OriginFace `](#input-json-schema-type-originface) | No | The centre of a round end: a point on its wall or rim, the end's centre, or the round face's name. |
+| ` corner ` | [` WorldPoint `](#input-json-schema-type-worldpoint) \| ` null ` | No | With \`edge\`: a point near one end of the edge, for the corner there (x and y along its two edges into the face), found again by name. |
+| ` edge ` | [` WorldPoint `](#input-json-schema-type-worldpoint) | No | A point on an edge of a planar face: the edge's middle, z out of the face, y into it. |
 | ` end ` | ` string ` | No | With \`circle\`: the end, by the name of the face across its rim there. Default: the end nearer the pick. Refused for any other origin; for a circle given as a point with \`z\` it is not checked. |
-| ` face ` | ` OriginFace ` | No | The centre of a planar face: a point on it, or its name. The first of \`face\` and \`circle\` given by name wins; then the first given as a point of \`face\`, \`circle\`, \`edge\` and \`point\`. |
-| ` frame ` | ` OriginFrame ` | No | An explicit frame, read only when no point is given in \`face\`, \`circle\`, \`edge\` or \`point\`. |
-| ` name ` | ` string \| null ` | No | The origin's name. Default: \`Joint Origin\` and the first number no origin's name has. Blank text gives the default. A name already taken is refused.; default: ` null ` |
-| ` occurrence ` | ` OccurrenceKey ` | No | The occurrence the origin is on, by id or name. Default: found from the point, or the named face's component. |
-| ` on ` | ` WorldPoint \| null ` | No | With \`edge\`: a point on the face to use. Default: the larger planar face beside the edge. |
-| ` path ` | ` OccurrencePath \| null ` | No | The placement picked on: occurrence ids from the top of the assembly down, ending at \`occurrence\`, so a part in a sub-assembly placed more than once is on that copy. Default: the occurrence's first placement, or with no occurrence the placement nearest the pick. |
-| ` plane ` | ` OriginPlane ` | No | The plane to sit on: \`XY\`, \`XZ\` or \`YZ\` (the design's own), \`o:\<ids\>/origin/\<item\>\` (a placement's origin plane), a construction plane's name, or a plane definition object. Read before the other keys: an origin with \`plane\` sits on the plane. |
-| ` point ` | ` WorldPoint ` | No | A point: the frame's origin there, z along \`z\` (default: the world's z), x along \`x\`. |
-| ` x ` | ` OriginX \| null ` | No | The frame's x, its turn about z: a direction, a face's name or \{face\}. Read for a \`face\`, a \`circle\` and a \`point\` (a direction there). Default: chosen from z alone, or the x the face's frame has now. |
-| ` z ` | ` WorldDirection \| null ` | No | The frame's z, a direction in world coordinates, instead of the face's normal. Read for an \`edge\` (then along the edge when it runs that way), a \`circle\` given as a point (the way out of its end) and a \`point\`. |
+| ` face ` | [` OriginFace `](#input-json-schema-type-originface) | No | The centre of a planar face: a point on it, or its name. The first of \`face\` and \`circle\` given by name wins; then the first given as a point of \`face\`, \`circle\`, \`edge\` and \`point\`. |
+| ` frame ` | [` OriginFrame `](#input-json-schema-type-originframe) | No | An explicit frame, read only when no point is given in \`face\`, \`circle\`, \`edge\` or \`point\`. |
+| ` name ` | ` string \| null ` | No | The origin's name. Default: \`Joint Origin\` and the first number no origin's name has. Blank text gives the default. A name already taken is refused. default: ` null ` |
+| ` occurrence ` | [` OccurrenceKey `](#input-json-schema-type-occurrencekey) | No | The occurrence the origin is on, by id or name. Default: found from the point, or the named face's component. |
+| ` on ` | [` WorldPoint `](#input-json-schema-type-worldpoint) \| ` null ` | No | With \`edge\`: a point on the face to use. Default: the larger planar face beside the edge. |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) \| ` null ` | No | The placement picked on: occurrence ids from the top of the assembly down, ending at \`occurrence\`, so a part in a sub-assembly placed more than once is on that copy. Default: the occurrence's first placement, or with no occurrence the placement nearest the pick. |
+| ` plane ` | [` OriginPlane `](#input-json-schema-type-originplane) | No | The plane to sit on: \`XY\`, \`XZ\` or \`YZ\` (the design's own), \`o:\<ids\>/origin/\<item\>\` (a placement's origin plane), a construction plane's name, or a plane definition object. Read before the other keys: an origin with \`plane\` sits on the plane. |
+| ` point ` | [` WorldPoint `](#input-json-schema-type-worldpoint) | No | A point: the frame's origin there, z along \`z\` (default: the world's z), x along \`x\`. |
+| ` x ` | [` OriginX `](#input-json-schema-type-originx) \| ` null ` | No | The frame's x, its turn about z: a direction, a face's name or \{face\}. Read for a \`face\`, a \`circle\` and a \`point\` (a direction there). Default: chosen from z alone, or the x the face's frame has now. |
+| ` z ` | [` WorldDirection `](#input-json-schema-type-worlddirection) \| ` null ` | No | The frame's z, a direction in world coordinates, instead of the face's normal. Read for an \`edge\` (then along the edge when it runs that way), a \`circle\` given as a point (the way out of its end) and a \`point\`. |
 
 
 ### Structure: ` corner `
 
-- ` anyOf 1 ` — ` WorldPoint `
+- ` anyOf 1 ` — [` WorldPoint `](#input-json-schema-type-worldpoint)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` on `
 
-- ` anyOf 1 ` — ` WorldPoint `
+- ` anyOf 1 ` — [` WorldPoint `](#input-json-schema-type-worldpoint)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` path `
 
-- ` anyOf 1 ` — ` OccurrencePath `
+- ` anyOf 1 ` — [` OccurrencePath `](#input-json-schema-type-occurrencepath)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` x `
 
-- ` anyOf 1 ` — ` OriginX `
+- ` anyOf 1 ` — [` OriginX `](#input-json-schema-type-originx)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` z `
 
-- ` anyOf 1 ` — ` WorldDirection `
+- ` anyOf 1 ` — [` WorldDirection `](#input-json-schema-type-worlddirection)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` OccurrenceKey `
+#### Input JSON Schema type OccurrenceKey
 
 ` number \| string `
 
 An occurrence by id or name (0 or \`root\`: the root), or the name of a component: its first occurrence.
 
 
-#### ` OccurrencePath `
+#### Input JSON Schema type OccurrencePath
 
-` array<integer> `
+` array ` of (` integer `)
 
-An exact placement path: 1 to 64 occurrence ids from the root down.; minItems: ` 1 `; maxItems: ` 64 `
+An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 
-#### ` OriginAxis `
+#### Input JSON Schema type OriginAxis
 
-` string \| object `
+` string ` \| ` object `
 
 An axis to sit on: "X", "Y" or "Z", "o:\<ids\>/origin/\<item\>" (a placement's origin axis), a construction axis's name, or an axis definition object.
 
 - ` anyOf 1 ` — ` string `: minLength: ` 1 `
 - ` anyOf 2 ` — ` object `
 
-#### ` OriginFace `
+#### Input JSON Schema type OriginFace
 
-` WorldPoint \| string `
+[` WorldPoint `](#input-json-schema-type-worldpoint) \| ` string `
 
 A point in world coordinates, or a face's name as model.faces lists it (1 to 16384 characters).
 
-- ` anyOf 1 ` — ` WorldPoint `
+- ` anyOf 1 ` — [` WorldPoint `](#input-json-schema-type-worldpoint)
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `
 
-#### ` OriginFrame `
+#### Input JSON Schema type OriginFrame
 
 ` object `
 
@@ -106,53 +102,53 @@ An explicit frame in world coordinates.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` origin ` | ` WorldPoint ` | Yes | The frame's origin. |
-| ` z ` | ` WorldDirection ` | Yes | The frame's z axis. |
-| ` x ` | ` WorldDirection ` | No | The frame's x axis. Default: chosen from z. |
+| ` origin ` | [` WorldPoint `](#input-json-schema-type-worldpoint) | Yes | The frame's origin. |
+| ` z ` | [` WorldDirection `](#input-json-schema-type-worlddirection) | Yes | The frame's z axis. |
+| ` x ` | [` WorldDirection `](#input-json-schema-type-worlddirection) | No | The frame's x axis. Default: chosen from z. |
 
 
-#### ` OriginPlane `
+#### Input JSON Schema type OriginPlane
 
-` string \| object `
+` string ` \| ` object `
 
 A plane to sit on: "XY", "XZ" or "YZ" (the design's own), "o:\<ids\>/origin/\<item\>" (a placement's origin plane), a construction plane's name, or a plane definition object.
 
 - ` anyOf 1 ` — ` string `: minLength: ` 1 `
 - ` anyOf 2 ` — ` object `
 
-#### ` OriginX `
+#### Input JSON Schema type OriginX
 
-` WorldDirection \| string \| object `
+[` WorldDirection `](#input-json-schema-type-worlddirection) \| ` string ` \| ` object `
 
 A direction \[x, y, z\] in world coordinates (for a point origin also \{x, y, z\}), a face's name, or \{face: a point on a face of the origin's component, or its name\}: a direction, the way to another hole's axis or a plane's normal.
 
-- ` anyOf 1 ` — ` WorldDirection `
+- ` anyOf 1 ` — [` WorldDirection `](#input-json-schema-type-worlddirection)
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `
 - ` anyOf 3 ` — ` object `
-    - ` face ` — ` WorldPoint \| string ` (required in this object)
-        - ` anyOf 1 ` — ` WorldPoint `
+    - ` face ` — [` WorldPoint `](#input-json-schema-type-worldpoint) \| ` string ` (required in this object)
+        - ` anyOf 1 ` — [` WorldPoint `](#input-json-schema-type-worldpoint)
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `
 
-#### ` WorldDirection `
+#### Input JSON Schema type WorldDirection
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A direction \[x, y, z\] or \{x, y, z\} of numbers below 1e9 in size, not the zero vector.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object)
     - ` y ` — ` number ` (required in this object)
     - ` z ` — ` number ` (required in this object)
 
-#### ` WorldPoint `
+#### Input JSON Schema type WorldPoint
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point \[x, y, z\] in mm, or \{x, y, z\}, each number below 1e9 in size.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object)
@@ -511,7 +507,7 @@ What \`joint.origin\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` origin ` | ` string ` | Yes | The new joint origin's name, as joints take it for a side. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

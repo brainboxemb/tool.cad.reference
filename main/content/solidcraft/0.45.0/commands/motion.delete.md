@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/motion.delete.html"
 }
 
-Delete Motion Study
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/motion.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/motion.delete.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/motion.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/motion.delete.json)
 
 ## Input JSON Schema
 
@@ -56,7 +52,7 @@ What \`motion.delete\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` deleted ` | ` string ` | Yes | The deleted study's name. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/timeline.ungroup.html"
 }
 
-Remove Feature Folders
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/timeline.ungroup.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/timeline.ungroup.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/timeline.ungroup.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/timeline.ungroup.json)
 
 ## Input JSON Schema
 
@@ -20,24 +16,24 @@ Remove timeline folders. The features, joints and folders in them stay in the ti
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` group ` | ` FolderId ` | No | One folder to remove, by id. Ignored when \`groups\` is given; \`null\` is refused. |
-| ` groups ` | ` FoldersToRemove ` | No | Folders to remove, by id: 1 to 10000. \`null\` is refused. |
+| ` group ` | [` FolderId `](#input-json-schema-type-folderid) | No | One folder to remove, by id. Ignored when \`groups\` is given; \`null\` is refused. |
+| ` groups ` | [` FoldersToRemove `](#input-json-schema-type-folderstoremove) | No | Folders to remove, by id: 1 to 10000. \`null\` is refused. |
 
 
 ### Referenced types
 
-#### ` FolderId `
+#### Input JSON Schema type FolderId
 
 ` integer `
 
-A timeline folder, by id.; minimum: ` 0 `
+A timeline folder, by id. minimum: ` 0 `
 
 
-#### ` FoldersToRemove `
+#### Input JSON Schema type FoldersToRemove
 
-` array<integer> `
+` array ` of (` integer `)
 
-Timeline folders, by id.; minItems: ` 1 `; maxItems: ` 10000 `
+Timeline folders, by id. minItems: ` 1 `; maxItems: ` 10000 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `
 
@@ -100,9 +96,9 @@ What \`timeline.ungroup\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` groups ` | ` array<integer> ` | Yes | The folders removed, by id, each once. |
+| ` groups ` | ` array ` of (` integer `) | Yes | The folders removed, by id, each once. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` groups `

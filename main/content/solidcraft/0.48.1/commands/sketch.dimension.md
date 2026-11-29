@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/sketch.dimension.html"
 }
 
-Sketch Dimension
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.dimension.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.dimension.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.dimension.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.dimension.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Dimension one or two sketch entities: a length, distance, radius, diameter, angl
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` entities ` | ` DimensionEntities ` | Yes | The entities to dimension, one or two. |
+| ` entities ` | [` DimensionEntities `](#input-json-schema-type-dimensionentities) | Yes | The entities to dimension, one or two. |
 | ` driven ` | ` boolean ` | No | True to place a driven (reference) dimension: it measures, has no parameter and does not constrain. Default: false. |
 | ` half_axes ` | ` boolean ` | No | For an ellipse with type auto: true gives the half-axis \`text\_at\` picks, false the minor radius wherever \`text\_at\` is. Default: true. |
 | ` if_redundant ` | ` string ` | No | \`driven\` (any case): when the sketch already determines the dimension, place it as a driven (reference) dimension instead of refusing it; the reply then has \`redundant\` and \`determined\_by\`. Any other text refuses it. Read only when the dimension turns out to be determined, and not for a driven dimension. |
@@ -28,68 +24,68 @@ Dimension one or two sketch entities: a length, distance, radius, diameter, angl
 | ` previous_axis ` | ` string ` | No | For an ellipse with type auto: \`major\` or \`minor\`, the half-axis an earlier placement chose, kept while \`text\_at\` is near the boundary between them (any case; other text is ignored). |
 | ` scale_about_origin ` | ` boolean ` | No | Scale about the sketch origin even when the drawing is free. Default: false. Not read for a driven dimension. |
 | ` scale_sketch ` | ` boolean ` | No | When this is the sketch's first length dimension and nothing in the sketch fixes a size (no other driving length dimension, nothing fixed or projected), scale the whole sketch to the value instead of distorting it (the reply's \`scaled\` is the factor). A free drawing uses its own centre. A drawing tied to the origin scales about the origin. Default: false. Not read for a driven dimension. |
-| ` sketch ` | ` SketchTarget ` | No | The sketch (default: the one being edited). |
-| ` text_at ` | ` Point2 ` | No | Where the dimension's text goes, in sketch coordinates \[x, y\] (mm): with type auto it also chooses what is measured (horizontal or vertical distance, an angle's sector, an ellipse's half-axis). |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) | No | The sketch (default: the one being edited). |
+| ` text_at ` | [` Point2 `](#input-json-schema-type-point2) | No | Where the dimension's text goes, in sketch coordinates \[x, y\] (mm): with type auto it also chooses what is measured (horizontal or vertical distance, an angle's sector, an ellipse's half-axis). |
 | ` type ` | ` string ` | No | What to measure, in any case: auto (the default: from the entities and where \`text\_at\` is), distance, horizontal (or distance\_x), vertical (or distance\_y), length, radius, diameter, major or minor (an ellipse's half-axis), angle, sweep (an arc's angle), arc\_length (arclength), overall\_length (a slot's overall length), offset. Other text is no known type: the entities' default measure (a length or a radius), with no choice by \`text\_at\`. |
-| ` value ` | ` LengthExpr ` | No | The dimension's value: a number (in the design's units, or degrees for an angle) or an expression such as \`"width / 2"\` or \`"50 mm"\`; or \`name = expression\` (also \`#name = expression\`), which adds the user parameter \`name\` and dimensions with it (refused when the name is taken or reserved; the reply's \`defined\` names it). Default: what the geometry measures now. Not read for a driven dimension, which has no value (a definition is refused there). |
+| ` value ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | No | The dimension's value: a number (in the design's units, or degrees for an angle) or an expression such as \`"width / 2"\` or \`"50 mm"\`; or \`name = expression\` (also \`#name = expression\`), which adds the user parameter \`name\` and dimensions with it (refused when the name is taken or reserved; the reply's \`defined\` names it). Default: what the geometry measures now. Not read for a driven dimension, which has no value (a definition is refused there). |
 
 
 ### Referenced types
 
-#### ` DimensionEntities `
+#### Input JSON Schema type DimensionEntities
 
-` string \| array<string \| object \| object> `
+` string ` \| ` array ` of (` string ` \| ` object ` \| ` object `)
 
 One or two entities: a curve or point id (\`l1\`, \`p3\`, \`l1.start\`, \`c1.center\`), \`x\` or \`y\` (a sketch axis), \`mid:\<line id\>\` (a line's midpoint), or a model edge \`\{edge: \[x, y, z\], body?\}\` or vertex \`\{vertex: \[x, y, z\], body?\}\`, projected into the sketch first and measured there. One id may be given as text instead of a list.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string \| object \| object> `: minItems: ` 1 `; maxItems: ` 2 `
-    - ` Array item ` — ` string \| object \| object `
+- ` anyOf 2 ` — ` array ` of (` string ` \| ` object ` \| ` object `): minItems: ` 1 `; maxItems: ` 2 `
+    - ` Array item ` — ` string ` \| ` object ` \| ` object `
         - ` anyOf 1 ` — ` string `
         - ` anyOf 2 ` — ` object `
             - ` body ` — ` string `: The body's name. Default: any body. Text only; anything else is read as left out.
-            - ` edge ` — ` Point3 ` (required in this object)
+            - ` edge ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
         - ` anyOf 3 ` — ` object `
             - ` body ` — ` string `: The body's name. Default: any body. Text only; anything else is read as left out.
-            - ` vertex ` — ` Point3 ` (required in this object)
+            - ` vertex ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -323,7 +319,7 @@ What \`sketch.dimension\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` measured ` | ` number ` | Yes | What the dimension measures on the solved sketch, in \`unit\`.; format: ` "double" ` |
+| ` measured ` | ` number ` | Yes | What the dimension measures on the solved sketch, in \`unit\`. format: ` "double" ` |
 | ` param ` | ` string \| null ` | Yes | The parameter that holds the dimension's value (\`d1\`, or the name a \`name = expression\` value defined); null for a driven dimension, which has none. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` type ` | ` string ` | Yes | What the dimension is: \`LinearDimension\`, \`RadialDimension\`, \`DiameterDimension\`, \`AngularDimension\`, \`ArcLengthDimension\` or \`LinearDiameterDimension\`; for a 3D sketch's dimension (#10608), \`length\`, \`distance\`, \`distance\_x\`, \`distance\_y\`, \`distance\_z\`, \`angle\` or \`radius\`. |
@@ -336,9 +332,9 @@ What \`sketch.dimension\` returns.
 | ` driven ` | ` boolean \| null ` | No | \`true\` for a driven (reference) dimension, as asked or placed instead of a redundant one. Absent for a driving one. |
 | ` expression ` | ` string \| null ` | No | The parameter's expression, as the design stores it, in the design's units (a driving dimension only). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` redundant ` | ` boolean \| null ` | No | \`true\` when the sketch already determined the dimension and \`if\_redundant\` was \`driven\`: it was placed as a driven dimension. |
-| ` scaled ` | ` number \| null ` | No | The factor the whole sketch was scaled by (\`scale\_sketch\`), when it was.; format: ` "double" ` |
+| ` scaled ` | ` number \| null ` | No | The factor the whole sketch was scaled by (\`scale\_sketch\`), when it was. format: ` "double" ` |
 
 
 ### Structure: ` determined_by `

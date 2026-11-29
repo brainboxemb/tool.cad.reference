@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/render.lights.mute.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/render.lights.mute.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/render.lights.mute.json)
+
 Mute Light
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/render.lights.mute.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/render.lights.mute.json)
 
 ## Input JSON Schema
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/tab.window.list.html"
 }
 
-List Windows
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/tab.window.list.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/tab.window.list.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/tab.window.list.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/tab.window.list.json)
 
 ## Input JSON Schema
 
@@ -37,12 +33,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 The checked request from the engine or the current windows from its host.
 
-- ` anyOf 1 ` — ` TabWindowListResult `
-- ` anyOf 2 ` — ` TabWindowListParams `
+- ` anyOf 1 ` — [` TabWindowListResult `](#output-json-schema-type-tabwindowlistresult)
+- ` anyOf 2 ` — [` TabWindowListParams `](#output-json-schema-type-tabwindowlistparams)
 
 ### Referenced types
 
-#### ` TabWindowGeometry `
+#### Output JSON Schema type TabWindowGeometry
 
 ` object `
 
@@ -59,7 +55,7 @@ The geometry of a native window in logical points.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` TabWindowInfo `
+#### Output JSON Schema type TabWindowInfo
 
 ` object `
 
@@ -72,13 +68,13 @@ One window in \`tab.window.list\`.
 | ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
 | ` layout ` | ` string ` | Yes | The layout name, or \`custom\` for a layout that is not a preset. |
 | ` level ` | ` string ` | Yes | The window's chrome level. |
-| ` placement ` | ` TabWindowGeometry \| null ` | Yes |  |
+| ` placement ` | [` TabWindowGeometry `](#output-json-schema-type-tabwindowgeometry) \| ` null ` | Yes |  |
 | ` tool_window ` | ` boolean ` | Yes |  |
-| ` views ` | ` array<integer> ` | Yes |  |
+| ` views ` | ` array ` of (` integer `) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` TabWindowListParams `
+#### Output JSON Schema type TabWindowListParams
 
 ` object `
 
@@ -89,7 +85,7 @@ List the windows of the active design.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` TabWindowListResult `
+#### Output JSON Schema type TabWindowListResult
 
 ` object `
 
@@ -97,7 +93,7 @@ The windows that currently belong to the active design.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` windows ` | ` array<TabWindowInfo> ` | Yes |  |
+| ` windows ` | ` array ` of ([` TabWindowInfo `](#output-json-schema-type-tabwindowinfo)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/view.render_focus.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/view.render_focus.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/view.render_focus.json)
+
 Render Focus View
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/view.render_focus.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/view.render_focus.json)
 
 ## Input JSON Schema
 

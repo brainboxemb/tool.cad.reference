@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.42.0/commands/solid.pattern.rectangular.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/solid.pattern.rectangular.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/solid.pattern.rectangular.json)
+
 Rectangular Pattern
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/solid.pattern.rectangular.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/solid.pattern.rectangular.json)
 
 ## Input JSON Schema
 

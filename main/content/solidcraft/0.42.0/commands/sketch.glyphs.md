@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/sketch.glyphs.html"
 }
 
-Constraint Glyphs
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.glyphs.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.glyphs.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.glyphs.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.glyphs.json)
 
 ## Input JSON Schema
 
@@ -20,19 +16,19 @@ List every constraint of a sketch with where its glyph is drawn (sketch coordina
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -86,12 +82,12 @@ What \`sketch.glyphs\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` conflicts ` | ` array<string> ` | Yes | The ids of the constraints that fail. |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left.; minimum: ` 0 `; format: ` "uint" ` |
+| ` conflicts ` | ` array ` of (` string `) | Yes | The ids of the constraints that fail. |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left. minimum: ` 0 `; format: ` "uint" ` |
 | ` fully_constrained ` | ` boolean ` | Yes | Whether nothing is left free. |
-| ` glyphs ` | ` array<Glyph> ` | Yes | Its constraints, in order. |
-| ` sketch ` | ` integer ` | Yes | The sketch's feature id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` glyphs ` | ` array ` of ([` Glyph `](#output-json-schema-type-glyph)) | Yes | Its constraints, in order. |
+| ` sketch ` | ` integer ` | Yes | The sketch's feature id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` conflicts `
@@ -100,7 +96,7 @@ What \`sketch.glyphs\` returns.
 
 ### Structure: ` glyphs `
 
-- ` Array item ` — ` Glyph `
+- ` Array item ` — [` Glyph `](#output-json-schema-type-glyph)
 
 ### Structure: ` param_warnings `
 
@@ -108,7 +104,7 @@ What \`sketch.glyphs\` returns.
 
 ### Referenced types
 
-#### ` Glyph `
+#### Output JSON Schema type Glyph
 
 ` object `
 
@@ -116,7 +112,7 @@ One constraint of \`sketch.glyphs\`, with where its glyph goes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array \| null ` | Yes | Where to draw the glyph, \[x, y\] in sketch coordinates; \`null\` when it has no place.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array \| null ` | Yes | Where to draw the glyph, \[x, y\] in sketch coordinates; \`null\` when it has no place. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` dimension ` | ` boolean ` | Yes | Whether it is a dimension. |
 | ` driven ` | ` boolean ` | Yes | Whether it is driven (it measures; it does not constrain). |
 | ` failing ` | ` boolean ` | Yes | Whether it is one of the constraints the solver could not satisfy. |
@@ -124,7 +120,7 @@ One constraint of \`sketch.glyphs\`, with where its glyph goes.
 | ` name ` | ` string ` | Yes | Its kind, such as \`Horizontal\` or \`Radius\`. |
 | ` param ` | ` string \| null ` | Yes | The parameter a driving dimension takes its value from; \`null\` for none. |
 | ` redundant ` | ` boolean ` | Yes | Whether the others imply it (it removes no freedom) though it holds: shown dimmed. |
-| ` value ` | ` number \| null ` | Yes | A dimension's value (mm, or radians for an angle); \`null\` for another constraint.; format: ` "double" ` |
+| ` value ` | ` number \| null ` | Yes | A dimension's value (mm, or radians for an angle); \`null\` for another constraint. format: ` "double" ` |
 
 
 ### Exact Output JSON Schema

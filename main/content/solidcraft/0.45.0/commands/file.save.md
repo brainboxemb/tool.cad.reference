@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/file.save.html"
 }
 
-Save
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/file.save.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/file.save.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/file.save.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/file.save.json)
 
 ## Input JSON Schema
 
@@ -20,13 +16,13 @@ Write the design to a file and make that file the design's own: the next \`file.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` cache ` | ` boolean \| null ` | No | Keep the evaluated model in the file, so the design opens without rebuilding. Default: true. Plain json has no room for it.; default: ` null ` |
-| ` compression ` | ` string ` | No | fast or compact. Default: fast. The handler refuses any other word.; enum: ` ["fast", "compact"] ` |
-| ` format ` | ` string ` | No | container (\`.sc\`) or json. Default: json for a path ending in \`.json\`, otherwise container. The handler refuses any other word.; enum: ` ["container", "json"] ` |
-| ` overwrite ` | ` boolean \| null ` | No | Replace the design's file even though another program or computer changed it since it was opened or saved; without it that save is refused. Only matters when the path is the design's own file. Default: false.; default: ` null ` |
-| ` path ` | ` string \| null ` | No | The design file to write. Default: the design's current file. A blank value counts as left out.; default: ` null ` |
-| ` preview ` | ` boolean \| null ` | No | Keep the display meshes in the file. Default: false.; default: ` null ` |
-| ` sign ` | ` boolean \| null ` | No | Sign the saved design with GnuPG, appending one record to its provenance. Default: false. Accepted only from the app's own Save (the user chose the key); a script or agent is refused.; default: ` null ` |
+| ` cache ` | ` boolean \| null ` | No | Keep the evaluated model in the file, so the design opens without rebuilding. Default: true. Plain json has no room for it. default: ` null ` |
+| ` compression ` | ` string ` | No | fast or compact. Default: fast. The handler refuses any other word. enum: ` ["fast", "compact"] ` |
+| ` format ` | ` string ` | No | container (\`.sc\`) or json. Default: json for a path ending in \`.json\`, otherwise container. The handler refuses any other word. enum: ` ["container", "json"] ` |
+| ` overwrite ` | ` boolean \| null ` | No | Replace the design's file even though another program or computer changed it since it was opened or saved; without it that save is refused. Only matters when the path is the design's own file. Default: false. default: ` null ` |
+| ` path ` | ` string \| null ` | No | The design file to write. Default: the design's current file. A blank value counts as left out. default: ` null ` |
+| ` preview ` | ` boolean \| null ` | No | Keep the display meshes in the file. Default: false. default: ` null ` |
+| ` sign ` | ` boolean \| null ` | No | Sign the saved design with GnuPG, appending one record to its provenance. Default: false. Accepted only from the app's own Save (the user chose the key); a script or agent is refused. default: ` null ` |
 | ` signing_key ` | ` string \| null ` | No | The GnuPG key to sign with: a fingerprint or user id. Default, or a blank value: GnuPG's default signing key. |
 
 
@@ -115,14 +111,14 @@ What \`file.save\` and \`file.save\_as\` return.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | Its size in bytes.; minimum: ` 0 `; format: ` "uint" ` |
+| ` bytes ` | ` integer ` | Yes | Its size in bytes. minimum: ` 0 `; format: ` "uint" ` |
 | ` name ` | ` string ` | Yes | The design's name once saved (a design with no name of its own takes the file's). |
 | ` path ` | ` string ` | Yes | The file written. |
 | ` cache_not_saved ` | ` string \| null ` | No | A requested model cache was omitted and the next open will rebuild the design (#18815). Absent when the cache was included, disabled, or the format does not support it. |
 | ` kept_format ` | ` string \| null ` | No | A file a newer SolidCraft saved: the format number it keeps. |
 | ` not_kept ` | ` array \| null ` | No | A newer file: what could not be kept, one item each, when something could not. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` signature ` | ` SignedSave \| null ` | No | With \`sign: true\`: who signed the file that was written. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` signature ` | [` SignedSave `](#output-json-schema-type-signedsave) \| ` null ` | No | With \`sign: true\`: who signed the file that was written. |
 | ` warnings ` | ` array \| null ` | No | Save notices shown in the desktop app, including an omitted model cache. |
 
 
@@ -136,7 +132,7 @@ What \`file.save\` and \`file.save\_as\` return.
 
 ### Structure: ` signature `
 
-- ` anyOf 1 ` — ` SignedSave `
+- ` anyOf 1 ` — [` SignedSave `](#output-json-schema-type-signedsave)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` warnings `
@@ -145,7 +141,7 @@ What \`file.save\` and \`file.save\_as\` return.
 
 ### Referenced types
 
-#### ` SignedSave `
+#### Output JSON Schema type SignedSave
 
 ` object `
 

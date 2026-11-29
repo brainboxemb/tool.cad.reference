@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/sketch.arc.tangent.html"
 }
 
-Tangent Arc
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.arc.tangent.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.arc.tangent.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.arc.tangent.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.arc.tangent.json)
 
 ## Input JSON Schema
 
@@ -20,67 +16,67 @@ Draw an arc that leaves the end of a line, arc or spline tangent to it, and ends
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` end ` | ` ArcEnd ` | Yes | Where it ends. |
-| ` start ` | ` SketchPoint ` | Yes | Where the arc starts: the end point of a drawn line, arc or spline, by id (\`l1.end\`). |
-| ` curve ` | ` string \| null ` | No | The curve to be tangent to. Default: the first drawn curve that ends at \`start\`.; default: ` null ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` end ` | [` ArcEnd `](#input-json-schema-type-arcend) | Yes | Where it ends. |
+| ` start ` | [` SketchPoint `](#input-json-schema-type-sketchpoint) | Yes | Where the arc starts: the end point of a drawn line, arc or spline, by id (\`l1.end\`). |
+| ` curve ` | ` string \| null ` | No | The curve to be tangent to. Default: the first drawn curve that ends at \`start\`. default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` ArcEnd `
+#### Input JSON Schema type ArcEnd
 
-` Point2 \| string `
+[` Point2 `](#input-json-schema-type-point2) \| ` string `
 
 Where the arc ends: \[x, y\] in mm (a new point), or an existing point's id such as "l2.start" (the arc ends on that point).
 
-- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
 - ` anyOf 2 ` — ` string `
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchPoint `
+#### Input JSON Schema type SketchPoint
 
-` Point2 \| array<LengthExpr> \| string \| object \| object `
+[` Point2 `](#input-json-schema-type-point2) \| ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)) \| ` string ` \| ` object ` \| ` object `
 
 A sketch point: \[x, y\] in mm (a coordinate may be an expression over the design's parameters or over another point's coordinate, "p1.x"), an existing point's id such as "l1.end", or \{ref\} or \{at\}.
 
-- ` anyOf 1 ` — ` Point2 `
-- ` anyOf 2 ` — ` array<LengthExpr> `: \[x, y\] where a coordinate may be an expression over the design's parameters and the sketch's other points ("p1.x"), such as \["w / 2", 5\]: a point that follows the parameters and is fixed; text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point.; minItems: ` 2 `; maxItems: ` 2 `
-    - ` Array item ` — ` LengthExpr `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
+- ` anyOf 2 ` — ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)): \[x, y\] where a coordinate may be an expression over the design's parameters and the sketch's other points ("p1.x"), such as \["w / 2", 5\]: a point that follows the parameters and is fixed; text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point. minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 3 ` — ` string `: An existing point's id such as "l1.end" or "p3", or a snap such as "mid:l1".
 - ` anyOf 4 ` — ` object `: An existing point by id.
     - ` ref ` — ` string ` (required in this object)
 - ` anyOf 5 ` — ` object `: A point by place.
-    - ` at ` — ` Point2 ` (required in this object)
+    - ` at ` — [` Point2 `](#input-json-schema-type-point2) (required in this object)
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -260,12 +256,12 @@ What the creation commands return: what they made and the sketch's solve.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints made. |
-| ` curves ` | ` array<string> ` | Yes | The ids of the curves made. |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `

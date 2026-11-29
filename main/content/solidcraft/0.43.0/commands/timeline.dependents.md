@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/timeline.dependents.html"
 }
 
-Feature Dependents
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/timeline.dependents.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/timeline.dependents.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/timeline.dependents.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/timeline.dependents.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ What would go with a feature if it were deleted, and which later features would 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` feature ` | ` FeatureRef ` | Yes | The feature, by id or name. |
+| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | Yes | The feature, by id or name. |
 
 
 ### Referenced types
 
-#### ` FeatureRef `
+#### Input JSON Schema type FeatureRef
 
 ` integer \| string `
 
-A feature by id (a whole number) or by name.; minimum: ` 0 `
+A feature by id (a whole number) or by name. minimum: ` 0 `
 
 
 ### Exact Input JSON Schema
@@ -71,9 +67,9 @@ What \`timeline.dependents\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` deleted_with_it ` | ` array<string> ` | Yes | The names of the other features that deleting it would delete too. |
-| ` would_fail ` | ` array<string> ` | Yes | The names of the features that work now and would fail without it. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` deleted_with_it ` | ` array ` of (` string `) | Yes | The names of the other features that deleting it would delete too. |
+| ` would_fail ` | ` array ` of (` string `) | Yes | The names of the features that work now and would fail without it. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` deleted_with_it `

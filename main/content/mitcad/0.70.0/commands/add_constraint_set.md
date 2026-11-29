@@ -23,7 +23,7 @@ Adds a constraint set: rows that hold occurrences against each other. Result: ui
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "add_constraint_set" ` | Yes |  |
-| ` rows ` | ` array<object> ` | Yes | minItems: ` 1 ` |
+| ` rows ` | ` array ` of (` object `) | Yes | minItems: ` 1 ` |
 | ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |
 | ` name ` | ` string ` | No | Its name |
 

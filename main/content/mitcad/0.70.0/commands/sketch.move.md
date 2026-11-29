@@ -24,14 +24,14 @@ Moves, rotates or copies geometry once; the constraints are kept. Result: made (
 | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.move" ` | Yes |  |
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` by ` | ` array<number> ` | No | An offset \[dx, dy\] in mm (numbers: a move is read once and cannot follow parameters); minItems: ` 2 `; maxItems: ` 2 ` |
+| ` by ` | ` array ` of (` number `) | No | An offset \[dx, dy\] in mm (numbers: a move is read once and cannot follow parameters); minItems: ` 2 `; maxItems: ` 2 ` |
 | ` copy ` | ` boolean ` | No | Copies instead of moving; default: ` false ` |
-| ` entities ` | ` array<string> ` | No | The points and curves (p\<n\>, c\<n\>); entities, texts or both |
-| ` from ` | ` string \| array<number> ` | No | Point to Point: from: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters) |
-| ` hold ` | ` array<object> ` | No | Constraints added after the move where it was dropped; a moved entity stands for its copy |
+| ` entities ` | ` array ` of (` string `) | No | The points and curves (p\<n\>, c\<n\>); entities, texts or both |
+| ` from ` | ` string ` \| ` array ` of (` number `) | No | Point to Point: from: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters) |
+| ` hold ` | ` array ` of (` object `) | No | Constraints added after the move where it was dropped; a moved entity stands for its copy |
 | ` rotate ` | ` object ` | No | A rotation \{"center": a point input of numbers or an existing point (left out: the entities' middle), "angle": radians\} |
-| ` texts ` | ` array<string> ` | No | The texts and QR codes (t\<n\>) moved or copied with them; one in a frame moves its frame, one on a path is refused |
-| ` to ` | ` string \| array<number> ` | No | Point to Point: to: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters) |
+| ` texts ` | ` array ` of (` string `) | No | The texts and QR codes (t\<n\>) moved or copied with them; one in a frame moves its frame, one on a path is refused |
+| ` to ` | ` string ` \| ` array ` of (` number `) | No | Point to Point: to: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters) |
 
 
 ### Structure: ` by `
@@ -45,7 +45,7 @@ Moves, rotates or copies geometry once; the constraints are kept. Result: made (
 ### Structure: ` from `
 
 - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-- ` oneOf 2 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` oneOf 2 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `
 
 ### Structure: ` hold `
@@ -56,9 +56,9 @@ Moves, rotates or copies geometry once; the constraints are kept. Result: made (
 ### Structure: ` rotate `
 
 - ` angle ` — ` number ` (required in this object): Radians
-- ` center ` — ` string \| array<number> `: The pivot: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters)
+- ` center ` — ` string ` \| ` array ` of (` number `): The pivot: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters)
     - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-    - ` oneOf 2 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` oneOf 2 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `
 
 ### Structure: ` texts `
@@ -68,7 +68,7 @@ Moves, rotates or copies geometry once; the constraints are kept. Result: made (
 ### Structure: ` to `
 
 - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-- ` oneOf 2 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` oneOf 2 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `
 
 ### Upstream examples (not replay-verified)

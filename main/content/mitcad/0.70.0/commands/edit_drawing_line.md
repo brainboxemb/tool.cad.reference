@@ -25,7 +25,7 @@ A width and a pattern for the lines of an edge, a body or an occurrence in one v
 | ` cmd ` | ` "edit_drawing_line" ` | Yes |  |
 | ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
 | ` view ` | ` integer ` | Yes | The view by its id in the drawing (the drawing query lists them); minimum: ` 1 ` |
-| ` at ` | ` array<number> ` | No | A point on the view: the edge a click there picks: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | No | A point on the view: the edge a click there picks: \[x, y\] in sheet mm; minItems: ` 2 `; maxItems: ` 2 ` |
 | ` body ` | ` string ` | No | Instead of at: the body (F2.b0) |
 | ` edge ` | ` string ` | No | With body: the edge's topological name |
 | ` occurrence ` | ` string ` | No | With body: the occurrence path that places it (O1/O4) |

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/inspect.analysis.html"
 }
 
-View Analysis
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/inspect.analysis.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/inspect.analysis.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/inspect.analysis.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/inspect.analysis.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Say which view analysis is on (zebra, draft, curvature map, environment map, acc
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` off ` | ` boolean \| null ` | No | Turn the view analysis on now off.; default: ` null ` |
+| ` off ` | ` boolean \| null ` | No | Turn the view analysis on now off. default: ` null ` |
 
 
 ### Exact Input JSON Schema

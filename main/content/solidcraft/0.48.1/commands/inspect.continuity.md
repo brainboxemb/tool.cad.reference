@@ -8,51 +8,49 @@
   "url": "/solidcraft/0.48.1/commands/inspect.continuity.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/inspect.continuity.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/inspect.continuity.json)
+
 Continuity Analysis
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/inspect.continuity.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/inspect.continuity.json)
 
 ## Input JSON Schema
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` add ` | ` boolean \| null ` | No | Preserve other measured seams, replacing only matching body/edge records. |
-| ` angle_tolerance_deg ` | ` number ` | No | Normal angle tolerance in degrees. Default 1.; format: ` "double" ` |
+| ` angle_tolerance_deg ` | ` number ` | No | Normal angle tolerance in degrees. Default 1. format: ` "double" ` |
 | ` body ` | ` string \| null ` | No | Body name; otherwise visible bodies. At most 64 bodies in one call. |
 | ` clear ` | ` boolean \| null ` | No |  |
-| ` curvature_change_rate_tolerance_per_mm3 ` | ` number ` | No | Tolerance on the jump of that change's rate (G4) in inverse mm³.; format: ` "double" ` |
-| ` curvature_change_tolerance_per_mm2 ` | ` number ` | No | Tolerance on the jump of the curvature's change across the seam (G3) in inverse mm².; format: ` "double" ` |
-| ` curvature_tolerance_per_mm ` | ` number ` | No | Curvature tolerance in inverse mm. Default .01.; format: ` "double" ` |
-| ` edges ` | ` array<EdgePick> ` | No | At most 512 edge indices or points. Empty/absent measures all seams. |
-| ` gap_tolerance_mm ` | ` number ` | No | Positional tolerance in mm, 0…1e9 exclusive. Default .001.; format: ` "double" ` |
-| ` samples ` | ` number ` | No | Integer stations per edge, 3…257. Default 33.; format: ` "double" ` |
+| ` curvature_change_rate_tolerance_per_mm3 ` | ` number ` | No | Tolerance on the jump of that change's rate (G4) in inverse mm³. format: ` "double" ` |
+| ` curvature_change_tolerance_per_mm2 ` | ` number ` | No | Tolerance on the jump of the curvature's change across the seam (G3) in inverse mm². format: ` "double" ` |
+| ` curvature_tolerance_per_mm ` | ` number ` | No | Curvature tolerance in inverse mm. Default .01. format: ` "double" ` |
+| ` edges ` | ` array ` of ([` EdgePick `](#input-json-schema-type-edgepick)) | No | At most 512 edge indices or points. Empty/absent measures all seams. |
+| ` gap_tolerance_mm ` | ` number ` | No | Positional tolerance in mm, 0…1e9 exclusive. Default .001. format: ` "double" ` |
+| ` samples ` | ` number ` | No | Integer stations per edge, 3…257. Default 33. format: ` "double" ` |
 
 
 ### Structure: ` edges `
 
-- ` Array item ` — ` EdgePick `
+- ` Array item ` — [` EdgePick `](#input-json-schema-type-edgepick)
 
 ### Referenced types
 
-#### ` EdgePick `
+#### Input JSON Schema type EdgePick
 
-` object \| Point3 `
+` object ` \| [` Point3 `](#input-json-schema-type-point3)
 
 
 
 - ` anyOf 1 ` — ` object `
     - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
-- ` anyOf 2 ` — ` Point3 `
+- ` anyOf 2 ` — [` Point3 `](#input-json-schema-type-point3)
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -199,22 +197,22 @@ Required flags describe the current object only. The exact JSON Schema remains a
     - ` analysis ` — ` string ` (required in this object)
     - ` cleared ` — ` boolean ` (required in this object)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array<string> `
+    - ` param_warnings ` — ` array ` of (` string `)
         - ` Array item ` — ` string `
 - ` anyOf 2 ` — ` object `
     - ` analysis ` — ` string ` (required in this object)
-    - ` bodies ` — ` array<BodyReport> ` (required in this object)
-        - ` Array item ` — ` BodyReport `
+    - ` bodies ` — ` array ` of ([` BodyReport `](#output-json-schema-type-bodyreport)) (required in this object)
+        - ` Array item ` — [` BodyReport `](#output-json-schema-type-bodyreport)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array<string> `
+    - ` param_warnings ` — ` array ` of (` string `)
         - ` Array item ` — ` string `
     - ` samples ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
-    - ` summary ` — ` Summary ` (required in this object)
-    - ` tolerances ` — ` Tolerances ` (required in this object)
+    - ` summary ` — [` Summary `](#output-json-schema-type-summary) (required in this object)
+    - ` tolerances ` — [` Tolerances `](#output-json-schema-type-tolerances) (required in this object)
 
 ### Referenced types
 
-#### ` BodyReport `
+#### Output JSON Schema type BodyReport
 
 ` object `
 
@@ -223,13 +221,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes |  |
-| ` edges ` | ` array<EdgeReport> ` | Yes |  |
+| ` edges ` | ` array ` of ([` EdgeReport `](#output-json-schema-type-edgereport)) | Yes |  |
 | ` skipped ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` unmeasured ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` EdgeReport `
+#### Output JSON Schema type EdgeReport
 
 ` object `
 
@@ -237,20 +235,20 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curvature_change_jump_per_mm2 ` | ` Metric ` | Yes |  |
-| ` curvature_change_rate_jump_per_mm3 ` | ` Metric ` | Yes |  |
-| ` curvature_jump_per_mm ` | ` Metric ` | Yes |  |
+| ` curvature_change_jump_per_mm2 ` | [` Metric `](#output-json-schema-type-metric) | Yes |  |
+| ` curvature_change_rate_jump_per_mm3 ` | [` Metric `](#output-json-schema-type-metric) | Yes |  |
+| ` curvature_jump_per_mm ` | [` Metric `](#output-json-schema-type-metric) | Yes |  |
 | ` edge ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` gap_mm ` | ` Metric ` | Yes |  |
+| ` gap_mm ` | [` Metric `](#output-json-schema-type-metric) | Yes |  |
 | ` length_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` normal_angle_deg ` | ` Metric ` | Yes |  |
+| ` normal_angle_deg ` | [` Metric `](#output-json-schema-type-metric) | Yes |  |
 | ` order ` | ` string \| null ` | Yes | The highest continuity order met along the whole edge (\`g0\`…\`g4\`), null where the faces do not meet. |
 | ` samples ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` verdict ` | ` Verdict ` | Yes |  |
+| ` verdict ` | [` Verdict `](#output-json-schema-type-verdict) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Metric `
+#### Output JSON Schema type Metric
 
 ` object `
 
@@ -258,13 +256,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` at ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` edge_fraction ` | ` number ` | Yes | format: ` "double" ` |
 | ` value ` | ` number ` | Yes | format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Summary `
+#### Output JSON Schema type Summary
 
 ` object `
 
@@ -280,11 +278,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` skipped ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` smooth ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` unmeasured ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` worst ` | ` Verdict \| null ` | Yes |  |
+| ` worst ` | [` Verdict `](#output-json-schema-type-verdict) \| ` null ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Tolerances `
+#### Output JSON Schema type Tolerances
 
 ` object `
 
@@ -300,7 +298,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Verdict `
+#### Output JSON Schema type Verdict
 
 ` string `
 

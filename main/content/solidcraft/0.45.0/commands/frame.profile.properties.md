@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/frame.profile.properties.html"
 }
 
-Profile Properties
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/frame.profile.properties.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/frame.profile.properties.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/frame.profile.properties.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/frame.profile.properties.json)
 
 ## Input JSON Schema
 
@@ -20,126 +16,126 @@ Work out a built-in profile's section: its area, centroid and second moments, ab
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` profile ` | ` ProfileParam ` | Yes | The profile, as \`frame.profile.list\` describes the kinds. |
-| ` density ` | ` Density \| null ` | No | The material's density, which adds \`mass\_per\_m\`. Default: none, and no \`mass\_per\_m\`. |
+| ` profile ` | [` ProfileParam `](#input-json-schema-type-profileparam) | Yes | The profile, as \`frame.profile.list\` describes the kinds. |
+| ` density ` | [` Density `](#input-json-schema-type-density) \| ` null ` | No | The material's density, which adds \`mass\_per\_m\`. Default: none, and no \`mass\_per\_m\`. |
 
 
 ### Structure: ` density `
 
-- ` anyOf 1 ` — ` Density `
+- ` anyOf 1 ` — [` Density `](#input-json-schema-type-density)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Density `
+#### Input JSON Schema type Density
 
 ` number `
 
-A density in kg/m³: above 0 and at most 1e6.; maximum: ` 1000000.0 `; exclusiveMinimum: ` 0 `
+A density in kg/m³: above 0 and at most 1e6. maximum: ` 1000000.0 `; exclusiveMinimum: ` 0 `
 
 
-#### ` ProfileParam `
+#### Input JSON Schema type ProfileParam
 
-` object \| object \| object \| object \| object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 A built-in profile: \{"kind": bar \| round\_bar \| rect\_tube \| round\_tube \| angle \| channel \| i\_beam, …its dimensions\}. Each dimension is a number in the design's units or a length expression over its parameters ("tube\_wall", "2 in"); a channel's \`flange\_slope\` is an angle, a number of degrees or an angle expression. \`frame.profile.list\` gives each kind's dimensions and an example. A dimension that is left out and isn't required takes a default worked out from the profile's size. Or a standard steel size by name, \{"size": "RSC 203x89"\}, alone: it brings its own dimensions (\`frame.profile.list\` lists the sizes).
 
 - ` anyOf 1 ` — ` object `
-    - ` corner_radius ` — ` number \| string `
+    - ` corner_radius ` — ` number ` \| ` string `
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
-    - ` height ` — ` number \| string ` (required in this object)
+    - ` height ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
     - ` kind ` — ` enum ` (required in this object): enum: ` ["bar"] `
-    - ` width ` — ` number \| string ` (required in this object)
+    - ` width ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 - ` anyOf 2 ` — ` object `
-    - ` diameter ` — ` number \| string ` (required in this object)
+    - ` diameter ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
     - ` kind ` — ` enum ` (required in this object): enum: ` ["round_bar"] `
 - ` anyOf 3 ` — ` object `
-    - ` height ` — ` number \| string ` (required in this object)
+    - ` height ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
-    - ` inner_radius ` — ` number \| string `
+    - ` inner_radius ` — ` number ` \| ` string `
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
     - ` kind ` — ` enum ` (required in this object): enum: ` ["rect_tube"] `
-    - ` outer_radius ` — ` number \| string `
+    - ` outer_radius ` — ` number ` \| ` string `
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
-    - ` wall ` — ` number \| string ` (required in this object)
+    - ` wall ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
-    - ` width ` — ` number \| string ` (required in this object)
+    - ` width ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 - ` anyOf 4 ` — ` object `
-    - ` diameter ` — ` number \| string ` (required in this object)
+    - ` diameter ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
     - ` kind ` — ` enum ` (required in this object): enum: ` ["round_tube"] `
-    - ` wall ` — ` number \| string ` (required in this object)
+    - ` wall ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 - ` anyOf 5 ` — ` object `
-    - ` height ` — ` number \| string ` (required in this object)
+    - ` height ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
     - ` kind ` — ` enum ` (required in this object): enum: ` ["angle"] `
-    - ` root_radius ` — ` number \| string `
+    - ` root_radius ` — ` number ` \| ` string `
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
-    - ` thickness ` — ` number \| string ` (required in this object)
+    - ` thickness ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
-    - ` toe_radius ` — ` number \| string `
+    - ` toe_radius ` — ` number ` \| ` string `
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
-    - ` width ` — ` number \| string ` (required in this object)
+    - ` width ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 - ` anyOf 6 ` — ` object `
-    - ` flange ` — ` number \| string ` (required in this object)
+    - ` flange ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
-    - ` flange_slope ` — ` number \| string `
+    - ` flange_slope ` — ` number ` \| ` string `
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
-    - ` height ` — ` number \| string ` (required in this object)
+    - ` height ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
     - ` kind ` — ` enum ` (required in this object): enum: ` ["channel"] `
-    - ` root_radius ` — ` number \| string `
+    - ` root_radius ` — ` number ` \| ` string `
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
-    - ` toe_radius ` — ` number \| string `
+    - ` toe_radius ` — ` number ` \| ` string `
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
-    - ` web ` — ` number \| string ` (required in this object)
+    - ` web ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
-    - ` width ` — ` number \| string ` (required in this object)
+    - ` width ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 - ` anyOf 7 ` — ` object `
-    - ` flange ` — ` number \| string ` (required in this object)
+    - ` flange ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
-    - ` height ` — ` number \| string ` (required in this object)
+    - ` height ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
     - ` kind ` — ` enum ` (required in this object): enum: ` ["i_beam"] `
-    - ` root_radius ` — ` number \| string `
+    - ` root_radius ` — ` number ` \| ` string `
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
-    - ` web ` — ` number \| string ` (required in this object)
+    - ` web ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
-    - ` width ` — ` number \| string ` (required in this object)
+    - ` width ` — ` number ` \| ` string ` (required in this object)
         - ` anyOf 1 ` — ` number `
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 - ` anyOf 8 ` — ` object `
@@ -706,16 +702,16 @@ What \`frame.profile.properties\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` area ` | ` number ` | Yes | The section's area, mm².; format: ` "double" ` |
-| ` centroid ` | ` array<number> ` | Yes | The centroid \[x, y\], mm, in the profile's own plane (x across, y up) from the centre of its bounding box.; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` height ` | ` number ` | Yes | The bounding box's height, mm.; format: ` "double" ` |
-| ` ixx ` | ` number ` | Yes | ∫ y² dA about the centroid: bending about the x axis, mm⁴.; format: ` "double" ` |
-| ` ixy ` | ` number ` | Yes | ∫ x·y dA about the centroid, mm⁴.; format: ` "double" ` |
-| ` iyy ` | ` number ` | Yes | ∫ x² dA about the centroid: bending about the y axis, mm⁴.; format: ` "double" ` |
-| ` profile ` | ` ProfileOut ` | Yes | The profile with every default filled in. |
-| ` width ` | ` number ` | Yes | The bounding box's width, mm.; format: ` "double" ` |
-| ` mass_per_m ` | ` number \| null ` | No | With a \`density\`: the mass of a metre of the profile, kg/m.; format: ` "double" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` area ` | ` number ` | Yes | The section's area, mm². format: ` "double" ` |
+| ` centroid ` | ` array ` of (` number `) | Yes | The centroid \[x, y\], mm, in the profile's own plane (x across, y up) from the centre of its bounding box. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` height ` | ` number ` | Yes | The bounding box's height, mm. format: ` "double" ` |
+| ` ixx ` | ` number ` | Yes | ∫ y² dA about the centroid: bending about the x axis, mm⁴. format: ` "double" ` |
+| ` ixy ` | ` number ` | Yes | ∫ x·y dA about the centroid, mm⁴. format: ` "double" ` |
+| ` iyy ` | ` number ` | Yes | ∫ x² dA about the centroid: bending about the y axis, mm⁴. format: ` "double" ` |
+| ` profile ` | [` ProfileOut `](#output-json-schema-type-profileout) | Yes | The profile with every default filled in. |
+| ` width ` | ` number ` | Yes | The bounding box's width, mm. format: ` "double" ` |
+| ` mass_per_m ` | ` number \| null ` | No | With a \`density\`: the mass of a metre of the profile, kg/m. format: ` "double" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` size ` | ` string \| null ` | No | The standard size it is, by name, when it was given as one. |
 
 
@@ -729,9 +725,9 @@ What \`frame.profile.properties\` returns.
 
 ### Referenced types
 
-#### ` ProfileOut `
+#### Output JSON Schema type ProfileOut
 
-` object \| object \| object \| object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 A built-in profile: \{"kind", …its dimensions\}, each in mm but a channel's \`flange\_slope\`, in degrees.
 

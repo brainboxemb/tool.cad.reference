@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/component.replace_with_link.html"
 }
 
-Replace with Link
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/component.replace_with_link.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/component.replace_with_link.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/component.replace_with_link.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/component.replace_with_link.json)
 
 ## Input JSON Schema
 
@@ -20,28 +16,28 @@ Make components that are not linked, and build the same bodies as a linked compo
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` ComponentRef ` | No | One component to replace, by id or name. |
-| ` components ` | ` ReplaceTargets ` | No | Components to replace, by id or name; used with \`component\`. |
-| ` path ` | ` string ` | No | Without \`with\`: a design file (\`.sc\`). The component linked to it here, or else a new linked component.; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
-| ` with ` | ` ComponentRef ` | No | The linked component to place instead, by id or name. |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | One component to replace, by id or name. |
+| ` components ` | [` ReplaceTargets `](#input-json-schema-type-replacetargets) | No | Components to replace, by id or name; used with \`component\`. |
+| ` path ` | ` string ` | No | Without \`with\`: a design file (\`.sc\`). The component linked to it here, or else a new linked component. maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` with ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The linked component to place instead, by id or name. |
 
 
 ### Referenced types
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
 A component's id (a number) or its name.
 
 
-#### ` ReplaceTargets `
+#### Input JSON Schema type ReplaceTargets
 
-` array<ComponentRef> `
+` array ` of ([` ComponentRef `](#input-json-schema-type-componentref))
 
 Components, each by id or name; only the first 1000 are used.
 
-- ` Array item ` — ` ComponentRef `
+- ` Array item ` — [` ComponentRef `](#input-json-schema-type-componentref)
 
 ### Exact Input JSON Schema
 
@@ -129,11 +125,11 @@ What \`component.replace\_with\_link\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The linked component that now has the placements, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer ` | Yes | The linked component that now has the placements, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
-| ` replaced ` | ` array<string> ` | Yes | The components that went, by name. |
-| ` warnings ` | ` array<string> ` | Yes | Joints to check. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` replaced ` | ` array ` of (` string `) | Yes | The components that went, by name. |
+| ` warnings ` | ` array ` of (` string `) | Yes | Joints to check. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

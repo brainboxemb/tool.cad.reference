@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/parameters.change.html"
 }
 
-Change Parameters
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/parameters.change.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/parameters.change.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/parameters.change.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/parameters.change.json)
 
 ## Input JSON Schema
 
@@ -21,14 +17,14 @@ What \`parameters.change\` takes, in the form it's read in: see \[\`ParamChangeP
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` changes ` | ` object ` | No | Several existing parameters at once, \`\{name: expression\}\`: they are checked together and the design is rebuilt once, all or nothing. Renaming isn't done this way. When given, no other key is read. |
-| ` comment ` | ` string \| null ` | No | A note to show with the parameter.; default: ` null ` |
-| ` delete ` | ` string \| null ` | No | Delete this user parameter (refused while something uses it). When given as text, no other key but \`changes\` is read.; default: ` null ` |
-| ` expression ` | ` number \| string \| null ` | No | The new value: a number, or an expression as text (\`25 mm\`, \`W / 2\`). A text parameter's expression is its text, quotes round it optional. \`name = value\` renames the parameter to \`name\` and sets the value (or sets \`name\` when the value is just \`name\`). Needed unless \`new\_name\`, \`favorite\` or \`comment\` is given.; default: ` null ` |
-| ` favorite ` | ` boolean \| null ` | No | List it with the favourites, first, or not.; default: ` null ` |
-| ` name ` | ` string ` | No | The parameter to change, by name: a user parameter, a sketch dimension or a feature's named input. Spaces at either end are dropped.; minLength: ` 1 ` |
-| ` new_name ` | ` string \| null ` | No | Rename the parameter: the expressions, feature inputs and dimensions that use it follow. With an \`expression\` the new value is set too.; default: ` null ` |
-| ` unit ` | ` string \| null ` | No | The unit: \`mm\`, \`cm\`, \`m\`, \`in\`, \`ft\`, \`deg\`, \`rad\`, \`""\` (no unit) or \`text\`. Default: the parameter's own, or for a new one its value's unit, a length in the design's units.; default: ` null ` |
-| ` value ` | ` number \| string \| null ` | No | Another name for \`expression\`, read when \`expression\` isn't a number or text.; default: ` null ` |
+| ` comment ` | ` string \| null ` | No | A note to show with the parameter. default: ` null ` |
+| ` delete ` | ` string \| null ` | No | Delete this user parameter (refused while something uses it). When given as text, no other key but \`changes\` is read. default: ` null ` |
+| ` expression ` | ` number \| string \| null ` | No | The new value: a number, or an expression as text (\`25 mm\`, \`W / 2\`). A text parameter's expression is its text, quotes round it optional. \`name = value\` renames the parameter to \`name\` and sets the value (or sets \`name\` when the value is just \`name\`). Needed unless \`new\_name\`, \`favorite\` or \`comment\` is given. default: ` null ` |
+| ` favorite ` | ` boolean \| null ` | No | List it with the favourites, first, or not. default: ` null ` |
+| ` name ` | ` string ` | No | The parameter to change, by name: a user parameter, a sketch dimension or a feature's named input. Spaces at either end are dropped. minLength: ` 1 ` |
+| ` new_name ` | ` string \| null ` | No | Rename the parameter: the expressions, feature inputs and dimensions that use it follow. With an \`expression\` the new value is set too. default: ` null ` |
+| ` unit ` | ` string \| null ` | No | The unit: \`mm\`, \`cm\`, \`m\`, \`in\`, \`ft\`, \`deg\`, \`rad\`, \`""\` (no unit) or \`text\`. Default: the parameter's own, or for a new one its value's unit, a length in the design's units. default: ` null ` |
+| ` value ` | ` number \| string \| null ` | No | Another name for \`expression\`, read when \`expression\` isn't a number or text. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -197,7 +193,7 @@ What \`parameters.change\` returns: one of three shapes, by what was asked.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -206,7 +202,7 @@ What \`parameters.change\` returns: one of three shapes, by what was asked.
 
 ### Referenced types
 
-#### ` FailedFeature `
+#### Output JSON Schema type FailedFeature
 
 ` object `
 
@@ -218,7 +214,7 @@ A feature that failed to rebuild: its name and error.
 | ` feature ` | ` string ` | Yes | The feature's name. |
 
 
-#### ` ParamChangedOne `
+#### Output JSON Schema type ParamChangedOne
 
 ` object `
 
@@ -226,20 +222,20 @@ What changing one parameter returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` display_value ` | ` number \| null ` | Yes | Its value in its own unit; \`null\` if it can't be worked out.; format: ` "double" ` |
-| ` errors ` | ` array<FailedFeature> ` | Yes | The features that failed to rebuild. |
+| ` display_value ` | ` number \| null ` | Yes | Its value in its own unit; \`null\` if it can't be worked out. format: ` "double" ` |
+| ` errors ` | ` array ` of ([` FailedFeature `](#output-json-schema-type-failedfeature)) | Yes | The features that failed to rebuild. |
 | ` expression ` | ` string \| null ` | Yes | The expression it has now; \`null\` when only its name, comment or favourite changed. |
 | ` name ` | ` string ` | Yes | The parameter's name now. |
-| ` recomputed ` | ` integer ` | Yes | How many features were rebuilt.; minimum: ` 0 `; format: ` "uint" ` |
-| ` restored ` | ` integer ` | Yes | How many features reused an earlier result for the same inputs (a value set back).; minimum: ` 0 `; format: ` "uint" ` |
-| ` value ` | ` number \| null ` | Yes | Its value in mm for a length and degrees for an angle, as in every reply; \`null\` if it can't be worked out.; format: ` "double" ` |
+| ` recomputed ` | ` integer ` | Yes | How many features were rebuilt. minimum: ` 0 `; format: ` "uint" ` |
+| ` restored ` | ` integer ` | Yes | How many features reused an earlier result for the same inputs (a value set back). minimum: ` 0 `; format: ` "uint" ` |
+| ` value ` | ` number \| null ` | Yes | Its value in mm for a length and degrees for an angle, as in every reply; \`null\` if it can't be worked out. format: ` "double" ` |
 | ` changed_through ` | ` string \| null ` | No | Set when \`name = expression\` set the parameter that the changed value's expression named: the name asked for. |
-| ` renamed ` | ` ParamRename \| null ` | No | Set when the parameter was renamed (\`new\_name\`, or \`name = expression\`). |
-| ` switched ` | ` array<SwitchedFeature> ` | No | The features the configuration rules switched, when they did. |
+| ` renamed ` | [` ParamRename `](#output-json-schema-type-paramrename) \| ` null ` | No | Set when the parameter was renamed (\`new\_name\`, or \`name = expression\`). |
+| ` switched ` | ` array ` of ([` SwitchedFeature `](#output-json-schema-type-switchedfeature)) | No | The features the configuration rules switched, when they did. |
 | ` text ` | ` string \| null ` | No | A text parameter's text. |
 
 
-#### ` ParamRename `
+#### Output JSON Schema type ParamRename
 
 ` object `
 
@@ -248,11 +244,11 @@ A parameter that was renamed.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` from ` | ` string ` | Yes | The old name. |
-| ` references_updated ` | ` integer ` | Yes | How many expressions, feature inputs and dimensions were changed to use the new name.; minimum: ` 0 `; format: ` "uint" ` |
+| ` references_updated ` | ` integer ` | Yes | How many expressions, feature inputs and dimensions were changed to use the new name. minimum: ` 0 `; format: ` "uint" ` |
 | ` to ` | ` string ` | Yes | The new name. |
 
 
-#### ` SwitchedFeature `
+#### Output JSON Schema type SwitchedFeature
 
 ` object `
 
@@ -260,7 +256,7 @@ A feature a configuration rule switched on or off.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` feature ` | ` integer ` | Yes | The feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` feature ` | ` integer ` | Yes | The feature's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string \| null ` | Yes | Its name; \`null\` if it is gone. |
 | ` suppressed ` | ` boolean ` | Yes | Whether it is suppressed now. |
 

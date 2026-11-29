@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/drawing.symbol.edit.html"
 }
 
-Edit Symbol
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.symbol.edit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.symbol.edit.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.symbol.edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.symbol.edit.json)
 
 ## Input JSON Schema
 
@@ -20,28 +16,28 @@ What \`drawing.symbol.edit\` takes: the symbol, and what to change.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` set ` | ` SymbolSet ` | Yes |  |
-| ` symbol ` | ` DrawingSymbolId ` | Yes |  |
+| ` set ` | [` SymbolSet `](#input-json-schema-type-symbolset) | Yes |  |
+| ` symbol ` | [` DrawingSymbolId `](#input-json-schema-type-drawingsymbolid) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DrawingSymbolId `
+#### Input JSON Schema type DrawingSymbolId
 
 ` string `
 
 A symbol's id: 13 characters of lowercase Crockford base32.
 
 
-#### ` DrawingSymbolPieces `
+#### Input JSON Schema type DrawingSymbolPieces
 
-` array<object> `
+` array ` of (` object `)
 
 A symbol's pieces, in mm from its insertion point: \{stroke: \{path: \[segments\], closed?, line: visible\|hidden\|centre\|thin\}\}, \{fill: \{path\}\} (a closed outline) or \{text: \{at: \[x, y\], content: \[\{text\} or \{field: \{source, key\}\}\], cap\_mm?, align?: left\|centre\|right\}\}. A segment is \{type: line, a, b\} or \{type: arc, center, radius, start, sweep\}, as a drawing saves it.
 
 - ` Array item ` — ` object `
 
-#### ` SymbolSet `
+#### Input JSON Schema type SymbolSet
 
 ` object `
 
@@ -50,7 +46,7 @@ What \`drawing.symbol.edit\` changes, each only when given. The pieces are repla
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | No |  |
-| ` pieces ` | ` DrawingSymbolPieces ` | No |  |
+| ` pieces ` | [` DrawingSymbolPieces `](#input-json-schema-type-drawingsymbolpieces) | No |  |
 
 
 ### Exact Input JSON Schema
@@ -111,10 +107,10 @@ What \`drawing.symbol.edit\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` changed ` | ` array<string> ` | Yes | The fields the edit changed. |
+| ` changed ` | ` array ` of (` string `) | Yes | The fields the edit changed. |
 | ` symbol ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` changed `

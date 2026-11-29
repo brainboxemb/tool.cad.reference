@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/component.links.html"
 }
 
-List Links
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/component.links.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/component.links.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/component.links.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/component.links.json)
 
 ## Input JSON Schema
 
@@ -39,14 +35,14 @@ What \`component.links\` returns: every linked component and whether its file is
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` links ` | ` array<LinkInfo> ` | Yes |  |
+| ` links ` | ` array ` of ([` LinkInfo `](#output-json-schema-type-linkinfo)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` links `
 
-- ` Array item ` — ` LinkInfo `
+- ` Array item ` — [` LinkInfo `](#output-json-schema-type-linkinfo)
 
 ### Structure: ` param_warnings `
 
@@ -54,28 +50,28 @@ What \`component.links\` returns: every linked component and whether its file is
 
 ### Referenced types
 
-#### ` LinkInfo `
+#### Output JSON Schema type LinkInfo
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 One linked component. A file that is looked for has \`found\` and \`changed\`, and a \`state\` and a \`reason\` when it can't be reached; a refused one is not looked for and has \`found\` null, a \`state\` and a \`reason\`.
 
 - ` anyOf 1 ` — ` object `: The file was looked for.
     - ` changed ` — ` boolean \| null ` (required in this object): Whether the file is no longer what this design last read (\`component.update\_links\` reads it again); null when it is not found or the link is older than this record.
-    - ` component ` — ` integer ` (required in this object): The component, by id.; minimum: ` 0 `; format: ` "uint64" `
-    - ` configuration ` — ` integer \| null `: Selected source configuration row id; absent when following the saved source state.; minimum: ` 0 `; format: ` "uint64" `
+    - ` component ` — ` integer ` (required in this object): The component, by id. minimum: ` 0 `; format: ` "uint64" `
+    - ` configuration ` — ` integer \| null `: Selected source configuration row id; absent when following the saved source state. minimum: ` 0 `; format: ` "uint64" `
     - ` file ` — ` string ` (required in this object): The file it resolves to.
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` found ` — ` boolean \| null ` (required in this object): Whether the file is there; null when that can't be told.
     - ` name ` — ` string \| null ` (required in this object)
     - ` path ` — ` string ` (required in this object): The link as stored.
     - ` reason ` — ` string \| null `: What to show about it. Left out with \`state\`.
-    - ` state ` — ` LinkState \| null `: Why the file can't be reached: \`missing\`, \`unreadable\` or \`not\_allowed\`. Left out when it can be read.
-        - ` anyOf 1 ` — ` LinkState `
+    - ` state ` — [` LinkState `](#output-json-schema-type-linkstate) \| ` null `: Why the file can't be reached: \`missing\`, \`unreadable\` or \`not\_allowed\`. Left out when it can be read.
+        - ` anyOf 1 ` — [` LinkState `](#output-json-schema-type-linkstate)
         - ` anyOf 2 ` — ` null `
 - ` anyOf 2 ` — ` object `: The file is on a network location that is not allowed.
     - ` component ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint64" `
-    - ` configuration ` — ` integer \| null `: Selected source configuration row id; absent when following the saved source state.; minimum: ` 0 `; format: ` "uint64" `
+    - ` configuration ` — ` integer \| null `: Selected source configuration row id; absent when following the saved source state. minimum: ` 0 `; format: ` "uint64" `
     - ` file ` — ` string ` (required in this object)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` found ` — ` boolean \| null ` (required in this object): Always null: it is not looked for.
@@ -83,21 +79,21 @@ One linked component. A file that is looked for has \`found\` and \`changed\`, a
     - ` name ` — ` string \| null ` (required in this object)
     - ` path ` — ` string ` (required in this object)
     - ` reason ` — ` string ` (required in this object)
-    - ` state ` — ` LinkState ` (required in this object): Always \`not\_allowed\`.
+    - ` state ` — [` LinkState `](#output-json-schema-type-linkstate) (required in this object): Always \`not\_allowed\`.
 - ` anyOf 3 ` — ` object `: The path names a device.
     - ` component ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint64" `
-    - ` configuration ` — ` integer \| null `: Selected source configuration row id; absent when following the saved source state.; minimum: ` 0 `; format: ` "uint64" `
+    - ` configuration ` — ` integer \| null `: Selected source configuration row id; absent when following the saved source state. minimum: ` 0 `; format: ` "uint64" `
     - ` file ` — ` string ` (required in this object)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` found ` — ` boolean \| null ` (required in this object): Always null: it is not looked for.
     - ` name ` — ` string \| null ` (required in this object)
     - ` path ` — ` string ` (required in this object)
     - ` reason ` — ` string ` (required in this object)
-    - ` state ` — ` LinkState ` (required in this object): Always \`unreadable\`.
+    - ` state ` — [` LinkState `](#output-json-schema-type-linkstate) (required in this object): Always \`unreadable\`.
 
-#### ` LinkState `
+#### Output JSON Schema type LinkState
 
-` "up_to_date" \| "out_of_date" \| "missing" \| "unreadable" \| "not_allowed" `
+` "up_to_date" ` \| ` "out_of_date" ` \| ` "missing" ` \| ` "unreadable" ` \| ` "not_allowed" `
 
 Where a link stands against its file: the one set of state words every kind of link reports. Reading tells \[\`LinkState::Missing\`\], \[\`LinkState::Unreadable\`\] and \[\`LinkState::NotAllowed\`\] apart; whether a design that was read is \[\`LinkState::UpToDate\`\] or \[\`LinkState::OutOfDate\`\] is the link's own comparison. A design a newer SolidCraft saved is not a state of its own: it opens, and its \`newer\_file\` says what this build couldn't read (#12166).
 

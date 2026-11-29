@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/sheet.flange.html"
 }
 
-Flange
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/sheet.flange.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sheet.flange.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sheet.flange.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sheet.flange.json)
 
 ## Input JSON Schema
 
@@ -20,254 +16,254 @@ Add a sheet metal flange: a base flange from sketch profiles, a contour flange a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` angle ` | ` AngleExpr \| null ` | No | Edge: the bend angle, more than 0 and at most 180° (an edge's own \`angle\` replaces it). Default: 90 deg. |
-| ` body ` | ` string \| null ` | No | Edge: the sheet metal body. Default: the sheet with an edge nearest the first point.; default: ` null ` |
-| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
-| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
-| ` corner_relief ` | ` LengthExpr \| null ` | No | Edge: the size across of a round or rectangular corner relief, in place of the rule's. Refused on a base or contour flange. |
-| ` corner_relief_shape ` | ` ReliefShape \| null ` | No | Edge: the shape of the relief cut where these flanges meet at a corner, in place of the rule's. Refused on a base or contour flange. |
-| ` curves ` | ` StringList \| null ` | No | Contour: the open chain's lines and arcs (curve ids), 1 to 1000. An arc is a bend of its own radius; it must meet the curves beside it tangentially. |
-| ` distance ` | ` LengthExpr \| null ` | No | Contour: how far the flange runs from the sketch plane, positive. |
-| ` edges ` | ` FlangeEdges ` | No | Edge: the edges that get a flange. |
-| ` flip ` | ` boolean \| null ` | No | Base: the thickness goes to the other side of the sketch plane. Contour: the material goes to the other side of the chain. Edge: the flanges bend the other way. Default: false.; default: ` null ` |
-| ` height ` | ` LengthExpr \| null ` | No | Edge: each flange's height, along the flange to its far edge, from where \`height\_from\` says (an edge's own \`height\` replaces it). Required for an edge flange. |
-| ` height_from ` | ` HeightFrom \| null ` | No | Edge: where the height is measured from: the outer virtual sharp (outer), the inner virtual sharp (inner), or past 90° the line square to the flange touching the bend's outside (tangent; up to 90° the outer sharp). Default: outer. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
-| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` position ` | ` FlangePosition \| null ` | No | Edge: where the bend starts: inside (the outer virtual sharp on the edge), outside or bend\_outside (the bend starting at the edge), middle (half-way), material\_outside (the inner virtual sharp on the edge) or tangent (the bend's outer face tangent to the edge's face; below 90° the bend's end on that face). Default: inside. |
-| ` profiles ` | ` Profiles ` | No | Base: which of the sketch's profiles become the sheet. Default: all of them. |
-| ` radius ` | ` LengthExpr \| null ` | No | Edge: the inner bend radius. Default: the sheet's rule's. |
-| ` reverse ` | ` boolean \| null ` | No | Contour: the flange runs from the sketch plane the other way. Default: false.; default: ` null ` |
-| ` rule ` | ` string \| null ` | No | Base and contour: the sheet metal rule, by name. Default: the active rule. Ignored by an edge flange, which takes its sheet's.; default: ` null ` |
-| ` segments ` | ` not specified ` | No | Edge: segments belong inside an \`edges\` item (\`\{point, segments\}\`), not here. A top-level \`segments\` is refused, naming where it goes, rather than ignored as an unknown key.; default: ` null ` |
-| ` sketch ` | ` IdOrName ` | No | Base and contour: the sketch, by id or name. A base flange's default is the active sketch, else the last one; a contour flange needs it. |
-| ` then ` | ` ThenSteps \| null ` | No | Edge: further bends, each a flange on the far edge of the one before (at most 16). Refused on a base or contour flange. |
-| ` type ` | ` FlangeType \| null ` | No | Which flange: base, edge or contour, in any case. Default: edge when \`edges\` is given, else contour when \`curves\` is given, else base. |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | Edge: the bend angle, more than 0 and at most 180° (an edge's own \`angle\` replaces it). Default: 90 deg. |
+| ` body ` | ` string \| null ` | No | Edge: the sheet metal body. Default: the sheet with an edge nearest the first point. default: ` null ` |
+| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
+| ` corner_relief ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Edge: the size across of a round or rectangular corner relief, in place of the rule's. Refused on a base or contour flange. |
+| ` corner_relief_shape ` | [` ReliefShape `](#input-json-schema-type-reliefshape) \| ` null ` | No | Edge: the shape of the relief cut where these flanges meet at a corner, in place of the rule's. Refused on a base or contour flange. |
+| ` curves ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Contour: the open chain's lines and arcs (curve ids), 1 to 1000. An arc is a bend of its own radius; it must meet the curves beside it tangentially. |
+| ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Contour: how far the flange runs from the sketch plane, positive. |
+| ` edges ` | [` FlangeEdges `](#input-json-schema-type-flangeedges) | No | Edge: the edges that get a flange. |
+| ` flip ` | ` boolean \| null ` | No | Base: the thickness goes to the other side of the sketch plane. Contour: the material goes to the other side of the chain. Edge: the flanges bend the other way. Default: false. default: ` null ` |
+| ` height ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Edge: each flange's height, along the flange to its far edge, from where \`height\_from\` says (an edge's own \`height\` replaces it). Required for an edge flange. |
+| ` height_from ` | [` HeightFrom `](#input-json-schema-type-heightfrom) \| ` null ` | No | Edge: where the height is measured from: the outer virtual sharp (outer), the inner virtual sharp (inner), or past 90° the line square to the flange touching the bend's outside (tangent; up to 90° the outer sharp). Default: outer. |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` position ` | [` FlangePosition `](#input-json-schema-type-flangeposition) \| ` null ` | No | Edge: where the bend starts: inside (the outer virtual sharp on the edge), outside or bend\_outside (the bend starting at the edge), middle (half-way), material\_outside (the inner virtual sharp on the edge) or tangent (the bend's outer face tangent to the edge's face; below 90° the bend's end on that face). Default: inside. |
+| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | Base: which of the sketch's profiles become the sheet. Default: all of them. |
+| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Edge: the inner bend radius. Default: the sheet's rule's. |
+| ` reverse ` | ` boolean \| null ` | No | Contour: the flange runs from the sketch plane the other way. Default: false. default: ` null ` |
+| ` rule ` | ` string \| null ` | No | Base and contour: the sheet metal rule, by name. Default: the active rule. Ignored by an edge flange, which takes its sheet's. default: ` null ` |
+| ` segments ` | ` not specified ` | No | Edge: segments belong inside an \`edges\` item (\`\{point, segments\}\`), not here. A top-level \`segments\` is refused, naming where it goes, rather than ignored as an unknown key. default: ` null ` |
+| ` sketch ` | [` IdOrName `](#input-json-schema-type-idorname) | No | Base and contour: the sketch, by id or name. A base flange's default is the active sketch, else the last one; a contour flange needs it. |
+| ` then ` | [` ThenSteps `](#input-json-schema-type-thensteps) \| ` null ` | No | Edge: further bends, each a flange on the far edge of the one before (at most 16). Refused on a base or contour flange. |
+| ` type ` | [` FlangeType `](#input-json-schema-type-flangetype) \| ` null ` | No | Which flange: base, edge or contour, in any case. Default: edge when \`edges\` is given, else contour when \`curves\` is given, else base. |
 
 
 ### Structure: ` angle `
 
-- ` anyOf 1 ` — ` AngleExpr `
+- ` anyOf 1 ` — [` AngleExpr `](#input-json-schema-type-angleexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` body_names `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` corner_relief `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` corner_relief_shape `
 
-- ` anyOf 1 ` — ` ReliefShape `
+- ` anyOf 1 ` — [` ReliefShape `](#input-json-schema-type-reliefshape)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` distance `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` height `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` height_from `
 
-- ` anyOf 1 ` — ` HeightFrom `
+- ` anyOf 1 ` — [` HeightFrom `](#input-json-schema-type-heightfrom)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` participants `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` position `
 
-- ` anyOf 1 ` — ` FlangePosition `
+- ` anyOf 1 ` — [` FlangePosition `](#input-json-schema-type-flangeposition)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` radius `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` then `
 
-- ` anyOf 1 ` — ` ThenSteps `
+- ` anyOf 1 ` — [` ThenSteps `](#input-json-schema-type-thensteps)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` type `
 
-- ` anyOf 1 ` — ` FlangeType `
+- ` anyOf 1 ` — [` FlangeType `](#input-json-schema-type-flangetype)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` AngleExpr `
+#### Input JSON Schema type AngleExpr
 
-` number \| string `
+` number ` \| ` string `
 
 An angle: a number of degrees, or an expression such as "30 deg" or "a / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` FlangeEdges `
+#### Input JSON Schema type FlangeEdges
 
-` array<Point3 \| object> `
+` array ` of ([` Point3 `](#input-json-schema-type-point3) \| ` object `)
 
-Points in mm on the sheet's top or bottom edges, 1 to 1000: each \[x, y, z\] or \{"x", "y", "z"\}, or \{point: \[x, y, z\], angle?, height?, segments?\} for an edge with its own angle and height (null: the feature's), or split into 1 to 64 segments that tile it.; minItems: ` 1 `; maxItems: ` 1000 `
+Points in mm on the sheet's top or bottom edges, 1 to 1000: each \[x, y, z\] or \{"x", "y", "z"\}, or \{point: \[x, y, z\], angle?, height?, segments?\} for an edge with its own angle and height (null: the feature's), or split into 1 to 64 segments that tile it. minItems: ` 1 `; maxItems: ` 1000 `
 
-- ` Array item ` — ` Point3 \| object `
-    - ` anyOf 1 ` — ` Point3 `
-        - ` anyOf 1 ` — ` Point3 `
+- ` Array item ` — [` Point3 `](#input-json-schema-type-point3) \| ` object `
+    - ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
+        - ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
     - ` anyOf 2 ` — ` object `
-        - ` angle ` — ` AngleExpr \| null `
-            - ` anyOf 1 ` — ` AngleExpr `
+        - ` angle ` — [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null `
+            - ` anyOf 1 ` — [` AngleExpr `](#input-json-schema-type-angleexpr)
             - ` anyOf 2 ` — ` null `
-        - ` height ` — ` LengthExpr \| null `
-            - ` anyOf 1 ` — ` LengthExpr `
+        - ` height ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null `
+            - ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
             - ` anyOf 2 ` — ` null `
-        - ` point ` — ` Point3 ` (required in this object)
-        - ` segments ` — ` array<object> \| null `
-            - ` anyOf 1 ` — ` array<object> `: minItems: ` 1 `; maxItems: ` 64 `
+        - ` point ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
+        - ` segments ` — ` array ` of (` object `) \| ` null `
+            - ` anyOf 1 ` — ` array ` of (` object `): minItems: ` 1 `; maxItems: ` 64 `
                 - Further nesting: see exact JSON Schema.
             - ` anyOf 2 ` — ` null `
 
-#### ` FlangePosition `
+#### Input JSON Schema type FlangePosition
 
 ` string `
 
-inside, outside (bend\_outside is the same), middle, material\_outside or tangent, in any case.; pattern: ` "^([Ii][Nn][Ss][Ii][Dd][Ee]\|[Oo][Uu][Tt][Ss][Ii][Dd][Ee]\|[Bb][Ee][Nn][Dd][__][Oo][Uu][Tt][Ss][Ii][Dd][Ee]\|[Mm][Ii][Dd][Dd][Ll][Ee]\|[Mm][Aa][Tt][Ee][Rr][Ii][Aa][Ll][__][Oo][Uu][Tt][Ss][Ii][Dd][Ee]\|[Tt][Aa][Nn][Gg][Ee][Nn][Tt])$" `
+inside, outside (bend\_outside is the same), middle, material\_outside or tangent, in any case. pattern: ` "^([Ii][Nn][Ss][Ii][Dd][Ee]\|[Oo][Uu][Tt][Ss][Ii][Dd][Ee]\|[Bb][Ee][Nn][Dd][__][Oo][Uu][Tt][Ss][Ii][Dd][Ee]\|[Mm][Ii][Dd][Dd][Ll][Ee]\|[Mm][Aa][Tt][Ee][Rr][Ii][Aa][Ll][__][Oo][Uu][Tt][Ss][Ii][Dd][Ee]\|[Tt][Aa][Nn][Gg][Ee][Nn][Tt])$" `
 
 
-#### ` FlangeType `
-
-` string `
-
-base, edge or contour, in any case.; pattern: ` "^([Bb][Aa][Ss][Ee]\|[Ee][Dd][Gg][Ee]\|[Cc][Oo][Nn][Tt][Oo][Uu][Rr])$" `
-
-
-#### ` HeightFrom `
+#### Input JSON Schema type FlangeType
 
 ` string `
 
-outer, inner or tangent, in any case (blanks around it are ignored).; pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Oo][Uu][Tt][Ee][Rr]\|[Ii][Nn][Nn][Ee][Rr]\|[Tt][Aa][Nn][Gg][Ee][Nn][Tt])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
+base, edge or contour, in any case. pattern: ` "^([Bb][Aa][Ss][Ee]\|[Ee][Dd][Gg][Ee]\|[Cc][Oo][Nn][Tt][Oo][Uu][Rr])$" `
 
 
-#### ` IdOrName `
+#### Input JSON Schema type HeightFrom
+
+` string `
+
+outer, inner or tangent, in any case (blanks around it are ignored). pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Oo][Uu][Tt][Ee][Rr]\|[Ii][Nn][Nn][Ee][Rr]\|[Tt][Aa][Nn][Gg][Ee][Nn][Tt])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
+
+
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
 A feature's id (a number) or its name.
 
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` Profiles `
+#### Input JSON Schema type Profiles
 
-` string \| integer \| array<integer> \| array<object> \| array<array<string> \| object \| object> \| object \| object \| object `
+` string ` \| ` integer ` \| ` array ` of (` integer `) \| ` array ` of (` object `) \| ` array ` of (` array ` of (` string `) \| ` object ` \| ` object `) \| ` object ` \| ` object ` \| ` object `
 
 Which sketch profiles to use: "all" (the default, any case), an index, or a list of indices, of \{"point": \[x, y\]\} inside a profile, or of curve selections (a list of curve ids, \{"curves": \[ids\]\} or \{"loops": \[...\]\}). Picks by index or point are stored by the curves around the profile.
 
 - ` anyOf 1 ` — ` string `: pattern: ` "^[Aa][Ll][Ll]$" `
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
-- ` anyOf 3 ` — ` array<integer> `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 3 ` — ` array ` of (` integer `): minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
-- ` anyOf 4 ` — ` array<object> `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 4 ` — ` array ` of (` object `): minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` object `
-        - ` point ` — ` Point2 ` (required in this object)
-- ` anyOf 5 ` — ` array<array<string> \| object \| object> `: minItems: ` 1 `; maxItems: ` 10000 `
-    - ` Array item ` — ` array<string> \| object \| object `
-        - ` anyOf 1 ` — ` array<string> `: minItems: ` 1 `
+        - ` point ` — [` Point2 `](#input-json-schema-type-point2) (required in this object)
+- ` anyOf 5 ` — ` array ` of (` array ` of (` string `) \| ` object ` \| ` object `): minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` array ` of (` string `) \| ` object ` \| ` object `
+        - ` anyOf 1 ` — ` array ` of (` string `): minItems: ` 1 `
             - ` Array item ` — ` string `
         - ` anyOf 2 ` — ` object `
-            - ` curves ` — ` string \| array<string> ` (required in this object)
+            - ` curves ` — ` string ` \| ` array ` of (` string `) (required in this object)
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 3 ` — ` object `
-            - ` loops ` — ` array<object> ` (required in this object): minItems: ` 1 `
+            - ` loops ` — ` array ` of (` object `) (required in this object): minItems: ` 1 `
                 - Further nesting: see exact JSON Schema.
-- ` anyOf 6 ` — ` object \| object \| object `: Internal selections written by the app.
+- ` anyOf 6 ` — ` object ` \| ` object ` \| ` object `: Internal selections written by the app.
     - ` anyOf 1 ` — ` object `
         - ` type ` — ` enum ` (required in this object): enum: ` ["whole_boundaries"] `
     - ` anyOf 2 ` — ` object `
-        - ` offset_boundaries ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+        - ` offset_boundaries ` — ` array ` of (` string `) (required in this object): minItems: ` 1 `; maxItems: ` 128 `
             - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
     - ` anyOf 3 ` — ` object `
-        - ` associations ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+        - ` associations ` — ` array ` of (` string `) (required in this object): minItems: ` 1 `; maxItems: ` 128 `
             - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
         - ` type ` — ` enum ` (required in this object): enum: ` ["offset_boundaries"] `
 
-#### ` ReliefShape `
+#### Input JSON Schema type ReliefShape
 
 ` string `
 
-notch, round, rectangular or tear, in any case (blanks around it are ignored).; pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Nn][Oo][Tt][Cc][Hh]\|[Rr][Oo][Uu][Nn][Dd]\|[Rr][Ee][Cc][Tt][Aa][Nn][Gg][Uu][Ll][Aa][Rr]\|[Tt][Ee][Aa][Rr])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
+notch, round, rectangular or tear, in any case (blanks around it are ignored). pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([Nn][Oo][Tt][Cc][Hh]\|[Rr][Oo][Uu][Nn][Dd]\|[Rr][Ee][Cc][Tt][Aa][Nn][Gg][Uu][Ll][Aa][Rr]\|[Tt][Ee][Aa][Rr])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
 
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
-#### ` ThenSteps `
+#### Input JSON Schema type ThenSteps
 
-` array<object> `
+` array ` of (` object `)
 
-Further bends, at most 16, each a flange on the far edge of the one before: its height, its angle (default 90 deg) and flip (true turns that bend the other way; default: the flange's).; maxItems: ` 16 `
+Further bends, at most 16, each a flange on the far edge of the one before: its height, its angle (default 90 deg) and flip (true turns that bend the other way; default: the flange's). maxItems: ` 16 `
 
 - ` Array item ` — ` object `
-    - ` angle ` — ` AngleExpr \| null `
-        - ` anyOf 1 ` — ` AngleExpr `
+    - ` angle ` — [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null `
+        - ` anyOf 1 ` — [` AngleExpr `](#input-json-schema-type-angleexpr)
         - ` anyOf 2 ` — ` null `
     - ` flip ` — ` boolean \| null `
-    - ` height ` — ` LengthExpr ` (required in this object)
+    - ` height ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
 
 ### Exact Input JSON Schema
 
@@ -1025,16 +1021,16 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -1051,7 +1047,7 @@ What a feature command returns.
 
 ### Structure: ` notice `
 
-- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 1 ` — [` FeatureNotice `](#output-json-schema-type-featurenotice)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -1064,7 +1060,7 @@ What a feature command returns.
 
 ### Referenced types
 
-#### ` FeatureNotice `
+#### Output JSON Schema type FeatureNotice
 
 ` object `
 
@@ -1072,12 +1068,12 @@ Something a feature's result tells the user without stopping them, with an actio
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
 | ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
 | ` message ` | ` string ` | Yes | The text to show. |
 
 
-#### ` NoticeAction `
+#### Output JSON Schema type NoticeAction
 
 ` object `
 

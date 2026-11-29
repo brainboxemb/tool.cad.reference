@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.43.0/commands/plugin.list.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.43.0/commands/plugin.list.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/plugin.list.json)
+
 List Plugins
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/plugin.list.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/plugin.list.json)
 
 ## Input JSON Schema
 
@@ -34,8 +32,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` plugins ` | ` array<ListedPlugin> ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` plugins ` | ` array ` of ([` ListedPlugin `](#output-json-schema-type-listedplugin)) | Yes |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `
@@ -44,18 +42,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` plugins `
 
-- ` Array item ` — ` ListedPlugin `
+- ` Array item ` — [` ListedPlugin `](#output-json-schema-type-listedplugin)
 
 ### Referenced types
 
-#### ` Effect `
+#### Output JSON Schema type Effect
 
 ` string `
 
 enum: ` ["read", "edit"] `
 
 
-#### ` Entry `
+#### Output JSON Schema type Entry
 
 ` object `
 
@@ -63,13 +61,13 @@ enum: ` ["read", "edit"] `
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` effect ` | ` Effect ` | Yes |  |
+| ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |
 | ` input_schema ` | ` any ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` slots ` | ` array<UiSlot> ` | Yes |  |
+| ` slots ` | ` array ` of ([` UiSlot `](#output-json-schema-type-uislot)) | Yes |  |
 
 
-#### ` FilePermission `
+#### Output JSON Schema type FilePermission
 
 ` object `
 
@@ -82,7 +80,7 @@ enum: ` ["read", "edit"] `
 | ` write ` | ` boolean ` | Yes | default: ` false ` |
 
 
-#### ` Limits `
+#### Output JSON Schema type Limits
 
 ` object `
 
@@ -95,7 +93,7 @@ enum: ` ["read", "edit"] `
 | ` memory_mib ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 
 
-#### ` ListedPlugin `
+#### Output JSON Schema type ListedPlugin
 
 ` object `
 
@@ -103,12 +101,12 @@ enum: ` ["read", "edit"] `
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` commands ` | ` array<string> ` | Yes |  |
+| ` commands ` | ` array ` of (` string `) | Yes |  |
 | ` disabled ` | ` boolean ` | Yes |  |
-| ` manifest ` | ` Manifest ` | Yes |  |
+| ` manifest ` | [` Manifest `](#output-json-schema-type-manifest) | Yes |  |
 
 
-#### ` Manifest `
+#### Output JSON Schema type Manifest
 
 ` object `
 
@@ -116,15 +114,15 @@ Metadata is inert; executing its runtime still requires the app's explicit appro
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` capabilities ` | ` array<string> ` | Yes | The host capabilities the plugin needs, as \`name@major.minor\` (\`commands@0.1\`). A runtime needs \`commands\`. The host refuses a capability it does not serve, before any code runs.; default: ` [] ` |
+| ` capabilities ` | ` array ` of (` string `) | Yes | The host capabilities the plugin needs, as \`name@major.minor\` (\`commands@0.1\`). A runtime needs \`commands\`. The host refuses a capability it does not serve, before any code runs. default: ` [] ` |
 | ` description ` | ` string ` | Yes | default: ` "" ` |
 | ` id ` | ` string ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
 | ` version ` | ` string ` | Yes |  |
-| ` runtime ` | ` RuntimeManifest \| null ` | No |  |
+| ` runtime ` | [` RuntimeManifest `](#output-json-schema-type-runtimemanifest) \| ` null ` | No |  |
 
 
-#### ` Permissions `
+#### Output JSON Schema type Permissions
 
 ` object `
 
@@ -133,12 +131,12 @@ Metadata is inert; executing its runtime still requires the app's explicit appro
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` clock ` | ` boolean ` | Yes | default: ` false ` |
-| ` command_groups ` | ` array<string> ` | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's.; default: ` [] ` |
-| ` files ` | ` array<FilePermission> ` | Yes | default: ` [] ` |
-| ` net ` | ` boolean ` | Yes | Reserved: refused in this API regardless of app grants.; default: ` false ` |
+| ` command_groups ` | ` array ` of (` string `) | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's. default: ` [] ` |
+| ` files ` | ` array ` of ([` FilePermission `](#output-json-schema-type-filepermission)) | Yes | default: ` [] ` |
+| ` net ` | ` boolean ` | Yes | Reserved: refused in this API regardless of app grants. default: ` false ` |
 
 
-#### ` RuntimeManifest `
+#### Output JSON Schema type RuntimeManifest
 
 ` object `
 
@@ -146,16 +144,16 @@ Metadata is inert; executing its runtime still requires the app's explicit appro
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` commands ` | ` array<string> ` | Yes | Exact app command ids, intersected with the app catalog by the runtime. |
-| ` entries ` | ` array<Entry> ` | Yes |  |
-| ` limits ` | ` Limits ` | Yes | default: ` {"deadline_ms": 5000, "fuel": 10000000, "memory_mib": 64} ` |
+| ` commands ` | ` array ` of (` string `) | Yes | Exact app command ids, intersected with the app catalog by the runtime. |
+| ` entries ` | ` array ` of ([` Entry `](#output-json-schema-type-entry)) | Yes |  |
+| ` limits ` | [` Limits `](#output-json-schema-type-limits) | Yes | default: ` {"deadline_ms": 5000, "fuel": 10000000, "memory_mib": 64} ` |
 | ` module ` | ` string ` | Yes | A single file name within the package, never a directory or absolute path. |
-| ` permissions ` | ` Permissions ` | Yes | default: ` {"clock": false, "command_groups": [], "files": [], "net": false} ` |
+| ` permissions ` | [` Permissions `](#output-json-schema-type-permissions) | Yes | default: ` {"clock": false, "command_groups": [], "files": [], "net": false} ` |
 
 
-#### ` UiSlot `
+#### Output JSON Schema type UiSlot
 
-` object \| object `
+` object ` \| ` object `
 
 Apps decide which named slots exist. Plugins only declare placement preferences.
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/render.preflight.html"
 }
 
-Check Render Request
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/render.preflight.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.preflight.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/render.preflight.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.preflight.json)
 
 ## Input JSON Schema
 
@@ -21,37 +17,37 @@ An image request. With \`progressive: true\` it is the GPU form, without it the 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` adaptive ` | ` object \| null ` | No | GPU: adaptive sampling: \`pilot\_samples\`, \`min\_samples\`, \`relative\_error\`, \`absolute\_error\` and \`coverage\_error\`. Default: none, the same samples for every pixel. |
-| ` aging ` | ` array<object> ` | No | Aging layers for the bodies, at most 8: with \`integrator: raytrace\` on the CPU, or on the GPU with \`progressive: true\`; the raster executor refuses them. Default: none.; maxItems: ` 8 ` |
+| ` aging ` | ` array ` of (` object `) | No | Aging layers for the bodies, at most 8: with \`integrator: raytrace\` on the CPU, or on the GPU with \`progressive: true\`; the raster executor refuses them. Default: none. maxItems: ` 8 ` |
 | ` backdrop ` | ` object \| null ` | No | GPU: a gradient behind the product, as Regrade Linear Master's \`presentation\` takes it. Default: none. |
 | ` caustics ` | ` object \| null ` | No | GPU: photon caustics: \`photons\`, \`radius\_mm\`, \`max\_depth\`, \`seed\` and the optional \`area\_lights\`, \`environment\`, \`guided\_emission\` and \`refresh\_per\_pass\`. Default: none. |
 | ` clamp_indirect ` | ` number \| null ` | No | GPU: cap each contribution from the first bounce on at this value, from 0.000001 to 1000000, keeping its hue. Biased. Without \`progressive: true\`, only \`null\`. Default: none. |
-| ` denoise ` | ` boolean ` | No | GPU: denoise the image. Without \`progressive: true\`, only \`false\`. Default: false.; default: ` false ` |
-| ` denoise_diagnostics ` | ` boolean ` | No | GPU: keep the denoiser's guide mask, for \`render.export\` with \`format: denoise\_mask\`. Default: false.; default: ` false ` |
+| ` denoise ` | ` boolean ` | No | GPU: denoise the image. Without \`progressive: true\`, only \`false\`. Default: false. default: ` false ` |
+| ` denoise_diagnostics ` | ` boolean ` | No | GPU: keep the denoiser's guide mask, for \`render.export\` with \`format: denoise\_mask\`. Default: false. default: ` false ` |
 | ` denoise_settings ` | ` object ` | No | GPU: the denoiser's \`passes\` (1 to 3), \`strength\` (0 to 1), \`firefly\_suppression\` and \`optical\_filter\`. |
 | ` environment ` | ` object \| null ` | No | Without \`progressive\`: a CPU HDR environment, with \`integrator: raytrace\`: \`\{path, expected\_sha256?, rotation\_radians?, intensity?, samples?\}\` for a file or \`\{resource, rotation\_radians?, intensity?, samples?\}\` for an HDR saved in the design. With \`progressive: true\`: a GPU environment, by \`kind\`: \`\{kind: builtin\_hdr, id, rotation\_rad?, intensity?\}\`, \`\{kind: hdr, path, expected\_sha256?, rotation\_rad?, intensity?, assume\_linear\_srgb?\}\`, \`\{kind: embedded\_hdr, resource, rotation\_rad?, intensity?, assume\_linear\_srgb?\}\` or \`\{kind: sky, gradient?, rotation\_rad?, intensity?\}\`. An HDR's \`resource\` and \`expected\_sha256\` are its SHA-256, 64 lowercase hex digits. Default: none. |
 | ` finishing ` | ` object ` | No | GPU: creative finishing, as Regrade Linear Master's \`presentation\` takes it: \`looks\`, \`photographic\`, \`bloom\`, \`rgb\_gain\`, \`contrast\`, \`saturation\` and \`vignette\`. Default: none. |
-| ` integrator ` | ` string ` | No | \`raster\` or \`raytrace\` (CPU ray tracing, in a build with it). With \`progressive: true\`, only \`raster\`. Default: raster.; default: ` "raster" `; enum: ` ["raster", "raytrace"] ` |
-| ` led_samples ` | ` integer \| null ` | No | CPU only: the samples for the whole LED strip: 1, 4, 16 or 64. Needs \`led\_strip\`. Default: 16.; minimum: ` 0 `; maximum: ` 4294967295 ` |
+| ` integrator ` | ` string ` | No | \`raster\` or \`raytrace\` (CPU ray tracing, in a build with it). With \`progressive: true\`, only \`raster\`. Default: raster. default: ` "raster" `; enum: ` ["raster", "raytrace"] ` |
+| ` led_samples ` | ` integer \| null ` | No | CPU only: the samples for the whole LED strip: 1, 4, 16 or 64. Needs \`led\_strip\`. Default: 16. minimum: ` 0 `; maximum: ` 4294967295 ` |
 | ` led_strip ` | ` object \| null ` | No | CPU only, with \`integrator: raytrace\`: a continuous LED strip, a rectangle in world mm (\`center\_mm\`, \`length\_mm\`, \`width\_mm\`, \`length\_axis\`, \`width\_axis\`, \`color\`, \`intensity\`), lit as area lights. |
 | ` lens ` | ` object \| null ` | No | GPU: a thin lens, \`\{aperture\_radius\_mm, focus\_distance\_mm\}\`. Default: none, a pinhole camera. |
 | ` lighting ` | ` object \| null ` | No | GPU: studio lighting in place of the implicit studio. Default: none. |
-| ` linear_exr ` | ` boolean ` | No | GPU: keep the raw linear FLOAT32 master, for \`render.export\` with \`format: exr\`. Default: false.; default: ` false ` |
-| ` max_depth ` | ` integer \| null ` | No | GPU: the most bounces, from 1 to 64. Without \`progressive: true\`, only \`null\`.; minimum: ` 0 `; maximum: ` 4294967295 ` |
-| ` metal_energy_compensation ` | ` boolean ` | No | GPU: restore the energy rough isotropic metals lose. Default: false.; default: ` false ` |
-| ` nested_media ` | ` boolean ` | No | GPU: trace strictly nested solids (glass in glass, an air bubble) as nested media. Default: false.; default: ` false ` |
-| ` progressive ` | ` boolean ` | No | \`true\`: the GPU form, rendered progressively by the GPU path tracer; the keys marked GPU apply. \`false\` or left out: the runtime form, for the raster executor or, with \`integrator: raytrace\`, the CPU ray tracer. Default: false.; default: ` false ` |
+| ` linear_exr ` | ` boolean ` | No | GPU: keep the raw linear FLOAT32 master, for \`render.export\` with \`format: exr\`. Default: false. default: ` false ` |
+| ` max_depth ` | ` integer \| null ` | No | GPU: the most bounces, from 1 to 64. Without \`progressive: true\`, only \`null\`. minimum: ` 0 `; maximum: ` 4294967295 ` |
+| ` metal_energy_compensation ` | ` boolean ` | No | GPU: restore the energy rough isotropic metals lose. Default: false. default: ` false ` |
+| ` nested_media ` | ` boolean ` | No | GPU: trace strictly nested solids (glass in glass, an air bubble) as nested media. Default: false. default: ` false ` |
+| ` progressive ` | ` boolean ` | No | \`true\`: the GPU form, rendered progressively by the GPU path tracer; the keys marked GPU apply. \`false\` or left out: the runtime form, for the raster executor or, with \`integrator: raytrace\`, the CPU ray tracer. Default: false. default: ` false ` |
 | ` raytrace ` | ` object \| null ` | No | Without \`progressive\`: the CPU ray tracer's options (lights, reflections, \`path\`, \`progressive\` sampling, \`output\`, \`budget\` and others; see docs/render-jobs.md), with \`integrator: raytrace\`. With \`progressive: true\`: the GPU's \`dielectrics\`, \`clear\_coats\` and \`textures\` overrides, each a list. |
-| ` replace ` | ` boolean ` | No | Render Image: cancel the design's active and waiting render jobs before this one starts. Check Render Request ignores it. Default: false.; default: ` false ` |
-| ` samples ` | ` integer \| null ` | No | GPU: samples per pixel, from 1 to 65536. Without \`progressive: true\`, only \`null\`.; minimum: ` 0 `; maximum: ` 4294967295 ` |
-| ` seed ` | ` integer \| null ` | No | GPU: the random seed. Without \`progressive: true\`, only \`null\`.; minimum: ` 0 `; maximum: ` 4294967295 ` |
+| ` replace ` | ` boolean ` | No | Render Image: cancel the design's active and waiting render jobs before this one starts. Check Render Request ignores it. Default: false. default: ` false ` |
+| ` samples ` | ` integer \| null ` | No | GPU: samples per pixel, from 1 to 65536. Without \`progressive: true\`, only \`null\`. minimum: ` 0 `; maximum: ` 4294967295 ` |
+| ` seed ` | ` integer \| null ` | No | GPU: the random seed. Without \`progressive: true\`, only \`null\`. minimum: ` 0 `; maximum: ` 4294967295 ` |
 | ` settings ` | ` object \| null ` | No | A whole render setup, as \`render.settings.get\` gives one, used without saving it; a setup with a \`job\` as for \`setup\`. Not with \`setup\`. Without either: the default setup, seen from the current camera or fitted to the product. |
 | ` setup ` | ` string \| null ` | No | A saved render setup, by name. A setup with a saved \`job\` decides the method and its options, and only \`replace\` and \`studio\_weights\` may come with it (\`studio\_weights\` only where its method takes them). Not with \`settings\`. |
-| ` studio_weights ` | ` array \| null ` | No | Three visibility weights, each from 0 to 1, for the studio's sources: with the raster executor, or on the GPU with its implicit studio (no \`lighting\` and no environment). Never saved.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` supersampling ` | ` integer \| null ` | No | GPU: 1 or 2. At 2 the image is traced at twice the width and height and averaged down. Default: 1.; minimum: ` 0 `; maximum: ` 4294967295 ` |
-| ` texture_filtering ` | ` boolean ` | No | GPU: filter surface maps by the ray's footprint (mip levels and bounded anisotropy). Default: false, which samples the finest level bilinearly.; default: ` false ` |
-| ` tone_map ` | ` string \| null ` | No | GPU: the tone response, \`reinhard\` or \`aces\_fitted\`. Default: reinhard.; enum: ` ["reinhard", "aces_fitted", null] ` |
-| ` transmission_samples ` | ` integer \| null ` | No | GPU: 1, 2 or 4 strata for the first Fresnel branch. Default: 1.; minimum: ` 0 `; maximum: ` 4294967295 ` |
-| ` transparent_background ` | ` boolean ` | No | Leave the background transparent. Default: false.; default: ` false ` |
+| ` studio_weights ` | ` array \| null ` | No | Three visibility weights, each from 0 to 1, for the studio's sources: with the raster executor, or on the GPU with its implicit studio (no \`lighting\` and no environment). Never saved. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` supersampling ` | ` integer \| null ` | No | GPU: 1 or 2. At 2 the image is traced at twice the width and height and averaged down. Default: 1. minimum: ` 0 `; maximum: ` 4294967295 ` |
+| ` texture_filtering ` | ` boolean ` | No | GPU: filter surface maps by the ray's footprint (mip levels and bounded anisotropy). Default: false, which samples the finest level bilinearly. default: ` false ` |
+| ` tone_map ` | ` string \| null ` | No | GPU: the tone response, \`reinhard\` or \`aces\_fitted\`. Default: reinhard. enum: ` ["reinhard", "aces_fitted", null] ` |
+| ` transmission_samples ` | ` integer \| null ` | No | GPU: 1, 2 or 4 strata for the first Fresnel branch. Default: 1. minimum: ` 0 `; maximum: ` 4294967295 ` |
+| ` transparent_background ` | ` boolean ` | No | Leave the background transparent. Default: false. default: ` false ` |
 | ` volume ` | ` object \| null ` | No | GPU: one homogeneous medium: \`min\_mm\`, \`max\_mm\`, \`extinction\_per\_mm\` (0 to 1000), \`scattering\_albedo\` \[r, g, b\] and \`anisotropy\` (-0.95 to 0.95). Default: none. |
 
 
@@ -713,12 +709,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What Check Render Request (\`render.preflight\`) returns: the request as a job would run it, and what it would cost, without queuing anything. The reply has the request's form.
 
-- ` anyOf 1 ` — ` RuntimeChecked `
-- ` anyOf 2 ` — ` GpuChecked `
+- ` anyOf 1 ` — [` RuntimeChecked `](#output-json-schema-type-runtimechecked)
+- ` anyOf 2 ` — [` GpuChecked `](#output-json-schema-type-gpuchecked)
 
 ### Referenced types
 
-#### ` Denoising `
+#### Output JSON Schema type Denoising
 
 ` object `
 
@@ -734,10 +730,10 @@ How a denoised image is filtered.
 | ` optical_policy ` | ` string ` | Yes | How mirrors and glass are filtered, in words. |
 | ` outlier_policy ` | ` string ` | Yes | What happens to isolated bright pixels, in words, or \`disabled\`. |
 | ` output_stage ` | ` string ` | Yes | Where in the pipeline the filter runs: \`linear\_before\_tone\_map\`. |
-| ` passes ` | ` integer ` | Yes | How many passes the filter makes, 1 to 3.; minimum: ` 0 `; format: ` "uint32" ` |
+| ` passes ` | ` integer ` | Yes | How many passes the filter makes, 1 to 3. minimum: ` 0 `; format: ` "uint32" ` |
 | ` raw_linear_accumulator_preserved ` | ` boolean ` | Yes | Always true: the unfiltered linear image is kept. |
 | ` settings ` | ` object ` | Yes | The denoise settings, as the render crate gives them. |
-| ` steps ` | ` array<integer> ` | Yes | Each pass's step between taps, in pixels: 1, 2 and 4. |
+| ` steps ` | ` array ` of (` integer `) | Yes | Each pass's step between taps, in pixels: 1, 2 and 4. |
 | ` backend ` | ` string \| null ` | No | For CPU ray tracing: \`native\_cpu\`. |
 | ` checkpoints ` | ` string \| null ` | No | For CPU ray tracing: which checkpoint images are filtered, in words. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
@@ -745,7 +741,7 @@ How a denoised image is filtered.
 | ` work_units ` | ` string \| null ` | No | For CPU ray tracing: the filter's work, in words. |
 
 
-#### ` GpuChecked `
+#### Output JSON Schema type GpuChecked
 
 ` object `
 
@@ -754,26 +750,26 @@ Check Render Request for a GPU request (\`progressive: true\`).
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` admission ` | ` object ` | Yes | The cost the job was admitted with (triangles, scratch and total bytes, and the host's memory where it has one), as the render crate gives it. |
-| ` dielectric_boundaries ` | ` array<string> ` | Yes | The glass shapes the executor refracts through: \`thin\_sheet\`, \`closed\_box\` and \`closed\_mesh\`. Empty for an executor without glass, and for a runtime request without it. |
+| ` dielectric_boundaries ` | ` array ` of (` string `) | Yes | The glass shapes the executor refracts through: \`thin\_sheet\`, \`closed\_box\` and \`closed\_mesh\`. Empty for an executor without glass, and for a runtime request without it. |
 | ` environment ` | ` object \| null ` | Yes | The environment's metadata, as the render crate gives it: an HDR's, or for a GPU request also a gradient sky's. \`null\` without one, and for a CPU sky or constant environment, which are in \`request\`. |
 | ` host ` | ` string ` | Yes | The image host that would run it: \`native\_worker\` or \`cooperative\`. |
 | ` options ` | ` object ` | Yes | The job's options, as the render crate gives them. |
 | ` refraction ` | ` boolean ` | Yes | Whether glass in the scene refracts. |
 | ` request ` | ` object ` | Yes | The image request the job would run, as the render crate gives it. |
 | ` resolved ` | ` object ` | Yes | The backend and executor the request resolved to, with the image's size and format, as the render crate gives them. |
-| ` retained_options_bytes ` | ` integer ` | Yes | The bytes the options keep while the job runs. \`admission\` counts them.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` scene_generation ` | ` integer ` | Yes | The design revision the scene was captured from.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` stage_panels ` | ` integer ` | Yes | How many passive stage panels the setup places.; minimum: ` 0 `; format: ` "uint" ` |
+| ` retained_options_bytes ` | ` integer ` | Yes | The bytes the options keep while the job runs. \`admission\` counts them. minimum: ` 0 `; format: ` "uint64" ` |
+| ` scene_generation ` | ` integer ` | Yes | The design revision the scene was captured from. minimum: ` 0 `; format: ` "uint64" ` |
+| ` stage_panels ` | ` integer ` | Yes | How many passive stage panels the setup places. minimum: ` 0 `; format: ` "uint" ` |
 | ` textures ` | ` object \| null ` | Yes | The surface maps the scene uses, as the render crate sums them up, or \`null\` without any. |
 | ` transparency ` | ` string ` | Yes | How transparency is rendered: \`sorted\_alpha\_approximation\` (raster), \`opaque\_only\`, \`coverage\_alpha\` (a transparent background) or \`physical\_transmission\` (glass that refracts). |
 | ` coats ` | ` array \| null ` | No | The setup's clear coats, as saved. Left out without any. |
-| ` denoising ` | ` Denoising \| null ` | No | With denoising on: how the image is denoised. Left out otherwise. |
+| ` denoising ` | [` Denoising `](#output-json-schema-type-denoising) \| ` null ` | No | With denoising on: how the image is denoised. Left out otherwise. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` indirect_clamp ` | ` IndirectClamp \| null ` | No | With \`clamp\_indirect\`: how indirect light is clamped. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` indirect_clamp ` | [` IndirectClamp `](#output-json-schema-type-indirectclamp) \| ` null ` | No | With \`clamp\_indirect\`: how indirect light is clamped. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
-#### ` IndirectClamp `
+#### Output JSON Schema type IndirectClamp
 
 ` object `
 
@@ -782,14 +778,14 @@ How a GPU request's indirect light is clamped (\`clamp\_indirect\`).
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` biased ` | ` boolean ` | Yes | Always true: the clamp darkens real caustics and glints. |
-| ` from_bounce ` | ` integer ` | Yes | The bounce the clamp starts from: 1, the first indirect one.; minimum: ` 0 `; format: ` "uint32" ` |
+| ` from_bounce ` | ` integer ` | Yes | The bounce the clamp starts from: 1, the first indirect one. minimum: ` 0 `; format: ` "uint32" ` |
 | ` keeps_hue ` | ` boolean ` | Yes | Always true: a clamped contribution keeps its hue. |
-| ` limit ` | ` number ` | Yes | The largest contribution a path keeps.; format: ` "double" ` |
+| ` limit ` | ` number ` | Yes | The largest contribution a path keeps. format: ` "double" ` |
 | ` limitation ` | ` string ` | Yes | What the clamp changes beyond the image, in words. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` RuntimeChecked `
+#### Output JSON Schema type RuntimeChecked
 
 ` object `
 
@@ -800,23 +796,23 @@ Check Render Request for a runtime request (raster or CPU ray tracing).
 | ` admission ` | ` object ` | Yes | The cost the job was admitted with (triangles, scratch and total bytes, and the host's memory where it has one), as the render crate gives it. |
 | ` cpu_budget ` | ` string ` | Yes | The CPU resource profile: \`compact\`, \`studio\` or \`workstation\`. Always \`compact\` for a raster request. |
 | ` cpu_limits ` | ` object ` | Yes | That profile's image, geometry, memory and work limits, as the render crate gives them. |
-| ` dielectric_boundaries ` | ` array<string> ` | Yes | The glass shapes the executor refracts through: \`thin\_sheet\`, \`closed\_box\` and \`closed\_mesh\`. Empty for an executor without glass, and for a runtime request without it. |
+| ` dielectric_boundaries ` | ` array ` of (` string `) | Yes | The glass shapes the executor refracts through: \`thin\_sheet\`, \`closed\_box\` and \`closed\_mesh\`. Empty for an executor without glass, and for a runtime request without it. |
 | ` environment ` | ` object \| null ` | Yes | The environment's metadata, as the render crate gives it: an HDR's, or for a GPU request also a gradient sky's. \`null\` without one, and for a CPU sky or constant environment, which are in \`request\`. |
 | ` host ` | ` string ` | Yes | The image host that would run it: \`native\_worker\` or \`cooperative\`. |
-| ` ignored_controls ` | ` array<string> ` | Yes | The setup's controls the raster image executor leaves out: \`exposure\_ev\`, \`environment\_rotation\` and \`environment\_intensity\`, those not at their neutral value. Empty for CPU ray tracing, which refuses them. |
+| ` ignored_controls ` | ` array ` of (` string `) | Yes | The setup's controls the raster image executor leaves out: \`exposure\_ev\`, \`environment\_rotation\` and \`environment\_intensity\`, those not at their neutral value. Empty for CPU ray tracing, which refuses them. |
 | ` refraction ` | ` boolean ` | Yes | Whether glass in the scene refracts. |
 | ` request ` | ` object ` | Yes | The image request the job would run, as the render crate gives it. |
 | ` resolved ` | ` object ` | Yes | The backend and executor the request resolved to, with the image's size and format, as the render crate gives them. |
-| ` retained_request_bytes ` | ` integer ` | Yes | The bytes the request's lights, environment and resource metadata keep while the job runs, in bytes. \`admission\` counts them.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` scene_generation ` | ` integer ` | Yes | The design revision the scene was captured from.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` stage_panels ` | ` integer ` | Yes | How many passive stage panels the setup places.; minimum: ` 0 `; format: ` "uint" ` |
+| ` retained_request_bytes ` | ` integer ` | Yes | The bytes the request's lights, environment and resource metadata keep while the job runs, in bytes. \`admission\` counts them. minimum: ` 0 `; format: ` "uint64" ` |
+| ` scene_generation ` | ` integer ` | Yes | The design revision the scene was captured from. minimum: ` 0 `; format: ` "uint64" ` |
+| ` stage_panels ` | ` integer ` | Yes | How many passive stage panels the setup places. minimum: ` 0 `; format: ` "uint" ` |
 | ` stage_transport ` | ` string ` | Yes | How the CPU ray tracer carries light, in words: direct and mirror light only, or path lighting through a finite number of bounces, through glass too where it refracts. A raster request gets the first. |
 | ` textures ` | ` object \| null ` | Yes | The surface maps the scene uses, as the render crate sums them up, or \`null\` without any. |
 | ` transparency ` | ` string ` | Yes | How transparency is rendered: \`sorted\_alpha\_approximation\` (raster), \`opaque\_only\`, \`coverage\_alpha\` (a transparent background) or \`physical\_transmission\` (glass that refracts). |
 | ` coats ` | ` array \| null ` | No | The setup's clear coats, as saved. Left out without any. |
-| ` denoising ` | ` Denoising \| null ` | No | With denoising on: how the image is denoised. Left out otherwise. |
+| ` denoising ` | [` Denoising `](#output-json-schema-type-denoising) \| ` null ` | No | With denoising on: how the image is denoised. Left out otherwise. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Exact Output JSON Schema

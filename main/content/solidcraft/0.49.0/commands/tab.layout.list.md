@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/tab.layout.list.html"
 }
 
-List Saved View Layouts
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/tab.layout.list.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/tab.layout.list.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/tab.layout.list.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/tab.layout.list.json)
 
 ## Input JSON Schema
 
@@ -39,7 +35,7 @@ The app's saved layout names.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` layouts ` | ` array<string> ` | Yes |  |
+| ` layouts ` | ` array ` of (` string `) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

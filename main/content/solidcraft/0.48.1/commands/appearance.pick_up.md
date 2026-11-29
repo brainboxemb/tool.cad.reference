@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/appearance.pick_up.html"
 }
 
-Pick Up Appearance
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/appearance.pick_up.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/appearance.pick_up.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/appearance.pick_up.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/appearance.pick_up.json)
 
 ## Input JSON Schema
 
@@ -20,19 +16,19 @@ Pick Up Appearance
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` target ` | ` ChainTarget \| null ` | No | The body, face or component whose look to read. Left out, the reply asks the UI to sample one. |
+| ` target ` | [` ChainTarget `](#input-json-schema-type-chaintarget) \| ` null ` | No | The body, face or component whose look to read. Left out, the reply asks the UI to sample one. |
 
 
 ### Structure: ` target `
 
-- ` anyOf 1 ` — ` ChainTarget `
+- ` anyOf 1 ` — [` ChainTarget `](#input-json-schema-type-chaintarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` ChainTarget `
+#### Input JSON Schema type ChainTarget
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 A body, one of its faces, or a component: \{body\}, \{body, face\} or \{component\}.
 
@@ -42,7 +38,7 @@ A body, one of its faces, or a component: \{body\}, \{body, face\} or \{componen
     - ` body ` — ` string ` (required in this object): minLength: ` 1 `; maxLength: ` 4096 `
     - ` face ` — ` integer ` (required in this object): minimum: ` 0 `
 - ` anyOf 3 ` — ` object `
-    - ` component ` — ` string \| integer ` (required in this object)
+    - ` component ` — ` string ` \| ` integer ` (required in this object)
         - ` anyOf 1 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `
         - ` anyOf 2 ` — ` integer `: minimum: ` 0 `
 
@@ -142,14 +138,14 @@ What a pick-up request answers: one of the two objects the handler returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` look ` | ` LookReply \| null ` | No | The look the target resolves to, when a target was given. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` look ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | No | The look the target resolves to, when a target was given. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` tool ` | ` string \| null ` | No | \`"pick\_up"\` when no target was given, which asks the UI to sample a look. |
 
 
 ### Structure: ` look `
 
-- ` anyOf 1 ` — ` LookReply `
+- ` anyOf 1 ` — [` LookReply `](#output-json-schema-type-lookreply)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -158,7 +154,7 @@ What a pick-up request answers: one of the two objects the handler returns.
 
 ### Referenced types
 
-#### ` LookReply `
+#### Output JSON Schema type LookReply
 
 ` object `
 
@@ -168,12 +164,12 @@ A look, as the appearance commands report it.
 | --- | --- | --- | --- |
 | ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
 | ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
-| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque).; format: ` "double" ` |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` pbr ` | ` PbrReply \| null ` | No | Its opaque PBR response, when it has one. |
+| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |
 
 
-#### ` PbrReply `
+#### Output JSON Schema type PbrReply
 
 ` object `
 

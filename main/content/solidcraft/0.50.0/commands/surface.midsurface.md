@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/surface.midsurface.html"
 }
 
-Midsurface
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/surface.midsurface.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/surface.midsurface.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/surface.midsurface.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/surface.midsurface.json)
 
 ## Input JSON Schema
 
@@ -21,88 +17,88 @@ Make the mid-surfaces of a thin-walled solid: for each pair of faces that face e
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The solid, by name. |
-| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
-| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
-| ` carry_holes ` | ` boolean \| null ` | No | Carry holes through both faces into the sheets. Default: true. A round wall's holes cannot be filled yet: false with a built round pair that has holes refuses the build, whatever their size; keep the holes, or leave that pair out (\`exclude\`).; default: ` null ` |
-| ` exclude ` | ` array \| null ` | No | Points on faces whose pairs are not built, 10,000 at most. Default: none.; maxItems: ` 10000 ` |
-| ` include_review_pairs ` | ` boolean \| null ` | No | Also build the pairs that need a decision (chunky, partial, competing, blocked). A round wall whose two faces do not cover the same part of the wall (partial, or an opening in one face only) is not built even then: the reply's \`warning\` names its faces. Default: false. Ignored with \`pairs\`.; default: ` null ` |
-| ` keep_original ` | ` boolean \| null ` | No | Keep the solid. Default: true.; default: ` null ` |
-| ` max_thickness ` | ` LengthExpr \| null ` | No | The thickest wall to pair across. Default: the analysis's suggestion (the thickest confident wall thickness found, half as much again, below the next one). |
-| ` min_aspect ` | ` number \| null ` | No | Walls whose span is less than this many times their thickness need a decision (chunky, not shell-like). Default: 5. With \`pairs\`, it only decides which of the pairs not chosen the \`warning\` says need a decision.; default: ` null `; format: ` "double" ` |
-| ` min_thickness ` | ` LengthExpr \| null ` | No | The thinnest wall to pair across. Default: 0. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
-| ` pairs ` | ` array \| null ` | No | The pairs to build, each two points \`\[\[x,y,z\], \[x,y,z\]\]\`, one on each face (as \`surface.midsurface\_analyze\` lists them), 1 to 10,000 of them. Default: the confident pairs.; minItems: ` 1 `; maxItems: ` 10000 ` |
-| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` stitch ` | ` boolean \| null ` | No | Sew the sheets where they meet into one body (edges where three sheets meet stay open): a solid where the sewn sheets close up, as a sealed hollow box's six walls do, otherwise a surface body. False: a surface body per sheet, and one per piece of a sheet that a joint cut in pieces across a carried hole. Default: true.; default: ` null ` |
-| ` suppress_holes_below ` | ` LengthExpr \| null ` | No | Fill holes no wider than this. Default: 0 (keep all). Any size above 0 with a built round pair that has holes refuses the build, even when every hole is wider: keep all holes, or leave that pair out (\`exclude\`). |
+| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
+| ` carry_holes ` | ` boolean \| null ` | No | Carry holes through both faces into the sheets. Default: true. A round wall's holes cannot be filled yet: false with a built round pair that has holes refuses the build, whatever their size; keep the holes, or leave that pair out (\`exclude\`). default: ` null ` |
+| ` exclude ` | ` array \| null ` | No | Points on faces whose pairs are not built, 10,000 at most. Default: none. maxItems: ` 10000 ` |
+| ` include_review_pairs ` | ` boolean \| null ` | No | Also build the pairs that need a decision (chunky, partial, competing, blocked). A round wall whose two faces do not cover the same part of the wall (partial, or an opening in one face only) is not built even then: the reply's \`warning\` names its faces. Default: false. Ignored with \`pairs\`. default: ` null ` |
+| ` keep_original ` | ` boolean \| null ` | No | Keep the solid. Default: true. default: ` null ` |
+| ` max_thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The thickest wall to pair across. Default: the analysis's suggestion (the thickest confident wall thickness found, half as much again, below the next one). |
+| ` min_aspect ` | ` number \| null ` | No | Walls whose span is less than this many times their thickness need a decision (chunky, not shell-like). Default: 5. With \`pairs\`, it only decides which of the pairs not chosen the \`warning\` says need a decision. default: ` null `; format: ` "double" ` |
+| ` min_thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The thinnest wall to pair across. Default: 0. |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
+| ` pairs ` | ` array \| null ` | No | The pairs to build, each two points \`\[\[x,y,z\], \[x,y,z\]\]\`, one on each face (as \`surface.midsurface\_analyze\` lists them), 1 to 10,000 of them. Default: the confident pairs. minItems: ` 1 `; maxItems: ` 10000 ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` stitch ` | ` boolean \| null ` | No | Sew the sheets where they meet into one body (edges where three sheets meet stay open): a solid where the sewn sheets close up, as a sealed hollow box's six walls do, otherwise a surface body. False: a surface body per sheet, and one per piece of a sheet that a joint cut in pieces across a carried hole. Default: true. default: ` null ` |
+| ` suppress_holes_below ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Fill holes no wider than this. Default: 0 (keep all). Any size above 0 with a built round pair that has holes refuses the build, even when every hole is wider: keep all holes, or leave that pair out (\`exclude\`). |
 
 
 ### Structure: ` body_names `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` exclude `
 
-- ` Array item ` — ` Point3 `
+- ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
 
 ### Structure: ` max_thickness `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` min_thickness `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` pairs `
 
-- ` Array item ` — ` array<Point3> `: minItems: ` 2 `; maxItems: ` 2 `
-    - ` Array item ` — ` Point3 `
+- ` Array item ` — ` array ` of ([` Point3 `](#input-json-schema-type-point3)): minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
 
 ### Structure: ` participants `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` suppress_holes_below `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -347,17 +343,17 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -374,7 +370,7 @@ What a feature command returns.
 
 ### Structure: ` notice `
 
-- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 1 ` — [` FeatureNotice `](#output-json-schema-type-featurenotice)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -387,7 +383,7 @@ What a feature command returns.
 
 ### Referenced types
 
-#### ` FeatureNotice `
+#### Output JSON Schema type FeatureNotice
 
 ` object `
 
@@ -395,13 +391,13 @@ Something a feature's result tells the user without stopping them, with an actio
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
 | ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
 | ` message ` | ` string ` | Yes | The text to show. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` NoticeAction `
+#### Output JSON Schema type NoticeAction
 
 ` object `
 

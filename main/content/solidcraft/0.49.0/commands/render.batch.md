@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.49.0/commands/render.batch.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.49.0/commands/render.batch.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.batch.json)
+
 Render All Shots
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/render.batch.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.batch.json)
 
 ## Input JSON Schema
 
@@ -48,7 +46,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` queued ` | ` integer ` | Yes | Total accepted shots, including the first active job. At most 32.; minimum: ` 0 `; format: ` "uint32" ` |
+| ` queued ` | ` integer ` | Yes | Total accepted shots, including the first active job. At most 32. minimum: ` 0 `; format: ` "uint32" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

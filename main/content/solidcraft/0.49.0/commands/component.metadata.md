@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/component.metadata.html"
 }
 
-Part Properties
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/component.metadata.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/component.metadata.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/component.metadata.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/component.metadata.json)
 
 ## Input JSON Schema
 
@@ -55,7 +51,7 @@ What \`component.metadata\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id (0: the design).; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer ` | Yes | The component, by id (0: the design). minimum: ` 0 `; format: ` "uint64" ` |
 | ` description ` | ` string \| null ` | Yes | The description, or null when it has none. |
 | ` metadata ` | ` object ` | Yes | The metadata object as saved, other tools' keys included. |
 | ` name ` | ` string ` | Yes | Its name (the design's name for 0). |
@@ -66,7 +62,7 @@ What \`component.metadata\` returns.
 | ` bom_type ` | ` string \| null ` | No | \`normal\`, \`phantom\`, \`reference\`, \`purchased\` or \`inseparable\`. Not given for the design. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` material ` | ` string \| null ` | No | Its static material (what its bill of materials rows say it is made of), or null when it has none. Not given for the design. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` virtual ` | ` boolean \| null ` | No | Whether it is virtual: no geometry, listed in bills of materials. Not given for the design. |
 
 

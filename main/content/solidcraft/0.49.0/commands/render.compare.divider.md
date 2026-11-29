@@ -8,17 +8,15 @@
   "url": "/solidcraft/0.49.0/commands/render.compare.divider.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.49.0/commands/render.compare.divider.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.compare.divider.json)
+
 Move Render Comparison Divider
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/render.compare.divider.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.compare.divider.json)
 
 ## Input JSON Schema
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` position ` | ` number ` | Yes | Finite fraction of the canvas width, clamped to 0.05..0.95.; format: ` "double" ` |
+| ` position ` | ` number ` | Yes | Finite fraction of the canvas width, clamped to 0.05..0.95. format: ` "double" ` |
 
 
 ### Exact Input JSON Schema
@@ -48,7 +46,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` position ` | ` number ` | Yes | Finite fraction of the canvas width, clamped to 0.05..0.95.; format: ` "double" ` |
+| ` position ` | ` number ` | Yes | Finite fraction of the canvas width, clamped to 0.05..0.95. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

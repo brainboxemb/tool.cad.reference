@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.50.0/commands/drawing.revision.tag.add.planned.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.revision.tag.add.planned.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.revision.tag.add.planned.json)
+
 Revision Tag
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.revision.tag.add.planned.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.revision.tag.add.planned.json)
 
 ## Input JSON Schema
 

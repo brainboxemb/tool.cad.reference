@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/view.pick.html"
 }
 
-Pick by Ray
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/view.pick.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/view.pick.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/view.pick.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/view.pick.json)
 
 ## Input JSON Schema
 
@@ -21,31 +17,31 @@ The rays to answer, and the app's pixel parameters, which only the running app c
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` all ` | ` boolean \| null ` | No | Every body each ray meets, nearest first, not only the nearest. |
-| ` cloud_radius ` | ` number \| null ` | No | Perpendicular radius (mm) around a world ray for picking point-cloud points (default 1 mm; 0 disables point-cloud picks for rays). Giving it turns \`clouds\` on.; format: ` "double" ` |
+| ` cloud_radius ` | ` number \| null ` | No | Perpendicular radius (mm) around a world ray for picking point-cloud points (default 1 mm; 0 disables point-cloud picks for rays). Giving it turns \`clouds\` on. format: ` "double" ` |
 | ` clouds ` | ` boolean \| null ` | No | Pick visible point-cloud points too (default: only when \`cloud\_radius\` or \`point\_px\` is given, so a call that names neither keeps its earlier answer). |
-| ` edge_px ` | ` number \| null ` | No | How near a pixel an edge counts: the running app's.; format: ` "double" ` |
+| ` edge_px ` | ` number \| null ` | No | How near a pixel an edge counts: the running app's. format: ` "double" ` |
 | ` edges ` | ` boolean \| null ` | No | Edges and vertices near a pixel: the running app's. |
 | ` frame ` | ` string \| null ` | No | The pixels' frame (\`window\` or \`model\`): the running app's. |
-| ` height ` | ` number \| null ` | No | A model render's height for its pixels: the running app's.; format: ` "double" ` |
+| ` height ` | ` number \| null ` | No | A model render's height for its pixels: the running app's. format: ` "double" ` |
 | ` include_ghosted ` | ` boolean \| null ` | No | Ghosted bodies: the running app's. |
 | ` pixels ` | ` array \| null ` | No | Screenshot pixels: answered only by the running app. |
-| ` point_px ` | ` number \| null ` | No | Screen-space radius (points) around a pixel for picking point-cloud points: the running app's. Giving it turns \`clouds\` on.; format: ` "double" ` |
+| ` point_px ` | ` number \| null ` | No | Screen-space radius (points) around a pixel for picking point-cloud points: the running app's. Giving it turns \`clouds\` on. format: ` "double" ` |
 | ` rays ` | ` array \| null ` | No | World rays, answered in order. |
-| ` width ` | ` number \| null ` | No | A model render's width for its pixels: the running app's.; format: ` "double" ` |
+| ` width ` | ` number \| null ` | No | A model render's width for its pixels: the running app's. format: ` "double" ` |
 
 
 ### Structure: ` pixels `
 
-- ` Array item ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 ### Structure: ` rays `
 
-- ` Array item ` — ` PickRay `
+- ` Array item ` — [` PickRay `](#input-json-schema-type-pickray)
 
 ### Referenced types
 
-#### ` PickRay `
+#### Input JSON Schema type PickRay
 
 ` object `
 
@@ -53,8 +49,8 @@ One world-space ray.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dir ` | ` array<number> ` | Yes | Its direction (any length but zero).; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array<number> ` | Yes | Where the ray starts, in world millimetres.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` dir ` | ` array ` of (` number `) | Yes | Its direction (any length but zero). minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | Where the ray starts, in world millimetres. minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 ### Exact Input JSON Schema
@@ -216,7 +212,7 @@ One entry per ray, in order: \`null\` where the ray meets nothing, a hit (\`body
 | ` frame ` | ` string ` | Yes | \`rays\`: the answers are of world rays, not of a view. |
 | ` hits ` | ` array<any> ` | Yes | One entry per ray. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` warnings ` | ` array<string> ` | No | Bodies skipped because ray casting failed on them (at most one entry per body). |
+| ` warnings ` | ` array ` of (` string `) | No | Bodies skipped because ray casting failed on them (at most one entry per body). |
 
 
 ### Structure: ` hits `

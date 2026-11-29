@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/tab.view.close_right.html"
 }
 
-Close Views to the Right
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/tab.view.close_right.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/tab.view.close_right.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/tab.view.close_right.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/tab.view.close_right.json)
 
 ## Input JSON Schema
 
@@ -20,8 +16,8 @@ Close Views to the Right
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` id ` | ` integer \| null ` | No | The view to leave open. Defaults to the active view in the chosen window.; default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` window ` | ` integer \| null ` | No | The target window. Defaults to the named view's window or the last focused window.; default: ` null `; minimum: ` 0 `; format: ` "uint32" ` |
+| ` id ` | ` integer \| null ` | No | The view to leave open. Defaults to the active view in the chosen window. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` window ` | ` integer \| null ` | No | The target window. Defaults to the named view's window or the last focused window. default: ` null `; minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Exact Input JSON Schema
@@ -66,37 +62,37 @@ What the \`tab.view.\*\` commands return. The engine echoes the request it check
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` edge ` | ` TabViewEdge \| null ` | No | The side asked for (\`tab.view.beside\`). |
+| ` edge ` | [` TabViewEdge `](#output-json-schema-type-tabviewedge) \| ` null ` | No | The side asked for (\`tab.view.beside\`). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` from ` | ` integer \| null ` | No | The place asked to move from (\`tab.view.move\`).; minimum: ` 0 `; format: ` "uint64" ` |
-| ` id ` | ` integer \| null ` | No | The view acted on: asked for, or (from the window) the one opened, reopened, closed or now shown.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` index ` | ` integer \| null ` | No | The place asked for (\`tab.view.activate\`).; minimum: ` 0 `; format: ` "uint64" ` |
-| ` kind ` | ` TabViewKind \| null ` | No | The kind asked for. |
-| ` layout ` | ` TabViewLayout \| null ` | No | The layout asked for (\`tab.view.layout\`). |
+| ` from ` | ` integer \| null ` | No | The place asked to move from (\`tab.view.move\`). minimum: ` 0 `; format: ` "uint64" ` |
+| ` id ` | ` integer \| null ` | No | The view acted on: asked for, or (from the window) the one opened, reopened, closed or now shown. minimum: ` 0 `; format: ` "uint64" ` |
+| ` index ` | ` integer \| null ` | No | The place asked for (\`tab.view.activate\`). minimum: ` 0 `; format: ` "uint64" ` |
+| ` kind ` | [` TabViewKind `](#output-json-schema-type-tabviewkind) \| ` null ` | No | The kind asked for. |
+| ` layout ` | [` TabViewLayout `](#output-json-schema-type-tabviewlayout) \| ` null ` | No | The layout asked for (\`tab.view.layout\`). |
 | ` name ` | ` string \| null ` | No | The name asked for, trimmed (\`tab.view.rename\`). |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` placement ` | ` TabViewPlacement \| null ` | No | An explicit cell and position asked for by \`tab.view.beside\`. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` placement ` | [` TabViewPlacement `](#output-json-schema-type-tabviewplacement) \| ` null ` | No | An explicit cell and position asked for by \`tab.view.beside\`. |
 | ` reuse ` | ` boolean \| null ` | No | Whether reuse was asked for (after the default). |
-| ` shown ` | ` integer \| null ` | No | How many views the window shows together after the call (from the window).; minimum: ` 0 `; format: ` "uint64" ` |
+| ` shown ` | ` integer \| null ` | No | How many views the window shows together after the call (from the window). minimum: ` 0 `; format: ` "uint64" ` |
 | ` subject ` | ` string \| null ` | No | The subject asked for. |
-| ` to ` | ` integer \| null ` | No | The place asked to move to (\`tab.view.move\`).; minimum: ` 0 `; format: ` "uint64" ` |
+| ` to ` | ` integer \| null ` | No | The place asked to move to (\`tab.view.move\`). minimum: ` 0 `; format: ` "uint64" ` |
 | ` views ` | ` array \| null ` | No | The views of the shown design in tab order (\`tab.view.list\`, from the window). |
-| ` window ` | ` integer \| null ` | No | The window asked for.; minimum: ` 0 `; format: ` "uint32" ` |
+| ` window ` | ` integer \| null ` | No | The window asked for. minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Structure: ` edge `
 
-- ` anyOf 1 ` — ` TabViewEdge `
+- ` anyOf 1 ` — [` TabViewEdge `](#output-json-schema-type-tabviewedge)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` kind `
 
-- ` anyOf 1 ` — ` TabViewKind `
+- ` anyOf 1 ` — [` TabViewKind `](#output-json-schema-type-tabviewkind)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` layout `
 
-- ` anyOf 1 ` — ` TabViewLayout `
+- ` anyOf 1 ` — [` TabViewLayout `](#output-json-schema-type-tabviewlayout)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -105,23 +101,23 @@ What the \`tab.view.\*\` commands return. The engine echoes the request it check
 
 ### Structure: ` placement `
 
-- ` anyOf 1 ` — ` TabViewPlacement `
+- ` anyOf 1 ` — [` TabViewPlacement `](#output-json-schema-type-tabviewplacement)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` views `
 
-- ` Array item ` — ` TabViewInfo `
+- ` Array item ` — [` TabViewInfo `](#output-json-schema-type-tabviewinfo)
 
 ### Referenced types
 
-#### ` TabViewEdge `
+#### Output JSON Schema type TabViewEdge
 
 ` string `
 
-Which side of the active view another view is shown on.; enum: ` ["left", "right", "top", "bottom"] `
+Which side of the active view another view is shown on. enum: ` ["left", "right", "top", "bottom"] `
 
 
-#### ` TabViewInfo `
+#### Output JSON Schema type TabViewInfo
 
 ` object `
 
@@ -130,23 +126,23 @@ One view in a \`tab.view.list\` reply.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` active ` | ` boolean ` | Yes | Whether it is the view shown. |
-| ` id ` | ` integer ` | Yes | Unique within the design while it is open.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` kind ` | ` TabViewKind ` | Yes |  |
+| ` id ` | ` integer ` | Yes | Unique within the design while it is open. minimum: ` 0 `; format: ` "uint64" ` |
+| ` kind ` | [` TabViewKind `](#output-json-schema-type-tabviewkind) | Yes |  |
 | ` name ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` subject ` | ` string \| null ` | No | The sheet it shows, when it shows one. |
 
 
-#### ` TabViewKind `
+#### Output JSON Schema type TabViewKind
 
 ` string `
 
-What a view shows of its design.; enum: ` ["model", "sheet", "render", "animation"] `
+What a view shows of its design. enum: ` ["model", "sheet", "render", "animation"] `
 
 
-#### ` TabViewLayout `
+#### Output JSON Schema type TabViewLayout
 
-` string \| "single" \| "large_and_two" \| "grid" `
+` string ` \| ` "single" ` \| ` "large_and_two" ` \| ` "grid" `
 
 How the window lays its Model views out side by side.
 
@@ -155,9 +151,9 @@ How the window lays its Model views out side by side.
 - ` oneOf 3 ` — ` "large_and_two" `: One large view and two small ones.
 - ` oneOf 4 ` — ` "grid" `: Two by two.
 
-#### ` TabViewPlacement `
+#### Output JSON Schema type TabViewPlacement
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 The destination of a view within the window showing the design.
 
@@ -170,7 +166,7 @@ The destination of a view within the window showing the design.
     - ` kind ` — ` "replace" ` (required in this object)
     - ` target ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint64" `
 - ` oneOf 3 ` — ` object `: Split this cell and place the view on the given edge.
-    - ` edge ` — ` TabViewEdge ` (required in this object)
+    - ` edge ` — [` TabViewEdge `](#output-json-schema-type-tabviewedge) (required in this object)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` kind ` — ` "split" ` (required in this object)
     - ` target ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint64" `

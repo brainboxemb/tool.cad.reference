@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/sketch.constraint.fix.html"
 }
 
-Fix/Unfix
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.constraint.fix.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.constraint.fix.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.constraint.fix.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.constraint.fix.json)
 
 ## Input JSON Schema
 
@@ -20,41 +16,41 @@ Fix points and curves where they are, or release them (a curve keeps its radius 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` entities ` | ` SketchNames \| null ` | No | Points and curves (ids): one, or a list of up to 10000. \`entity\` or \`entities\` must name at least one. |
-| ` entity ` | ` string \| null ` | No | One point or curve (an id). Goes first among \`entities\`.; default: ` null ` |
-| ` fixed ` | ` boolean \| null ` | No | \`true\` fixes them all, \`false\` releases them all. Default: fix them, unless all are fixed already, then release them.; default: ` null ` |
-| ` sketch ` | ` SketchKey \| null ` | No | The sketch (default: the one being edited). |
+| ` entities ` | [` SketchNames `](#input-json-schema-type-sketchnames) \| ` null ` | No | Points and curves (ids): one, or a list of up to 10000. \`entity\` or \`entities\` must name at least one. |
+| ` entity ` | ` string \| null ` | No | One point or curve (an id). Goes first among \`entities\`. default: ` null ` |
+| ` fixed ` | ` boolean \| null ` | No | \`true\` fixes them all, \`false\` releases them all. Default: fix them, unless all are fixed already, then release them. default: ` null ` |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` entities `
 
-- ` anyOf 1 ` — ` SketchNames `
+- ` anyOf 1 ` — [` SketchNames `](#input-json-schema-type-sketchnames)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchKey `
+- ` anyOf 1 ` — [` SketchKey `](#input-json-schema-type-sketchkey)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchKey `
+#### Input JSON Schema type SketchKey
 
-` integer \| string `
+` integer ` \| ` string `
 
 A sketch's feature id (a whole number, 0 or more) or its name.
 
 - ` anyOf 1 ` — ` integer `: minimum: ` 0 `
 - ` anyOf 2 ` — ` string `
 
-#### ` SketchNames `
+#### Input JSON Schema type SketchNames
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 An id, or a list of ids.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -158,10 +154,10 @@ What \`sketch.constraint.fix\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` result ` | ` FixOutcome ` | Yes | What the call did. |
+| ` result ` | [` FixOutcome `](#output-json-schema-type-fixoutcome) | Yes | What the call did. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -170,7 +166,7 @@ What \`sketch.constraint.fix\` returns.
 
 ### Referenced types
 
-#### ` FixOutcome `
+#### Output JSON Schema type FixOutcome
 
 ` object `
 
@@ -178,7 +174,7 @@ What a Fix call did to the entities.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` changed ` | ` integer ` | Yes | How many points and curves changed; those already as asked, the origin and projected geometry are not counted. A point placed by parameter expressions is released as plain numbers at its current place.; minimum: ` 0 `; format: ` "uint" ` |
+| ` changed ` | ` integer ` | Yes | How many points and curves changed; those already as asked, the origin and projected geometry are not counted. A point placed by parameter expressions is released as plain numbers at its current place. minimum: ` 0 `; format: ` "uint" ` |
 | ` fixed ` | ` boolean ` | Yes | Whether they are fixed now (\`false\`: released). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 

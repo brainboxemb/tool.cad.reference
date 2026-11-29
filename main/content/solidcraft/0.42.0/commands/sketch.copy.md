@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/sketch.copy.html"
 }
 
-Copy Sketch Entities
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.copy.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.copy.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.copy.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.copy.json)
 
 ## Input JSON Schema
 
@@ -20,37 +16,37 @@ Copy sketch curves and points, with the constraints and dimensions among them, t
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` entities ` | ` StringList \| null ` | No | Curve or point ids (default: the selected sketch geometry). |
-| ` sketch ` | ` SketchRef \| null ` | No | The sketch they are in (default: the one being edited). |
+| ` entities ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Curve or point ids (default: the selected sketch geometry). |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) \| ` null ` | No | The sketch they are in (default: the one being edited). |
 
 
 ### Structure: ` entities `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchRef `
+- ` anyOf 1 ` — [` SketchRef `](#input-json-schema-type-sketchref)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchRef `
+#### Input JSON Schema type SketchRef
 
 ` number \| string `
 
 A sketch's feature id (a number) or its name.
 
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -121,12 +117,12 @@ What \`sketch.copy\` and \`sketch.cut\` return: what is on the clipboard.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` center ` | ` array<number> ` | Yes | The centre of what was copied, in sketch coordinates: where \`at\` puts it.; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` constraints ` | ` integer ` | Yes | How many constraints and dimensions among them came along.; minimum: ` 0 `; format: ` "uint" ` |
-| ` curves ` | ` integer ` | Yes | How many curves, those of copied text included.; minimum: ` 0 `; format: ` "uint" ` |
-| ` points ` | ` integer ` | Yes | How many points that belong to no copied curve.; minimum: ` 0 `; format: ` "uint" ` |
-| ` texts ` | ` integer ` | Yes | How many texts.; minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` center ` | ` array ` of (` number `) | Yes | The centre of what was copied, in sketch coordinates: where \`at\` puts it. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` constraints ` | ` integer ` | Yes | How many constraints and dimensions among them came along. minimum: ` 0 `; format: ` "uint" ` |
+| ` curves ` | ` integer ` | Yes | How many curves, those of copied text included. minimum: ` 0 `; format: ` "uint" ` |
+| ` points ` | ` integer ` | Yes | How many points that belong to no copied curve. minimum: ` 0 `; format: ` "uint" ` |
+| ` texts ` | ` integer ` | Yes | How many texts. minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` center `

@@ -23,7 +23,7 @@ Adds a printer or process profile to the design (or, with library, to that libra
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "create_print_profile" ` | Yes |  |
-| ` based_on ` | ` string \| object ` | No | create\_print\_profile only: the profile whose fields it starts from: a design profile's id, or a library's item \{"library": "base" \| "user" \| "project", "id"\} (Duplicate) |
+| ` based_on ` | ` string ` \| ` object ` | No | create\_print\_profile only: the profile whose fields it starts from: a design profile's id, or a library's item \{"library": "base" \| "user" \| "project", "id"\} (Duplicate) |
 | ` choose ` | ` boolean ` | No | create\_print\_profile in the design: the design (the root) chooses it in the same undo step |
 | ` id ` | ` string ` | No | create: its id (from its name, else printer\<n\> or process\<n\>, when left out); edit: the profile changed (needed: the API refuses an edit without it) |
 | ` kind ` | ` string ` | No | create\_print\_profile: what it sets (when not based on one); with library: which of the library's two items of the id; enum: ` ["printer", "process"] ` |

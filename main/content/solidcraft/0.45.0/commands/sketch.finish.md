@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/sketch.finish.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.finish.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.finish.json)
+
 Finish Sketch
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.finish.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.finish.json)
 
 ## Input JSON Schema
 
@@ -44,12 +42,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 Finish keeps the model reply and reports the drawing-owned receiver as a sheet reading.
 
-- ` anyOf 1 ` — ` FinishResult `
-- ` anyOf 2 ` — ` Reading `
+- ` anyOf 1 ` — [` FinishResult `](#output-json-schema-type-finishresult)
+- ` anyOf 2 ` — [` Reading `](#output-json-schema-type-reading)
 
 ### Referenced types
 
-#### ` FinishResult `
+#### Output JSON Schema type FinishResult
 
 ` object `
 
@@ -59,10 +57,10 @@ Finish keeps the model reply and reports the drawing-owned receiver as a sheet r
 | --- | --- | --- | --- |
 | ` profiles ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` integer \| null ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
-#### ` Point `
+#### Output JSON Schema type Point
 
 ` object `
 
@@ -70,12 +68,12 @@ Finish keeps the model reply and reports the drawing-owned receiver as a sheet r
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` fixed ` | ` boolean ` | Yes |  |
 | ` id ` | ` string ` | Yes |  |
 
 
-#### ` Reading `
+#### Output JSON Schema type Reading
 
 ` object `
 
@@ -83,13 +81,13 @@ Finish keeps the model reply and reports the drawing-owned receiver as a sheet r
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes |  |
-| ` curves ` | ` array<string> ` | Yes |  |
+| ` constraints ` | ` array ` of (` string `) | Yes |  |
+| ` curves ` | ` array ` of (` string `) | Yes |  |
 | ` dof ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` drawing ` | ` string ` | Yes |  |
 | ` editing ` | ` boolean ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` points ` | ` array<Point> ` | Yes |  |
+| ` points ` | ` array ` of ([` Point `](#output-json-schema-type-point)) | Yes |  |
 | ` sheet ` | ` string ` | Yes |  |
 | ` sketch ` | ` string ` | Yes |  |
 | ` solved ` | ` boolean ` | Yes |  |

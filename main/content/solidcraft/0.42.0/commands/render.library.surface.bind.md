@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/render.library.surface.bind.html"
 }
 
-Save Surface Binding
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/render.library.surface.bind.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/render.library.surface.bind.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/render.library.surface.bind.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/render.library.surface.bind.json)
 
 ## Input JSON Schema
 
@@ -22,8 +18,8 @@ Bind a body of a render setup to a library surface's authored maps, for the CPU 
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The render setup, saved or new. |
 | ` surface ` | ` object ` | Yes | The library surface and where it goes on the body, as \`render.library.surface.prepare\` takes it. |
-| ` replace ` | ` boolean ` | No | Replace a binding the body already has. Without it, such a body is refused.; default: ` false ` |
-| ` set ` | ` object ` | No | Changes to the setup made with the binding, as \`render.settings.set\` takes them: at most 13 of the setup's fields. Default: none.; default: ` {} ` |
+| ` replace ` | ` boolean ` | No | Replace a binding the body already has. Without it, such a body is refused. default: ` false ` |
+| ` set ` | ` object ` | No | Changes to the setup made with the binding, as \`render.settings.set\` takes them: at most 13 of the setup's fields. Default: none. default: ` {} ` |
 
 
 ### Structure: ` set `
@@ -45,13 +41,13 @@ Bind a body of a render setup to a library surface's authored maps, for the CPU 
 
 ### Structure: ` surface `
 
-- ` body_index ` — ` integer ` (required in this object): The body's place in the render scene, from 0, as \`render.library.targets\` gives it.; minimum: ` 0 `
+- ` body_index ` — ` integer ` (required in this object): The body's place in the render scene, from 0, as \`render.library.targets\` gives it. minimum: ` 0 `
 - ` body_name ` — ` string ` (required in this object): The body's name at that place, as \`render.library.targets\` gives it; a body that moved in the list is refused.
 - ` id ` — ` string ` (required in this object): The surface: \`SURF-\` and its number, as \`render.library.list\` gives it.
-- ` origin ` — ` array \| null `: Where the maps start, in mm, as \[x, y, z\]. Default: the centre of the body's bounding box.; minItems: ` 3 `; maxItems: ` 3 `
+- ` origin ` — ` array \| null `: Where the maps start, in mm, as \[x, y, z\]. Default: the centre of the body's bounding box. minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
-- ` plane ` — ` string `: The plane the maps lie in: \`xy\`, \`yz\` or \`zx\`. Default: xy.; enum: ` ["xy", "yz", "zx"] `
-- ` scale ` — ` number `: How much larger than authored the maps repeat: 0.001 to 1000. Default: 1.; minimum: ` 0.001 `; maximum: ` 1000 `
+- ` plane ` — ` string `: The plane the maps lie in: \`xy\`, \`yz\` or \`zx\`. Default: xy. enum: ` ["xy", "yz", "zx"] `
+- ` scale ` — ` number `: How much larger than authored the maps repeat: 0.001 to 1000. Default: 1. minimum: ` 0.001 `; maximum: ` 1000 `
 
 ### Exact Input JSON Schema
 
@@ -167,7 +163,7 @@ What \`render.library.surface.bind\` and \`render.library.surface.unbind\` retur
 | ` mapping_space ` | ` string ` | Yes | Always \`definition\_local\_mm\`: the maps are placed in the body's own millimetres. |
 | ` name ` | ` string ` | Yes | The render setup. |
 | ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

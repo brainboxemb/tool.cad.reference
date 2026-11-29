@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/render.library.appearance.apply.html"
 }
 
-Apply Library Opaque Appearance
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/render.library.appearance.apply.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/render.library.appearance.apply.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/render.library.appearance.apply.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/render.library.appearance.apply.json)
 
 ## Input JSON Schema
 
@@ -20,9 +16,9 @@ Apply a library surface's or a Selene appearance's original scalar look (colour,
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | The bodies to give the look, by exact name: 1 to 256, each 1 to 1024 bytes without control characters.; minItems: ` 1 `; maxItems: ` 256 ` |
-| ` id ` | ` string ` | Yes | The appearance: a surface (\`SURF-…\`) or a Selene appearance (\`SELENE-AP-…\`), as \`render.library.list\` gives its id.; pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
-| ` variant ` | ` string ` | Yes | Always \`uniform\_opaque\`: the original scalar look as one opaque colour.; enum: ` ["uniform_opaque"] ` |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies to give the look, by exact name: 1 to 256, each 1 to 1024 bytes without control characters. minItems: ` 1 `; maxItems: ` 256 ` |
+| ` id ` | ` string ` | Yes | The appearance: a surface (\`SURF-…\`) or a Selene appearance (\`SELENE-AP-…\`), as \`render.library.list\` gives its id. pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
+| ` variant ` | ` string ` | Yes | Always \`uniform\_opaque\`: the original scalar look as one opaque colour. enum: ` ["uniform_opaque"] ` |
 
 
 ### Structure: ` bodies `
@@ -79,13 +75,13 @@ What \`render.library.appearance.apply\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` appearance ` | ` LibraryLook ` | Yes | The look as it was assigned. |
-| ` assignment ` | ` AppearanceAssignResult ` | Yes | What \`appearance.assign\` reports for the bodies. |
+| ` appearance ` | [` LibraryLook `](#output-json-schema-type-librarylook) | Yes | The look as it was assigned. |
+| ` assignment ` | [` AppearanceAssignResult `](#output-json-schema-type-appearanceassignresult) | Yes | What \`appearance.assign\` reports for the bodies. |
 | ` engineering_properties_unchanged ` | ` boolean ` | Yes | Always true: the bodies' materials and physical properties are as they were. |
 | ` id ` | ` string ` | Yes | The appearance's id. |
-| ` omitted ` | ` array<string> ` | Yes | What the library's description of the appearance leaves out of this look. |
+| ` omitted ` | ` array ` of (` string `) | Yes | What the library's description of the appearance leaves out of this look. |
 | ` variant ` | ` string ` | Yes | Always \`uniform\_opaque\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` omitted `
@@ -98,7 +94,7 @@ What \`render.library.appearance.apply\` returns.
 
 ### Referenced types
 
-#### ` AppearanceAssignResult `
+#### Output JSON Schema type AppearanceAssignResult
 
 ` object `
 
@@ -106,14 +102,14 @@ What \`appearance.assign\` returns: the targets, and the look they got (\`null\`
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` appearance ` | ` LookReply \| null ` | Yes |  |
-| ` bodies ` | ` array<string> ` | Yes |  |
-| ` components ` | ` array<integer> ` | Yes | The components, by id. |
-| ` faces ` | ` array<FaceSpot> ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | Yes |  |
+| ` bodies ` | ` array ` of (` string `) | Yes |  |
+| ` components ` | ` array ` of (` integer `) | Yes | The components, by id. |
+| ` faces ` | ` array ` of ([` FaceSpot `](#output-json-schema-type-facespot)) | Yes |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
-#### ` FaceSpot `
+#### Output JSON Schema type FaceSpot
 
 ` object `
 
@@ -122,10 +118,10 @@ A face with a look of its own: its body and the point on it the look was given a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes |  |
-| ` point ` | ` array<number> ` | Yes | \`\[x, y, z\]\` in mm.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array ` of (` number `) | Yes | \`\[x, y, z\]\` in mm. minItems: ` 3 `; maxItems: ` 3 ` |
 
 
-#### ` LibraryLook `
+#### Output JSON Schema type LibraryLook
 
 ` object `
 
@@ -133,14 +129,14 @@ A library appearance's look, as \`render.library.appearance.apply\` hands it to 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | The bodies it was given to. |
-| ` color ` | ` array<integer> \| string ` | Yes | A surface's colour is \`\[r, g, b\]\` (0 to 255), a Selene appearance's \`"#rrggbb"\`. |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies it was given to. |
+| ` color ` | ` array ` of (` integer `) \| ` string ` | Yes | A surface's colour is \`\[r, g, b\]\` (0 to 255), a Selene appearance's \`"#rrggbb"\`. |
 | ` name ` | ` string ` | Yes | The appearance's id and name, at most 128 characters. |
 | ` opacity ` | ` number ` | Yes | Always 1: the look is opaque. |
 | ` pbr ` | ` object ` | Yes | The PBR response. |
 
 
-#### ` LookReply `
+#### Output JSON Schema type LookReply
 
 ` object `
 
@@ -150,11 +146,11 @@ A look, as the appearance commands report it.
 | --- | --- | --- | --- |
 | ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
 | ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
-| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque).; format: ` "double" ` |
-| ` pbr ` | ` PbrReply \| null ` | No | Its opaque PBR response, when it has one. |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). format: ` "double" ` |
+| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |
 
 
-#### ` PbrReply `
+#### Output JSON Schema type PbrReply
 
 ` object `
 

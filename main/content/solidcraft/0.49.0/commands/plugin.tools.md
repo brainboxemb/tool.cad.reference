@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/plugin.tools.html"
 }
 
-List Plugin Tools
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/plugin.tools.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/plugin.tools.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/plugin.tools.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/plugin.tools.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ List the installed, enabled plugins' entries as tools for agents (\`plugin.tools
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` string \| null ` | No | Only this tool (\`\<plugin\>.\<entry\>\`), with its \`approval\`. Without it every tool is listed, without approvals, and no component is read.; default: ` null ` |
+| ` name ` | ` string \| null ` | No | Only this tool (\`\<plugin\>.\<entry\>\`), with its \`approval\`. Without it every tool is listed, without approvals, and no component is read. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -51,9 +47,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` tools ` | ` array<PluginTool> ` | Yes | One tool per entry of every installed, enabled plugin, sorted by name. |
+| ` tools ` | ` array ` of ([` PluginTool `](#output-json-schema-type-plugintool)) | Yes | One tool per entry of every installed, enabled plugin, sorted by name. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `
@@ -62,13 +58,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` tools `
 
-- ` Array item ` — ` PluginTool `
+- ` Array item ` — [` PluginTool `](#output-json-schema-type-plugintool)
 
 ### Referenced types
 
-#### ` Effect `
+#### Output JSON Schema type Effect
 
-` "read" \| "edit" \| "open" `
+` "read" ` \| ` "edit" ` \| ` "open" `
 
 
 
@@ -76,7 +72,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 - ` oneOf 2 ` — ` "edit" `: Changes the open design.
 - ` oneOf 3 ` — ` "open" `: Opens a file as a new design and leaves the open one as it is: every importer's effect.
 
-#### ` PluginTool `
+#### Output JSON Schema type PluginTool
 
 ` object `
 
@@ -85,22 +81,22 @@ One installed plugin entry as a tool. Every text field except \`name\`, \`plugin
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` description ` | ` string ` | Yes |  |
-| ` effect ` | ` Effect ` | Yes |  |
+| ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |
 | ` entry ` | ` string ` | Yes |  |
 | ` input_schema ` | ` not specified ` | Yes | The tool's arguments: a command entry's declared inputs, strict (no undeclared field); a format entry's \`\{path, options\}\`, \`options\` its declared options. |
-| ` kind ` | ` PluginToolKind ` | Yes |  |
+| ` kind ` | [` PluginToolKind `](#output-json-schema-type-plugintoolkind) | Yes |  |
 | ` name ` | ` string ` | Yes | \`\<plugin\>.\<entry\>\`: the tool's name and, for a command entry, the command it runs. |
 | ` plugin ` | ` string ` | Yes | The plugin's id. |
 | ` plugin_name ` | ` string ` | Yes | The plugin's name, version and description, from its manifest. |
 | ` plugin_version ` | ` string ` | Yes |  |
 | ` approval ` | ` string \| null ` | No | A command entry's package hash, which its \`\<plugin\>.\<entry\>\` call passes as \`approval\`; given when the tool is asked for by \`name\`. |
-| ` extensions ` | ` array<string> ` | No | The extensions a format entry opens or writes, lowercase, without the dot; empty for a command. |
+| ` extensions ` | ` array ` of (` string `) | No | The extensions a format entry opens or writes, lowercase, without the dot; empty for a command. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` PluginToolKind `
+#### Output JSON Schema type PluginToolKind
 
-` "command" \| "exporter" \| "importer" `
+` "command" ` \| ` "exporter" ` \| ` "importer" `
 
 What a plugin tool does when it is called.
 

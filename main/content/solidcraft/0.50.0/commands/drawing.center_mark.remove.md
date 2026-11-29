@@ -8,22 +8,20 @@
   "url": "/solidcraft/0.50.0/commands/drawing.center_mark.remove.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.center_mark.remove.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.center_mark.remove.json)
+
 Remove Center Mark
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.center_mark.remove.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.center_mark.remove.json)
 
 ## Input JSON Schema
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` mark ` | ` DrawingCentreMarkId ` | Yes |  |
+| ` mark ` | [` DrawingCentreMarkId `](#input-json-schema-type-drawingcentremarkid) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DrawingCentreMarkId `
+#### Input JSON Schema type DrawingCentreMarkId
 
 ` string `
 
@@ -62,10 +60,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` changed ` | ` array<string> ` | Yes |  |
+| ` changed ` | ` array ` of (` string `) | Yes |  |
 | ` mark ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` changed `

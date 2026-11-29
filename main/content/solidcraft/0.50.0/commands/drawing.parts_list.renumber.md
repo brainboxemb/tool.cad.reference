@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.50.0/commands/drawing.parts_list.renumber.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.parts_list.renumber.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.parts_list.renumber.json)
+
 Renumber
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.parts_list.renumber.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.parts_list.renumber.json)
 
 ## Input JSON Schema
 

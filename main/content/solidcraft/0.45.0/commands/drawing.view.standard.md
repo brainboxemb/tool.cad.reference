@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/drawing.view.standard.html"
 }
 
-Standard Views
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.view.standard.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.view.standard.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.view.standard.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.view.standard.json)
 
 ## Input JSON Schema
 
@@ -21,34 +17,34 @@ What \`drawing.view.standard\` takes: the sheet, and how its standard views are 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` sheet ` | ` string ` | Yes | The sheet, by id or name. |
-| ` gap_mm ` | ` number ` | No | The paper gap between neighbouring views, 0 to 1000 mm (20 when not given).; format: ` "double" ` |
+| ` gap_mm ` | ` number ` | No | The paper gap between neighbouring views, 0 to 1000 mm (20 when not given). format: ` "double" ` |
 | ` iso ` | ` boolean ` | No | Whether an isometric view goes in the fourth corner (true when not given). |
-| ` scale ` | ` DrawingScale ` | No | The scale they are all drawn at (when not given, the largest preset at which all of them lie inside the sheet's drawing space and off its title block); saved either way. |
-| ` view ` | ` DrawingView ` | No | Which way the main view looks (front when not given); the other two are projected from it. |
+| ` scale ` | [` DrawingScale `](#input-json-schema-type-drawingscale) | No | The scale they are all drawn at (when not given, the largest preset at which all of them lie inside the sheet's drawing space and off its title block); saved either way. |
+| ` view ` | [` DrawingView `](#input-json-schema-type-drawingview) | No | Which way the main view looks (front when not given); the other two are projected from it. |
 
 
 ### Referenced types
 
-#### ` DrawingScale `
+#### Input JSON Schema type DrawingScale
 
 ` string `
 
-The scale as paper:model text, such as "1:2" or "5:1", from 1:100000 to 1000:1. When not given, the largest ISO 5455 scale at which the view fits the sheet's drawing area.; pattern: ` "^[0-9]+(\\.[0-9]+)?:[0-9]+(\\.[0-9]+)?$" `
+The scale as paper:model text, such as "1:2" or "5:1", from 1:100000 to 1000:1. When not given, the largest ISO 5455 scale at which the view fits the sheet's drawing area. pattern: ` "^[0-9]+(\\.[0-9]+)?:[0-9]+(\\.[0-9]+)?$" `
 
 
-#### ` DrawingView `
+#### Input JSON Schema type DrawingView
 
-` string \| object `
+` string ` \| ` object `
 
 Which way the view looks: a named view (front when not given; iso is iso\_front\_right), or \{direction, up, origin?\}: the line of sight, the way up the paper (not along the direction) and the point the view's plane passes through (the world origin when not given).
 
 - ` anyOf 1 ` — ` string `: enum: ` ["front", "back", "top", "bottom", "left", "right", "iso_front_right", "iso_front_left", "iso_back_right", "iso_back_left", "iso"] `
 - ` anyOf 2 ` — ` object `
-    - ` direction ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` direction ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
-    - ` origin ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` origin ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
-    - ` up ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` up ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
 
 ### Exact Input JSON Schema
@@ -160,18 +156,18 @@ What \`drawing.view.standard\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` right ` | ` string ` | Yes | The view beside it, lined up with it: its right view in the drawing's projection. |
-| ` scale ` | ` ScaleResult ` | Yes | The scale they all draw at. |
+| ` scale ` | [` ScaleResult `](#output-json-schema-type-scaleresult) | Yes | The scale they all draw at. |
 | ` sheet ` | ` string ` | Yes |  |
 | ` top ` | ` string ` | Yes | The view above or below it, lined up with it: its top view in the drawing's projection. |
 | ` view ` | ` string ` | Yes | The main view, a base view. |
 | ` iso ` | ` string \| null ` | No | The isometric view, a base view of its own, when one was asked for. |
-| ` outside ` | ` array<OutsideResult> ` | No | Those whose boundary leaves the sheet's drawing space or lies over its title block, at a given scale that doesn't fit; none is moved back in. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | Those whose boundary leaves the sheet's drawing space or lies over its title block, at a given scale that doesn't fit; none is moved back in. |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` outside `
 
-- ` Array item ` — ` OutsideResult `
+- ` Array item ` — [` OutsideResult `](#output-json-schema-type-outsideresult)
 
 ### Structure: ` param_warnings `
 
@@ -179,7 +175,7 @@ What \`drawing.view.standard\` returns.
 
 ### Referenced types
 
-#### ` BoxResult `
+#### Output JSON Schema type BoxResult
 
 ` object `
 
@@ -187,11 +183,11 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
-#### ` OutsideResult `
+#### Output JSON Schema type OutsideResult
 
 ` object `
 
@@ -199,12 +195,12 @@ A view whose boundary leaves its sheet's drawing space, and where it sits.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` boundary_mm ` | ` BoxResult ` | Yes |  |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
 | ` view ` | ` string ` | Yes |  |
 | ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |
 
 
-#### ` ScaleResult `
+#### Output JSON Schema type ScaleResult
 
 ` object `
 

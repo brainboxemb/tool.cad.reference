@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/sketch.ellipse.html"
 }
 
-Ellipse
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.ellipse.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.ellipse.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.ellipse.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.ellipse.json)
 
 ## Input JSON Schema
 
@@ -20,65 +16,65 @@ Draw an ellipse from its centre, the end of its major axis and its minor radius 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` center ` | ` CornerPoint ` | Yes | The ellipse's centre, \[x, y\] in mm. A coordinate typed as an expression holds it where the parameters put it. |
-| ` major ` | ` CornerPoint ` | Yes | The end of the major axis, \[x, y\] in mm, as \`center\` is given; not the centre. |
+| ` center ` | [` CornerPoint `](#input-json-schema-type-cornerpoint) | Yes | The ellipse's centre, \[x, y\] in mm. A coordinate typed as an expression holds it where the parameters put it. |
+| ` major ` | [` CornerPoint `](#input-json-schema-type-cornerpoint) | Yes | The end of the major axis, \[x, y\] in mm, as \`center\` is given; not the centre. |
 | ` axes ` | ` boolean ` | No | Also add the major and minor axes as construction lines. Default: true. |
-| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default: false.; default: ` null ` |
-| ` minor ` | ` Point2 ` | No | Without \`minor\_radius\`: a point \[x, y\] in mm the ellipse passes through on its minor side; it must lie within the span of the major axis. |
-| ` minor_radius ` | ` MinorRadius ` | No | The minor radius in mm: a number, or an expression over the design's parameters, which makes it a dimension driven by them. Wins over \`minor\`, which is then not read. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default: false. default: ` null ` |
+| ` minor ` | [` Point2 `](#input-json-schema-type-point2) | No | Without \`minor\_radius\`: a point \[x, y\] in mm the ellipse passes through on its minor side; it must lie within the span of the major axis. |
+| ` minor_radius ` | [` MinorRadius `](#input-json-schema-type-minorradius) | No | The minor radius in mm: a number, or an expression over the design's parameters, which makes it a dimension driven by them. Wins over \`minor\`, which is then not read. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` CornerPoint `
+#### Input JSON Schema type CornerPoint
 
-` Point2 \| array<LengthExpr> `
+[` Point2 `](#input-json-schema-type-point2) \| ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr))
 
 A corner: \[x, y\] or \{x, y\} in mm, or \[x, y\] where a coordinate is an expression over the design's parameters and the sketch's other points ("p1.x"), such as \["w / 2", 5\]: the corner is then fixed and follows the parameters; text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the corner. Not a point's id or a snap.
 
-- ` anyOf 1 ` — ` Point2 `
-- ` anyOf 2 ` — ` array<LengthExpr> `: minItems: ` 2 `; maxItems: ` 2 `
-    - ` Array item ` — ` LengthExpr `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
+- ` anyOf 2 ` — ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)): minItems: ` 2 `; maxItems: ` 2 `
+    - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` MinorRadius `
+#### Input JSON Schema type MinorRadius
 
-` number \| string `
+` number ` \| ` string `
 
 The minor radius: a number of mm above 0.000000001 and below 100 000 000, or an expression over the design's parameters such as "w / 4" (a dimension driven by them; text naming no parameter is just that number, in the design's length unit).
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` 1e-09 `; exclusiveMaximum: ` 100000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -258,11 +254,11 @@ What the creation commands return: what they made and the sketch's solve.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints made. |
-| ` curves ` | ` array<string> ` | Yes | The ids of the curves made. |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `

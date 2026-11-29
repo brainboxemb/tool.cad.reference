@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/view.delete.html"
 }
 
-Delete Named View
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/view.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/view.delete.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/view.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/view.delete.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ Delete a named view. One undo step.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` view ` | ` ViewKey ` | Yes | The view to delete, by name. |
+| ` view ` | [` ViewKey `](#input-json-schema-type-viewkey) | Yes | The view to delete, by name. |
 
 
 ### Referenced types
 
-#### ` ViewKey `
+#### Input JSON Schema type ViewKey
 
 ` string `
 
@@ -69,7 +65,7 @@ What \`view.delete\` returns.
 | --- | --- | --- | --- |
 | ` deleted ` | ` string ` | Yes | The name of the view that is gone. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

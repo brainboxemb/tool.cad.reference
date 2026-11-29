@@ -23,7 +23,7 @@ Marks features' warnings as seen (the timeline's acknowledged), or shows them ag
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "acknowledge_warnings" ` | Yes |  |
-| ` uids ` | ` array<string> ` | Yes | The features with warnings (uids) |
+| ` uids ` | ` array ` of (` string `) | Yes | The features with warnings (uids) |
 | ` acknowledged ` | ` boolean ` | No | Acknowledged; false shows them again; default: ` true ` |
 
 

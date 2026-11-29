@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/view.ambient_occlusion.html"
 }
 
-Ambient Occlusion
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/view.ambient_occlusion.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.ambient_occlusion.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/view.ambient_occlusion.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.ambient_occlusion.json)
 
 ## Input JSON Schema
 
@@ -53,7 +49,7 @@ What \`view.ambient\_occlusion\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` enabled ` | ` boolean ` | Yes | Whether it is on now. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

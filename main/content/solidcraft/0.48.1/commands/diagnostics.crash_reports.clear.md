@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/diagnostics.crash_reports.clear.html"
 }
 
-Delete Crash Reports
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/diagnostics.crash_reports.clear.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/diagnostics.crash_reports.clear.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/diagnostics.crash_reports.clear.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/diagnostics.crash_reports.clear.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Delete one crash report, or all of them.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` id ` | ` string \| null ` | No | The report to delete, as \`diagnostics.crash\_reports\` lists it. Default: every report. An id that names no report deletes nothing.; default: ` null ` |
+| ` id ` | ` string \| null ` | No | The report to delete, as \`diagnostics.crash\_reports\` lists it. Default: every report. An id that names no report deletes nothing. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -53,9 +49,9 @@ What \`diagnostics.crash\_reports.clear\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` deleted ` | ` integer ` | Yes | How many reports were deleted.; minimum: ` 0 `; format: ` "uint" ` |
+| ` deleted ` | ` integer ` | Yes | How many reports were deleted. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

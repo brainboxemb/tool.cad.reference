@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/view.ribbon_tabs_only.html"
 }
 
-Ribbon Tabs Only
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/view.ribbon_tabs_only.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/view.ribbon_tabs_only.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/view.ribbon_tabs_only.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/view.ribbon_tabs_only.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Ribbon Tabs Only
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` on ` | ` boolean \| null ` | No | True folds the ribbon to its tab row, false shows it whole; omitted switches between the two.; default: ` null ` |
+| ` on ` | ` boolean \| null ` | No | True folds the ribbon to its tab row, false shows it whole; omitted switches between the two. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -55,7 +51,7 @@ What \`view.ribbon\_tabs\_only\` returns: the request echoed. The window applies
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` on ` | ` boolean \| null ` | No | The requested state; absent when the call asked to switch. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

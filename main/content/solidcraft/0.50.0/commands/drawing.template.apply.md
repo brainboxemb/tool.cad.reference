@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/drawing.template.apply.html"
 }
 
-Apply Drawing Template
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.template.apply.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.template.apply.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.template.apply.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.template.apply.json)
 
 ## Input JSON Schema
 
@@ -57,20 +53,20 @@ What \`drawing.template.apply\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` changed ` | ` array<SheetTemplateChange> ` | Yes | Each sheet that changes, in order. |
+| ` changed ` | ` array ` of ([` SheetTemplateChange `](#output-json-schema-type-sheettemplatechange)) | Yes | Each sheet that changes, in order. |
 | ` dry_run ` | ` boolean ` | Yes | Whether the call only answered, changing nothing. |
-| ` outside ` | ` array<OutsideResult> ` | Yes | The views on a restyled sheet that fall outside its drawing space or over its title block. None is moved. |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | Yes | The views on a restyled sheet that fall outside its drawing space or over its title block. None is moved. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` changed `
 
-- ` Array item ` — ` SheetTemplateChange `
+- ` Array item ` — [` SheetTemplateChange `](#output-json-schema-type-sheettemplatechange)
 
 ### Structure: ` outside `
 
-- ` Array item ` — ` OutsideResult `
+- ` Array item ` — [` OutsideResult `](#output-json-schema-type-outsideresult)
 
 ### Structure: ` param_warnings `
 
@@ -78,7 +74,7 @@ What \`drawing.template.apply\` returns.
 
 ### Referenced types
 
-#### ` BoxResult `
+#### Output JSON Schema type BoxResult
 
 ` object `
 
@@ -86,12 +82,12 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` OutsideResult `
+#### Output JSON Schema type OutsideResult
 
 ` object `
 
@@ -99,13 +95,13 @@ A view whose boundary leaves its sheet's drawing space, and where it sits.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` boundary_mm ` | ` BoxResult ` | Yes |  |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
 | ` view ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |
 
 
-#### ` SheetTemplateChange `
+#### Output JSON Schema type SheetTemplateChange
 
 ` object `
 
@@ -114,7 +110,7 @@ A sheet a template changes, and what of it.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` border ` | ` boolean ` | Yes | It takes the template sheet's drawing border. |
-| ` lost ` | ` array<string> ` | Yes | The cells whose typed text is dropped: the new block has no text cell of their name. |
+| ` lost ` | ` array ` of (` string `) | Yes | The cells whose typed text is dropped: the new block has no text cell of their name. |
 | ` paper ` | ` boolean ` | Yes | It takes the template sheet's paper. |
 | ` sheet ` | ` string ` | Yes |  |
 | ` title_block ` | ` boolean ` | Yes | It takes the template sheet's title block. |

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/sketch.delete.html"
 }
 
-Delete Sketch Entities
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.delete.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.delete.json)
 
 ## Input JSON Schema
 
@@ -20,30 +16,30 @@ Delete curves, points and constraints (dimensions too) from a sketch, by id; a s
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` entities ` | ` SketchEntityIds ` | Yes | What to delete: curve, point, constraint, wire or link ids. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch. Default: the one being edited. |
+| ` entities ` | [` SketchEntityIds `](#input-json-schema-type-sketchentityids) | Yes | What to delete: curve, point, constraint, wire or link ids. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchEntityIds `
+#### Input JSON Schema type SketchEntityIds
 
-` array<string> \| string `
+` array ` of (` string `) \| ` string `
 
 Ids, as a list of text (at least one, at most 10000) or a single id.
 
-- ` anyOf 1 ` — ` array<string> `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 1 ` — ` array ` of (` string `): minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` string `
 - ` anyOf 2 ` — ` string `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -120,9 +116,9 @@ What \`sketch.delete\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` deleted ` | ` integer ` | Yes | How many ids were given (all of them were found).; minimum: ` 0 `; format: ` "uint" ` |
-| ` sketch ` | ` SketchSolve \| null ` | Yes | The sketch's solve; null when it was not solved again. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` deleted ` | ` integer ` | Yes | How many ids were given (all of them were found). minimum: ` 0 `; format: ` "uint" ` |
+| ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -131,12 +127,12 @@ What \`sketch.delete\` returns.
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchSolve `
+- ` anyOf 1 ` — [` SketchSolve `](#output-json-schema-type-sketchsolve)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchSolve `
+#### Output JSON Schema type SketchSolve
 
 ` object `
 
@@ -144,9 +140,9 @@ The sketch's solve after an edit.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608).; minimum: ` 0 `; format: ` "uint" ` |
+| ` dof ` | ` integer ` | Yes | The degrees of freedom left, a sketch's drawn 3D curves' included (#10608). minimum: ` 0 `; format: ` "uint" ` |
 | ` solved ` | ` boolean ` | Yes | Whether the constraints solved, keeping the sketch's orientation. |
-| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
+| ` planar_dof ` | ` integer \| null ` | No | For a sketch with drawn 3D curves: the planar sketch's own degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
 | ` wires_solved ` | ` boolean \| null ` | No | For a sketch with drawn 3D curves: whether its 3D constraints hold. |
 
 

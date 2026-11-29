@@ -25,7 +25,7 @@ Pins a comment to the model. Result: id, and attachments (the images' ids) when 
 | ` cmd ` | ` "add_comment" ` | Yes |  |
 | ` target ` | ` object ` | Yes | What the comment is pinned to: \{"feature"\}, \{"body"\} with face, edge or vertex, \{"sketch"\} with curve, point, constraint or dimension, \{"parameter"\}, \{"at": \[x, y, z\]\} (mm in its component's coordinates) with component, or \{"design": true\} (the whole design, also an empty one); occurrence places a body or a point's component |
 | ` text ` | ` string ` | Yes | The comment |
-| ` attachments ` | ` array<object> ` | No | Images to attach: a picture of the place or of the result; comment\_attachment gives one back |
+| ` attachments ` | ` array ` of (` object `) | No | Images to attach: a picture of the place or of the result; comment\_attachment gives one back |
 | ` author ` | ` string ` | No | Set by MCP to the client's name; a value given is replaced |
 
 
@@ -37,7 +37,7 @@ Pins a comment to the model. Result: id, and attachments (the images' ids) when 
 
 ### Structure: ` target `
 
-- ` at ` — ` array<number> `: A free point, mm; minItems: ` 3 `; maxItems: ` 3 `
+- ` at ` — ` array ` of (` number `): A free point, mm; minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` body ` — ` string `: A body (F2.b0)
 - ` component ` — ` string \| null `: The component a free point is in; left out, "" or null: the root

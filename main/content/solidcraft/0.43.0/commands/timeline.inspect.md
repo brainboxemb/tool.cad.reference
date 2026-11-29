@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/timeline.inspect.html"
 }
 
-Inspect Feature
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/timeline.inspect.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/timeline.inspect.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/timeline.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/timeline.inspect.json)
 
 ## Input JSON Schema
 
@@ -20,24 +16,24 @@ Describe a timeline folder (\`group\`), or a feature (\`feature\`): its definiti
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` feature ` | ` FeatureRef ` | No | A feature, by id or name. Without \`group\`, needed; \`null\` is refused. |
-| ` group ` | ` FolderId ` | No | A timeline folder, by id. When the key is given (\`null\` too, which is refused), \`feature\` is ignored. |
+| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) | No | A feature, by id or name. Without \`group\`, needed; \`null\` is refused. |
+| ` group ` | [` FolderId `](#input-json-schema-type-folderid) | No | A timeline folder, by id. When the key is given (\`null\` too, which is refused), \`feature\` is ignored. |
 
 
 ### Referenced types
 
-#### ` FeatureRef `
+#### Input JSON Schema type FeatureRef
 
 ` integer \| string `
 
-A feature by id (a whole number) or by name.; minimum: ` 0 `
+A feature by id (a whole number) or by name. minimum: ` 0 `
 
 
-#### ` FolderId `
+#### Input JSON Schema type FolderId
 
 ` integer `
 
-A timeline folder, by id.; minimum: ` 0 `
+A timeline folder, by id. minimum: ` 0 `
 
 
 ### Exact Input JSON Schema
@@ -97,7 +93,7 @@ What \`timeline.inspect\` returns: a folder, or a feature.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -106,7 +102,7 @@ What \`timeline.inspect\` returns: a folder, or a feature.
 
 ### Referenced types
 
-#### ` FeatureInfo `
+#### Output JSON Schema type FeatureInfo
 
 ` object `
 
@@ -116,10 +112,10 @@ A feature as \`timeline.inspect\` describes it.
 | --- | --- | --- | --- |
 | ` definition ` | ` object ` | Yes | The fields \`timeline.edit\`'s \`set\` changes, with their values now. |
 | ` error ` | ` string \| null ` | Yes | Why the feature fails to build; null when it doesn't. |
-| ` id ` | ` integer ` | Yes | The feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` inputs ` | ` array<FeatureInput> ` | Yes | The named inputs \`parameters.change\` can also set. |
+| ` id ` | ` integer ` | Yes | The feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` inputs ` | ` array ` of ([` FeatureInput `](#output-json-schema-type-featureinput)) | Yes | The named inputs \`parameters.change\` can also set. |
 | ` name ` | ` string ` | Yes |  |
-| ` omitted ` | ` array<OmittedField> ` | Yes | Fields left out of \`definition\` for their size, with what each holds. |
+| ` omitted ` | ` array ` of ([` OmittedField `](#output-json-schema-type-omittedfield)) | Yes | Fields left out of \`definition\` for their size, with what each holds. |
 | ` rolled_back ` | ` boolean ` | Yes | Whether the feature is after the history marker, so it is not built. |
 | ` suppressed ` | ` boolean ` | Yes |  |
 | ` type ` | ` string ` | Yes | The feature's type key (as the command that made it names it). |
@@ -127,7 +123,7 @@ A feature as \`timeline.inspect\` describes it.
 | ` warning ` | ` string \| null ` | Yes | A warning the feature built with; null when there is none. |
 
 
-#### ` FeatureInput `
+#### Output JSON Schema type FeatureInput
 
 ` object `
 
@@ -141,7 +137,7 @@ One input of a feature.
 | ` unit ` | ` string ` | Yes | The unit its number is read in. |
 
 
-#### ` OmittedField `
+#### Output JSON Schema type OmittedField
 
 ` object `
 

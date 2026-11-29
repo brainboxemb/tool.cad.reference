@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/view.render_inspector.html"
 }
 
-Render Inspector
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/view.render_inspector.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/view.render_inspector.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/view.render_inspector.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/view.render_inspector.json)
 
 ## Input JSON Schema
 
@@ -54,7 +50,7 @@ What the two Render window panels answer: the flag they were given. The window a
 | --- | --- | --- | --- |
 | ` visible ` | ` boolean ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

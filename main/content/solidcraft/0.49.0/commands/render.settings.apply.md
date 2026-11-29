@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/render.settings.apply.html"
 }
 
-Apply Render Camera
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/render.settings.apply.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.settings.apply.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/render.settings.apply.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.settings.apply.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Put a saved render setup's camera, with its roll and up axis, in the view. Nothi
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The saved render setup, by name: trimmed, at most 128 bytes, with no control characters.; minLength: ` 1 `; maxLength: ` 128 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` name ` | ` string ` | Yes | The saved render setup, by name: trimmed, at most 128 bytes, with no control characters. minLength: ` 1 `; maxLength: ` 128 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
 
 
 ### Exact Input JSON Schema
@@ -55,10 +51,10 @@ What \`render.settings.apply\` returns: the setup and its camera, now in the vie
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` camera ` | ` RenderCamera ` | Yes |  |
+| ` camera ` | [` RenderCamera `](#output-json-schema-type-rendercamera) | Yes |  |
 | ` name ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -67,7 +63,7 @@ What \`render.settings.apply\` returns: the setup and its camera, now in the vie
 
 ### Referenced types
 
-#### ` RenderCamera `
+#### Output JSON Schema type RenderCamera
 
 ` object `
 
@@ -75,14 +71,14 @@ A render camera orbiting a target point. Lengths are in mm and angles in radians
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` distance ` | ` number ` | Yes | From the target to the eye, in mm.; exclusiveMinimum: ` 0 ` |
-| ` fov ` | ` number ` | Yes | Vertical field of view; 0 is orthographic.; minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
+| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. exclusiveMinimum: ` 0 ` |
+| ` fov ` | ` number ` | Yes | Vertical field of view; 0 is orthographic. minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
 | ` pitch ` | ` number ` | Yes | Elevation above the ground plane: π/2 looks straight down. |
-| ` target ` | ` array<number> ` | Yes | The point the camera looks at, in mm: \[x, y, z\].; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` yaw ` | ` number ` | Yes | Turn about the up axis; 0 looks along +Y, from the front. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0.; default: ` 0.0 ` |
-| ` up ` | ` enum ` | No | The world's up axis. Default: z.; default: ` "z" `; enum: ` ["z", "y"] ` |
+| ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0. default: ` 0.0 ` |
+| ` up ` | ` enum ` | No | The world's up axis. Default: z. default: ` "z" `; enum: ` ["z", "y"] ` |
 
 
 ### Exact Output JSON Schema

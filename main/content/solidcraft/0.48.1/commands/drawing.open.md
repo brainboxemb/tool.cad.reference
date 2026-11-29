@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/drawing.open.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.open.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.open.json)
+
 Open Drawing
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.open.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.open.json)
 
 ## Input JSON Schema
 

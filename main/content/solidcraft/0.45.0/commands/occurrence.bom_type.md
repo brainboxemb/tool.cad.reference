@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/occurrence.bom_type.html"
 }
 
-Bill of Materials Type
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/occurrence.bom_type.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/occurrence.bom_type.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/occurrence.bom_type.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/occurrence.bom_type.json)
 
 ## Input JSON Schema
 
@@ -20,9 +16,9 @@ Let one occurrence count as another bill of materials type in every bill of mate
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bom_type ` | ` string \| null ` | Yes | The type it counts as, or \`same\_as\_component\` (or null) for its component's. |
-| ` occurrence ` | ` IdOrName ` | Yes | The occurrence: its id, or its name. |
-| ` path ` | ` OccurrencePath ` | No | Its placement, checked when given: the occurrence ids from the design down to it. |
+| ` bom_type ` | ` string ` \| ` null ` | Yes | The type it counts as, or \`same\_as\_component\` (or null) for its component's. |
+| ` occurrence ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The occurrence: its id, or its name. |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | Its placement, checked when given: the occurrence ids from the design down to it. |
 
 
 ### Structure: ` bom_type `
@@ -32,18 +28,18 @@ Let one occurrence count as another bill of materials type in every bill of mate
 
 ### Referenced types
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
 A feature's id (a number) or its name.
 
 
-#### ` OccurrencePath `
+#### Input JSON Schema type OccurrencePath
 
-` array<integer> `
+` array ` of (` integer `)
 
-Occurrence ids from the design down to the placement.; minItems: ` 1 `; maxItems: ` 64 `
+Occurrence ids from the design down to the placement. minItems: ` 1 `; maxItems: ` 64 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `
 
@@ -122,8 +118,8 @@ What \`occurrence.bom\_type\` returns.
 | ` bom_type ` | ` string ` | Yes | Its own type now, or \`same\_as\_component\`. |
 | ` changed ` | ` boolean ` | Yes | Whether this call changed it (an undo step). |
 | ` effective ` | ` string ` | Yes | The type it counts as: its own, else its component's. |
-| ` occurrence ` | ` integer ` | Yes | The occurrence's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` occurrence ` | ` integer ` | Yes | The occurrence's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/body.print_face.html"
 }
 
-Print Face
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/body.print_face.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/body.print_face.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/body.print_face.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/body.print_face.json)
 
 ## Input JSON Schema
 
@@ -21,23 +17,23 @@ Mark the flat face of a body at a point as the body's print face, or clear it. A
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body, by name. Solid bodies only: a mesh body can't have a print face yet. |
-| ` point ` | ` Point3 \| null ` | No | A point on the flat face to mark, in mm. Default: none, which clears the body's print face. |
+| ` point ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | A point on the flat face to mark, in mm. Default: none, which clears the body's print face. |
 
 
 ### Structure: ` point `
 
-- ` anyOf 1 ` — ` Point3 `
+- ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -128,7 +124,7 @@ What \`body.print\_face\` returns.
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body. |
 | ` face ` | ` string \| null ` | No | The persistent name of the face now marked. Absent when the print face was cleared. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/drawing.symbol.delete.html"
 }
 
-Delete Symbol
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.symbol.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.symbol.delete.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.symbol.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.symbol.delete.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ What \`drawing.symbol.delete\` takes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` symbol ` | ` DrawingSymbolId ` | Yes |  |
+| ` symbol ` | [` DrawingSymbolId `](#input-json-schema-type-drawingsymbolid) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DrawingSymbolId `
+#### Input JSON Schema type DrawingSymbolId
 
 ` string `
 

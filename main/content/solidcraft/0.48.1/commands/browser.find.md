@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/browser.find.html"
 }
 
-Search the Browser
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/browser.find.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/browser.find.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/browser.find.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/browser.find.json)
 
 ## Input JSON Schema
 
@@ -20,35 +16,35 @@ Search the Browser by name, as its search field does. Give \`text\`, \`kinds\` o
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` kinds ` | ` FindKinds \| null ` | No | The kinds of thing to list. Default: every kind. |
-| ` text ` | ` FindText \| null ` | No | What the names hold. Default: every name of the \`kinds\` given. |
+| ` kinds ` | [` FindKinds `](#input-json-schema-type-findkinds) \| ` null ` | No | The kinds of thing to list. Default: every kind. |
+| ` text ` | [` FindText `](#input-json-schema-type-findtext) \| ` null ` | No | What the names hold. Default: every name of the \`kinds\` given. |
 
 
 ### Structure: ` kinds `
 
-- ` anyOf 1 ` — ` FindKinds `
+- ` anyOf 1 ` — [` FindKinds `](#input-json-schema-type-findkinds)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` text `
 
-- ` anyOf 1 ` — ` FindText `
+- ` anyOf 1 ` — [` FindText `](#input-json-schema-type-findtext)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` FindKinds `
+#### Input JSON Schema type FindKinds
 
-` array<enum> `
+` array ` of (` enum `)
 
-A list of kinds: a placement of a component, a body, a sketch, a construction plane, axis or point, a joint. An empty list means every kind.; maxItems: ` 5 `
+A list of kinds: a placement of a component, a body, a sketch, a construction plane, axis or point, a joint. An empty list means every kind. maxItems: ` 5 `
 
 - ` Array item ` — ` enum `: enum: ` ["component", "body", "sketch", "construction", "joint"] `
 
-#### ` FindText `
+#### Input JSON Schema type FindText
 
 ` string `
 
-Text anywhere in the name, ignoring case. With \`\*\` (any text) or \`?\` (any one character) it must match the whole name instead: \`\*:1\` is every name that ends in \`:1\`. Spaces around it don't count, and blank text counts as none.; maxLength: ` 256 `
+Text anywhere in the name, ignoring case. With \`\*\` (any text) or \`?\` (any one character) it must match the whole name instead: \`\*:1\` is every name that ends in \`:1\`. Spaces around it don't count, and blank text counts as none. maxLength: ` 256 `
 
 
 ### Exact Input JSON Schema
@@ -116,16 +112,16 @@ What \`browser.find\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` found ` | ` array<Found> ` | Yes | The matches in browser order (folders, then joints, then placements, each placement's contents after it), at most 10000 (\`MAX\_LISTED\`). |
+| ` found ` | ` array ` of ([` Found `](#output-json-schema-type-found)) | Yes | The matches in browser order (folders, then joints, then placements, each placement's contents after it), at most 10000 (\`MAX\_LISTED\`). |
 | ` incomplete ` | ` boolean ` | Yes | The search stopped at 100000 placements (\`MAX\_PLACEMENTS\`): there may be more. |
-| ` total ` | ` integer ` | Yes | Every match, listed or not.; minimum: ` 0 `; format: ` "uint" ` |
+| ` total ` | ` integer ` | Yes | Every match, listed or not. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` found `
 
-- ` Array item ` — ` Found `
+- ` Array item ` — [` Found `](#output-json-schema-type-found)
 
 ### Structure: ` param_warnings `
 
@@ -133,7 +129,7 @@ What \`browser.find\` returns.
 
 ### Referenced types
 
-#### ` Found `
+#### Output JSON Schema type Found
 
 ` object `
 
@@ -142,16 +138,16 @@ One thing a search found, as the browser lists it.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` key ` | ` string ` | Yes | The browser's key for it: a body's name in its component, a sketch's or construction feature's id, a placement's occurrence id, a joint's id. |
-| ` kind ` | ` Kind ` | Yes |  |
+| ` kind ` | [` Kind `](#output-json-schema-type-kind) | Yes |  |
 | ` name ` | ` string ` | Yes | The name it is listed under. |
-| ` path ` | ` array<integer> ` | Yes | The placement it is listed in, or a component's own placement (empty: the design itself). |
+| ` path ` | ` array ` of (` integer `) | Yes | The placement it is listed in, or a component's own placement (empty: the design itself). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` item ` | ` object \| null ` | No | What \`select.set\` takes for it (none for a joint). |
 
 
-#### ` Kind `
+#### Output JSON Schema type Kind
 
-` string \| "component" `
+` string ` \| ` "component" `
 
 What a match is; ordered as the browser lists them (\[\`Kind::ALL\`\]).
 

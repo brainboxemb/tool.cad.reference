@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/view.render_select.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/view.render_select.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.render_select.json)
+
 Render selection
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/view.render_select.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.render_select.json)
 
 ## Input JSON Schema
 
@@ -20,7 +18,7 @@ Render selection
     - ` id ` — ` null `
     - ` kind ` — ` string ` (required in this object): enum: ` ["nothing", "environment", "lighting", "output", "wear", "sampling", "effects", "check"] `
 - ` oneOf 2 ` — ` object `
-    - ` id ` — ` string ` (required in this object): A nonblank identity, at most 1024 UTF-8 bytes.; minLength: ` 1 `; maxLength: ` 1024 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+    - ` id ` — ` string ` (required in this object): A nonblank identity, at most 1024 UTF-8 bytes. minLength: ` 1 `; maxLength: ` 1024 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
     - ` kind ` — ` string ` (required in this object): enum: ` ["light", "shot"] `
 
 ### Exact Input JSON Schema
@@ -91,7 +89,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
     - ` id ` — ` null `
     - ` kind ` — ` string ` (required in this object): enum: ` ["nothing", "environment", "lighting", "output", "wear", "sampling", "effects", "check"] `
 - ` oneOf 2 ` — ` object `
-    - ` id ` — ` string ` (required in this object): A nonblank identity, at most 1024 UTF-8 bytes.; minLength: ` 1 `; maxLength: ` 1024 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
+    - ` id ` — ` string ` (required in this object): A nonblank identity, at most 1024 UTF-8 bytes. minLength: ` 1 `; maxLength: ` 1024 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
     - ` kind ` — ` string ` (required in this object): enum: ` ["light", "shot"] `
 
 ### Exact Output JSON Schema

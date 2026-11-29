@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/solid.pattern.circular.html"
 }
 
-Circular Pattern
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/solid.pattern.circular.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/solid.pattern.circular.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/solid.pattern.circular.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/solid.pattern.circular.json)
 
 ## Input JSON Schema
 
@@ -20,140 +16,140 @@ Copy features, bodies or components evenly round an axis. Give one of \`features
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` axis ` | ` PatternAxis ` | Yes | The axis to turn about. The coordinates of \`\{origin, dir\}\`'s origin may also be length expressions, which the pattern follows. |
-| ` count ` | ` NumberExpr ` | Yes | How many, the original included: a whole number or an expression that gives one. |
-| ` alignment ` | ` string ` | No | Where the original sits in the pattern. Default: right, the original stays fixed.; enum: ` ["left", "center", "right"] ` |
-| ` angle ` | ` AngleExpr \| null ` | No | The angle the copies span. Default: 360 deg; a partial arc includes both ends. |
-| ` bodies ` | ` NameList \| null ` | No | The bodies to copy, by name. Used when \`components\` is left out or empty. |
-| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
-| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
-| ` components ` | ` NameList \| null ` | No | The components to place more of, by id or name. The reply then lists the new occurrences. |
-| ` features ` | ` NameList \| null ` | No | The features to copy, by name. Used when \`bodies\` and \`components\` are left out or empty. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
-| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` axis ` | [` PatternAxis `](#input-json-schema-type-patternaxis) | Yes | The axis to turn about. The coordinates of \`\{origin, dir\}\`'s origin may also be length expressions, which the pattern follows. |
+| ` count ` | [` NumberExpr `](#input-json-schema-type-numberexpr) | Yes | How many, the original included: a whole number or an expression that gives one. |
+| ` alignment ` | ` string ` | No | Where the original sits in the pattern. Default: right, the original stays fixed. enum: ` ["left", "center", "right"] ` |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | The angle the copies span. Default: 360 deg; a partial arc includes both ends. |
+| ` bodies ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | The bodies to copy, by name. Used when \`components\` is left out or empty. |
+| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
+| ` components ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | The components to place more of, by id or name. The reply then lists the new occurrences. |
+| ` features ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | The features to copy, by name. Used when \`bodies\` and \`components\` are left out or empty. |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
 | ` reversed ` | ` boolean ` | No | Flip the pattern's direction; for an even count centred, selects the extra side. |
 
 
 ### Structure: ` angle `
 
-- ` anyOf 1 ` — ` AngleExpr `
+- ` anyOf 1 ` — [` AngleExpr `](#input-json-schema-type-angleexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` bodies `
 
-- ` anyOf 1 ` — ` NameList `
+- ` anyOf 1 ` — [` NameList `](#input-json-schema-type-namelist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` body_names `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` components `
 
-- ` anyOf 1 ` — ` NameList `
+- ` anyOf 1 ` — [` NameList `](#input-json-schema-type-namelist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` features `
 
-- ` anyOf 1 ` — ` NameList `
+- ` anyOf 1 ` — [` NameList `](#input-json-schema-type-namelist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` participants `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` AngleExpr `
+#### Input JSON Schema type AngleExpr
 
-` number \| string `
+` number ` \| ` string `
 
 An angle: a number of degrees, or an expression such as "30 deg" or "a / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` NameList `
+#### Input JSON Schema type NameList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names (at most 10000).
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
-#### ` NumberExpr `
+#### Input JSON Schema type NumberExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A number with no unit, or an expression such as "k / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` PatternAxis `
+#### Input JSON Schema type PatternAxis
 
-` string \| object \| object \| object \| object `
+` string ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 An axis: X, Y or Z (any case), a construction axis's name (the plane follows it as it moves), \{"origin"?: \[x, y, z\] of numbers in mm or length expressions such as "r - 2 mm" (default: the origin; the plane follows the expressions as the parameters change), "dir": \[x, y, z\] that isn't zero\}, or a straight or circular edge, or a cylinder, cone or torus face, of a body (\{"edge": \[x, y, z\]\} or \{"face": \[x, y, z\]\}, a point on it, or as saved: \{"type": "edge" or "face", "at", "name"?\}), whose axis the plane follows as the model changes.
 
 - ` anyOf 1 ` — ` string `
 - ` anyOf 2 ` — ` object `
-    - ` dir ` — ` Point3 ` (required in this object)
-    - ` origin ` — ` PointExpr3 `
+    - ` dir ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
+    - ` origin ` — [` PointExpr3 `](#input-json-schema-type-pointexpr3)
 - ` anyOf 3 ` — ` object `
-    - ` face ` — ` Point3 ` (required in this object)
+    - ` face ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 - ` anyOf 4 ` — ` object `
-    - ` edge ` — ` Point3 ` (required in this object)
+    - ` edge ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 - ` anyOf 5 ` — ` object `
     - ` type ` — ` enum ` (required in this object): enum: ` ["edge", "face"] `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` PointExpr3 `
+#### Input JSON Schema type PointExpr3
 
-` array<LengthExpr> \| object `
+` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)) \| ` object `
 
 A point: \[x, y, z\] or \{"x", "y", "z"\}, each a number in mm or a length expression.
 
-- ` anyOf 1 ` — ` array<LengthExpr> `: minItems: ` 3 `; maxItems: ` 3 `
-    - ` Array item ` — ` LengthExpr `
+- ` anyOf 1 ` — ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)): minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` object `
-    - ` x ` — ` LengthExpr ` (required in this object)
-    - ` y ` — ` LengthExpr ` (required in this object)
-    - ` z ` — ` LengthExpr ` (required in this object)
+    - ` x ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
+    - ` y ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
+    - ` z ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -530,17 +526,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What the patterns return: \`solid.pattern.rectangular\`, \`solid.pattern.circular\` and \`solid.pattern.path\` all finish through \`features::finish\_pattern\`.
 
-- ` anyOf 1 ` — ` FeatureResult `: With \`features\` or \`bodies\`.
+- ` anyOf 1 ` — [` FeatureResult `](#output-json-schema-type-featureresult): With \`features\` or \`bodies\`.
 - ` anyOf 2 ` — ` object `: With \`components\`.
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` occurrences ` — ` array<integer> ` (required in this object): The new occurrences' ids.
+    - ` occurrences ` — ` array ` of (` integer `) (required in this object): The new occurrences' ids.
         - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
-    - ` param_warnings ` — ` array<string> `: In the warn parameter-check mode: what the call's parameters got wrong.
+    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
         - ` Array item ` — ` string `
 
 ### Referenced types
 
-#### ` FeatureNotice `
+#### Output JSON Schema type FeatureNotice
 
 ` object `
 
@@ -548,13 +544,13 @@ Something a feature's result tells the user without stopping them, with an actio
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
 | ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
 | ` message ` | ` string ` | Yes | The text to show. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` FeatureResult `
+#### Output JSON Schema type FeatureResult
 
 ` object `
 
@@ -562,20 +558,20 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
-#### ` NoticeAction `
+#### Output JSON Schema type NoticeAction
 
 ` object `
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/joint.gear.html"
 }
 
-Gear
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/joint.gear.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/joint.gear.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/joint.gear.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/joint.gear.json)
 
 ## Input JSON Schema
 
@@ -20,46 +16,46 @@ Gear one turning joint to another: b turns the other way from a by the ratio of 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` a ` | ` JointKey ` | Yes | The driving joint, a revolute one, by id or name. |
-| ` b ` | ` JointKey ` | Yes | The driven joint, a revolute one, by id or name. Not the same joint as \`a\`. |
-| ` ra ` | ` CouplingSize ` | Yes | a's gear: its pitch radius (or tooth count), in mm, an expression, or the round face. |
-| ` rb ` | ` CouplingSize ` | Yes | b's gear, as \`ra\`. |
-| ` internal ` | ` boolean \| null ` | No | One is a ring gear: both turn the same way. Default: false (b turns the other way).; default: ` null ` |
-| ` link ` | ` integer ` | No | Replace that motion link (its index in \`joint.list\`'s \`links\`) instead of adding one.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false.; default: ` null ` |
-| ` reverse ` | ` boolean \| null ` | No | Turn b the other way round. Default: false.; default: ` null ` |
+| ` a ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The driving joint, a revolute one, by id or name. |
+| ` b ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The driven joint, a revolute one, by id or name. Not the same joint as \`a\`. |
+| ` ra ` | [` CouplingSize `](#input-json-schema-type-couplingsize) | Yes | a's gear: its pitch radius (or tooth count), in mm, an expression, or the round face. |
+| ` rb ` | [` CouplingSize `](#input-json-schema-type-couplingsize) | Yes | b's gear, as \`ra\`. |
+| ` internal ` | ` boolean \| null ` | No | One is a ring gear: both turn the same way. Default: false (b turns the other way). default: ` null ` |
+| ` link ` | ` integer ` | No | Replace that motion link (its index in \`joint.list\`'s \`links\`) instead of adding one. minimum: ` 0 `; format: ` "uint64" ` |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. default: ` null ` |
+| ` reverse ` | ` boolean \| null ` | No | Turn b the other way round. Default: false. default: ` null ` |
 
 
 ### Referenced types
 
-#### ` CouplingSize `
+#### Input JSON Schema type CouplingSize
 
-` number \| string \| object `
+` number ` \| ` string ` \| ` object `
 
 A length: a number (mm), an expression (text of at most 1000 bytes, kept as typed so it follows the design's parameters), or \{circle: \[x, y, z\], occurrence?\}, the round face there, by its radius, read again whenever the design changes. The circle is a point on the round face (not its centre), or the face's name as model.faces lists it.
 
 - ` anyOf 1 ` — ` number `
 - ` anyOf 2 ` — ` string `
 - ` anyOf 3 ` — ` object `
-    - ` circle ` — ` WorldPoint \| string ` (required in this object): A point on the round face, in world coordinates, or its name.
-        - ` anyOf 1 ` — ` WorldPoint `
+    - ` circle ` — [` WorldPoint `](#input-json-schema-type-worldpoint) \| ` string ` (required in this object): A point on the round face, in world coordinates, or its name.
+        - ` anyOf 1 ` — [` WorldPoint `](#input-json-schema-type-worldpoint)
         - ` anyOf 2 ` — ` string `: minLength: ` 1 `
     - ` occurrence ` — ` number \| string `: The occurrence the face is on, by id or name. Default: found from the point, or the named face's component.
 
-#### ` JointKey `
+#### Input JSON Schema type JointKey
 
 ` number \| string `
 
 A joint's id (a number) or its name.
 
 
-#### ` WorldPoint `
+#### Input JSON Schema type WorldPoint
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point \[x, y, z\] in mm, or \{x, y, z\}, each number below 1e9 in size.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object)
@@ -219,26 +215,26 @@ What the coupling commands return: the solve, then the motion link made and its 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` conflicts ` | ` array<JointProblem> ` | Yes | The joints that disagree with the placement found through others. |
-| ` errors ` | ` array<JointProblem> ` | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
-| ` link ` | ` integer ` | Yes | The motion link made (or replaced), by its index in \`joint.list\`'s \`links\`.; minimum: ` 0 `; format: ` "uint" ` |
-| ` ratio ` | ` number ` | Yes | The ratio worked out: b's units per a's, per degree (mm per degree, or degrees per mm).; format: ` "double" ` |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
+| ` link ` | ` integer ` | Yes | The motion link made (or replaced), by its index in \`joint.list\`'s \`links\`. minimum: ` 0 `; format: ` "uint" ` |
+| ` ratio ` | ` number ` | Yes | The ratio worked out: b's units per a's, per degree (mm per degree, or degrees per mm). format: ` "double" ` |
 | ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
 | ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` conflicts `
 
-- ` Array item ` — ` JointProblem `
+- ` Array item ` — [` JointProblem `](#output-json-schema-type-jointproblem)
 
 ### Structure: ` dof `
 
-- ` Array item ` — ` OccurrenceDof `
+- ` Array item ` — [` OccurrenceDof `](#output-json-schema-type-occurrencedof)
 
 ### Structure: ` errors `
 
-- ` Array item ` — ` JointProblem `
+- ` Array item ` — [` JointProblem `](#output-json-schema-type-jointproblem)
 
 ### Structure: ` fixed `
 
@@ -250,7 +246,7 @@ What the coupling commands return: the solve, then the motion link made and its 
 
 ### Referenced types
 
-#### ` JointProblem `
+#### Output JSON Schema type JointProblem
 
 ` object `
 
@@ -258,12 +254,12 @@ A joint the solve reports: its id, name and why.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The joint's name. |
 | ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
 
 
-#### ` OccurrenceDof `
+#### Output JSON Schema type OccurrenceDof
 
 ` object `
 
@@ -271,8 +267,8 @@ The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root).; minimum: ` 0 `; format: ` "uint64" ` |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Exact Output JSON Schema

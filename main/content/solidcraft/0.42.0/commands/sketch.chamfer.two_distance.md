@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/sketch.chamfer.two_distance.html"
 }
 
-Two Distance Chamfer
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.chamfer.two_distance.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.chamfer.two_distance.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.chamfer.two_distance.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.chamfer.two_distance.json)
 
 ## Input JSON Schema
 
@@ -20,29 +16,29 @@ Cut one or several corners of two lines with a straight line that is \`distance\
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` distance ` | ` number ` | Yes | How far back from the corner along \`a\` (the first line), in mm (a number).; exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
-| ` distance2 ` | ` number ` | Yes | How far back from the corner along \`b\` (the second line), in mm (a number).; exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` distance ` | ` number ` | Yes | How far back from the corner along \`a\` (the first line), in mm (a number). exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` distance2 ` | ` number ` | Yes | How far back from the corner along \`b\` (the second line), in mm (a number). exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
 | ` a ` | ` string ` | No | One of the two curves that meet at the corner (used when \`point\` is not text). Two lines that share no end are first brought to where they meet. |
 | ` b ` | ` string ` | No | The other curve of the corner (see \`a\`). |
 | ` point ` | ` string \| null ` | No | A corner's point reference (\`l1.end\`): the point two curves share. Used when \`points\` is not a list; it takes the place of \`a\` and \`b\` when it is text. |
 | ` points ` | ` array \| null ` | No | Several corners in one go, 1 to 500, all cut alike: each a point reference or \`\{a, b\}\` (an object with \`point\`, \`a\` or \`b\`). When it is a list, \`point\`, \`a\` and \`b\` are not used. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` points `
 
-- ` Array item ` — ` SketchCorner `
+- ` Array item ` — [` SketchCorner `](#input-json-schema-type-sketchcorner)
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchCorner `
+#### Input JSON Schema type SketchCorner
 
-` string \| object \| object `
+` string ` \| ` object ` \| ` object `
 
 A corner: its point's reference ("l1.end"), or \{"point"\}, or \{"a", "b"\}, the two curves that meet there.
 
@@ -53,9 +49,9 @@ A corner: its point's reference ("l1.end"), or \{"point"\}, or \{"a", "b"\}, the
     - ` a ` — ` string ` (required in this object)
     - ` b ` — ` string ` (required in this object)
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -202,18 +198,18 @@ What the \`sketch.chamfer.\*\` commands return.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array<string> ` | Yes | The lines made, one per corner, in order. |
-| ` moved_to_virtual_corner ` | ` array<string> ` | Yes | The constraints and dimensions that moved to a virtual corner. |
+| ` curves ` | ` array ` of (` string `) | Yes | The lines made, one per corner, in order. |
+| ` moved_to_virtual_corner ` | ` array ` of (` string `) | Yes | The constraints and dimensions that moved to a virtual corner. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` virtual_corners ` | ` array<string> ` | Yes | The points of corners kept as virtual sharp corners. |
-| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` offset_released ` | ` array<string> ` | No | The offsets whose corners were cut, released into ordinary curves: their curve ids. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` virtual_corners ` | ` array ` of (` string `) | Yes | The points of corners kept as virtual sharp corners. |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
+| ` offset_released ` | ` array ` of (` string `) | No | The offsets whose corners were cut, released into ordinary curves: their curve ids. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` created `
 
-- ` anyOf 1 ` — ` Created `
+- ` anyOf 1 ` — [` Created `](#output-json-schema-type-created)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
@@ -238,7 +234,7 @@ What the \`sketch.chamfer.\*\` commands return.
 
 ### Referenced types
 
-#### ` Created `
+#### Output JSON Schema type Created
 
 ` object `
 
@@ -246,11 +242,11 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array<string> ` | Yes | Curve ids. |
-| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
-| ` points ` | ` array<string> ` | Yes | Point ids. |
-| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
 
 
 ### Exact Output JSON Schema

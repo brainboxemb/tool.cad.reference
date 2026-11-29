@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/view.perspective.html"
 }
 
-Perspective view
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/view.perspective.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/view.perspective.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/view.perspective.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/view.perspective.json)
 
 ## Input JSON Schema
 
@@ -53,7 +49,7 @@ What \`view.perspective\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` enabled ` | ` boolean ` | Yes | Whether the view is drawn in perspective now. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

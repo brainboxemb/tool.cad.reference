@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.43.0/commands/appearance.replace.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.43.0/commands/appearance.replace.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/appearance.replace.json)
+
 Replace Appearance
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/appearance.replace.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/appearance.replace.json)
 
 ## Input JSON Schema
 

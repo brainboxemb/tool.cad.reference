@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/frame.remove_member.html"
 }
 
-Remove Tube
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/frame.remove_member.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/frame.remove_member.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/frame.remove_member.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/frame.remove_member.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ Take tubes out of a Frame Member, as one undo step: a pair goes from its \`pairs
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` members ` | ` RemovedMembers ` | Yes | The tubes to take out. |
+| ` members ` | [` RemovedMembers `](#input-json-schema-type-removedmembers) | Yes | The tubes to take out. |
 
 
 ### Referenced types
 
-#### ` RemovedMembers `
+#### Input JSON Schema type RemovedMembers
 
-` array<object> `
+` array ` of (` object `)
 
-The tubes to take out, all of one Frame Member: the feature by id or name, and the tube's line or pair id.; minItems: ` 1 `; maxItems: ` 1000 `
+The tubes to take out, all of one Frame Member: the feature by id or name, and the tube's line or pair id. minItems: ` 1 `; maxItems: ` 1000 `
 
 - ` Array item ` — ` object `
     - ` feature ` — ` integer \| string ` (required in this object): minimum: ` 0 `
@@ -90,12 +86,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`frame.remove\_member\` returns: the edited feature, or the deleted one's name.
 
-- ` anyOf 1 ` — ` FeatureResult `
-- ` anyOf 2 ` — ` MemberFeatureDeleted `
+- ` anyOf 1 ` — [` FeatureResult `](#output-json-schema-type-featureresult)
+- ` anyOf 2 ` — [` MemberFeatureDeleted `](#output-json-schema-type-memberfeaturedeleted)
 
 ### Referenced types
 
-#### ` FeatureNotice `
+#### Output JSON Schema type FeatureNotice
 
 ` object `
 
@@ -103,13 +99,13 @@ Something a feature's result tells the user without stopping them, with an actio
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
 | ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
 | ` message ` | ` string ` | Yes | The text to show. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` FeatureResult `
+#### Output JSON Schema type FeatureResult
 
 ` object `
 
@@ -117,20 +113,20 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
-#### ` MemberFeatureDeleted `
+#### Output JSON Schema type MemberFeatureDeleted
 
 ` object `
 
@@ -140,10 +136,10 @@ What \`frame.remove\_member\` returns when its last tube went with the feature.
 | --- | --- | --- | --- |
 | ` deleted ` | ` string ` | Yes | The name of the Frame Member deleted with its last tube. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
-#### ` NoticeAction `
+#### Output JSON Schema type NoticeAction
 
 ` object `
 

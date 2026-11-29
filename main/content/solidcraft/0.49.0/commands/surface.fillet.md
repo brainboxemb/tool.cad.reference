@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.49.0/commands/surface.fillet.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.49.0/commands/surface.fillet.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/surface.fillet.json)
+
 Surface Fillet
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/surface.fillet.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/surface.fillet.json)
 
 ## Input JSON Schema
 

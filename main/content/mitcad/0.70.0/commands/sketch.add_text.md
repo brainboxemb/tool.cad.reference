@@ -27,7 +27,7 @@ A text whose glyphs bound profiles. Its reference: model\_reference \{"command":
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` align ` | ` string ` | No | Horizontal alignment; enum: ` ["left", "center", "right"] ` |
 | ` angle ` | ` number ` | No | Its angle, radians |
-| ` at ` | ` array<number> ` | No | Where it starts (a text has no point there): \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | No | Where it starts (a text has no point there): \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
 | ` bold ` | ` boolean ` | No | Bold; default: ` false ` |
 | ` cap_height ` | ` boolean ` | No | height is the capitals' height; default: ` false ` |
 | ` flip_x ` | ` boolean ` | No | Mirrored across; default: ` false ` |

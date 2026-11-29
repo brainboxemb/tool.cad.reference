@@ -23,7 +23,7 @@ Swaps fasteners in place for another fastener. Result: the swapped components, t
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "build_swap_fasteners" ` | Yes |  |
-| ` fasteners ` | ` array<string> ` | Yes | The fasteners to swap (components) |
+| ` fasteners ` | ` array ` of (` string `) | Yes | The fasteners to swap (components) |
 | ` part ` | ` object ` | Yes | The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): \{"source": "S\<n\>", "config"\} reuses a source of the design (a library part is \{"library", "url", "rev", "component", "config"\}, which MCP refuses) |
 
 

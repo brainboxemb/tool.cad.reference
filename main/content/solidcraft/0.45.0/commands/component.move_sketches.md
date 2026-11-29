@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/component.move_sketches.html"
 }
 
-Move Sketches to Component
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/component.move_sketches.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/component.move_sketches.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/component.move_sketches.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/component.move_sketches.json)
 
 ## Input JSON Schema
 
@@ -20,21 +16,21 @@ Move sketches into another component. They keep their own coordinates (\`compone
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` ComponentRef ` | Yes | The component they go to, by id or name. |
-| ` sketches ` | ` string \| array<string \| integer> ` | Yes | The sketches: one name, or a list of 1 to 10000 names and ids. A number is an id; a string is an exact name, then an id. |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component they go to, by id or name. |
+| ` sketches ` | ` string ` \| ` array ` of (` string ` \| ` integer `) | Yes | The sketches: one name, or a list of 1 to 10000 names and ids. A number is an id; a string is an exact name, then an id. |
 
 
 ### Structure: ` sketches `
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string \| integer> `: minItems: ` 1 `; maxItems: ` 10000 `
-    - ` Array item ` — ` string \| integer `
+- ` anyOf 2 ` — ` array ` of (` string ` \| ` integer `): minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` string ` \| ` integer `
         - ` anyOf 1 ` — ` string `
         - ` anyOf 2 ` — ` integer `: minimum: ` 0 `
 
 ### Referenced types
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
@@ -104,9 +100,9 @@ What \`component.move\_sketches\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component they went to, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` sketches ` | ` array<integer> ` | Yes | The sketches that moved, by feature id. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` component ` | ` integer ` | Yes | The component they went to, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` sketches ` | ` array ` of (` integer `) | Yes | The sketches that moved, by feature id. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

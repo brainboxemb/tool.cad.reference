@@ -24,15 +24,15 @@ Creases cage edges and makes vertices corners, or smooths them again; undo step 
 | --- | --- | --- | --- |
 | ` cmd ` | ` "form.crease" ` | Yes |  |
 | ` form ` | ` string ` | Yes | The Form (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` edges ` | ` array<array<integer>> ` | No | The edges creased |
+| ` edges ` | ` array ` of (` array ` of (` integer `)) | No | The edges creased |
 | ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag; default: ` false ` |
 | ` sharpness ` | ` number \| null ` | No | Left out or null: sharp for good; a number: sharp for that many subdivision steps; 0: smooth again (the vertices no longer corners); minimum: ` 0 ` |
-| ` vertices ` | ` array<integer> ` | No | The vertices made corners: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them) |
+| ` vertices ` | ` array ` of (` integer `) | No | The vertices made corners: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them) |
 
 
 ### Structure: ` edges `
 
-- ` Array item ` — ` array<integer> `: An edge: \[a, b\], its two vertices' ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them); minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of (` integer `): An edge: \[a, b\], its two vertices' ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them); minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` integer `
 
 ### Structure: ` vertices `

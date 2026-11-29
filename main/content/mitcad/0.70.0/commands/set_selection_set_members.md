@@ -24,9 +24,9 @@ Changes a selection set's members: members replaces them all, then add adds thos
 | --- | --- | --- | --- |
 | ` cmd ` | ` "set_selection_set_members" ` | Yes |  |
 | ` name ` | ` string ` | Yes | The set |
-| ` add ` | ` array<object> ` | No | Members to add |
-| ` members ` | ` array<object> ` | No | All its members; left out: those it has |
-| ` remove ` | ` array<object> ` | No | Members to take out |
+| ` add ` | ` array ` of (` object `) | No | Members to add |
+| ` members ` | ` array ` of (` object `) | No | All its members; left out: those it has |
+| ` remove ` | ` array ` of (` object `) | No | Members to take out |
 
 
 ### Structure: ` add `

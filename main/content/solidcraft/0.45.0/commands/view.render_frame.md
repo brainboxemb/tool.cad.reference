@@ -8,17 +8,15 @@
   "url": "/solidcraft/0.45.0/commands/view.render_frame.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/view.render_frame.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.render_frame.json)
+
 Render Frame Guides
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/view.render_frame.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.render_frame.json)
 
 ## Input JSON Schema
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` aspect ` | ` FrameAspect ` | No | Overlay aspect selection only; output dimensions require render.settings.set. |
+| ` aspect ` | [` FrameAspect `](#input-json-schema-type-frameaspect) | No | Overlay aspect selection only; output dimensions require render.settings.set. |
 | ` centre_mark ` | ` boolean ` | No |  |
 | ` safe_area ` | ` boolean ` | No |  |
 | ` thirds ` | ` boolean ` | No |  |
@@ -26,7 +24,7 @@ Render Frame Guides
 
 ### Referenced types
 
-#### ` FrameAspect `
+#### Input JSON Schema type FrameAspect
 
 ` string `
 
@@ -78,7 +76,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` aspect ` | ` FrameAspect ` | No | Overlay aspect selection only; output dimensions require render.settings.set. |
+| ` aspect ` | [` FrameAspect `](#output-json-schema-type-frameaspect) | No | Overlay aspect selection only; output dimensions require render.settings.set. |
 | ` centre_mark ` | ` boolean ` | No |  |
 | ` safe_area ` | ` boolean ` | No |  |
 | ` thirds ` | ` boolean ` | No |  |
@@ -86,7 +84,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Referenced types
 
-#### ` FrameAspect `
+#### Output JSON Schema type FrameAspect
 
 ` string `
 

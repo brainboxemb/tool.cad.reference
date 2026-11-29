@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/browser.order.html"
 }
 
-Order Browser Items
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/browser.order.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/browser.order.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/browser.order.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/browser.order.json)
 
 ## Input JSON Schema
 
@@ -20,28 +16,28 @@ Set the display order of a Browser folder. An item that sits in a group belongs 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` folder ` | ` OrderFolder ` | Yes |  |
-| ` component ` | ` integer \| null ` | No | The component whose folder it is. Default: 0, the design.; default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` order ` | ` OrderEntries ` | No | The display order: item keys (strings) and top-level group ids (numbers); for \`components\`, the ids of the components placed in it. Empty or left out: the folder goes back to its default order. |
+| ` folder ` | [` OrderFolder `](#input-json-schema-type-orderfolder) | Yes |  |
+| ` component ` | ` integer \| null ` | No | The component whose folder it is. Default: 0, the design. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` order ` | [` OrderEntries `](#input-json-schema-type-orderentries) | No | The display order: item keys (strings) and top-level group ids (numbers); for \`components\`, the ids of the components placed in it. Empty or left out: the folder goes back to its default order. |
 
 
 ### Referenced types
 
-#### ` OrderEntries `
+#### Input JSON Schema type OrderEntries
 
-` array<string \| integer> `
+` array ` of (` string ` \| ` integer `)
 
-Item keys (strings) and top-level group ids (numbers); a number is always a group.; minItems: ` 0 `; maxItems: ` 10000 `
+Item keys (strings) and top-level group ids (numbers); a number is always a group. minItems: ` 0 `; maxItems: ` 10000 `
 
-- ` Array item ` — ` string \| integer `
+- ` Array item ` — ` string ` \| ` integer `
     - ` anyOf 1 ` — ` string `: minLength: ` 1 `; maxLength: ` 256 `
     - ` anyOf 2 ` — ` integer `: minimum: ` 0 `
 
-#### ` OrderFolder `
+#### Input JSON Schema type OrderFolder
 
 ` string `
 
-A browser folder: bodies, sketches, construction or components.; enum: ` ["bodies", "sketches", "construction", "components"] `
+A browser folder: bodies, sketches, construction or components. enum: ` ["bodies", "sketches", "construction", "components"] `
 
 
 ### Exact Input JSON Schema
@@ -117,7 +113,7 @@ What \`browser.order\` returns: nothing but the warnings.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

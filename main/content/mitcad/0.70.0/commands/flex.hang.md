@@ -25,7 +25,7 @@ Lets a Flex item hang toward the design's direction of gravity: a session that c
 | ` cmd ` | ` "flex.hang" ` | Yes |  |
 | ` flex ` | ` string ` | Yes | The Flex item (the feature's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` damping ` | ` number ` | No | How strongly the air holds it back, 0 to 1 (0.5 when left out); minimum: ` 0 `; maximum: ` 1 ` |
-| ` pins ` | ` array<string> ` | No | The nodes that stay where they are; left out: both ends and every node attached to a face, an edge, a point or a port |
+| ` pins ` | ` array ` of (` string `) | No | The nodes that stay where they are; left out: both ends and every node attached to a face, an edge, a point or a port |
 
 
 ### Structure: ` pins `

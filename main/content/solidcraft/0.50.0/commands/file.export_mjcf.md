@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/file.export_mjcf.html"
 }
 
-Export MJCF
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/file.export_mjcf.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/file.export_mjcf.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/file.export_mjcf.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/file.export_mjcf.json)
 
 ## Input JSON Schema
 
@@ -52,15 +48,15 @@ What \`file.export\_mjcf\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` integer ` | Yes | How many bodies (not counting the world), joints and equality constraints the model has.; minimum: ` 0 `; format: ` "uint" ` |
+| ` bodies ` | ` integer ` | Yes | How many bodies (not counting the world), joints and equality constraints the model has. minimum: ` 0 `; format: ` "uint" ` |
 | ` equalities ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` files ` | ` array<string> ` | Yes | Every file written, the meshes first and the \`.xml\` last. |
+| ` files ` | ` array ` of (` string `) | Yes | Every file written, the meshes first and the \`.xml\` last. |
 | ` format ` | ` string ` | Yes | Always Mjcf. |
 | ` joints ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` path ` | ` string ` | Yes | The \`.xml\` file written. |
-| ` warnings ` | ` array<string> ` | Yes | What the export could not carry over as it is in the design. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the export could not carry over as it is in the design. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` files `

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/frame.end_cap.html"
 }
 
-End Cap
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/frame.end_cap.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/frame.end_cap.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/frame.end_cap.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/frame.end_cap.json)
 
 ## Input JSON Schema
 
@@ -20,59 +16,59 @@ The keys \`features::add\_feature\` reads for every feature command, whatever el
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` faces ` | ` array<FacePick> ` | Yes | The open end faces to close, each a planar end of a frame member.; minItems: ` 1 `; maxItems: ` 256 ` |
-| ` thickness ` | ` LengthExpr ` | Yes |  |
-| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
-| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
-| ` chamfer ` | ` LengthExpr \| null ` | No | The corner chamfer, along each edge from the corner (default 0: sharp corners). |
-| ` direction ` | ` Direction ` | No |  |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
-| ` offset ` | ` LengthExpr \| null ` | No | The inset from the profile's outer edge as a length (give this or \`ratio\`). |
-| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` ratio ` | ` NumberExpr \| null ` | No | The inset as a share of the thickness (give this or \`offset\`; neither: flush with the outside of the profile). |
+| ` faces ` | ` array ` of ([` FacePick `](#input-json-schema-type-facepick)) | Yes | The open end faces to close, each a planar end of a frame member. minItems: ` 1 `; maxItems: ` 256 ` |
+| ` thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes |  |
+| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
+| ` chamfer ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The corner chamfer, along each edge from the corner (default 0: sharp corners). |
+| ` direction ` | [` Direction `](#input-json-schema-type-direction) | No |  |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The inset from the profile's outer edge as a length (give this or \`ratio\`). |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` ratio ` | [` NumberExpr `](#input-json-schema-type-numberexpr) \| ` null ` | No | The inset as a share of the thickness (give this or \`offset\`; neither: flush with the outside of the profile). |
 
 
 ### Structure: ` body_names `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` chamfer `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` faces `
 
-- ` Array item ` — ` FacePick `
+- ` Array item ` — [` FacePick `](#input-json-schema-type-facepick)
 
 ### Structure: ` offset `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` participants `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` ratio `
 
-- ` anyOf 1 ` — ` NumberExpr `
+- ` anyOf 1 ` — [` NumberExpr `](#input-json-schema-type-numberexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Direction `
+#### Input JSON Schema type Direction
 
-` "outward" \| "inward" `
+` "outward" ` \| ` "inward" `
 
 
 
 - ` oneOf 1 ` — ` "outward" `: Past the end: the frame gets longer by the thickness.
 - ` oneOf 2 ` — ` "inward" `: Into the member, which is cut back by the thickness.
 
-#### ` FacePick `
+#### Input JSON Schema type FacePick
 
 ` object `
 
@@ -81,50 +77,50 @@ A face picked in the view: a world point on it, and the body and face it was pic
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes |  |
-| ` face ` | ` Point3 ` | Yes |  |
+| ` face ` | [` Point3 `](#input-json-schema-type-point3) | Yes |  |
 | ` index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` path ` | ` array \| null ` | No | default: ` null `; maxItems: ` 64 ` |
 
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` NumberExpr `
+#### Input JSON Schema type NumberExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A number with no unit, or an expression such as "k / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -378,17 +374,17 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -405,7 +401,7 @@ What a feature command returns.
 
 ### Structure: ` notice `
 
-- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 1 ` — [` FeatureNotice `](#output-json-schema-type-featurenotice)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -418,7 +414,7 @@ What a feature command returns.
 
 ### Referenced types
 
-#### ` FeatureNotice `
+#### Output JSON Schema type FeatureNotice
 
 ` object `
 
@@ -426,13 +422,13 @@ Something a feature's result tells the user without stopping them, with an actio
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
 | ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
 | ` message ` | ` string ` | Yes | The text to show. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` NoticeAction `
+#### Output JSON Schema type NoticeAction
 
 ` object `
 

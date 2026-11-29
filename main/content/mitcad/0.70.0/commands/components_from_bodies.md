@@ -22,7 +22,7 @@ Makes a component of each body, the body moved into it. Result: components (feat
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | The bodies (body uids, F2.b0) |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies (body uids, F2.b0) |
 | ` cmd ` | ` "components_from_bodies" ` | Yes |  |
 
 

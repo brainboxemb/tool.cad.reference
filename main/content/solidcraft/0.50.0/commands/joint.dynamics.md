@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/joint.dynamics.html"
 }
 
-Joint Dynamics
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/joint.dynamics.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/joint.dynamics.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/joint.dynamics.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/joint.dynamics.json)
 
 ## Input JSON Schema
 
@@ -20,17 +16,17 @@ Set or clear what a simulator reads for one value of a joint. URDF export writes
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joint ` | ` IdOrName ` | Yes | The joint, by id or name. |
-| ` damping ` | ` number \| null ` | No | Damping, in N s/m or N m s/rad. 0 or more.; default: ` null `; format: ` "double" ` |
-| ` effort ` | ` number \| null ` | No | The most force or torque, in N or N m. Above 0.; default: ` null `; format: ` "double" ` |
-| ` friction ` | ` number \| null ` | No | Friction, in N or N m. 0 or more.; default: ` null `; format: ` "double" ` |
-| ` index ` | ` integer \| null ` | No | Which of the joint's values. Default: 0.; default: ` null `; minimum: ` 0 `; format: ` "uint" ` |
-| ` velocity ` | ` number \| null ` | No | The highest speed, in m/s or rad/s. Above 0.; default: ` null `; format: ` "double" ` |
+| ` joint ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The joint, by id or name. |
+| ` damping ` | ` number \| null ` | No | Damping, in N s/m or N m s/rad. 0 or more. default: ` null `; format: ` "double" ` |
+| ` effort ` | ` number \| null ` | No | The most force or torque, in N or N m. Above 0. default: ` null `; format: ` "double" ` |
+| ` friction ` | ` number \| null ` | No | Friction, in N or N m. 0 or more. default: ` null `; format: ` "double" ` |
+| ` index ` | ` integer \| null ` | No | Which of the joint's values. Default: 0. default: ` null `; minimum: ` 0 `; format: ` "uint" ` |
+| ` velocity ` | ` number \| null ` | No | The highest speed, in m/s or rad/s. Above 0. default: ` null `; format: ` "double" ` |
 
 
 ### Referenced types
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
@@ -121,14 +117,14 @@ What \`joint.dynamics\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` damping ` | ` number \| null ` | Yes | The damping now saved.; format: ` "double" ` |
-| ` effort ` | ` number \| null ` | Yes | The effort now saved.; format: ` "double" ` |
-| ` friction ` | ` number \| null ` | Yes | The friction now saved.; format: ` "double" ` |
-| ` index ` | ` integer ` | Yes | The value set.; minimum: ` 0 `; format: ` "uint" ` |
-| ` joint ` | ` integer ` | Yes | The joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` velocity ` | ` number \| null ` | Yes | The velocity now saved.; format: ` "double" ` |
+| ` damping ` | ` number \| null ` | Yes | The damping now saved. format: ` "double" ` |
+| ` effort ` | ` number \| null ` | Yes | The effort now saved. format: ` "double" ` |
+| ` friction ` | ` number \| null ` | Yes | The friction now saved. format: ` "double" ` |
+| ` index ` | ` integer ` | Yes | The value set. minimum: ` 0 `; format: ` "uint" ` |
+| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` velocity ` | ` number \| null ` | Yes | The velocity now saved. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

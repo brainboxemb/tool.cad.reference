@@ -30,13 +30,13 @@ Sets the design's configuration table. Result: rows (count), options, added, war
 
 - ` closed ` — ` boolean `: Only the rows' combinations are valid; default: ` false `
 - ` default ` — ` string `: The row a design is inserted in; the first when left out
-- ` open ` — ` array<string> `: A closed table's open options (mitcad#1950): options its rows leave out, chosen within their limits and the rules beside the rows (a length beside the sizes); listed in options too
+- ` open ` — ` array ` of (` string `): A closed table's open options (mitcad#1950): options its rows leave out, chosen within their limits and the rules beside the rows (a length beside the sizes); listed in options too
     - ` Array item ` — ` string `
-- ` options ` — ` array<string> `: The options: user parameters' names in choice order
+- ` options ` — ` array ` of (` string `): The options: user parameters' names in choice order
     - ` Array item ` — ` string `
-- ` parameters ` — ` array<string> `: The other parameters a closed table's rows set
+- ` parameters ` — ` array ` of (` string `): The other parameters a closed table's rows set
     - ` Array item ` — ` string `
-- ` rows ` — ` array<object> `
+- ` rows ` — ` array ` of (` object `)
     - ` Array item ` — ` object `
         - ` designation ` — ` string `: How a bill of materials names a part made in this row
         - ` name ` — ` string ` (required in this object): Unique in the table (M5x16)
@@ -44,17 +44,17 @@ Sets the design's configuration table. Result: rows (count), options, added, war
         - ` select ` — ` object `: An old table's selector values; migrated into values
         - ` supplier_url ` — ` string `: The supplier's product page (https)
         - ` values ` — ` object `: Expressions by parameter: the options' constants ('M5', "16 mm") and a closed table's other parameters
-- ` rules ` — ` array<object> `
+- ` rules ` — ` array ` of (` object `)
     - ` Array item ` — ` object `
         - ` comment ` — ` string `
-        - ` else ` — ` array<object> `: Actions when the condition does not hold
+        - ` else ` — ` array ` of (` object `): Actions when the condition does not hold
             - ` Array item ` — ` object `
         - ` enabled ` — ` boolean `: default: ` true `
         - ` name ` — ` string ` (required in this object)
-        - ` then ` — ` array<object> `: Actions: an option's restriction (option with values, exclude, min, max, step), require (with message), forbid, or in\_table with columns
+        - ` then ` — ` array ` of (` object `): Actions: an option's restriction (option with values, exclude, min, max, step), require (with message), forbid, or in\_table with columns
             - ` Array item ` — ` object `
         - ` when ` — ` string `: A condition (Color = 'Black'); true when left out
-- ` selectors ` — ` array<string> `: An old table's cascaded choices; migrated to options
+- ` selectors ` — ` array ` of (` string `): An old table's cascaded choices; migrated to options
     - ` Array item ` — ` string `
 
 ### Upstream examples (not replay-verified)

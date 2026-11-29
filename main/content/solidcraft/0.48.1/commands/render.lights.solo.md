@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/render.lights.solo.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/render.lights.solo.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/render.lights.solo.json)
+
 Solo Light
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/render.lights.solo.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/render.lights.solo.json)
 
 ## Input JSON Schema
 

@@ -8,30 +8,28 @@
   "url": "/solidcraft/0.43.0/commands/sketch.edit.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.edit.json)
+
 Edit Sketch
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.edit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.edit.json)
 
 ## Input JSON Schema
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` sketch ` | ` IdOrName ` | Yes |  |
-| ` restore_marker ` | ` EditMarker \| null ` | No | A position (or null, the end of the timeline): temporarily roll to this sketch and restore that position when the edit ends. Left out, a sketch with features after it is rolled to and the current position restored, so those features rebuild once, when the edit ends (#14010). \`false\` leaves the timeline in place, rebuilding them after every sketch command. |
+| ` sketch ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes |  |
+| ` restore_marker ` | [` EditMarker `](#input-json-schema-type-editmarker) \| ` null ` | No | A position (or null, the end of the timeline): temporarily roll to this sketch and restore that position when the edit ends. Left out, a sketch with features after it is rolled to and the current position restored, so those features rebuild once, when the edit ends (#14010). \`false\` leaves the timeline in place, rebuilding them after every sketch command. |
 
 
 ### Structure: ` restore_marker `
 
-- ` anyOf 1 ` — ` EditMarker `
+- ` anyOf 1 ` — [` EditMarker `](#input-json-schema-type-editmarker)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` EditMarker `
+#### Input JSON Schema type EditMarker
 
-` integer \| null \| false `
+` integer ` \| ` null ` \| ` false `
 
 A timeline position to restore when the edit ends (null: the end), or false to leave the timeline in place.
 
@@ -39,7 +37,7 @@ A timeline position to restore when the edit ends (null: the end), or false to l
 - ` anyOf 2 ` — ` null `
 - ` anyOf 3 ` — ` false `
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
@@ -108,7 +106,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes |  |
 | ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/select.invert.html"
 }
 
-Invert Selection
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/select.invert.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/select.invert.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/select.invert.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/select.invert.json)
 
 ## Input JSON Schema
 
@@ -39,9 +35,9 @@ What \`select.set\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` selected ` | ` integer ` | Yes | How many items are selected now.; minimum: ` 0 `; format: ` "uint" ` |
+| ` selected ` | ` integer ` | Yes | How many items are selected now. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

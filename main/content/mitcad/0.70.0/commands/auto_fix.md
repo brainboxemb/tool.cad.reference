@@ -23,7 +23,7 @@ Picks again the references the features' warnings found again, and fits threads'
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "auto_fix" ` | Yes |  |
-| ` features ` | ` array<string> ` | No | The features; every feature when left out or empty |
+| ` features ` | ` array ` of (` string `) | No | The features; every feature when left out or empty |
 | ` shared ` | ` string ` | No | What a thread's fit does with a named parameter other places use too: change it (parameter) or give the dimension its own value (own); left out, such a fit is left and choices names it; enum: ` ["parameter", "own"] ` |
 
 

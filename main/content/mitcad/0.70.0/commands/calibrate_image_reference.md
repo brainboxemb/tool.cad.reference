@@ -25,18 +25,18 @@ Scales an image reference so that two points or two pixels lie a distance apart.
 | ` cmd ` | ` "calibrate_image_reference" ` | Yes |  |
 | ` distance ` | ` number ` | Yes | Their distance, mm; exclusiveMinimum: ` 0 ` |
 | ` name ` | ` string ` | Yes | The image reference by its name (Image1); minLength: ` 1 ` |
-| ` pixels ` | ` array<array<number>> ` | No | Instead of points: two pixels \[u, v\]; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` points ` | ` array<array<number>> ` | No | Instead of pixels: two design points; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` pixels ` | ` array ` of (` array ` of (` number `)) | No | Instead of points: two pixels \[u, v\]; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` points ` | ` array ` of (` array ` of (` number `)) | No | Instead of pixels: two design points; minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` pixels `
 
-- ` Array item ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `
 
 ### Structure: ` points `
 
-- ` Array item ` — ` array<number> `: A design point, projected onto the image's plane; minItems: ` 3 `; maxItems: ` 3 `
+- ` Array item ` — ` array ` of (` number `): A design point, projected onto the image's plane; minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 
 ### Upstream examples (not replay-verified)

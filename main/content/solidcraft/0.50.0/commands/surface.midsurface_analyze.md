@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/surface.midsurface_analyze.html"
 }
 
-Midsurface Analysis
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/surface.midsurface_analyze.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/surface.midsurface_analyze.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/surface.midsurface_analyze.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/surface.midsurface_analyze.json)
 
 ## Input JSON Schema
 
@@ -21,26 +17,26 @@ Propose the mid-surface pairs of a thin-walled solid, without changing the desig
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The solid, by name. |
-| ` max_thickness ` | ` LengthExpr \| null ` | No | The thickest wall to pair across. Default: the suggestion from a first look at the body. |
-| ` min_aspect ` | ` number \| null ` | No | Walls whose span is less than this many times their thickness need a decision. Default: 5.; default: ` null `; format: ` "double" ` |
-| ` min_thickness ` | ` LengthExpr \| null ` | No | The thinnest wall to pair across. Default: 0. |
+| ` max_thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The thickest wall to pair across. Default: the suggestion from a first look at the body. |
+| ` min_aspect ` | ` number \| null ` | No | Walls whose span is less than this many times their thickness need a decision. Default: 5. default: ` null `; format: ` "double" ` |
+| ` min_thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The thinnest wall to pair across. Default: 0. |
 
 
 ### Structure: ` max_thickness `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` min_thickness `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
@@ -126,27 +122,27 @@ What \`surface.midsurface\_analyze\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body analysed. |
-| ` clusters ` | ` array<MidsurfaceCluster> ` | Yes | The wall thicknesses found, thinnest first. |
-| ` completeness ` | ` MidsurfaceCompleteness ` | Yes | What building the confident pairs would cover. |
-| ` leftovers ` | ` array<MidsurfaceLeftover> ` | Yes | The faces in no pair, each with its reason; rims (the thin ends of paired walls) among them are accounted for by their pairs. |
-| ` max_thickness ` | ` number ` | Yes | The thickness limit the analysis used: the thickest wall it pairs across, mm (the given \`max\_thickness\` or the suggestion), not a measured thickness (see \`pairs\`).; format: ` "double" ` |
-| ` min_thickness ` | ` number ` | Yes | The thickness limit the analysis used: the thinnest wall it pairs across, mm.; format: ` "double" ` |
-| ` pairs ` | ` array<MidsurfacePair> ` | Yes | The pairs, in the order \`rim\` leftovers refer to. |
+| ` clusters ` | ` array ` of ([` MidsurfaceCluster `](#output-json-schema-type-midsurfacecluster)) | Yes | The wall thicknesses found, thinnest first. |
+| ` completeness ` | [` MidsurfaceCompleteness `](#output-json-schema-type-midsurfacecompleteness) | Yes | What building the confident pairs would cover. |
+| ` leftovers ` | ` array ` of ([` MidsurfaceLeftover `](#output-json-schema-type-midsurfaceleftover)) | Yes | The faces in no pair, each with its reason; rims (the thin ends of paired walls) among them are accounted for by their pairs. |
+| ` max_thickness ` | ` number ` | Yes | The thickness limit the analysis used: the thickest wall it pairs across, mm (the given \`max\_thickness\` or the suggestion), not a measured thickness (see \`pairs\`). format: ` "double" ` |
+| ` min_thickness ` | ` number ` | Yes | The thickness limit the analysis used: the thinnest wall it pairs across, mm. format: ` "double" ` |
+| ` pairs ` | ` array ` of ([` MidsurfacePair `](#output-json-schema-type-midsurfacepair)) | Yes | The pairs, in the order \`rim\` leftovers refer to. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` clusters `
 
-- ` Array item ` — ` MidsurfaceCluster `
+- ` Array item ` — [` MidsurfaceCluster `](#output-json-schema-type-midsurfacecluster)
 
 ### Structure: ` leftovers `
 
-- ` Array item ` — ` MidsurfaceLeftover `
+- ` Array item ` — [` MidsurfaceLeftover `](#output-json-schema-type-midsurfaceleftover)
 
 ### Structure: ` pairs `
 
-- ` Array item ` — ` MidsurfacePair `
+- ` Array item ` — [` MidsurfacePair `](#output-json-schema-type-midsurfacepair)
 
 ### Structure: ` param_warnings `
 
@@ -154,7 +150,7 @@ What \`surface.midsurface\_analyze\` returns.
 
 ### Referenced types
 
-#### ` MidsurfaceCluster `
+#### Output JSON Schema type MidsurfaceCluster
 
 ` object `
 
@@ -162,15 +158,15 @@ A wall thickness found among the confident pairs.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` area ` | ` number ` | Yes | The pairs' total area, mm².; format: ` "double" ` |
-| ` pairs ` | ` integer ` | Yes | How many pairs.; minimum: ` 0 `; format: ` "uint" ` |
-| ` suggested_limit ` | ` number ` | Yes | A \`max\_thickness\` that takes this wall thickness and thinner ones, and no thicker one.; format: ` "double" ` |
-| ` thickness ` | ` number ` | Yes | The thickness, mm (the thinnest in the cluster).; format: ` "double" ` |
-| ` up_to ` | ` number ` | Yes | The thickest in the cluster, mm.; format: ` "double" ` |
+| ` area ` | ` number ` | Yes | The pairs' total area, mm². format: ` "double" ` |
+| ` pairs ` | ` integer ` | Yes | How many pairs. minimum: ` 0 `; format: ` "uint" ` |
+| ` suggested_limit ` | ` number ` | Yes | A \`max\_thickness\` that takes this wall thickness and thinner ones, and no thicker one. format: ` "double" ` |
+| ` thickness ` | ` number ` | Yes | The thickness, mm (the thinnest in the cluster). format: ` "double" ` |
+| ` up_to ` | ` number ` | Yes | The thickest in the cluster, mm. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` MidsurfaceCompleteness `
+#### Output JSON Schema type MidsurfaceCompleteness
 
 ` object `
 
@@ -178,14 +174,14 @@ Where each face goes when the confident pairs are built.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` faces ` | ` integer ` | Yes | How many faces the body has.; minimum: ` 0 `; format: ` "uint" ` |
-| ` paired ` | ` integer ` | Yes | Faces in the confident pairs.; minimum: ` 0 `; format: ` "uint" ` |
-| ` rims ` | ` integer ` | Yes | Faces that are the thin ends of those walls.; minimum: ` 0 `; format: ` "uint" ` |
-| ` uncovered ` | ` array<MidsurfaceUncovered> ` | Yes | Every other face, with its reason: nothing is left out silently. |
+| ` faces ` | ` integer ` | Yes | How many faces the body has. minimum: ` 0 `; format: ` "uint" ` |
+| ` paired ` | ` integer ` | Yes | Faces in the confident pairs. minimum: ` 0 `; format: ` "uint" ` |
+| ` rims ` | ` integer ` | Yes | Faces that are the thin ends of those walls. minimum: ` 0 `; format: ` "uint" ` |
+| ` uncovered ` | ` array ` of ([` MidsurfaceUncovered `](#output-json-schema-type-midsurfaceuncovered)) | Yes | Every other face, with its reason: nothing is left out silently. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` MidsurfaceLeftover `
+#### Output JSON Schema type MidsurfaceLeftover
 
 ` object `
 
@@ -193,14 +189,14 @@ A face in no pair.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` face ` | ` integer ` | Yes | The face's index in the body.; minimum: ` 0 `; format: ` "uint" ` |
+| ` face ` | ` integer ` | Yes | The face's index in the body. minimum: ` 0 `; format: ` "uint" ` |
 | ` reason ` | ` string ` | Yes | \`rim\` (the thin end of a paired wall: accounted for), \`not\_plane\_or\_cylinder\`, \`out\_of\_range\` (a face looks back, \`gap\` mm away, past \`max\_thickness\`), \`too\_thin\` (a face looks back nearer than \`min\_thickness\`), \`no\_overlap\` (a face looks back within the limits but the two do not overlap), or \`no\_facing\_face\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` gap ` | ` number \| null ` | No | For \`out\_of\_range\`, \`too\_thin\` and \`no\_overlap\`: how far away the facing face is, mm.; format: ` "double" ` |
-| ` pairs ` | ` array<integer> ` | No | For \`rim\`: the pairs (indices into \`pairs\`) whose walls hold it. |
+| ` gap ` | ` number \| null ` | No | For \`out\_of\_range\`, \`too\_thin\` and \`no\_overlap\`: how far away the facing face is, mm. format: ` "double" ` |
+| ` pairs ` | ` array ` of (` integer `) | No | For \`rim\`: the pairs (indices into \`pairs\`) whose walls hold it. |
 
 
-#### ` MidsurfacePair `
+#### Output JSON Schema type MidsurfacePair
 
 ` object `
 
@@ -208,20 +204,20 @@ One proposed pair of faces.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` area ` | ` number ` | Yes | The sheet's area before its joints are made, mm².; format: ` "double" ` |
-| ` aspect ` | ` number ` | Yes | The square root of the area over the thickness: below \`min\_aspect\`, not shell-like.; format: ` "double" ` |
+| ` area ` | ` number ` | Yes | The sheet's area before its joints are made, mm². format: ` "double" ` |
+| ` aspect ` | ` number ` | Yes | The square root of the area over the thickness: below \`min\_aspect\`, not shell-like. format: ` "double" ` |
 | ` confidence ` | ` string ` | Yes | \`high\` (built by default) or \`review\` (needs a decision: see \`notes\`). |
-| ` coverage ` | ` number ` | Yes | The share of the smaller face the other covers, 0 to 1.; format: ` "double" ` |
-| ` faces ` | ` array<integer> ` | Yes | The two faces' indices in the body.; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` filled_over ` | ` number ` | Yes | Openings that do not go straight through (in one face only, a boss's foot or a pocket; or closed or narrowing between the faces, a counterbored bore) the sheet is filled over, mm².; format: ` "double" ` |
-| ` notes ` | ` array<string> ` | Yes | Why the pair needs a decision, in words. |
-| ` points ` | ` array<array<number>> ` | Yes | A point inside each face: what \`pairs\` takes to build this pair.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` coverage ` | ` number ` | Yes | The share of the smaller face the other covers, 0 to 1. format: ` "double" ` |
+| ` faces ` | ` array ` of (` integer `) | Yes | The two faces' indices in the body. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` filled_over ` | ` number ` | Yes | Openings that do not go straight through (in one face only, a boss's foot or a pocket; or closed or narrowing between the faces, a counterbored bore) the sheet is filled over, mm². format: ` "double" ` |
+| ` notes ` | ` array ` of (` string `) | Yes | Why the pair needs a decision, in words. |
+| ` points ` | ` array ` of (` array ` of (` number `)) | Yes | A point inside each face: what \`pairs\` takes to build this pair. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` round ` | ` boolean ` | Yes | Whether the wall is round (two coaxial cylinders). |
-| ` thickness ` | ` number ` | Yes | The wall's thickness, mm.; format: ` "double" ` |
+| ` thickness ` | ` number ` | Yes | The wall's thickness, mm. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` MidsurfaceUncovered `
+#### Output JSON Schema type MidsurfaceUncovered
 
 ` object `
 
@@ -229,7 +225,7 @@ A face that building the confident pairs leaves uncovered.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` face ` | ` integer ` | Yes | The face's index in the body.; minimum: ` 0 `; format: ` "uint" ` |
+| ` face ` | ` integer ` | Yes | The face's index in the body. minimum: ` 0 `; format: ` "uint" ` |
 | ` why ` | ` string ` | Yes | Why, in words. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 

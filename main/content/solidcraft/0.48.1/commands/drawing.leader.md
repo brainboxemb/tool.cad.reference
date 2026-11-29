@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/drawing.leader.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.leader.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.leader.json)
+
 Leader Note
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.leader.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.leader.json)
 
 ## Input JSON Schema
 

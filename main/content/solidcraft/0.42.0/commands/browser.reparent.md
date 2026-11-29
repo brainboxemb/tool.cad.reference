@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/browser.reparent.html"
 }
 
-Move to Component
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/browser.reparent.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/browser.reparent.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/browser.reparent.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/browser.reparent.json)
 
 ## Input JSON Schema
 
@@ -20,9 +16,9 @@ Move placements, timeline features and bodies into a component in one undo step,
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array \| null ` | No | The bodies to move, by name.; default: ` null ` |
-| ` component ` | ` IdOrName \| null ` | No | The component they go to, by id or name. Default: the active component. |
-| ` component_path ` | ` array \| null ` | No | The placement of that component to place them by, as occurrence ids from the top.; default: ` null ` |
+| ` bodies ` | ` array \| null ` | No | The bodies to move, by name. default: ` null ` |
+| ` component ` | [` IdOrName `](#input-json-schema-type-idorname) \| ` null ` | No | The component they go to, by id or name. Default: the active component. |
+| ` component_path ` | ` array \| null ` | No | The placement of that component to place them by, as occurrence ids from the top. default: ` null ` |
 | ` features ` | ` array \| null ` | No | The features to move, by id or name. |
 | ` occurrences ` | ` array \| null ` | No | The placements to move. |
 
@@ -33,7 +29,7 @@ Move placements, timeline features and bodies into a component in one undo step,
 
 ### Structure: ` component `
 
-- ` anyOf 1 ` — ` IdOrName `
+- ` anyOf 1 ` — [` IdOrName `](#input-json-schema-type-idorname)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` component_path `
@@ -42,29 +38,29 @@ Move placements, timeline features and bodies into a component in one undo step,
 
 ### Structure: ` features `
 
-- ` Array item ` — ` IdOrName `
+- ` Array item ` — [` IdOrName `](#input-json-schema-type-idorname)
 
 ### Structure: ` occurrences `
 
-- ` Array item ` — ` PlacementRef `
+- ` Array item ` — [` PlacementRef `](#input-json-schema-type-placementref)
 
 ### Referenced types
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
 A feature's id (a number) or its name.
 
 
-#### ` PlacementRef `
+#### Input JSON Schema type PlacementRef
 
-` integer \| array<integer> `
+` integer ` \| ` array ` of (` integer `)
 
 A placement: an occurrence id, or its path of occurrence ids from the top of the design.
 
 - ` anyOf 1 ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
-- ` anyOf 2 ` — ` array<integer> `
+- ` anyOf 2 ` — ` array ` of (` integer `)
     - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
 
 ### Exact Input JSON Schema
@@ -171,11 +167,11 @@ What \`browser.reparent\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | The bodies that were transferred on their own. |
-| ` component ` | ` integer ` | Yes | The component they went to.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` features ` | ` array<string> ` | Yes | The names of the features that moved. |
-| ` occurrences ` | ` array<integer> ` | Yes | The occurrence ids that moved. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that were transferred on their own. |
+| ` component ` | ` integer ` | Yes | The component they went to. minimum: ` 0 `; format: ` "uint64" ` |
+| ` features ` | ` array ` of (` string `) | Yes | The names of the features that moved. |
+| ` occurrences ` | ` array ` of (` integer `) | Yes | The occurrence ids that moved. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

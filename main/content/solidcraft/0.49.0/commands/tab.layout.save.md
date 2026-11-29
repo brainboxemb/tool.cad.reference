@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/tab.layout.save.html"
 }
 
-Save View Layout
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/tab.layout.save.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/tab.layout.save.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/tab.layout.save.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/tab.layout.save.json)
 
 ## Input JSON Schema
 

@@ -24,7 +24,7 @@ Adds an annotation: a dimension of one or two picks or a leader note (a note, da
 | --- | --- | --- | --- |
 | ` a ` | ` object ` | Yes | The first pick: a body ("F2.b0") with an optional face, edge or vertex by its name, or a datum ("F5", "xy"), with the occurrence that places it ("O1/O4"; left out in the root) |
 | ` cmd ` | ` "add_annotation" ` | Yes |  |
-| ` at ` | ` array<number> ` | No | A note's, datum's or frame's point as picked, in the pick's own coordinates; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` at ` | ` array ` of (` number `) | No | A note's, datum's or frame's point as picked, in the pick's own coordinates; minItems: ` 3 `; maxItems: ` 3 ` |
 | ` b ` | ` object ` | No | The second pick: a body ("F2.b0") with an optional face, edge or vertex by its name, or a datum ("F5", "xy"), with the occurrence that places it ("O1/O4"; left out in the root) |
 | ` color ` | ` string ` | No | #rrggbb, or auto (the automatic colour) |
 | ` format ` | ` object ` | No | A dimension's format |
@@ -38,7 +38,7 @@ Adds an annotation: a dimension of one or two picks or a leader note (a note, da
 | ` plane ` | ` object ` | No | The plane it lies in: \{"normal": \[x, y, z\]\} (with "x", the direction a note's or a diameter's text runs along), directions in the first pick's own coordinates; or \{"pick": \<pick\>\}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks |
 | ` preview ` | ` boolean ` | No | Only what it would add, nothing stored; default: ` false ` |
 | ` text ` | ` string ` | No | A note's text, lines split at \\n |
-| ` text_offset ` | ` array<number> ` | No | \[along, across\], mm in its plane: the text from its default place (a note's from its arrow's point); minItems: ` 2 `; maxItems: ` 2 ` |
+| ` text_offset ` | ` array ` of (` number `) | No | \[along, across\], mm in its plane: the text from its default place (a note's from its arrow's point); minItems: ` 2 `; maxItems: ` 2 ` |
 | ` tolerance ` | ` object ` | No | A dimension's tolerance, mm for lengths and degrees for angles: \{"type": "symmetric", "value"\}, \{"type": "deviations" or "limits", "upper", "lower"\}, or \{"type": "fit", "code" (ISO 286, H7, g6), "deviations"\} |
 | ` view ` | ` object ` | No | The view it is added in, which suggests its plane and side: direction (the way the view looks), up, pixel (taken, not used) |
 | ` visible ` | ` boolean ` | No | Shown; default: ` true ` |
@@ -77,7 +77,7 @@ Adds an annotation: a dimension of one or two picks or a leader note (a note, da
 ### Structure: ` frame `
 
 - ` characteristic ` — ` string ` (required in this object): enum: ` ["straightness", "flatness", "circularity", "cylindricity", "line_profile", "surface_profile", "parallelism", "perpendicularity", "angularity", "position", "concentricity", "symmetry", "circular_runout", "total_runout"] `
-- ` datums ` — ` array<string> `: The datums' letters, in order of precedence; maxItems: ` 3 `
+- ` datums ` — ` array ` of (` string `): The datums' letters, in order of precedence; maxItems: ` 3 `
     - ` Array item ` — ` string `
 - ` diameter ` — ` boolean `: A cylindrical zone (Ø); default: ` false `
 - ` modifier ` — ` string `: A material condition (ISO 2692); enum: ` ["M", "L"] `
@@ -85,7 +85,7 @@ Adds an annotation: a dimension of one or two picks or a leader note (a note, da
 
 ### Structure: ` plane `
 
-- ` normal ` — ` array<number> `: A direction its plane is square to; minItems: ` 3 `; maxItems: ` 3 `
+- ` normal ` — ` array ` of (` number `): A direction its plane is square to; minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` pick ` — ` object `: A planar face or a datum plane: a body ("F2.b0") with an optional face, edge or vertex by its name, or a datum ("F5", "xy"), with the occurrence that places it ("O1/O4"; left out in the root)
     - ` body ` — ` string `
@@ -94,7 +94,7 @@ Adds an annotation: a dimension of one or two picks or a leader note (a note, da
     - ` face ` — ` string `
     - ` occurrence ` — ` string `
     - ` vertex ` — ` string `
-- ` x ` — ` array<number> `: The direction its text runs along; minItems: ` 3 `; maxItems: ` 3 `
+- ` x ` — ` array ` of (` number `): The direction its text runs along; minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 
 ### Structure: ` text_offset `
@@ -112,10 +112,10 @@ Adds an annotation: a dimension of one or two picks or a leader note (a note, da
 
 ### Structure: ` view `
 
-- ` direction ` — ` array<number> ` (required in this object): The way the view looks, from the eye; minItems: ` 3 `; maxItems: ` 3 `
+- ` direction ` — ` array ` of (` number `) (required in this object): The way the view looks, from the eye; minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` pixel ` — ` number `
-- ` up ` — ` array<number> `: The view's up; minItems: ` 3 `; maxItems: ` 3 `
+- ` up ` — ` array ` of (` number `): The view's up; minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 
 ### Upstream examples (not replay-verified)

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/drawing.view.flat.html"
 }
 
-Flat Pattern View
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.view.flat.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.view.flat.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.view.flat.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.view.flat.json)
 
 ## Input JSON Schema
 
@@ -22,37 +18,37 @@ What \`drawing.view.flat\` takes: the sheet, the sheet-metal body whose flat pat
 | --- | --- | --- | --- |
 | ` sheet ` | ` string ` | Yes | The sheet, by id or name. |
 | ` body ` | ` string ` | No | The sheet-metal body, by name (the last one made when not given). |
-| ` position_mm ` | ` Point2 ` | No | Where its centre goes, in paper millimetres from the sheet's lower-left corner (the sheet's centre when not given). |
-| ` scale ` | ` DrawingScale ` | No | Its scale (when not given, the largest preset at which it lies inside the sheet's drawing space); saved either way. |
-| ` turn ` | ` QuarterTurn ` | No |  |
+| ` position_mm ` | [` Point2 `](#input-json-schema-type-point2) | No | Where its centre goes, in paper millimetres from the sheet's lower-left corner (the sheet's centre when not given). |
+| ` scale ` | [` DrawingScale `](#input-json-schema-type-drawingscale) | No | Its scale (when not given, the largest preset at which it lies inside the sheet's drawing space); saved either way. |
+| ` turn ` | [` QuarterTurn `](#input-json-schema-type-quarterturn) | No |  |
 
 
 ### Referenced types
 
-#### ` DrawingScale `
+#### Input JSON Schema type DrawingScale
 
 ` string `
 
-The scale as paper:model text, such as "1:2" or "5:1", from 1:100000 to 1000:1; spaces round each number are ignored. When not given, the largest ISO 5455 scale at which the view fits the sheet's drawing area.; pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*[0-9]+(\\.[0-9]+)?[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*:[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*[0-9]+(\\.[0-9]+)?[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
+The scale as paper:model text, such as "1:2" or "5:1", from 1:100000 to 1000:1; spaces round each number are ignored. When not given, the largest ISO 5455 scale at which the view fits the sheet's drawing area. pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*[0-9]+(\\.[0-9]+)?[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*:[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*[0-9]+(\\.[0-9]+)?[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
 
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` QuarterTurn `
+#### Input JSON Schema type QuarterTurn
 
 ` integer `
 
-How far it is turned on the sheet, counter-clockwise, in degrees: 0 (when not given), 90, 180 or 270.; enum: ` [0, 90, 180, 270] `
+How far it is turned on the sheet, counter-clockwise, in degrees: 0 (when not given), 90, 180 or 270. enum: ` [0, 90, 180, 270] `
 
 
 ### Exact Input JSON Schema
@@ -150,19 +146,19 @@ What \`drawing.view.base\`, \`drawing.view.projected\`, \`drawing.view.auxiliary
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` boundary_mm ` | ` BoxResult ` | Yes |  |
-| ` scale ` | ` ScaleResult ` | Yes | The scale it draws at: given or fitted for a base or flat pattern view, its parent's for a projected one. |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
+| ` scale ` | [` ScaleResult `](#output-json-schema-type-scaleresult) | Yes | The scale it draws at: given or fitted for a base or flat pattern view, its parent's for a projected one. |
 | ` sheet ` | ` string ` | Yes |  |
 | ` view ` | ` string ` | Yes | The new view. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` letter ` | ` string \| null ` | No | The letter it was given, placed apart from its projection place. |
-| ` outside ` | ` array<OutsideResult> ` | No | It, when its boundary leaves the sheet's drawing space; it isn't moved back in. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | It, when its boundary leaves the sheet's drawing space; it isn't moved back in. |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` outside `
 
-- ` Array item ` — ` OutsideResult `
+- ` Array item ` — [` OutsideResult `](#output-json-schema-type-outsideresult)
 
 ### Structure: ` param_warnings `
 
@@ -170,7 +166,7 @@ What \`drawing.view.base\`, \`drawing.view.projected\`, \`drawing.view.auxiliary
 
 ### Referenced types
 
-#### ` BoxResult `
+#### Output JSON Schema type BoxResult
 
 ` object `
 
@@ -178,12 +174,12 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` OutsideResult `
+#### Output JSON Schema type OutsideResult
 
 ` object `
 
@@ -191,13 +187,13 @@ A view whose boundary leaves its sheet's drawing space, and where it sits.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` boundary_mm ` | ` BoxResult ` | Yes |  |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
 | ` view ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |
 
 
-#### ` ScaleResult `
+#### Output JSON Schema type ScaleResult
 
 ` object `
 

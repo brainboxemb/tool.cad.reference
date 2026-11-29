@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/diagnostics.crash_test.html"
 }
 
-Crash Test
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/diagnostics.crash_test.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/diagnostics.crash_test.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/diagnostics.crash_test.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/diagnostics.crash_test.json)
 
 ## Input JSON Schema
 
@@ -20,14 +16,14 @@ Check that crash reports work, by crashing on purpose. Only when the SOLIDCRAFT\
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` mode ` | ` CrashTestMode ` | Yes | What to break. |
+| ` mode ` | [` CrashTestMode `](#input-json-schema-type-crashtestmode) | Yes | What to break. |
 
 
 ### Referenced types
 
-#### ` CrashTestMode `
+#### Input JSON Schema type CrashTestMode
 
-` "panic" \| "kernel" \| "worker" \| "worker_raw" \| "abort" `
+` "panic" ` \| ` "kernel" ` \| ` "worker" ` \| ` "worker_raw" ` \| ` "abort" `
 
 What \`diagnostics.crash\_test\` breaks.
 

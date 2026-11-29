@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/drawing.table.inspect.html"
 }
 
-Inspect Table
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.table.inspect.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.table.inspect.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.table.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.table.inspect.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ What \`drawing.table.inspect\` takes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` table ` | ` DrawingTableId ` | Yes |  |
+| ` table ` | [` DrawingTableId `](#input-json-schema-type-drawingtableid) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DrawingTableId `
+#### Input JSON Schema type DrawingTableId
 
 ` string `
 
-A table's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A table's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
 ### Exact Input JSON Schema
@@ -67,15 +63,15 @@ What \`drawing.table.inspect\` returns: where a table sits and what it shows, or
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` listed ` | ` integer ` | Yes | The rows it lists before its filter.; minimum: ` 0 `; format: ` "uint" ` |
+| ` listed ` | ` integer ` | Yes | The rows it lists before its filter. minimum: ` 0 `; format: ` "uint" ` |
 | ` sheet ` | ` string ` | Yes |  |
 | ` status ` | ` string ` | Yes | \`ok\`, or \`failed\` with why. |
 | ` table ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` outline_mm ` | ` array \| null ` | No | \`\[x0, y0, x1, y1\]\` on the sheet.; minItems: ` 4 `; maxItems: ` 4 ` |
-| ` overrides ` | ` array<InspectOverride> ` | No |  |
-| ` rows ` | ` array<InspectRow> ` | No | The rows it shows, in their order. |
-| ` warnings ` | ` array<InspectWarning> ` | No |  |
+| ` outline_mm ` | ` array \| null ` | No | \`\[x0, y0, x1, y1\]\` on the sheet. minItems: ` 4 `; maxItems: ` 4 ` |
+| ` overrides ` | ` array ` of ([` InspectOverride `](#output-json-schema-type-inspectoverride)) | No |  |
+| ` rows ` | ` array ` of ([` InspectRow `](#output-json-schema-type-inspectrow)) | No | The rows it shows, in their order. |
+| ` warnings ` | ` array ` of ([` InspectWarning `](#output-json-schema-type-inspectwarning)) | No |  |
 | ` why ` | ` string \| null ` | No |  |
 
 
@@ -85,19 +81,19 @@ What \`drawing.table.inspect\` returns: where a table sits and what it shows, or
 
 ### Structure: ` overrides `
 
-- ` Array item ` — ` InspectOverride `
+- ` Array item ` — [` InspectOverride `](#output-json-schema-type-inspectoverride)
 
 ### Structure: ` rows `
 
-- ` Array item ` — ` InspectRow `
+- ` Array item ` — [` InspectRow `](#output-json-schema-type-inspectrow)
 
 ### Structure: ` warnings `
 
-- ` Array item ` — ` InspectWarning `
+- ` Array item ` — [` InspectWarning `](#output-json-schema-type-inspectwarning)
 
 ### Referenced types
 
-#### ` InspectOverride `
+#### Output JSON Schema type InspectOverride
 
 ` object `
 
@@ -112,7 +108,7 @@ One cell an override shows in place of its value.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` InspectRow `
+#### Output JSON Schema type InspectRow
 
 ` object `
 
@@ -121,12 +117,12 @@ One row of a table placed.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` key ` | ` string ` | Yes | What an override names it by. |
-| ` rect_mm ` | ` array<number> ` | Yes | \`\[x0, y0, x1, y1\]\` on the sheet.; minItems: ` 4 `; maxItems: ` 4 ` |
-| ` balloons ` | ` integer \| null ` | No | How many balloons point at it: a parts list's only.; minimum: ` 0 `; format: ` "uint" ` |
+| ` rect_mm ` | ` array ` of (` number `) | Yes | \`\[x0, y0, x1, y1\]\` on the sheet. minItems: ` 4 `; maxItems: ` 4 ` |
+| ` balloons ` | ` integer \| null ` | No | How many balloons point at it: a parts list's only. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` InspectWarning `
+#### Output JSON Schema type InspectWarning
 
 ` object `
 

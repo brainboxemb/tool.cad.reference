@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/sketch.move3d.html"
 }
 
-Move 3D Point
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.move3d.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.move3d.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.move3d.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.move3d.json)
 
 ## Input JSON Schema
 
@@ -21,35 +17,35 @@ Move one fit point of a drawn 3D curve or point, to a world point or by a world 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` wire ` | ` string ` | Yes | The drawn 3D curve or point to move, by id. |
-| ` by ` | ` Point3 ` | No | How far the fit point moves, as a world offset \[dx, dy, dz\] in mm. Used when \`to\` is not given. |
-| ` index ` | ` integer ` | No | Which fit point of the curve (0 is the first), below 500. Default: 0.; minimum: ` 0 `; maximum: ` 499 ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch the curve is in: its feature id or its name. Default: the one being edited. |
-| ` to ` | ` Point3 ` | No | Where the fit point goes, as a world point \[x, y, z\] in mm. Wins over \`by\`. The schema requires \`to\` or \`by\`; the handler refuses a call with neither. |
+| ` by ` | [` Point3 `](#input-json-schema-type-point3) | No | How far the fit point moves, as a world offset \[dx, dy, dz\] in mm. Used when \`to\` is not given. |
+| ` index ` | ` integer ` | No | Which fit point of the curve (0 is the first), below 500. Default: 0. minimum: ` 0 `; maximum: ` 499 ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch the curve is in: its feature id or its name. Default: the one being edited. |
+| ` to ` | [` Point3 `](#input-json-schema-type-point3) | No | Where the fit point goes, as a world point \[x, y, z\] in mm. Wins over \`by\`. The schema requires \`to\` or \`by\`; the handler refuses a call with neither. |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -176,9 +172,9 @@ What \`sketch.move3d\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` moved ` | ` integer ` | Yes | How many fit points moved: the one asked for and the points joined to it.; minimum: ` 0 `; format: ` "uint" ` |
+| ` moved ` | ` integer ` | Yes | How many fit points moved: the one asked for and the points joined to it. minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

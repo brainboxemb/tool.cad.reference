@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/sketch.toggle_diameter.html"
 }
 
-Toggle Radius / Diameter
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.toggle_diameter.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.toggle_diameter.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.toggle_diameter.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.toggle_diameter.json)
 
 ## Input JSON Schema
 
@@ -21,13 +17,13 @@ Switch a circle's or an arc's dimension between its radius and its diameter, or 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` constraint ` | ` string ` | Yes | The radius, diameter or distance dimension's constraint id. |
-| ` diameter ` | ` boolean \| null ` | No | \`true\` for a diameter, \`false\` for a radius (default: the other one).; default: ` null ` |
-| ` sketch ` | ` SketchRef ` | No | The sketch (default: the one being edited). |
+| ` diameter ` | ` boolean \| null ` | No | \`true\` for a diameter, \`false\` for a radius (default: the other one). default: ` null ` |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
 
 
 ### Referenced types
 
-#### ` SketchRef `
+#### Input JSON Schema type SketchRef
 
 ` number \| string `
 
@@ -88,7 +84,7 @@ What \`sketch.toggle\_diameter\` returns.
 | ` diameter ` | ` boolean ` | Yes | Whether it now holds the diameter. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

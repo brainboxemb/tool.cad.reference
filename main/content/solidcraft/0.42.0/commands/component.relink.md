@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/component.relink.html"
 }
 
-Relink Source
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/component.relink.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/component.relink.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/component.relink.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/component.relink.json)
 
 ## Input JSON Schema
 
@@ -20,14 +16,14 @@ Replace the source of a linked component with another saved design, for all its 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` ComponentRef ` | Yes | The linked component, by id or name. |
-| ` path ` | ` string ` | Yes | The saved design to link instead, \`.sc\` or \`.json\`.; maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
-| ` occurrence ` | ` integer ` | No | One of its placements, by id. When the component has other placements, only this one comes to show the design, as a placement of the component already linked to it or of a new one under the same parent, keeping its position, grounding and joints.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The linked component, by id or name. |
+| ` path ` | ` string ` | Yes | The saved design to link instead, \`.sc\` or \`.json\`. maxLength: ` 4095 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` occurrence ` | ` integer ` | No | One of its placements, by id. When the component has other placements, only this one comes to show the design, as a placement of the component already linked to it or of a new one under the same parent, keeping its position, grounding and joints. minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Referenced types
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
@@ -85,26 +81,26 @@ What \`component.relink\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id: with \`occurrence\`, the one that placement shows now.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` feature ` | ` integer ` | Yes | The Import feature that holds the linked bodies, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer ` | Yes | The component, by id: with \`occurrence\`, the one that placement shows now. minimum: ` 0 `; format: ` "uint64" ` |
+| ` feature ` | ` integer ` | Yes | The Import feature that holds the linked bodies, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` geometry_changed ` | ` boolean ` | Yes | Whether the linked bodies are not the ones the link had. |
-| ` joint_conflicts ` | ` array<JointDiagnostic> ` | Yes | Joints that conflict with others. |
-| ` joint_errors ` | ` array<JointDiagnostic> ` | Yes | Joints that no longer solve. |
+| ` joint_conflicts ` | ` array ` of ([` JointDiagnostic `](#output-json-schema-type-jointdiagnostic)) | Yes | Joints that conflict with others. |
+| ` joint_errors ` | ` array ` of ([` JointDiagnostic `](#output-json-schema-type-jointdiagnostic)) | Yes | Joints that no longer solve. |
 | ` path ` | ` string ` | Yes | The new file, as the link stores it. |
 | ` previous_path ` | ` string ` | Yes | The file the link had. |
-| ` warnings ` | ` array<string> ` | Yes | What the new design gave that did not come in, and joints to check. |
-| ` occurrence ` | ` integer \| null ` | No | With \`occurrence\`: the placement, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` previous_component ` | ` integer \| null ` | No | With \`occurrence\`: the component the placement showed before, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the new design gave that did not come in, and joints to check. |
+| ` occurrence ` | ` integer \| null ` | No | With \`occurrence\`: the placement, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` previous_component ` | ` integer \| null ` | No | With \`occurrence\`: the component the placement showed before, by id. minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Structure: ` joint_conflicts `
 
-- ` Array item ` — ` JointDiagnostic `
+- ` Array item ` — [` JointDiagnostic `](#output-json-schema-type-jointdiagnostic)
 
 ### Structure: ` joint_errors `
 
-- ` Array item ` — ` JointDiagnostic `
+- ` Array item ` — [` JointDiagnostic `](#output-json-schema-type-jointdiagnostic)
 
 ### Structure: ` param_warnings `
 
@@ -116,7 +112,7 @@ What \`component.relink\` returns.
 
 ### Referenced types
 
-#### ` JointDiagnostic `
+#### Output JSON Schema type JointDiagnostic
 
 ` object `
 
@@ -124,7 +120,7 @@ A joint the solver reports after a relink.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
 | ` why ` | ` string ` | Yes |  |
 

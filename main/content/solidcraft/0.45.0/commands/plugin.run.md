@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/plugin.run.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/plugin.run.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/plugin.run.json)
+
 Run Plugin
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/plugin.run.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/plugin.run.json)
 
 ## Input JSON Schema
 
@@ -21,7 +19,7 @@ Run Plugin
 | ` approval ` | ` string ` | Yes | Exact approval hash returned by plugin.inspect, after permission review. |
 | ` entry ` | ` string ` | Yes |  |
 | ` path ` | ` string ` | Yes |  |
-| ` named ` | ` boolean ` | No | Called by name (\`\<plugin\>.\<entry\>\`, as a tool): a missing grant or a read entry's refusal comes back naming the plugin, the grant and how to approve it, or the refused import.; default: ` false ` |
+| ` named ` | ` boolean ` | No | Called by name (\`\<plugin\>.\<entry\>\`, as a tool): a missing grant or a read entry's refusal comes back naming the plugin, the grant and how to approve it, or the refused import. default: ` false ` |
 | ` params ` | ` not specified ` | No | default: ` {} ` |
 
 
@@ -68,9 +66,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` result ` | ` any ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No |  |
-| ` sketch_exits ` | ` array<integer \| null> ` | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |
-| ` view ` | ` PluginView \| null ` | No | The last view command the plugin called. The window moves the camera from this after the run is accepted. Omitted when the plugin called none. |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| ` sketch_exits ` | ` array ` of (` integer \| null `) | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |
+| ` view ` | [` PluginView `](#output-json-schema-type-pluginview) \| ` null ` | No | The last view command the plugin called. The window moves the camera from this after the run is accepted. Omitted when the plugin called none. |
 
 
 ### Structure: ` param_warnings `
@@ -83,14 +81,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` view `
 
-- ` anyOf 1 ` — ` PluginView `
+- ` anyOf 1 ` — [` PluginView `](#output-json-schema-type-pluginview)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` PluginView `
+#### Output JSON Schema type PluginView
 
-` object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object `
 
 A view command a plugin called, for the window to apply after the run lands. The last one in call order is the only one kept.
 

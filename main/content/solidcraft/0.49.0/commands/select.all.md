@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/select.all.html"
 }
 
-Select All
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/select.all.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/select.all.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/select.all.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/select.all.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Select All
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` sheet ` | ` string \| null ` | No | With a drawing open and the model not focused: the sheet, by its id or its one name. Default: the drawing's first sheet. Refused otherwise.; default: ` null ` |
+| ` sheet ` | ` string \| null ` | No | With a drawing open and the model not focused: the sheet, by its id or its one name. Default: the drawing's first sheet. Refused otherwise. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -53,9 +49,9 @@ What \`select.set\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` selected ` | ` integer ` | Yes | How many items are selected now.; minimum: ` 0 `; format: ` "uint" ` |
+| ` selected ` | ` integer ` | Yes | How many items are selected now. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

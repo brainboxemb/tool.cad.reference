@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/sketch.project_to_surface.html"
 }
 
-Project To Surface
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.project_to_surface.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.project_to_surface.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.project_to_surface.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.project_to_surface.json)
 
 ## Input JSON Schema
 
@@ -20,31 +16,31 @@ Project curves of other sketches along the active sketch's normal onto a face of
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` SurfaceCurves ` | Yes | The curves to project: 1 to 500 of \`\{"sketch": id or name, "curve": id\}\`, curves of other sketches. |
-| ` face ` | ` Point3 ` | Yes | A point \[x, y, z\] in mm on the target face. |
-| ` body ` | ` string \| null ` | No | The face's body. Default: any body the point is on. Text only; anything else is read as left out.; default: ` null ` |
+| ` curves ` | [` SurfaceCurves `](#input-json-schema-type-surfacecurves) | Yes | The curves to project: 1 to 500 of \`\{"sketch": id or name, "curve": id\}\`, curves of other sketches. |
+| ` face ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A point \[x, y, z\] in mm on the target face. |
+| ` body ` | ` string \| null ` | No | The face's body. Default: any body the point is on. Text only; anything else is read as left out. default: ` null ` |
 
 
 ### Referenced types
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SurfaceCurves `
+#### Input JSON Schema type SurfaceCurves
 
-` array<object> `
+` array ` of (` object `)
 
-From 1 to 500 curves of other sketches, each \{"sketch": id or name, "curve": curve id\}.; minItems: ` 1 `; maxItems: ` 500 `
+From 1 to 500 curves of other sketches, each \{"sketch": id or name, "curve": curve id\}. minItems: ` 1 `; maxItems: ` 500 `
 
 - ` Array item ` — ` object `
     - ` curve ` — ` string ` (required in this object)
@@ -158,15 +154,15 @@ What \`sketch.project\_to\_surface\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` links ` | ` array<LinkMade> ` | Yes | One link for each curve, in order. |
+| ` links ` | ` array ` of ([` LinkMade `](#output-json-schema-type-linkmade)) | Yes | One link for each curve, in order. |
 | ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` links `
 
-- ` Array item ` — ` LinkMade `
+- ` Array item ` — [` LinkMade `](#output-json-schema-type-linkmade)
 
 ### Structure: ` param_warnings `
 
@@ -174,7 +170,7 @@ What \`sketch.project\_to\_surface\` returns.
 
 ### Referenced types
 
-#### ` LinkMade `
+#### Output JSON Schema type LinkMade
 
 ` object `
 
@@ -182,10 +178,10 @@ The link one command made: what \`sketch.intersection\_curve\`, \`sketch.spun\_p
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array<string> ` | Yes | The ids of the curves it made. |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves it made. |
 | ` link ` | ` string ` | Yes | The link's id (\`j1\`). |
-| ` points ` | ` array<string> ` | Yes | The ids of the points it made. |
-| ` wires ` | ` array<string> ` | Yes | The ids of the wires it made. |
+| ` points ` | ` array ` of (` string `) | Yes | The ids of the points it made. |
+| ` wires ` | ` array ` of (` string `) | Yes | The ids of the wires it made. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

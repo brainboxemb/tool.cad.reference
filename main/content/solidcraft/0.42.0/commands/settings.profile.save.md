@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/settings.profile.save.html"
 }
 
-Save Settings Profile
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/settings.profile.save.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/settings.profile.save.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/settings.profile.save.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/settings.profile.save.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ Save Settings Profile
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` ProfileName ` | Yes | The profile to save under, replacing one of that name. |
+| ` name ` | [` ProfileName `](#input-json-schema-type-profilename) | Yes | The profile to save under, replacing one of that name. |
 
 
 ### Referenced types
 
-#### ` ProfileName `
+#### Input JSON Schema type ProfileName
 
 ` string `
 
@@ -68,7 +64,7 @@ What \`settings.profile.save\` returns: the name as it is kept.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The profile's name, with surrounding whitespace trimmed away. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

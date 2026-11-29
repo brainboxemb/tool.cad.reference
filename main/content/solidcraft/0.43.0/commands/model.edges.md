@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/model.edges.html"
 }
 
-List Edges
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/model.edges.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/model.edges.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/model.edges.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/model.edges.json)
 
 ## Input JSON Schema
 
@@ -53,13 +49,13 @@ What \`model.edges\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body's name. |
-| ` edges ` | ` array<ModelEdge> ` | Yes | Its edges, in the kernel's order. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` edges ` | ` array ` of ([` ModelEdge `](#output-json-schema-type-modeledge)) | Yes | Its edges, in the kernel's order. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` edges `
 
-- ` Array item ` — ` ModelEdge `
+- ` Array item ` — [` ModelEdge `](#output-json-schema-type-modeledge)
 
 ### Structure: ` param_warnings `
 
@@ -67,7 +63,7 @@ What \`model.edges\` returns.
 
 ### Referenced types
 
-#### ` ModelEdge `
+#### Output JSON Schema type ModelEdge
 
 ` object `
 
@@ -75,12 +71,12 @@ One edge of a body.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` end ` | ` array \| null ` | Yes | Where it ends; \`null\` for an edge with no points.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` index ` | ` integer ` | Yes | Its index, which changes when the body is rebuilt differently.; minimum: ` 0 `; format: ` "uint" ` |
-| ` length ` | ` number ` | Yes | Its length (mm).; format: ` "double" ` |
-| ` mid ` | ` array<number> ` | Yes | The point halfway along it, which picks it.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` end ` | ` array \| null ` | Yes | Where it ends; \`null\` for an edge with no points. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` index ` | ` integer ` | Yes | Its index, which changes when the body is rebuilt differently. minimum: ` 0 `; format: ` "uint" ` |
+| ` length ` | ` number ` | Yes | Its length (mm). format: ` "double" ` |
+| ` mid ` | ` array ` of (` number `) | Yes | The point halfway along it, which picks it. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` name ` | ` string \| null ` | Yes | Its name, \`\<face A\>\|\<face B\>\` from the faces it joins (numbered when repeated); \`null\` when it has none. |
-| ` start ` | ` array \| null ` | Yes | Where it starts; \`null\` for an edge with no points.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` start ` | ` array \| null ` | Yes | Where it starts; \`null\` for an edge with no points. minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 ### Exact Output JSON Schema

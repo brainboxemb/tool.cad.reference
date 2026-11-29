@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/render.result.select.html"
 }
 
-Select Render Result
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/render.result.select.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.result.select.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/render.result.select.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.result.select.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Select or discard a retained result without editing a design.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` index ` | ` integer ` | Yes | Zero-based index, oldest first. The result must still be retained.; minimum: ` 0 `; maximum: ` 7 `; format: ` "uint32" ` |
+| ` index ` | ` integer ` | Yes | Zero-based index, oldest first. The result must still be retained. minimum: ` 0 `; maximum: ` 7 `; format: ` "uint32" ` |
 
 
 ### Exact Input JSON Schema
@@ -55,7 +51,7 @@ Select or discard a retained result without editing a design.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` index ` | ` integer ` | Yes | Zero-based index, oldest first. The result must still be retained.; minimum: ` 0 `; maximum: ` 7 `; format: ` "uint32" ` |
+| ` index ` | ` integer ` | Yes | Zero-based index, oldest first. The result must still be retained. minimum: ` 0 `; maximum: ` 7 `; format: ` "uint32" ` |
 
 
 ### Exact Output JSON Schema

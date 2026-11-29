@@ -8,18 +8,16 @@
   "url": "/solidcraft/0.42.0/commands/inspect.zebra.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/inspect.zebra.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/inspect.zebra.json)
+
 Zebra Analysis
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/inspect.zebra.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/inspect.zebra.json)
 
 ## Input JSON Schema
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` clear ` | ` boolean \| null ` | No |  |
-| ` stripes ` | ` number \| null ` | No | Stripe frequency across the view, including fractional values. Default 12; 1…200.; format: ` "double" ` |
+| ` stripes ` | ` number \| null ` | No | Stripe frequency across the view, including fractional values. Default 12; 1…200. format: ` "double" ` |
 
 
 ### Exact Input JSON Schema
@@ -55,13 +53,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` analysis ` | ` Analysis \| null ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` analysis ` | [` Analysis `](#output-json-schema-type-analysis) \| ` null ` | Yes |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` analysis `
 
-- ` anyOf 1 ` — ` Analysis `
+- ` anyOf 1 ` — [` Analysis `](#output-json-schema-type-analysis)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -70,9 +68,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Referenced types
 
-#### ` Analysis `
+#### Output JSON Schema type Analysis
 
-` object \| object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 
 
@@ -81,7 +79,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
     - ` type ` — ` "zebra" ` (required in this object)
 - ` oneOf 2 ` — ` object `
     - ` angle ` — ` number ` (required in this object): format: ` "double" `
-    - ` pull ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` pull ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "draft" ` (required in this object)
 - ` oneOf 3 ` — ` object `
@@ -90,7 +88,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 - ` oneOf 4 ` — ` object `
     - ` type ` — ` "environment" ` (required in this object)
 - ` oneOf 5 ` — ` object `
-    - ` dir ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` dir ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "access" ` (required in this object)
 

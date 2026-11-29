@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/assembly.bom.html"
 }
 
-Bill of Materials
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/assembly.bom.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/assembly.bom.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/assembly.bom.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/assembly.bom.json)
 
 ## Input JSON Schema
 
@@ -20,19 +16,19 @@ The bill of materials below a component: its parts, counted through subassemblie
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` number \| string \| null ` | No | The component, by id or name (default: the design).; default: ` null ` |
-| ` format ` | ` string \| null ` | No | With \`path\`: \`csv\` or \`json\`, in any case (default: from the path's extension).; default: ` null ` |
-| ` group_by ` | ` enum \| array<enum> \| null ` | No |  |
-| ` group_children ` | ` boolean \| null ` | No | A component with a part number is one row, the parts placed inside it listed under it as \`children\` rather than as rows of their own (default false).; default: ` null ` |
-| ` levels ` | ` enum ` | No | \`flat\` (the default): every part at any depth, counted through its subassemblies; \`top\`: the component's direct children, subassemblies as one row each.; default: ` null `; enum: ` ["flat", "top", null] ` |
-| ` path ` | ` string \| null ` | No | Also write the bill of materials to this \`.csv\` or \`.json\` file (children as items 1.1, 1.2…).; default: ` null ` |
+| ` component ` | ` number \| string \| null ` | No | The component, by id or name (default: the design). default: ` null ` |
+| ` format ` | ` string \| null ` | No | With \`path\`: \`csv\` or \`json\`, in any case (default: from the path's extension). default: ` null ` |
+| ` group_by ` | ` enum ` \| ` array ` of (` enum `) \| ` null ` | No |  |
+| ` group_children ` | ` boolean \| null ` | No | A component with a part number is one row, the parts placed inside it listed under it as \`children\` rather than as rows of their own (default false). default: ` null ` |
+| ` levels ` | ` enum ` | No | \`flat\` (the default): every part at any depth, counted through its subassemblies; \`top\`: the component's direct children, subassemblies as one row each. default: ` null `; enum: ` ["flat", "top", null] ` |
+| ` path ` | ` string \| null ` | No | Also write the bill of materials to this \`.csv\` or \`.json\` file (children as items 1.1, 1.2…). default: ` null ` |
 
 
 ### Structure: ` group_by `
 
-- ` anyOf 1 ` — ` enum \| array<enum> `: What makes two components one row: part\_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list.
+- ` anyOf 1 ` — ` enum ` \| ` array ` of (` enum `): What makes two components one row: part\_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list.
     - ` anyOf 1 ` — ` enum `: enum: ` ["part_number", "definition"] `
-    - ` anyOf 2 ` — ` array<enum> `: minItems: ` 1 `; maxItems: ` 1 `
+    - ` anyOf 2 ` — ` array ` of (` enum `): minItems: ` 1 `; maxItems: ` 1 `
         - ` Array item ` — ` enum `: enum: ` ["part_number", "definition"] `
 - ` anyOf 2 ` — ` null `
 
@@ -129,14 +125,14 @@ What \`assembly.bom\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component listed, by id (0: the design).; minimum: ` 0 `; format: ` "uint64" ` |
-| ` group_by ` | ` array<string> ` | Yes | \`\["part\_number"\]\` or \`\["definition"\]\`. |
+| ` component ` | ` integer ` | Yes | The component listed, by id (0: the design). minimum: ` 0 `; format: ` "uint64" ` |
+| ` group_by ` | ` array ` of (` string `) | Yes | \`\["part\_number"\]\` or \`\["definition"\]\`. |
 | ` group_children ` | ` boolean ` | Yes |  |
 | ` levels ` | ` string ` | Yes | \`flat\` or \`top\`. |
-| ` rows ` | ` array<BomRow> ` | Yes | The rows, by part number; rows without one after them, by name. |
-| ` total_occurrences ` | ` integer ` | Yes | How many occurrences the rows count, children included.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` rows ` | ` array ` of ([` BomRow `](#output-json-schema-type-bomrow)) | Yes | The rows, by part number; rows without one after them, by name. |
+| ` total_occurrences ` | ` integer ` | Yes | How many occurrences the rows count, children included. minimum: ` 0 `; format: ` "uint64" ` |
 | ` format ` | ` string \| null ` | No | With \`path\`: \`csv\` or \`json\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` path ` | ` string \| null ` | No | With \`path\`: the file written. |
 
 
@@ -150,11 +146,11 @@ What \`assembly.bom\` returns.
 
 ### Structure: ` rows `
 
-- ` Array item ` — ` BomRow `
+- ` Array item ` — [` BomRow `](#output-json-schema-type-bomrow)
 
 ### Referenced types
 
-#### ` BomChild `
+#### Output JSON Schema type BomChild
 
 ` object `
 
@@ -163,16 +159,16 @@ A part placed inside a row's component, with \`group\_children\`.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` bom_type ` | ` string ` | Yes |  |
-| ` count ` | ` integer ` | Yes | How many in all.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` count ` | ` integer ` | Yes | How many in all. minimum: ` 0 `; format: ` "uint64" ` |
 | ` definition ` | ` string ` | Yes |  |
 | ` description ` | ` string ` | Yes |  |
-| ` each ` | ` integer ` | Yes | How many are in one of the row's component.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` each ` | ` integer ` | Yes | How many are in one of the row's component. minimum: ` 0 `; format: ` "uint64" ` |
 | ` item ` | ` string ` | Yes | Its number under its row, such as \`2.1\`. |
 | ` part_number ` | ` string ` | Yes |  |
 | ` revision ` | ` string ` | Yes |  |
 
 
-#### ` BomRow `
+#### Output JSON Schema type BomRow
 
 ` object `
 
@@ -181,11 +177,11 @@ One row of a bill of materials.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` bom_type ` | ` string ` | Yes | \`normal\`, \`purchased\` or \`inseparable\`. |
-| ` components ` | ` array<integer> ` | Yes | The components' ids. |
-| ` count ` | ` integer ` | Yes | How many are placed.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` components ` | ` array ` of (` integer `) | Yes | The components' ids. |
+| ` count ` | ` integer ` | Yes | How many are placed. minimum: ` 0 `; format: ` "uint64" ` |
 | ` definition ` | ` string ` | Yes | The components' names, \`; \` between them. |
 | ` description ` | ` string ` | Yes |  |
-| ` item ` | ` integer ` | Yes | Its number, from 1.; minimum: ` 0 `; format: ` "uint" ` |
+| ` item ` | ` integer ` | Yes | Its number, from 1. minimum: ` 0 `; format: ` "uint" ` |
 | ` part_number ` | ` string ` | Yes |  |
 | ` properties ` | ` object ` | Yes | Their free properties, by name. |
 | ` revision ` | ` string ` | Yes |  |

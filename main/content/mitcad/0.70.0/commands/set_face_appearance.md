@@ -23,7 +23,7 @@ Sets the appearance of faces of a body. Its reference: model\_reference \{"comma
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "set_face_appearance" ` | Yes |  |
-| ` faces ` | ` array<string> ` | Yes | The faces' topological names at the marker (F2:side(c1\[c4,c2\])) |
+| ` faces ` | ` array ` of (` string `) | Yes | The faces' topological names at the marker (F2:side(c1\[c4,c2\])) |
 | ` uid ` | ` string ` | Yes | The body; pattern: ` "^F(0\|[1-9][0-9]*)\\.b(0\|[1-9][0-9]*)$" ` |
 | ` appearance ` | ` string \| null ` | No | An appearance's id; null or left out: the faces show the body's again |
 | ` expression ` | ` string ` | No | Instead of appearance: an expression whose text names it, which it then follows (model\_reference \{"section": "Bindings: values from expressions"\}); "" removes it |

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/timeline.export_script.html"
 }
 
-Export Command Script
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/timeline.export_script.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/timeline.export_script.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/timeline.export_script.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/timeline.export_script.json)
 
 ## Input JSON Schema
 
@@ -52,11 +48,11 @@ What \`timeline.export\_script\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` omitted ` | ` array<string> ` | Yes | What the script leaves out (appearances, folders, views, configurations, print-face assignments…). |
+| ` omitted ` | ` array ` of (` string `) | Yes | What the script leaves out (appearances, folders, views, configurations, print-face assignments…). |
 | ` path ` | ` string \| null ` | Yes | The file written, or null. |
-| ` script ` | ` Script ` | Yes | The script. |
-| ` steps ` | ` integer ` | Yes | How many steps it has.; minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` script ` | [` Script `](#output-json-schema-type-script) | Yes | The script. |
+| ` steps ` | ` integer ` | Yes | How many steps it has. minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` omitted `
@@ -69,7 +65,7 @@ What \`timeline.export\_script\` returns.
 
 ### Referenced types
 
-#### ` Script `
+#### Output JSON Schema type Script
 
 ` object `
 
@@ -77,11 +73,11 @@ A command script. Fields stay in alphabetical order (see \[\`ScriptAbout\`\]).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` about ` | ` ScriptAbout ` | Yes |  |
-| ` commands ` | ` array<ScriptStep> ` | Yes | The steps that rebuild the design on an empty one. |
+| ` about ` | [` ScriptAbout `](#output-json-schema-type-scriptabout) | Yes |  |
+| ` commands ` | ` array ` of ([` ScriptStep `](#output-json-schema-type-scriptstep)) | Yes | The steps that rebuild the design on an empty one. |
 
 
-#### ` ScriptAbout `
+#### Output JSON Schema type ScriptAbout
 
 ` object `
 
@@ -95,7 +91,7 @@ Where a script came from and how to replay it. Fields stay in alphabetical order
 | ` version ` | ` string ` | Yes | The version of SolidCraft that wrote it. |
 
 
-#### ` ScriptStep `
+#### Output JSON Schema type ScriptStep
 
 ` object `
 

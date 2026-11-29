@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/render.backends.html"
 }
 
-Render Backends
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/render.backends.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/render.backends.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/render.backends.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/render.backends.json)
 
 ## Input JSON Schema
 
@@ -39,11 +35,11 @@ What \`render.backends\` returns: metadata only; nothing renders and no GPU is p
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` backends ` | ` array<object> ` | Yes | Each backend with its executors, their availability, profiles and limits. |
-| ` cpu_resource_profiles ` | ` array<CpuResourceProfile> ` | Yes | The CPU raytracer's resource profiles. |
+| ` backends ` | ` array ` of (` object `) | Yes | Each backend with its executors, their availability, profiles and limits. |
+| ` cpu_resource_profiles ` | ` array ` of ([` CpuResourceProfile `](#output-json-schema-type-cpuresourceprofile)) | Yes | The CPU raytracer's resource profiles. |
 | ` default_backend ` | ` string ` | Yes | The backend a render uses unless a setup names another: \`builtin\`. |
-| ` schema_version ` | ` integer ` | Yes | The version of this reply's shape: 1.; minimum: ` 0 `; format: ` "uint32" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` schema_version ` | ` integer ` | Yes | The version of this reply's shape: 1. minimum: ` 0 `; format: ` "uint32" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` backends `
@@ -52,7 +48,7 @@ What \`render.backends\` returns: metadata only; nothing renders and no GPU is p
 
 ### Structure: ` cpu_resource_profiles `
 
-- ` Array item ` — ` CpuResourceProfile `
+- ` Array item ` — [` CpuResourceProfile `](#output-json-schema-type-cpuresourceprofile)
 
 ### Structure: ` param_warnings `
 
@@ -60,7 +56,7 @@ What \`render.backends\` returns: metadata only; nothing renders and no GPU is p
 
 ### Referenced types
 
-#### ` CpuResourceProfile `
+#### Output JSON Schema type CpuResourceProfile
 
 ` object `
 

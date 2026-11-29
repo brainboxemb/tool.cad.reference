@@ -8,27 +8,25 @@
   "url": "/solidcraft/0.50.0/commands/drawing.auto_center_mark.set.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.auto_center_mark.set.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.auto_center_mark.set.json)
+
 Set Automatic Center Marks
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.auto_center_mark.set.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.auto_center_mark.set.json)
 
 ## Input JSON Schema
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` enabled ` | ` boolean ` | Yes |  |
-| ` view ` | ` DrawingViewId ` | Yes |  |
+| ` view ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DrawingViewId `
+#### Input JSON Schema type DrawingViewId
 
 ` string `
 
-A view's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A view's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
 ### Exact Input JSON Schema
@@ -69,16 +67,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` changed ` | ` boolean ` | Yes |  |
 | ` enabled ` | ` boolean ` | Yes |  |
-| ` exclusions ` | ` array<ExclusionResult> ` | Yes |  |
+| ` exclusions ` | ` array ` of ([` ExclusionResult `](#output-json-schema-type-exclusionresult)) | Yes |  |
 | ` view ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 | ` reason ` | ` string \| null ` | No | Why automatic marks cannot be scanned from the model as it is now, while the rule is on. A deferred drawing's sheet may still show its last marks until \`drawing.update\`. |
 
 
 ### Structure: ` exclusions `
 
-- ` Array item ` — ` ExclusionResult `
+- ` Array item ` — [` ExclusionResult `](#output-json-schema-type-exclusionresult)
 
 ### Structure: ` param_warnings `
 
@@ -86,9 +84,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Referenced types
 
-#### ` CandidateResult `
+#### Output JSON Schema type CandidateResult
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 One of the things an ambiguous reference's name finds, or a lead a lost one lists: as it stands, a repair's pick.
 
@@ -98,7 +96,7 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 2 ` — ` object `: A point where the named edges meet, in the design's frame.
-    - ` corner ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` corner ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 3 ` — ` object `: A face, as \`\{body, index\}\` names it.
@@ -107,7 +105,7 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 
-#### ` ExclusionResult `
+#### Output JSON Schema type ExclusionResult
 
 ` object `
 
@@ -118,7 +116,7 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
 | ` exact ` | ` boolean ` | Yes |  |
 | ` reference ` | ` any ` | Yes |  |
 | ` status ` | ` string ` | Yes |  |
-| ` candidates ` | ` array<CandidateResult> ` | No |  |
+| ` candidates ` | ` array ` of ([` CandidateResult `](#output-json-schema-type-candidateresult)) | No |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` why ` | ` string \| null ` | No |  |
 

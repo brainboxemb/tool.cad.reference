@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/tab.window.focus.html"
 }
 
-Show Window
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/tab.window.focus.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/tab.window.focus.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/tab.window.focus.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/tab.window.focus.json)
 
 ## Input JSON Schema
 

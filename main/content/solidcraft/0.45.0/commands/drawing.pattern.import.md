@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/drawing.pattern.import.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.pattern.import.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.pattern.import.json)
+
 Import Fill Pattern
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.pattern.import.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.pattern.import.json)
 
 ## Input JSON Schema
 
@@ -20,21 +18,21 @@ Import Fill Pattern
     - ` kind ` — ` "pat" ` (required in this object)
     - ` scale ` — ` number `: default: ` 1.0 `; format: ` "double" `
     - ` source ` — ` string ` (required in this object)
-    - ` units ` — ` Units `
+    - ` units ` — [` Units `](#input-json-schema-type-units)
 - ` oneOf 2 ` — ` object `
     - ` kind ` — ` "builtin" ` (required in this object)
-    - ` pattern ` — ` Builtin ` (required in this object)
+    - ` pattern ` — [` Builtin `](#input-json-schema-type-builtin) (required in this object)
 
 ### Referenced types
 
-#### ` Builtin `
+#### Input JSON Schema type Builtin
 
 ` string `
 
 enum: ` ["lines_45", "cross_hatch"] `
 
 
-#### ` Units `
+#### Input JSON Schema type Units
 
 ` string `
 
@@ -117,16 +115,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` drawing ` | ` string ` | Yes |  |
-| ` patterns ` | ` array<PatternReading> ` | Yes |  |
+| ` patterns ` | ` array ` of ([` PatternReading `](#output-json-schema-type-patternreading)) | Yes |  |
 
 
 ### Structure: ` patterns `
 
-- ` Array item ` — ` PatternReading `
+- ` Array item ` — [` PatternReading `](#output-json-schema-type-patternreading)
 
 ### Referenced types
 
-#### ` Family `
+#### Output JSON Schema type Family
 
 ` object `
 
@@ -135,13 +133,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` angle ` | ` number ` | Yes | format: ` "double" ` |
-| ` dashes ` | ` array<number> ` | Yes |  |
+| ` dashes ` | ` array ` of (` number `) | Yes |  |
 | ` delta_x ` | ` number ` | Yes | format: ` "double" ` |
 | ` delta_y ` | ` number ` | Yes | format: ` "double" ` |
-| ` origin ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
-#### ` PatternReading `
+#### Output JSON Schema type PatternReading
 
 ` object `
 
@@ -150,7 +148,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` description ` | ` string ` | Yes |  |
-| ` families ` | ` array<Family> ` | Yes |  |
+| ` families ` | ` array ` of ([` Family `](#output-json-schema-type-family)) | Yes |  |
 | ` id ` | ` string ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
 

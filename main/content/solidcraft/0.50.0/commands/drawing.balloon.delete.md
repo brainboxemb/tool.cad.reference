@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/drawing.balloon.delete.html"
 }
 
-Delete Balloon
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.balloon.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.balloon.delete.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.balloon.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.balloon.delete.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ What \`drawing.balloon.delete\` takes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` balloon ` | ` DrawingBalloonId ` | Yes |  |
+| ` balloon ` | [` DrawingBalloonId `](#input-json-schema-type-drawingballoonid) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DrawingBalloonId `
+#### Input JSON Schema type DrawingBalloonId
 
 ` string `
 
-A balloon's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A balloon's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
 ### Exact Input JSON Schema

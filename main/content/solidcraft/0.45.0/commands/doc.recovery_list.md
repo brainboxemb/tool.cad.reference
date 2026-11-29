@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/doc.recovery_list.html"
 }
 
-Recoverable Designs
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/doc.recovery_list.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/doc.recovery_list.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/doc.recovery_list.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/doc.recovery_list.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ List the designs that apps which crashed, or closed with unsaved changes, autosa
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dir ` | ` string \| null ` | No | The recovery folder. Default: the app's own; a blank value, or one of 4096 bytes or more, counts as no value.; default: ` null ` |
+| ` dir ` | ` string \| null ` | No | The recovery folder. Default: the app's own; a blank value, or one of 4096 bytes or more, counts as no value. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -53,14 +49,14 @@ What \`doc.recovery\_list\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` designs ` | ` array<RecoveredDesign> ` | Yes | The designs, the newest first (at most 1000). |
+| ` designs ` | ` array ` of ([` RecoveredDesign `](#output-json-schema-type-recovereddesign)) | Yes | The designs, the newest first (at most 1000). |
 | ` dir ` | ` string ` | Yes | The recovery folder that was read. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` designs `
 
-- ` Array item ` — ` RecoveredDesign `
+- ` Array item ` — [` RecoveredDesign `](#output-json-schema-type-recovereddesign)
 
 ### Structure: ` param_warnings `
 
@@ -68,7 +64,7 @@ What \`doc.recovery\_list\` returns.
 
 ### Referenced types
 
-#### ` RecoveredDesign `
+#### Output JSON Schema type RecoveredDesign
 
 ` object `
 
@@ -76,11 +72,11 @@ One autosaved design that can be recovered.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` features ` | ` integer ` | Yes | How many features the design had.; minimum: ` 0 `; format: ` "uint" ` |
+| ` features ` | ` integer ` | Yes | How many features the design had. minimum: ` 0 `; format: ` "uint" ` |
 | ` id ` | ` string ` | Yes | The entry's id, for \`doc.recover\` and \`doc.recovery\_discard\`. |
 | ` name ` | ` string ` | Yes | The design's name. |
 | ` path ` | ` string \| null ` | Yes | The design's file, or null when it never had one. |
-| ` saved_at ` | ` integer ` | Yes | When it was autosaved (Unix seconds).; minimum: ` 0 `; format: ` "uint64" ` |
+| ` saved_at ` | ` integer ` | Yes | When it was autosaved (Unix seconds). minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Exact Output JSON Schema

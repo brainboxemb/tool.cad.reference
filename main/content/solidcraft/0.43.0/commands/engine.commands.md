@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/engine.commands.html"
 }
 
-List Commands
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/engine.commands.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/engine.commands.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/engine.commands.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/engine.commands.json)
 
 ## Input JSON Schema
 
@@ -35,11 +31,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ## Output JSON Schema
 
-- ` Array item ` — ` CommandEntry `
+- ` Array item ` — [` CommandEntry `](#output-json-schema-type-commandentry)
 
 ### Referenced types
 
-#### ` CommandEntry `
+#### Output JSON Schema type CommandEntry
 
 ` object `
 

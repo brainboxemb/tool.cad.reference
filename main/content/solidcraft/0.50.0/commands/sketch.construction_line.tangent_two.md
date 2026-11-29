@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.construction_line.tangent_two.html"
 }
 
-Common Tangent
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.construction_line.tangent_two.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.construction_line.tangent_two.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.construction_line.tangent_two.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.construction_line.tangent_two.json)
 
 ## Input JSON Schema
 
@@ -22,32 +18,32 @@ Create a reference line in the active sketch: infinite, or a segment of a given 
 | --- | --- | --- | --- |
 | ` at ` | ` not specified ` | Yes | Point to pass through; for tangent\_at it selects a contact on the curve. |
 | ` alternate ` | ` boolean \| null ` | No | Choose the other tangent when two solutions exist. |
-| ` angle ` | ` AngleExpr \| null ` | No | Direction measured counter-clockwise from sketch X, in degrees. |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | Direction measured counter-clockwise from sketch X, in degrees. |
 | ` construction ` | ` boolean \| null ` | No | \`false\` makes a line with a \`length\` a normal sketch line, ready for a profile, instead of construction geometry (default \`true\`). An infinite line is always construction. |
 | ` curve ` | ` string \| null ` | No | A reference line for parallel and perpendicular constructions. |
 | ` curve2 ` | ` string \| null ` | No | Second reference curve for a common tangent or an angle bisector. |
-| ` length ` | ` LengthExpr \| null ` | No | A segment of this length from \`at\` instead of an infinite line, held by a length dimension. For the horizontal, vertical, angle, parallel and perpendicular methods. |
-| ` mode ` | ` ConstructionMethod \| null ` | No | The construction method. |
-| ` near ` | ` array \| null ` | No | Point used to select the closest solution when several exist; for a line with a \`length\`, the side of \`at\` it runs towards.; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` offset ` | ` LengthExpr \| null ` | No | Positive distance from the reference, on the side of \`at\`. For a parallel line that is the picked line; for a horizontal line, the sketch X axis; for a vertical line, the sketch Y axis. A typed value becomes a driving dimension. |
-| ` sketch ` | ` SketchRef \| null ` | No | The sketch (default: the one being edited). |
-| ` solution ` | ` integer \| null ` | No | Zero-based index in the deterministic list of solutions.; minimum: ` 0 `; format: ` "uint" ` |
+| ` length ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | A segment of this length from \`at\` instead of an infinite line, held by a length dimension. For the horizontal, vertical, angle, parallel and perpendicular methods. |
+| ` mode ` | [` ConstructionMethod `](#input-json-schema-type-constructionmethod) \| ` null ` | No | The construction method. |
+| ` near ` | ` array \| null ` | No | Point used to select the closest solution when several exist; for a line with a \`length\`, the side of \`at\` it runs towards. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Positive distance from the reference, on the side of \`at\`. For a parallel line that is the picked line; for a horizontal line, the sketch X axis; for a vertical line, the sketch Y axis. A typed value becomes a driving dimension. |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) \| ` null ` | No | The sketch (default: the one being edited). |
+| ` solution ` | ` integer \| null ` | No | Zero-based index in the deterministic list of solutions. minimum: ` 0 `; format: ` "uint" ` |
 | ` through ` | ` not specified ` | No | Second point of a two-point construction line. |
 
 
 ### Structure: ` angle `
 
-- ` anyOf 1 ` — ` AngleExpr `
+- ` anyOf 1 ` — [` AngleExpr `](#input-json-schema-type-angleexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` length `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` mode `
 
-- ` anyOf 1 ` — ` ConstructionMethod `
+- ` anyOf 1 ` — [` ConstructionMethod `](#input-json-schema-type-constructionmethod)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` near `
@@ -56,42 +52,42 @@ Create a reference line in the active sketch: infinite, or a segment of a given 
 
 ### Structure: ` offset `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchRef `
+- ` anyOf 1 ` — [` SketchRef `](#input-json-schema-type-sketchref)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` AngleExpr `
+#### Input JSON Schema type AngleExpr
 
-` number \| string `
+` number ` \| ` string `
 
 An angle: a number of degrees, or an expression such as "30 deg" or "a / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` ConstructionMethod `
+#### Input JSON Schema type ConstructionMethod
 
 ` string `
 
 enum: ` ["free", "horizontal", "vertical", "angle", "parallel", "perpendicular", "tangent_external", "tangent_at", "tangent_two", "bisector"] `
 
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` SketchRef `
+#### Input JSON Schema type SketchRef
 
 ` number \| string `
 
@@ -290,12 +286,12 @@ The curves and constraints created, together with the sketch solve.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes |  |
-| ` curves ` | ` array<string> ` | Yes |  |
+| ` constraints ` | ` array ` of (` string `) | Yes |  |
+| ` curves ` | ` array ` of (` string `) | Yes |  |
 | ` sketch ` | ` any ` | Yes |  |
-| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` constraints `
@@ -304,7 +300,7 @@ The curves and constraints created, together with the sketch solve.
 
 ### Structure: ` created `
 
-- ` anyOf 1 ` — ` Created `
+- ` anyOf 1 ` — [` Created `](#output-json-schema-type-created)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
@@ -317,7 +313,7 @@ The curves and constraints created, together with the sketch solve.
 
 ### Referenced types
 
-#### ` Created `
+#### Output JSON Schema type Created
 
 ` object `
 
@@ -325,12 +321,12 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array<string> ` | Yes | Curve ids. |
-| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
-| ` points ` | ` array<string> ` | Yes | Point ids. |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
 
 
 ### Exact Output JSON Schema

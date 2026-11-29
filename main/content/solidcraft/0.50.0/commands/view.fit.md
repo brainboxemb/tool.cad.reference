@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/view.fit.html"
 }
 
-Fit
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/view.fit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/view.fit.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/view.fit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/view.fit.json)
 
 ## Input JSON Schema
 

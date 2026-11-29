@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/solid.coil.html"
 }
 
-Coil
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/solid.coil.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/solid.coil.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/solid.coil.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/solid.coil.json)
 
 ## Input JSON Schema
 
@@ -20,289 +16,289 @@ Add a coil: a section swept along a helix. Give two of \`revolutions\` (or \`tur
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` axis ` | ` CoilAxis ` | No | The direction the helix climbs: X, Y, Z or \`\[x, y, z\]\`, each a number or an expression with no unit (\`\["0", "-sin(t)", "-cos(t)"\]\`), which the coil follows as the parameters change (a parameter added as a plain number is a length: divide it by its unit, \`"n / 1 mm"\`); or an axis reference in the same forms as Revolve. Default: Z. |
-| ` base ` | ` PointExpr3 ` | No | A point on the helix's axis, where it starts. Default: the origin. |
-| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
-| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
-| ` clockwise ` | ` boolean \| null ` | No | Turn clockwise about the selected axis without changing axial propagation. Default: false.; default: ` null ` |
-| ` diameter ` | ` LengthExpr \| null ` | No | The helix's diameter, greater than zero. Required without \`sketch\`; refused with it. |
-| ` end_cut ` | ` CoilEndCutParam \| null ` | No | Where the wire ends: in a plane through the axis (axial, the default) or square to the wire. Refused with \`sketch\`. |
-| ` height ` | ` LengthExpr \| null ` | No | The height of the helix along \`axis\`. Not used when \`revolutions\` (or \`turns\`) and \`pitch\` are both given. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
-| ` operation ` | ` Operation \| null ` | No | How the coil combines with existing bodies. Default: new. |
-| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` pitch ` | ` LengthExpr \| null ` | No | The distance along \`axis\` between one turn and the next. |
-| ` profiles ` | ` Profiles ` | No | Which profile of \`sketch\` to sweep: exactly one closed profile without holes must result. Default: all of them. Needs \`sketch\`. |
+| ` axis ` | [` CoilAxis `](#input-json-schema-type-coilaxis) | No | The direction the helix climbs: X, Y, Z or \`\[x, y, z\]\`, each a number or an expression with no unit (\`\["0", "-sin(t)", "-cos(t)"\]\`), which the coil follows as the parameters change (a parameter added as a plain number is a length: divide it by its unit, \`"n / 1 mm"\`); or an axis reference in the same forms as Revolve. Default: Z. |
+| ` base ` | [` PointExpr3 `](#input-json-schema-type-pointexpr3) | No | A point on the helix's axis, where it starts. Default: the origin. |
+| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
+| ` clockwise ` | ` boolean \| null ` | No | Turn clockwise about the selected axis without changing axial propagation. Default: false. default: ` null ` |
+| ` diameter ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The helix's diameter, greater than zero. Required without \`sketch\`; refused with it. |
+| ` end_cut ` | [` CoilEndCutParam `](#input-json-schema-type-coilendcutparam) \| ` null ` | No | Where the wire ends: in a plane through the axis (axial, the default) or square to the wire. Refused with \`sketch\`. |
+| ` height ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The height of the helix along \`axis\`. Not used when \`revolutions\` (or \`turns\`) and \`pitch\` are both given. |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
+| ` operation ` | [` Operation `](#input-json-schema-type-operation) \| ` null ` | No | How the coil combines with existing bodies. Default: new. |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` pitch ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The distance along \`axis\` between one turn and the next. |
+| ` profiles ` | [` Profiles `](#input-json-schema-type-profiles) | No | Which profile of \`sketch\` to sweep: exactly one closed profile without holes must result. Default: all of them. Needs \`sketch\`. |
 | ` reversed ` | ` boolean ` | No | Climb in the opposite direction along the axis, independently of \`clockwise\`. Default: false. |
-| ` revolutions ` | ` NumberExpr \| null ` | No | The number of turns, greater than zero; it may be fractional. |
-| ` section ` | ` CoilSectionParam \| null ` | No | Refused with \`sketch\`. |
-| ` section_position ` | ` CoilSectionPositionParam \| null ` | No | Refused with \`sketch\`. |
-| ` section_size ` | ` LengthExpr \| null ` | No | The section's diameter when circular, or its side when square, greater than zero. The section must stay clear of the coil's axis. Required without \`sketch\`; refused with it. |
-| ` sketch ` | ` SketchRef \| null ` | No | A sketch whose profile is the section. Its plane is the section plane, so its placement sets the radius and the start phase. |
-| ` start_angle ` | ` AngleExpr \| null ` | No | Where around the axis the section starts. Default: 0. Refused with \`sketch\`. |
-| ` targets ` | ` StringList \| null ` | No | The bodies a join, cut or intersect works on. Default: every body in the active component. Ignored when \`participants\` lists bodies. |
-| ` turns ` | ` NumberExpr \| null ` | No | The number of turns, when \`revolutions\` is not given. |
+| ` revolutions ` | [` NumberExpr `](#input-json-schema-type-numberexpr) \| ` null ` | No | The number of turns, greater than zero; it may be fractional. |
+| ` section ` | [` CoilSectionParam `](#input-json-schema-type-coilsectionparam) \| ` null ` | No | Refused with \`sketch\`. |
+| ` section_position ` | [` CoilSectionPositionParam `](#input-json-schema-type-coilsectionpositionparam) \| ` null ` | No | Refused with \`sketch\`. |
+| ` section_size ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The section's diameter when circular, or its side when square, greater than zero. The section must stay clear of the coil's axis. Required without \`sketch\`; refused with it. |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) \| ` null ` | No | A sketch whose profile is the section. Its plane is the section plane, so its placement sets the radius and the start phase. |
+| ` start_angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | Where around the axis the section starts. Default: 0. Refused with \`sketch\`. |
+| ` targets ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies a join, cut or intersect works on. Default: every body in the active component. Ignored when \`participants\` lists bodies. |
+| ` turns ` | [` NumberExpr `](#input-json-schema-type-numberexpr) \| ` null ` | No | The number of turns, when \`revolutions\` is not given. |
 
 
 ### Structure: ` body_names `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` diameter `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` end_cut `
 
-- ` anyOf 1 ` — ` CoilEndCutParam `
+- ` anyOf 1 ` — [` CoilEndCutParam `](#input-json-schema-type-coilendcutparam)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` height `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` operation `
 
-- ` anyOf 1 ` — ` Operation `
+- ` anyOf 1 ` — [` Operation `](#input-json-schema-type-operation)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` participants `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` pitch `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` revolutions `
 
-- ` anyOf 1 ` — ` NumberExpr `
+- ` anyOf 1 ` — [` NumberExpr `](#input-json-schema-type-numberexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` section `
 
-- ` anyOf 1 ` — ` CoilSectionParam `
+- ` anyOf 1 ` — [` CoilSectionParam `](#input-json-schema-type-coilsectionparam)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` section_position `
 
-- ` anyOf 1 ` — ` CoilSectionPositionParam `
+- ` anyOf 1 ` — [` CoilSectionPositionParam `](#input-json-schema-type-coilsectionpositionparam)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` section_size `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchRef `
+- ` anyOf 1 ` — [` SketchRef `](#input-json-schema-type-sketchref)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` start_angle `
 
-- ` anyOf 1 ` — ` AngleExpr `
+- ` anyOf 1 ` — [` AngleExpr `](#input-json-schema-type-angleexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` targets `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` turns `
 
-- ` anyOf 1 ` — ` NumberExpr `
+- ` anyOf 1 ` — [` NumberExpr `](#input-json-schema-type-numberexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` AngleExpr `
+#### Input JSON Schema type AngleExpr
 
-` number \| string `
+` number ` \| ` string `
 
 An angle: a number of degrees, or an expression such as "30 deg" or "a / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` AxisDirExpr `
+#### Input JSON Schema type AxisDirExpr
 
-` string \| array<number \| NumberExpr> \| object `
+` string ` \| ` array ` of (` number ` \| [` NumberExpr `](#input-json-schema-type-numberexpr)) \| ` object `
 
 An axis: X, Y or Z (any case), or a direction \[x, y, z\] that isn't zero, each a number or an expression with no unit such as "-sin(t)" (a parameter added as a plain number is a length: "n / 1 mm").
 
 - ` anyOf 1 ` — ` string `: pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*[XYZxyz][\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
-- ` anyOf 2 ` — ` array<number \| NumberExpr> `: minItems: ` 3 `; maxItems: ` 3 `
-    - ` Array item ` — ` number \| NumberExpr `
+- ` anyOf 2 ` — ` array ` of (` number ` \| [` NumberExpr `](#input-json-schema-type-numberexpr)): minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — ` number ` \| [` NumberExpr `](#input-json-schema-type-numberexpr)
         - ` anyOf 1 ` — ` number `
-        - ` anyOf 2 ` — ` NumberExpr `
+        - ` anyOf 2 ` — [` NumberExpr `](#input-json-schema-type-numberexpr)
 - ` anyOf 3 ` — ` object `
-    - ` x ` — ` number \| NumberExpr ` (required in this object)
+    - ` x ` — ` number ` \| [` NumberExpr `](#input-json-schema-type-numberexpr) (required in this object)
         - ` anyOf 1 ` — ` number `
-        - ` anyOf 2 ` — ` NumberExpr `
-    - ` y ` — ` number \| NumberExpr ` (required in this object)
+        - ` anyOf 2 ` — [` NumberExpr `](#input-json-schema-type-numberexpr)
+    - ` y ` — ` number ` \| [` NumberExpr `](#input-json-schema-type-numberexpr) (required in this object)
         - ` anyOf 1 ` — ` number `
-        - ` anyOf 2 ` — ` NumberExpr `
-    - ` z ` — ` number \| NumberExpr ` (required in this object)
+        - ` anyOf 2 ` — [` NumberExpr `](#input-json-schema-type-numberexpr)
+    - ` z ` — ` number ` \| [` NumberExpr `](#input-json-schema-type-numberexpr) (required in this object)
         - ` anyOf 1 ` — ` number `
-        - ` anyOf 2 ` — ` NumberExpr `
+        - ` anyOf 2 ` — [` NumberExpr `](#input-json-schema-type-numberexpr)
 
-#### ` CoilAxis `
+#### Input JSON Schema type CoilAxis
 
-` object \| AxisDirExpr \| RevolveAxis & string \| object `
+` object ` \| [` AxisDirExpr `](#input-json-schema-type-axisdirexpr) \| [` RevolveAxis `](#input-json-schema-type-revolveaxis) & ` string ` \| ` object `
 
 X, Y or Z (any case), a non-zero direction \[x, y, z\] of numbers or unitless expressions, a named or picked axis in the same forms as Revolve, or an edge on a specific occurrence. Use the tagged sketch\_axis form for the profile sketch's x or y axis. A placed edge names the definition body and persistent edge and records the pick point in the body's frame.
 
 - ` anyOf 1 ` — ` object `
-    - ` at ` — ` Point3 ` (required in this object)
-    - ` author_path ` — ` array<integer> `: maxItems: ` 65 `
+    - ` at ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
+    - ` author_path ` — ` array ` of (` integer `): maxItems: ` 65 `
         - ` Array item ` — ` integer `: minimum: ` 1 `
     - ` body ` — ` string ` (required in this object)
     - ` name ` — ` string ` (required in this object)
-    - ` path ` — ` array<integer> ` (required in this object): maxItems: ` 65 `
+    - ` path ` — ` array ` of (` integer `) (required in this object): maxItems: ` 65 `
         - ` Array item ` — ` integer `: minimum: ` 1 `
     - ` type ` — ` enum ` (required in this object): enum: ` ["placed_edge"] `
-- ` anyOf 2 ` — ` AxisDirExpr \| RevolveAxis & string \| object `
-    - ` anyOf 1 ` — ` AxisDirExpr `
-    - ` anyOf 2 ` — ` RevolveAxis & string \| object `
-        - ` allOf 1 ` — ` RevolveAxis `
-        - ` allOf 2 ` — ` string \| object `
+- ` anyOf 2 ` — [` AxisDirExpr `](#input-json-schema-type-axisdirexpr) \| [` RevolveAxis `](#input-json-schema-type-revolveaxis) & ` string ` \| ` object `
+    - ` anyOf 1 ` — [` AxisDirExpr `](#input-json-schema-type-axisdirexpr)
+    - ` anyOf 2 ` — [` RevolveAxis `](#input-json-schema-type-revolveaxis) & ` string ` \| ` object `
+        - ` allOf 1 ` — [` RevolveAxis `](#input-json-schema-type-revolveaxis)
+        - ` allOf 2 ` — ` string ` \| ` object `
             - ` anyOf 1 ` — ` string `: minLength: ` 1 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
             - ` anyOf 2 ` — ` object `
 
-#### ` CoilEndCutParam `
+#### Input JSON Schema type CoilEndCutParam
 
 ` string `
 
-Where the wire ends: axial (the default), in a plane through the coil's axis, or square, across the wire. Any case.; enum: ` ["axial", "square"] `
+Where the wire ends: axial (the default), in a plane through the coil's axis, or square, across the wire. Any case. enum: ` ["axial", "square"] `
 
 
-#### ` CoilSectionParam `
-
-` string `
-
-The shape swept along the helix: circular (the default; circle is an alias) or square. Any case.; enum: ` ["circular", "circle", "square"] `
-
-
-#### ` CoilSectionPositionParam `
+#### Input JSON Schema type CoilSectionParam
 
 ` string `
 
-Where the section sits against the coil's diameter: center (the default; on and on\_center are aliases) on it, inside it or outside it. Any case.; enum: ` ["inside", "center", "on", "on_center", "outside"] `
+The shape swept along the helix: circular (the default; circle is an alias) or square. Any case. enum: ` ["circular", "circle", "square"] `
 
 
-#### ` IdOrName `
+#### Input JSON Schema type CoilSectionPositionParam
+
+` string `
+
+Where the section sits against the coil's diameter: center (the default; on and on\_center are aliases) on it, inside it or outside it. Any case. enum: ` ["inside", "center", "on", "on_center", "outside"] `
+
+
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
 A feature's id (a number) or its name.
 
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` NumberExpr `
+#### Input JSON Schema type NumberExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A number with no unit, or an expression such as "k / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Operation `
+#### Input JSON Schema type Operation
 
 ` string `
 
-How the feature combines with existing bodies: new, join, cut or intersect. The others are aliases. Matching ignores case, spaces, '\_' and '-'.; enum: ` ["new", "join", "cut", "intersect", "new_body", "newbody", "new_component", "newcomponent", "union", "add", "subtract", "difference", "intersection"] `
+How the feature combines with existing bodies: new, join, cut or intersect. The others are aliases. Matching ignores case, spaces, '\_' and '-'. enum: ` ["new", "join", "cut", "intersect", "new_body", "newbody", "new_component", "newcomponent", "union", "add", "subtract", "difference", "intersection"] `
 
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` PointExpr3 `
+#### Input JSON Schema type PointExpr3
 
-` array<LengthExpr> \| object `
+` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)) \| ` object `
 
 A point: \[x, y, z\] or \{"x", "y", "z"\}, each a number in mm or a length expression.
 
-- ` anyOf 1 ` — ` array<LengthExpr> `: minItems: ` 3 `; maxItems: ` 3 `
-    - ` Array item ` — ` LengthExpr `
+- ` anyOf 1 ` — ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)): minItems: ` 3 `; maxItems: ` 3 `
+    - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` object `
-    - ` x ` — ` LengthExpr ` (required in this object)
-    - ` y ` — ` LengthExpr ` (required in this object)
-    - ` z ` — ` LengthExpr ` (required in this object)
+    - ` x ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
+    - ` y ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
+    - ` z ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
 
-#### ` Profiles `
+#### Input JSON Schema type Profiles
 
-` string \| integer \| array<integer> \| array<object> \| array<array<string> \| object \| object> \| object \| object \| object `
+` string ` \| ` integer ` \| ` array ` of (` integer `) \| ` array ` of (` object `) \| ` array ` of (` array ` of (` string `) \| ` object ` \| ` object `) \| ` object ` \| ` object ` \| ` object `
 
 Which sketch profiles to use: "all" (the default, any case), an index, or a list of indices, of \{"point": \[x, y\]\} inside a profile, or of curve selections (a list of curve ids, \{"curves": \[ids\]\} or \{"loops": \[...\]\}). Picks by index or point are stored by the curves around the profile.
 
 - ` anyOf 1 ` — ` string `: pattern: ` "^[Aa][Ll][Ll]$" `
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
-- ` anyOf 3 ` — ` array<integer> `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 3 ` — ` array ` of (` integer `): minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
-- ` anyOf 4 ` — ` array<object> `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 4 ` — ` array ` of (` object `): minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` object `
-        - ` point ` — ` Point2 ` (required in this object)
-- ` anyOf 5 ` — ` array<array<string> \| object \| object> `: minItems: ` 1 `; maxItems: ` 10000 `
-    - ` Array item ` — ` array<string> \| object \| object `
-        - ` anyOf 1 ` — ` array<string> `: minItems: ` 1 `
+        - ` point ` — [` Point2 `](#input-json-schema-type-point2) (required in this object)
+- ` anyOf 5 ` — ` array ` of (` array ` of (` string `) \| ` object ` \| ` object `): minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` array ` of (` string `) \| ` object ` \| ` object `
+        - ` anyOf 1 ` — ` array ` of (` string `): minItems: ` 1 `
             - ` Array item ` — ` string `
         - ` anyOf 2 ` — ` object `
-            - ` curves ` — ` string \| array<string> ` (required in this object)
+            - ` curves ` — ` string ` \| ` array ` of (` string `) (required in this object)
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 3 ` — ` object `
-            - ` loops ` — ` array<object> ` (required in this object): minItems: ` 1 `
+            - ` loops ` — ` array ` of (` object `) (required in this object): minItems: ` 1 `
                 - Further nesting: see exact JSON Schema.
-- ` anyOf 6 ` — ` object \| object \| object `: Internal selections written by the app.
+- ` anyOf 6 ` — ` object ` \| ` object ` \| ` object `: Internal selections written by the app.
     - ` anyOf 1 ` — ` object `
         - ` type ` — ` enum ` (required in this object): enum: ` ["whole_boundaries"] `
     - ` anyOf 2 ` — ` object `
-        - ` offset_boundaries ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+        - ` offset_boundaries ` — ` array ` of (` string `) (required in this object): minItems: ` 1 `; maxItems: ` 128 `
             - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
     - ` anyOf 3 ` — ` object `
-        - ` associations ` — ` array<string> ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+        - ` associations ` — ` array ` of (` string `) (required in this object): minItems: ` 1 `; maxItems: ` 128 `
             - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
         - ` type ` — ` enum ` (required in this object): enum: ` ["offset_boundaries"] `
 
-#### ` RevolveAxis `
+#### Input JSON Schema type RevolveAxis
 
-` string \| object \| object \| object \| object \| object \| object \| object `
+` string ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 The axis to turn about: a sketch line's id or name (a line of the profile's sketch wins over a construction axis of the same name); \{"sketch"?: an id or name, "curve": an id\} — a line of that sketch, which the revolve follows when that sketch is edited; x or y, the sketch's own axes; X, Y or Z, the world axes (any other case is a name); a construction axis's name, which the revolve follows when it is edited; \{"type": "world", "axis": X, Y or Z\}, as timeline.inspect gives one back; \{"origin"?: \[x, y, z\] (numbers or length expressions; default: the world origin), "dir": \[x, y, z\]\}, which the revolve follows when parameters change; or an edge or face of a body (\{"edge": \[x, y, z\]\} or \{"face": \[x, y, z\]\}, a point on a straight or circular edge, or on a cylinder, cone or torus face, or as saved: \{"type": "edge" or "face", "at", "name"?\}), about whose axis it turns, followed as the model changes.
 
@@ -315,32 +311,32 @@ The axis to turn about: a sketch line's id or name (a line of the profile's sket
     - ` type ` — ` enum ` (required in this object): enum: ` ["world"] `
 - ` anyOf 4 ` — ` object `
     - ` curve ` — ` string ` (required in this object)
-    - ` sketch ` — ` IdOrName `
+    - ` sketch ` — [` IdOrName `](#input-json-schema-type-idorname)
 - ` anyOf 5 ` — ` object `
-    - ` dir ` — ` Point3 ` (required in this object)
-    - ` origin ` — ` PointExpr3 `
+    - ` dir ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
+    - ` origin ` — [` PointExpr3 `](#input-json-schema-type-pointexpr3)
 - ` anyOf 6 ` — ` object `
-    - ` face ` — ` Point3 ` (required in this object)
+    - ` face ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 - ` anyOf 7 ` — ` object `
-    - ` edge ` — ` Point3 ` (required in this object)
+    - ` edge ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 - ` anyOf 8 ` — ` object `
     - ` type ` — ` enum ` (required in this object): enum: ` ["edge", "face"] `
 
-#### ` SketchRef `
+#### Input JSON Schema type SketchRef
 
 ` number \| string `
 
 A sketch's feature id (a number) or its name.
 
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -1376,17 +1372,17 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -1403,7 +1399,7 @@ What a feature command returns.
 
 ### Structure: ` notice `
 
-- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 1 ` — [` FeatureNotice `](#output-json-schema-type-featurenotice)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -1416,7 +1412,7 @@ What a feature command returns.
 
 ### Referenced types
 
-#### ` FeatureNotice `
+#### Output JSON Schema type FeatureNotice
 
 ` object `
 
@@ -1424,13 +1420,13 @@ Something a feature's result tells the user without stopping them, with an actio
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
 | ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
 | ` message ` | ` string ` | Yes | The text to show. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` NoticeAction `
+#### Output JSON Schema type NoticeAction
 
 ` object `
 

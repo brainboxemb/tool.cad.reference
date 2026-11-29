@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/parameters.export.html"
 }
 
-Export Parameters
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/parameters.export.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/parameters.export.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/parameters.export.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/parameters.export.json)
 
 ## Input JSON Schema
 
@@ -20,8 +16,8 @@ Export the user parameters as CSV or JSON text, and write it to a file when a pa
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` format ` | ` string \| null ` | No | \`csv\` or \`json\`, ignoring case. Default: \`json\` when \`path\` ends in \`.json\`, else \`csv\`.; default: ` null ` |
-| ` path ` | ` string \| null ` | No | A file to write the text to. Default: none is written.; default: ` null ` |
+| ` format ` | ` string \| null ` | No | \`csv\` or \`json\`, ignoring case. Default: \`json\` when \`path\` ends in \`.json\`, else \`csv\`. default: ` null ` |
+| ` path ` | ` string \| null ` | No | A file to write the text to. Default: none is written. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -65,7 +61,7 @@ What \`parameters.export\` returns.
 | ` format ` | ` string ` | Yes | The format used, \`csv\` or \`json\`. |
 | ` path ` | ` string \| null ` | Yes | The file written; \`null\` if none was. |
 | ` text ` | ` string ` | Yes | The exported text. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

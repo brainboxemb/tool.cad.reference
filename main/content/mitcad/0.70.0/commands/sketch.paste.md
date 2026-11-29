@@ -25,7 +25,7 @@ Pastes copied sketch geometry (a sketch\_fragment answer's fragment). Its refere
 | ` cmd ` | ` "sketch.paste" ` | Yes |  |
 | ` fragment ` | ` object ` | Yes | The fragment |
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` at ` | ` array<number> ` | No | Where its base point goes; where it was when left out: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | No | Where its base point goes; where it was when left out: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` at `

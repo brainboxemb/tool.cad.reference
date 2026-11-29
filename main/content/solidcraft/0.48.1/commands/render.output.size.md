@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/render.output.size.html"
 }
 
-Set Render Output Size
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/render.output.size.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/render.output.size.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/render.output.size.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/render.output.size.json)
 
 ## Input JSON Schema
 
@@ -20,8 +16,8 @@ Set Render Output Size
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` height ` | ` integer ` | Yes | Output height in pixels, 1..16384, with the same limits as the width.; minimum: ` 1 `; maximum: ` 16384 `; format: ` "uint32" ` |
-| ` width ` | ` integer ` | Yes | Output width in pixels, 1..16384. The UI separately limits new choices to 8192 per side and 33554432 output pixels; the command itself accepts the wider range.; minimum: ` 1 `; maximum: ` 16384 `; format: ` "uint32" ` |
+| ` height ` | ` integer ` | Yes | Output height in pixels, 1..16384, with the same limits as the width. minimum: ` 1 `; maximum: ` 16384 `; format: ` "uint32" ` |
+| ` width ` | ` integer ` | Yes | Output width in pixels, 1..16384. The UI separately limits new choices to 8192 per side and 33554432 output pixels; the command itself accepts the wider range. minimum: ` 1 `; maximum: ` 16384 `; format: ` "uint32" ` |
 | ` custom ` | ` boolean ` | No | The size was typed rather than chosen from the listed sizes. Default: false; an answer leaves the key out unless it is true. |
 
 
@@ -69,8 +65,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` height ` | ` integer ` | Yes | Output height in pixels, 1..16384, with the same limits as the width.; minimum: ` 1 `; maximum: ` 16384 `; format: ` "uint32" ` |
-| ` width ` | ` integer ` | Yes | Output width in pixels, 1..16384. The UI separately limits new choices to 8192 per side and 33554432 output pixels; the command itself accepts the wider range.; minimum: ` 1 `; maximum: ` 16384 `; format: ` "uint32" ` |
+| ` height ` | ` integer ` | Yes | Output height in pixels, 1..16384, with the same limits as the width. minimum: ` 1 `; maximum: ` 16384 `; format: ` "uint32" ` |
+| ` width ` | ` integer ` | Yes | Output width in pixels, 1..16384. The UI separately limits new choices to 8192 per side and 33554432 output pixels; the command itself accepts the wider range. minimum: ` 1 `; maximum: ` 16384 `; format: ` "uint32" ` |
 | ` custom ` | ` boolean ` | No | The size was typed rather than chosen from the listed sizes. Default: false; an answer leaves the key out unless it is true. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 

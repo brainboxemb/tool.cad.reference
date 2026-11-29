@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/frame.plate.html"
 }
 
-Mounting Plate
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/frame.plate.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/frame.plate.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/frame.plate.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/frame.plate.json)
 
 ## Input JSON Schema
 
@@ -20,54 +16,54 @@ Create a separate mounting plate centred on a persistently identified planar fac
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` face ` | ` Point3 ` | Yes | A world-space point on the planar support face, in millimetres. |
-| ` thickness ` | ` LengthExpr ` | Yes | Positive thickness extending outwards from the selected face. |
-| ` angle ` | ` AngleExpr \| null ` | No | Plate rotation about the outward face normal. Default: 0 degrees. |
+| ` face ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A world-space point on the planar support face, in millimetres. |
+| ` thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | Positive thickness extending outwards from the selected face. |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | Plate rotation about the outward face normal. Default: 0 degrees. |
 | ` body ` | ` string ` | No | Exact world body name. Required with \`index\`; otherwise the face point must be unambiguous. |
-| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
-| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
-| ` diameter ` | ` LengthExpr \| null ` | No | Round plate diameter. Required for round, omitted for rectangle. |
-| ` height ` | ` LengthExpr \| null ` | No | Rectangle height along face Y. Required for rectangle, omitted for round. |
-| ` holes ` | ` BoltPattern ` | No | Four-hole rectangular pattern, bolt circle, or none. Default: none. |
-| ` index ` | ` integer ` | No | Exact support face index at creation. Required with \`body\`; saved as a persistent identity.; minimum: ` 0 `; format: ` "uint" ` |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
-| ` offset ` | ` LengthExpr \| null ` | No | Signed normal offset from the support face. Default: 0 mm. |
-| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` path ` | ` array<integer> ` | No | Occurrence ids of the selected support, at most 64 nonzero ids.; maxItems: ` 64 ` |
-| ` shape ` | ` PlateOutline ` | No | Rectangle or round. Default: rectangle. |
-| ` width ` | ` LengthExpr \| null ` | No | Rectangle width along face X. Required for rectangle, omitted for round. |
-| ` x_offset ` | ` LengthExpr \| null ` | No | Offset along the support face X axis, before plate rotation. Default: 0 mm. |
-| ` y_offset ` | ` LengthExpr \| null ` | No | Offset along the support face Y axis, before plate rotation. Default: 0 mm. |
+| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
+| ` diameter ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Round plate diameter. Required for round, omitted for rectangle. |
+| ` height ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Rectangle height along face Y. Required for rectangle, omitted for round. |
+| ` holes ` | [` BoltPattern `](#input-json-schema-type-boltpattern) | No | Four-hole rectangular pattern, bolt circle, or none. Default: none. |
+| ` index ` | ` integer ` | No | Exact support face index at creation. Required with \`body\`; saved as a persistent identity. minimum: ` 0 `; format: ` "uint" ` |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Signed normal offset from the support face. Default: 0 mm. |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` path ` | ` array ` of (` integer `) | No | Occurrence ids of the selected support, at most 64 nonzero ids. maxItems: ` 64 ` |
+| ` shape ` | [` PlateOutline `](#input-json-schema-type-plateoutline) | No | Rectangle or round. Default: rectangle. |
+| ` width ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Rectangle width along face X. Required for rectangle, omitted for round. |
+| ` x_offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Offset along the support face X axis, before plate rotation. Default: 0 mm. |
+| ` y_offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Offset along the support face Y axis, before plate rotation. Default: 0 mm. |
 
 
 ### Structure: ` angle `
 
-- ` anyOf 1 ` — ` AngleExpr `
+- ` anyOf 1 ` — [` AngleExpr `](#input-json-schema-type-angleexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` body_names `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` diameter `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` height `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` offset `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` participants `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` path `
@@ -76,89 +72,89 @@ Create a separate mounting plate centred on a persistently identified planar fac
 
 ### Structure: ` width `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` x_offset `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` y_offset `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` AngleExpr `
+#### Input JSON Schema type AngleExpr
 
-` number \| string `
+` number ` \| ` string `
 
 An angle: a number of degrees, or an expression such as "30 deg" or "a / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` BoltPattern `
+#### Input JSON Schema type BoltPattern
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 A bolt pattern centred on the plate, turning with it. Holes affect the plate only.
 
 - ` oneOf 1 ` — ` object `
     - ` pattern ` — ` "none" ` (required in this object)
 - ` oneOf 2 ` — ` object `
-    - ` diameter ` — ` LengthExpr ` (required in this object): Through-hole diameter, a positive length.
+    - ` diameter ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object): Through-hole diameter, a positive length.
     - ` pattern ` — ` "rectangle" ` (required in this object)
-    - ` pitch_x ` — ` LengthExpr ` (required in this object): Centre-to-centre spacing along the plate's X axis.
-    - ` pitch_y ` — ` LengthExpr ` (required in this object): Centre-to-centre spacing along the plate's Y axis.
+    - ` pitch_x ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object): Centre-to-centre spacing along the plate's X axis.
+    - ` pitch_y ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object): Centre-to-centre spacing along the plate's Y axis.
 - ` oneOf 3 ` — ` object `
-    - ` angle ` — ` AngleExpr \| null `: Pattern rotation about the plate normal. Default: 0 degrees.
-        - ` anyOf 1 ` — ` AngleExpr `
+    - ` angle ` — [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null `: Pattern rotation about the plate normal. Default: 0 degrees.
+        - ` anyOf 1 ` — [` AngleExpr `](#input-json-schema-type-angleexpr)
         - ` anyOf 2 ` — ` null `
-    - ` count ` — ` integer ` (required in this object): Number of equally spaced holes, from 2 to 128.; minimum: ` 2 `; maximum: ` 128 `; format: ` "uint32" `
-    - ` diameter ` — ` LengthExpr ` (required in this object): Through-hole diameter, a positive length.
+    - ` count ` — ` integer ` (required in this object): Number of equally spaced holes, from 2 to 128. minimum: ` 2 `; maximum: ` 128 `; format: ` "uint32" `
+    - ` diameter ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object): Through-hole diameter, a positive length.
     - ` pattern ` — ` "circle" ` (required in this object)
-    - ` pitch_diameter ` — ` LengthExpr ` (required in this object): Diameter through the hole centres.
+    - ` pitch_diameter ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object): Diameter through the hole centres.
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` PlateOutline `
+#### Input JSON Schema type PlateOutline
 
 ` string `
 
-Outline of the plate. Dimensions are required for the chosen shape.; enum: ` ["rectangle", "round"] `
+Outline of the plate. Dimensions are required for the chosen shape. enum: ` ["rectangle", "round"] `
 
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -523,17 +519,17 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -550,7 +546,7 @@ What a feature command returns.
 
 ### Structure: ` notice `
 
-- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 1 ` — [` FeatureNotice `](#output-json-schema-type-featurenotice)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -563,7 +559,7 @@ What a feature command returns.
 
 ### Referenced types
 
-#### ` FeatureNotice `
+#### Output JSON Schema type FeatureNotice
 
 ` object `
 
@@ -571,13 +567,13 @@ Something a feature's result tells the user without stopping them, with an actio
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
 | ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
 | ` message ` | ` string ` | Yes | The text to show. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` NoticeAction `
+#### Output JSON Schema type NoticeAction
 
 ` object `
 

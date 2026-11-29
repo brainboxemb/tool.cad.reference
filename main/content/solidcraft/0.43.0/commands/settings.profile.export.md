@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/settings.profile.export.html"
 }
 
-Export Settings Profile
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/settings.profile.export.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/settings.profile.export.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/settings.profile.export.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/settings.profile.export.json)
 
 ## Input JSON Schema
 
@@ -20,20 +16,20 @@ Export Settings Profile
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` ProfileName ` | Yes | The profile to export. |
-| ` path ` | ` ProfilePathOrNull ` | No | Where to write it. Left out, nothing is written; the app answers with the document itself. |
+| ` name ` | [` ProfileName `](#input-json-schema-type-profilename) | Yes | The profile to export. |
+| ` path ` | [` ProfilePathOrNull `](#input-json-schema-type-profilepathornull) | No | Where to write it. Left out, nothing is written; the app answers with the document itself. |
 
 
 ### Referenced types
 
-#### ` ProfileName `
+#### Input JSON Schema type ProfileName
 
 ` string `
 
 A settings profile's name: 1 to 64 characters, without control characters. Surrounding whitespace is trimmed away, so the name that is kept can be shorter.
 
 
-#### ` ProfilePathOrNull `
+#### Input JSON Schema type ProfilePathOrNull
 
 ` string \| null `
 
@@ -87,7 +83,7 @@ What \`settings.profile.export\` returns: the name, and the path when one was gi
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The profile's name, with surrounding whitespace trimmed away. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` path ` | ` string \| null ` | No | The file it was written to, when a path was given. |
 
 

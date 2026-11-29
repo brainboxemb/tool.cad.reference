@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/render.settings.get.html"
 }
 
-Render Settings
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/render.settings.get.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.settings.get.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/render.settings.get.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/render.settings.get.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Give every saved render setup and the defaults a new one starts from, or one set
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` string \| null ` | No | The saved setup, by name: trimmed, at most 128 bytes, with no control characters. Left out or \`null\`: every setup and the defaults.; default: ` null ` |
+| ` name ` | ` string ` \| ` null ` | No | The saved setup, by name: trimmed, at most 128 bytes, with no control characters. Left out or \`null\`: every setup and the defaults. default: ` null ` |
 
 
 ### Structure: ` name `
@@ -66,7 +62,7 @@ What \`render.settings.get\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -25,7 +25,7 @@ Renames a contact set, replaces its occurrences or suppresses it. Its reference:
 | ` cmd ` | ` "edit_contact_set" ` | Yes |  |
 | ` name ` | ` string ` | Yes | The contact set by its name |
 | ` new_name ` | ` string ` | No | Its new name |
-| ` occurrences ` | ` array<string> ` | No | Its occurrences, replacing all |
+| ` occurrences ` | ` array ` of (` string `) | No | Its occurrences, replacing all |
 | ` suppressed ` | ` boolean ` | No | Suppressed |
 
 

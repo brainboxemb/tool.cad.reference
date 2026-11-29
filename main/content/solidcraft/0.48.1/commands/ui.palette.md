@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/ui.palette.html"
 }
 
-Search Commands
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/ui.palette.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/ui.palette.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/ui.palette.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/ui.palette.json)
 
 ## Input JSON Schema
 

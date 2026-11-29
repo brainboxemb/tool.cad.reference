@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/sketch.constraint.equal.html"
 }
 
-Equal
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.constraint.equal.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.constraint.equal.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.constraint.equal.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.constraint.equal.json)
 
 ## Input JSON Schema
 
@@ -20,68 +16,68 @@ Make two curves equal (two lines the same length, two circles or arcs the same r
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` a ` | ` SketchOperand ` | No | A line, circle or arc, or a model edge. Read when \`curves\` is not given. |
-| ` b ` | ` SketchOperand ` | No | The other line, circle or arc, as \`a\`. Read when \`curves\` is not given. |
-| ` curves ` | ` SketchNames \| null ` | No | 2 to 200 lines, circles or arcs (ids), each made equal to the first. When the key is given (\`null\` too), \`a\` and \`b\` are ignored, and so is \`if\_redundant\`. |
-| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only with \`a\` and \`b\`, and when the constraint turns out redundant.; default: ` null ` |
-| ` sketch ` | ` SketchKey \| null ` | No | The sketch (default: the one being edited). |
+| ` a ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | A line, circle or arc, or a model edge. Read when \`curves\` is not given. |
+| ` b ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | The other line, circle or arc, as \`a\`. Read when \`curves\` is not given. |
+| ` curves ` | [` SketchNames `](#input-json-schema-type-sketchnames) \| ` null ` | No | 2 to 200 lines, circles or arcs (ids), each made equal to the first. When the key is given (\`null\` too), \`a\` and \`b\` are ignored, and so is \`if\_redundant\`. |
+| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only with \`a\` and \`b\`, and when the constraint turns out redundant. default: ` null ` |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` curves `
 
-- ` anyOf 1 ` — ` SketchNames `
+- ` anyOf 1 ` — [` SketchNames `](#input-json-schema-type-sketchnames)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchKey `
+- ` anyOf 1 ` — [` SketchKey `](#input-json-schema-type-sketchkey)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchKey `
+#### Input JSON Schema type SketchKey
 
-` integer \| string `
+` integer ` \| ` string `
 
 A sketch's feature id (a whole number, 0 or more) or its name.
 
 - ` anyOf 1 ` — ` integer `: minimum: ` 0 `
 - ` anyOf 2 ` — ` string `
 
-#### ` SketchNames `
+#### Input JSON Schema type SketchNames
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 An id, or a list of ids.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
-#### ` SketchOperand `
+#### Input JSON Schema type SketchOperand
 
-` string \| not specified \| not specified `
+` string ` \| ` not specified ` \| ` not specified `
 
 A sketch point or curve by its id, or a model edge \{"edge": \[x, y, z\], "body"?\} or vertex \{"vertex": \[x, y, z\], "body"?\}, projected into the sketch first.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` not specified \| not specified `
+- ` anyOf 2 ` — ` not specified ` \| ` not specified `
     - ` body ` — ` string `
-    - ` edge ` — ` Point3 `
-    - ` vertex ` — ` Point3 `
+    - ` edge ` — [` Point3 `](#input-json-schema-type-point3)
+    - ` vertex ` — [` Point3 `](#input-json-schema-type-point3)
     - ` anyOf 1 ` — ` not specified `
     - ` anyOf 2 ` — ` not specified `
 
@@ -261,7 +257,7 @@ What \`sketch.constraint.equal\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -270,7 +266,7 @@ What \`sketch.constraint.equal\` returns.
 
 ### Referenced types
 
-#### ` Constrained `
+#### Output JSON Schema type Constrained
 
 ` object `
 

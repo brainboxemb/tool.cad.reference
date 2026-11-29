@@ -29,7 +29,7 @@ Adds a sheet with the last sheet's setup, without its views and notes. Result: d
 | ` orientation ` | ` string ` | No | The sheet's orientation; enum: ` ["landscape", "portrait"] ` |
 | ` projection ` | ` string ` | No | The projection method (ISO 5456-2); enum: ` ["third_angle", "first_angle"] ` |
 | ` sheet ` | ` integer ` | No | Where it goes, from 0; the end when left out; minimum: ` 0 ` |
-| ` size ` | ` string \| object ` | No | The sheet size: a named one, or \{"width", "height"\} in mm of the user's own (10 to 10 000 each way) |
+| ` size ` | ` string ` \| ` object ` | No | The sheet size: a named one, or \{"width", "height"\} in mm of the user's own (10 to 10 000 each way) |
 | ` template ` | ` string \| object \| null ` | No | The sheet's template: a built-in one's id (iso, ansi), a template's data as the drawing\_templates query lists it, or "" or null for the simple title block |
 | ` title_block ` | ` object ` | No | The title block's fields: left out, a field stays; "" clears it |
 | ` units ` | ` string ` | No | The sheet's length unit by its symbol (mm, in); "" for the design's |

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/pulley.insert.html"
 }
 
-Insert Pulley
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/pulley.insert.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/pulley.insert.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/pulley.insert.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/pulley.insert.json)
 
 ## Input JSON Schema
 
@@ -20,20 +16,20 @@ Insert a timing-belt pulley as a new component at the origin, its axis along Z. 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` profile ` | ` BeltProfile ` | Yes |  |
-| ` teeth ` | ` integer ` | Yes | The number of grooves.; minimum: ` 10 `; maximum: ` 200 `; format: ` "uint32" ` |
-| ` belt_width ` | ` number \| null ` | No | The belt's width in mm (default 6 for gt2, 9 for htd3m, 15 for htd5m). The toothed part is 1 mm wider so the belt runs free.; default: ` null `; minimum: ` 1.0 `; maximum: ` 100.0 `; format: ` "double" ` |
-| ` bore_diameter ` | ` number \| null ` | No | An axle hole's diameter in mm, more than 0 (default: no hole).; default: ` null `; exclusiveMinimum: ` 0 ` |
-| ` bore_offset ` | ` number \| null ` | No | The axle hole's centre along +X, in mm (default 0: on the axis). The hole, offset and radius together, must stay at least 0.5 mm inside the grooves' bottoms.; default: ` null `; minimum: ` -160 `; maximum: ` 160 ` |
-| ` flanges ` | ` boolean \| null ` | No | A flange at each end to keep the belt on (default true).; default: ` null ` |
-| ` name ` | ` string \| null ` | No | The component's name (default: the pulley's, such as \`GT2 Pulley 20T 6mm\`).; default: ` null ` |
+| ` profile ` | [` BeltProfile `](#input-json-schema-type-beltprofile) | Yes |  |
+| ` teeth ` | ` integer ` | Yes | The number of grooves. minimum: ` 10 `; maximum: ` 200 `; format: ` "uint32" ` |
+| ` belt_width ` | ` number \| null ` | No | The belt's width in mm (default 6 for gt2, 9 for htd3m, 15 for htd5m). The toothed part is 1 mm wider so the belt runs free. default: ` null `; minimum: ` 1.0 `; maximum: ` 100.0 `; format: ` "double" ` |
+| ` bore_diameter ` | ` number \| null ` | No | An axle hole's diameter in mm, more than 0 (default: no hole). default: ` null `; exclusiveMinimum: ` 0 ` |
+| ` bore_offset ` | ` number \| null ` | No | The axle hole's centre along +X, in mm (default 0: on the axis). The hole, offset and radius together, must stay at least 0.5 mm inside the grooves' bottoms. default: ` null `; minimum: ` -160 `; maximum: ` 160 ` |
+| ` flanges ` | ` boolean \| null ` | No | A flange at each end to keep the belt on (default true). default: ` null ` |
+| ` name ` | ` string \| null ` | No | The component's name (default: the pulley's, such as \`GT2 Pulley 20T 6mm\`). default: ` null ` |
 
 
 ### Referenced types
 
-#### ` BeltProfile `
+#### Input JSON Schema type BeltProfile
 
-` "gt2" \| "htd3m" \| "htd5m" `
+` "gt2" ` \| ` "htd3m" ` \| ` "htd5m" `
 
 The belt profile a pulley fits.
 
@@ -145,14 +141,14 @@ What \`pulley.insert\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The new component's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer ` | Yes | The new component's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The component's name. |
-| ` occurrence ` | ` integer ` | Yes | Its occurrence's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` outside_diameter ` | ` number ` | Yes | Across the lands between the grooves (mm).; format: ` "double" ` |
-| ` pitch_diameter ` | ` number ` | Yes | The belt's pitch line: teeth × pitch / π (mm).; format: ` "double" ` |
-| ` width ` | ` number ` | Yes | Along Z, flanges included (mm).; format: ` "double" ` |
+| ` occurrence ` | ` integer ` | Yes | Its occurrence's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` outside_diameter ` | ` number ` | Yes | Across the lands between the grooves (mm). format: ` "double" ` |
+| ` pitch_diameter ` | ` number ` | Yes | The belt's pitch line: teeth × pitch / π (mm). format: ` "double" ` |
+| ` width ` | ` number ` | Yes | Along Z, flanges included (mm). format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

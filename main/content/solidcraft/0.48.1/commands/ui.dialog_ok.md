@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/ui.dialog_ok.html"
 }
 
-Dialog OK
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/ui.dialog_ok.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/ui.dialog_ok.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/ui.dialog_ok.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/ui.dialog_ok.json)
 
 ## Input JSON Schema
 

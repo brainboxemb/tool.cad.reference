@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/render.texture.remove.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/render.texture.remove.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/render.texture.remove.json)
+
 Remove Embedded Surface Image
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/render.texture.remove.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/render.texture.remove.json)
 
 ## Input JSON Schema
 

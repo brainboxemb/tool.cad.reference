@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/drawing.set.html"
 }
 
-Drawing Settings
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.set.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.set.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.set.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.set.json)
 
 ## Input JSON Schema
 
@@ -22,12 +18,12 @@ Change the open drawing's own settings: one undo step.
 | --- | --- | --- | --- |
 | ` font ` | ` string ` | No | The font family its text is set in, by name, never a file ("": the built-in font). |
 | ` language ` | ` string ` | No | Its content language, a BCP 47 tag. |
-| ` line_group ` | ` LineGroup ` | No | The ISO 128 line group its lines are drawn in; a sheet or a view may choose another. |
+| ` line_group ` | [` LineGroup `](#input-json-schema-type-linegroup) | No | The ISO 128 line group its lines are drawn in; a sheet or a view may choose another. |
 | ` name ` | ` string ` | No |  |
-| ` projection ` | ` string ` | No | Which every projected view follows.; enum: ` ["first", "third"] ` |
+| ` projection ` | ` string ` | No | Which every projected view follows. enum: ` ["first", "third"] ` |
 | ` revision_numbering ` | ` object ` | No | The number new revisions count from: rows already there stay as typed. |
 | ` units ` | ` string ` | No | "follow\_model" (the model's unit), or one length unit such as "mm". |
-| ` updates ` | ` string ` | No | When its views follow a changed model: automatic, or deferred (only on drawing.update).; enum: ` ["automatic", "deferred"] ` |
+| ` updates ` | ` string ` | No | When its views follow a changed model: automatic, or deferred (only on drawing.update). enum: ` ["automatic", "deferred"] ` |
 | ` view_letters_reuse ` | ` boolean ` | No | Whether a deleted view's letter is given again (true) or never (false). |
 
 
@@ -37,11 +33,11 @@ Change the open drawing's own settings: one undo step.
 
 ### Referenced types
 
-#### ` LineGroup `
+#### Input JSON Schema type LineGroup
 
 ` string `
 
-An ISO 128 line group, by its wide line in millimetres.; enum: ` ["0.25", "0.35", "0.5", "0.7", "1", "1.4", "2"] `
+An ISO 128 line group, by its wide line in millimetres. enum: ` ["0.25", "0.35", "0.5", "0.7", "1", "1.4", "2"] `
 
 
 ### Exact Input JSON Schema

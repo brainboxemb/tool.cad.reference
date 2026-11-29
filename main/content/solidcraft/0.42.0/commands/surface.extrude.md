@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.42.0/commands/surface.extrude.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/surface.extrude.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/surface.extrude.json)
+
 Surface Extrude
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/surface.extrude.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/surface.extrude.json)
 
 ## Input JSON Schema
 

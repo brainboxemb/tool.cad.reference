@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/joint.motion_link.html"
 }
 
-Motion Link
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/joint.motion_link.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/joint.motion_link.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/joint.motion_link.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/joint.motion_link.json)
 
 ## Input JSON Schema
 
@@ -20,35 +16,35 @@ Tie one joint's value to another's: b = ratio · a + offset, in b's units, so th
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` a ` | ` JointKey ` | Yes | The driving joint, by id or name. |
-| ` b ` | ` JointKey ` | Yes | The driven joint, by id or name. Not the same joint as \`a\`. |
-| ` ratio ` | ` FiniteNumber ` | Yes | b's units per a's, per degree for an angle (mm per degree for an angle driving a distance, degrees per mm the other way round). |
-| ` ia ` | ` number \| null ` | No | Which of a's values drives, counted from zero (a negative number is 0). Default: 0.; default: ` null `; format: ` "double" ` |
-| ` ib ` | ` number \| null ` | No | Which of b's values follows, counted from zero (a negative number is 0). Default: 0.; default: ` null `; format: ` "double" ` |
-| ` link ` | ` integer ` | No | Replace that motion link (its index in \`joint.list\`'s \`links\`) instead of adding one.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` offset ` | ` JointValue ` | No | The offset in b's units (degrees for an angle, mm for a distance), or an expression. Default: 0. |
-| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false.; default: ` null ` |
+| ` a ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The driving joint, by id or name. |
+| ` b ` | [` JointKey `](#input-json-schema-type-jointkey) | Yes | The driven joint, by id or name. Not the same joint as \`a\`. |
+| ` ratio ` | [` FiniteNumber `](#input-json-schema-type-finitenumber) | Yes | b's units per a's, per degree for an angle (mm per degree for an angle driving a distance, degrees per mm the other way round). |
+| ` ia ` | ` number \| null ` | No | Which of a's values drives, counted from zero (a negative number is 0). Default: 0. default: ` null `; format: ` "double" ` |
+| ` ib ` | ` number \| null ` | No | Which of b's values follows, counted from zero (a negative number is 0). Default: 0. default: ` null `; format: ` "double" ` |
+| ` link ` | ` integer ` | No | Replace that motion link (its index in \`joint.list\`'s \`links\`) instead of adding one. minimum: ` 0 `; format: ` "uint64" ` |
+| ` offset ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | The offset in b's units (degrees for an angle, mm for a distance), or an expression. Default: 0. |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Default: false. default: ` null ` |
 
 
 ### Referenced types
 
-#### ` FiniteNumber `
+#### Input JSON Schema type FiniteNumber
 
 ` number `
 
-A number below 1e9 in size.; exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
+A number below 1e9 in size. exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
 
-#### ` JointKey `
+#### Input JSON Schema type JointKey
 
 ` number \| string `
 
 A joint's id (a number) or its name.
 
 
-#### ` JointValue `
+#### Input JSON Schema type JointValue
 
-` number \| string `
+` number ` \| ` string `
 
 A number (degrees for an angle, mm for a distance; below 1e9 in size), or an expression (text) over the design's parameters, such as "width / 2" or "30 deg".
 
@@ -158,25 +154,25 @@ What \`joint.motion\_link\` returns: the solve, then the motion link made or rep
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` conflicts ` | ` array<JointProblem> ` | Yes | The joints that disagree with the placement found through others. |
-| ` errors ` | ` array<JointProblem> ` | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
-| ` link ` | ` integer ` | Yes | The motion link made (or replaced), by its index in \`joint.list\`'s \`links\`.; minimum: ` 0 `; format: ` "uint" ` |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
+| ` link ` | ` integer ` | Yes | The motion link made (or replaced), by its index in \`joint.list\`'s \`links\`. minimum: ` 0 `; format: ` "uint" ` |
 | ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
 | ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` conflicts `
 
-- ` Array item ` — ` JointProblem `
+- ` Array item ` — [` JointProblem `](#output-json-schema-type-jointproblem)
 
 ### Structure: ` dof `
 
-- ` Array item ` — ` OccurrenceDof `
+- ` Array item ` — [` OccurrenceDof `](#output-json-schema-type-occurrencedof)
 
 ### Structure: ` errors `
 
-- ` Array item ` — ` JointProblem `
+- ` Array item ` — [` JointProblem `](#output-json-schema-type-jointproblem)
 
 ### Structure: ` fixed `
 
@@ -188,7 +184,7 @@ What \`joint.motion\_link\` returns: the solve, then the motion link made or rep
 
 ### Referenced types
 
-#### ` JointProblem `
+#### Output JSON Schema type JointProblem
 
 ` object `
 
@@ -196,12 +192,12 @@ A joint the solve reports: its id, name and why.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The joint's name. |
 | ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
 
 
-#### ` OccurrenceDof `
+#### Output JSON Schema type OccurrenceDof
 
 ` object `
 
@@ -209,8 +205,8 @@ The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root).; minimum: ` 0 `; format: ` "uint64" ` |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Exact Output JSON Schema

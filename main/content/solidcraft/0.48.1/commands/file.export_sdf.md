@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/file.export_sdf.html"
 }
 
-Export SDF Model
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/file.export_sdf.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/file.export_sdf.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/file.export_sdf.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/file.export_sdf.json)
 
 ## Input JSON Schema
 
@@ -21,28 +17,28 @@ Export the design as a Gazebo model folder (docs/sdf.md): \`model.config\`, \`mo
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` path ` | ` string ` | Yes | The model folder to write, made if missing; a \`.sdf\` ending is dropped. Files of the model already in it are replaced, other files are left alone. |
-| ` bodies ` | ` StringList \| null ` | No | The bodies to export, by name. Default: every body. |
-| ` model_uris ` | ` boolean \| null ` | No | True names each file as \`model://\<name\>/\<file\>\`; false relative to \`model.sdf\`. Default: false.; default: ` null ` |
-| ` name ` | ` string \| null ` | No | The model's name. Default: the folder's name.; default: ` null ` |
-| ` quality ` | ` MeshQualityParam \| null ` | No | How closely the meshes follow curved faces. Default: standard. |
-| ` static ` | ` boolean \| null ` | No | True: scenery Gazebo never moves. False: the link has the bodies' mass and inertia. Default: true.; default: ` null ` |
+| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies to export, by name. Default: every body. |
+| ` model_uris ` | ` boolean \| null ` | No | True names each file as \`model://\<name\>/\<file\>\`; false relative to \`model.sdf\`. Default: false. default: ` null ` |
+| ` name ` | ` string \| null ` | No | The model's name. Default: the folder's name. default: ` null ` |
+| ` quality ` | [` MeshQualityParam `](#input-json-schema-type-meshqualityparam) \| ` null ` | No | How closely the meshes follow curved faces. Default: standard. |
+| ` static ` | ` boolean \| null ` | No | True: scenery Gazebo never moves. False: the link has the bodies' mass and inertia. Default: true. default: ` null ` |
 
 
 ### Structure: ` bodies `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` quality `
 
-- ` anyOf 1 ` — ` MeshQualityParam `
+- ` anyOf 1 ` — [` MeshQualityParam `](#input-json-schema-type-meshqualityparam)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` MeshQualityParam `
+#### Input JSON Schema type MeshQualityParam
 
-` "standard" \| "fine" \| "finest" `
+` "standard" ` \| ` "fine" ` \| ` "finest" `
 
 How closely an exported mesh follows curved faces.
 
@@ -50,14 +46,14 @@ How closely an exported mesh follows curved faces.
 - ` oneOf 2 ` — ` "fine" `: 5e-5 of each body's size.
 - ` oneOf 3 ` — ` "finest" `: 1e-5 of each body's size.
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -172,15 +168,15 @@ What \`file.export\_sdf\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` integer ` | Yes | How many bodies and decals the model draws.; minimum: ` 0 `; format: ` "uint" ` |
+| ` bodies ` | ` integer ` | Yes | How many bodies and decals the model draws. minimum: ` 0 `; format: ` "uint" ` |
 | ` decals ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` files ` | ` array<string> ` | Yes | Every file written, the meshes and images first, \`model.config\` and \`model.sdf\` last. |
+| ` files ` | ` array ` of (` string `) | Yes | Every file written, the meshes and images first, \`model.config\` and \`model.sdf\` last. |
 | ` format ` | ` string ` | Yes | Always Sdf. |
 | ` name ` | ` string ` | Yes | The model's name. |
 | ` path ` | ` string ` | Yes | The model folder written. |
-| ` warnings ` | ` array<string> ` | Yes | What the export could not carry over as it is in the design. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the export could not carry over as it is in the design. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` files `

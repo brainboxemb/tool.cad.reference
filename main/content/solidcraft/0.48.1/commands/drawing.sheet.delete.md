@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/drawing.sheet.delete.html"
 }
 
-Delete Sheet
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.sheet.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.sheet.delete.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.sheet.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.sheet.delete.json)
 
 ## Input JSON Schema
 
@@ -57,11 +53,11 @@ What the sheet commands return: the drawing's sheets in order, the new sheet's i
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` sheets ` | ` array<SheetName> ` | Yes |  |
+| ` sheets ` | ` array ` of ([` SheetName `](#output-json-schema-type-sheetname)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` lost ` | ` array<string> ` | No | After a new title block from \`drawing.sheet.set\`, the cells whose typed text it drops: it has no text cell of that name. |
-| ` outside ` | ` array<OutsideResult> ` | No | After a change of paper or title block, the sheet's views whose boundary leaves its drawing space or lies over its title block. None is moved: what goes where stays the drawing's author's choice. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` lost ` | ` array ` of (` string `) | No | After a new title block from \`drawing.sheet.set\`, the cells whose typed text it drops: it has no text cell of that name. |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | After a change of paper or title block, the sheet's views whose boundary leaves its drawing space or lies over its title block. None is moved: what goes where stays the drawing's author's choice. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` sheet ` | ` string \| null ` | No |  |
 
 
@@ -71,7 +67,7 @@ What the sheet commands return: the drawing's sheets in order, the new sheet's i
 
 ### Structure: ` outside `
 
-- ` Array item ` — ` OutsideResult `
+- ` Array item ` — [` OutsideResult `](#output-json-schema-type-outsideresult)
 
 ### Structure: ` param_warnings `
 
@@ -79,11 +75,11 @@ What the sheet commands return: the drawing's sheets in order, the new sheet's i
 
 ### Structure: ` sheets `
 
-- ` Array item ` — ` SheetName `
+- ` Array item ` — [` SheetName `](#output-json-schema-type-sheetname)
 
 ### Referenced types
 
-#### ` BoxResult `
+#### Output JSON Schema type BoxResult
 
 ` object `
 
@@ -91,12 +87,12 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` OutsideResult `
+#### Output JSON Schema type OutsideResult
 
 ` object `
 
@@ -104,13 +100,13 @@ A view whose boundary leaves its sheet's drawing space, and where it sits.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` boundary_mm ` | ` BoxResult ` | Yes |  |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
 | ` view ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |
 
 
-#### ` SheetName `
+#### Output JSON Schema type SheetName
 
 ` object `
 

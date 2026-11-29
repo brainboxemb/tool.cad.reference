@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/select.sharp_edges.html"
 }
 
-Select Sharp Edges
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/select.sharp_edges.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/select.sharp_edges.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/select.sharp_edges.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/select.sharp_edges.json)
 
 ## Input JSON Schema
 
@@ -20,9 +16,9 @@ Select the sharp edges of solid bodies: every edge between two faces whose outwa
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` add ` | ` boolean \| null ` | No | Add to the current selection instead of replacing it. Default: false.; default: ` null ` |
-| ` angle_deg ` | ` number \| null ` | No | The threshold in degrees, 1 to 179: an edge is selected where its faces' normals turn by more than this. Default: 30.; default: ` null `; minimum: ` 1.0 `; maximum: ` 179.0 `; format: ` "double" ` |
-| ` body ` | ` string \| null ` | No | The name of a solid body in the design. Default: every shown solid body.; default: ` null ` |
+| ` add ` | ` boolean \| null ` | No | Add to the current selection instead of replacing it. Default: false. default: ` null ` |
+| ` angle_deg ` | ` number \| null ` | No | The threshold in degrees, 1 to 179: an edge is selected where its faces' normals turn by more than this. Default: 30. default: ` null `; minimum: ` 1.0 `; maximum: ` 179.0 `; format: ` "double" ` |
+| ` body ` | ` string \| null ` | No | The name of a solid body in the design. Default: every shown solid body. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -74,9 +70,9 @@ What \`select.set\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` selected ` | ` integer ` | Yes | How many items are selected now.; minimum: ` 0 `; format: ` "uint" ` |
+| ` selected ` | ` integer ` | Yes | How many items are selected now. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

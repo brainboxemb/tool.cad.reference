@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/browser.ungroup.html"
 }
 
-Ungroup
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/browser.ungroup.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/browser.ungroup.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/browser.ungroup.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/browser.ungroup.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ Remove a group: its items and child groups go up to the group that holds it, or 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` group ` | ` GroupId ` | Yes |  |
+| ` group ` | [` GroupId `](#input-json-schema-type-groupid) | Yes |  |
 
 
 ### Referenced types
 
-#### ` GroupId `
+#### Input JSON Schema type GroupId
 
 ` integer `
 
-A browser group's id (see \`browser.group\`).; minimum: ` 0 `
+A browser group's id (see \`browser.group\`). minimum: ` 0 `
 
 
 ### Exact Input JSON Schema
@@ -67,9 +63,9 @@ What \`browser.ungroup\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` group ` | ` integer ` | Yes | The group that is gone.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` group ` | ` integer ` | Yes | The group that is gone. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

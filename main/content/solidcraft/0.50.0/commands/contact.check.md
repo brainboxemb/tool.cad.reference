@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/contact.check.html"
 }
 
-Check Contact
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/contact.check.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/contact.check.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/contact.check.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/contact.check.json)
 
 ## Input JSON Schema
 
@@ -39,14 +35,14 @@ What \`contact.check\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` collisions ` | ` array<ContactCollision> ` | Yes | The pairs of occurrences in one contact set whose bodies pass through each other now; none while contact is off. |
+| ` collisions ` | ` array ` of ([` ContactCollision `](#output-json-schema-type-contactcollision)) | Yes | The pairs of occurrences in one contact set whose bodies pass through each other now; none while contact is off. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` collisions `
 
-- ` Array item ` — ` ContactCollision `
+- ` Array item ` — [` ContactCollision `](#output-json-schema-type-contactcollision)
 
 ### Structure: ` param_warnings `
 
@@ -54,7 +50,7 @@ What \`contact.check\` returns.
 
 ### Referenced types
 
-#### ` ContactCollision `
+#### Output JSON Schema type ContactCollision
 
 ` object `
 
@@ -64,7 +60,7 @@ Two occurrences whose bodies pass through each other.
 | --- | --- | --- | --- |
 | ` a ` | ` string ` | Yes | The occurrences' names. |
 | ` b ` | ` string ` | Yes |  |
-| ` depth_mm ` | ` number ` | Yes | How deep (mm).; format: ` "double" ` |
+| ` depth_mm ` | ` number ` | Yes | How deep (mm). format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

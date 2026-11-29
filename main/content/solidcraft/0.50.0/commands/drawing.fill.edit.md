@@ -8,34 +8,32 @@
   "url": "/solidcraft/0.50.0/commands/drawing.fill.edit.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.fill.edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.fill.edit.json)
+
 Edit Sheet Fill
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.fill.edit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.fill.edit.json)
 
 ## Input JSON Schema
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` fill ` | ` string ` | Yes |  |
-| ` boundary ` | ` Boundary \| null ` | No |  |
-| ` paint ` | ` Paint \| null ` | No |  |
+| ` boundary ` | [` Boundary `](#input-json-schema-type-boundary) \| ` null ` | No |  |
+| ` paint ` | [` Paint `](#input-json-schema-type-paint) \| ` null ` | No |  |
 
 
 ### Structure: ` boundary `
 
-- ` anyOf 1 ` — ` Boundary `
+- ` anyOf 1 ` — [` Boundary `](#input-json-schema-type-boundary)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` paint `
 
-- ` anyOf 1 ` — ` Paint `
+- ` anyOf 1 ` — [` Paint `](#input-json-schema-type-paint)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Boundary `
+#### Input JSON Schema type Boundary
 
 ` object `
 
@@ -43,13 +41,13 @@ Edit Sheet Fill
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` holes ` | ` array<array<string>> ` | Yes |  |
-| ` outer ` | ` array<string> ` | Yes |  |
+| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes |  |
+| ` outer ` | ` array ` of (` string `) | Yes |  |
 
 
-#### ` Paint `
+#### Input JSON Schema type Paint
 
-` object \| object `
+` object ` \| ` object `
 
 
 
@@ -172,17 +170,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` drawing ` | ` string ` | Yes |  |
-| ` fills ` | ` array<Reading> ` | Yes |  |
+| ` fills ` | ` array ` of ([` Reading `](#output-json-schema-type-reading)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
 ### Structure: ` fills `
 
-- ` Array item ` — ` Reading `
+- ` Array item ` — [` Reading `](#output-json-schema-type-reading)
 
 ### Referenced types
 
-#### ` Boundary `
+#### Output JSON Schema type Boundary
 
 ` object `
 
@@ -190,14 +188,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` holes ` | ` array<array<string>> ` | Yes |  |
-| ` outer ` | ` array<string> ` | Yes |  |
+| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes |  |
+| ` outer ` | ` array ` of (` string `) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Paint `
+#### Output JSON Schema type Paint
 
-` object \| object `
+` object ` \| ` object `
 
 
 
@@ -210,7 +208,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
     - ` pattern ` — ` string ` (required in this object)
     - ` pen_width_mm ` — ` number ` (required in this object): format: ` "double" `
 
-#### ` Reading `
+#### Output JSON Schema type Reading
 
 ` object `
 
@@ -218,17 +216,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` boundary ` | ` Boundary ` | Yes |  |
+| ` boundary ` | [` Boundary `](#output-json-schema-type-boundary) | Yes |  |
 | ` fill ` | ` string ` | Yes |  |
-| ` paint ` | ` Paint ` | Yes |  |
+| ` paint ` | [` Paint `](#output-json-schema-type-paint) | Yes |  |
 | ` sheet ` | ` string ` | Yes |  |
 | ` sketch ` | ` string ` | Yes |  |
-| ` status ` | ` Status ` | Yes |  |
+| ` status ` | [` Status `](#output-json-schema-type-status) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` reason ` | ` string \| null ` | No |  |
 
 
-#### ` Status `
+#### Output JSON Schema type Status
 
 ` string `
 

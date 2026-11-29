@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/occurrence.drag.html"
 }
 
-Drag Occurrence
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/occurrence.drag.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/occurrence.drag.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/occurrence.drag.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/occurrence.drag.json)
 
 ## Input JSON Schema
 
@@ -20,37 +16,37 @@ Drag a placement by \`point - at\`, in world coordinates, and capture its positi
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` Point3 ` | Yes | The grabbed point on the placement, in world coordinates (mm). |
-| ` point ` | ` Point3 ` | Yes | Where that point goes, in world coordinates (mm). |
-| ` continuous ` | ` boolean \| null ` | No | Reply \`continuous\`, for a drag that goes on over several calls (the viewport's). It changes nothing else. Default: \`false\`.; default: ` null ` |
-| ` occurrence ` | ` OccurrenceRef ` | No | The placement, by id or name. Without it, \`path\` names the placement. |
-| ` path ` | ` OccurrencePath ` | No | The placement's exact path, as occurrence ids from the top of the design (1 to 64); with \`occurrence\` it must end in it. |
+| ` at ` | [` Point3 `](#input-json-schema-type-point3) | Yes | The grabbed point on the placement, in world coordinates (mm). |
+| ` point ` | [` Point3 `](#input-json-schema-type-point3) | Yes | Where that point goes, in world coordinates (mm). |
+| ` continuous ` | ` boolean \| null ` | No | Reply \`continuous\`, for a drag that goes on over several calls (the viewport's). It changes nothing else. Default: \`false\`. default: ` null ` |
+| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | No | The placement, by id or name. Without it, \`path\` names the placement. |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The placement's exact path, as occurrence ids from the top of the design (1 to 64); with \`occurrence\` it must end in it. |
 
 
 ### Referenced types
 
-#### ` OccurrencePath `
+#### Input JSON Schema type OccurrencePath
 
-` array<integer> `
+` array ` of (` integer `)
 
-An exact placement path: 1 to 64 occurrence ids from the root down.; minItems: ` 1 `; maxItems: ` 64 `
+An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 
-#### ` OccurrenceRef `
+#### Input JSON Schema type OccurrenceRef
 
 ` number \| string `
 
 An occurrence's id (a number) or its name.
 
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -180,12 +176,12 @@ What \`occurrence.drag\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` continuous ` | ` boolean ` | Yes | What the call gave as \`continuous\`. |
-| ` moved ` | ` array<integer> ` | Yes | The occurrences moved: it first, then those a chain of joints carries with it. |
-| ` occurrence ` | ` integer ` | Yes | The placement dragged, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` path ` | ` array<integer> ` | Yes | Its exact path. |
-| ` translate ` | ` array<number> ` | Yes | How far they moved, \`point - at\` (mm).; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` moved ` | ` array ` of (` integer `) | Yes | The occurrences moved: it first, then those a chain of joints carries with it. |
+| ` occurrence ` | ` integer ` | Yes | The placement dragged, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` path ` | ` array ` of (` integer `) | Yes | Its exact path. |
+| ` translate ` | ` array ` of (` number `) | Yes | How far they moved, \`point - at\` (mm). minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` moved `

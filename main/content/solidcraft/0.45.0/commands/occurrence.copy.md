@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/occurrence.copy.html"
 }
 
-Paste (Instance)
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/occurrence.copy.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/occurrence.copy.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/occurrence.copy.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/occurrence.copy.json)
 
 ## Input JSON Schema
 
@@ -20,54 +16,54 @@ Place a component again (Paste as an instance): a new occurrence of the same com
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` ComponentRef ` | No | The component to place again, by id or name: its first placement is copied. Read only without \`occurrence\`. |
-| ` in_place ` | ` boolean \| null ` | No | \`false\`: the copy has the selected transform within its parent. \`true\`: it sits where the selected placement is in the world, and \`translate\` is along the world axes. Default: \`false\`.; default: ` null ` |
-| ` occurrence ` | ` OccurrenceRef ` | No | The placement to copy, by id or name. When given, \`component\` is not read. |
-| ` parent ` | ` ComponentRef ` | No | The component the copy goes in, by id or name. Default: the copied placement's parent. |
-| ` parent_path ` | ` PlacementPath ` | No | With \`in\_place: true\`: the placement of \`parent\` to place the copy by, as occurrence ids from the top (up to 64; none is the design). A parent placed more than once puts the copy in every instance. Default: the parent's only placement, else the active one. Read only with \`in\_place: true\`. |
-| ` path ` | ` OccurrencePath ` | No | The placement's exact path, as occurrence ids from the top of the design (1 to 64), ending in the placement copied. Needed for a placement inside a component placed more than once, with \`in\_place\`. |
-| ` translate ` | ` Point3 ` | No | Move the copy by this much, in mm (up to 1e9). Default: no move. |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The component to place again, by id or name: its first placement is copied. Read only without \`occurrence\`. |
+| ` in_place ` | ` boolean \| null ` | No | \`false\`: the copy has the selected transform within its parent. \`true\`: it sits where the selected placement is in the world, and \`translate\` is along the world axes. Default: \`false\`. default: ` null ` |
+| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | No | The placement to copy, by id or name. When given, \`component\` is not read. |
+| ` parent ` | [` ComponentRef `](#input-json-schema-type-componentref) | No | The component the copy goes in, by id or name. Default: the copied placement's parent. |
+| ` parent_path ` | [` PlacementPath `](#input-json-schema-type-placementpath) | No | With \`in\_place: true\`: the placement of \`parent\` to place the copy by, as occurrence ids from the top (up to 64; none is the design). A parent placed more than once puts the copy in every instance. Default: the parent's only placement, else the active one. Read only with \`in\_place: true\`. |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The placement's exact path, as occurrence ids from the top of the design (1 to 64), ending in the placement copied. Needed for a placement inside a component placed more than once, with \`in\_place\`. |
+| ` translate ` | [` Point3 `](#input-json-schema-type-point3) | No | Move the copy by this much, in mm (up to 1e9). Default: no move. |
 
 
 ### Referenced types
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
 A component's id (a number) or its name.
 
 
-#### ` OccurrencePath `
+#### Input JSON Schema type OccurrencePath
 
-` array<integer> `
+` array ` of (` integer `)
 
-An exact placement path: 1 to 64 occurrence ids from the root down.; minItems: ` 1 `; maxItems: ` 64 `
+An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 
-#### ` OccurrenceRef `
+#### Input JSON Schema type OccurrenceRef
 
 ` number \| string `
 
 An occurrence's id (a number) or its name.
 
 
-#### ` PlacementPath `
+#### Input JSON Schema type PlacementPath
 
-` array<integer> `
+` array ` of (` integer `)
 
-An exact placement path: up to 64 occurrence ids from the root down; empty for the design itself.; maxItems: ` 64 `
+An exact placement path: up to 64 occurrence ids from the root down; empty for the design itself. maxItems: ` 64 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -217,9 +213,9 @@ What \`occurrence.copy\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component it places, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` occurrence ` | ` integer ` | Yes | The new placement, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` component ` | ` integer ` | Yes | The component it places, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` occurrence ` | ` integer ` | Yes | The new placement, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

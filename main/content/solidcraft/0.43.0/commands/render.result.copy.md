@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/render.result.copy.html"
 }
 
-Copy Render Image
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/render.result.copy.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.result.copy.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/render.result.copy.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.result.copy.json)
 
 ## Input JSON Schema
 
@@ -20,17 +16,17 @@ Copy Render Image (\`render.result.copy\`).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` job ` | ` RenderJob \| null ` | No | The finished job whose image to copy. Without it, or with \`null\`: the selected result. The image may be at most 4096 pixels a side and 4194304 pixels in all. |
+| ` job ` | [` RenderJob `](#input-json-schema-type-renderjob) \| ` null ` | No | The finished job whose image to copy. Without it, or with \`null\`: the selected result. The image may be at most 4096 pixels a side and 4194304 pixels in all. |
 
 
 ### Structure: ` job `
 
-- ` anyOf 1 ` — ` RenderJob `
+- ` anyOf 1 ` — [` RenderJob `](#input-json-schema-type-renderjob)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` RenderJob `
+#### Input JSON Schema type RenderJob
 
 ` object `
 
@@ -38,9 +34,9 @@ A render job, exactly as \`render.start\` returned it. It belongs to the open de
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` generation ` | ` integer ` | Yes | The job's render generation.; minimum: ` 0 ` |
-| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs.; minimum: ` 0 ` |
-| ` session ` | ` integer ` | Yes | The open design's render identity.; minimum: ` 0 ` |
+| ` generation ` | ` integer ` | Yes | The job's render generation. minimum: ` 0 ` |
+| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. minimum: ` 0 ` |
+| ` session ` | ` integer ` | Yes | The open design's render identity. minimum: ` 0 ` |
 
 
 ### Exact Input JSON Schema
@@ -105,8 +101,8 @@ What \`render.result.copy\` returns. The app copies the image; a script gets its
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` frame ` | ` Frame ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` frame ` | [` Frame `](#output-json-schema-type-frame) | Yes |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -115,7 +111,7 @@ What \`render.result.copy\` returns. The app copies the image; a script gets its
 
 ### Referenced types
 
-#### ` Frame `
+#### Output JSON Schema type Frame
 
 ` object `
 
@@ -128,14 +124,14 @@ A finished image.
 | ` encoding ` | ` string ` | Yes | Its PNG's colour encoding: \`srgb\`. |
 | ` executor ` | ` string ` | Yes |  |
 | ` height ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` job ` | ` RenderJob ` | Yes | The job that made it. |
-| ` png_bytes ` | ` integer ` | Yes | The length of its PNG, in bytes.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | Yes | The job that made it. |
+| ` png_bytes ` | ` integer ` | Yes | The length of its PNG, in bytes. minimum: ` 0 `; format: ` "uint64" ` |
 | ` png_sha256 ` | ` string ` | Yes | The SHA-256 of its PNG, in lowercase hex. |
-| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` width ` | ` integer ` | Yes | Its size, in pixels.; minimum: ` 0 `; format: ` "uint32" ` |
+| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. minimum: ` 0 `; format: ` "uint64" ` |
+| ` width ` | ` integer ` | Yes | Its size, in pixels. minimum: ` 0 `; format: ` "uint32" ` |
 
 
-#### ` RenderJob `
+#### Output JSON Schema type RenderJob
 
 ` object `
 
@@ -143,9 +139,9 @@ A render job, exactly as \`render.start\` returned it. It belongs to the open de
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` generation ` | ` integer ` | Yes | The job's render generation.; minimum: ` 0 ` |
-| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs.; minimum: ` 0 ` |
-| ` session ` | ` integer ` | Yes | The open design's render identity.; minimum: ` 0 ` |
+| ` generation ` | ` integer ` | Yes | The job's render generation. minimum: ` 0 ` |
+| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. minimum: ` 0 ` |
+| ` session ` | ` integer ` | Yes | The open design's render identity. minimum: ` 0 ` |
 
 
 ### Exact Output JSON Schema

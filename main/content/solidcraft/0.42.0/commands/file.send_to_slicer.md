@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.42.0/commands/file.send_to_slicer.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/file.send_to_slicer.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/file.send_to_slicer.json)
+
 Send to Slicer
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/file.send_to_slicer.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/file.send_to_slicer.json)
 
 ## Input JSON Schema
 

@@ -25,7 +25,7 @@ Moves an occurrence (with \`with\`, several of the same parent, in that order) t
 | ` cmd ` | ` "reorder_occurrence" ` | Yes |  |
 | ` index ` | ` integer ` | Yes | Its new place among its parent's occurrences, counted without those moved (0: first); minimum: ` 0 ` |
 | ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |
-| ` with ` | ` array<string> ` | No | Other occurrences of the same parent that go after it, in this order; default: ` [] ` |
+| ` with ` | ` array ` of (` string `) | No | Other occurrences of the same parent that go after it, in this order; default: ` [] ` |
 
 
 ### Structure: ` with `

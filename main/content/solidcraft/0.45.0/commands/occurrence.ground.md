@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/occurrence.ground.html"
 }
 
-Ground
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/occurrence.ground.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/occurrence.ground.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/occurrence.ground.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/occurrence.ground.json)
 
 ## Input JSON Schema
 
@@ -20,22 +16,22 @@ Ground a placement, or let it go (a grounded part stays where it is when joints 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` occurrence ` | ` OccurrenceRef ` | Yes | The occurrence, by id or name. |
-| ` grounded ` | ` boolean \| null ` | No | \`true\` grounds it, \`false\` frees it. Default: toggle.; default: ` null ` |
-| ` path ` | ` OccurrencePath ` | No | The occurrence's exact placement, as occurrence ids from the top of the design (1 to 64), ending in \`occurrence\`. It is only checked. |
+| ` occurrence ` | [` OccurrenceRef `](#input-json-schema-type-occurrenceref) | Yes | The occurrence, by id or name. |
+| ` grounded ` | ` boolean \| null ` | No | \`true\` grounds it, \`false\` frees it. Default: toggle. default: ` null ` |
+| ` path ` | [` OccurrencePath `](#input-json-schema-type-occurrencepath) | No | The occurrence's exact placement, as occurrence ids from the top of the design (1 to 64), ending in \`occurrence\`. It is only checked. |
 
 
 ### Referenced types
 
-#### ` OccurrencePath `
+#### Input JSON Schema type OccurrencePath
 
-` array<integer> `
+` array ` of (` integer `)
 
-An exact placement path: 1 to 64 occurrence ids from the root down.; minItems: ` 1 `; maxItems: ` 64 `
+An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 
-#### ` OccurrenceRef `
+#### Input JSON Schema type OccurrenceRef
 
 ` number \| string `
 
@@ -103,28 +99,28 @@ What \`occurrence.ground\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` conflicts ` | ` array<JointProblem> ` | Yes | The joints that disagree with the placement found through others. |
-| ` errors ` | ` array<JointProblem> ` | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
 | ` grounded ` | ` boolean ` | Yes | Whether it is grounded now. |
-| ` moved ` | ` array<string> ` | Yes | Names of occurrences whose world placement changed in the solve (their first path when nested in a component placed more than once). Empty also when already correctly placed. |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` transform ` | ` array<array<number>> ` | Yes | The resulting placement within its parent, in the design's column-major matrix form.; minItems: ` 4 `; maxItems: ` 4 ` |
+| ` moved ` | ` array ` of (` string `) | Yes | Names of occurrences whose world placement changed in the solve (their first path when nested in a component placed more than once). Empty also when already correctly placed. |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` transform ` | ` array ` of (` array ` of (` number `)) | Yes | The resulting placement within its parent, in the design's column-major matrix form. minItems: ` 4 `; maxItems: ` 4 ` |
 | ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
 | ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` conflicts `
 
-- ` Array item ` — ` JointProblem `
+- ` Array item ` — [` JointProblem `](#output-json-schema-type-jointproblem)
 
 ### Structure: ` dof `
 
-- ` Array item ` — ` OccurrenceDof `
+- ` Array item ` — [` OccurrenceDof `](#output-json-schema-type-occurrencedof)
 
 ### Structure: ` errors `
 
-- ` Array item ` — ` JointProblem `
+- ` Array item ` — [` JointProblem `](#output-json-schema-type-jointproblem)
 
 ### Structure: ` fixed `
 
@@ -140,12 +136,12 @@ What \`occurrence.ground\` returns.
 
 ### Structure: ` transform `
 
-- ` Array item ` — ` array<number> `: minItems: ` 4 `; maxItems: ` 4 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 4 `; maxItems: ` 4 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 ### Referenced types
 
-#### ` JointProblem `
+#### Output JSON Schema type JointProblem
 
 ` object `
 
@@ -153,12 +149,12 @@ A joint the solve reports: its id, name and why.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The joint's name. |
 | ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
 
 
-#### ` OccurrenceDof `
+#### Output JSON Schema type OccurrenceDof
 
 ` object `
 
@@ -166,8 +162,8 @@ The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root).; minimum: ` 0 `; format: ` "uint64" ` |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Exact Output JSON Schema

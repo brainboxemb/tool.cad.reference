@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/view.status_details.html"
 }
 
-Viewport Status Details
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/view.status_details.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.status_details.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/view.status_details.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/view.status_details.json)
 
 ## Input JSON Schema
 
@@ -37,19 +33,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` continuity ` | ` array<ContinuityDetail> ` | Yes |  |
+| ` continuity ` | ` array ` of ([` ContinuityDetail `](#output-json-schema-type-continuitydetail)) | Yes |  |
 | ` document_id ` | ` string ` | Yes |  |
-| ` items ` | ` array<StatusDetailItem> ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` items ` | ` array ` of ([` StatusDetailItem `](#output-json-schema-type-statusdetailitem)) | Yes |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` continuity `
 
-- ` Array item ` — ` ContinuityDetail `
+- ` Array item ` — [` ContinuityDetail `](#output-json-schema-type-continuitydetail)
 
 ### Structure: ` items `
 
-- ` Array item ` — ` StatusDetailItem `
+- ` Array item ` — [` StatusDetailItem `](#output-json-schema-type-statusdetailitem)
 
 ### Structure: ` param_warnings `
 
@@ -57,7 +53,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Referenced types
 
-#### ` ContinuityDetail `
+#### Output JSON Schema type ContinuityDetail
 
 ` object `
 
@@ -68,33 +64,33 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` angle_tolerance_deg ` | ` number ` | Yes | format: ` "double" ` |
 | ` body ` | ` string ` | Yes |  |
 | ` current ` | ` boolean ` | Yes | True only while the exact evaluated geometry and occurrence placement still exist. |
-| ` curvature_jump_at ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` curvature_jump_at ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` curvature_jump_fraction ` | ` number ` | Yes | format: ` "double" ` |
 | ` curvature_jump_per_mm ` | ` number ` | Yes | format: ` "double" ` |
 | ` curvature_tolerance_per_mm ` | ` number ` | Yes | format: ` "double" ` |
 | ` edge ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` gap_at ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` gap_at ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` gap_fraction ` | ` number ` | Yes | format: ` "double" ` |
 | ` gap_mm ` | ` number ` | Yes | format: ` "double" ` |
 | ` gap_tolerance_mm ` | ` number ` | Yes | format: ` "double" ` |
 | ` length_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` normal_angle_at ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` normal_angle_at ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` normal_angle_deg ` | ` number ` | Yes | format: ` "double" ` |
 | ` normal_angle_fraction ` | ` number ` | Yes | format: ` "double" ` |
 | ` samples ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` skipped ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` unmeasured ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` verdict ` | ` ContinuityVerdict ` | Yes |  |
+| ` verdict ` | [` ContinuityVerdict `](#output-json-schema-type-continuityverdict) | Yes |  |
 
 
-#### ` ContinuityVerdict `
+#### Output JSON Schema type ContinuityVerdict
 
 ` string `
 
 enum: ` ["smooth", "curvature_jump", "sharp", "gap"] `
 
 
-#### ` StatusClear `
+#### Output JSON Schema type StatusClear
 
 ` object `
 
@@ -103,10 +99,10 @@ An executable request that ends this effect, through the same command as other c
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` command ` | ` string ` | Yes |  |
-| ` params ` | ` StatusClearParams ` | Yes |  |
+| ` params ` | [` StatusClearParams `](#output-json-schema-type-statusclearparams) | Yes |  |
 
 
-#### ` StatusClearParams `
+#### Output JSON Schema type StatusClearParams
 
 ` object `
 
@@ -117,7 +113,7 @@ An executable request that ends this effect, through the same command as other c
 | ` clear ` | ` boolean ` | Yes |  |
 
 
-#### ` StatusDetailItem `
+#### Output JSON Schema type StatusDetailItem
 
 ` object `
 
@@ -126,19 +122,19 @@ An executable request that ends this effect, through the same command as other c
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` has_details ` | ` boolean ` | Yes |  |
-| ` source ` | ` StatusItem ` | Yes |  |
+| ` source ` | [` StatusItem `](#output-json-schema-type-statusitem) | Yes |  |
 
 
-#### ` StatusId `
+#### Output JSON Schema type StatusId
 
-` string \| "continuity" `
+` string ` \| ` "continuity" `
 
 Stable identity of an effect slot, retained when its analysis is replaced.
 
 - ` oneOf 1 ` — ` string `: enum: ` ["surface_analysis", "section"] `
 - ` oneOf 2 ` — ` "continuity" `: Independent Continuity slot when the compatibility policy is enabled.
 
-#### ` StatusItem `
+#### Output JSON Schema type StatusItem
 
 ` object `
 
@@ -146,24 +142,24 @@ Stable identity of an effect slot, retained when its analysis is replaced.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` clear ` | ` StatusClear ` | Yes |  |
+| ` clear ` | [` StatusClear `](#output-json-schema-type-statusclear) | Yes |  |
 | ` command ` | ` string ` | Yes | Source command ID, whose catalog label consumers can translate. |
 | ` has_key ` | ` boolean ` | Yes |  |
-| ` id ` | ` StatusId ` | Yes |  |
-| ` kind ` | ` StatusKind ` | Yes |  |
-| ` setting ` | ` StatusSetting ` | Yes |  |
+| ` id ` | [` StatusId `](#output-json-schema-type-statusid) | Yes |  |
+| ` kind ` | [` StatusKind `](#output-json-schema-type-statuskind) | Yes |  |
+| ` setting ` | [` StatusSetting `](#output-json-schema-type-statussetting) | Yes |  |
 
 
-#### ` StatusKind `
+#### Output JSON Schema type StatusKind
 
 ` string `
 
 enum: ` ["mode", "result", "attention"] `
 
 
-#### ` StatusSetting `
+#### Output JSON Schema type StatusSetting
 
-` object \| object \| object \| object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 Structured settings, without unit formatting or translated text.
 
@@ -171,27 +167,27 @@ Structured settings, without unit formatting or translated text.
     - ` stripes ` — ` number ` (required in this object): format: ` "double" `
     - ` type ` — ` "zebra" ` (required in this object)
 - ` oneOf 2 ` — ` object `
-    - ` angle_deg ` — ` number ` (required in this object): The stored Draft threshold is in degrees.; format: ` "double" `
-    - ` pull ` — ` array<number> ` (required in this object): Normalised pull direction.; minItems: ` 3 `; maxItems: ` 3 `
+    - ` angle_deg ` — ` number ` (required in this object): The stored Draft threshold is in degrees. format: ` "double" `
+    - ` pull ` — ` array ` of (` number `) (required in this object): Normalised pull direction. minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "draft" ` (required in this object)
 - ` oneOf 3 ` — ` object `
     - ` type ` — ` "environment" ` (required in this object)
 - ` oneOf 4 ` — ` object `
-    - ` direction ` — ` array<number> ` (required in this object): Normalised direction from which the tool approaches.; minItems: ` 3 `; maxItems: ` 3 `
+    - ` direction ` — ` array ` of (` number `) (required in this object): Normalised direction from which the tool approaches. minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "accessibility" ` (required in this object)
 - ` oneOf 5 ` — ` object `
     - ` radius_mm ` — ` number ` (required in this object): format: ` "double" `
     - ` type ` — ` "curvature" ` (required in this object)
 - ` oneOf 6 ` — ` object `
-    - ` edge_count ` — ` integer ` (required in this object): Number of persistent seam records currently shaded.; minimum: ` 0 `; format: ` "uint" `
+    - ` edge_count ` — ` integer ` (required in this object): Number of persistent seam records currently shaded. minimum: ` 0 `; format: ` "uint" `
     - ` type ` — ` "continuity" ` (required in this object)
 - ` oneOf 7 ` — ` object `
     - ` hatch ` — ` boolean ` (required in this object)
-    - ` normal ` — ` array<number> ` (required in this object): Normalised world-space plane normal.; minItems: ` 3 `; maxItems: ` 3 `
+    - ` normal ` — ` array ` of (` number `) (required in this object): Normalised world-space plane normal. minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
-    - ` origin_mm ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` origin_mm ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "section" ` (required in this object)
 

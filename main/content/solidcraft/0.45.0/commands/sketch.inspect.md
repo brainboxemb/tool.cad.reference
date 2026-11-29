@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/sketch.inspect.html"
 }
 
-Inspect Sketch
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.inspect.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.inspect.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.inspect.json)
 
 ## Input JSON Schema
 
@@ -20,19 +16,19 @@ Read a sketch: its curves, points, constraints, profiles, links and 3D curves, w
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch. Default (also \`null\`): the one being edited. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default (also \`null\`): the one being edited. |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 A sketch's feature id (a number, never a name) or its name.
 
@@ -87,35 +83,35 @@ What \`sketch.inspect\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<SketchConstraint> ` | Yes |  |
-| ` curves ` | ` array<SketchCurve> ` | Yes |  |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom (0: fully constrained).; minimum: ` 0 `; format: ` "uint" ` |
-| ` failing ` | ` array<string> ` | Yes | The constraints still violated after a failed solve. |
+| ` constraints ` | ` array ` of ([` SketchConstraint `](#output-json-schema-type-sketchconstraint)) | Yes |  |
+| ` curves ` | ` array ` of ([` SketchCurve `](#output-json-schema-type-sketchcurve)) | Yes |  |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom (0: fully constrained). minimum: ` 0 `; format: ` "uint" ` |
+| ` failing ` | ` array ` of (` string `) | Yes | The constraints still violated after a failed solve. |
 | ` fully_constrained ` | ` boolean ` | Yes |  |
-| ` id ` | ` integer ` | Yes | The sketch's feature id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` links ` | ` array<object> ` | Yes | Links to geometry outside the sketch (projections, intersections, includes), as saved. |
+| ` id ` | ` integer ` | Yes | The sketch's feature id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` links ` | ` array ` of (` object `) | Yes | Links to geometry outside the sketch (projections, intersections, includes), as saved. |
 | ` name ` | ` string ` | Yes |  |
-| ` planar_dof ` | ` integer ` | Yes | The planar sketch's own degrees of freedom, its drawn 3D curves' left out (#10608).; minimum: ` 0 `; format: ` "uint" ` |
-| ` plane ` | ` SketchPlaneReply ` | Yes | The evaluated plane in its component's coordinates, including resolved face attachments. |
-| ` points ` | ` array<SketchPoint> ` | Yes |  |
-| ` profiles ` | ` array<SketchProfile> ` | Yes |  |
-| ` profiles_3d ` | ` array<object> ` | Yes | Planar closed loops the 3D sketch curves take part in, in planes of their own (#741): each has \`index\`, \`area\_mm2\`, \`plane\` (origin and unit normal), \`centroid\`, \`curves\`, \`holes\`. |
-| ` status ` | ` SketchStatus ` | Yes |  |
+| ` planar_dof ` | ` integer ` | Yes | The planar sketch's own degrees of freedom, its drawn 3D curves' left out (#10608). minimum: ` 0 `; format: ` "uint" ` |
+| ` plane ` | [` SketchPlaneReply `](#output-json-schema-type-sketchplanereply) | Yes | The evaluated plane in its component's coordinates, including resolved face attachments. |
+| ` points ` | ` array ` of ([` SketchPoint `](#output-json-schema-type-sketchpoint)) | Yes |  |
+| ` profiles ` | ` array ` of ([` SketchProfile `](#output-json-schema-type-sketchprofile)) | Yes |  |
+| ` profiles_3d ` | ` array ` of (` object `) | Yes | Planar closed loops the 3D sketch curves take part in, in planes of their own (#741): each has \`index\`, \`area\_mm2\`, \`plane\` (origin and unit normal), \`centroid\`, \`curves\`, \`holes\`. |
+| ` status ` | [` SketchStatus `](#output-json-schema-type-sketchstatus) | Yes |  |
 | ` visible ` | ` boolean ` | Yes | Whether it is shown. |
-| ` wire_constraints ` | ` array<object> ` | Yes | The 3D constraints and dimensions, as saved. |
-| ` wires ` | ` array<SketchWire> ` | Yes | Its 3D curves. |
+| ` wire_constraints ` | ` array ` of (` object `) | Yes | The 3D constraints and dimensions, as saved. |
+| ` wires ` | ` array ` of ([` SketchWire `](#output-json-schema-type-sketchwire)) | Yes | Its 3D curves. |
 | ` wires_solve ` | ` object \| null ` | Yes | The 3D constraints' solve (#10608): \`\{ok, dof, failing, ...\}\`, or null for a sketch with no drawn 3D curves. Its freedoms are counted in \`dof\`. |
-| ` world_plane ` | ` SketchPlaneReply ` | Yes | The frame used by \`points\[\].world\`, including pending moves and the active authoring path. Without an explicit authoring path for the sketch's component, uses its first placement. If the placed model has no copy of the sketch, uses the component-local \`plane\`, as the points do. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` world_plane ` | [` SketchPlaneReply `](#output-json-schema-type-sketchplanereply) | Yes | The frame used by \`points\[\].world\`, including pending moves and the active authoring path. Without an explicit authoring path for the sketch's component, uses its first placement. If the placed model has no copy of the sketch, uses the component-local \`plane\`, as the points do. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `
 
-- ` Array item ` — ` SketchConstraint `
+- ` Array item ` — [` SketchConstraint `](#output-json-schema-type-sketchconstraint)
 
 ### Structure: ` curves `
 
-- ` Array item ` — ` SketchCurve `
+- ` Array item ` — [` SketchCurve `](#output-json-schema-type-sketchcurve)
 
 ### Structure: ` failing `
 
@@ -131,11 +127,11 @@ What \`sketch.inspect\` returns.
 
 ### Structure: ` points `
 
-- ` Array item ` — ` SketchPoint `
+- ` Array item ` — [` SketchPoint `](#output-json-schema-type-sketchpoint)
 
 ### Structure: ` profiles `
 
-- ` Array item ` — ` SketchProfile `
+- ` Array item ` — [` SketchProfile `](#output-json-schema-type-sketchprofile)
 
 ### Structure: ` profiles_3d `
 
@@ -147,11 +143,11 @@ What \`sketch.inspect\` returns.
 
 ### Structure: ` wires `
 
-- ` Array item ` — ` SketchWire `
+- ` Array item ` — [` SketchWire `](#output-json-schema-type-sketchwire)
 
 ### Referenced types
 
-#### ` PointFixedBy `
+#### Output JSON Schema type PointFixedBy
 
 ` object `
 
@@ -163,7 +159,7 @@ The expressions that place a point, over the design's parameters.
 | ` y ` | ` string \| null ` | No | The y coordinate's expression; absent when y is a plain number. |
 
 
-#### ` SketchConstraint `
+#### Output JSON Schema type SketchConstraint
 
 ` object `
 
@@ -177,9 +173,9 @@ A constraint or dimension: its id, its kind's name and the kind's own fields (\`
 | ` param ` | ` string \| null ` | No | For a dimension: the parameter that drives it. |
 
 
-#### ` SketchCurve `
+#### Output JSON Schema type SketchCurve
 
-` object \| object \| object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 A curve of a sketch: its id, what it is and how it is held.
 
@@ -192,7 +188,7 @@ A curve of a sketch: its id, what it is and how it is held.
 | ` link ` | ` string \| null ` | No | For a linked curve: the link that owns it. |
 
 
-#### ` SketchPlaneReply `
+#### Output JSON Schema type SketchPlaneReply
 
 ` object `
 
@@ -200,12 +196,12 @@ A sketch plane: its origin and orthonormal axes. Its normal is \`x\_dir\` crosse
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` origin ` | ` array<number> ` | Yes | The sketch origin, in mm.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x_dir ` | ` array<number> ` | Yes | Sketch X, a unit direction.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` y_dir ` | ` array<number> ` | Yes | Sketch Y, a unit direction perpendicular to X.; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | The sketch origin, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x_dir ` | ` array ` of (` number `) | Yes | Sketch X, a unit direction. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` y_dir ` | ` array ` of (` number `) | Yes | Sketch Y, a unit direction perpendicular to X. minItems: ` 3 `; maxItems: ` 3 ` |
 
 
-#### ` SketchPoint `
+#### Output JSON Schema type SketchPoint
 
 ` object `
 
@@ -213,16 +209,16 @@ A point of a sketch.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array<number> ` | Yes | Its position \`\[x, y\]\` in the sketch's plane (mm).; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | Yes | Its position \`\[x, y\]\` in the sketch's plane (mm). minItems: ` 2 `; maxItems: ` 2 ` |
 | ` fixed ` | ` boolean ` | Yes | Whether it is locked (fixed, or linked). |
 | ` fully_constrained ` | ` boolean ` | Yes |  |
 | ` id ` | ` string ` | Yes |  |
 | ` link ` | ` string \| null ` | Yes | For a linked point: the link that owns it; \`null\` otherwise. |
-| ` world ` | ` array<number> ` | Yes | Where that is in the design (mm).; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` fixed_by ` | ` PointFixedBy \| null ` | No | For a point placed by parameters: the expressions that place it (a coordinate without one is the number in \`at\`). Such a point is \`fixed\` and follows them; release it with \`sketch.constraint.fix\` and \`fixed: false\`. Absent otherwise. |
+| ` world ` | ` array ` of (` number `) | Yes | Where that is in the design (mm). minItems: ` 3 `; maxItems: ` 3 ` |
+| ` fixed_by ` | [` PointFixedBy `](#output-json-schema-type-pointfixedby) \| ` null ` | No | For a point placed by parameters: the expressions that place it (a coordinate without one is the number in \`at\`). Such a point is \`fixed\` and follows them; release it with \`sketch.constraint.fix\` and \`fixed: false\`. Absent otherwise. |
 
 
-#### ` SketchProfile `
+#### Output JSON Schema type SketchProfile
 
 ` object `
 
@@ -231,20 +227,20 @@ A region the sketch closes.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` area_mm2 ` | ` number ` | Yes | format: ` "double" ` |
-| ` centroid_sketch ` | ` array<number> ` | Yes | Its centroid \`\[x, y\]\` in the sketch's plane.; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` curves ` | ` array<string> ` | Yes | The curves of its outer loop, each once, in loop order. |
-| ` holes ` | ` array<array<string>> ` | Yes | The curves of each hole's loop. |
+| ` centroid_sketch ` | ` array ` of (` number `) | Yes | Its centroid \`\[x, y\]\` in the sketch's plane. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` curves ` | ` array ` of (` string `) | Yes | The curves of its outer loop, each once, in loop order. |
+| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes | The curves of each hole's loop. |
 | ` index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 
 
-#### ` SketchStatus `
+#### Output JSON Schema type SketchStatus
 
 ` string `
 
-Whether a sketch's constraints solved.; enum: ` ["solved", "failed"] `
+Whether a sketch's constraints solved. enum: ` ["solved", "failed"] `
 
 
-#### ` SketchWire `
+#### Output JSON Schema type SketchWire
 
 ` object `
 
@@ -252,15 +248,15 @@ A 3D curve a sketch carries.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` arc ` | ` WireArcInfo \| null ` | Yes | For an exact circular arc: its geometry; \`null\` otherwise. |
+| ` arc ` | [` WireArcInfo `](#output-json-schema-type-wirearcinfo) \| ` null ` | Yes | For an exact circular arc: its geometry; \`null\` otherwise. |
 | ` end ` | ` array \| null ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` id ` | ` string ` | Yes |  |
 | ` link ` | ` string \| null ` | Yes | For a linked curve: the link that owns it; \`null\` otherwise. |
-| ` points ` | ` integer ` | Yes | How many points its polyline has.; minimum: ` 0 `; format: ` "uint" ` |
+| ` points ` | ` integer ` | Yes | How many points its polyline has. minimum: ` 0 `; format: ` "uint" ` |
 | ` start ` | ` array \| null ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
-#### ` SplineTangentHandle `
+#### Output JSON Schema type SplineTangentHandle
 
 ` object `
 
@@ -273,7 +269,7 @@ A fit spline's tangent handle (#6502).
 | ` point ` | ` string ` | Yes | The handle's end point. |
 
 
-#### ` WireArcInfo `
+#### Output JSON Schema type WireArcInfo
 
 ` object `
 
@@ -281,11 +277,11 @@ An exact circular arc of a 3D curve.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` center ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` end ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` end ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` radius ` | ` number ` | Yes | format: ` "double" ` |
-| ` start ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` sweep_deg ` | ` number ` | Yes | Its sweep (degrees).; format: ` "double" ` |
+| ` start ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` sweep_deg ` | ` number ` | Yes | Its sweep (degrees). format: ` "double" ` |
 
 
 ### Exact Output JSON Schema

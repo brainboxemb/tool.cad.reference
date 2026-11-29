@@ -24,7 +24,7 @@ Deletes parts of a cut sheet. Its reference: model\_reference \{"command": "dele
 | --- | --- | --- | --- |
 | ` cmd ` | ` "delete_cut_sheet_parts" ` | Yes |  |
 | ` drawing ` | ` string ` | Yes | The cut sheet: its id (D1) or name |
-| ` parts ` | ` array<integer> ` | Yes | The parts by their ids; minItems: ` 1 ` |
+| ` parts ` | ` array ` of (` integer `) | Yes | The parts by their ids; minItems: ` 1 ` |
 
 
 ### Structure: ` parts `

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/sheet.fold.html"
 }
 
-Fold
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/sheet.fold.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sheet.fold.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sheet.fold.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sheet.fold.json)
 
 ## Input JSON Schema
 
@@ -20,122 +16,122 @@ Fold a sheet along a line on its top or bottom face: a sketch line (followed whe
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` angle ` | ` AngleExpr \| null ` | No | The bend angle. Default: 90 deg. |
-| ` body ` | ` string \| null ` | No | The sheet metal body. Default: the sheet with an edge nearest the line's middle.; default: ` null ` |
-| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
-| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
-| ` curve ` | ` string \| null ` | No | The fold line: a line of \`sketch\`, by id. Required unless \`points\` is given; ignored then.; default: ` null ` |
-| ` fixed ` | ` FixedPoint ` | No | A point on the side that stays, on the sheet. Default: the larger side (on a flange, the side toward its own bend). |
-| ` flip ` | ` boolean \| null ` | No | Fold the other way. Default: false.; default: ` null ` |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
-| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
-| ` points ` | ` FoldPoints ` | No | The fold line's two ends, instead of \`sketch\` and \`curve\`. |
-| ` position ` | ` FoldPosition \| null ` | No | Where the line sits in the bend zone: its centre (centerline), its start or end, from the side that stays, or the mould line (mould: where the outer faces meet). Default: centerline. |
-| ` radius ` | ` LengthExpr \| null ` | No | The inner bend radius. Default: the sheet's rule's. |
-| ` sketch ` | ` SketchRef ` | No | The sketch holding the fold line, by id or name. Required unless \`points\` is given; ignored then. |
+| ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | The bend angle. Default: 90 deg. |
+| ` body ` | ` string \| null ` | No | The sheet metal body. Default: the sheet with an edge nearest the line's middle. default: ` null ` |
+| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
+| ` curve ` | ` string \| null ` | No | The fold line: a line of \`sketch\`, by id. Required unless \`points\` is given; ignored then. default: ` null ` |
+| ` fixed ` | [` FixedPoint `](#input-json-schema-type-fixedpoint) | No | A point on the side that stays, on the sheet. Default: the larger side (on a flange, the side toward its own bend). |
+| ` flip ` | ` boolean \| null ` | No | Fold the other way. Default: false. default: ` null ` |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` points ` | [` FoldPoints `](#input-json-schema-type-foldpoints) | No | The fold line's two ends, instead of \`sketch\` and \`curve\`. |
+| ` position ` | [` FoldPosition `](#input-json-schema-type-foldposition) \| ` null ` | No | Where the line sits in the bend zone: its centre (centerline), its start or end, from the side that stays, or the mould line (mould: where the outer faces meet). Default: centerline. |
+| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The inner bend radius. Default: the sheet's rule's. |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch holding the fold line, by id or name. Required unless \`points\` is given; ignored then. |
 
 
 ### Structure: ` angle `
 
-- ` anyOf 1 ` — ` AngleExpr `
+- ` anyOf 1 ` — [` AngleExpr `](#input-json-schema-type-angleexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` body_names `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` participants `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` position `
 
-- ` anyOf 1 ` — ` FoldPosition `
+- ` anyOf 1 ` — [` FoldPosition `](#input-json-schema-type-foldposition)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` radius `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` AngleExpr `
+#### Input JSON Schema type AngleExpr
 
-` number \| string `
+` number ` \| ` string `
 
 An angle: a number of degrees, or an expression such as "30 deg" or "a / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` FixedPoint `
+#### Input JSON Schema type FixedPoint
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` FoldPoints `
+#### Input JSON Schema type FoldPoints
 
-` array<Point3> `
+` array ` of ([` Point3 `](#input-json-schema-type-point3))
 
-The fold line's two ends, in mm.; minItems: ` 2 `; maxItems: ` 2 `
+The fold line's two ends, in mm. minItems: ` 2 `; maxItems: ` 2 `
 
-- ` Array item ` — ` Point3 `
+- ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
 
-#### ` FoldPosition `
+#### Input JSON Schema type FoldPosition
 
 ` string `
 
-centerline, start, end or mould (or mold), in any case.; pattern: ` "^([Cc][Ee][Nn][Tt][Ee][Rr][Ll][Ii][Nn][Ee]\|[Ss][Tt][Aa][Rr][Tt]\|[Ee][Nn][Dd]\|[Mm][Oo][Uu][Ll][Dd]\|[Mm][Oo][Ll][Dd])$" `
+centerline, start, end or mould (or mold), in any case. pattern: ` "^([Cc][Ee][Nn][Tt][Ee][Rr][Ll][Ii][Nn][Ee]\|[Ss][Tt][Aa][Rr][Tt]\|[Ee][Nn][Dd]\|[Mm][Oo][Uu][Ll][Dd]\|[Mm][Oo][Ll][Dd])$" `
 
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchRef `
+#### Input JSON Schema type SketchRef
 
 ` number \| string `
 
 A sketch's feature id (a number) or its name.
 
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -417,16 +413,16 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -443,7 +439,7 @@ What a feature command returns.
 
 ### Structure: ` notice `
 
-- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 1 ` — [` FeatureNotice `](#output-json-schema-type-featurenotice)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -456,7 +452,7 @@ What a feature command returns.
 
 ### Referenced types
 
-#### ` FeatureNotice `
+#### Output JSON Schema type FeatureNotice
 
 ` object `
 
@@ -464,12 +460,12 @@ Something a feature's result tells the user without stopping them, with an actio
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
 | ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
 | ` message ` | ` string ` | Yes | The text to show. |
 
 
-#### ` NoticeAction `
+#### Output JSON Schema type NoticeAction
 
 ` object `
 

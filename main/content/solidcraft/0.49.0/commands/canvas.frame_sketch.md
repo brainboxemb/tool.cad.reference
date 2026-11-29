@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/canvas.frame_sketch.html"
 }
 
-Frame Sketch
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/canvas.frame_sketch.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/canvas.frame_sketch.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/canvas.frame_sketch.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/canvas.frame_sketch.json)
 
 ## Input JSON Schema
 
@@ -20,13 +16,13 @@ Draw a construction rectangle exactly around a canvas or decal image and anchor 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` canvas ` | ` CanvasRef ` | Yes | The canvas, by id or name. |
-| ` name ` | ` string \| null ` | No | The new sketch's name, when no sketch is being edited. Default: \`\<the canvas's name\> frame\`.; default: ` null ` |
+| ` canvas ` | [` CanvasRef `](#input-json-schema-type-canvasref) | Yes | The canvas, by id or name. |
+| ` name ` | ` string \| null ` | No | The new sketch's name, when no sketch is being edited. Default: \`\<the canvas's name\> frame\`. default: ` null ` |
 
 
 ### Referenced types
 
-#### ` CanvasRef `
+#### Input JSON Schema type CanvasRef
 
 ` number \| string `
 
@@ -81,12 +77,12 @@ What \`canvas.frame\_sketch\` returns.
 | --- | --- | --- | --- |
 | ` bottom_left ` | ` string ` | Yes | The ids of the rectangle's points at the image's bottom-left, bottom-right and top-left corners. |
 | ` bottom_right ` | ` string ` | Yes |  |
-| ` canvas ` | ` integer ` | Yes | The canvas, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` canvas ` | ` integer ` | Yes | The canvas, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | Its name. |
-| ` sketch ` | ` integer ` | Yes | The sketch holding the rectangle, by feature id: the one being edited, or the new one.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` sketch ` | ` integer ` | Yes | The sketch holding the rectangle, by feature id: the one being edited, or the new one. minimum: ` 0 `; format: ` "uint64" ` |
 | ` top_left ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -29,7 +29,7 @@ Pins a comment to another target. Result: changed. Its reference: model\_referen
 
 ### Structure: ` target `
 
-- ` at ` — ` array<number> `: A free point, mm; minItems: ` 3 `; maxItems: ` 3 `
+- ` at ` — ` array ` of (` number `): A free point, mm; minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` body ` — ` string `: A body (F2.b0)
 - ` component ` — ` string \| null `: The component a free point is in; left out, "" or null: the root

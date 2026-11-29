@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/component.capture_position.html"
 }
 
-Capture Position
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/component.capture_position.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/component.capture_position.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/component.capture_position.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/component.capture_position.json)
 
 ## Input JSON Schema
 
@@ -39,9 +35,9 @@ What \`component.capture\_position\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` captured ` | ` integer ` | Yes | How many pending moves became the occurrences' placements.; minimum: ` 0 `; format: ` "uint" ` |
-| ` joints ` | ` integer ` | Yes | How many joints had their current values saved, for Revert Position to put back.; minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` captured ` | ` integer ` | Yes | How many pending moves became the occurrences' placements. minimum: ` 0 `; format: ` "uint" ` |
+| ` joints ` | ` integer ` | Yes | How many joints had their current values saved, for Revert Position to put back. minimum: ` 0 `; format: ` "uint" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

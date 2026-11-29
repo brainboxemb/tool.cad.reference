@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/select.filter.html"
 }
 
-Selection filter
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/select.filter.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/select.filter.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/select.filter.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/select.filter.json)
 
 ## Input JSON Schema
 
@@ -20,14 +16,14 @@ Selection filter
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` mode ` | ` SelectMode ` | Yes | How fine a click picks: a whole body, one of its faces, or one placed component. |
+| ` mode ` | [` SelectMode `](#input-json-schema-type-selectmode) | Yes | How fine a click picks: a whole body, one of its faces, or one placed component. |
 
 
 ### Referenced types
 
-#### ` SelectMode `
+#### Input JSON Schema type SelectMode
 
-` "body" \| "face" \| "component" `
+` "body" ` \| ` "face" ` \| ` "component" `
 
 How fine the window lets a click pick: the three words \`select.filter\` takes.
 
@@ -86,9 +82,9 @@ What \`select.filter\` returns: the mode it was given.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` mode ` | ` SelectMode ` | Yes | The mode the window picks at now. |
+| ` mode ` | [` SelectMode `](#output-json-schema-type-selectmode) | Yes | The mode the window picks at now. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -97,9 +93,9 @@ What \`select.filter\` returns: the mode it was given.
 
 ### Referenced types
 
-#### ` SelectMode `
+#### Output JSON Schema type SelectMode
 
-` "body" \| "face" \| "component" `
+` "body" ` \| ` "face" ` \| ` "component" `
 
 How fine the window lets a click pick: the three words \`select.filter\` takes.
 

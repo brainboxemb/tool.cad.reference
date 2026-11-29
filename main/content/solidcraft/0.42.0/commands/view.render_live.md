@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/view.render_live.html"
 }
 
-Pause or Resume Live Render
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/view.render_live.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/view.render_live.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/view.render_live.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/view.render_live.json)
 
 ## Input JSON Schema
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/sketch.include_3d.html"
 }
 
-Include 3D Geometry
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.include_3d.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.include_3d.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/sketch.include_3d.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/sketch.include_3d.json)
 
 ## Input JSON Schema
 
@@ -21,41 +17,41 @@ Include model edges, vertices, and other sketches' curves and points in the acti
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` construction ` | ` boolean ` | No | Make the created curves construction geometry (dashed, left out of profiles; they stay linked). Default: the "Project references as construction geometry" preference, off. |
-| ` ref ` | ` ProjectRefs ` | No | The same as \`refs\`, used only when \`refs\` is not given. |
-| ` refs ` | ` ProjectRefs ` | No | What to include: one reference or a list. |
+| ` ref ` | [` ProjectRefs `](#input-json-schema-type-projectrefs) | No | The same as \`refs\`, used only when \`refs\` is not given. |
+| ` refs ` | [` ProjectRefs `](#input-json-schema-type-projectrefs) | No | What to include: one reference or a list. |
 
 
 ### Referenced types
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` ProjectRef `
+#### Input JSON Schema type ProjectRef
 
-` string \| object \| object \| object \| object \| object \| object \| object \| object \| object `
+` string ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 a reference: \`\{"edge": \[x, y, z\], "body"?\}\` (the edge through that point), \`\{"face": \[x, y, z\], "body"?\}\` (the edges of the face), \`\{"vertex": \[x, y, z\], "body"?\}\`, \`\{"body": name\}\` (its silhouette or outline), \`\{"sketch": id or name, "curve": id\}\` or \`\{"sketch": id or name, "point": id\}\` (a curve or point of another sketch), \`"origin"\` or \`\{"origin": …\}\`, \`\{"axis": "X"\|"Y"\|"Z"\|a construction axis's name\|a component's origin axis, "o:\<ids\>/origin/X"\}\`, \`\{"plane": "XY"\|"XZ"\|"YZ"\|a plane's name\}\`; text alone is \`origin\`, X, Y, Z (any case) or a body's name
 
 - ` anyOf 1 ` — ` string `
 - ` anyOf 2 ` — ` object `
     - ` body ` — ` string `: The body's name. Default: any body. Text only: the handler reads anything else as left out, which the schema does not take.
-    - ` edge ` — ` Point3 ` (required in this object)
+    - ` edge ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 - ` anyOf 3 ` — ` object `
     - ` body ` — ` string `: The body's name. Default: any body. Text only: the handler reads anything else as left out, which the schema does not take.
-    - ` face ` — ` Point3 ` (required in this object)
+    - ` face ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 - ` anyOf 4 ` — ` object `
     - ` body ` — ` string `: The body's name. Default: any body. Text only: the handler reads anything else as left out, which the schema does not take.
-    - ` vertex ` — ` Point3 ` (required in this object)
+    - ` vertex ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 - ` anyOf 5 ` — ` object `
     - ` curve ` — ` string ` (required in this object)
     - ` sketch ` — ` number \| string ` (required in this object)
@@ -70,15 +66,15 @@ a reference: \`\{"edge": \[x, y, z\], "body"?\}\` (the edge through that point),
     - ` plane ` — ` string ` (required in this object)
 - ` anyOf 10 ` — ` object `
 
-#### ` ProjectRefs `
+#### Input JSON Schema type ProjectRefs
 
-` ProjectRef \| array<ProjectRef> `
+[` ProjectRef `](#input-json-schema-type-projectref) \| ` array ` of ([` ProjectRef `](#input-json-schema-type-projectref))
 
 One reference or a non-empty list of them (the first 1000 count).
 
-- ` anyOf 1 ` — ` ProjectRef `
-- ` anyOf 2 ` — ` array<ProjectRef> `: minItems: ` 1 `
-    - ` Array item ` — ` ProjectRef `
+- ` anyOf 1 ` — [` ProjectRef `](#input-json-schema-type-projectref)
+- ` anyOf 2 ` — ` array ` of ([` ProjectRef `](#input-json-schema-type-projectref)): minItems: ` 1 `
+    - ` Array item ` — [` ProjectRef `](#input-json-schema-type-projectref)
 
 ### Exact Input JSON Schema
 
@@ -311,10 +307,10 @@ What \`sketch.project\`, \`sketch.intersect\` and \`sketch.include\_3d\` return.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` links ` | ` array<ProjectedLink> ` | Yes | One entry for each reference that added something, in order. |
-| ` already_projected ` | ` array<string> ` | No | What was left out because the sketch shows it already (\`sketch.project\` only). |
+| ` links ` | ` array ` of ([` ProjectedLink `](#output-json-schema-type-projectedlink)) | Yes | One entry for each reference that added something, in order. |
+| ` already_projected ` | ` array ` of (` string `) | No | What was left out because the sketch shows it already (\`sketch.project\` only). |
 | ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` already_projected `
@@ -323,7 +319,7 @@ What \`sketch.project\`, \`sketch.intersect\` and \`sketch.include\_3d\` return.
 
 ### Structure: ` links `
 
-- ` Array item ` — ` ProjectedLink `
+- ` Array item ` — [` ProjectedLink `](#output-json-schema-type-projectedlink)
 
 ### Structure: ` param_warnings `
 
@@ -331,7 +327,7 @@ What \`sketch.project\`, \`sketch.intersect\` and \`sketch.include\_3d\` return.
 
 ### Referenced types
 
-#### ` ProjectedLink `
+#### Output JSON Schema type ProjectedLink
 
 ` object `
 
@@ -339,9 +335,9 @@ One link a projection made, and what it brought into the sketch.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array<string> ` | Yes | The ids of the curves it made. |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves it made. |
 | ` link ` | ` string \| null ` | Yes | The link's id (\`j1\`); null when \`projection\_link\` was false: the geometry is normal sketch geometry then. |
-| ` points ` | ` array<string> ` | Yes | The ids of the points it made. |
+| ` points ` | ` array ` of (` string `) | Yes | The ids of the points it made. |
 
 
 ### Exact Output JSON Schema

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/solid.press_pull.html"
 }
 
-Press Pull
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/solid.press_pull.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/solid.press_pull.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/solid.press_pull.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/solid.press_pull.json)
 
 ## Input JSON Schema
 
@@ -20,67 +16,67 @@ Press Pull a face or round edges. A flat face moves along its normal: a positive
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` distance ` | ` LengthExpr \| null ` | Yes | How far the face moves, positive outward; the radius for \`edges\`. |
-| ` body ` | ` string \| null ` | No | The body the face or edges are on. Default: found from the points.; default: ` null ` |
-| ` edges ` | ` EdgeRefs \| null ` | No | The edges to round: a point on each, or \`\{body, index\}\`. |
-| ` face ` | ` Point3 \| null ` | No | A point on the face to move. |
-| ` face_body ` | ` string \| null ` | No | The body the flat face is on, when \`body\` is omitted. Disambiguates touching faces.; default: ` null ` |
+| ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | Yes | How far the face moves, positive outward; the radius for \`edges\`. |
+| ` body ` | ` string \| null ` | No | The body the face or edges are on. Default: found from the points. default: ` null ` |
+| ` edges ` | [` EdgeRefs `](#input-json-schema-type-edgerefs) \| ` null ` | No | The edges to round: a point on each, or \`\{body, index\}\`. |
+| ` face ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | A point on the face to move. |
+| ` face_body ` | ` string \| null ` | No | The body the flat face is on, when \`body\` is omitted. Disambiguates touching faces. default: ` null ` |
 
 
 ### Structure: ` distance `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` edges `
 
-- ` anyOf 1 ` — ` EdgeRefs `
+- ` anyOf 1 ` — [` EdgeRefs `](#input-json-schema-type-edgerefs)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` face `
 
-- ` anyOf 1 ` — ` Point3 `
+- ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` EdgeRef `
+#### Input JSON Schema type EdgeRef
 
-` Point3 \| object \| object `
+[` Point3 `](#input-json-schema-type-point3) \| ` object ` \| ` object `
 
 An edge: a point in mm on it (\[x, y, z\], \{"x", "y", "z"\} or \{"point": \[x, y, z\]\}), or \{"body", "index"\} in the body's edge order (an index written without a fraction).
 
-- ` anyOf 1 ` — ` Point3 `
+- ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
 - ` anyOf 2 ` — ` object `
-    - ` point ` — ` Point3 ` (required in this object)
+    - ` point ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 - ` anyOf 3 ` — ` object `
     - ` body ` — ` string ` (required in this object)
     - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; maximum: ` 18446744073709551615 `
 
-#### ` EdgeRefs `
+#### Input JSON Schema type EdgeRefs
 
-` array<EdgeRef> `
+` array ` of ([` EdgeRef `](#input-json-schema-type-edgeref))
 
-The edges, 1 to 1000.; minItems: ` 1 `; maxItems: ` 1000 `
+The edges, 1 to 1000. minItems: ` 1 `; maxItems: ` 1000 `
 
-- ` Array item ` — ` EdgeRef `
+- ` Array item ` — [` EdgeRef `](#input-json-schema-type-edgeref)
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -274,12 +270,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`solid.press\_pull\` returns.
 
-- ` anyOf 1 ` — ` FilletResult `: A new feature: the extrude, offset or fillet the press or pull made.
-- ` anyOf 2 ` — ` PressPullEdit `: An existing fillet or chamfer changed size.
+- ` anyOf 1 ` — [` FilletResult `](#output-json-schema-type-filletresult): A new feature: the extrude, offset or fillet the press or pull made.
+- ` anyOf 2 ` — [` PressPullEdit `](#output-json-schema-type-presspulledit): An existing fillet or chamfer changed size.
 
 ### Referenced types
 
-#### ` AppliedRadius `
+#### Output JSON Schema type AppliedRadius
 
 ` object `
 
@@ -287,12 +283,12 @@ The radius \`fit: reduce\` gave one edge.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` edge ` | ` array<number> ` | Yes | A point on the edge.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` radius ` | ` number ` | Yes | The radius it was rounded at.; format: ` "double" ` |
+| ` edge ` | ` array ` of (` number `) | Yes | A point on the edge. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` radius ` | ` number ` | Yes | The radius it was rounded at. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` FeatureNotice `
+#### Output JSON Schema type FeatureNotice
 
 ` object `
 
@@ -300,13 +296,13 @@ Something a feature's result tells the user without stopping them, with an actio
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
 | ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
 | ` message ` | ` string ` | Yes | The text to show. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` FilletResult `
+#### Output JSON Schema type FilletResult
 
 ` object `
 
@@ -314,22 +310,22 @@ What \`solid.fillet\` returns: a feature command's reply, with the radii \`fit: 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` radii_applied ` | ` array \| null ` | No | With \`fit: reduce\` where it reduced the radius: each edge's radius. |
-| ` radius_applied ` | ` number \| null ` | No | With \`fit: reduce\` where it reduced the radius: the smallest radius used.; format: ` "double" ` |
+| ` radius_applied ` | ` number \| null ` | No | With \`fit: reduce\` where it reduced the radius: the smallest radius used. format: ` "double" ` |
 
 
-#### ` NoticeAction `
+#### Output JSON Schema type NoticeAction
 
 ` object `
 
@@ -343,7 +339,7 @@ A command a notice offers to run.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` PressPullEdit `
+#### Output JSON Schema type PressPullEdit
 
 ` object `
 
@@ -352,9 +348,9 @@ A fillet's or chamfer's face was pressed or pulled: the feature it belongs to ch
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` edited ` | ` string ` | Yes | The edited feature's name. |
-| ` feature ` | ` integer ` | Yes | The edited feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` recomputed ` | ` integer \| null ` | Yes | How many features were evaluated again.; minimum: ` 0 `; format: ` "uint" ` |
-| ` restored ` | ` integer \| null ` | Yes | How many features were restored from earlier results.; minimum: ` 0 `; format: ` "uint" ` |
+| ` feature ` | ` integer ` | Yes | The edited feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` recomputed ` | ` integer \| null ` | Yes | How many features were evaluated again. minimum: ` 0 `; format: ` "uint" ` |
+| ` restored ` | ` integer \| null ` | Yes | How many features were restored from earlier results. minimum: ` 0 `; format: ` "uint" ` |
 | ` distance ` | ` string \| null ` | No | A chamfer's new distance, as an expression. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` radius ` | ` string \| null ` | No | A fillet's new radius, as an expression. |

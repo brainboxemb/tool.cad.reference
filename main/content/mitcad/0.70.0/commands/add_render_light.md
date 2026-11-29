@@ -24,12 +24,12 @@ Adds a light of the render settings with the fields given (all optional). Result
 | --- | --- | --- | --- |
 | ` cmd ` | ` "add_render_light" ` | Yes |  |
 | ` angle ` | ` number ` | No | Sun: the angular diameter of the sun's disc, radians (0: sharp shadows) |
-| ` color ` | ` array<number> ` | No | Its colour: sRGB \[r, g, b\], each in \[0, 1\]; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` direction ` | ` array<number> ` | No | Where it shines (spot, area, sun), a vector; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` color ` | ` array ` of (` number `) | No | Its colour: sRGB \[r, g, b\], each in \[0, 1\]; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` direction ` | ` array ` of (` number `) | No | Where it shines (spot, area, sun), a vector; minItems: ` 3 `; maxItems: ` 3 ` |
 | ` enabled ` | ` boolean ` | No | Off: kept but not lighting; default: ` true ` |
 | ` id ` | ` string ` | No | Its id (the next free light\<n\> when left out) |
 | ` name ` | ` string ` | No | Its name (Light\<n\> when left out) |
-| ` position ` | ` array<number> ` | No | Where the light is, mm (not for sun); minItems: ` 3 `; maxItems: ` 3 ` |
+| ` position ` | ` array ` of (` number `) | No | Where the light is, mm (not for sun); minItems: ` 3 `; maxItems: ` 3 ` |
 | ` power ` | ` number ` | No | Point, spot, area: watts; sun: W/m² where it falls straight |
 | ` shape ` | ` string ` | No | Area: a rectangle or a disc; enum: ` ["rectangle", "disc"] ` |
 | ` size ` | ` number ` | No | Point, spot: the ball's diameter (0: hard shadows); area: the rectangle's width or the disc's diameter, mm |

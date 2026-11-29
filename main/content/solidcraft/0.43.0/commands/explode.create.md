@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/explode.create.html"
 }
 
-Exploded View
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/explode.create.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/explode.create.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/explode.create.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/explode.create.json)
 
 ## Input JSON Schema
 
@@ -20,17 +16,17 @@ Make an exploded view: occurrences moved apart, shown with \`explode.show\`. The
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` moves ` | ` array<object> ` | No | The moves, instead of the automatic view (at most 10 000): each an \`occurrence\` (by id or name, or a component's name for its first occurrence) and its \`translate\`, in mm, as \[x, y, z\] or \{x, y, z\}, less than 1e7 in length. An occurrence named twice is moved by the last.; maxItems: ` 10000 ` |
-| ` name ` | ` string \| null ` | No | The view's name. Default: "Exploded View" and the first number no view's name has.; default: ` null ` |
-| ` scale ` | ` number ` | No | For the automatic view: how far each occurrence is pushed away from the assembly's centre, as a multiple of its offset from it (a number from -100 to 100). Default: 1. Not read, and so not checked, when \`moves\` is given.; minimum: ` -100 `; maximum: ` 100 ` |
+| ` moves ` | ` array ` of (` object `) | No | The moves, instead of the automatic view (at most 10 000): each an \`occurrence\` (by id or name, or a component's name for its first occurrence) and its \`translate\`, in mm, as \[x, y, z\] or \{x, y, z\}, less than 1e7 in length. An occurrence named twice is moved by the last. maxItems: ` 10000 ` |
+| ` name ` | ` string \| null ` | No | The view's name. Default: "Exploded View" and the first number no view's name has. default: ` null ` |
+| ` scale ` | ` number ` | No | For the automatic view: how far each occurrence is pushed away from the assembly's centre, as a multiple of its offset from it (a number from -100 to 100). Default: 1. Not read, and so not checked, when \`moves\` is given. minimum: ` -100 `; maximum: ` 100 ` |
 
 
 ### Structure: ` moves `
 
 - ` Array item ` — ` object `
     - ` occurrence ` — ` number \| string ` (required in this object)
-    - ` translate ` — ` array<number> \| object ` (required in this object)
-        - ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` translate ` — ` array ` of (` number `) \| ` object ` (required in this object)
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `: exclusiveMinimum: ` -10000000.0 `; exclusiveMaximum: ` 10000000.0 `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -10000000.0 `; exclusiveMaximum: ` 10000000.0 `
@@ -132,15 +128,15 @@ What \`explode.create\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` moves ` | ` array<ExplodeMoveInfo> ` | Yes |  |
+| ` moves ` | ` array ` of ([` ExplodeMoveInfo `](#output-json-schema-type-explodemoveinfo)) | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` view ` | ` integer ` | Yes | The new view's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` view ` | ` integer ` | Yes | The new view's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` moves `
 
-- ` Array item ` — ` ExplodeMoveInfo `
+- ` Array item ` — [` ExplodeMoveInfo `](#output-json-schema-type-explodemoveinfo)
 
 ### Structure: ` param_warnings `
 
@@ -148,7 +144,7 @@ What \`explode.create\` returns.
 
 ### Referenced types
 
-#### ` ExplodeMoveInfo `
+#### Output JSON Schema type ExplodeMoveInfo
 
 ` object `
 
@@ -156,8 +152,8 @@ One move of an exploded view.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` translate ` | ` array<number> ` | Yes | How far it moves, in mm (world).; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` translate ` | ` array ` of (` number `) | Yes | How far it moves, in mm (world). minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 ### Exact Output JSON Schema

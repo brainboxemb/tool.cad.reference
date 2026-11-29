@@ -23,7 +23,7 @@ Isolates the view to bodies and occurrences; none (an empty list) shows everythi
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "set_isolation" ` | Yes |  |
-| ` items ` | ` array<object> ` | No | What stays shown; default: ` [] ` |
+| ` items ` | ` array ` of (` object `) | No | What stays shown; default: ` [] ` |
 
 
 ### Structure: ` items `

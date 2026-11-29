@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/inspect.center_of_mass.html"
 }
 
-Center of Mass
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/inspect.center_of_mass.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/inspect.center_of_mass.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/inspect.center_of_mass.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/inspect.center_of_mass.json)
 
 ## Input JSON Schema
 
@@ -20,24 +16,24 @@ The centre of mass of bodies, at uniform density, each and all together, where t
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` StringList \| null ` | No | The bodies, by name (default: all). A body whose volume can't be measured is left out. |
+| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies, by name (default: all). A body whose volume can't be measured is left out. |
 
 
 ### Structure: ` bodies `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -90,16 +86,16 @@ What \`inspect.center\_of\_mass\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<BodyCenter> ` | Yes | Each body measured. |
-| ` center ` | ` array<number> ` | Yes | The centre of mass of the bodies together.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` skipped ` | ` array<SkippedBody> ` | Yes | The bodies left out: those that enclose no volume or could not be measured. |
-| ` volume ` | ` number ` | Yes | Their volume together (mm³).; format: ` "double" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` bodies ` | ` array ` of ([` BodyCenter `](#output-json-schema-type-bodycenter)) | Yes | Each body measured. |
+| ` center ` | ` array ` of (` number `) | Yes | The centre of mass of the bodies together. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` skipped ` | ` array ` of ([` SkippedBody `](#output-json-schema-type-skippedbody)) | Yes | The bodies left out: those that enclose no volume or could not be measured. |
+| ` volume ` | ` number ` | Yes | Their volume together (mm³). format: ` "double" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
 
-- ` Array item ` — ` BodyCenter `
+- ` Array item ` — [` BodyCenter `](#output-json-schema-type-bodycenter)
 
 ### Structure: ` center `
 
@@ -111,11 +107,11 @@ What \`inspect.center\_of\_mass\` returns.
 
 ### Structure: ` skipped `
 
-- ` Array item ` — ` SkippedBody `
+- ` Array item ` — [` SkippedBody `](#output-json-schema-type-skippedbody)
 
 ### Referenced types
 
-#### ` BodyCenter `
+#### Output JSON Schema type BodyCenter
 
 ` object `
 
@@ -124,11 +120,11 @@ One body's centre of mass.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | Its name, in the assembly. |
-| ` center ` | ` array<number> ` | Yes | Its centre of mass.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` volume ` | ` number ` | Yes | Its volume (mm³).; format: ` "double" ` |
+| ` center ` | ` array ` of (` number `) | Yes | Its centre of mass. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` volume ` | ` number ` | Yes | Its volume (mm³). format: ` "double" ` |
 
 
-#### ` SkippedBody `
+#### Output JSON Schema type SkippedBody
 
 ` object `
 

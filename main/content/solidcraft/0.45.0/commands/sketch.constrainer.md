@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/sketch.constrainer.html"
 }
 
-Sketch Constrainer
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.constrainer.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.constrainer.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.constrainer.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.constrainer.json)
 
 ## Input JSON Schema
 
@@ -20,36 +16,36 @@ Apply the constraint one or two sketch entities nearly have already: horizontal 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` entities ` | ` NameList \| null ` | Yes | One or two sketch entity ids (curves or points): one line, or two entities. |
-| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (any case) refuses the constraint when the others already determine it. Anything else keeps it, shown dimmed as redundant. Read only then.; default: ` null ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
+| ` entities ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | Yes | One or two sketch entity ids (curves or points): one line, or two entities. |
+| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (any case) refuses the constraint when the others already determine it. Anything else keeps it, shown dimmed as redundant. Read only then. default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` entities `
 
-- ` anyOf 1 ` — ` NameList `
+- ` anyOf 1 ` — [` NameList `](#input-json-schema-type-namelist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` NameList `
+#### Input JSON Schema type NameList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names (at most 10000).
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -145,7 +141,7 @@ What \`sketch.constrainer\` returns.
 | ` type ` | ` string ` | Yes | The kind of constraint applied, such as \`Horizontal\` or \`Tangent\`. |
 | ` created ` | ` not specified ` | No | What the command added to its sketch, \`\{points, curves, constraints, dimensions\}\` (lists of ids): the session adds it to the reply of a sketch command, so the handler leaves it out. |
 | ` determined_by ` | ` array \| null ` | No | The constraints that already determine it, as "id (Name)" (present only when redundant). |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` redundant ` | ` boolean ` | No | \`true\` when the other constraints already determine it (present only then). |
 
 

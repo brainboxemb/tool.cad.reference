@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/render.library.surface.unbind.html"
 }
 
-Remove Surface Binding
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/render.library.surface.unbind.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/render.library.surface.unbind.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/render.library.surface.unbind.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/render.library.surface.unbind.json)
 
 ## Input JSON Schema
 
@@ -22,7 +18,7 @@ Remove one body's surface binding from a render setup, in one undo step. The des
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The render setup. |
 | ` target ` | ` object ` | Yes | A body, by the identity a render setup keeps for it, as the setup's \`surfaces\` or \`optics\` list gives it. A component and its occurrence path are both 0 and empty for a body outside components. |
-| ` set ` | ` object ` | No | Changes to the setup made with the binding, as \`render.settings.set\` takes them: at most 13 of the setup's fields. Default: none.; default: ` {} ` |
+| ` set ` | ` object ` | No | Changes to the setup made with the binding, as \`render.settings.set\` takes them: at most 13 of the setup's fields. Default: none. default: ` {} ` |
 
 
 ### Structure: ` set `
@@ -44,10 +40,10 @@ Remove one body's surface binding from a render setup, in one undo step. The des
 
 ### Structure: ` target `
 
-- ` component ` — ` integer ` (required in this object): The id of the component the body is in, or 0 outside components.; minimum: ` 0 `
+- ` component ` — ` integer ` (required in this object): The id of the component the body is in, or 0 outside components. minimum: ` 0 `
 - ` definition ` — ` string ` (required in this object): The design or component definition that holds the body: 1 to 1024 bytes, without control characters.
-- ` feature ` — ` integer ` (required in this object): The id of the feature that made the body: 1 or more.; minimum: ` 1 `
-- ` occurrence_path ` — ` array<integer> ` (required in this object): The occurrence ids from the top of the design down to the body's occurrence, each 1 or more and none twice; empty outside components.
+- ` feature ` — ` integer ` (required in this object): The id of the feature that made the body: 1 or more. minimum: ` 1 `
+- ` occurrence_path ` — ` array ` of (` integer `) (required in this object): The occurrence ids from the top of the design down to the body's occurrence, each 1 or more and none twice; empty outside components.
     - ` Array item ` — ` integer `: minimum: ` 1 `
 
 ### Exact Input JSON Schema
@@ -143,7 +139,7 @@ What \`render.library.surface.bind\` and \`render.library.surface.unbind\` retur
 | ` name ` | ` string ` | Yes | The render setup. |
 | ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

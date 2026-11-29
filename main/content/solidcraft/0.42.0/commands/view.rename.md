@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/view.rename.html"
 }
 
-Rename Named View
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/view.rename.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/view.rename.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/view.rename.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/view.rename.json)
 
 ## Input JSON Schema
 
@@ -20,20 +16,20 @@ Rename a named view. One undo step.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` NewName ` | Yes | The new name, 1 to 128 characters once surrounding spaces are cut; no other view may have it. |
-| ` view ` | ` ViewKey ` | Yes | The view to rename, by name. |
+| ` name ` | [` NewName `](#input-json-schema-type-newname) | Yes | The new name, 1 to 128 characters once surrounding spaces are cut; no other view may have it. |
+| ` view ` | [` ViewKey `](#input-json-schema-type-viewkey) | Yes | The view to rename, by name. |
 
 
 ### Referenced types
 
-#### ` NewName `
+#### Input JSON Schema type NewName
 
 ` string `
 
 Text of 1 to 128 bytes once surrounding spaces are cut.
 
 
-#### ` ViewKey `
+#### Input JSON Schema type ViewKey
 
 ` string `
 
@@ -85,7 +81,7 @@ What \`view.rename\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` view ` | ` string ` | Yes | The view's name now, without surrounding spaces. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

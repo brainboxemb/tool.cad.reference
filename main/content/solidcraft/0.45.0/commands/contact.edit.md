@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/contact.edit.html"
 }
 
-Edit Contact Set
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/contact.edit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/contact.edit.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/contact.edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/contact.edit.json)
 
 ## Input JSON Schema
 
@@ -21,19 +17,19 @@ Change a contact set: its occurrences, its name, or whether it's suppressed; or 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` set ` | ` number \| string ` | Yes | The contact set, by id (a number) or name. |
-| ` delete ` | ` boolean \| null ` | No | Delete the set instead; the other keys are then not used. Default: false.; default: ` null ` |
-| ` name ` | ` string \| null ` | No | The set's new name; blank text keeps the name.; default: ` null ` |
-| ` occurrences ` | ` OccurrenceKeys ` | No | The set's new occurrences, replacing them all. |
-| ` suppressed ` | ` boolean \| null ` | No | Suppress the set (it stops nothing) or not.; default: ` null ` |
+| ` delete ` | ` boolean \| null ` | No | Delete the set instead; the other keys are then not used. Default: false. default: ` null ` |
+| ` name ` | ` string \| null ` | No | The set's new name; blank text keeps the name. default: ` null ` |
+| ` occurrences ` | [` OccurrenceKeys `](#input-json-schema-type-occurrencekeys) | No | The set's new occurrences, replacing them all. |
+| ` suppressed ` | ` boolean \| null ` | No | Suppress the set (it stops nothing) or not. default: ` null ` |
 
 
 ### Referenced types
 
-#### ` OccurrenceKeys `
+#### Input JSON Schema type OccurrenceKeys
 
-` array<number \| string> `
+` array ` of (` number \| string `)
 
-Two or more occurrences, each by id (a number) or name; not the root.; minItems: ` 2 `; maxItems: ` 10000 `
+Two or more occurrences, each by id (a number) or name; not the root. minItems: ` 2 `; maxItems: ` 10000 `
 
 - ` Array item ` — ` number \| string `
 
@@ -111,7 +107,7 @@ What \`contact.edit\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

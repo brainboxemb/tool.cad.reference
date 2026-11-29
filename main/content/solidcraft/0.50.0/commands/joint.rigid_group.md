@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/joint.rigid_group.html"
 }
 
-Rigid Group
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/joint.rigid_group.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/joint.rigid_group.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/joint.rigid_group.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/joint.rigid_group.json)
 
 ## Input JSON Schema
 
@@ -20,25 +16,25 @@ Join occurrences so that they move together, as they are: a rigid joint, made as
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` occurrences ` | ` OccurrenceList ` | Yes | The occurrences, each by id or name: 2 to 1000. The first is the one the others are joined to. |
+| ` occurrences ` | [` OccurrenceList `](#input-json-schema-type-occurrencelist) | Yes | The occurrences, each by id or name: 2 to 1000. The first is the one the others are joined to. |
 
 
 ### Referenced types
 
-#### ` OccurrenceKey `
+#### Input JSON Schema type OccurrenceKey
 
 ` number \| string `
 
 An occurrence by id or name (0 or \`root\`: the root), or the name of a component: its first occurrence.
 
 
-#### ` OccurrenceList `
+#### Input JSON Schema type OccurrenceList
 
-` array<OccurrenceKey> `
+` array ` of ([` OccurrenceKey `](#input-json-schema-type-occurrencekey))
 
-2 to 1000 occurrences, each by id or name.; minItems: ` 2 `; maxItems: ` 1000 `
+2 to 1000 occurrences, each by id or name. minItems: ` 2 `; maxItems: ` 1000 `
 
-- ` Array item ` — ` OccurrenceKey `
+- ` Array item ` — [` OccurrenceKey `](#input-json-schema-type-occurrencekey)
 
 ### Exact Input JSON Schema
 
@@ -87,9 +83,9 @@ What \`joint.rigid\_group\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joints ` | ` array<integer> ` | Yes | The rigid joints made, by id: one for each occurrence after the first. |
+| ` joints ` | ` array ` of (` integer `) | Yes | The rigid joints made, by id: one for each occurrence after the first. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` joints `

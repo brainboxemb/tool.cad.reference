@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/drawing.sheet_sketch.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.sheet_sketch.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.sheet_sketch.json)
+
 Sheet Sketch
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.sheet_sketch.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.sheet_sketch.json)
 
 ## Input JSON Schema
 

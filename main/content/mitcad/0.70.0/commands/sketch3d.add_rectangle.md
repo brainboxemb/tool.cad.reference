@@ -24,14 +24,14 @@ A plane-bound rectangle. Result: made, corners, center, construction, relations.
 | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch3d.add_rectangle" ` | Yes |  |
 | ` mode ` | ` string ` | Yes | two\_point (a, b), center (center, corner) or three\_point (a, b, c); enum: ` ["two_point", "center", "three_point"] ` |
-| ` plane ` | ` string \| object ` | Yes | The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane \{"x": \[x, y, z\], "normal": \[x, y, z\]\} |
+| ` plane ` | ` string ` \| ` object ` | Yes | The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane \{"x": \[x, y, z\], "normal": \[x, y, z\]\} |
 | ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` a ` | ` string \| array<number \| string> ` | No | A corner: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` b ` | ` string \| array<number \| string> ` | No | A corner: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
-| ` c ` | ` array<number> ` | No | three\_point: a place on the opposite side: \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 ` |
-| ` center ` | ` string \| array<number \| string> ` | No | center: the centre: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
+| ` a ` | ` string ` \| ` array ` of (` number \| string `) | No | A corner: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
+| ` b ` | ` string ` \| ` array ` of (` number \| string `) | No | A corner: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
+| ` c ` | ` array ` of (` number `) | No | three\_point: a place on the opposite side: \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center ` | ` string ` \| ` array ` of (` number \| string `) | No | center: the centre: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
 | ` construction ` | ` boolean ` | No | Construction lines; default: ` false ` |
-| ` corner ` | ` string \| array<number \| string> ` | No | center: a corner: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
+| ` corner ` | ` string ` \| ` array ` of (` number \| string `) | No | center: a corner: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
 | ` height ` | ` number \| string ` | No | A driving length of the second side: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | ` width ` | ` number \| string ` | No | A driving length of the first side: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 
@@ -39,13 +39,13 @@ A plane-bound rectangle. Result: made, corners, center, construction, relations.
 ### Structure: ` a `
 
 - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-- ` oneOf 2 ` — ` array<number \| string> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` oneOf 2 ` — ` array ` of (` number \| string `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number \| string `
 
 ### Structure: ` b `
 
 - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-- ` oneOf 2 ` — ` array<number \| string> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` oneOf 2 ` — ` array ` of (` number \| string `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number \| string `
 
 ### Structure: ` c `
@@ -55,13 +55,13 @@ A plane-bound rectangle. Result: made, corners, center, construction, relations.
 ### Structure: ` center `
 
 - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-- ` oneOf 2 ` — ` array<number \| string> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` oneOf 2 ` — ` array ` of (` number \| string `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number \| string `
 
 ### Structure: ` corner `
 
 - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-- ` oneOf 2 ` — ` array<number \| string> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` oneOf 2 ` — ` array ` of (` number \| string `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number \| string `
 
 ### Structure: ` plane `

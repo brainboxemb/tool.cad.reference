@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/plastic.rules.html"
 }
 
-List Plastic Rules
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/plastic.rules.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/plastic.rules.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/plastic.rules.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/plastic.rules.json)
 
 ## Input JSON Schema
 
@@ -41,8 +37,8 @@ What \`plastic.rules\` returns.
 | --- | --- | --- | --- |
 | ` active ` | ` string \| null ` | Yes | The active rule, if any. |
 | ` assigned ` | ` object ` | Yes | Each body with a rule of its own: body name to rule name. |
-| ` rules ` | ` array<RuleInfo> ` | Yes | The library's rules, as this design has edited them, then the design's own. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` rules ` | ` array ` of ([` RuleInfo `](#output-json-schema-type-ruleinfo)) | Yes | The library's rules, as this design has edited them, then the design's own. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -51,11 +47,11 @@ What \`plastic.rules\` returns.
 
 ### Structure: ` rules `
 
-- ` Array item ` — ` RuleInfo `
+- ` Array item ` — [` RuleInfo `](#output-json-schema-type-ruleinfo)
 
 ### Referenced types
 
-#### ` RuleExpressions `
+#### Output JSON Schema type RuleExpressions
 
 ` object `
 
@@ -75,7 +71,7 @@ A rule's values as written: numbers or expressions, as text.
 | ` thickness_variation ` | ` string ` | Yes |  |
 
 
-#### ` RuleInfo `
+#### Output JSON Schema type RuleInfo
 
 ` object `
 
@@ -83,14 +79,14 @@ A plastic rule, as the rule commands give it back.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` expressions ` | ` RuleExpressions ` | Yes |  |
+| ` expressions ` | [` RuleExpressions `](#output-json-schema-type-ruleexpressions) | Yes |  |
 | ` library ` | ` boolean ` | Yes | Whether the rule is one of the library's (edited in this design, or not). |
 | ` material ` | ` string ` | Yes | The material the rule is for, as a note; may be empty. |
 | ` name ` | ` string ` | Yes |  |
-| ` values ` | ` RuleValuesOrError ` | Yes |  |
+| ` values ` | [` RuleValuesOrError `](#output-json-schema-type-rulevaluesorerror) | Yes |  |
 
 
-#### ` RuleValues `
+#### Output JSON Schema type RuleValues
 
 ` object `
 
@@ -110,13 +106,13 @@ A rule's values, evaluated: lengths in mm, angles in degrees.
 | ` thickness_variation ` | ` number ` | Yes | format: ` "double" ` |
 
 
-#### ` RuleValuesOrError `
+#### Output JSON Schema type RuleValuesOrError
 
-` RuleValues \| object `
+[` RuleValues `](#output-json-schema-type-rulevalues) \| ` object `
 
 A rule's evaluated values, or why they don't evaluate (an expression naming a parameter the design no longer has, say).
 
-- ` anyOf 1 ` — ` RuleValues `
+- ` anyOf 1 ` — [` RuleValues `](#output-json-schema-type-rulevalues)
 - ` anyOf 2 ` — ` object `
     - ` error ` — ` string ` (required in this object)
 

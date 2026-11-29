@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/model.mesh.html"
 }
 
-Read Body Mesh
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/model.mesh.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/model.mesh.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/model.mesh.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/model.mesh.json)
 
 ## Input JSON Schema
 
@@ -21,7 +17,7 @@ Read a body's evaluated triangle mesh in its owning component's coordinates (mil
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes |  |
-| ` tolerance ` | ` number ` | No | Chord tolerance in mm. Default: 0.05; must be finite and positive.; default: ` 0.05 `; format: ` "double" ` |
+| ` tolerance ` | ` number ` | No | Chord tolerance in mm. Default: 0.05; must be finite and positive. default: ` 0.05 `; format: ` "double" ` |
 
 
 ### Exact Input JSON Schema
@@ -59,9 +55,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` body ` | ` string ` | Yes |  |
 | ` component ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` frame ` | ` string ` | Yes |  |
-| ` positions ` | ` array<array<number>> ` | Yes |  |
-| ` triangles ` | ` array<array<integer>> ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` positions ` | ` array ` of (` array ` of (` number `)) | Yes |  |
+| ` triangles ` | ` array ` of (` array ` of (` integer `)) | Yes |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `
@@ -70,12 +66,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` positions `
 
-- ` Array item ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 ### Structure: ` triangles `
 
-- ` Array item ` — ` array<integer> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` Array item ` — ` array ` of (` integer `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint32" `
 
 ### Exact Output JSON Schema

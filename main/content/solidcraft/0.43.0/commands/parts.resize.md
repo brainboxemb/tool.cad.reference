@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/parts.resize.html"
 }
 
-Change Part Size
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/parts.resize.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/parts.resize.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/parts.resize.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/parts.resize.json)
 
 ## Input JSON Schema
 
@@ -21,8 +17,8 @@ Change an inserted standard part's size or length, rebuilding it in place; its j
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` component ` | ` number \| string ` | Yes | The part's component, by id or name. |
-| ` length ` | ` number \| null ` | No | For screws, bolts, set screws and pins: the length in mm, inch parts too (default: a standard length near 2.5 diameters).; default: ` null `; maximum: ` 2000 `; exclusiveMinimum: ` 0 ` |
-| ` size ` | ` string \| null ` | No | The new size (default: the part's).; default: ` null ` |
+| ` length ` | ` number \| null ` | No | For screws, bolts, set screws and pins: the length in mm, inch parts too (default: a standard length near 2.5 diameters). default: ` null `; maximum: ` 2000 `; exclusiveMinimum: ` 0 ` |
+| ` size ` | ` string \| null ` | No | The new size (default: the part's). default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -76,10 +72,10 @@ What \`parts.resize\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` component ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` length ` | ` number \| null ` | Yes | Its length (mm), for a part that has one; else \`null\`.; format: ` "double" ` |
+| ` length ` | ` number \| null ` | Yes | Its length (mm), for a part that has one; else \`null\`. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The component's new name. |
 | ` size ` | ` string ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

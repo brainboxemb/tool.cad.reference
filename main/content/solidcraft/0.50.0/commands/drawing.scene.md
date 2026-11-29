@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/drawing.scene.html"
 }
 
-Draw Sheet
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.scene.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.scene.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.scene.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.scene.json)
 
 ## Input JSON Schema
 
@@ -52,46 +48,46 @@ What \`drawing.scene\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dimensions ` | ` array<SheetSceneDimension> ` | Yes | Each dimension of a view on the sheet, by view and id. |
-| ` fills ` | ` array<SheetSceneFill> ` | Yes | Each authored fill, separately from the owning sketches and views. |
-| ` objects ` | ` array<SheetObjectResult> ` | Yes | The sheet's border, then each view on it, then each dimension, note, balloon, table and sketch drawn, in paint order: each that is on paper. What draws nothing and has no boundary isn't one. |
-| ` scene ` | ` SheetPaperScene ` | Yes |  |
+| ` dimensions ` | ` array ` of ([` SheetSceneDimension `](#output-json-schema-type-sheetscenedimension)) | Yes | Each dimension of a view on the sheet, by view and id. |
+| ` fills ` | ` array ` of ([` SheetSceneFill `](#output-json-schema-type-sheetscenefill)) | Yes | Each authored fill, separately from the owning sketches and views. |
+| ` objects ` | ` array ` of ([` SheetObjectResult `](#output-json-schema-type-sheetobjectresult)) | Yes | The sheet's border, then each view on it, then each dimension, note, balloon, table and sketch drawn, in paint order: each that is on paper. What draws nothing and has no boundary isn't one. |
+| ` scene ` | [` SheetPaperScene `](#output-json-schema-type-sheetpaperscene) | Yes |  |
 | ` sheet ` | ` string ` | Yes |  |
-| ` sketches ` | ` array<SheetSceneSketch> ` | Yes | Each sheet sketch on the sheet, in id order. |
-| ` tables ` | ` array<SheetSceneTable> ` | Yes | Each table on the sheet, by id. |
-| ` views ` | ` array<SheetSceneView> ` | Yes | Each view on the sheet, in id order. |
-| ` annotation_failures ` | ` array<SheetAnnotationFailure> ` | No | Centre annotations omitted and why. |
-| ` balloons ` | ` array<SheetSceneBalloon> ` | No | Each balloon of a view on the sheet, by view and id. |
+| ` sketches ` | ` array ` of ([` SheetSceneSketch `](#output-json-schema-type-sheetscenesketch)) | Yes | Each sheet sketch on the sheet, in id order. |
+| ` tables ` | ` array ` of ([` SheetSceneTable `](#output-json-schema-type-sheetscenetable)) | Yes | Each table on the sheet, by id. |
+| ` views ` | ` array ` of ([` SheetSceneView `](#output-json-schema-type-sheetsceneview)) | Yes | Each view on the sheet, in id order. |
+| ` annotation_failures ` | ` array ` of ([` SheetAnnotationFailure `](#output-json-schema-type-sheetannotationfailure)) | No | Centre annotations omitted and why. |
+| ` balloons ` | ` array ` of ([` SheetSceneBalloon `](#output-json-schema-type-sheetsceneballoon)) | No | Each balloon of a view on the sheet, by view and id. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notes ` | ` array<SheetSceneNote> ` | No | Each note of a view on the sheet, by view and id, then each note on the sheet, by id. |
-| ` out_of_date ` | ` array<string> ` | No | The views, dimensions, notes, balloons and sketches a deferred drawing shows as they last were. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` tags ` | ` array<SheetSceneTag> ` | No | Each revision tag on the sheet, in the drawing's order. |
+| ` notes ` | ` array ` of ([` SheetSceneNote `](#output-json-schema-type-sheetscenenote)) | No | Each note of a view on the sheet, by view and id, then each note on the sheet, by id. |
+| ` out_of_date ` | ` array ` of (` string `) | No | The views, dimensions, notes, balloons and sketches a deferred drawing shows as they last were. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` tags ` | ` array ` of ([` SheetSceneTag `](#output-json-schema-type-sheetscenetag)) | No | Each revision tag on the sheet, in the drawing's order. |
 
 
 ### Structure: ` annotation_failures `
 
-- ` Array item ` — ` SheetAnnotationFailure `
+- ` Array item ` — [` SheetAnnotationFailure `](#output-json-schema-type-sheetannotationfailure)
 
 ### Structure: ` balloons `
 
-- ` Array item ` — ` SheetSceneBalloon `
+- ` Array item ` — [` SheetSceneBalloon `](#output-json-schema-type-sheetsceneballoon)
 
 ### Structure: ` dimensions `
 
-- ` Array item ` — ` SheetSceneDimension `
+- ` Array item ` — [` SheetSceneDimension `](#output-json-schema-type-sheetscenedimension)
 
 ### Structure: ` fills `
 
-- ` Array item ` — ` SheetSceneFill `
+- ` Array item ` — [` SheetSceneFill `](#output-json-schema-type-sheetscenefill)
 
 ### Structure: ` notes `
 
-- ` Array item ` — ` SheetSceneNote `
+- ` Array item ` — [` SheetSceneNote `](#output-json-schema-type-sheetscenenote)
 
 ### Structure: ` objects `
 
-- ` Array item ` — ` SheetObjectResult `
+- ` Array item ` — [` SheetObjectResult `](#output-json-schema-type-sheetobjectresult)
 
 ### Structure: ` out_of_date `
 
@@ -103,23 +99,23 @@ What \`drawing.scene\` returns.
 
 ### Structure: ` sketches `
 
-- ` Array item ` — ` SheetSceneSketch `
+- ` Array item ` — [` SheetSceneSketch `](#output-json-schema-type-sheetscenesketch)
 
 ### Structure: ` tables `
 
-- ` Array item ` — ` SheetSceneTable `
+- ` Array item ` — [` SheetSceneTable `](#output-json-schema-type-sheetscenetable)
 
 ### Structure: ` tags `
 
-- ` Array item ` — ` SheetSceneTag `
+- ` Array item ` — [` SheetSceneTag `](#output-json-schema-type-sheetscenetag)
 
 ### Structure: ` views `
 
-- ` Array item ` — ` SheetSceneView `
+- ` Array item ` — [` SheetSceneView `](#output-json-schema-type-sheetsceneview)
 
 ### Referenced types
 
-#### ` BoxResult `
+#### Output JSON Schema type BoxResult
 
 ` object `
 
@@ -127,12 +123,12 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` LinesStatsResult `
+#### Output JSON Schema type LinesStatsResult
 
 ` object `
 
@@ -150,21 +146,21 @@ What working out the lines cost, as the view DXF reports it.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` PaperSegment `
+#### Output JSON Schema type PaperSegment
 
-` object \| object `
+` object ` \| ` object `
 
 
 
 - ` anyOf 1 ` — ` object `
-    - ` a ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` a ` — ` array ` of (` number `) (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `
-    - ` b ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` b ` — ` array ` of (` number `) (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` type ` — ` "line" ` (required in this object)
 - ` anyOf 2 ` — ` object `
-    - ` center ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` center ` — ` array ` of (` number `) (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` radius ` — ` number ` (required in this object)
@@ -172,7 +168,7 @@ What working out the lines cost, as the view DXF reports it.
     - ` sweep ` — ` number ` (required in this object)
     - ` type ` — ` "arc" ` (required in this object)
 
-#### ` SheetAnnotationFailure `
+#### Output JSON Schema type SheetAnnotationFailure
 
 ` object `
 
@@ -187,7 +183,7 @@ A centre annotation omitted from the scene and why.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` SheetObjectResult `
+#### Output JSON Schema type SheetObjectResult
 
 ` object `
 
@@ -195,14 +191,14 @@ Where one object of the scene sits on paper: the box round what it draws, along 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bounds_mm ` | ` BoxResult ` | Yes |  |
+| ` bounds_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
 | ` kind ` | ` string ` | Yes |  |
 | ` object ` | ` string ` | Yes |  |
-| ` boundary_mm ` | ` BoxResult \| null ` | No |  |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) \| ` null ` | No |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` SheetPaperScene `
+#### Output JSON Schema type SheetPaperScene
 
 ` object `
 
@@ -210,36 +206,36 @@ Where one object of the scene sits on paper: the box round what it draws, along 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` groups ` | ` array<object> ` | Yes |  |
-| ` size_mm ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` groups ` | ` array ` of (` object `) | Yes |  |
+| ` size_mm ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` fonts ` | ` array<object> ` | No |  |
+| ` fonts ` | ` array ` of (` object `) | No |  |
 
 
-#### ` SheetPaperSegment `
+#### Output JSON Schema type SheetPaperSegment
 
-` PaperSegment \| object \| object \| object `
+[` PaperSegment `](#output-json-schema-type-papersegment) \| ` object ` \| ` object ` \| ` object `
 
 
 
-- ` anyOf 1 ` — ` PaperSegment `
+- ` anyOf 1 ` — [` PaperSegment `](#output-json-schema-type-papersegment)
 - ` anyOf 2 ` — ` object `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` p0 ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` p0 ` — ` array ` of (` number `) (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `
-    - ` p1 ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` p1 ` — ` array ` of (` number `) (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `
-    - ` p2 ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` p2 ` — ` array ` of (` number `) (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `
-    - ` p3 ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` p3 ` — ` array ` of (` number `) (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `
     - ` type ` — ` "cubic" ` (required in this object)
 - ` anyOf 3 ` — ` object `
-    - ` a ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` a ` — ` array ` of (` number `) (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `
-    - ` apex ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` apex ` — ` array ` of (` number `) (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `
-    - ` b ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` b ` — ` array ` of (` number `) (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` type ` — ` "conic" ` (required in this object)
@@ -247,12 +243,12 @@ Where one object of the scene sits on paper: the box round what it draws, along 
 - ` anyOf 4 ` — ` object `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` n ` — ` integer ` (required in this object): minimum: ` 4 `; maximum: ` 9 `
-    - ` p ` — ` array<array<number>> ` (required in this object): minItems: ` 10 `; maxItems: ` 10 `
-        - ` Array item ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` p ` — ` array ` of (` array ` of (` number `)) (required in this object): minItems: ` 10 `; maxItems: ` 10 `
+        - ` Array item ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
             - ` Array item ` — ` number `
     - ` type ` — ` "bezier" ` (required in this object)
 
-#### ` SheetSceneBalloon `
+#### Output JSON Schema type SheetSceneBalloon
 
 ` object `
 
@@ -270,7 +266,7 @@ One balloon of a view on the sheet: where the edge its arrow ends on stands with
 | ` why ` | ` string \| null ` | No |  |
 
 
-#### ` SheetSceneDimension `
+#### Output JSON Schema type SheetSceneDimension
 
 ` object `
 
@@ -286,7 +282,7 @@ One dimension of a view on the sheet: where it stands with the model, in \`drawi
 | ` why ` | ` string \| null ` | No |  |
 
 
-#### ` SheetSceneFill `
+#### Output JSON Schema type SheetSceneFill
 
 ` object `
 
@@ -301,7 +297,7 @@ A fill retains its saved last region when its exact boundary is lost. Failed exp
 | ` reason ` | ` string \| null ` | No |  |
 
 
-#### ` SheetSceneHatch `
+#### Output JSON Schema type SheetSceneHatch
 
 ` object `
 
@@ -313,11 +309,11 @@ One body's hatching in a section view: its lines' angle on paper (45 or 135 degr
 | ` body ` | ` string ` | Yes |  |
 | ` filled ` | ` boolean ` | Yes |  |
 | ` spacing_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` strokes ` | ` integer ` | Yes | How many hatch lines it drew: none when it is filled.; minimum: ` 0 `; format: ` "uint" ` |
+| ` strokes ` | ` integer ` | Yes | How many hatch lines it drew: none when it is filled. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` SheetSceneLabel `
+#### Output JSON Schema type SheetSceneLabel
 
 ` object `
 
@@ -330,7 +326,7 @@ A view's label on the sheet: whether it is in the scene, with why not, or why it
 | ` why ` | ` string \| null ` | No |  |
 
 
-#### ` SheetSceneNote `
+#### Output JSON Schema type SheetSceneNote
 
 ` object `
 
@@ -346,7 +342,7 @@ One note of the sheet: on a view (or what it shows) or on the sheet itself; wher
 | ` why ` | ` string \| null ` | No |  |
 
 
-#### ` SheetSceneSketch `
+#### Output JSON Schema type SheetSceneSketch
 
 ` object `
 
@@ -360,7 +356,7 @@ One sheet sketch, in id order. \`drawn\` admits exact scene geometry; a selected
 | ` reason ` | ` string \| null ` | No |  |
 
 
-#### ` SheetSceneTable `
+#### Output JSON Schema type SheetSceneTable
 
 ` object `
 
@@ -375,7 +371,7 @@ One table on the sheet: \`ok\`, or \`failed\` when it can't be read or laid out,
 | ` why ` | ` string \| null ` | No |  |
 
 
-#### ` SheetSceneTag `
+#### Output JSON Schema type SheetSceneTag
 
 ` object `
 
@@ -389,7 +385,7 @@ One revision tag on the sheet: whether it is in the scene, with why not, or why 
 | ` why ` | ` string \| null ` | No |  |
 
 
-#### ` SheetSceneView `
+#### Output JSON Schema type SheetSceneView
 
 ` object `
 
@@ -400,10 +396,10 @@ One view on the sheet: \`drawn\`, \`placeholder\` (nothing to measure, so no lin
 | ` status ` | ` string ` | Yes |  |
 | ` view ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` hatches ` | ` array<SheetSceneHatch> ` | No | A section view's hatching, one entry per body it cut, in the order the view shows them. |
-| ` label ` | ` SheetSceneLabel \| null ` | No | Its label, when it draws one (a view placed apart from its projection place). |
+| ` hatches ` | ` array ` of ([` SheetSceneHatch `](#output-json-schema-type-sheetscenehatch)) | No | A section view's hatching, one entry per body it cut, in the order the view shows them. |
+| ` label ` | [` SheetSceneLabel `](#output-json-schema-type-sheetscenelabel) \| ` null ` | No | Its label, when it draws one (a view placed apart from its projection place). |
 | ` reason ` | ` string \| null ` | No |  |
-| ` stats ` | ` LinesStatsResult \| null ` | No | What working out its lines cost, when they were. |
+| ` stats ` | [` LinesStatsResult `](#output-json-schema-type-linesstatsresult) \| ` null ` | No | What working out its lines cost, when they were. |
 
 
 ### Exact Output JSON Schema

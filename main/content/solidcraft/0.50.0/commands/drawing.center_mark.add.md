@@ -8,38 +8,36 @@
   "url": "/solidcraft/0.50.0/commands/drawing.center_mark.add.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.center_mark.add.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.center_mark.add.json)
+
 Add Center Mark
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.center_mark.add.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.center_mark.add.json)
 
 ## Input JSON Schema
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` edge ` | ` DrawingDimensionEdge ` | Yes |  |
+| ` edge ` | [` DrawingDimensionEdge `](#input-json-schema-type-drawingdimensionedge) | Yes |  |
 | ` overshoot_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` view ` | ` DrawingViewId ` | Yes |  |
+| ` view ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DrawingDimensionEdge `
+#### Input JSON Schema type DrawingDimensionEdge
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 An edge: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
-#### ` DrawingViewId `
+#### Input JSON Schema type DrawingViewId
 
 ` string `
 
-A view's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A view's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
 ### Exact Input JSON Schema
@@ -104,18 +102,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` record ` | ` any ` | Yes |  |
 | ` status ` | ` string ` | Yes |  |
 | ` view ` | ` string ` | Yes |  |
-| ` candidates ` | ` array<CandidateResult> ` | No |  |
+| ` candidates ` | ` array ` of ([` CandidateResult `](#output-json-schema-type-candidateresult)) | No |  |
 | ` centre ` | ` array \| null ` | No | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 | ` radius_mm ` | ` number \| null ` | No | format: ` "double" ` |
-| ` warnings ` | ` array<string> ` | No | Why its view no longer draws a referenced part, when changed after the annotation was added. |
+| ` warnings ` | ` array ` of (` string `) | No | Why its view no longer draws a referenced part, when changed after the annotation was added. |
 | ` why ` | ` string \| null ` | No |  |
 
 
 ### Structure: ` candidates `
 
-- ` Array item ` — ` CandidateResult `
+- ` Array item ` — [` CandidateResult `](#output-json-schema-type-candidateresult)
 
 ### Structure: ` centre `
 
@@ -131,9 +129,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Referenced types
 
-#### ` CandidateResult `
+#### Output JSON Schema type CandidateResult
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 One of the things an ambiguous reference's name finds, or a lead a lost one lists: as it stands, a repair's pick.
 
@@ -143,7 +141,7 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 2 ` — ` object `: A point where the named edges meet, in the design's frame.
-    - ` corner ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` corner ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 3 ` — ` object `: A face, as \`\{body, index\}\` names it.

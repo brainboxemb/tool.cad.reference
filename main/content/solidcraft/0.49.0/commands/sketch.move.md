@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/sketch.move.html"
 }
 
-Move/Copy Sketch Entities
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.move.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.move.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.move.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.move.json)
 
 ## Input JSON Schema
 
@@ -20,61 +16,61 @@ Move, turn or copy sketch curves and points: turned by \`angle\` about \`center\
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` entities ` | ` StringList ` | Yes | The curves and points to move or copy, by id (one id is taken as a list of one). With \`copy\`, also drawn 3D curves, which keep their exact arcs and height above the plane. |
-| ` angle ` | ` number ` | No | The turn, in degrees (a number). Default: 0.; exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
-| ` center ` | ` SketchPointOrId ` | No | What the turn is about: a point \[x, y\] in mm or a point's id. Default: the sketch origin. |
-| ` copy ` | ` boolean \| null ` | No | Make copies and leave the originals where they are. Default: false.; default: ` null ` |
-| ` rotate_constraints ` | ` boolean \| null ` | No | Turn the constraints tied to the sketch axes with the geometry; false keeps constraints unchanged. Default: true. Not used with \`copy\`.; default: ` null ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
-| ` translate ` | ` Point2 ` | No | The move, \`\[dx, dy\]\` in mm. Default: none. |
-| ` z ` | ` number \| null ` | No | How far along the sketch's normal, in mm, within 1 km: in a 3D sketch the moved lines and fit-point splines (or their copies) become drawn 3D curves that far off the plane. Default: 0.; default: ` null `; format: ` "double" ` |
+| ` entities ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The curves and points to move or copy, by id (one id is taken as a list of one). With \`copy\`, also drawn 3D curves, which keep their exact arcs and height above the plane. |
+| ` angle ` | ` number ` | No | The turn, in degrees (a number). Default: 0. exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` center ` | [` SketchPointOrId `](#input-json-schema-type-sketchpointorid) | No | What the turn is about: a point \[x, y\] in mm or a point's id. Default: the sketch origin. |
+| ` copy ` | ` boolean \| null ` | No | Make copies and leave the originals where they are. Default: false. default: ` null ` |
+| ` rotate_constraints ` | ` boolean \| null ` | No | Turn the constraints tied to the sketch axes with the geometry; false keeps constraints unchanged. Default: true. Not used with \`copy\`. default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| ` translate ` | [` Point2 `](#input-json-schema-type-point2) | No | The move, \`\[dx, dy\]\` in mm. Default: none. |
+| ` z ` | ` number \| null ` | No | How far along the sketch's normal, in mm, within 1 km: in a 3D sketch the moved lines and fit-point splines (or their copies) become drawn 3D curves that far off the plane. Default: 0. default: ` null `; format: ` "double" ` |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchPointOrId `
+#### Input JSON Schema type SketchPointOrId
 
-` Point2 \| string `
+[` Point2 `](#input-json-schema-type-point2) \| ` string `
 
 A point of the sketch: \[x, y\] or \{"x", "y"\} in mm, or the id of an existing point.
 
-- ` anyOf 1 ` — ` Point2 `
+- ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
 - ` anyOf 2 ` — ` string `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
 - ` anyOf 1 ` — ` integer `: minimum: ` 0 `
 - ` anyOf 2 ` — ` string `
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -230,13 +226,13 @@ What \`sketch.move\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array<string> ` | Yes | The curves moved, or with \`copy\` the copies made, by id. |
+| ` curves ` | ` array ` of (` string `) | Yes | The curves moved, or with \`copy\` the copies made, by id. |
 | ` released ` | ` array<any> ` | Yes | The constraints tying the moved geometry to what stays that the move let go, as \`\{id, kind\}\`. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` added ` | ` array<any> ` | No | The parallel and perpendicular relations a rotation put in place of the horizontal and vertical ones it could not keep, as \`\{id, kind\}\`. |
-| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` added `
@@ -245,7 +241,7 @@ What \`sketch.move\` returns.
 
 ### Structure: ` created `
 
-- ` anyOf 1 ` — ` Created `
+- ` anyOf 1 ` — [` Created `](#output-json-schema-type-created)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
@@ -262,7 +258,7 @@ What \`sketch.move\` returns.
 
 ### Referenced types
 
-#### ` Created `
+#### Output JSON Schema type Created
 
 ` object `
 
@@ -270,12 +266,12 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array<string> ` | Yes | Curve ids. |
-| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
-| ` points ` | ` array<string> ` | Yes | Point ids. |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
 
 
 ### Exact Output JSON Schema

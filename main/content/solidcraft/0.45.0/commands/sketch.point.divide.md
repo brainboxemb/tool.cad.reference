@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/sketch.point.divide.html"
 }
 
-Divide Curve
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.point.divide.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.point.divide.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.point.divide.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.point.divide.json)
 
 ## Input JSON Schema
 
@@ -20,49 +16,49 @@ Place points that divide curves into pieces of equal length.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` segments ` | ` Segments ` | Yes | The pieces each curve is divided into. An open curve gets this many minus one points, a closed one this many. |
-| ` curve ` | ` NameList \| null ` | No | A curve to divide, by id. At least one of \`curve\` and \`curves\` must name a curve. |
-| ` curves ` | ` NameList \| null ` | No | Curves to divide, by id; each is divided on its own, at most 200 in all. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch: its feature id or name. Default: the one being edited. |
+| ` segments ` | [` Segments `](#input-json-schema-type-segments) | Yes | The pieces each curve is divided into. An open curve gets this many minus one points, a closed one this many. |
+| ` curve ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | A curve to divide, by id. At least one of \`curve\` and \`curves\` must name a curve. |
+| ` curves ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | Curves to divide, by id; each is divided on its own, at most 200 in all. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch: its feature id or name. Default: the one being edited. |
 
 
 ### Structure: ` curve `
 
-- ` anyOf 1 ` — ` NameList `
+- ` anyOf 1 ` — [` NameList `](#input-json-schema-type-namelist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
 
-- ` anyOf 1 ` — ` NameList `
+- ` anyOf 1 ` — [` NameList `](#input-json-schema-type-namelist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` NameList `
+#### Input JSON Schema type NameList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names (at most 10000).
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
-#### ` Segments `
+#### Input JSON Schema type Segments
 
 ` integer `
 
-A whole number from 2 to 500.; minimum: ` 2 `; maximum: ` 500 `
+A whole number from 2 to 500. minimum: ` 2 `; maximum: ` 500 `
 
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -166,11 +162,11 @@ What \`sketch.point.divide\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The ids of the constraints that hold them at their share of the length, one per point. |
-| ` points ` | ` array<string> ` | Yes | The ids of the points added, per curve in order. |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints that hold them at their share of the length, one per point. |
+| ` points ` | ` array ` of (` string `) | Yes | The ids of the points added, per curve in order. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` created ` | ` Created \| null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `
@@ -179,7 +175,7 @@ What \`sketch.point.divide\` returns.
 
 ### Structure: ` created `
 
-- ` anyOf 1 ` — ` Created `
+- ` anyOf 1 ` — [` Created `](#output-json-schema-type-created)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -192,7 +188,7 @@ What \`sketch.point.divide\` returns.
 
 ### Referenced types
 
-#### ` Created `
+#### Output JSON Schema type Created
 
 ` object `
 
@@ -200,11 +196,11 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array<string> ` | Yes | Curve ids. |
-| ` dimensions ` | ` array<string> ` | Yes | Dimension ids. |
-| ` points ` | ` array<string> ` | Yes | Point ids. |
-| ` wires ` | ` array<string> ` | No | The ids of 3D curves, when the command made any. |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
 
 
 ### Exact Output JSON Schema

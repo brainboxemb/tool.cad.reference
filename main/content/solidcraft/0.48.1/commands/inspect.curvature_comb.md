@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/inspect.curvature_comb.html"
 }
 
-Curvature Comb Analysis
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/inspect.curvature_comb.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/inspect.curvature_comb.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/inspect.curvature_comb.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/inspect.curvature_comb.json)
 
 ## Input JSON Schema
 
@@ -20,66 +16,66 @@ Curvature combs: teeth along each curve, edge or face isocurve, each as long as 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` add ` | ` boolean \| null ` | No | Keep the combs shown and add these, every comb again at one scale. With nothing picked it draws those shown again with this call's options.; default: ` null ` |
-| ` clear ` | ` boolean \| null ` | No | Turn the analysis off.; default: ` null ` |
-| ` count ` | ` number \| null ` | No | With \`faces\`: how many isoparametric curves each way (default 4; 1 to 50).; default: ` null `; exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
-| ` curves ` | ` StringList \| null ` | No | Sketch curve ids (the first 1000 are used). |
-| ` density ` | ` number \| null ` | No | Teeth per curve (default 40; 2 to 2000).; default: ` null `; exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` add ` | ` boolean \| null ` | No | Keep the combs shown and add these, every comb again at one scale. With nothing picked it draws those shown again with this call's options. default: ` null ` |
+| ` clear ` | ` boolean \| null ` | No | Turn the analysis off. default: ` null ` |
+| ` count ` | ` number \| null ` | No | With \`faces\`: how many isoparametric curves each way (default 4; 1 to 50). default: ` null `; exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` curves ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Sketch curve ids (the first 1000 are used). |
+| ` density ` | ` number \| null ` | No | Teeth per curve (default 40; 2 to 2000). default: ` null `; exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
 | ` edges ` | ` array \| null ` | No | minItems: ` 0 ` |
-| ` faces ` | ` array<Point3> ` | No | minItems: ` 1 ` |
-| ` length ` | ` number \| null ` | No | A multiplier on the automatic scale (default 1; 0.01 to 100). Ignored with \`scale\`.; default: ` null `; minimum: ` 0.01 `; maximum: ` 100 ` |
-| ` scale ` | ` number \| null ` | No | Tooth length per unit of curvature (mm²). Default, or when not above 0: the longest tooth is a fifth of the size of everything combed.; default: ` null `; exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
-| ` sketch ` | ` SketchRef \| null ` | No | The sketch the curves are in (default: the one being edited). Read only with \`curves\`. |
+| ` faces ` | ` array ` of ([` Point3 `](#input-json-schema-type-point3)) | No | minItems: ` 1 ` |
+| ` length ` | ` number \| null ` | No | A multiplier on the automatic scale (default 1; 0.01 to 100). Ignored with \`scale\`. default: ` null `; minimum: ` 0.01 `; maximum: ` 100 ` |
+| ` scale ` | ` number \| null ` | No | Tooth length per unit of curvature (mm²). Default, or when not above 0: the longest tooth is a fifth of the size of everything combed. default: ` null `; exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 ` |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) \| ` null ` | No | The sketch the curves are in (default: the one being edited). Read only with \`curves\`. |
 
 
 ### Structure: ` curves `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` edges `
 
-- ` Array item ` — ` Point3 `
+- ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
 
 ### Structure: ` faces `
 
-- ` Array item ` — ` Point3 `
+- ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchRef `
+- ` anyOf 1 ` — [` SketchRef `](#input-json-schema-type-sketchref)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchRef `
+#### Input JSON Schema type SketchRef
 
 ` number \| string `
 
 A sketch's feature id (a number) or its name.
 
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -261,12 +257,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 What \`inspect.curvature\_comb\` returns: the combs, or the analysis turned off.
 
-- ` anyOf 1 ` — ` CurvatureCombs `
-- ` anyOf 2 ` — ` AnalysisCleared `
+- ` anyOf 1 ` — [` CurvatureCombs `](#output-json-schema-type-curvaturecombs)
+- ` anyOf 2 ` — [` AnalysisCleared `](#output-json-schema-type-analysiscleared)
 
 ### Referenced types
 
-#### ` AnalysisCleared `
+#### Output JSON Schema type AnalysisCleared
 
 ` object `
 
@@ -277,10 +273,10 @@ What a view analysis's \`clear\` returns.
 | ` analysis ` | ` string ` | Yes | The analysis turned off. |
 | ` cleared ` | ` boolean ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
-#### ` Comb `
+#### Output JSON Schema type Comb
 
 ` object `
 
@@ -289,14 +285,14 @@ One curvature comb.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` curve ` | ` string ` | Yes | What it combs: a sketch curve's id, \`edge@x,y,z\` or \`face@x,y,z#k\` (the point given, and the face's isocurve). |
-| ` envelope ` | ` array<array<number>> ` | Yes | The teeth's tips, in order. |
-| ` max_curvature ` | ` number ` | Yes | The largest curvature along it (1/mm).; format: ` "double" ` |
-| ` min_radius ` | ` number \| null ` | Yes | Its smallest radius of curvature (mm); \`null\` when it is straight.; format: ` "double" ` |
-| ` teeth ` | ` array<array<array<number>>> ` | Yes | Each tooth, from the curve out to its tip. |
+| ` envelope ` | ` array ` of (` array ` of (` number `)) | Yes | The teeth's tips, in order. |
+| ` max_curvature ` | ` number ` | Yes | The largest curvature along it (1/mm). format: ` "double" ` |
+| ` min_radius ` | ` number \| null ` | Yes | Its smallest radius of curvature (mm); \`null\` when it is straight. format: ` "double" ` |
+| ` teeth ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes | Each tooth, from the curve out to its tip. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` CurvatureCombs `
+#### Output JSON Schema type CurvatureCombs
 
 ` object `
 
@@ -304,10 +300,10 @@ The combs \`inspect.curvature\_comb\` shows.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` combs ` | ` array<Comb> ` | Yes | One comb per curve, edge and face isocurve (those shown, with \`add\`). |
-| ` scale ` | ` number ` | Yes | The tooth length per unit of curvature used for every comb (mm²).; format: ` "double" ` |
+| ` combs ` | ` array ` of ([` Comb `](#output-json-schema-type-comb)) | Yes | One comb per curve, edge and face isocurve (those shown, with \`add\`). |
+| ` scale ` | ` number ` | Yes | The tooth length per unit of curvature used for every comb (mm²). format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Exact Output JSON Schema

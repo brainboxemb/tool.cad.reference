@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/storage.get.html"
 }
 
-Read Plugin Data
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/storage.get.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/storage.get.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/storage.get.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/storage.get.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ Read a plugin's data in the open design. A plugin reads its own and leaves \`plu
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` plugin ` | ` string \| null ` | No | The plugin id. Required outside a plugin's run; inside one, only the plugin's own id.; default: ` null ` |
+| ` plugin ` | ` string \| null ` | No | The plugin id. Required outside a plugin's run; inside one, only the plugin's own id. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -53,24 +49,24 @@ A plugin's data in the open design.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` blobs ` | ` array<BlobInfo> ` | Yes |  |
+| ` blobs ` | ` array ` of ([` BlobInfo `](#output-json-schema-type-blobinfo)) | Yes |  |
 | ` document ` | ` not specified ` | Yes | The main document; \`null\` when there is none. |
-| ` format ` | ` integer \| null ` | Yes | The data's format number as saved; \`null\` when the design has none of this plugin's data.; minimum: ` 0 `; format: ` "uint32" ` |
+| ` format ` | ` integer \| null ` | Yes | The data's format number as saved; \`null\` when the design has none of this plugin's data. minimum: ` 0 `; format: ` "uint32" ` |
 | ` name ` | ` string ` | Yes | The plugin's name as its data records it ("" when unknown). |
 | ` plugin ` | ` string ` | Yes |  |
 | ` plugin_version ` | ` string ` | Yes | The version of the plugin that last wrote the data ("" when unknown). |
 | ` read_only ` | ` boolean ` | Yes | Whether the data can't be changed from here: written by a newer version of the plugin. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` plugin_format ` | ` integer \| null ` | No | The format the running plugin writes, inside a plugin's run. A saved \`format\` lower than this is data to migrate (the plugin's next \`storage.set\` saves it in this format); higher is data from a newer version of the plugin, which this one only reads.; minimum: ` 0 `; format: ` "uint32" ` |
+| ` plugin_format ` | ` integer \| null ` | No | The format the running plugin writes, inside a plugin's run. A saved \`format\` lower than this is data to migrate (the plugin's next \`storage.set\` saves it in this format); higher is data from a newer version of the plugin, which this one only reads. minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Structure: ` blobs `
 
-- ` Array item ` — ` BlobInfo `
+- ` Array item ` — [` BlobInfo `](#output-json-schema-type-blobinfo)
 
 ### Referenced types
 
-#### ` BlobInfo `
+#### Output JSON Schema type BlobInfo
 
 ` object `
 

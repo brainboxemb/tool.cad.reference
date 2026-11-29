@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/drawing.dimension.edit.html"
 }
 
-Edit Drawing Dimension
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.dimension.edit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.dimension.edit.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.dimension.edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.dimension.edit.json)
 
 ## Input JSON Schema
 
@@ -20,13 +16,13 @@ What \`drawing.dimension.edit\` takes: the dimension, and what to change.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dimension ` | ` DrawingDimensionId ` | Yes |  |
-| ` set ` | ` DimensionSet ` | Yes |  |
+| ` dimension ` | [` DrawingDimensionId `](#input-json-schema-type-drawingdimensionid) | Yes |  |
+| ` set ` | [` DimensionSet `](#input-json-schema-type-dimensionset) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DimensionSet `
+#### Input JSON Schema type DimensionSet
 
 ` object `
 
@@ -37,46 +33,46 @@ What \`drawing.dimension.edit\` changes, each only when given. What a dimension 
 | ` decimals ` | ` integer ` | No | minimum: ` 0 `; maximum: ` 255 `; format: ` "uint8" ` |
 | ` diameter ` | ` boolean ` | No | A radial dimension's: its diameter, or its radius. |
 | ` direction ` | ` not specified ` | No | A linear, length, chain or set dimension's. |
-| ` line_through_mm ` | ` Point2 ` | No | A drag: a point the dimension line passes through, as \`text\_to\_mm\`. It sets \`offset\_mm\`, or a radial one's \`text\`, which turns with its leader. |
+| ` line_through_mm ` | [` Point2 `](#input-json-schema-type-point2) | No | A drag: a point the dimension line passes through, as \`text\_to\_mm\`. It sets \`offset\_mm\`, or a radial one's \`text\`, which turns with its leader. |
 | ` offset_mm ` | ` number ` | No | format: ` "double" ` |
 | ` other_side ` | ` boolean ` | No | An angle's: π minus the smaller angle. |
 | ` override_text ` | ` string \| null ` | No | Text shown instead of the number, or \`null\` to show the number again. |
 | ` reading ` | ` string ` | No |  |
-| ` targets ` | ` TargetsSet \| null ` | No | A set's targets: some taken out by number, then some added after the rest. It stays the one dimension. |
+| ` targets ` | [` TargetsSet `](#input-json-schema-type-targetsset) \| ` null ` | No | A set's targets: some taken out by number, then some added after the rest. It stays the one dimension. |
 | ` text ` | ` any ` | No |  |
-| ` text_to_mm ` | ` Point2 ` | No | A drag: where the text's centre goes, in paper mm from the sheet's lower-left corner. It sets \`offset\_mm\` and \`text\`. |
+| ` text_to_mm ` | [` Point2 `](#input-json-schema-type-point2) | No | A drag: where the text's centre goes, in paper mm from the sheet's lower-left corner. It sets \`offset\_mm\` and \`text\`. |
 
 
-#### ` DrawingDimensionCorner `
+#### Input JSON Schema type DrawingDimensionCorner
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A corner: a point \[x, y, z\] in the design's frame, or \{point\} or \{edges: \[2 to 16 edges that meet there\]\}, or \{centre: an edge that is a circle or an arc\} for its centre (a hole's), with path? as an edge's.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
-#### ` DrawingDimensionId `
+#### Input JSON Schema type DrawingDimensionId
 
 ` string `
 
-A dimension's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A dimension's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` TargetsSet `
+#### Input JSON Schema type TargetsSet
 
 ` object `
 
@@ -84,8 +80,8 @@ The targets a set's edit takes out and adds.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` add ` | ` array<DrawingDimensionCorner> ` | No | Corners added after the targets that stay. |
-| ` remove ` | ` array<integer> ` | No | Targets taken out, by their numbers from 0 in the set as it is; each once.; default: ` [] ` |
+| ` add ` | ` array ` of ([` DrawingDimensionCorner `](#input-json-schema-type-drawingdimensioncorner)) | No | Corners added after the targets that stay. |
+| ` remove ` | ` array ` of (` integer `) | No | Targets taken out, by their numbers from 0 in the set as it is; each once. default: ` [] ` |
 
 
 ### Exact Input JSON Schema
@@ -259,10 +255,10 @@ What \`drawing.dimension.edit\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` changed ` | ` array<string> ` | Yes | The fields the edit changed. |
+| ` changed ` | ` array ` of (` string `) | Yes | The fields the edit changed. |
 | ` dimension ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` changed `

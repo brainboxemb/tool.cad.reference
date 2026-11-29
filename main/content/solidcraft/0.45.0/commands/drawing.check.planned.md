@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/drawing.check.planned.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.check.planned.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.check.planned.json)
+
 Check Drawing
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.check.planned.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.check.planned.json)
 
 ## Input JSON Schema
 

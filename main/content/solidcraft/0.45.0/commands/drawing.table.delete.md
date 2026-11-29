@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/drawing.table.delete.html"
 }
 
-Delete Table
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.table.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.table.delete.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.table.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.table.delete.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ What \`drawing.table.delete\` takes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` table ` | ` DrawingTableId ` | Yes |  |
+| ` table ` | [` DrawingTableId `](#input-json-schema-type-drawingtableid) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DrawingTableId `
+#### Input JSON Schema type DrawingTableId
 
 ` string `
 
-A table's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A table's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
 ### Exact Input JSON Schema
@@ -68,7 +64,7 @@ What \`drawing.table.delete\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` table ` | ` string ` | Yes |  |
-| ` balloons ` | ` array<string> ` | No | The balloons that named it, which name no list now. |
+| ` balloons ` | ` array ` of (` string `) | No | The balloons that named it, which name no list now. |
 
 
 ### Structure: ` balloons `

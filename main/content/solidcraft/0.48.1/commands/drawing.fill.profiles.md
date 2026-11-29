@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/drawing.fill.profiles.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.fill.profiles.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.fill.profiles.json)
+
 List Fill Profiles
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.fill.profiles.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.fill.profiles.json)
 
 ## Input JSON Schema
 
@@ -47,14 +45,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` drawing ` | ` string ` | Yes |  |
-| ` fill_profiles ` | ` Profiles ` | Yes |  |
+| ` fill_profiles ` | [` Profiles `](#output-json-schema-type-profiles) | Yes |  |
 | ` sketch ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
 ### Referenced types
 
-#### ` Boundary `
+#### Output JSON Schema type Boundary
 
 ` object `
 
@@ -62,12 +60,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` holes ` | ` array<array<string>> ` | Yes |  |
-| ` outer ` | ` array<string> ` | Yes |  |
+| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes |  |
+| ` outer ` | ` array ` of (` string `) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Profiles `
+#### Output JSON Schema type Profiles
 
 ` object `
 
@@ -75,7 +73,7 @@ Current certified whole-profile choices; identities are saved instead of indices
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` boundaries ` | ` array<Boundary> ` | Yes |  |
+| ` boundaries ` | ` array ` of ([` Boundary `](#output-json-schema-type-boundary)) | Yes |  |
 | ` uncertified ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 

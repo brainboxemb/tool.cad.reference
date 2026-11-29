@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/render.result.regrade.html"
 }
 
-Regrade Linear Master
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/render.result.regrade.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/render.result.regrade.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/render.result.regrade.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/render.result.regrade.json)
 
 ## Input JSON Schema
 
@@ -20,18 +16,18 @@ Regrade Linear Master (\`render.result.regrade\`).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` presentation ` | ` RenderPresentation ` | Yes |  |
-| ` job ` | ` RenderJob \| null ` | No | The finished job whose linear master to regrade: it must have kept one (a CPU or GPU job with \`linear\_exr\`). Without it, or with \`null\`: the selected result. |
+| ` presentation ` | [` RenderPresentation `](#input-json-schema-type-renderpresentation) | Yes |  |
+| ` job ` | [` RenderJob `](#input-json-schema-type-renderjob) \| ` null ` | No | The finished job whose linear master to regrade: it must have kept one (a CPU or GPU job with \`linear\_exr\`). Without it, or with \`null\`: the selected result. |
 
 
 ### Structure: ` job `
 
-- ` anyOf 1 ` — ` RenderJob `
+- ` anyOf 1 ` — [` RenderJob `](#input-json-schema-type-renderjob)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` RenderJob `
+#### Input JSON Schema type RenderJob
 
 ` object `
 
@@ -39,12 +35,12 @@ A render job, exactly as \`render.start\` returned it. It belongs to the open de
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` generation ` | ` integer ` | Yes | The job's render generation.; minimum: ` 0 ` |
-| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs.; minimum: ` 0 ` |
-| ` session ` | ` integer ` | Yes | The open design's render identity.; minimum: ` 0 ` |
+| ` generation ` | ` integer ` | Yes | The job's render generation. minimum: ` 0 ` |
+| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. minimum: ` 0 ` |
+| ` session ` | ` integer ` | Yes | The open design's render identity. minimum: ` 0 ` |
 
 
-#### ` RenderPresentation `
+#### Input JSON Schema type RenderPresentation
 
 ` object `
 
@@ -53,11 +49,11 @@ How to present the image again from its linear master. Every key is optional, an
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` backdrop ` | ` object \| null ` | No | A gradient behind the product, or \`null\` for none (the default): \`mode\` (\`vertical\`, \`horizontal\` or \`radial\`), \`first\_srgb\` and \`second\_srgb\` colours, and for \`radial\`, its \`center\` \[x, y\] as fractions of the image and its \`radius\`. |
-| ` background ` | ` array<integer> ` | No | The background colour, \[r, g, b\] from 0 to 255. Default: \[240, 243, 248\].; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` exposure_ev ` | ` number ` | No | Exposure, in stops, from -32 to 32. Default: 0.; default: ` 0.0 ` |
+| ` background ` | ` array ` of (` integer `) | No | The background colour, \[r, g, b\] from 0 to 255. Default: \[240, 243, 248\]. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` exposure_ev ` | ` number ` | No | Exposure, in stops, from -32 to 32. Default: 0. default: ` 0.0 ` |
 | ` finishing ` | ` object ` | No | Creative finishing: \`looks\` (at most 8 layers), \`photographic\`, \`bloom\`, \`rgb\_gain\` \[r, g, b\], \`contrast\`, \`saturation\` and \`vignette\`. \`render.effects.describe\` lists the looks and the photographic defaults. Default: none. |
-| ` tone_map ` | ` string ` | No | The tone response. Default: \`reinhard\`.; default: ` "reinhard" `; enum: ` ["reinhard", "aces_fitted"] ` |
-| ` transparent_background ` | ` boolean ` | No | Leave the background transparent. Default: false.; default: ` false ` |
+| ` tone_map ` | ` string ` | No | The tone response. Default: \`reinhard\`. default: ` "reinhard" `; enum: ` ["reinhard", "aces_fitted"] ` |
+| ` transparent_background ` | ` boolean ` | No | Leave the background transparent. Default: false. default: ` false ` |
 
 
 ### Exact Input JSON Schema
@@ -256,27 +252,27 @@ A render job's status: what Render Progress gives for a job, and what Cancel Ren
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` error ` | ` JobFailure \| null ` | Yes | Why it failed, or \`null\`. |
-| ` frame ` | ` Frame \| null ` | Yes | Its finished image, or \`null\` until it completes. |
-| ` job ` | ` RenderJob ` | Yes |  |
+| ` error ` | [` JobFailure `](#output-json-schema-type-jobfailure) \| ` null ` | Yes | Why it failed, or \`null\`. |
+| ` frame ` | [` Frame `](#output-json-schema-type-frame) \| ` null ` | Yes | Its finished image, or \`null\` until it completes. |
+| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | Yes |  |
 | ` options ` | ` object ` | Yes | Its options, as the render crate gives them. |
-| ` preview_retention_skips ` | ` integer ` | Yes | Preview passes left out because both preview images were still in use. The final image is complete all the same.; minimum: ` 0 `; format: ` "uint32" ` |
-| ` progress ` | ` JobProgress ` | Yes |  |
+| ` preview_retention_skips ` | ` integer ` | Yes | Preview passes left out because both preview images were still in use. The final image is complete all the same. minimum: ` 0 `; format: ` "uint32" ` |
+| ` progress ` | [` JobProgress `](#output-json-schema-type-jobprogress) | Yes |  |
 | ` request ` | ` object ` | Yes | The image request it runs, as the render crate gives it. |
 | ` resolved ` | ` object ` | Yes | The backend and executor the request resolved to, and their limits. |
-| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. minimum: ` 0 `; format: ` "uint64" ` |
 | ` textures ` | ` object \| null ` | Yes | The textures it uploaded, or \`null\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` error `
 
-- ` anyOf 1 ` — ` JobFailure `
+- ` anyOf 1 ` — [` JobFailure `](#output-json-schema-type-jobfailure)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` frame `
 
-- ` anyOf 1 ` — ` Frame `
+- ` anyOf 1 ` — [` Frame `](#output-json-schema-type-frame)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -285,7 +281,7 @@ A render job's status: what Render Progress gives for a job, and what Cancel Ren
 
 ### Referenced types
 
-#### ` Frame `
+#### Output JSON Schema type Frame
 
 ` object `
 
@@ -298,14 +294,14 @@ A finished image.
 | ` encoding ` | ` string ` | Yes | Its PNG's colour encoding: \`srgb\`. |
 | ` executor ` | ` string ` | Yes |  |
 | ` height ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` job ` | ` RenderJob ` | Yes | The job that made it. |
-| ` png_bytes ` | ` integer ` | Yes | The length of its PNG, in bytes.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` job ` | [` RenderJob `](#output-json-schema-type-renderjob) | Yes | The job that made it. |
+| ` png_bytes ` | ` integer ` | Yes | The length of its PNG, in bytes. minimum: ` 0 `; format: ` "uint64" ` |
 | ` png_sha256 ` | ` string ` | Yes | The SHA-256 of its PNG, in lowercase hex. |
-| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` width ` | ` integer ` | Yes | Its size, in pixels.; minimum: ` 0 `; format: ` "uint32" ` |
+| ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. minimum: ` 0 `; format: ` "uint64" ` |
+| ` width ` | ` integer ` | Yes | Its size, in pixels. minimum: ` 0 `; format: ` "uint32" ` |
 
 
-#### ` JobFailure `
+#### Output JSON Schema type JobFailure
 
 ` object `
 
@@ -317,14 +313,14 @@ Why a job failed.
 | ` message ` | ` string ` | Yes |  |
 
 
-#### ` JobPhase `
+#### Output JSON Schema type JobPhase
 
 ` string `
 
-Where a job is. It has finished once \`cancelled\`, \`completed\` (its image is done) or \`failed\` (see \`error\`).; enum: ` ["queued", "preparing", "running", "encoding", "cancelling", "cancelled", "completed", "failed"] `
+Where a job is. It has finished once \`cancelled\`, \`completed\` (its image is done) or \`failed\` (see \`error\`). enum: ` ["queued", "preparing", "running", "encoding", "cancelling", "cancelled", "completed", "failed"] `
 
 
-#### ` JobProgress `
+#### Output JSON Schema type JobProgress
 
 ` object `
 
@@ -332,12 +328,12 @@ A job's progress.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` done ` | ` integer ` | Yes | The work done, of \`total\`, in the job's own units (passes or tiles).; minimum: ` 0 `; format: ` "uint64" ` |
-| ` phase ` | ` JobPhase ` | Yes |  |
+| ` done ` | ` integer ` | Yes | The work done, of \`total\`, in the job's own units (passes or tiles). minimum: ` 0 `; format: ` "uint64" ` |
+| ` phase ` | [` JobPhase `](#output-json-schema-type-jobphase) | Yes |  |
 | ` total ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 
 
-#### ` RenderJob `
+#### Output JSON Schema type RenderJob
 
 ` object `
 
@@ -345,9 +341,9 @@ A render job, exactly as \`render.start\` returned it. It belongs to the open de
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` generation ` | ` integer ` | Yes | The job's render generation.; minimum: ` 0 ` |
-| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs.; minimum: ` 0 ` |
-| ` session ` | ` integer ` | Yes | The open design's render identity.; minimum: ` 0 ` |
+| ` generation ` | ` integer ` | Yes | The job's render generation. minimum: ` 0 ` |
+| ` serial ` | ` integer ` | Yes | The job's number among that design's jobs. minimum: ` 0 ` |
+| ` session ` | ` integer ` | Yes | The open design's render identity. minimum: ` 0 ` |
 
 
 ### Exact Output JSON Schema

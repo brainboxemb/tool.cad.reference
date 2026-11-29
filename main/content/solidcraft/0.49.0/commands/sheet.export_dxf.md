@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/sheet.export_dxf.html"
 }
 
-Export Flat Pattern as DXF
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/sheet.export_dxf.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sheet.export_dxf.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sheet.export_dxf.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sheet.export_dxf.json)
 
 ## Input JSON Schema
 
@@ -20,80 +16,80 @@ Export a sheet's flat pattern as a DXF drawing (AutoCAD 2000, mm): the outline, 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bend_lines ` | ` boolean \| null ` | No | The bend lines on layers BEND\_UP and BEND\_DOWN. Default: true; false leaves them out, for a cutter that would cut them.; default: ` null ` |
-| ` bend_notes ` | ` boolean \| null ` | No | A note beside each bend line on layer BEND\_NOTES, \`B1 UP 90° R1\`. Default: false.; default: ` null ` |
-| ` body ` | ` string \| null ` | No | The sheet metal body. Default: the last sheet. Not with \`per\_body\`.; default: ` null ` |
-| ` curves ` | ` DxfCurves \| null ` | No | exact: an ellipse as ELLIPSE, splines, text outlines and the other Béziers as SPLINE. arcs: tangent arcs and lines within 0.001 mm, for machines that read only those. Default: exact. |
-| ` layers ` | ` DxfLayers \| null ` | No | roles: the layer for each role. single: every entity on layer 0. Default: roles. |
-| ` note_height ` | ` DxfNoteHeight \| null ` | No | How high those notes' letters are, in mm. Default: 3; only a call with \`bend\_notes\` uses it, but a value out of range is refused either way. |
-| ` path ` | ` string \| null ` | No | The file to write. Default (or blank): no file, and the reply holds the DXF text. With \`per\_body\`, one file per sheet body, \`\<path\>-\<body\>.dxf\`.; default: ` null ` |
-| ` per_body ` | ` boolean \| null ` | No | A file for every sheet body, or their DXF texts when there is no \`path\`. Not with \`body\`. Default: false.; default: ` null ` |
-| ` profile ` | ` DxfProfile \| null ` | No | A DXF profile: which layer, colour and linetype each role is written with, and the roles left out. A profile file's path, or the profile itself as an object (\`docs/formats/dxf-profiles.md\`). Default: the standard layers. Not with \`layers: single\`. |
-| ` text ` | ` DxfText \| null ` | No | cut: the letters text cut through the sheet are cut contours on layer TEXT. etch: single contours on layer ETCH, and the sheet keeps its material there. Text machined to a depth is always on ETCH. Default: cut. |
+| ` bend_lines ` | ` boolean \| null ` | No | The bend lines on layers BEND\_UP and BEND\_DOWN. Default: true; false leaves them out, for a cutter that would cut them. default: ` null ` |
+| ` bend_notes ` | ` boolean \| null ` | No | A note beside each bend line on layer BEND\_NOTES, \`B1 UP 90° R1\`. Default: false. default: ` null ` |
+| ` body ` | ` string \| null ` | No | The sheet metal body. Default: the last sheet. Not with \`per\_body\`. default: ` null ` |
+| ` curves ` | [` DxfCurves `](#input-json-schema-type-dxfcurves) \| ` null ` | No | exact: an ellipse as ELLIPSE, splines, text outlines and the other Béziers as SPLINE. arcs: tangent arcs and lines within 0.001 mm, for machines that read only those. Default: exact. |
+| ` layers ` | [` DxfLayers `](#input-json-schema-type-dxflayers) \| ` null ` | No | roles: the layer for each role. single: every entity on layer 0. Default: roles. |
+| ` note_height ` | [` DxfNoteHeight `](#input-json-schema-type-dxfnoteheight) \| ` null ` | No | How high those notes' letters are, in mm. Default: 3; only a call with \`bend\_notes\` uses it, but a value out of range is refused either way. |
+| ` path ` | ` string \| null ` | No | The file to write. Default (or blank): no file, and the reply holds the DXF text. With \`per\_body\`, one file per sheet body, \`\<path\>-\<body\>.dxf\`. default: ` null ` |
+| ` per_body ` | ` boolean \| null ` | No | A file for every sheet body, or their DXF texts when there is no \`path\`. Not with \`body\`. Default: false. default: ` null ` |
+| ` profile ` | [` DxfProfile `](#input-json-schema-type-dxfprofile) \| ` null ` | No | A DXF profile: which layer, colour and linetype each role is written with, and the roles left out. A profile file's path, or the profile itself as an object (\`docs/formats/dxf-profiles.md\`). Default: the standard layers. Not with \`layers: single\`. |
+| ` text ` | [` DxfText `](#input-json-schema-type-dxftext) \| ` null ` | No | cut: the letters text cut through the sheet are cut contours on layer TEXT. etch: single contours on layer ETCH, and the sheet keeps its material there. Text machined to a depth is always on ETCH. Default: cut. |
 
 
 ### Structure: ` curves `
 
-- ` anyOf 1 ` — ` DxfCurves `
+- ` anyOf 1 ` — [` DxfCurves `](#input-json-schema-type-dxfcurves)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` layers `
 
-- ` anyOf 1 ` — ` DxfLayers `
+- ` anyOf 1 ` — [` DxfLayers `](#input-json-schema-type-dxflayers)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` note_height `
 
-- ` anyOf 1 ` — ` DxfNoteHeight `
+- ` anyOf 1 ` — [` DxfNoteHeight `](#input-json-schema-type-dxfnoteheight)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` profile `
 
-- ` anyOf 1 ` — ` DxfProfile `
+- ` anyOf 1 ` — [` DxfProfile `](#input-json-schema-type-dxfprofile)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` text `
 
-- ` anyOf 1 ` — ` DxfText `
+- ` anyOf 1 ` — [` DxfText `](#input-json-schema-type-dxftext)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` DxfCurves `
+#### Input JSON Schema type DxfCurves
 
 ` string `
 
-exact or arcs, in any case.; pattern: ` "^([Ee][Xx][Aa][Cc][Tt]\|[Aa][Rr][Cc][Ss])$" `
+exact or arcs, in any case. pattern: ` "^([Ee][Xx][Aa][Cc][Tt]\|[Aa][Rr][Cc][Ss])$" `
 
 
-#### ` DxfLayers `
+#### Input JSON Schema type DxfLayers
 
 ` string `
 
-roles or single, in any case.; pattern: ` "^([Rr][Oo][Ll][Ee][Ss]\|[Ss][Ii][Nn][Gg][Ll][Ee])$" `
+roles or single, in any case. pattern: ` "^([Rr][Oo][Ll][Ee][Ss]\|[Ss][Ii][Nn][Gg][Ll][Ee])$" `
 
 
-#### ` DxfNoteHeight `
+#### Input JSON Schema type DxfNoteHeight
 
 ` number `
 
-How high a bend note's letters are, in mm.; minimum: ` 0.1 `; maximum: ` 100.0 `
+How high a bend note's letters are, in mm. minimum: ` 0.1 `; maximum: ` 100.0 `
 
 
-#### ` DxfProfile `
+#### Input JSON Schema type DxfProfile
 
-` string \| object `
+` string ` \| ` object `
 
 A DXF profile file's path, or the profile itself: \{format: "solidcraft-dxf-profile", version?, name?, note?, roles?: \{\<role\>: \{on?, layer?, color?, linetype?\}\}\}.
 
 - ` anyOf 1 ` — ` string `: minLength: ` 1 `
 - ` anyOf 2 ` — ` object `
 
-#### ` DxfText `
+#### Input JSON Schema type DxfText
 
 ` string `
 
-cut or etch, in any case.; pattern: ` "^([Cc][Uu][Tt]\|[Ee][Tt][Cc][Hh])$" `
+cut or etch, in any case. pattern: ` "^([Cc][Uu][Tt]\|[Ee][Tt][Cc][Hh])$" `
 
 
 ### Exact Input JSON Schema
@@ -250,27 +246,27 @@ Required flags describe the current object only. The exact JSON Schema remains a
 What \`sheet.export\_dxf\` returns: the file it wrote, the DXF text, or one of each per sheet body.
 
 - ` anyOf 1 ` — ` object `: The DXF went to \`path\`.
-    - ` bends ` — ` integer ` (required in this object): How many bend lines the drawing has, which its notes and bend layers describe.; minimum: ` 0 `; format: ` "uint" `
+    - ` bends ` — ` integer ` (required in this object): How many bend lines the drawing has, which its notes and bend layers describe. minimum: ` 0 `; format: ` "uint" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array<string> `: In the warn parameter-check mode: what the call's parameters got wrong.
+    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
         - ` Array item ` — ` string `
     - ` path ` — ` string ` (required in this object)
 - ` anyOf 2 ` — ` object `: No \`path\`: the DXF text.
-    - ` bends ` — ` integer ` (required in this object): How many bend lines the drawing has.; minimum: ` 0 `; format: ` "uint" `
+    - ` bends ` — ` integer ` (required in this object): How many bend lines the drawing has. minimum: ` 0 `; format: ` "uint" `
     - ` dxf ` — ` string ` (required in this object)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array<string> `: In the warn parameter-check mode: what the call's parameters got wrong.
+    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
         - ` Array item ` — ` string `
 - ` anyOf 3 ` — ` object `: \`per\_body\`: one entry per sheet body, in the order the design lists them.
-    - ` files ` — ` array<DxfFile> ` (required in this object)
-        - ` Array item ` — ` DxfFile `
+    - ` files ` — ` array ` of ([` DxfFile `](#output-json-schema-type-dxffile)) (required in this object)
+        - ` Array item ` — [` DxfFile `](#output-json-schema-type-dxffile)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array<string> `: In the warn parameter-check mode: what the call's parameters got wrong.
+    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
         - ` Array item ` — ` string `
 
 ### Referenced types
 
-#### ` DxfFile `
+#### Output JSON Schema type DxfFile
 
 ` object `
 
@@ -278,7 +274,7 @@ One sheet's DXF in a \`per\_body\` reply: the file it wrote, or its text when th
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bends ` | ` integer ` | Yes | How many bend lines this drawing has.; minimum: ` 0 `; format: ` "uint" ` |
+| ` bends ` | ` integer ` | Yes | How many bend lines this drawing has. minimum: ` 0 `; format: ` "uint" ` |
 | ` body ` | ` string ` | Yes | The sheet metal body this drawing is for. |
 | ` dxf ` | ` string \| null ` | No | The DXF text. Left out when it went to a file. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |

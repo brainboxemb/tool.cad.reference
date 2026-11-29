@@ -8,49 +8,47 @@
   "url": "/solidcraft/0.43.0/commands/panel.move.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.43.0/commands/panel.move.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/panel.move.json)
+
 Move Panel
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/panel.move.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/panel.move.json)
 
 ## Input JSON Schema
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` destination ` | ` Placement ` | Yes |  |
+| ` destination ` | [` Placement `](#input-json-schema-type-placement) | Yes |  |
 | ` activate ` | ` boolean ` | No | default: ` false ` |
 | ` expected_revision ` | ` integer \| null ` | No | minimum: ` 0 `; format: ` "uint64" ` |
 | ` id ` | ` string \| null ` | No |  |
-| ` target ` | ` Target \| null ` | No |  |
+| ` target ` | [` Target `](#input-json-schema-type-target) \| ` null ` | No |  |
 
 
 ### Structure: ` target `
 
-- ` anyOf 1 ` — ` Target `
+- ` anyOf 1 ` — [` Target `](#input-json-schema-type-target)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Location `
+#### Input JSON Schema type Location
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 
 
 - ` oneOf 1 ` — ` object `
     - ` type ` — ` "dock" ` (required in this object)
-    - ` zone ` — ` Zone ` (required in this object)
+    - ` zone ` — [` Zone `](#input-json-schema-type-zone) (required in this object)
 - ` oneOf 2 ` — ` object `
-    - ` origin ` — ` Origin ` (required in this object)
+    - ` origin ` — [` Origin `](#input-json-schema-type-origin) (required in this object)
     - ` type ` — ` "floating" ` (required in this object)
 - ` oneOf 3 ` — ` object `
     - ` host ` — ` string ` (required in this object)
-    - ` origin ` — ` Origin ` (required in this object)
-    - ` return_to ` — ` ReturnTo ` (required in this object)
+    - ` origin ` — [` Origin `](#input-json-schema-type-origin) (required in this object)
+    - ` return_to ` — [` ReturnTo `](#input-json-schema-type-returnto) (required in this object)
     - ` type ` — ` "window" ` (required in this object)
 
-#### ` Origin `
+#### Input JSON Schema type Origin
 
 ` object `
 
@@ -62,7 +60,7 @@ Move Panel
 | ` y ` | ` number ` | Yes | format: ` "float" ` |
 
 
-#### ` OuterSize `
+#### Input JSON Schema type OuterSize
 
 ` object `
 
@@ -74,17 +72,17 @@ Move Panel
 | ` width ` | ` number ` | Yes | format: ` "float" ` |
 
 
-#### ` Placement `
+#### Input JSON Schema type Placement
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 
 
 - ` oneOf 1 ` — ` object `
     - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
-    - ` location ` — ` Location ` (required in this object)
+    - ` location ` — [` Location `](#input-json-schema-type-location) (required in this object)
     - ` section ` — ` string ` (required in this object)
-    - ` size ` — ` OuterSize ` (required in this object)
+    - ` size ` — [` OuterSize `](#input-json-schema-type-outersize) (required in this object)
     - ` type ` — ` "new_section" ` (required in this object)
 - ` oneOf 2 ` — ` object `
     - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
@@ -93,19 +91,19 @@ Move Panel
 - ` oneOf 3 ` — ` object `
     - ` new_column ` — ` string \| null `
     - ` new_section ` — ` string ` (required in this object)
-    - ` placement ` — ` RelativePlacement ` (required in this object)
+    - ` placement ` — [` RelativePlacement `](#input-json-schema-type-relativeplacement) (required in this object)
     - ` section ` — ` string ` (required in this object)
-    - ` size ` — ` OuterSize ` (required in this object)
+    - ` size ` — [` OuterSize `](#input-json-schema-type-outersize) (required in this object)
     - ` type ` — ` "relative" ` (required in this object)
 
-#### ` RelativePlacement `
+#### Input JSON Schema type RelativePlacement
 
 ` string `
 
-Joining an existing tab group and creating a split are deliberately distinct.; enum: ` ["before_column", "after_column", "above", "below"] `
+Joining an existing tab group and creating a split are deliberately distinct. enum: ` ["before_column", "after_column", "above", "below"] `
 
 
-#### ` ReturnJoin `
+#### Input JSON Schema type ReturnJoin
 
 ` object `
 
@@ -117,7 +115,7 @@ Joining an existing tab group and creating a split are deliberately distinct.; e
 | ` section ` | ` string ` | Yes |  |
 
 
-#### ` ReturnTo `
+#### Input JSON Schema type ReturnTo
 
 ` object `
 
@@ -127,21 +125,21 @@ Joining an existing tab group and creating a split are deliberately distinct.; e
 | --- | --- | --- | --- |
 | ` collapsed ` | ` boolean ` | Yes |  |
 | ` index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` size ` | ` OuterSize ` | Yes |  |
-| ` zone ` | ` Zone ` | Yes |  |
+| ` size ` | [` OuterSize `](#input-json-schema-type-outersize) | Yes |  |
+| ` zone ` | [` Zone `](#input-json-schema-type-zone) | Yes |  |
 | ` column ` | ` string \| null ` | No | default: ` null ` |
 | ` column_index ` | ` integer ` | No | default: ` 0 `; minimum: ` 0 `; format: ` "uint" ` |
 | ` column_width ` | ` number \| null ` | No | default: ` null `; format: ` "float" ` |
 | ` extent_priority ` | ` integer ` | No | default: ` 0 `; minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
-| ` join ` | ` ReturnJoin \| null ` | No |  |
+| ` join ` | [` ReturnJoin `](#input-json-schema-type-returnjoin) \| ` null ` | No |  |
 | ` preferred_extent ` | ` number \| null ` | No | default: ` null `; format: ` "float" ` |
 | ` section ` | ` string \| null ` | No | default: ` null ` |
 | ` weight ` | ` number ` | No | default: ` 1.0 `; format: ` "float" ` |
 
 
-#### ` Target `
+#### Input JSON Schema type Target
 
-` object \| object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 
 
@@ -161,11 +159,11 @@ Joining an existing tab group and creating a split are deliberately distinct.; e
     - ` id ` — ` string ` (required in this object)
     - ` type ` — ` "native_host" ` (required in this object)
 
-#### ` Zone `
+#### Input JSON Schema type Zone
 
 ` string `
 
-Leading/trailing logical sides, mirrored by a host for RTL. There is no Top zone.; enum: ` ["left", "right", "bottom", "floating", "window"] `
+Leading/trailing logical sides, mirrored by a host for RTL. There is no Top zone. enum: ` ["left", "right", "bottom", "floating", "window"] `
 
 
 ### Exact Input JSON Schema
@@ -629,22 +627,22 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` api_version ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
 | ` availability ` | ` object ` | Yes |  |
-| ` capabilities ` | ` HostCapabilities ` | Yes |  |
-| ` effects ` | ` array<HostEffect> ` | Yes |  |
-| ` interaction ` | ` InteractionState ` | Yes |  |
-| ` layout ` | ` Layout ` | Yes |  |
+| ` capabilities ` | [` HostCapabilities `](#output-json-schema-type-hostcapabilities) | Yes |  |
+| ` effects ` | ` array ` of ([` HostEffect `](#output-json-schema-type-hosteffect)) | Yes |  |
+| ` interaction ` | [` InteractionState `](#output-json-schema-type-interactionstate) | Yes |  |
+| ` layout ` | [` Layout `](#output-json-schema-type-layout) | Yes |  |
 | ` revision ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Structure: ` effects `
 
-- ` Array item ` — ` HostEffect `
+- ` Array item ` — [` HostEffect `](#output-json-schema-type-hosteffect)
 
 ### Referenced types
 
-#### ` Availability `
+#### Output JSON Schema type Availability
 
-` object \| object `
+` object ` \| ` object `
 
 
 
@@ -654,7 +652,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
     - ` reason ` — ` string ` (required in this object)
     - ` state ` — ` "unavailable" ` (required in this object)
 
-#### ` Column `
+#### Output JSON Schema type Column
 
 ` object `
 
@@ -664,10 +662,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` id ` | ` string ` | Yes |  |
 | ` width ` | ` number ` | Yes | format: ` "float" ` |
-| ` zone ` | ` Zone ` | Yes |  |
+| ` zone ` | [` Zone `](#output-json-schema-type-zone) | Yes |  |
 
 
-#### ` DockReturn `
+#### Output JSON Schema type DockReturn
 
 ` object `
 
@@ -680,16 +678,16 @@ Native return destinations never recursively contain another native host.
 | ` column_index ` | ` integer ` | Yes | default: ` 0 `; minimum: ` 0 `; format: ` "uint" ` |
 | ` column_width ` | ` number \| null ` | Yes | default: ` null `; format: ` "float" ` |
 | ` index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` join ` | ` ReturnTab \| null ` | Yes | Restore a former tab group when it still occupies the recorded dock. Missing/reparented groups use the nonrecursive dock fallback above.; default: ` null ` |
+| ` join ` | [` ReturnTab `](#output-json-schema-type-returntab) \| ` null ` | Yes | Restore a former tab group when it still occupies the recorded dock. Missing/reparented groups use the nonrecursive dock fallback above. default: ` null ` |
 | ` section ` | ` string \| null ` | Yes | default: ` null ` |
-| ` size ` | ` Size ` | Yes |  |
+| ` size ` | [` Size `](#output-json-schema-type-size) | Yes |  |
 | ` weight ` | ` number ` | Yes | default: ` 1.0 `; format: ` "float" ` |
-| ` zone ` | ` Zone ` | Yes |  |
+| ` zone ` | [` Zone `](#output-json-schema-type-zone) | Yes |  |
 | ` extent_priority ` | ` integer ` | No | minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
 | ` preferred_extent ` | ` number \| null ` | No | format: ` "float" ` |
 
 
-#### ` HostCapabilities `
+#### Output JSON Schema type HostCapabilities
 
 ` object `
 
@@ -702,9 +700,9 @@ Native return destinations never recursively contain another native host.
 | ` persistence ` | ` boolean ` | Yes |  |
 
 
-#### ` HostEffect `
+#### Output JSON Schema type HostEffect
 
-` object \| object \| object \| object \| object \| object \| object `
+` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 
 
@@ -732,7 +730,7 @@ Native return destinations never recursively contain another native host.
     - ` instance ` — ` string ` (required in this object)
     - ` type ` — ` "header_action" ` (required in this object)
 
-#### ` InteractionState `
+#### Output JSON Schema type InteractionState
 
 ` object `
 
@@ -744,7 +742,7 @@ Native return destinations never recursively contain another native host.
 | ` peek ` | ` string \| null ` | Yes |  |
 
 
-#### ` Layout `
+#### Output JSON Schema type Layout
 
 ` object `
 
@@ -752,14 +750,14 @@ Native return destinations never recursively contain another native host.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` columns ` | ` array<Column> ` | Yes | Outer-to-inner within each side, including retained dormant identities.; default: ` [] ` |
-| ` instances ` | ` array<PanelInstance> ` | Yes |  |
-| ` sections ` | ` array<Section> ` | Yes | Stable order, outermost first within each logical dock edge. |
+| ` columns ` | ` array ` of ([` Column `](#output-json-schema-type-column)) | Yes | Outer-to-inner within each side, including retained dormant identities. default: ` [] ` |
+| ` instances ` | ` array ` of ([` PanelInstance `](#output-json-schema-type-panelinstance)) | Yes |  |
+| ` sections ` | ` array ` of ([` Section `](#output-json-schema-type-section)) | Yes | Stable order, outermost first within each logical dock edge. |
 | ` version ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
 | ` workspace ` | ` string ` | Yes |  |
 
 
-#### ` PanelInstance `
+#### Output JSON Schema type PanelInstance
 
 ` object `
 
@@ -769,11 +767,11 @@ Native return destinations never recursively contain another native host.
 | --- | --- | --- | --- |
 | ` id ` | ` string ` | Yes |  |
 | ` kind ` | ` string ` | Yes |  |
-| ` memory ` | ` PlacementMemory ` | Yes |  |
+| ` memory ` | [` PlacementMemory `](#output-json-schema-type-placementmemory) | Yes |  |
 | ` requested_open ` | ` boolean ` | Yes |  |
 
 
-#### ` PlacementMemory `
+#### Output JSON Schema type PlacementMemory
 
 ` object `
 
@@ -785,17 +783,17 @@ Native return destinations never recursively contain another native host.
 | ` column ` | ` string \| null ` | Yes | default: ` null ` |
 | ` column_index ` | ` integer ` | Yes | default: ` 0 `; minimum: ` 0 `; format: ` "uint" ` |
 | ` column_width ` | ` number \| null ` | Yes | default: ` null `; format: ` "float" ` |
-| ` location ` | ` SectionLocation ` | Yes |  |
+| ` location ` | [` SectionLocation `](#output-json-schema-type-sectionlocation) | Yes |  |
 | ` section ` | ` string ` | Yes |  |
 | ` section_index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` size ` | ` Size ` | Yes |  |
+| ` size ` | [` Size `](#output-json-schema-type-size) | Yes |  |
 | ` tab_index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` weight ` | ` number ` | Yes | default: ` 1.0 `; format: ` "float" ` |
 | ` extent_priority ` | ` integer ` | No | minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
 | ` preferred_extent ` | ` number \| null ` | No | format: ` "float" ` |
 
 
-#### ` Point `
+#### Output JSON Schema type Point
 
 ` object `
 
@@ -807,7 +805,7 @@ Native return destinations never recursively contain another native host.
 | ` y ` | ` number ` | Yes | format: ` "float" ` |
 
 
-#### ` ReturnTab `
+#### Output JSON Schema type ReturnTab
 
 ` object `
 
@@ -819,7 +817,7 @@ Native return destinations never recursively contain another native host.
 | ` section ` | ` string ` | Yes |  |
 
 
-#### ` Section `
+#### Output JSON Schema type Section
 
 ` object `
 
@@ -831,33 +829,33 @@ Native return destinations never recursively contain another native host.
 | ` collapsed ` | ` boolean ` | Yes |  |
 | ` column ` | ` string \| null ` | Yes | default: ` null ` |
 | ` id ` | ` string ` | Yes |  |
-| ` location ` | ` SectionLocation ` | Yes |  |
-| ` size ` | ` Size ` | Yes | Desired outer dimensions; overflow resolution never modifies these. |
-| ` tabs ` | ` array<string> ` | Yes |  |
-| ` weight ` | ` number ` | Yes | Saved expansion proportion. Collapse and transient allocation retain it.; default: ` 1.0 `; format: ` "float" ` |
+| ` location ` | [` SectionLocation `](#output-json-schema-type-sectionlocation) | Yes |  |
+| ` size ` | [` Size `](#output-json-schema-type-size) | Yes | Desired outer dimensions; overflow resolution never modifies these. |
+| ` tabs ` | ` array ` of (` string `) | Yes |  |
+| ` weight ` | ` number ` | Yes | Saved expansion proportion. Collapse and transient allocation retain it. default: ` 1.0 `; format: ` "float" ` |
 | ` extent_priority ` | ` integer ` | No | minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" ` |
-| ` preferred_extent ` | ` number \| null ` | No | Explicit dock stack-axis request, independent of surplus proportions.; format: ` "float" ` |
+| ` preferred_extent ` | ` number \| null ` | No | Explicit dock stack-axis request, independent of surplus proportions. format: ` "float" ` |
 
 
-#### ` SectionLocation `
+#### Output JSON Schema type SectionLocation
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 
 
 - ` oneOf 1 ` — ` object `
     - ` type ` — ` "dock" ` (required in this object)
-    - ` zone ` — ` Zone ` (required in this object)
+    - ` zone ` — [` Zone `](#output-json-schema-type-zone) (required in this object)
 - ` oneOf 2 ` — ` object `
-    - ` origin ` — ` Point ` (required in this object)
+    - ` origin ` — [` Point `](#output-json-schema-type-point) (required in this object)
     - ` type ` — ` "floating" ` (required in this object)
 - ` oneOf 3 ` — ` object `
     - ` host ` — ` string ` (required in this object)
-    - ` origin ` — ` Point ` (required in this object)
-    - ` return_to ` — ` DockReturn ` (required in this object)
+    - ` origin ` — [` Point `](#output-json-schema-type-point) (required in this object)
+    - ` return_to ` — [` DockReturn `](#output-json-schema-type-dockreturn) (required in this object)
     - ` type ` — ` "window" ` (required in this object)
 
-#### ` Size `
+#### Output JSON Schema type Size
 
 ` object `
 
@@ -869,11 +867,11 @@ Native return destinations never recursively contain another native host.
 | ` width ` | ` number ` | Yes | format: ` "float" ` |
 
 
-#### ` Zone `
+#### Output JSON Schema type Zone
 
 ` string `
 
-Leading/trailing logical sides, mirrored by a host for RTL. There is no Top zone.; enum: ` ["left", "right", "bottom", "floating", "window"] `
+Leading/trailing logical sides, mirrored by a host for RTL. There is no Top zone. enum: ` ["left", "right", "bottom", "floating", "window"] `
 
 
 ### Exact Output JSON Schema

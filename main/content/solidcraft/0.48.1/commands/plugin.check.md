@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/plugin.check.html"
 }
 
-Check Plugin
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/plugin.check.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/plugin.check.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/plugin.check.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/plugin.check.json)
 
 ## Input JSON Schema
 
@@ -52,20 +48,20 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` ok ` | ` boolean ` | Yes | Whether the package has no errors: it installs, and its component links to this app. |
 | ` path ` | ` string ` | Yes |  |
-| ` problems ` | ` array<CheckProblem> ` | Yes | Every problem found, errors first. |
+| ` problems ` | ` array ` of ([` CheckProblem `](#output-json-schema-type-checkproblem)) | Yes | Every problem found, errors first. |
 | ` approval ` | ` string \| null ` | No | SHA-256 of the exact manifest and component, as \`plugin.inspect\` and \`plugin.install\` report it. |
-| ` entries ` | ` array<Entry> ` | No | The entries it declares. |
+| ` entries ` | ` array ` of ([` Entry `](#output-json-schema-type-entry)) | No | The entries it declares. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` id ` | ` string \| null ` | No |  |
 | ` kind ` | ` string \| null ` | No | \`command\`, \`importer\`, or \`metadata\` for a manifest with no runtime. |
 | ` name ` | ` string \| null ` | No |  |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 | ` version ` | ` string \| null ` | No |  |
 
 
 ### Structure: ` entries `
 
-- ` Array item ` — ` Entry `
+- ` Array item ` — [` Entry `](#output-json-schema-type-entry)
 
 ### Structure: ` param_warnings `
 
@@ -73,11 +69,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` problems `
 
-- ` Array item ` — ` CheckProblem `
+- ` Array item ` — [` CheckProblem `](#output-json-schema-type-checkproblem)
 
 ### Referenced types
 
-#### ` CheckProblem `
+#### Output JSON Schema type CheckProblem
 
 ` object `
 
@@ -88,13 +84,13 @@ One thing wrong with a package, and how to fix it.
 | ` field ` | ` string ` | Yes | The manifest field (\`runtime.limits.fuel\`), \`plugin.json\`, \`package\` or \`component\`. |
 | ` fix ` | ` string ` | Yes | What to change. |
 | ` problem ` | ` string ` | Yes | What is wrong, as the app says it when it refuses the package. |
-| ` severity ` | ` Severity ` | Yes |  |
+| ` severity ` | [` Severity `](#output-json-schema-type-severity) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Effect `
+#### Output JSON Schema type Effect
 
-` "read" \| "edit" \| "open" `
+` "read" ` \| ` "edit" ` \| ` "open" `
 
 
 
@@ -102,7 +98,7 @@ One thing wrong with a package, and how to fix it.
 - ` oneOf 2 ` — ` "edit" `: Changes the open design.
 - ` oneOf 3 ` — ` "open" `: Opens a file as a new design and leaves the open one as it is: every importer's effect.
 
-#### ` Entry `
+#### Output JSON Schema type Entry
 
 ` object `
 
@@ -111,35 +107,35 @@ One thing wrong with a package, and how to fix it.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` dialog_hook ` | ` boolean ` | Yes | Opt in to the read-only dialog-provider export (dialog@0.1). |
-| ` effect ` | ` Effect ` | Yes |  |
-| ` extensions ` | ` array<string> ` | Yes | The file extensions an import or export slot claims: lowercase, without the dot. Empty for a command. |
+| ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |
+| ` extensions ` | ` array ` of (` string `) | Yes | The file extensions an import or export slot claims: lowercase, without the dot. Empty for a command. |
 | ` input_schema ` | ` not specified ` | Yes | The entry's options, as an object schema. A format slot's options are drawn as a form before the import or export. |
 | ` job ` | ` boolean ` | Yes | A long job: it runs for up to \[\`JOB\_DEADLINE\_SECONDS\`\] instead of the runtime's \`deadline\_ms\`, and shows its progress in the app's operations. |
-| ` kind ` | ` EntryKind ` | Yes |  |
+| ` kind ` | [` EntryKind `](#output-json-schema-type-entrykind) | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` slots ` | ` array<UiSlot> ` | Yes |  |
+| ` slots ` | ` array ` of ([` UiSlot `](#output-json-schema-type-uislot)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` label ` | ` string ` | No | A format slot's name in the app's Open and Export lists ("Sample mesh"). Empty: the plugin's name. |
 | ` needs_plugin_data ` | ` boolean ` | No | Export slots only: the export also reads the design's own data of this plugin (RFC 0015 §5). Accepted now; the data is passed once per-design plugin data lands. |
 
 
-#### ` EntryKind `
+#### Output JSON Schema type EntryKind
 
 ` string `
 
-What an entry is: a command the plugin runs on the open design, or a file-format slot (RFC 0015 §4): an importer turns a file of a claimed extension into a new design, and an exporter writes the open design as a file of a claimed extension.; enum: ` ["command", "importer", "exporter"] `
+What an entry is: a command the plugin runs on the open design, or a file-format slot (RFC 0015 §4): an importer turns a file of a claimed extension into a new design, and an exporter writes the open design as a file of a claimed extension. enum: ` ["command", "importer", "exporter"] `
 
 
-#### ` Severity `
+#### Output JSON Schema type Severity
 
 ` string `
 
-How bad a problem is: an error stops the plugin installing or running; a warning does not.; enum: ` ["error", "warning"] `
+How bad a problem is: an error stops the plugin installing or running; a warning does not. enum: ` ["error", "warning"] `
 
 
-#### ` UiSlot `
+#### Output JSON Schema type UiSlot
 
-` object \| object `
+` object ` \| ` object `
 
 Apps decide which named slots exist. Plugins only declare placement preferences.
 

@@ -25,16 +25,16 @@ Scales the whole sketch, or selected points, curves and texts (Sketch Scale), on
 | ` cmd ` | ` "sketch.scale" ` | Yes |  |
 | ` factor ` | ` number ` | Yes | The factor |
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` center ` | ` string \| array<number> ` | No | The centre; the sketch origin when left out: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters) |
+| ` center ` | ` string ` \| ` array ` of (` number `) | No | The centre; the sketch origin when left out: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters) |
 | ` copy ` | ` boolean ` | No | Scales copies; the selection stays; default: ` false ` |
 | ` dimensions ` | ` string ` | No | The driving lengths among them (dimensions, offset distances, pattern spacings): multiplied by the factor, or kept and the scaled geometry solved with them; default: ` "scale" `; enum: ` ["scale", "keep"] ` |
-| ` entities ` | ` array<string> ` | No | The points, curves and texts to scale (p\<n\>, c\<n\>, t\<n\>); the whole sketch when left out |
+| ` entities ` | ` array ` of (` string `) | No | The points, curves and texts to scale (p\<n\>, c\<n\>, t\<n\>); the whole sketch when left out |
 
 
 ### Structure: ` center `
 
 - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-- ` oneOf 2 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` oneOf 2 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `
 
 ### Structure: ` entities `

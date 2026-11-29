@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/component.move_features.html"
 }
 
-Move Features to Component
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/component.move_features.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/component.move_features.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/component.move_features.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/component.move_features.json)
 
 ## Input JSON Schema
 
@@ -20,22 +16,22 @@ Move timeline features (sketches too) into a component. Their ids, names and tim
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` features ` | ` array<IdOrName> ` | Yes | The features to move, by id or name. |
-| ` component ` | ` IdOrName \| null ` | No | The component they go to, by id or name. Default: the active component. |
+| ` features ` | ` array ` of ([` IdOrName `](#input-json-schema-type-idorname)) | Yes | The features to move, by id or name. |
+| ` component ` | [` IdOrName `](#input-json-schema-type-idorname) \| ` null ` | No | The component they go to, by id or name. Default: the active component. |
 
 
 ### Structure: ` component `
 
-- ` anyOf 1 ` — ` IdOrName `
+- ` anyOf 1 ` — [` IdOrName `](#input-json-schema-type-idorname)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` features `
 
-- ` Array item ` — ` IdOrName `
+- ` Array item ` — [` IdOrName `](#input-json-schema-type-idorname)
 
 ### Referenced types
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
@@ -94,10 +90,10 @@ What \`component.move\_features\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | The bodies that moved with them. |
-| ` component ` | ` integer ` | Yes | The component they went to.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` moved ` | ` array<string> ` | Yes | The names of the features that moved. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that moved with them. |
+| ` component ` | ` integer ` | Yes | The component they went to. minimum: ` 0 `; format: ` "uint64" ` |
+| ` moved ` | ` array ` of (` string `) | Yes | The names of the features that moved. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

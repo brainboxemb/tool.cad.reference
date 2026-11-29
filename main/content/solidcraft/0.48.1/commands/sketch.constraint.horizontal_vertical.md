@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/sketch.constraint.horizontal_vertical.html"
 }
 
-Horizontal/Vertical
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.constraint.horizontal_vertical.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.constraint.horizontal_vertical.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.constraint.horizontal_vertical.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.constraint.horizontal_vertical.json)
 
 ## Input JSON Schema
 
@@ -20,27 +16,27 @@ Make a line horizontal or vertical, or two points level (same height) or plumb (
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only when the constraint turns out redundant.; default: ` null ` |
+| ` if_redundant ` | ` string \| null ` | No | \`refuse\` (in any case) refuses the call when the sketch already determines the new constraint, instead of keeping it as a redundant one (any other text keeps it). Read only when the constraint turns out redundant. default: ` null ` |
 | ` line ` | ` string ` | No | A line's id. Read when \`points\` is not a list; ignored when it is. |
-| ` mode ` | ` string \| null ` | No | \`horizontal\` or \`vertical\` (in any case). Default, and for any other text: horizontal when the line or the two points are further apart across than up, else vertical.; default: ` null ` |
-| ` points ` | ` array<AlignPoint> ` | No | Exactly two points: ids, or a line's middle as \`\{midpoint: line\_id\}\`. When it is a list, \`line\` is ignored; anything else is ignored, as if the key were left out.; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` sketch ` | ` SketchKey \| null ` | No | The sketch (default: the one being edited). |
+| ` mode ` | ` string \| null ` | No | \`horizontal\` or \`vertical\` (in any case). Default, and for any other text: horizontal when the line or the two points are further apart across than up, else vertical. default: ` null ` |
+| ` points ` | ` array ` of ([` AlignPoint `](#input-json-schema-type-alignpoint)) | No | Exactly two points: ids, or a line's middle as \`\{midpoint: line\_id\}\`. When it is a list, \`line\` is ignored; anything else is ignored, as if the key were left out. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` points `
 
-- ` Array item ` — ` AlignPoint `
+- ` Array item ` — [` AlignPoint `](#input-json-schema-type-alignpoint)
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchKey `
+- ` anyOf 1 ` — [` SketchKey `](#input-json-schema-type-sketchkey)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` AlignPoint `
+#### Input JSON Schema type AlignPoint
 
-` string \| object `
+` string ` \| ` object `
 
 A sketch point by its id, or a line's middle \{"midpoint": line\_id\} (it reuses the point a Midpoint constraint ties there, or makes one).
 
@@ -48,9 +44,9 @@ A sketch point by its id, or a line's middle \{"midpoint": line\_id\} (it reuses
 - ` anyOf 2 ` — ` object `
     - ` midpoint ` — ` string ` (required in this object)
 
-#### ` SketchKey `
+#### Input JSON Schema type SketchKey
 
-` integer \| string `
+` integer ` \| ` string `
 
 A sketch's feature id (a whole number, 0 or more) or its name.
 
@@ -168,7 +164,7 @@ What \`sketch.constraint.horizontal\_vertical\`, \`parallel\`, \`perpendicular\`
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` determined_by ` | ` array \| null ` | No | With \`redundant\`: the constraints that determine it, as "id (Name)". |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` redundant ` | ` boolean \| null ` | No | \`true\` when other constraints already determined it: it is kept, shown as redundant (not when \`if\_redundant\` is \`refuse\`, which refuses the call instead). Absent otherwise. |
 
 

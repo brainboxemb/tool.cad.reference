@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/timeline.suppress.html"
 }
 
-Suppress Feature
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/timeline.suppress.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/timeline.suppress.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/timeline.suppress.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/timeline.suppress.json)
 
 ## Input JSON Schema
 
@@ -20,46 +16,46 @@ Suppress features (and the joints of the folders given), or bring them back, as 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` feature ` | ` FeatureRef \| null ` | No | One feature, by id or name. \`null\` is read as absent. |
-| ` features ` | ` FeatureSelection \| null ` | No | Features, by id or name: one, or a list. \`null\` is read as absent. |
-| ` groups ` | ` FolderIds ` | No | Timeline folders, by id: every feature and joint in them and in their nested folders. With no \`feature\` or \`features\`, only those. \`null\` is refused. |
+| ` feature ` | [` FeatureRef `](#input-json-schema-type-featureref) \| ` null ` | No | One feature, by id or name. \`null\` is read as absent. |
+| ` features ` | [` FeatureSelection `](#input-json-schema-type-featureselection) \| ` null ` | No | Features, by id or name: one, or a list. \`null\` is read as absent. |
+| ` groups ` | [` FolderIds `](#input-json-schema-type-folderids) | No | Timeline folders, by id: every feature and joint in them and in their nested folders. With no \`feature\` or \`features\`, only those. \`null\` is refused. |
 | ` suppressed ` | ` boolean \| null ` | No | True to suppress, false to bring back. Default: toggle: all of them are suppressed unless all already are, then all are brought back. \`null\` is read as absent. |
 
 
 ### Structure: ` feature `
 
-- ` anyOf 1 ` — ` FeatureRef `
+- ` anyOf 1 ` — [` FeatureRef `](#input-json-schema-type-featureref)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` features `
 
-- ` anyOf 1 ` — ` FeatureSelection `
+- ` anyOf 1 ` — [` FeatureSelection `](#input-json-schema-type-featureselection)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` FeatureRef `
+#### Input JSON Schema type FeatureRef
 
 ` integer \| string `
 
-A feature by id (a whole number) or by name.; minimum: ` 0 `
+A feature by id (a whole number) or by name. minimum: ` 0 `
 
 
-#### ` FeatureSelection `
+#### Input JSON Schema type FeatureSelection
 
-` FeatureRef \| array<FeatureRef> `
+[` FeatureRef `](#input-json-schema-type-featureref) \| ` array ` of ([` FeatureRef `](#input-json-schema-type-featureref))
 
 One feature, or a list of features, by id or name.
 
-- ` anyOf 1 ` — ` FeatureRef `
-- ` anyOf 2 ` — ` array<FeatureRef> `: maxItems: ` 10000 `
-    - ` Array item ` — ` FeatureRef `
+- ` anyOf 1 ` — [` FeatureRef `](#input-json-schema-type-featureref)
+- ` anyOf 2 ` — ` array ` of ([` FeatureRef `](#input-json-schema-type-featureref)): maxItems: ` 10000 `
+    - ` Array item ` — [` FeatureRef `](#input-json-schema-type-featureref)
 
-#### ` FolderIds `
+#### Input JSON Schema type FolderIds
 
-` array<integer> `
+` array ` of (` integer `)
 
-Timeline folder ids.; maxItems: ` 10000 `
+Timeline folder ids. maxItems: ` 10000 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `
 
@@ -170,7 +166,7 @@ What \`timeline.suppress\` returns: one feature given alone is named by \`featur
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

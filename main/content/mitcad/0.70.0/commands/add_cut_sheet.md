@@ -23,7 +23,7 @@ Adds a cut sheet to a component's Drawings folder (the root's when left out): it
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "add_cut_sheet" ` | Yes |  |
-| ` bodies ` | ` array<string \| object> ` | No | The bodies it starts with as parts: each a body's uid or name, or \{"body", "occurrence", "count"\} with the occurrence path that places it and how many of it (the command's count when left out) |
+| ` bodies ` | ` array ` of (` string \| object `) | No | The bodies it starts with as parts: each a body's uid or name, or \{"body", "occurrence", "count"\} with the occurrence path that places it and how many of it (the command's count when left out) |
 | ` component ` | ` string ` | No | The component (uid or name) |
 | ` count ` | ` integer ` | No | How many of each; minimum: ` 1 `; maximum: ` 1000 ` |
 | ` flat ` | ` boolean ` | No | Each body's Flat Pattern as its part (its developed blank, outline and bend lines) instead of a face's outline; a sheet-metal body only, and no face; default: ` false ` |

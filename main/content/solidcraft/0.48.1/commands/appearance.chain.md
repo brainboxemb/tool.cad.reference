@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/appearance.chain.html"
 }
 
-Appearance Chain
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/appearance.chain.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/appearance.chain.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/appearance.chain.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/appearance.chain.json)
 
 ## Input JSON Schema
 
@@ -20,14 +16,14 @@ Appearance Chain
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` target ` | ` ChainTarget ` | Yes | The body, face or component whose look chain to read. |
+| ` target ` | [` ChainTarget `](#input-json-schema-type-chaintarget) | Yes | The body, face or component whose look chain to read. |
 
 
 ### Referenced types
 
-#### ` ChainTarget `
+#### Input JSON Schema type ChainTarget
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 A body, one of its faces, or a component: \{body\}, \{body, face\} or \{component\}.
 
@@ -37,7 +33,7 @@ A body, one of its faces, or a component: \{body\}, \{body, face\} or \{componen
     - ` body ` — ` string ` (required in this object): minLength: ` 1 `; maxLength: ` 4096 `
     - ` face ` — ` integer ` (required in this object): minimum: ` 0 `
 - ` anyOf 3 ` — ` object `
-    - ` component ` — ` string \| integer ` (required in this object)
+    - ` component ` — ` string ` \| ` integer ` (required in this object)
         - ` anyOf 1 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `
         - ` anyOf 2 ` — ` integer `: minimum: ` 0 `
 
@@ -133,9 +129,9 @@ What a chain request answers: the four levels in precedence order and the one th
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` active ` | ` string \| null ` | Yes | Which step decides the target's look, \`null\` when none of them does. |
-| ` steps ` | ` array<ChainStep> ` | Yes | The four levels, in precedence order: face, body, component, material. |
+| ` steps ` | ` array ` of ([` ChainStep `](#output-json-schema-type-chainstep)) | Yes | The four levels, in precedence order: face, body, component, material. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -144,11 +140,11 @@ What a chain request answers: the four levels in precedence order and the one th
 
 ### Structure: ` steps `
 
-- ` Array item ` — ` ChainStep `
+- ` Array item ` — [` ChainStep `](#output-json-schema-type-chainstep)
 
 ### Referenced types
 
-#### ` ChainStep `
+#### Output JSON Schema type ChainStep
 
 ` object `
 
@@ -156,12 +152,12 @@ One level of a target's look chain and what is assigned there. The four levels a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` look ` | ` LookReply \| null ` | Yes | The look assigned at this level, \`null\` when nothing is. A component's \`material\` step is the common default look of the bodies it owns directly, \`null\` when they differ or there are none. |
+| ` look ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | Yes | The look assigned at this level, \`null\` when nothing is. A component's \`material\` step is the common default look of the bodies it owns directly, \`null\` when they differ or there are none. |
 | ` step ` | ` string ` | Yes | The level: \`face\`, \`body\`, \`component\` or \`material\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` LookReply `
+#### Output JSON Schema type LookReply
 
 ` object `
 
@@ -171,12 +167,12 @@ A look, as the appearance commands report it.
 | --- | --- | --- | --- |
 | ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
 | ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
-| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque).; format: ` "double" ` |
+| ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` pbr ` | ` PbrReply \| null ` | No | Its opaque PBR response, when it has one. |
+| ` pbr ` | [` PbrReply `](#output-json-schema-type-pbrreply) \| ` null ` | No | Its opaque PBR response, when it has one. |
 
 
-#### ` PbrReply `
+#### Output JSON Schema type PbrReply
 
 ` object `
 

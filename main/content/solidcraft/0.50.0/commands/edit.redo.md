@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/edit.redo.html"
 }
 
-Redo
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/edit.redo.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/edit.redo.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/edit.redo.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/edit.redo.json)
 
 ## Input JSON Schema
 
@@ -41,7 +37,7 @@ What \`edit.redo\` returns. With nothing to redo it is refused.
 | --- | --- | --- | --- |
 | ` redone ` | ` string ` | Yes | The name of the step done again, as the undo history labels it. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

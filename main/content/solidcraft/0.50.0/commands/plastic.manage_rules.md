@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/plastic.manage_rules.html"
 }
 
-Manage Plastic Rules
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/plastic.manage_rules.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/plastic.manage_rules.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/plastic.manage_rules.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/plastic.manage_rules.json)
 
 ## Input JSON Schema
 
@@ -20,87 +16,87 @@ Make or edit a plastic rule, make it the active rule (the one for bodies without
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` string ` | Yes | The rule, by name: a library rule (to edit it in this design) or a new one. Trimmed, 1 to 128 bytes.; minLength: ` 1 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
+| ` name ` | ` string ` | Yes | The rule, by name: a library rule (to edit it in this design) or a new one. Trimmed, 1 to 128 bytes. minLength: ` 1 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" ` |
 | ` active ` | ` boolean \| null ` | No | True makes this the active rule; false stops it being the active rule. |
-| ` clearance ` | ` LengthExpr \| null ` | No | The clearance between mating parts: a groove's gap when it gives none. |
+| ` clearance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The clearance between mating parts: a groove's gap when it gives none. |
 | ` delete ` | ` boolean \| null ` | No | True deletes the rule from the design (a library rule goes back to the library's values). Default: false. |
-| ` draft ` | ` AngleExpr \| null ` | No | The draft of plastic features when they give none. |
+| ` draft ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | The draft of plastic features when they give none. |
 | ` from ` | ` string \| null ` | No | For a new rule: the rule it starts from. Default: "ABS (1.5mm)". |
-| ` knife_edge ` | ` LengthExpr \| null ` | No |  |
+| ` knife_edge ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No |  |
 | ` material ` | ` string \| null ` | No | The material the rule is for, as a note (at most 128 characters are kept). |
-| ` max_thickness ` | ` LengthExpr \| null ` | No | The thickest wall allowed. |
-| ` min_draft ` | ` AngleExpr \| null ` | No | The least draft allowed. |
-| ` min_thickness ` | ` LengthExpr \| null ` | No | The thinnest wall allowed. |
-| ` nominal_radius ` | ` LengthExpr \| null ` | No | The nominal radius of rounds. |
-| ` reveal_height ` | ` LengthExpr \| null ` | No |  |
-| ` thickness ` | ` LengthExpr \| null ` | No | The nominal wall thickness. |
-| ` thickness_variation ` | ` LengthExpr \| null ` | No | How much a wall's thickness may vary. |
+| ` max_thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The thickest wall allowed. |
+| ` min_draft ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | The least draft allowed. |
+| ` min_thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The thinnest wall allowed. |
+| ` nominal_radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The nominal radius of rounds. |
+| ` reveal_height ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No |  |
+| ` thickness ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | The nominal wall thickness. |
+| ` thickness_variation ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | How much a wall's thickness may vary. |
 
 
 ### Structure: ` clearance `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` draft `
 
-- ` anyOf 1 ` — ` AngleExpr `
+- ` anyOf 1 ` — [` AngleExpr `](#input-json-schema-type-angleexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` knife_edge `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` max_thickness `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` min_draft `
 
-- ` anyOf 1 ` — ` AngleExpr `
+- ` anyOf 1 ` — [` AngleExpr `](#input-json-schema-type-angleexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` min_thickness `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` nominal_radius `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` reveal_height `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` thickness `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` thickness_variation `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` AngleExpr `
+#### Input JSON Schema type AngleExpr
 
-` number \| string `
+` number ` \| ` string `
 
 An angle: a number of degrees, or an expression such as "30 deg" or "a / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
@@ -309,18 +305,18 @@ What \`plastic.manage\_rules\` returns: the rule made or edited, with the active
 - ` anyOf 1 ` — ` object `
     - ` active ` — ` string \| null ` (required in this object): The active rule, if any.
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array<string> `: In the warn parameter-check mode: what the call's parameters got wrong.
+    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
         - ` Array item ` — ` string `
-    - ` rule ` — ` RuleInfo ` (required in this object)
+    - ` rule ` — [` RuleInfo `](#output-json-schema-type-ruleinfo) (required in this object)
 - ` anyOf 2 ` — ` object `
     - ` deleted ` — ` string ` (required in this object)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array<string> `: In the warn parameter-check mode: what the call's parameters got wrong.
+    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
         - ` Array item ` — ` string `
 
 ### Referenced types
 
-#### ` RuleExpressions `
+#### Output JSON Schema type RuleExpressions
 
 ` object `
 
@@ -341,7 +337,7 @@ A rule's values as written: numbers or expressions, as text.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` RuleInfo `
+#### Output JSON Schema type RuleInfo
 
 ` object `
 
@@ -349,15 +345,15 @@ A plastic rule, as the rule commands give it back.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` expressions ` | ` RuleExpressions ` | Yes |  |
+| ` expressions ` | [` RuleExpressions `](#output-json-schema-type-ruleexpressions) | Yes |  |
 | ` library ` | ` boolean ` | Yes | Whether the rule is one of the library's (edited in this design, or not). |
 | ` material ` | ` string ` | Yes | The material the rule is for, as a note; may be empty. |
 | ` name ` | ` string ` | Yes |  |
-| ` values ` | ` RuleValuesOrError ` | Yes |  |
+| ` values ` | [` RuleValuesOrError `](#output-json-schema-type-rulevaluesorerror) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` RuleValues `
+#### Output JSON Schema type RuleValues
 
 ` object `
 
@@ -378,13 +374,13 @@ A rule's values, evaluated: lengths in mm, angles in degrees.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` RuleValuesOrError `
+#### Output JSON Schema type RuleValuesOrError
 
-` RuleValues \| object `
+[` RuleValues `](#output-json-schema-type-rulevalues) \| ` object `
 
 A rule's evaluated values, or why they don't evaluate (an expression naming a parameter the design no longer has, say).
 
-- ` anyOf 1 ` — ` RuleValues `
+- ` anyOf 1 ` — [` RuleValues `](#output-json-schema-type-rulevalues)
 - ` anyOf 2 ` — ` object `
     - ` error ` — ` string ` (required in this object)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.

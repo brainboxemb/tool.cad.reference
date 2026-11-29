@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/sketch.constraint.symmetry.html"
 }
 
-Symmetry
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.constraint.symmetry.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.constraint.symmetry.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.constraint.symmetry.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.constraint.symmetry.json)
 
 ## Input JSON Schema
 
@@ -20,53 +16,53 @@ Make two points, two lines or two circles or arcs mirror images about a line or 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` a ` | ` SketchOperand ` | Yes | The first point or curve (lines mirror their ends, circles and arcs their centres). It stays; the second moves onto its mirror image. |
-| ` b ` | ` SketchOperand ` | Yes | The second point or curve, as \`a\`. |
-| ` line ` | ` SketchOperand ` | No | The symmetry line's id, or \`x\` / \`y\` for the sketch's own axis (a curve with that id wins; an axis becomes a linked construction line, reported in \`created\`). A point's id (or \`origin\`) instead makes the symmetry about that point. Read when \`point\` is not given. |
-| ` point ` | ` SketchOperand ` | No | The point the symmetry is about. When the key is given (\`null\` too), \`line\` is ignored. |
-| ` sketch ` | ` SketchKey \| null ` | No | The sketch (default: the one being edited). |
+| ` a ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | The first point or curve (lines mirror their ends, circles and arcs their centres). It stays; the second moves onto its mirror image. |
+| ` b ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | Yes | The second point or curve, as \`a\`. |
+| ` line ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | The symmetry line's id, or \`x\` / \`y\` for the sketch's own axis (a curve with that id wins; an axis becomes a linked construction line, reported in \`created\`). A point's id (or \`origin\`) instead makes the symmetry about that point. Read when \`point\` is not given. |
+| ` point ` | [` SketchOperand `](#input-json-schema-type-sketchoperand) | No | The point the symmetry is about. When the key is given (\`null\` too), \`line\` is ignored. |
+| ` sketch ` | [` SketchKey `](#input-json-schema-type-sketchkey) \| ` null ` | No | The sketch (default: the one being edited). |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchKey `
+- ` anyOf 1 ` — [` SketchKey `](#input-json-schema-type-sketchkey)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchKey `
+#### Input JSON Schema type SketchKey
 
-` integer \| string `
+` integer ` \| ` string `
 
 A sketch's feature id (a whole number, 0 or more) or its name.
 
 - ` anyOf 1 ` — ` integer `: minimum: ` 0 `
 - ` anyOf 2 ` — ` string `
 
-#### ` SketchOperand `
+#### Input JSON Schema type SketchOperand
 
-` string \| not specified \| not specified `
+` string ` \| ` not specified ` \| ` not specified `
 
 A sketch point or curve by its id, or a model edge \{"edge": \[x, y, z\], "body"?\} or vertex \{"vertex": \[x, y, z\], "body"?\}, projected into the sketch first.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` not specified \| not specified `
+- ` anyOf 2 ` — ` not specified ` \| ` not specified `
     - ` body ` — ` string `
-    - ` edge ` — ` Point3 `
-    - ` vertex ` — ` Point3 `
+    - ` edge ` — [` Point3 `](#input-json-schema-type-point3)
+    - ` vertex ` — [` Point3 `](#input-json-schema-type-point3)
     - ` anyOf 1 ` — ` not specified `
     - ` anyOf 2 ` — ` not specified `
 
@@ -223,9 +219,9 @@ What \`sketch.constraint.symmetry\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes | The constraints added: one Symmetric for two points, two for two lines, a Symmetric and an Equal for two circles or arcs; about a point, one Midpoint constraint for each pair, on a new construction line (reported in \`created\`). |
+| ` constraints ` | ` array ` of (` string `) | Yes | The constraints added: one Symmetric for two points, two for two lines, a Symmetric and an Equal for two circles or arcs; about a point, one Midpoint constraint for each pair, on a new construction line (reported in \`created\`). |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `

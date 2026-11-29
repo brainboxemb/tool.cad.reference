@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/browser.expand_all.html"
 }
 
-Expand All
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/browser.expand_all.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/browser.expand_all.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/browser.expand_all.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/browser.expand_all.json)
 
 ## Input JSON Schema
 
@@ -20,24 +16,24 @@ Open every row of the Browser below a row (\`browser.expand\_all\`) or close the
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` FoldComponent ` | No | A component's own folders; 0 is the whole tree. |
-| ` path ` | ` FoldPath ` | No | A placement and its descendants, by occurrence ids (1 to 64). |
+| ` component ` | [` FoldComponent `](#input-json-schema-type-foldcomponent) | No | A component's own folders; 0 is the whole tree. |
+| ` path ` | [` FoldPath `](#input-json-schema-type-foldpath) | No | A placement and its descendants, by occurrence ids (1 to 64). |
 
 
 ### Referenced types
 
-#### ` FoldComponent `
+#### Input JSON Schema type FoldComponent
 
 ` integer `
 
-A component's id; 0 is the design.; minimum: ` 0 `
+A component's id; 0 is the design. minimum: ` 0 `
 
 
-#### ` FoldPath `
+#### Input JSON Schema type FoldPath
 
-` array<integer> `
+` array ` of (` integer `)
 
-A placement, by the occurrence ids from the design down.; minItems: ` 1 `; maxItems: ` 64 `
+A placement, by the occurrence ids from the design down. minItems: ` 1 `; maxItems: ` 64 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `
 
@@ -88,10 +84,10 @@ What \`browser.expand\_all\` and \`browser.collapse\_all\` return: which Browser
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` closed_by_default ` | ` array<string> ` | Yes | Tree keys of the rows that start closed (Origin, Named Views, Features…), sorted. |
+| ` closed_by_default ` | ` array ` of (` string `) | Yes | Tree keys of the rows that start closed (Origin, Named Views, Features…), sorted. |
 | ` open ` | ` boolean ` | Yes | True after \`browser.expand\_all\`, false after \`browser.collapse\_all\`. |
-| ` open_by_default ` | ` array<string> ` | Yes | Tree keys of the rows that start open, sorted. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` open_by_default ` | ` array ` of (` string `) | Yes | Tree keys of the rows that start open, sorted. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` closed_by_default `

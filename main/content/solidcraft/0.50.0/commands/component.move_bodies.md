@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/component.move_bodies.html"
 }
 
-Move Bodies to Component
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/component.move_bodies.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/component.move_bodies.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/component.move_bodies.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/component.move_bodies.json)
 
 ## Input JSON Schema
 
@@ -20,34 +16,34 @@ Move bodies into another component, keeping them where they are in the world. Al
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` DefinitionBodies ` | Yes | The bodies, by name. |
-| ` component ` | ` ComponentRef ` | Yes | The component they go to, by id or name. |
-| ` component_path ` | ` PlacementPath ` | No | The placement of that component to place them by, as occurrence ids from the top (up to 64). A component placed more than once gets them in every instance. Default: its only placement, else the active one. |
-| ` from_path ` | ` PlacementPath ` | No | The placement of their component they move from, as occurrence ids from the top (up to 64). Default: its only placement, else its first, where its bodies have their own names. |
+| ` bodies ` | [` DefinitionBodies `](#input-json-schema-type-definitionbodies) | Yes | The bodies, by name. |
+| ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component they go to, by id or name. |
+| ` component_path ` | [` PlacementPath `](#input-json-schema-type-placementpath) | No | The placement of that component to place them by, as occurrence ids from the top (up to 64). A component placed more than once gets them in every instance. Default: its only placement, else the active one. |
+| ` from_path ` | [` PlacementPath `](#input-json-schema-type-placementpath) | No | The placement of their component they move from, as occurrence ids from the top (up to 64). Default: its only placement, else its first, where its bodies have their own names. |
 
 
 ### Referenced types
 
-#### ` ComponentRef `
+#### Input JSON Schema type ComponentRef
 
 ` number \| string `
 
 A component's id (a number) or its name.
 
 
-#### ` DefinitionBodies `
+#### Input JSON Schema type DefinitionBodies
 
-` array<string> `
+` array ` of (` string `)
 
-1 to 1000 different body names.; minItems: ` 1 `; maxItems: ` 1000 `
+1 to 1000 different body names. minItems: ` 1 `; maxItems: ` 1000 `
 
 - ` Array item ` — ` string `
 
-#### ` PlacementPath `
+#### Input JSON Schema type PlacementPath
 
-` array<integer> `
+` array ` of (` integer `)
 
-An exact placement path: up to 64 occurrence ids from the root down; empty for the design itself.; maxItems: ` 64 `
+An exact placement path: up to 64 occurrence ids from the root down; empty for the design itself. maxItems: ` 64 `
 
 - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 
@@ -122,11 +118,11 @@ What \`component.move\_bodies\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | The bodies that moved. |
-| ` component ` | ` integer ` | Yes | The component they went to, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` features ` | ` array<integer> ` | Yes | The Body Transfer features that moved them, by id, in the order of \`bodies\`. |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that moved. |
+| ` component ` | ` integer ` | Yes | The component they went to, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` features ` | ` array ` of (` integer `) | Yes | The Body Transfer features that moved them, by id, in the order of \`bodies\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

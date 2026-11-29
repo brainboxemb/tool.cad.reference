@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/body.remove_history.html"
 }
 
-Remove History
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/body.remove_history.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/body.remove_history.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/body.remove_history.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/body.remove_history.json)
 
 ## Input JSON Schema
 
@@ -52,25 +48,25 @@ What \`body.remove\_history\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` broken ` | ` array<RemoveHistoryBroken> ` | Yes | Features that worked before and now fail: a reference the base feature's faces do not keep. |
-| ` edges ` | ` integer ` | Yes | The body's edges after (the same as before).; minimum: ` 0 `; format: ` "uint" ` |
-| ` faces ` | ` integer ` | Yes | The body's faces after (the same as before).; minimum: ` 0 `; format: ` "uint" ` |
-| ` feature ` | ` integer ` | Yes | The base feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` kept ` | ` array<string> ` | Yes | Features that built this body and stay, because they also build or change other bodies. |
+| ` broken ` | ` array ` of ([` RemoveHistoryBroken `](#output-json-schema-type-removehistorybroken)) | Yes | Features that worked before and now fail: a reference the base feature's faces do not keep. |
+| ` edges ` | ` integer ` | Yes | The body's edges after (the same as before). minimum: ` 0 `; format: ` "uint" ` |
+| ` faces ` | ` integer ` | Yes | The body's faces after (the same as before). minimum: ` 0 `; format: ` "uint" ` |
+| ` feature ` | ` integer ` | Yes | The base feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` kept ` | ` array ` of (` string `) | Yes | Features that built this body and stay, because they also build or change other bodies. |
 | ` name ` | ` string ` | Yes | The base feature's name. |
-| ` removed ` | ` array<string> ` | Yes | The features that went: those that built only this body, and the sketches only they used. |
-| ` vertices ` | ` integer ` | Yes | The body's vertices after (the same as before).; minimum: ` 0 `; format: ` "uint" ` |
-| ` volume_after ` | ` number ` | Yes | The body's volume after, in mm³ (the same as before, within the kernel's accuracy).; format: ` "double" ` |
-| ` volume_before ` | ` number ` | Yes | The body's volume before, in mm³.; format: ` "double" ` |
+| ` removed ` | ` array ` of (` string `) | Yes | The features that went: those that built only this body, and the sketches only they used. |
+| ` vertices ` | ` integer ` | Yes | The body's vertices after (the same as before). minimum: ` 0 `; format: ` "uint" ` |
+| ` volume_after ` | ` number ` | Yes | The body's volume after, in mm³ (the same as before, within the kernel's accuracy). format: ` "double" ` |
+| ` volume_before ` | ` number ` | Yes | The body's volume before, in mm³. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notes ` | ` array<string> ` | No | References to the body's faces (sketch attachments, face appearances, print faces) that could not move to the base feature's faces, each with why. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notes ` | ` array ` of (` string `) | No | References to the body's faces (sketch attachments, face appearances, print faces) that could not move to the base feature's faces, each with why. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` remove ` | ` string \| null ` | No | The Remove feature added before the base when kept features still build the body. |
 
 
 ### Structure: ` broken `
 
-- ` Array item ` — ` RemoveHistoryBroken `
+- ` Array item ` — [` RemoveHistoryBroken `](#output-json-schema-type-removehistorybroken)
 
 ### Structure: ` kept `
 
@@ -90,7 +86,7 @@ What \`body.remove\_history\` returns.
 
 ### Referenced types
 
-#### ` RemoveHistoryBroken `
+#### Output JSON Schema type RemoveHistoryBroken
 
 ` object `
 

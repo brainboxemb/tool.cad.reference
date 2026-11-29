@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/motion.play.html"
 }
 
-Play Motion Study
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/motion.play.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/motion.play.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/motion.play.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/motion.play.json)
 
 ## Input JSON Schema
 
@@ -22,7 +18,7 @@ Play a motion study: set its joints to the study's values at one step (contact s
 | --- | --- | --- | --- |
 | ` step ` | ` number ` | Yes | The step to play to: 0 to the study's \`steps\` (a number outside is taken to the nearer end; a fraction falls between two steps). |
 | ` study ` | ` number \| string ` | Yes | The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. |
-| ` quiet ` | ` boolean \| null ` | No | True: \`positions\` lists only the occurrences that moved. Default: false, every occurrence.; default: ` null ` |
+| ` quiet ` | ` boolean \| null ` | No | True: \`positions\` lists only the occurrences that moved. Default: false, every occurrence. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -70,15 +66,15 @@ What \`motion.play\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` conflicts ` | ` integer ` | Yes | How many of the joints' conditions the solver couldn't meet.; minimum: ` 0 `; format: ` "uint" ` |
+| ` conflicts ` | ` integer ` | Yes | How many of the joints' conditions the solver couldn't meet. minimum: ` 0 `; format: ` "uint" ` |
 | ` moved ` | ` boolean ` | Yes | Whether any occurrence moved. |
-| ` positions ` | ` array<PartPose> ` | Yes | Where the occurrences are now: every one, or with \`quiet\` only those that moved. |
-| ` stopped_by_contact ` | ` ContactStop \| null ` | Yes | Where contact stopped them, or \`null\`. |
-| ` stopped_by_loop ` | ` LoopStop \| null ` | Yes | Where a loop stopped them, or \`null\`. |
-| ` unmoved ` | ` array<UnmovedJoint> ` | Yes | The keyed joints that can move nothing, such as a chain joined to nothing grounded. |
-| ` values ` | ` array<DrivenJoint> ` | Yes | Each joint driven, with its values. |
+| ` positions ` | ` array ` of ([` PartPose `](#output-json-schema-type-partpose)) | Yes | Where the occurrences are now: every one, or with \`quiet\` only those that moved. |
+| ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | Where contact stopped them, or \`null\`. |
+| ` stopped_by_loop ` | [` LoopStop `](#output-json-schema-type-loopstop) \| ` null ` | Yes | Where a loop stopped them, or \`null\`. |
+| ` unmoved ` | ` array ` of ([` UnmovedJoint `](#output-json-schema-type-unmovedjoint)) | Yes | The keyed joints that can move nothing, such as a chain joined to nothing grounded. |
+| ` values ` | ` array ` of ([` DrivenJoint `](#output-json-schema-type-drivenjoint)) | Yes | Each joint driven, with its values. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -87,29 +83,29 @@ What \`motion.play\` returns.
 
 ### Structure: ` positions `
 
-- ` Array item ` — ` PartPose `
+- ` Array item ` — [` PartPose `](#output-json-schema-type-partpose)
 
 ### Structure: ` stopped_by_contact `
 
-- ` anyOf 1 ` — ` ContactStop `
+- ` anyOf 1 ` — [` ContactStop `](#output-json-schema-type-contactstop)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` stopped_by_loop `
 
-- ` anyOf 1 ` — ` LoopStop `
+- ` anyOf 1 ` — [` LoopStop `](#output-json-schema-type-loopstop)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` unmoved `
 
-- ` Array item ` — ` UnmovedJoint `
+- ` Array item ` — [` UnmovedJoint `](#output-json-schema-type-unmovedjoint)
 
 ### Structure: ` values `
 
-- ` Array item ` — ` DrivenJoint `
+- ` Array item ` — [` DrivenJoint `](#output-json-schema-type-drivenjoint)
 
 ### Referenced types
 
-#### ` ContactStop `
+#### Output JSON Schema type ContactStop
 
 ` object `
 
@@ -119,11 +115,11 @@ Where contact stopped the joints: two parts touched.
 | --- | --- | --- | --- |
 | ` a ` | ` string ` | Yes | The two parts, by name. |
 | ` b ` | ` string ` | Yes |  |
-| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1.; format: ` "double" ` |
+| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` DrivenJoint `
+#### Output JSON Schema type DrivenJoint
 
 ` object `
 
@@ -131,12 +127,12 @@ A joint's values after it was driven.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` joint ` | ` integer ` | Yes | The joint's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` values ` | ` array \| null ` | Yes | Its values, or \`null\` when the joint is gone. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` LoopStop `
+#### Output JSON Schema type LoopStop
 
 ` object `
 
@@ -144,12 +140,12 @@ Where a closed loop of joints could no longer close.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1.; format: ` "double" ` |
+| ` fraction ` | ` number ` | Yes | How far the joints got towards the values asked for, from 0 to 1. format: ` "double" ` |
 | ` joint ` | ` string ` | Yes | The joint whose loop opens first, by name. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` NamedJointValue `
+#### Output JSON Schema type NamedJointValue
 
 ` object `
 
@@ -157,14 +153,14 @@ One value of a joint, as \`joint.list\` gives it.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` limits ` | ` array \| null ` | Yes | The value's limits, \[lowest, highest\], or \`null\` when it has none.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` limits ` | ` array \| null ` | Yes | The value's limits, \[lowest, highest\], or \`null\` when it has none. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` name ` | ` string ` | Yes | Which value (\`angle\`, \`distance\`, …). |
 | ` unit ` | ` string ` | Yes | \`deg\` or \`mm\`. |
 | ` value ` | ` number ` | Yes | format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` PartPose `
+#### Output JSON Schema type PartPose
 
 ` object `
 
@@ -173,11 +169,11 @@ Where an occurrence is placed.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` occurrence ` | ` string ` | Yes | The occurrence, by name. |
-| ` pose ` | ` Pose ` | Yes |  |
+| ` pose ` | [` Pose `](#output-json-schema-type-pose) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Pose `
+#### Output JSON Schema type Pose
 
 ` object `
 
@@ -185,14 +181,14 @@ A placement: its origin and axes, in world coordinates (mm).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` origin ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` y ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` z ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` y ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` z ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` UnmovedJoint `
+#### Output JSON Schema type UnmovedJoint
 
 ` object `
 
@@ -200,7 +196,7 @@ A keyed joint that can move nothing, and why.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` joint ` | ` integer ` | Yes | The joint's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string \| null ` | Yes | Its name, or \`null\` when the joint is gone. |
 | ` reason ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |

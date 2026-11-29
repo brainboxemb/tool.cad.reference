@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/joint.delete.html"
 }
 
-Delete Joint
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/joint.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/joint.delete.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/joint.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/joint.delete.json)
 
 ## Input JSON Schema
 
@@ -20,15 +16,15 @@ Delete a joint (and the motion links it is in), a joint origin or a motion link.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joint ` | ` JointKey ` | No | The joint to delete, by id or name. Read only without \`origin\` and \`link\`. |
-| ` link ` | ` number \| null ` | No | The motion link to delete, by its index in \`joint.list\`'s \`links\` (a negative number is 0). Wins over \`joint\`; not read when \`origin\` is given.; default: ` null `; format: ` "double" ` |
-| ` origin ` | ` string \| null ` | No | The joint origin to delete, by name. Wins over \`link\` and \`joint\`.; default: ` null ` |
-| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Read only when a joint is deleted. Default: false.; default: ` null ` |
+| ` joint ` | [` JointKey `](#input-json-schema-type-jointkey) | No | The joint to delete, by id or name. Read only without \`origin\` and \`link\`. |
+| ` link ` | ` number \| null ` | No | The motion link to delete, by its index in \`joint.list\`'s \`links\` (a negative number is 0). Wins over \`joint\`; not read when \`origin\` is given. default: ` null `; format: ` "double" ` |
+| ` origin ` | ` string \| null ` | No | The joint origin to delete, by name. Wins over \`link\` and \`joint\`. default: ` null ` |
+| ` quiet ` | ` boolean \| null ` | No | Leave out \`dof\` and \`fixed\` in the reply. Read only when a joint is deleted. Default: false. default: ` null ` |
 
 
 ### Referenced types
 
-#### ` JointKey `
+#### Input JSON Schema type JointKey
 
 ` number \| string `
 
@@ -113,7 +109,7 @@ What \`joint.delete\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -122,7 +118,7 @@ What \`joint.delete\` returns.
 
 ### Referenced types
 
-#### ` JointProblem `
+#### Output JSON Schema type JointProblem
 
 ` object `
 
@@ -130,13 +126,13 @@ A joint the solve reports: its id, name and why.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joint ` | ` integer ` | Yes | The joint, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The joint's name. |
 | ` why ` | ` string ` | Yes | Why it conflicts or could not be applied. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` OccurrenceDof `
+#### Output JSON Schema type OccurrenceDof
 
 ` object `
 
@@ -144,8 +140,8 @@ The degrees of freedom one occurrence keeps (6 free, 0 fixed).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom.; minimum: ` 0 `; format: ` "uint" ` |
-| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root).; minimum: ` 0 `; format: ` "uint64" ` |
+| ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom. minimum: ` 0 `; format: ` "uint" ` |
+| ` occurrence ` | ` integer ` | Yes | The occurrence, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

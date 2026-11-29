@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/inspect.section.delete.html"
 }
 
-Delete Saved Section Analysis
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/inspect.section.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/inspect.section.delete.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/inspect.section.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/inspect.section.delete.json)
 
 ## Input JSON Schema
 
@@ -54,7 +50,7 @@ What \`inspect.section.delete\` returns.
 | --- | --- | --- | --- |
 | ` deleted ` | ` string ` | Yes | The name of the saved section that is gone. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `

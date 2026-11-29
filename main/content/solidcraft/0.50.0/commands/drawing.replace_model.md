@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.50.0/commands/drawing.replace_model.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.replace_model.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.replace_model.json)
+
 Replace Model
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.replace_model.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.replace_model.json)
 
 ## Input JSON Schema
 

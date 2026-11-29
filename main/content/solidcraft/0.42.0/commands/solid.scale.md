@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/solid.scale.html"
 }
 
-Scale
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/solid.scale.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/solid.scale.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/solid.scale.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/solid.scale.json)
 
 ## Input JSON Schema
 
@@ -20,74 +16,74 @@ Scale bodies about a point.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` StringList ` | Yes | The bodies to scale. |
-| ` factor ` | ` NumberExpr \| null ` | No | The same factor in every direction, above 1e-9 and below 1e6. Give it or \`factors\`. |
-| ` factors ` | ` ScaleFactors \| null ` | No | Different factors along X, Y and Z, each above 1e-9 and below 1e6. When given, these set the scale; a \`factor\` given too has no effect but must still evaluate. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
-| ` origin ` | ` Point3 \| null ` | No | The point that stays where it is, in mm. Default: the origin. |
-| ` participants ` | ` StringList \| null ` | No | The bodies taking part, which every feature records; each an existing body or \`\*\`. A scale changes only \`bodies\`, whatever this lists. |
+| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) | Yes | The bodies to scale. |
+| ` factor ` | [` NumberExpr `](#input-json-schema-type-numberexpr) \| ` null ` | No | The same factor in every direction, above 1e-9 and below 1e6. Give it or \`factors\`. |
+| ` factors ` | [` ScaleFactors `](#input-json-schema-type-scalefactors) \| ` null ` | No | Different factors along X, Y and Z, each above 1e-9 and below 1e6. When given, these set the scale; a \`factor\` given too has no effect but must still evaluate. |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
+| ` origin ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | The point that stays where it is, in mm. Default: the origin. |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, which every feature records; each an existing body or \`\*\`. A scale changes only \`bodies\`, whatever this lists. |
 
 
 ### Structure: ` factor `
 
-- ` anyOf 1 ` — ` NumberExpr `
+- ` anyOf 1 ` — [` NumberExpr `](#input-json-schema-type-numberexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` factors `
 
-- ` anyOf 1 ` — ` ScaleFactors `
+- ` anyOf 1 ` — [` ScaleFactors `](#input-json-schema-type-scalefactors)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` origin `
 
-- ` anyOf 1 ` — ` Point3 `
+- ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` participants `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` NumberExpr `
+#### Input JSON Schema type NumberExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A number with no unit, or an expression such as "k / 2".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` ScaleFactors `
+#### Input JSON Schema type ScaleFactors
 
-` array<NumberExpr> `
+` array ` of ([` NumberExpr `](#input-json-schema-type-numberexpr))
 
-Factors along X, Y and Z: three numbers or expressions.; minItems: ` 3 `; maxItems: ` 3 `
+Factors along X, Y and Z: three numbers or expressions. minItems: ` 3 `; maxItems: ` 3 `
 
-- ` Array item ` — ` NumberExpr `
+- ` Array item ` — [` NumberExpr `](#input-json-schema-type-numberexpr)
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -253,16 +249,16 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
-| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -279,7 +275,7 @@ What a feature command returns.
 
 ### Structure: ` notice `
 
-- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 1 ` — [` FeatureNotice `](#output-json-schema-type-featurenotice)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -292,7 +288,7 @@ What a feature command returns.
 
 ### Referenced types
 
-#### ` FeatureNotice `
+#### Output JSON Schema type FeatureNotice
 
 ` object `
 
@@ -300,12 +296,12 @@ Something a feature's result tells the user without stopping them, with an actio
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
 | ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
 | ` message ` | ` string ` | Yes | The text to show. |
 
 
-#### ` NoticeAction `
+#### Output JSON Schema type NoticeAction
 
 ` object `
 

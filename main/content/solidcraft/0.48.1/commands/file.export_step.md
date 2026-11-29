@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/file.export_step.html"
 }
 
-Export STEP
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/file.export_step.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/file.export_step.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/file.export_step.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/file.export_step.json)
 
 ## Input JSON Schema
 
@@ -21,24 +17,24 @@ Export bodies as a STEP file. With no \`bodies\`, a design with components expor
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` path ` | ` string ` | Yes | The file to write. |
-| ` bodies ` | ` StringList \| null ` | No | The bodies to export, by name. Default: every body. |
+| ` bodies ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies to export, by name. Default: every body. |
 
 
 ### Structure: ` bodies `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -98,15 +94,15 @@ What \`file.export\_step\`, \`file.export\_stl\`, \`file.export\_3mf\` and \`fil
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | Its size in bytes.; minimum: ` 0 `; format: ` "uint" ` |
+| ` bytes ` | ` integer ` | Yes | Its size in bytes. minimum: ` 0 `; format: ` "uint" ` |
 | ` format ` | ` string ` | Yes | The format written: Step, StlBinary, ThreeMf or Obj (and for \`file.export\` and \`file.save\_mesh\` also StlAscii or ThreeMfTagged, and for \`file.export\` also Design, Glb, Usd and Rhino). |
 | ` path ` | ` string ` | Yes | The file written. |
-| ` files ` | ` array<string> ` | No | OBJ only: every file written, the material library first and the mesh file last. |
+| ` files ` | ` array ` of (` string `) | No | OBJ only: every file written, the material library first and the mesh file last. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` print_faces ` | ` array<string> ` | No | With \`lay\_on\_print\_faces\` only: the bodies that were written laid on their print face. |
-| ` skipped ` | ` array<string> ` | No | Bodies that could not be meshed and were skipped in the export (#18780). |
-| ` warnings ` | ` array<string> ` | No | STL, OBJ and 3MF: a warning for each face the mesh path left short of its smallest angle or chord tolerance (and each edge whose sampling stopped off it), led by its body's name. With \`lay\_on\_print\_faces\`, also one for each body that has a print face but was written as it lies. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` print_faces ` | ` array ` of (` string `) | No | With \`lay\_on\_print\_faces\` only: the bodies that were written laid on their print face. |
+| ` skipped ` | ` array ` of (` string `) | No | Bodies that could not be meshed and were skipped in the export (#18780). |
+| ` warnings ` | ` array ` of (` string `) | No | STL, OBJ and 3MF: a warning for each face the mesh path left short of its smallest angle or chord tolerance (and each edge whose sampling stopped off it), led by its body's name. With \`lay\_on\_print\_faces\`, also one for each body that has a print face but was written as it lies. |
 
 
 ### Structure: ` files `

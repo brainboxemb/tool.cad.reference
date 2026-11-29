@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/storage.list.html"
 }
 
-List Plugin Data
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/storage.list.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/storage.list.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/storage.list.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/storage.list.json)
 
 ## Input JSON Schema
 
@@ -39,18 +35,18 @@ The plugins that keep data in the open design.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` plugins ` | ` array<StoredPlugin> ` | Yes |  |
+| ` plugins ` | ` array ` of ([` StoredPlugin `](#output-json-schema-type-storedplugin)) | Yes |  |
 
 
 ### Structure: ` plugins `
 
-- ` Array item ` — ` StoredPlugin `
+- ` Array item ` — [` StoredPlugin `](#output-json-schema-type-storedplugin)
 
 ### Referenced types
 
-#### ` DataStatus `
+#### Output JSON Schema type DataStatus
 
-` "ready" \| "migrate" \| "missing" \| "disabled" \| "older" `
+` "ready" ` \| ` "migrate" ` \| ` "missing" ` \| ` "disabled" ` \| ` "older" `
 
 Whether the plugin that keeps some data can change it here.
 
@@ -60,7 +56,7 @@ Whether the plugin that keeps some data can change it here.
 - ` oneOf 4 ` — ` "disabled" `: The plugin is installed but turned off.
 - ` oneOf 5 ` — ` "older" `: The installed plugin keeps no data in designs, or keeps an older format than this data's.
 
-#### ` StoredPlugin `
+#### Output JSON Schema type StoredPlugin
 
 ` object `
 
@@ -68,13 +64,13 @@ One plugin's data in the open design, and whether that plugin can change it here
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bytes ` | ` integer ` | Yes | The bytes it keeps, its main document and files together.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` format ` | ` integer ` | Yes | The data's format number as saved; 0 when unknown.; minimum: ` 0 `; format: ` "uint32" ` |
+| ` bytes ` | ` integer ` | Yes | The bytes it keeps, its main document and files together. minimum: ` 0 `; format: ` "uint64" ` |
+| ` format ` | ` integer ` | Yes | The data's format number as saved; 0 when unknown. minimum: ` 0 `; format: ` "uint32" ` |
 | ` name ` | ` string ` | Yes | The plugin's name: the installed plugin's, else the one its data records, else its id. |
 | ` plugin ` | ` string ` | Yes |  |
 | ` plugin_version ` | ` string ` | Yes | The version of the plugin that last wrote the data ("" when unknown). |
 | ` read_only ` | ` boolean ` | Yes | Whether the data is only kept, not changed, here (every status but ready and migrate). |
-| ` status ` | ` DataStatus ` | Yes |  |
+| ` status ` | [` DataStatus `](#output-json-schema-type-datastatus) | Yes |  |
 | ` installed_version ` | ` string \| null ` | No | The installed plugin's version, when it is installed. |
 
 

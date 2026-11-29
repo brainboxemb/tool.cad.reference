@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/sheet.rule_library.html"
 }
 
-Sheet Metal Standard Library
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/sheet.rule_library.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sheet.rule_library.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sheet.rule_library.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sheet.rule_library.json)
 
 ## Input JSON Schema
 
@@ -52,12 +48,12 @@ The library and where its values come from.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` materials ` | ` array<string> ` | Yes |  |
+| ` materials ` | ` array ` of (` string `) | Yes |  |
 | ` name ` | ` string ` | Yes |  |
 | ` note ` | ` string ` | Yes |  |
-| ` rules ` | ` array<LibraryRule> ` | Yes |  |
-| ` sources ` | ` array<LibrarySource> ` | Yes |  |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` rules ` | ` array ` of ([` LibraryRule `](#output-json-schema-type-libraryrule)) | Yes |  |
+| ` sources ` | ` array ` of ([` LibrarySource `](#output-json-schema-type-librarysource)) | Yes |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` materials `
@@ -70,15 +66,15 @@ The library and where its values come from.
 
 ### Structure: ` rules `
 
-- ` Array item ` — ` LibraryRule `
+- ` Array item ` — [` LibraryRule `](#output-json-schema-type-libraryrule)
 
 ### Structure: ` sources `
 
-- ` Array item ` — ` LibrarySource `
+- ` Array item ` — [` LibrarySource `](#output-json-schema-type-librarysource)
 
 ### Referenced types
 
-#### ` LibraryRule `
+#### Output JSON Schema type LibraryRule
 
 ` object `
 
@@ -93,12 +89,12 @@ One material in one gauge: the rule \`sheet.manage\_rules\` makes from \`materia
 | ` min_bend_radius ` | ` string \| null ` | Yes | The material's published minimum inside radius at this thickness (an expression, and in millimetres), when there is one. The working radius is the tooling's. |
 | ` min_bend_radius_mm ` | ` number \| null ` | Yes | format: ` "double" ` |
 | ` name ` | ` string ` | Yes |  |
-| ` sources ` | ` array<string> ` | Yes | Ids of the sources of these values. |
+| ` sources ` | ` array ` of (` string `) | Yes | Ids of the sources of these values. |
 | ` thickness ` | ` string ` | Yes | The thickness as the rule takes it, and in millimetres. |
 | ` thickness_mm ` | ` number ` | Yes | format: ` "double" ` |
 
 
-#### ` LibrarySource `
+#### Output JSON Schema type LibrarySource
 
 ` object `
 

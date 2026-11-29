@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/diagnostics.report_issue.html"
 }
 
-Report an Issue
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/diagnostics.report_issue.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/diagnostics.report_issue.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/diagnostics.report_issue.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/diagnostics.report_issue.json)
 
 ## Input JSON Schema
 
@@ -21,29 +17,29 @@ File a problem report on tickets.solidcraft.io for the person using SolidCraft, 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` title ` | ` string ` | Yes | A short title for the problem. |
-| ` app ` | ` string \| null ` | No | The app the ticket is for, by slug. Default: solidcraft.; default: ` null ` |
-| ` crash ` | ` boolean \| null ` | No | Ask to attach the latest crash report. Default: false. Only the person can agree to it.; default: ` null ` |
-| ` description ` | ` string \| null ` | No | What happened and what was expected (Markdown).; default: ` null ` |
-| ` design ` | ` boolean \| null ` | No | Ask to attach the design file. Default: false. Only the person can agree to it, in the report dialog.; default: ` null ` |
-| ` log ` | ` boolean \| null ` | No | Attach the last lines of the log. Default: true.; default: ` null ` |
-| ` repro ` | ` boolean \| null ` | No | Attach the failed operation's details (the command, its parameters and error). Default: true.; default: ` null ` |
-| ` screenshot ` | ` boolean \| null ` | No | Attach a screenshot of the window. Default: true.; default: ` null ` |
-| ` system ` | ` boolean \| null ` | No | Attach system info (version, commit, OS, GPU). Default: true.; default: ` null ` |
-| ` type ` | ` ReportKind \| null ` | No | bug (default), feature or question.; default: ` null ` |
+| ` app ` | ` string \| null ` | No | The app the ticket is for, by slug. Default: solidcraft. default: ` null ` |
+| ` crash ` | ` boolean \| null ` | No | Ask to attach the latest crash report. Default: false. Only the person can agree to it. default: ` null ` |
+| ` description ` | ` string \| null ` | No | What happened and what was expected (Markdown). default: ` null ` |
+| ` design ` | ` boolean \| null ` | No | Ask to attach the design file. Default: false. Only the person can agree to it, in the report dialog. default: ` null ` |
+| ` log ` | ` boolean \| null ` | No | Attach the last lines of the log. Default: true. default: ` null ` |
+| ` repro ` | ` boolean \| null ` | No | Attach the failed operation's details (the command, its parameters and error). Default: true. default: ` null ` |
+| ` screenshot ` | ` boolean \| null ` | No | Attach a screenshot of the window. Default: true. default: ` null ` |
+| ` system ` | ` boolean \| null ` | No | Attach system info (version, commit, OS, GPU). Default: true. default: ` null ` |
+| ` type ` | [` ReportKind `](#input-json-schema-type-reportkind) \| ` null ` | No | bug (default), feature or question. default: ` null ` |
 
 
 ### Structure: ` type `
 
-- ` anyOf 1 ` — ` ReportKind `
+- ` anyOf 1 ` — [` ReportKind `](#input-json-schema-type-reportkind)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` ReportKind `
+#### Input JSON Schema type ReportKind
 
 ` string `
 
-The kind of ticket.; enum: ` ["bug", "feature", "question"] `
+The kind of ticket. enum: ` ["bug", "feature", "question"] `
 
 
 ### Exact Input JSON Schema
@@ -164,11 +160,11 @@ Where a report is.
 | --- | --- | --- | --- |
 | ` report ` | ` string ` | Yes | The report's id, for \`diagnostics.report\_issue\_status\`. |
 | ` status ` | ` string ` | Yes | pending (the app is gathering it), awaiting\_user (the report dialog is open for the person to agree to the design or crash report), sending, opened (the draft is open in the person's browser to file), filed, queued (offline: it waits), failed. |
-| ` dropped ` | ` array<string> ` | No | Attachments asked for and not sent, and why. |
+| ` dropped ` | ` array ` of (` string `) | No | Attachments asked for and not sent, and why. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` message ` | ` string \| null ` | No | What to tell the person. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` ticket ` | ` integer \| null ` | No | The ticket's number, once filed.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` ticket ` | ` integer \| null ` | No | The ticket's number, once filed. minimum: ` 0 `; format: ` "uint64" ` |
 | ` url ` | ` string \| null ` | No | The draft's page (opened) or the ticket's (filed). |
 
 

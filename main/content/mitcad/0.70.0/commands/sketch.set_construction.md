@@ -23,7 +23,7 @@ Makes curves construction curves or ordinary ones. Its reference: model\_referen
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.set_construction" ` | Yes |  |
-| ` curves ` | ` array<string> ` | Yes | The curves (c\<n\>) |
+| ` curves ` | ` array ` of (` string `) | Yes | The curves (c\<n\>) |
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` construction ` | ` boolean ` | No | Construction; default: ` true ` |
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/solid.fillet.html"
 }
 
-Fillet
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/solid.fillet.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/solid.fillet.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/solid.fillet.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/solid.fillet.json)
 
 ## Input JSON Schema
 
@@ -20,45 +16,45 @@ Round edges of a body: a constant radius by default, or a chord, a curvature-con
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` edges ` | ` EdgeRefs ` | Yes | The edges to round: a point on each, or \`\{body, index\}\`. |
-| ` radius ` | ` LengthExpr ` | Yes | The radius; the chord's width with \`type: chord\`, the equivalent circular setback with \`type: curvature\`, the start radius with \`type: variable\` or \`spline\`. |
-| ` body ` | ` string \| null ` | No | The body whose edges the points pick. Default: each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them.; default: ` null ` |
-| ` body_name ` | ` string \| null ` | No | The new body's name.; default: ` null ` |
-| ` body_names ` | ` StringList \| null ` | No | Names for the new bodies, in order. |
-| ` corner ` | ` FilletCornerParam \| null ` | No |  |
+| ` edges ` | [` EdgeRefs `](#input-json-schema-type-edgerefs) | Yes | The edges to round: a point on each, or \`\{body, index\}\`. |
+| ` radius ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | The radius; the chord's width with \`type: chord\`, the equivalent circular setback with \`type: curvature\`, the start radius with \`type: variable\` or \`spline\`. |
+| ` body ` | ` string \| null ` | No | The body whose edges the points pick. Default: each point is looked up on every placed body, shown or hidden, and a point on edges of 2 bodies is refused, naming them. default: ` null ` |
+| ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
+| ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
+| ` corner ` | [` FilletCornerParam `](#input-json-schema-type-filletcornerparam) \| ` null ` | No |  |
 | ` edge_radii ` | ` array \| null ` | No | Each picked edge's own radius, one per edge in the order of \`edges\`, all rounded in one fillet (\`radius\` is then the nominal one, usually the first). Takes a constant, exact, rolling-corner, mitred round with \`tangent\_chain: false\`. |
-| ` fit ` | ` FilletFitParam \| null ` | No |  |
-| ` knots ` | ` array \| null ` | No | \`type: spline\`: the knot vector from 0 to 1, as many knots as all control radii, the degree (1 to 3) and one more.; default: ` null ` |
+| ` fit ` | [` FilletFitParam `](#input-json-schema-type-filletfitparam) \| ` null ` | No |  |
+| ` knots ` | ` array \| null ` | No | \`type: spline\`: the knot vector from 0 to 1, as many knots as all control radii, the degree (1 to 3) and one more. default: ` null ` |
 | ` mid ` | ` array \| null ` | No | \`type: variable\`: radii between the ends, each \`\[position, radius\]\`, the position between 0 and 1 from the start end. At most 100 are read. |
-| ` name ` | ` string \| null ` | No | The feature's name in the timeline.; default: ` null ` |
-| ` participants ` | ` StringList \| null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
+| ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
+| ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
 | ` radii ` | ` array \| null ` | No | \`type: spline\`: the control radii after \`radius\`. At most 100 are read. |
-| ` radius2 ` | ` LengthExpr \| null ` | No | \`type: variable\`: the radius at the end away from \`start\`; it or \`radius\` may be 0, where the round closes to the corner. |
+| ` radius2 ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | \`type: variable\`: the radius at the end away from \`start\`; it or \`radius\` may be 0, where the round closes to the corner. |
 | ` setbacks ` | ` array \| null ` | No | Corner setbacks: the corner at the vertex nearest each \`vertex\`, where every edge meeting it is rounded, starts its patch \`distance\` along each of those edges from the vertex, past where the rounds would meet. Constant-radius exact fillets only. |
-| ` smooth ` | ` boolean \| null ` | No | \`type: variable\`: smooth instead of straight between the radii. Default: false.; default: ` null ` |
-| ` start ` | ` Point3 \| null ` | No | \`type: variable\` or \`spline\`: a point near the end the radius starts from. |
-| ` tangent_chain ` | ` boolean \| null ` | No | Round each picked edge's tangent chain with it. Default: true; false rounds exactly the picked edges.; default: ` null ` |
-| ` turn ` | ` FilletTurnParam \| null ` | No |  |
-| ` type ` | ` FilletTypeParam \| null ` | No |  |
+| ` smooth ` | ` boolean \| null ` | No | \`type: variable\`: smooth instead of straight between the radii. Default: false. default: ` null ` |
+| ` start ` | [` Point3 `](#input-json-schema-type-point3) \| ` null ` | No | \`type: variable\` or \`spline\`: a point near the end the radius starts from. |
+| ` tangent_chain ` | ` boolean \| null ` | No | Round each picked edge's tangent chain with it. Default: true; false rounds exactly the picked edges. default: ` null ` |
+| ` turn ` | [` FilletTurnParam `](#input-json-schema-type-filletturnparam) \| ` null ` | No |  |
+| ` type ` | [` FilletTypeParam `](#input-json-schema-type-fillettypeparam) \| ` null ` | No |  |
 
 
 ### Structure: ` body_names `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` corner `
 
-- ` anyOf 1 ` — ` FilletCornerParam `
+- ` anyOf 1 ` — [` FilletCornerParam `](#input-json-schema-type-filletcornerparam)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` edge_radii `
 
-- ` Array item ` — ` LengthExpr `
+- ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 
 ### Structure: ` fit `
 
-- ` anyOf 1 ` — ` FilletFitParam `
+- ` anyOf 1 ` — [` FilletFitParam `](#input-json-schema-type-filletfitparam)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` knots `
@@ -69,115 +65,115 @@ Round edges of a body: a constant radius by default, or a chord, a curvature-con
 
 - ` Array item ` — ` array<not specified> `: minItems: ` 2 `; maxItems: ` 2 `
     - ` Item 1 ` — ` number `: format: ` "double" `
-    - ` Item 2 ` — ` LengthExpr `
+    - ` Item 2 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 
 ### Structure: ` participants `
 
-- ` anyOf 1 ` — ` StringList `
+- ` anyOf 1 ` — [` StringList `](#input-json-schema-type-stringlist)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` radii `
 
-- ` Array item ` — ` LengthExpr `
+- ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 
 ### Structure: ` radius2 `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` setbacks `
 
-- ` Array item ` — ` SetbackParam `
+- ` Array item ` — [` SetbackParam `](#input-json-schema-type-setbackparam)
 
 ### Structure: ` start `
 
-- ` anyOf 1 ` — ` Point3 `
+- ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` turn `
 
-- ` anyOf 1 ` — ` FilletTurnParam `
+- ` anyOf 1 ` — [` FilletTurnParam `](#input-json-schema-type-filletturnparam)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` type `
 
-- ` anyOf 1 ` — ` FilletTypeParam `
+- ` anyOf 1 ` — [` FilletTypeParam `](#input-json-schema-type-fillettypeparam)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` EdgeRef `
+#### Input JSON Schema type EdgeRef
 
-` Point3 \| object \| object `
+[` Point3 `](#input-json-schema-type-point3) \| ` object ` \| ` object `
 
 An edge: a point in mm on it (\[x, y, z\], \{"x", "y", "z"\} or \{"point": \[x, y, z\]\}), or \{"body", "index"\} in the body's edge order (an index written without a fraction).
 
-- ` anyOf 1 ` — ` Point3 `
+- ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
 - ` anyOf 2 ` — ` object `
-    - ` point ` — ` Point3 ` (required in this object)
+    - ` point ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 - ` anyOf 3 ` — ` object `
     - ` body ` — ` string ` (required in this object)
     - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; maximum: ` 18446744073709551615 `
 
-#### ` EdgeRefs `
+#### Input JSON Schema type EdgeRefs
 
-` array<EdgeRef> `
+` array ` of ([` EdgeRef `](#input-json-schema-type-edgeref))
 
-The edges, 1 to 1000.; minItems: ` 1 `; maxItems: ` 1000 `
+The edges, 1 to 1000. minItems: ` 1 `; maxItems: ` 1000 `
 
-- ` Array item ` — ` EdgeRef `
+- ` Array item ` — [` EdgeRef `](#input-json-schema-type-edgeref)
 
-#### ` FilletCornerParam `
-
-` string `
-
-What fills a corner where three rounded edges meet: rolling (the default), the rolling ball's sphere, or g2, a set-back patch meeting the rounds to the second order (type: constant, fit: exact only). Matching ignores case.; enum: ` ["rolling", "g2"] `
-
-
-#### ` FilletFitParam `
+#### Input JSON Schema type FilletCornerParam
 
 ` string `
 
-What a radius too large for the geometry around the edges does: exact (the default) refuses it naming the largest that fits, reduce reduces it where it doesn't fit, taper follows the room along straight edges between planar faces. reduce and taper take type: constant. Matching ignores case.; enum: ` ["exact", "reduce", "taper"] `
+What fills a corner where three rounded edges meet: rolling (the default), the rolling ball's sphere, or g2, a set-back patch meeting the rounds to the second order (type: constant, fit: exact only). Matching ignores case. enum: ` ["rolling", "g2"] `
 
 
-#### ` FilletTurnParam `
-
-` string `
-
-How two rounds turn round a sharp, straight, convex side edge square to both on a plane (the rounds along a boss's base, at its upright edges): mitre (the default) runs them on to meet in a mitre; swept ends them at the side edge and fills the corner with their section revolved about it, a torus. swept takes type: constant, corner: rolling, no setbacks and fit: exact or reduce, and is refused with the reason where the rounds are unequal or the side edge is concave, curved or tangent. Matching ignores case.; enum: ` ["mitre", "swept"] `
-
-
-#### ` FilletTypeParam `
+#### Input JSON Schema type FilletFitParam
 
 ` string `
 
-The round's section: constant (the default; rolling\_ball is an alias), chord (\`radius\` is the width across; alias chord\_length), curvature (alias g2: curvature-continuous between planar faces along straight edges, \`radius\` the equivalent circular setback), variable (\`radius\` at the end nearest \`start\`, \`radius2\` at the other) or spline (the radius a clamped B-spline from \`start\`: \`radius\`, then \`radii\`, over \`knots\`). Matching ignores case.; enum: ` ["constant", "rolling_ball", "chord", "chord_length", "curvature", "g2", "variable", "spline"] `
+What a radius too large for the geometry around the edges does: exact (the default) refuses it naming the largest that fits, reduce reduces it where it doesn't fit, taper follows the room along straight edges between planar faces. reduce and taper take type: constant. Matching ignores case. enum: ` ["exact", "reduce", "taper"] `
 
 
-#### ` LengthExpr `
+#### Input JSON Schema type FilletTurnParam
 
-` number \| string `
+` string `
+
+How two rounds turn round a sharp, straight, convex side edge square to both on a plane (the rounds along a boss's base, at its upright edges): mitre (the default) runs them on to meet in a mitre; swept ends them at the side edge and fills the corner with their section revolved about it, a torus. swept takes type: constant, corner: rolling, no setbacks and fit: exact or reduce, and is refused with the reason where the rounds are unequal or the side edge is concave, curved or tangent. Matching ignores case. enum: ` ["mitre", "swept"] `
+
+
+#### Input JSON Schema type FilletTypeParam
+
+` string `
+
+The round's section: constant (the default; rolling\_ball is an alias), chord (\`radius\` is the width across; alias chord\_length), curvature (alias g2: curvature-continuous between planar faces along straight edges, \`radius\` the equivalent circular setback), variable (\`radius\` at the end nearest \`start\`, \`radius2\` at the other) or spline (the radius a clamped B-spline from \`start\`: \`radius\`, then \`radii\`, over \`knots\`). Matching ignores case. enum: ` ["constant", "rolling_ball", "chord", "chord_length", "curvature", "g2", "variable", "spline"] `
+
+
+#### Input JSON Schema type LengthExpr
+
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SetbackParam `
+#### Input JSON Schema type SetbackParam
 
 ` object `
 
@@ -185,18 +181,18 @@ A fillet corner set back.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` distance ` | ` LengthExpr ` | Yes | How far along each edge there the corner's patch starts. |
-| ` vertex ` | ` Point3 ` | Yes | A point at the corner's vertex. |
+| ` distance ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) | Yes | How far along each edge there the corner's patch starts. |
+| ` vertex ` | [` Point3 `](#input-json-schema-type-point3) | Yes | A point at the corner's vertex. |
 
 
-#### ` StringList `
+#### Input JSON Schema type StringList
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -595,19 +591,19 @@ What \`solid.fillet\` returns: a feature command's reply, with the radii \`fit: 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array<string> ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array<string> ` | Yes | The bodies the feature made. |
-| ` feature ` | ` integer ` | Yes | The new feature's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds.; format: ` "double" ` |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
+| ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array<string> ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notice ` | ` FeatureNotice \| null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` radii_applied ` | ` array \| null ` | No | With \`fit: reduce\` where it reduced the radius: each edge's radius. |
-| ` radius_applied ` | ` number \| null ` | No | With \`fit: reduce\` where it reduced the radius: the smallest radius used.; format: ` "double" ` |
+| ` radius_applied ` | ` number \| null ` | No | With \`fit: reduce\` where it reduced the radius: the smallest radius used. format: ` "double" ` |
 
 
 ### Structure: ` bodies `
@@ -624,7 +620,7 @@ What \`solid.fillet\` returns: a feature command's reply, with the radii \`fit: 
 
 ### Structure: ` notice `
 
-- ` anyOf 1 ` — ` FeatureNotice `
+- ` anyOf 1 ` — [` FeatureNotice `](#output-json-schema-type-featurenotice)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -633,7 +629,7 @@ What \`solid.fillet\` returns: a feature command's reply, with the radii \`fit: 
 
 ### Structure: ` radii_applied `
 
-- ` Array item ` — ` AppliedRadius `
+- ` Array item ` — [` AppliedRadius `](#output-json-schema-type-appliedradius)
 
 ### Structure: ` removed_bodies `
 
@@ -641,7 +637,7 @@ What \`solid.fillet\` returns: a feature command's reply, with the radii \`fit: 
 
 ### Referenced types
 
-#### ` AppliedRadius `
+#### Output JSON Schema type AppliedRadius
 
 ` object `
 
@@ -649,12 +645,12 @@ The radius \`fit: reduce\` gave one edge.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` edge ` | ` array<number> ` | Yes | A point on the edge.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` radius ` | ` number ` | Yes | The radius it was rounded at.; format: ` "double" ` |
+| ` edge ` | ` array ` of (` number `) | Yes | A point on the edge. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` radius ` | ` number ` | Yes | The radius it was rounded at. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` FeatureNotice `
+#### Output JSON Schema type FeatureNotice
 
 ` object `
 
@@ -662,13 +658,13 @@ Something a feature's result tells the user without stopping them, with an actio
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` action ` | ` NoticeAction ` | Yes | The command that changes the feature as the notice offers. |
+| ` action ` | [` NoticeAction `](#output-json-schema-type-noticeaction) | Yes | The command that changes the feature as the notice offers. |
 | ` contact ` | ` string ` | Yes | How the bodies split off touched the others: \`along\_edge\`, \`at\_point\` or \`touching\` (along a line or at a point their boundaries don't hold). |
 | ` message ` | ` string ` | Yes | The text to show. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` NoticeAction `
+#### Output JSON Schema type NoticeAction
 
 ` object `
 

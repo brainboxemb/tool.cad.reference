@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.create3d.html"
 }
 
-3D Sketch
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.create3d.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.create3d.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.create3d.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.create3d.json)
 
 ## Input JSON Schema
 
@@ -20,8 +16,8 @@ Start a 3D sketch with no plane to choose: a new sketch with 3D Sketch on, opene
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` name ` | ` string \| null ` | No | The sketch's name. Default: numbered.; default: ` null ` |
-| ` view ` | ` integer \| null ` | No | Open Model view to edit in; defaults to the focused or most recent Model view.; default: ` null `; minimum: ` 1 `; maximum: ` 9007199254740992 `; format: ` "uint64" ` |
+| ` name ` | ` string \| null ` | No | The sketch's name. Default: numbered. default: ` null ` |
+| ` view ` | ` integer \| null ` | No | Open Model view to edit in; defaults to the focused or most recent Model view. default: ` null `; minimum: ` 1 `; maximum: ` 9007199254740992 `; format: ` "uint64" ` |
 
 
 ### Exact Input JSON Schema
@@ -66,10 +62,10 @@ What \`sketch.create3d\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | Its name. |
-| ` sketch ` | ` integer ` | Yes | The new sketch's feature id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` sketching_view ` | ` integer ` | Yes | The Model view owning this sketch edit. Runtime identity, not a design feature.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` sketch ` | ` integer ` | Yes | The new sketch's feature id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` sketching_view ` | ` integer ` | Yes | The Model view owning this sketch edit. Runtime identity, not a design feature. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

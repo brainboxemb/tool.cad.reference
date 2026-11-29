@@ -32,7 +32,7 @@ Changes the given fields of the render settings, per section. Result: changed. I
 
 ### Structure: ` background `
 
-- ` color ` — ` array<number> `: color: the colour: sRGB \[r, g, b\], each in \[0, 1\]; minItems: ` 3 `; maxItems: ` 3 `
+- ` color ` — ` array ` of (` number `): color: the colour: sRGB \[r, g, b\], each in \[0, 1\]; minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: minimum: ` 0 `; maximum: ` 1 `
 - ` mode ` — ` string `: The view's background, a colour, or the environment; enum: ` ["view", "color", "environment"] `
 

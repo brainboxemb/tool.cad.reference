@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.42.0/commands/sketch.move_points.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.move_points.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.move_points.json)
+
 Move Sketch Points
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.move_points.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.move_points.json)
 
 ## Input JSON Schema
 

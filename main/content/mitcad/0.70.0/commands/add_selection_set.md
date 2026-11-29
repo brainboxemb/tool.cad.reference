@@ -23,7 +23,7 @@ Adds a named selection set: links to bodies, components and features (sketches, 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "add_selection_set" ` | Yes |  |
-| ` members ` | ` array<object> ` | No | Its members, each once |
+| ` members ` | ` array ` of (` object `) | No | Its members, each once |
 | ` name ` | ` string ` | No | Its name; the next free SelectionSet\<n\> when left out |
 
 

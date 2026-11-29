@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/file.import_cache_clear.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/file.import_cache_clear.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/file.import_cache_clear.json)
+
 Clear Reused Imports
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/file.import_cache_clear.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/file.import_cache_clear.json)
 
 ## Input JSON Schema
 
@@ -34,7 +32,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` removed ` | ` integer ` | Yes | Number of cached imports removed. Open designs and stand-up answers are retained.; minimum: ` 0 `; format: ` "uint" ` |
+| ` removed ` | ` integer ` | Yes | Number of cached imports removed. Open designs and stand-up answers are retained. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

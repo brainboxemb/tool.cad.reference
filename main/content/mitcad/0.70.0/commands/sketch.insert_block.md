@@ -26,13 +26,13 @@ Insert Block: an instance of one of the design's sketch blocks, a rigid copy tha
 | ` cmd ` | ` "sketch.insert_block" ` | Yes |  |
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` angle ` | ` number ` | No | Its turn from the sketch's x axis, radians (0 when left out) |
-| ` at ` | ` string \| array<number> ` | No | Where its base point goes; the origin when left out: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters) |
+| ` at ` | ` string ` \| ` array ` of (` number `) | No | Where its base point goes; the origin when left out: an existing point "p\<n\>", or \[x, y\] in mm (numbers: it is read once and cannot follow parameters) |
 
 
 ### Structure: ` at `
 
 - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-- ` oneOf 2 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` oneOf 2 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `
 
 ### Upstream examples (not replay-verified)

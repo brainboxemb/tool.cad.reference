@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/tab.window.set_options.html"
 }
 
-Set Window Options
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/tab.window.set_options.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/tab.window.set_options.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/tab.window.set_options.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/tab.window.set_options.json)
 
 ## Input JSON Schema
 
@@ -20,48 +16,48 @@ Update one or more of a pop-out's options.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` card_headers ` | ` CardHeaders \| null ` | No |  |
-| ` interface_size ` | ` InterfaceSize \| null ` | No |  |
+| ` card_headers ` | [` CardHeaders `](#input-json-schema-type-cardheaders) \| ` null ` | No |  |
+| ` interface_size ` | [` InterfaceSize `](#input-json-schema-type-interfacesize) \| ` null ` | No |  |
 | ` keep_on_top ` | ` boolean \| null ` | No |  |
 | ` panels ` | ` boolean \| null ` | No |  |
 | ` ribbon ` | ` boolean \| null ` | No |  |
 | ` ribbon_auto_hide ` | ` boolean \| null ` | No |  |
-| ` top_bar ` | ` TopBar \| null ` | No |  |
+| ` top_bar ` | [` TopBar `](#input-json-schema-type-topbar) \| ` null ` | No |  |
 | ` window ` | ` integer \| null ` | No | minimum: ` 0 `; format: ` "uint32" ` |
 
 
 ### Structure: ` card_headers `
 
-- ` anyOf 1 ` — ` CardHeaders `
+- ` anyOf 1 ` — [` CardHeaders `](#input-json-schema-type-cardheaders)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` interface_size `
 
-- ` anyOf 1 ` — ` InterfaceSize `
+- ` anyOf 1 ` — [` InterfaceSize `](#input-json-schema-type-interfacesize)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` top_bar `
 
-- ` anyOf 1 ` — ` TopBar `
+- ` anyOf 1 ` — [` TopBar `](#input-json-schema-type-topbar)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` CardHeaders `
+#### Input JSON Schema type CardHeaders
 
 ` string `
 
 enum: ` ["always", "hover", "hidden"] `
 
 
-#### ` InterfaceSize `
+#### Input JSON Schema type InterfaceSize
 
 ` integer `
 
-Logical interface size as a percentage of the workspace scale.; enum: ` [90, 100, 125, 150, 200] `; minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" `
+Logical interface size as a percentage of the workspace scale. enum: ` [90, 100, 125, 150, 200] `; minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" `
 
 
-#### ` TopBar `
+#### Input JSON Schema type TopBar
 
 ` string `
 
@@ -183,27 +179,27 @@ The checked request from the engine or the current state from its host.
 
 - ` anyOf 1 ` — ` object `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` options ` — ` WindowOptions ` (required in this object)
+    - ` options ` — [` WindowOptions `](#output-json-schema-type-windowoptions) (required in this object)
     - ` window ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint32" `
-- ` anyOf 2 ` — ` TabWindowSetOptionsParams `
+- ` anyOf 2 ` — [` TabWindowSetOptionsParams `](#output-json-schema-type-tabwindowsetoptionsparams)
 
 ### Referenced types
 
-#### ` CardHeaders `
+#### Output JSON Schema type CardHeaders
 
 ` string `
 
 enum: ` ["always", "hover", "hidden"] `
 
 
-#### ` InterfaceSize `
+#### Output JSON Schema type InterfaceSize
 
 ` integer `
 
-Logical interface size as a percentage of the workspace scale.; enum: ` [90, 100, 125, 150, 200] `; minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" `
+Logical interface size as a percentage of the workspace scale. enum: ` [90, 100, 125, 150, 200] `; minimum: ` 0 `; maximum: ` 65535 `; format: ` "uint16" `
 
 
-#### ` TabWindowSetOptionsParams `
+#### Output JSON Schema type TabWindowSetOptionsParams
 
 ` object `
 
@@ -211,25 +207,25 @@ Update one or more of a pop-out's options.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` card_headers ` | ` CardHeaders \| null ` | No |  |
+| ` card_headers ` | [` CardHeaders `](#output-json-schema-type-cardheaders) \| ` null ` | No |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` interface_size ` | ` InterfaceSize \| null ` | No |  |
+| ` interface_size ` | [` InterfaceSize `](#output-json-schema-type-interfacesize) \| ` null ` | No |  |
 | ` keep_on_top ` | ` boolean \| null ` | No |  |
 | ` panels ` | ` boolean \| null ` | No |  |
 | ` ribbon ` | ` boolean \| null ` | No |  |
 | ` ribbon_auto_hide ` | ` boolean \| null ` | No |  |
-| ` top_bar ` | ` TopBar \| null ` | No |  |
+| ` top_bar ` | [` TopBar `](#output-json-schema-type-topbar) \| ` null ` | No |  |
 | ` window ` | ` integer \| null ` | No | minimum: ` 0 `; format: ` "uint32" ` |
 
 
-#### ` TopBar `
+#### Output JSON Schema type TopBar
 
 ` string `
 
 enum: ` ["always", "edge"] `
 
 
-#### ` WindowOptions `
+#### Output JSON Schema type WindowOptions
 
 ` object `
 
@@ -237,13 +233,13 @@ A missing value in an older remembered arrangement gets the classic pop-out beha
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` card_headers ` | ` CardHeaders ` | Yes | default: ` "always" ` |
-| ` interface_size ` | ` InterfaceSize ` | Yes | default: ` 100 ` |
+| ` card_headers ` | [` CardHeaders `](#output-json-schema-type-cardheaders) | Yes | default: ` "always" ` |
+| ` interface_size ` | [` InterfaceSize `](#output-json-schema-type-interfacesize) | Yes | default: ` 100 ` |
 | ` keep_on_top ` | ` boolean ` | Yes | default: ` false ` |
 | ` panels ` | ` boolean ` | Yes | default: ` false ` |
 | ` ribbon ` | ` boolean ` | Yes | default: ` false ` |
 | ` ribbon_auto_hide ` | ` boolean ` | Yes | default: ` true ` |
-| ` top_bar ` | ` TopBar ` | Yes | default: ` "always" ` |
+| ` top_bar ` | [` TopBar `](#output-json-schema-type-topbar) | Yes | default: ` "always" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

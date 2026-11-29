@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/pointcloud.reload.html"
 }
 
-Reload Point Cloud
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/pointcloud.reload.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/pointcloud.reload.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/pointcloud.reload.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/pointcloud.reload.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ Read a point cloud's file again from where it was inserted. The points, colours,
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` cloud ` | ` IdOrName ` | Yes | The point cloud, by id or name. |
+| ` cloud ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The point cloud, by id or name. |
 
 
 ### Referenced types
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
@@ -70,11 +66,11 @@ What \`pointcloud.reload\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` cloud ` | ` integer ` | Yes | The cloud's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` points ` | ` integer ` | Yes | How many points it has now.; minimum: ` 0 `; format: ` "uint" ` |
-| ` segments ` | ` integer ` | Yes | How many segments it has now.; minimum: ` 0 `; format: ` "uint" ` |
-| ` triangles ` | ` integer ` | Yes | How many triangles it has now.; minimum: ` 0 `; format: ` "uint" ` |
-| ` warnings ` | ` array<string> ` | Yes | What could not be read from the file, or was thinned out of it. |
+| ` cloud ` | ` integer ` | Yes | The cloud's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` points ` | ` integer ` | Yes | How many points it has now. minimum: ` 0 `; format: ` "uint" ` |
+| ` segments ` | ` integer ` | Yes | How many segments it has now. minimum: ` 0 `; format: ` "uint" ` |
+| ` triangles ` | ` integer ` | Yes | How many triangles it has now. minimum: ` 0 `; format: ` "uint" ` |
+| ` warnings ` | ` array ` of (` string `) | Yes | What could not be read from the file, or was thinned out of it. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

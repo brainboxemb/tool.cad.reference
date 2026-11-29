@@ -23,7 +23,7 @@ Makes constraints and dimensions inactive (kept, left out of the solve) or activ
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.set_active" ` | Yes |  |
-| ` items ` | ` array<string> ` | Yes | The constraints and dimensions (k\<n\>) |
+| ` items ` | ` array ` of (` string `) | Yes | The constraints and dimensions (k\<n\>) |
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` active ` | ` boolean ` | No | Active; default: ` true ` |
 | ` reason ` | ` string ` | No | Why inactive (with active false) |

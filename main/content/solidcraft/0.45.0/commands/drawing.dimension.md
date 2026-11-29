@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/drawing.dimension.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.dimension.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.dimension.json)
+
 Drawing Dimension
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.dimension.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.dimension.json)
 
 ## Input JSON Schema
 

@@ -24,8 +24,8 @@ Changes the given fields of the design's material (or, with library, that librar
 | --- | --- | --- | --- |
 | ` cmd ` | ` "edit_material" ` | Yes |  |
 | ` appearance ` | ` string \| null ` | No | Its default appearance's id (null: none) |
-| ` appearances ` | ` array<string> ` | No | Every appearance it offers, in order, in the place of its list |
-| ` based_on ` | ` string \| object ` | No | create\_material only: the material whose fields it starts from: an id of the design's (or a built-in one), or a library's item \{"library": "base" \| "user" \| "project", "id"\} (Duplicate) |
+| ` appearances ` | ` array ` of (` string `) | No | Every appearance it offers, in order, in the place of its list |
+| ` based_on ` | ` string ` \| ` object ` | No | create\_material only: the material whose fields it starts from: an id of the design's (or a built-in one), or a library's item \{"library": "base" \| "user" \| "project", "id"\} (Duplicate) |
 | ` class ` | ` string ` | No | Its class; enum: ` ["metal", "plastic", "fdm_plastic", "resin", "wood", "other"] ` |
 | ` dataset ` | ` string ` | No | create\_material only: the bundled material dataset's entry it starts from (aluminum/6061/t6) |
 | ` density ` | ` number ` | No | Density, g/cm³ |
@@ -40,7 +40,7 @@ Changes the given fields of the design's material (or, with library, that librar
 | ` sheet_process ` | ` string \| null ` | No | The sheet process its sheet parts default to (mitcad#1939); null: its class's; enum: ` ["metal", "board", "laser_sheet", null] ` |
 | ` slicer ` | ` object ` | No | A slicer's own keys by slicer id (\{"\<slicer\>": \{"\<key\>": value\}\}); a key's null removes it |
 | ` variant ` | ` object ` | No | One variant set (made when missing; a filament key's null removed) or removed (remove: true), after variants |
-| ` variants ` | ` array<object> ` | No | Every variant (values for one printer and nozzle), in the place of those it has |
+| ` variants ` | ` array ` of (` object `) | No | Every variant (values for one printer and nozzle), in the place of those it has |
 | ` version ` | ` integer \| null ` | No | The library version it was copied at (null: none); minimum: ` 0 ` |
 
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/view.list.html"
 }
 
-List Named Views
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/view.list.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/view.list.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/view.list.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/view.list.json)
 
 ## Input JSON Schema
 
@@ -39,8 +35,8 @@ What \`view.list\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` views ` | ` array<ViewEntry> ` | Yes | The design's named views, in the order they were made. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` views ` | ` array ` of ([` ViewEntry `](#output-json-schema-type-viewentry)) | Yes | The design's named views, in the order they were made. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -49,11 +45,11 @@ What \`view.list\` returns.
 
 ### Structure: ` views `
 
-- ` Array item ` — ` ViewEntry `
+- ` Array item ` — [` ViewEntry `](#output-json-schema-type-viewentry)
 
 ### Referenced types
 
-#### ` ViewEntry `
+#### Output JSON Schema type ViewEntry
 
 ` object `
 
@@ -61,12 +57,12 @@ A named view, as \`view.list\` gives it. Only its schema is described here: the 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` distance ` | ` number ` | Yes | From the target to the eye, in mm.; format: ` "double" ` |
-| ` fov ` | ` number ` | Yes | Vertical field of view in radians; 0 is orthographic.; format: ` "double" ` |
+| ` distance ` | ` number ` | Yes | From the target to the eye, in mm. format: ` "double" ` |
+| ` fov ` | ` number ` | Yes | Vertical field of view in radians; 0 is orthographic. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The view's name. |
-| ` pitch ` | ` number ` | Yes | Elevation of the eye, in radians.; format: ` "double" ` |
-| ` target ` | ` array<number> ` | Yes | The point the camera looks at, in mm.; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` yaw ` | ` number ` | Yes | Turn about the up axis, in radians.; format: ` "double" ` |
+| ` pitch ` | ` number ` | Yes | Elevation of the eye, in radians. format: ` "double" ` |
+| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` yaw ` | ` number ` | Yes | Turn about the up axis, in radians. format: ` "double" ` |
 
 
 ### Exact Output JSON Schema

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/sketch.spline.fit_tolerance.html"
 }
 
-Fit Spline Within Tolerance
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.spline.fit_tolerance.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.spline.fit_tolerance.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/sketch.spline.fit_tolerance.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/sketch.spline.fit_tolerance.json)
 
 ## Input JSON Schema
 
@@ -20,51 +16,51 @@ Fit one spline to a contour of many points within a tolerance (#20048), passing 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` points ` | ` ContourPoints ` | Yes | The contour's points, in order along it. |
-| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default: false.; default: ` null ` |
-| ` periodic ` | ` Periodic ` | No | Close the contour smoothly. Default: false. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
-| ` tolerance ` | ` EquationTolerance \| null ` | No | How far (mm) any given point may stray from the spline. Default: 0.01. |
+| ` points ` | [` ContourPoints `](#input-json-schema-type-contourpoints) | Yes | The contour's points, in order along it. |
+| ` construction ` | ` boolean \| null ` | No | Make it construction geometry. Default: false. default: ` null ` |
+| ` periodic ` | [` Periodic `](#input-json-schema-type-periodic) | No | Close the contour smoothly. Default: false. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| ` tolerance ` | [` EquationTolerance `](#input-json-schema-type-equationtolerance) \| ` null ` | No | How far (mm) any given point may stray from the spline. Default: 0.01. |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` tolerance `
 
-- ` anyOf 1 ` — ` EquationTolerance `
+- ` anyOf 1 ` — [` EquationTolerance `](#input-json-schema-type-equationtolerance)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` ContourPoints `
+#### Input JSON Schema type ContourPoints
 
-` array<array<number>> `
+` array ` of (` array ` of (` number `))
 
-The contour's points, 2 to 10000, in order along it, each \[x, y\].; minItems: ` 2 `; maxItems: ` 10000 `
+The contour's points, 2 to 10000, in order along it, each \[x, y\]. minItems: ` 2 `; maxItems: ` 10000 `
 
-- ` Array item ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: format: ` "double" `
 
-#### ` EquationTolerance `
+#### Input JSON Schema type EquationTolerance
 
 ` number `
 
-How far (mm) the curve may stray from its formulas: 0.0001 to 10. Default 0.01.; minimum: ` 0.0001 `; maximum: ` 10.0 `
+How far (mm) the curve may stray from its formulas: 0.0001 to 10. Default 0.01. minimum: ` 0.0001 `; maximum: ` 10.0 `
 
 
-#### ` Periodic `
+#### Input JSON Schema type Periodic
 
 ` boolean `
 
 Close the spline. A fit spline passes smoothly through its points (cubic, at least 3 distinct points); a control point spline wraps its control polygon into a loop (degree 3 or 5, at least degree + 1 points). Default: false.
 
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -175,13 +171,13 @@ What \`sketch.spline.fit\_tolerance\` returns.
 | --- | --- | --- | --- |
 | ` closed ` | ` boolean ` | Yes | The contour closes smoothly where it ends. |
 | ` curve ` | ` string ` | Yes | The new curve's id. |
-| ` curves ` | ` array<string> ` | Yes | The new curve's id, as a list (as other drawing commands return it). |
-| ` deviation ` | ` number ` | Yes | The largest distance (mm) found between the spline and the given points.; format: ` "double" ` |
-| ` points ` | ` integer ` | Yes | How many of the given points the spline goes through (a closed contour's start counted once).; minimum: ` 0 `; format: ` "uint" ` |
+| ` curves ` | ` array ` of (` string `) | Yes | The new curve's id, as a list (as other drawing commands return it). |
+| ` deviation ` | ` number ` | Yes | The largest distance (mm) found between the spline and the given points. format: ` "double" ` |
+| ` points ` | ` integer ` | Yes | How many of the given points the spline goes through (a closed contour's start counted once). minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` curves `

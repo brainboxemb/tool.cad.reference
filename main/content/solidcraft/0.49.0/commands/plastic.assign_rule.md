@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/plastic.assign_rule.html"
 }
 
-Assign Plastic Rule
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/plastic.assign_rule.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/plastic.assign_rule.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/plastic.assign_rule.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/plastic.assign_rule.json)
 
 ## Input JSON Schema
 
@@ -20,14 +16,14 @@ Assign a plastic rule to bodies, or take theirs away. Plastic features on those 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` string \| array<string> ` | Yes | The bodies, by name: 1 to 10 000. |
+| ` bodies ` | ` string ` \| ` array ` of (` string `) | Yes | The bodies, by name: 1 to 10 000. |
 | ` rule ` | ` string \| null ` | No | The rule, by name, as \`plastic.rules\` lists it. Empty or left out: the bodies have no rule of their own, so the active rule applies. |
 
 
 ### Structure: ` bodies `
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -78,10 +74,10 @@ What \`plastic.assign\_rule\` returns: the bodies and the rule they now have, or
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes |  |
+| ` bodies ` | ` array ` of (` string `) | Yes |  |
 | ` rule ` | ` string \| null ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

@@ -8,101 +8,99 @@
   "url": "/solidcraft/0.50.0/commands/inspect.section.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/inspect.section.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/inspect.section.json)
+
 Section Analysis
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/inspect.section.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/inspect.section.json)
 
 ## Input JSON Schema
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` add ` | ` boolean \| null ` | No | Add the plane to the section instead of replacing it (at most 6 planes). |
-| ` at ` | ` LengthExpr \| null ` | No | World coordinate on a named plane's normal axis; mutually exclusive with offset. |
+| ` at ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | World coordinate on a named plane's normal axis; mutually exclusive with offset. |
 | ` clear ` | ` boolean \| null ` | No |  |
 | ` flip ` | ` boolean \| null ` | No |  |
 | ` folder ` | ` boolean \| null ` | No | The Analysis folder's eye: false hides the planes on show until true brings them back. |
 | ` hatch ` | ` boolean \| null ` | No |  |
-| ` hide ` | ` PlaneIds \| null ` | No | Hide planes (by id): they stay in the section and cut nothing. |
-| ` offset ` | ` LengthExpr \| null ` | No | Signed distance against the original plane normal (positive cuts more away), in design units or an expression. |
-| ` plane ` | ` Plane ` | No | Required unless clearing. XY/XZ/YZ, construction name/id, or \{origin?,normal\}. |
-| ` remove ` | ` integer \| null ` | No | Take this plane (by id) out of the section.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` replace ` | ` integer \| null ` | No | Move this plane (by id) to \`plane\`, keeping the others.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` show ` | ` PlaneIds \| null ` | No | Show hidden planes (by id) again. |
+| ` hide ` | [` PlaneIds `](#input-json-schema-type-planeids) \| ` null ` | No | Hide planes (by id): they stay in the section and cut nothing. |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Signed distance against the original plane normal (positive cuts more away), in design units or an expression. |
+| ` plane ` | [` Plane `](#input-json-schema-type-plane) | No | Required unless clearing. XY/XZ/YZ, construction name/id, or \{origin?,normal\}. |
+| ` remove ` | ` integer \| null ` | No | Take this plane (by id) out of the section. minimum: ` 0 `; format: ` "uint64" ` |
+| ` replace ` | ` integer \| null ` | No | Move this plane (by id) to \`plane\`, keeping the others. minimum: ` 0 `; format: ` "uint64" ` |
+| ` show ` | [` PlaneIds `](#input-json-schema-type-planeids) \| ` null ` | No | Show hidden planes (by id) again. |
 
 
 ### Structure: ` at `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` hide `
 
-- ` anyOf 1 ` — ` PlaneIds `
+- ` anyOf 1 ` — [` PlaneIds `](#input-json-schema-type-planeids)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` offset `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` show `
 
-- ` anyOf 1 ` — ` PlaneIds `
+- ` anyOf 1 ` — [` PlaneIds `](#input-json-schema-type-planeids)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` AxisDir `
+#### Input JSON Schema type AxisDir
 
-` string \| Point3 `
+` string ` \| [` Point3 `](#input-json-schema-type-point3)
 
 An axis: X, Y or Z (any case), or a direction \[x, y, z\] that isn't zero.
 
 - ` anyOf 1 ` — ` string `: pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*[XYZxyz][\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
-- ` anyOf 2 ` — ` Point3 `
+- ` anyOf 2 ` — [` Point3 `](#input-json-schema-type-point3)
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Plane `
+#### Input JSON Schema type Plane
 
-` string \| integer \| object `
+` string ` \| ` integer ` \| ` object `
 
 
 
 - ` anyOf 1 ` — ` string `
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
 - ` anyOf 3 ` — ` object `
-    - ` normal ` — ` AxisDir ` (required in this object)
-    - ` origin ` — ` Point3 \| null `
-        - ` anyOf 1 ` — ` Point3 `
+    - ` normal ` — [` AxisDir `](#input-json-schema-type-axisdir) (required in this object)
+    - ` origin ` — [` Point3 `](#input-json-schema-type-point3) \| ` null `
+        - ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
         - ` anyOf 2 ` — ` null `
 
-#### ` PlaneIds `
+#### Input JSON Schema type PlaneIds
 
-` integer \| array<integer> `
+` integer ` \| ` array ` of (` integer `)
 
 One plane's id or a list of them.
 
 - ` anyOf 1 ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
-- ` anyOf 2 ` — ` array<integer> `
+- ` anyOf 2 ` — ` array ` of (` integer `)
     - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -348,10 +346,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` folder ` | ` array \| null ` | Yes | While the Analysis folder is hidden: the ids that come back with it. |
-| ` planes ` | ` array<SectionPlaneState> ` | Yes | Every plane of the section, by id. |
-| ` section ` | ` Section \| null ` | Yes |  |
+| ` planes ` | ` array ` of ([` SectionPlaneState `](#output-json-schema-type-sectionplanestate)) | Yes | Every plane of the section, by id. |
+| ` section ` | [` Section `](#output-json-schema-type-section) \| ` null ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` folder `
@@ -364,16 +362,16 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` planes `
 
-- ` Array item ` — ` SectionPlaneState `
+- ` Array item ` — [` SectionPlaneState `](#output-json-schema-type-sectionplanestate)
 
 ### Structure: ` section `
 
-- ` anyOf 1 ` — ` Section `
+- ` anyOf 1 ` — [` Section `](#output-json-schema-type-section)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Section `
+#### Output JSON Schema type Section
 
 ` object `
 
@@ -383,14 +381,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` hatch ` | ` boolean ` | Yes |  |
 | ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` normal ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` normal ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` at ` | ` number \| null ` | No | format: ` "double" ` |
 | ` axis ` | ` string \| null ` | No |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` SectionPlaneState `
+#### Output JSON Schema type SectionPlaneState
 
 ` object `
 
@@ -400,8 +398,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` hidden ` | ` boolean ` | Yes |  |
 | ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` normal ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array<number> ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` normal ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

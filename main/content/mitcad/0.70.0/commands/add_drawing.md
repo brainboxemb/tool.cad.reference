@@ -30,7 +30,7 @@ Adds a drawing to a component's Drawings folder with one sheet, or the sheets an
 | ` name ` | ` string ` | No | Its name; default the next Drawing\<n\> |
 | ` orientation ` | ` string ` | No | The sheet's orientation; enum: ` ["landscape", "portrait"] ` |
 | ` projection ` | ` string ` | No | The projection method (ISO 5456-2); enum: ` ["third_angle", "first_angle"] ` |
-| ` size ` | ` string \| object ` | No | The sheet size: a named one, or \{"width", "height"\} in mm of the user's own (10 to 10 000 each way) |
+| ` size ` | ` string ` \| ` object ` | No | The sheet size: a named one, or \{"width", "height"\} in mm of the user's own (10 to 10 000 each way) |
 | ` standard ` | ` string ` | No | The dimensioning standard: iso (ISO 129-1, values along their dimension lines) or asme (ASME Y14.5, values horizontal in a break of the line; inch values without a leading zero or the unit); the template's when left out (ANSI's asme), else iso; enum: ` ["iso", "asme"] ` |
 | ` template ` | ` string \| object \| null ` | No | The sheet's template: a built-in one's id (iso, ansi), a template's data as the drawing\_templates query lists it, or "" or null for the simple title block |
 | ` text_height ` | ` number ` | No | The letters' height of its annotations without their own, mm |

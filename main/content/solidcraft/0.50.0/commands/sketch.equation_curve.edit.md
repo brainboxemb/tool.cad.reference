@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.equation_curve.edit.html"
 }
 
-Edit Equation Curve
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.equation_curve.edit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.equation_curve.edit.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.equation_curve.edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.equation_curve.edit.json)
 
 ## Input JSON Schema
 
@@ -20,85 +16,85 @@ Change an equation curve's formulas, range or tolerance.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curve ` | ` EquationCurveId \| null ` | No | The equation curve. Required. |
-| ` end ` | ` Formula \| null ` | No | Where the variable ends. Kept when left out. |
-| ` explicit ` | ` boolean \| null ` | No | The explicit form, y = f(x). Kept when left out; false needs \`x\` (given or kept).; default: ` null ` |
-| ` sketch ` | ` SketchRef ` | No | The sketch (default: the one being edited). |
-| ` start ` | ` Formula \| null ` | No | Where the variable starts. Kept when left out. |
-| ` tolerance ` | ` EquationTolerance \| null ` | No | How far (mm) the curve may stray from its formulas. Kept when left out. |
-| ` variable_unit ` | ` EquationVariableUnit \| null ` | No | What the variable is in the formulas. Kept when left out. |
-| ` x ` | ` Formula \| null ` | No | x(t). Kept when left out; \`explicit: true\` drops it. |
-| ` y ` | ` Formula \| null ` | No | y(t), or f(x) for an explicit curve. Kept when left out. |
+| ` curve ` | [` EquationCurveId `](#input-json-schema-type-equationcurveid) \| ` null ` | No | The equation curve. Required. |
+| ` end ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | Where the variable ends. Kept when left out. |
+| ` explicit ` | ` boolean \| null ` | No | The explicit form, y = f(x). Kept when left out; false needs \`x\` (given or kept). default: ` null ` |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
+| ` start ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | Where the variable starts. Kept when left out. |
+| ` tolerance ` | [` EquationTolerance `](#input-json-schema-type-equationtolerance) \| ` null ` | No | How far (mm) the curve may stray from its formulas. Kept when left out. |
+| ` variable_unit ` | [` EquationVariableUnit `](#input-json-schema-type-equationvariableunit) \| ` null ` | No | What the variable is in the formulas. Kept when left out. |
+| ` x ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | x(t). Kept when left out; \`explicit: true\` drops it. |
+| ` y ` | [` Formula `](#input-json-schema-type-formula) \| ` null ` | No | y(t), or f(x) for an explicit curve. Kept when left out. |
 
 
 ### Structure: ` curve `
 
-- ` anyOf 1 ` — ` EquationCurveId `
+- ` anyOf 1 ` — [` EquationCurveId `](#input-json-schema-type-equationcurveid)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` end `
 
-- ` anyOf 1 ` — ` Formula `
+- ` anyOf 1 ` — [` Formula `](#input-json-schema-type-formula)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` start `
 
-- ` anyOf 1 ` — ` Formula `
+- ` anyOf 1 ` — [` Formula `](#input-json-schema-type-formula)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` tolerance `
 
-- ` anyOf 1 ` — ` EquationTolerance `
+- ` anyOf 1 ` — [` EquationTolerance `](#input-json-schema-type-equationtolerance)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` variable_unit `
 
-- ` anyOf 1 ` — ` EquationVariableUnit `
+- ` anyOf 1 ` — [` EquationVariableUnit `](#input-json-schema-type-equationvariableunit)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` x `
 
-- ` anyOf 1 ` — ` Formula `
+- ` anyOf 1 ` — [` Formula `](#input-json-schema-type-formula)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` y `
 
-- ` anyOf 1 ` — ` Formula `
+- ` anyOf 1 ` — [` Formula `](#input-json-schema-type-formula)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` EquationCurveId `
+#### Input JSON Schema type EquationCurveId
 
 ` string `
 
 An equation curve's id (a curve id of the sketch).
 
 
-#### ` EquationTolerance `
+#### Input JSON Schema type EquationTolerance
 
 ` number `
 
-How far (mm) the curve may stray from its formulas: 0.0001 to 10. Default 0.01.; minimum: ` 0.0001 `; maximum: ` 10.0 `
+How far (mm) the curve may stray from its formulas: 0.0001 to 10. Default 0.01. minimum: ` 0.0001 `; maximum: ` 10.0 `
 
 
-#### ` EquationVariableUnit `
+#### Input JSON Schema type EquationVariableUnit
 
 ` string `
 
-What the variable is in the formulas. "number": a plain number. "range": a length, as the range is; start and end must then both be lengths, or one a length and the other a plain number, which is in the design's unit. Default "number".; enum: ` ["number", "range"] `
+What the variable is in the formulas. "number": a plain number. "range": a length, as the range is; start and end must then both be lengths, or one a length and the other a plain number, which is in the design's unit. Default "number". enum: ` ["number", "range"] `
 
 
-#### ` Formula `
+#### Input JSON Schema type Formula
 
-` number \| string `
+` number ` \| ` string `
 
 An expression in the design's expression language and parameters, such as "r \* cos(t)" or "2 \* pi", or a number.
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 1024 `; pattern: ` "\\S" `
 
-#### ` SketchRef `
+#### Input JSON Schema type SketchRef
 
 ` number \| string `
 
@@ -261,12 +257,12 @@ What \`sketch.equation\_curve.edit\` returns.
 | --- | --- | --- | --- |
 | ` closed ` | ` boolean ` | Yes | The curve ends where it starts and closes smoothly there. |
 | ` curve ` | ` string ` | Yes | The curve's id (unchanged). |
-| ` deviation ` | ` number ` | Yes | The largest distance (mm) found between the spline and the formulas.; format: ` "double" ` |
-| ` points ` | ` integer ` | Yes | How many points the spline now goes through (a closed curve's start counted once).; minimum: ` 0 `; format: ` "uint" ` |
+| ` deviation ` | ` number ` | Yes | The largest distance (mm) found between the spline and the formulas. format: ` "double" ` |
+| ` points ` | ` integer ` | Yes | How many points the spline now goes through (a closed curve's start counted once). minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What the edit added (the new points in between): \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -25,7 +25,7 @@ Moves an occurrence (and others of the same parent) under another parent, stayin
 | ` cmd ` | ` "reparent_occurrence" ` | Yes |  |
 | ` occurrence ` | ` string ` | Yes | The occurrence: occurrence ids from the root, "O1/O4"; "" the root itself |
 | ` parent ` | ` string ` | No | The new parent's occurrence path from the root ("O1/O4"); "" or left out: the root; default: ` "" ` |
-| ` with ` | ` array<string> ` | No | More occurrences of the same parent that go along, by their paths from the root; default: ` [] ` |
+| ` with ` | ` array ` of (` string `) | No | More occurrences of the same parent that go along, by their paths from the root; default: ` [] ` |
 
 
 ### Structure: ` with `

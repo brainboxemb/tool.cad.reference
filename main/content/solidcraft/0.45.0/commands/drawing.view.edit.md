@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/drawing.view.edit.html"
 }
 
-Edit Drawing View
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.view.edit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.view.edit.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.view.edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.view.edit.json)
 
 ## Input JSON Schema
 
@@ -20,42 +16,42 @@ What \`drawing.view.edit\` takes: the view, and what to change.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` set ` | ` ViewSet ` | Yes |  |
-| ` view ` | ` DrawingViewId ` | Yes |  |
+| ` set ` | [` ViewSet `](#input-json-schema-type-viewset) | Yes |  |
+| ` view ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DrawingScale `
+#### Input JSON Schema type DrawingScale
 
 ` string `
 
-The scale as paper:model text, such as "1:2" or "5:1", from 1:100000 to 1000:1. When not given, the largest ISO 5455 scale at which the view fits the sheet's drawing area.; pattern: ` "^[0-9]+(\\.[0-9]+)?:[0-9]+(\\.[0-9]+)?$" `
+The scale as paper:model text, such as "1:2" or "5:1", from 1:100000 to 1000:1. When not given, the largest ISO 5455 scale at which the view fits the sheet's drawing area. pattern: ` "^[0-9]+(\\.[0-9]+)?:[0-9]+(\\.[0-9]+)?$" `
 
 
-#### ` DrawingView `
+#### Input JSON Schema type DrawingView
 
-` string \| object `
+` string ` \| ` object `
 
 Which way the view looks: a named view (front when not given; iso is iso\_front\_right), or \{direction, up, origin?\}: the line of sight, the way up the paper (not along the direction) and the point the view's plane passes through (the world origin when not given).
 
 - ` anyOf 1 ` — ` string `: enum: ` ["front", "back", "top", "bottom", "left", "right", "iso_front_right", "iso_front_left", "iso_back_right", "iso_back_left", "iso"] `
 - ` anyOf 2 ` — ` object `
-    - ` direction ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` direction ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
-    - ` origin ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` origin ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
-    - ` up ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` up ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
 
-#### ` DrawingViewId `
+#### Input JSON Schema type DrawingViewId
 
 ` string `
 
-A view's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A view's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
-#### ` LabelSet `
+#### Input JSON Schema type LabelSet
 
 ` object `
 
@@ -63,36 +59,36 @@ The parts of a view's label \`drawing.view.edit\` changes, each only when given 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` letter ` | ` string ` | No | Its letter: one to three capitals, one no other view of the drawing holds.; default: ` null ` |
-| ` name ` | ` string ` | No | A name under its letter's line; "" for none.; default: ` null ` |
-| ` offset ` | ` array \| null ` | No | Where its middle sits from the view's centre, in paper millimetres; null puts it back above the view.; default: ` null `; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` scale_words ` | ` string ` | No | The words before its scale (\`SCALE\`).; default: ` null ` |
+| ` letter ` | ` string ` | No | Its letter: one to three capitals, one no other view of the drawing holds. default: ` null ` |
+| ` name ` | ` string ` | No | A name under its letter's line; "" for none. default: ` null ` |
+| ` offset ` | ` array \| null ` | No | Where its middle sits from the view's centre, in paper millimetres; null puts it back above the view. default: ` null `; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` scale_words ` | ` string ` | No | The words before its scale (\`SCALE\`). default: ` null ` |
 | ` show_letter ` | ` boolean ` | No | default: ` null ` |
-| ` show_scale ` | ` boolean ` | No | Its scale, shown when it isn't its sheet's.; default: ` null ` |
-| ` shown ` | ` boolean ` | No | Whether it is drawn at all: false takes it off the sheet, and the view keeps its letter.; default: ` null ` |
-| ` words ` | ` string ` | No | The words before its letter (\`VIEW\`); "" for the letter alone.; default: ` null ` |
+| ` show_scale ` | ` boolean ` | No | Its scale, shown when it isn't its sheet's. default: ` null ` |
+| ` shown ` | ` boolean ` | No | Whether it is drawn at all: false takes it off the sheet, and the view keeps its letter. default: ` null ` |
+| ` words ` | ` string ` | No | The words before its letter (\`VIEW\`); "" for the letter alone. default: ` null ` |
 
 
-#### ` LineGroup `
+#### Input JSON Schema type LineGroup
 
 ` string `
 
-An ISO 128 line group, by its wide line in millimetres.; enum: ` ["0.25", "0.35", "0.5", "0.7", "1", "1.4", "2"] `
+An ISO 128 line group, by its wide line in millimetres. enum: ` ["0.25", "0.35", "0.5", "0.7", "1", "1.4", "2"] `
 
 
-#### ` PlaceParam `
+#### Input JSON Schema type PlaceParam
 
-` object \| object `
+` object ` \| ` object `
 
 Where a saved view's centre sits on its sheet, in paper millimetres.
 
 - ` oneOf 1 ` — ` object `: At this point of the sheet, from its lower-left corner.
-    - ` at ` — ` array<number> ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` at ` — ` array ` of (` number `) (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
 - ` oneOf 2 ` — ` object `: Lined up with its parent, this far along the free axis (a projected view only).
     - ` aligned ` — ` number ` (required in this object): format: ` "double" `
 
-#### ` SourceParam `
+#### Input JSON Schema type SourceParam
 
 ` object `
 
@@ -100,56 +96,56 @@ What a view draws: occurrence paths from the design's root, each the subtree it 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` occurrences ` | ` array<array<integer>> ` | Yes |  |
+| ` occurrences ` | ` array ` of (` array ` of (` integer `)) | Yes |  |
 
 
-#### ` TangentEdges `
+#### Input JSON Schema type TangentEdges
 
 ` string `
 
-Edges where faces meet smoothly: hide (the default) or show.; enum: ` ["hide", "show"] `
+Edges where faces meet smoothly: hide (the default) or show. enum: ` ["hide", "show"] `
 
 
-#### ` ViewConfiguration `
+#### Input JSON Schema type ViewConfiguration
 
-` string \| integer `
+` string ` \| ` integer `
 
 Which configuration of the design the view draws: "active" (the design's active configuration, as the design is now), or a row of its configuration table by its id (a number, as config.table lists it) or its name (text). "active" in any case is the active configuration: choose a row of that name by its id. The view saves the row's id, so a rename keeps it. The design never changes.
 
 - ` oneOf 1 ` — ` string `
 - ` oneOf 2 ` — ` integer `: minimum: ` 0 `
 
-#### ` ViewExploded `
+#### Input JSON Schema type ViewExploded
 
-` string \| integer `
+` string ` \| ` integer `
 
 Which state of the assembly the view draws: "assembled" (as the design places its parts), or one of the design's exploded views by its name or id. "assembled" in any case is the assembly: choose an exploded view of that name by its id. The design never changes.
 
 - ` oneOf 1 ` — ` string `
 - ` oneOf 2 ` — ` integer `: minimum: ` 0 `
 
-#### ` ViewPose `
+#### Input JSON Schema type ViewPose
 
-` string \| array<object> \| object `
+` string ` \| ` array ` of (` object `) \| ` object `
 
 The position of its assembly the view draws: "designed" (as the design places its parts), some of the design's joints at values of their own, driven as \`joint.drive\` drives them (limits, closed loops and motion links alike), or a step of one of its motion studies, driven as \`motion.play\` drives it. A study step follows the study when it changes. The design never changes.
 
 - ` oneOf 1 ` — ` string `: enum: ` ["designed"] `
-- ` oneOf 2 ` — ` array<object> `: minItems: ` 1 `; maxItems: ` 64 `
+- ` oneOf 2 ` — ` array ` of (` object `): minItems: ` 1 `; maxItems: ` 64 `
     - ` Array item ` — ` object `
-        - ` joint ` — ` string \| integer ` (required in this object): The joint, by its id or name.
+        - ` joint ` — ` string ` \| ` integer ` (required in this object): The joint, by its id or name.
             - ` oneOf 1 ` — ` string `
             - ` oneOf 2 ` — ` integer `: minimum: ` 0 `
-        - ` values ` — ` array<number \| string> ` (required in this object): Its values in the order \`joint.drive\` takes them: degrees and millimetres, numbers or expressions.; minItems: ` 1 `; maxItems: ` 6 `
-            - ` Array item ` — ` number \| string `
+        - ` values ` — ` array ` of (` number ` \| ` string `) (required in this object): Its values in the order \`joint.drive\` takes them: degrees and millimetres, numbers or expressions. minItems: ` 1 `; maxItems: ` 6 `
+            - ` Array item ` — ` number ` \| ` string `
                 - Further nesting: see exact JSON Schema.
 - ` oneOf 3 ` — ` object `
-    - ` step ` — ` integer ` (required in this object): A whole step of its timeline, 0 to its steps.; minimum: ` 0 `
-    - ` study ` — ` string \| integer ` (required in this object): The motion study, by its id or name.
+    - ` step ` — ` integer ` (required in this object): A whole step of its timeline, 0 to its steps. minimum: ` 0 `
+    - ` study ` — ` string ` \| ` integer ` (required in this object): The motion study, by its id or name.
         - ` oneOf 1 ` — ` string `
         - ` oneOf 2 ` — ` integer `: minimum: ` 0 `
 
-#### ` ViewSet `
+#### Input JSON Schema type ViewSet
 
 ` object `
 
@@ -157,29 +153,29 @@ The settings \`drawing.view.edit\` changes, each only when given. For the eight 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` configuration ` | ` ViewConfiguration \| null ` | No | The configuration of the design it draws. |
-| ` exploded ` | ` ViewExploded \| null ` | No | The state of the assembly it draws. |
-| ` hide ` | ` array \| null ` | No | Occurrence paths it leaves out, with everything under them.; default: ` null ` |
-| ` label ` | ` LabelSet ` | No | Its label's parts (a view placed apart from its projection place has one). |
-| ` line_group ` | ` LineGroup \| null ` | No | The line group its lines and dimensions are drawn in. |
-| ` linked ` | ` boolean ` | No | A projected view's display settings (styles, reference parts, tangent edges, line group) all following its parent (true), or all its own, at the values they have now (false).; default: ` null ` |
-| ` place ` | ` PlaceParam ` | No | default: ` null ` |
-| ` pose ` | ` ViewPose \| null ` | No | The position of its assembly it draws. |
+| ` configuration ` | [` ViewConfiguration `](#input-json-schema-type-viewconfiguration) \| ` null ` | No | The configuration of the design it draws. |
+| ` exploded ` | [` ViewExploded `](#input-json-schema-type-viewexploded) \| ` null ` | No | The state of the assembly it draws. |
+| ` hide ` | ` array \| null ` | No | Occurrence paths it leaves out, with everything under them. default: ` null ` |
+| ` label ` | [` LabelSet `](#input-json-schema-type-labelset) | No | Its label's parts (a view placed apart from its projection place has one). |
+| ` line_group ` | [` LineGroup `](#input-json-schema-type-linegroup) \| ` null ` | No | The line group its lines and dimensions are drawn in. |
+| ` linked ` | ` boolean ` | No | A projected view's display settings (styles, reference parts, tangent edges, line group) all following its parent (true), or all its own, at the values they have now (false). default: ` null ` |
+| ` place ` | [` PlaceParam `](#input-json-schema-type-placeparam) | No | default: ` null ` |
+| ` pose ` | [` ViewPose `](#input-json-schema-type-viewpose) \| ` null ` | No | The position of its assembly it draws. |
 | ` reference_hides_model ` | ` boolean \| null ` | No | default: ` null ` |
-| ` reference_shown_percent ` | ` number ` | No | How far the view's boundary grows from the model's box towards the box that also holds its reference parts, each side on its own: 0 to 100.; default: ` null `; format: ` "double" ` |
-| ` reference_style ` | ` VisualStyle \| null ` | No |  |
-| ` scale ` | ` DrawingScale \| null ` | No |  |
-| ` source ` | ` SourceParam \| null ` | No | The occurrence subtrees it draws. |
-| ` tangent_edges ` | ` TangentEdges \| null ` | No |  |
-| ` view ` | ` DrawingView ` | No | A base view's direction. |
-| ` visual_style ` | ` VisualStyle \| null ` | No |  |
+| ` reference_shown_percent ` | ` number ` | No | How far the view's boundary grows from the model's box towards the box that also holds its reference parts, each side on its own: 0 to 100. default: ` null `; format: ` "double" ` |
+| ` reference_style ` | [` VisualStyle `](#input-json-schema-type-visualstyle) \| ` null ` | No |  |
+| ` scale ` | [` DrawingScale `](#input-json-schema-type-drawingscale) \| ` null ` | No |  |
+| ` source ` | [` SourceParam `](#input-json-schema-type-sourceparam) \| ` null ` | No | The occurrence subtrees it draws. |
+| ` tangent_edges ` | [` TangentEdges `](#input-json-schema-type-tangentedges) \| ` null ` | No |  |
+| ` view ` | [` DrawingView `](#input-json-schema-type-drawingview) | No | A base view's direction. |
+| ` visual_style ` | [` VisualStyle `](#input-json-schema-type-visualstyle) \| ` null ` | No |  |
 
 
-#### ` VisualStyle `
+#### Input JSON Schema type VisualStyle
 
 ` string `
 
-How the model draws: visible (the default), visible\_hidden, shaded, shaded\_visible or shaded\_visible\_hidden.; enum: ` ["visible", "visible_hidden", "shaded", "shaded_visible", "shaded_visible_hidden"] `
+How the model draws: visible (the default), visible\_hidden, shaded, shaded\_visible or shaded\_visible\_hidden. enum: ` ["visible", "visible_hidden", "shaded", "shaded_visible", "shaded_visible_hidden"] `
 
 
 ### Exact Input JSON Schema
@@ -680,11 +676,11 @@ What \`drawing.view.edit\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` changed ` | ` array<string> ` | Yes | The fields the edit changed. |
-| ` followers ` | ` array<string> ` | Yes | The other views whose resolved settings changed with it: the views projected from it. |
+| ` changed ` | ` array ` of (` string `) | Yes | The fields the edit changed. |
+| ` followers ` | ` array ` of (` string `) | Yes | The other views whose resolved settings changed with it: the views projected from it. |
 | ` view ` | ` string ` | Yes |  |
-| ` outside ` | ` array<OutsideResult> ` | No | It and the views lined up with it, when the edit moved it or changed its size and their boundary leaves the sheet's drawing space or lies over its title block; none is moved back in. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | It and the views lined up with it, when the edit moved it or changed its size and their boundary leaves the sheet's drawing space or lies over its title block; none is moved back in. |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` changed `
@@ -697,7 +693,7 @@ What \`drawing.view.edit\` returns.
 
 ### Structure: ` outside `
 
-- ` Array item ` — ` OutsideResult `
+- ` Array item ` — [` OutsideResult `](#output-json-schema-type-outsideresult)
 
 ### Structure: ` param_warnings `
 
@@ -705,7 +701,7 @@ What \`drawing.view.edit\` returns.
 
 ### Referenced types
 
-#### ` BoxResult `
+#### Output JSON Schema type BoxResult
 
 ` object `
 
@@ -713,11 +709,11 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
-#### ` OutsideResult `
+#### Output JSON Schema type OutsideResult
 
 ` object `
 
@@ -725,7 +721,7 @@ A view whose boundary leaves its sheet's drawing space, and where it sits.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` boundary_mm ` | ` BoxResult ` | Yes |  |
+| ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes |  |
 | ` view ` | ` string ` | Yes |  |
 | ` unmeasured ` | ` string \| null ` | No | With nothing to measure, why its boundary is the placeholder's, as \`extents.provenance\` names it in \`drawing.view.inspect\`. |
 

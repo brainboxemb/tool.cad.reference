@@ -25,7 +25,7 @@ Deletes annotations (one, or several at once). Its reference: model\_reference \
 | ` cmd ` | ` "delete_drawing_annotation" ` | Yes |  |
 | ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
 | ` annotation ` | ` integer ` | No | One annotation by its id |
-| ` annotations ` | ` array<integer> ` | No | Instead of annotation: several by their ids |
+| ` annotations ` | ` array ` of (` integer `) | No | Instead of annotation: several by their ids |
 
 
 ### Structure: ` annotations `

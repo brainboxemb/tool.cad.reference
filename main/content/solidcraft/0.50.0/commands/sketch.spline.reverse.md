@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/sketch.spline.reverse.html"
 }
 
-Reverse Spline Direction
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.spline.reverse.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.spline.reverse.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/sketch.spline.reverse.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/sketch.spline.reverse.json)
 
 ## Input JSON Schema
 
@@ -21,12 +17,12 @@ Reverse a spline's direction: its last point becomes its first, and the curve ru
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` curve ` | ` string ` | Yes | The spline's curve id. |
-| ` sketch ` | ` SketchRef ` | No | The sketch (default: the one being edited). |
+| ` sketch ` | [` SketchRef `](#input-json-schema-type-sketchref) | No | The sketch (default: the one being edited). |
 
 
 ### Referenced types
 
-#### ` SketchRef `
+#### Input JSON Schema type SketchRef
 
 ` number \| string `
 
@@ -78,7 +74,7 @@ What \`sketch.spline.reverse\` returns.
 | ` curve ` | ` string ` | Yes | The spline's curve id (unchanged). |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

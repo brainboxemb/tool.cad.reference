@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/parameters.import.html"
 }
 
-Import Parameters
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/parameters.import.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/parameters.import.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/parameters.import.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/parameters.import.json)
 
 ## Input JSON Schema
 
@@ -76,14 +72,14 @@ What \`parameters.import\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` errors ` | ` array<FailedFeature> ` | Yes | The features that failed to rebuild with them. |
-| ` imported ` | ` array<string> ` | Yes | The names of the parameters added, in order. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` errors ` | ` array ` of ([` FailedFeature `](#output-json-schema-type-failedfeature)) | Yes | The features that failed to rebuild with them. |
+| ` imported ` | ` array ` of (` string `) | Yes | The names of the parameters added, in order. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` errors `
 
-- ` Array item ` — ` FailedFeature `
+- ` Array item ` — [` FailedFeature `](#output-json-schema-type-failedfeature)
 
 ### Structure: ` imported `
 
@@ -95,7 +91,7 @@ What \`parameters.import\` returns.
 
 ### Referenced types
 
-#### ` FailedFeature `
+#### Output JSON Schema type FailedFeature
 
 ` object `
 

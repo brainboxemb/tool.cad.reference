@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/explode.delete.html"
 }
 
-Delete Exploded View
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/explode.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/explode.delete.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/explode.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/explode.delete.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ Delete an exploded view. One undo step.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` view ` | ` ViewRef ` | Yes | The view to delete, by id (a number) or name. |
+| ` view ` | [` ViewRef `](#input-json-schema-type-viewref) | Yes | The view to delete, by id (a number) or name. |
 
 
 ### Referenced types
 
-#### ` ViewRef `
+#### Input JSON Schema type ViewRef
 
 ` number \| string `
 
@@ -71,7 +67,7 @@ What \`explode.delete\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` deleted ` | ` string ` | Yes | The deleted view's name. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

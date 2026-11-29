@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/drawing.note.delete.html"
 }
 
-Delete Note
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.note.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.note.delete.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.note.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.note.delete.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ What \`drawing.note.delete\` takes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` note ` | ` DrawingNoteId ` | Yes |  |
+| ` note ` | [` DrawingNoteId `](#input-json-schema-type-drawingnoteid) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DrawingNoteId `
+#### Input JSON Schema type DrawingNoteId
 
 ` string `
 

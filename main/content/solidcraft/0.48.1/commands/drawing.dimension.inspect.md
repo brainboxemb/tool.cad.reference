@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/drawing.dimension.inspect.html"
 }
 
-Inspect Drawing Dimension
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.dimension.inspect.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.dimension.inspect.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.dimension.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.dimension.inspect.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ What \`drawing.dimension.inspect\` takes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dimension ` | ` DrawingDimensionId ` | Yes |  |
+| ` dimension ` | [` DrawingDimensionId `](#input-json-schema-type-drawingdimensionid) | Yes |  |
 
 
 ### Referenced types
 
-#### ` DrawingDimensionId `
+#### Input JSON Schema type DrawingDimensionId
 
 ` string `
 
-A dimension's id: 13 characters of lowercase Crockford base32.; pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
+A dimension's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjkmnp-tv-z]{13}$" `
 
 
 ### Exact Input JSON Schema
@@ -72,34 +68,34 @@ A dimension as the model has it now.
 | ` record ` | ` not specified ` | Yes | The record, as the drawing saves it. |
 | ` status ` | ` string ` | Yes | \`ok\`, \`overridden\`, \`ambiguous\`, \`suppressed\`, \`failed\`, \`lost\` or \`unmeasurable\`. |
 | ` view ` | ` string ` | Yes |  |
-| ` candidates ` | ` array<CandidateResult> ` | No | What its name finds when ambiguous, or the leads when lost: never taken but by a repair. |
+| ` candidates ` | ` array ` of ([` CandidateResult `](#output-json-schema-type-candidateresult)) | No | What its name finds when ambiguous, or the leads when lost: never taken but by a repair. |
 | ` dry_run ` | ` boolean ` | No | \`true\` for a dry run of \`drawing.dimension.add\`, which added nothing; left out otherwise. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` foreshortened ` | ` boolean \| null ` | No | Whether a measured line leaves the view's plane, so the view shows it shorter. |
-| ` last_good ` | ` number \| null ` | No | When it has no value now: the last one it read, kept when the design is saved, as \`value\` gives it.; format: ` "double" ` |
-| ` layout ` | ` DimensionLayoutResult \| null ` | No | Where it sits on its view's sheet now, the model read as it is now; none when it isn't drawn. |
+| ` last_good ` | ` number \| null ` | No | When it has no value now: the last one it read, kept when the design is saved, as \`value\` gives it. format: ` "double" ` |
+| ` layout ` | [` DimensionLayoutResult `](#output-json-schema-type-dimensionlayoutresult) \| ` null ` | No | Where it sits on its view's sheet now, the model read as it is now; none when it isn't drawn. |
 | ` layout_why ` | ` string \| null ` | No | Why it has no layout, or no box for its text, when \`status\` doesn't already say it. |
 | ` measured_text ` | ` string \| null ` | No | Its measured number as it reads with no text of its own, whenever it is measured: what a dimension whose text hides it would show again. |
-| ` members ` | ` array<MemberResult> ` | No | A chain's members, from its first point to its last. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` members ` | ` array ` of ([` MemberResult `](#output-json-schema-type-memberresult)) | No | A chain's members, from its first point to its last. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` text ` | ` string \| null ` | No | What it shows: its text with \`\{value\}\` filled in, else the number in the drawing's units; none for a chain, which shows its members'. |
-| ` value ` | ` number \| null ` | No | What it reads: model millimetres, or degrees for an angle; a chain's overall.; format: ` "double" ` |
-| ` warnings ` | ` array<string> ` | No | What to know about it: a view edited since to leave out what it points at. |
+| ` value ` | ` number \| null ` | No | What it reads: model millimetres, or degrees for an angle; a chain's overall. format: ` "double" ` |
+| ` warnings ` | ` array ` of (` string `) | No | What to know about it: a view edited since to leave out what it points at. |
 | ` why ` | ` string \| null ` | No | Why it failed, is lost or is unmeasurable. |
 
 
 ### Structure: ` candidates `
 
-- ` Array item ` — ` CandidateResult `
+- ` Array item ` — [` CandidateResult `](#output-json-schema-type-candidateresult)
 
 ### Structure: ` layout `
 
-- ` anyOf 1 ` — ` DimensionLayoutResult `
+- ` anyOf 1 ` — [` DimensionLayoutResult `](#output-json-schema-type-dimensionlayoutresult)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` members `
 
-- ` Array item ` — ` MemberResult `
+- ` Array item ` — [` MemberResult `](#output-json-schema-type-memberresult)
 
 ### Structure: ` param_warnings `
 
@@ -111,7 +107,7 @@ A dimension as the model has it now.
 
 ### Referenced types
 
-#### ` ArrowResult `
+#### Output JSON Schema type ArrowResult
 
 ` object `
 
@@ -119,14 +115,14 @@ An arrowhead of a dimension on its sheet.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` points ` | ` array<number> ` | Yes | The unit direction it points in.; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` tip ` | ` array<number> ` | Yes | Its tip: paper millimetres from the sheet's lower-left corner.; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` points ` | ` array ` of (` number `) | Yes | The unit direction it points in. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` tip ` | ` array ` of (` number `) | Yes | Its tip: paper millimetres from the sheet's lower-left corner. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` CandidateResult `
+#### Output JSON Schema type CandidateResult
 
-` object \| object \| object `
+` object ` \| ` object ` \| ` object `
 
 One of the things an ambiguous reference's name finds, or a lead a lost one lists: as it stands, a repair's pick.
 
@@ -136,7 +132,7 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 2 ` — ` object `: A point where the named edges meet, in the design's frame.
-    - ` corner ` — ` array<number> ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` corner ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 3 ` — ` object `: A face, as \`\{body, index\}\` names it.
@@ -145,7 +141,7 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 
-#### ` DimensionLayoutResult `
+#### Output JSON Schema type DimensionLayoutResult
 
 ` object `
 
@@ -153,14 +149,14 @@ Where a dimension's parts sit on its view's sheet, in paper millimetres from the
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` arrows ` | ` array<ArrowResult> ` | Yes |  |
-| ` dimension_lines ` | ` array<array<array<number>>> ` | Yes | Lines and arcs from arrow tip to arrow tip, with any run-on to a text outside. |
-| ` extension_lines ` | ` array<array<array<number>>> ` | Yes | Each from near what it measures to past the dimension line; a chain's shared one once. |
-| ` text_boxes ` | ` array<array<array<number>>> ` | Yes | Each set text's box, as the arrows fit by (its cap height and measured width): start and end on the line's side, then end and start on the far side, so it reads from its first corner to its second. A chain has one for each member, from its first point. |
+| ` arrows ` | ` array ` of ([` ArrowResult `](#output-json-schema-type-arrowresult)) | Yes |  |
+| ` dimension_lines ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes | Lines and arcs from arrow tip to arrow tip, with any run-on to a text outside. |
+| ` extension_lines ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes | Each from near what it measures to past the dimension line; a chain's shared one once. |
+| ` text_boxes ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes | Each set text's box, as the arrows fit by (its cap height and measured width): start and end on the line's side, then end and start on the far side, so it reads from its first corner to its second. A chain has one for each member, from its first point. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` MemberResult `
+#### Output JSON Schema type MemberResult
 
 ` object `
 
@@ -169,7 +165,7 @@ One of a chain's members as the model has it now.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` text ` | ` string ` | Yes |  |
-| ` value ` | ` number ` | Yes | Model millimetres.; format: ` "double" ` |
+| ` value ` | ` number ` | Yes | Model millimetres. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

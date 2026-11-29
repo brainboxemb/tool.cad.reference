@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.49.0/commands/drawing.fill.inspect.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.fill.inspect.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.fill.inspect.json)
+
 Inspect Sheet Fill
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.fill.inspect.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.fill.inspect.json)
 
 ## Input JSON Schema
 
@@ -47,17 +45,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` drawing ` | ` string ` | Yes |  |
-| ` fills ` | ` array<Reading> ` | Yes |  |
+| ` fills ` | ` array ` of ([` Reading `](#output-json-schema-type-reading)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
 ### Structure: ` fills `
 
-- ` Array item ` — ` Reading `
+- ` Array item ` — [` Reading `](#output-json-schema-type-reading)
 
 ### Referenced types
 
-#### ` Boundary `
+#### Output JSON Schema type Boundary
 
 ` object `
 
@@ -65,14 +63,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` holes ` | ` array<array<string>> ` | Yes |  |
-| ` outer ` | ` array<string> ` | Yes |  |
+| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes |  |
+| ` outer ` | ` array ` of (` string `) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` Paint `
+#### Output JSON Schema type Paint
 
-` object \| object `
+` object ` \| ` object `
 
 
 
@@ -85,7 +83,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
     - ` pattern ` — ` string ` (required in this object)
     - ` pen_width_mm ` — ` number ` (required in this object): format: ` "double" `
 
-#### ` Reading `
+#### Output JSON Schema type Reading
 
 ` object `
 
@@ -93,17 +91,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` boundary ` | ` Boundary ` | Yes |  |
+| ` boundary ` | [` Boundary `](#output-json-schema-type-boundary) | Yes |  |
 | ` fill ` | ` string ` | Yes |  |
-| ` paint ` | ` Paint ` | Yes |  |
+| ` paint ` | [` Paint `](#output-json-schema-type-paint) | Yes |  |
 | ` sheet ` | ` string ` | Yes |  |
 | ` sketch ` | ` string ` | Yes |  |
-| ` status ` | ` Status ` | Yes |  |
+| ` status ` | [` Status `](#output-json-schema-type-status) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` reason ` | ` string \| null ` | No |  |
 
 
-#### ` Status `
+#### Output JSON Schema type Status
 
 ` string `
 

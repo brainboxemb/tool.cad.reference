@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/sketch.export_dxf.html"
 }
 
-Save As DXF
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.export_dxf.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.export_dxf.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/sketch.export_dxf.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/sketch.export_dxf.json)
 
 ## Input JSON Schema
 
@@ -20,24 +16,24 @@ Save a sketch's curves as an ASCII DXF: to the file \`path\`, or, without it, as
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` join ` | ` boolean \| null ` | No | \`true\` writes closed loops as LWPOLYLINE with arc bulges. Default: false (LINE and ARC).; default: ` null ` |
-| ` layer ` | ` string \| null ` | No | The layer of the profiles (blank: the default). Default: \`0\`.; default: ` null ` |
-| ` layers ` | ` string \| null ` | No | \`single\` (any case, the default): everything on \`layer\`; \`roles\`: outer loops on \`OUTLINE\` and holes on \`CUT\`.; default: ` null ` |
-| ` path ` | ` string \| null ` | No | The file to write. Default (also when blank): none, and the DXF text is returned.; default: ` null ` |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch: its feature id or its name. Default: the one being edited. |
-| ` units ` | ` string \| null ` | No | The drawing's units (any case): \`design\` (the design's length unit), \`mm\`, \`in\` or \`inch\`, \`cm\`, \`m\` or \`ft\`. Default: mm.; default: ` null ` |
+| ` join ` | ` boolean \| null ` | No | \`true\` writes closed loops as LWPOLYLINE with arc bulges. Default: false (LINE and ARC). default: ` null ` |
+| ` layer ` | ` string \| null ` | No | The layer of the profiles (blank: the default). Default: \`0\`. default: ` null ` |
+| ` layers ` | ` string \| null ` | No | \`single\` (any case, the default): everything on \`layer\`; \`roles\`: outer loops on \`OUTLINE\` and holes on \`CUT\`. default: ` null ` |
+| ` path ` | ` string \| null ` | No | The file to write. Default (also when blank): none, and the DXF text is returned. default: ` null ` |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch: its feature id or its name. Default: the one being edited. |
+| ` units ` | ` string \| null ` | No | The drawing's units (any case): \`design\` (the design's length unit), \`mm\`, \`in\` or \`inch\`, \`cm\`, \`m\` or \`ft\`. Default: mm. default: ` null ` |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -131,7 +127,7 @@ What \`sketch.export\_dxf\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

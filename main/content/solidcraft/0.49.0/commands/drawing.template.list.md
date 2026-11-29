@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/drawing.template.list.html"
 }
 
-List Drawing Templates
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.template.list.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.template.list.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/drawing.template.list.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/drawing.template.list.json)
 
 ## Input JSON Schema
 
@@ -39,9 +35,9 @@ What \`drawing.template.list\` returns: the built-in templates, ISO A4 to A0 for
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` templates ` | ` array<TemplateEntry> ` | Yes |  |
+| ` templates ` | ` array ` of ([` TemplateEntry `](#output-json-schema-type-templateentry)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -50,11 +46,11 @@ What \`drawing.template.list\` returns: the built-in templates, ISO A4 to A0 for
 
 ### Structure: ` templates `
 
-- ` Array item ` — ` TemplateEntry `
+- ` Array item ` — [` TemplateEntry `](#output-json-schema-type-templateentry)
 
 ### Referenced types
 
-#### ` TemplateEntry `
+#### Output JSON Schema type TemplateEntry
 
 ` object `
 

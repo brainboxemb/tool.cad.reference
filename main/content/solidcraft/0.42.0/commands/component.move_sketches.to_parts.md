@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/component.move_sketches.to_parts.html"
 }
 
-Move Sketches to Their Parts
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/component.move_sketches.to_parts.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/component.move_sketches.to_parts.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/component.move_sketches.to_parts.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/component.move_sketches.to_parts.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ Move sketches to the part whose face they are drawn on (\`component.move\_sketch
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` sketches ` | ` array<IdOrName> ` | No | The sketches to look at, by id or name. Default: every sketch in the design. |
+| ` sketches ` | ` array ` of ([` IdOrName `](#input-json-schema-type-idorname)) | No | The sketches to look at, by id or name. Default: every sketch in the design. |
 
 
 ### Structure: ` sketches `
 
-- ` Array item ` — ` IdOrName `
+- ` Array item ` — [` IdOrName `](#input-json-schema-type-idorname)
 
 ### Referenced types
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
@@ -74,16 +70,16 @@ What \`component.move\_sketches.to\_parts\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` kept ` | ` array<SketchKeptInPlace> ` | Yes | The sketches that stayed, each with the reason. |
-| ` moved ` | ` integer ` | Yes | How many sketches moved, and how many stayed.; minimum: ` 0 `; format: ` "uint" ` |
-| ` sketches ` | ` array<SketchMovedToPart> ` | Yes | The sketches that moved, each with the part it went to. |
+| ` kept ` | ` array ` of ([` SketchKeptInPlace `](#output-json-schema-type-sketchkeptinplace)) | Yes | The sketches that stayed, each with the reason. |
+| ` moved ` | ` integer ` | Yes | How many sketches moved, and how many stayed. minimum: ` 0 `; format: ` "uint" ` |
+| ` sketches ` | ` array ` of ([` SketchMovedToPart `](#output-json-schema-type-sketchmovedtopart)) | Yes | The sketches that moved, each with the part it went to. |
 | ` stayed ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` kept `
 
-- ` Array item ` — ` SketchKeptInPlace `
+- ` Array item ` — [` SketchKeptInPlace `](#output-json-schema-type-sketchkeptinplace)
 
 ### Structure: ` param_warnings `
 
@@ -91,11 +87,11 @@ What \`component.move\_sketches.to\_parts\` returns.
 
 ### Structure: ` sketches `
 
-- ` Array item ` — ` SketchMovedToPart `
+- ` Array item ` — [` SketchMovedToPart `](#output-json-schema-type-sketchmovedtopart)
 
 ### Referenced types
 
-#### ` SketchKeptInPlace `
+#### Output JSON Schema type SketchKeptInPlace
 
 ` object `
 
@@ -109,7 +105,7 @@ A sketch \`component.move\_sketches.to\_parts\` left where it was, and why.
 | ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 
 
-#### ` SketchMovedToPart `
+#### Output JSON Schema type SketchMovedToPart
 
 ` object `
 
@@ -117,7 +113,7 @@ A sketch \`component.move\_sketches.to\_parts\` moved.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The part it went to: its component id and name.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` component ` | ` integer ` | Yes | The part it went to: its component id and name. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
 | ` part ` | ` string ` | Yes |  |
 | ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |

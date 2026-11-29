@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.45.0/commands/drawing.view.break.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.view.break.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.view.break.json)
+
 Break View
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/drawing.view.break.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/drawing.view.break.json)
 
 ## Input JSON Schema
 

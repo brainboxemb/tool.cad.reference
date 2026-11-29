@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/motion.plot.html"
 }
 
-Plot Motion Study
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/motion.plot.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/motion.plot.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/motion.plot.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/motion.plot.json)
 
 ## Input JSON Schema
 
@@ -21,11 +17,11 @@ Play a motion study on a copy of the design and plot each joint value, with its 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` study ` | ` number \| string ` | Yes | The motion study, by id (a number) or name. A number is looked up as an id first, text as a name first. |
-| ` duration ` | ` number \| null ` | No | The seconds the whole study takes, 0.001 or more: velocities and accelerations are then per second, and the reply has \`time\`. Default (or \`null\`): per step.; default: ` null `; minimum: ` 0.001 `; maximum: ` 1000000000.0 ` |
-| ` joints ` | ` array \| null ` | No | The joints to plot, each by id or name: every value of each. Default (or \`null\`): every joint that isn't suppressed.; maxItems: ` 256 ` |
-| ` occurrence ` | ` number \| string \| array<integer> ` | No | The part whose point to follow: an occurrence by id or name, or a path of occurrence ids. Given with \`point\`. |
-| ` point ` | ` array<number> \| object ` | No | The point to follow, \[x, y, z\] in world mm where the part is now. Given with \`occurrence\`. |
-| ` samples ` | ` number ` | No | How many samples, from 3 to 1000 (rounded). Default: the study's steps + 1.; minimum: ` 3.0 `; maximum: ` 1000.0 ` |
+| ` duration ` | ` number \| null ` | No | The seconds the whole study takes, 0.001 or more: velocities and accelerations are then per second, and the reply has \`time\`. Default (or \`null\`): per step. default: ` null `; minimum: ` 0.001 `; maximum: ` 1000000000.0 ` |
+| ` joints ` | ` array \| null ` | No | The joints to plot, each by id or name: every value of each. Default (or \`null\`): every joint that isn't suppressed. maxItems: ` 256 ` |
+| ` occurrence ` | ` number \| string ` \| ` array ` of (` integer `) | No | The part whose point to follow: an occurrence by id or name, or a path of occurrence ids. Given with \`point\`. |
+| ` point ` | ` array ` of (` number `) \| ` object ` | No | The point to follow, \[x, y, z\] in world mm where the part is now. Given with \`occurrence\`. |
+| ` samples ` | ` number ` | No | How many samples, from 3 to 1000 (rounded). Default: the study's steps + 1. minimum: ` 3.0 `; maximum: ` 1000.0 ` |
 
 
 ### Structure: ` joints `
@@ -35,12 +31,12 @@ Play a motion study on a copy of the design and plot each joint value, with its 
 ### Structure: ` occurrence `
 
 - ` anyOf 1 ` — ` number \| string `
-- ` anyOf 2 ` — ` array<integer> `: maxItems: ` 64 `
+- ` anyOf 2 ` — ` array ` of (` integer `): maxItems: ` 64 `
     - ` Array item ` — ` integer `: minimum: ` 0 `
 
 ### Structure: ` point `
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -176,23 +172,23 @@ What \`motion.plot\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joints ` | ` array<PlotSeries> ` | Yes |  |
-| ` samples ` | ` integer ` | Yes | How many samples were taken: fewer than asked when the study stopped short.; minimum: ` 0 `; format: ` "uint" ` |
-| ` step ` | ` array<number> ` | Yes | The study step of each sample. |
-| ` steps ` | ` integer ` | Yes | Its steps.; minimum: ` 0 `; format: ` "uint32" ` |
-| ` stopped_at ` | ` integer \| null ` | Yes | The sample it stopped at, or \`null\` when it played to the end.; minimum: ` 0 `; format: ` "uint" ` |
+| ` joints ` | ` array ` of ([` PlotSeries `](#output-json-schema-type-plotseries)) | Yes |  |
+| ` samples ` | ` integer ` | Yes | How many samples were taken: fewer than asked when the study stopped short. minimum: ` 0 `; format: ` "uint" ` |
+| ` step ` | ` array ` of (` number `) | Yes | The study step of each sample. |
+| ` steps ` | ` integer ` | Yes | Its steps. minimum: ` 0 `; format: ` "uint32" ` |
+| ` stopped_at ` | ` integer \| null ` | Yes | The sample it stopped at, or \`null\` when it played to the end. minimum: ` 0 `; format: ` "uint" ` |
 | ` stopped_by_contact ` | ` object \| null ` | Yes | Where two parts in a contact set touched and stopped it, or \`null\`. |
 | ` stopped_by_loop ` | ` object \| null ` | Yes | The joint whose closed loop could no longer close (\`\{joint\}\`), or \`null\`. |
 | ` study ` | ` string ` | Yes | The study's name. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` point ` | ` PlottedPoint \| null ` | No | With \`occurrence\` and \`point\` only. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` point ` | [` PlottedPoint `](#output-json-schema-type-plottedpoint) \| ` null ` | No | With \`occurrence\` and \`point\` only. |
 | ` time ` | ` array \| null ` | No | With a \`duration\` only: the time of each sample, in seconds. |
 
 
 ### Structure: ` joints `
 
-- ` Array item ` — ` PlotSeries `
+- ` Array item ` — [` PlotSeries `](#output-json-schema-type-plotseries)
 
 ### Structure: ` param_warnings `
 
@@ -200,7 +196,7 @@ What \`motion.plot\` returns.
 
 ### Structure: ` point `
 
-- ` anyOf 1 ` — ` PlottedPoint `
+- ` anyOf 1 ` — [` PlottedPoint `](#output-json-schema-type-plottedpoint)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` step `
@@ -213,7 +209,7 @@ What \`motion.plot\` returns.
 
 ### Referenced types
 
-#### ` PlotSeries `
+#### Output JSON Schema type PlotSeries
 
 ` object `
 
@@ -221,20 +217,20 @@ One joint value plotted.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` acceleration ` | ` array<number> ` | Yes |  |
+| ` acceleration ` | ` array ` of (` number `) | Yes |  |
 | ` acceleration_unit ` | ` string ` | Yes |  |
 | ` dof ` | ` string \| null ` | Yes | The value's name (\`angle\`, \`distance\`, …). |
-| ` index ` | ` integer ` | Yes | Which of its values.; minimum: ` 0 `; format: ` "uint" ` |
-| ` joint ` | ` integer ` | Yes | The joint's id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` index ` | ` integer ` | Yes | Which of its values. minimum: ` 0 `; format: ` "uint" ` |
+| ` joint ` | ` integer ` | Yes | The joint's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string \| null ` | Yes |  |
 | ` unit ` | ` string ` | Yes | \`deg\` for an angle (unwrapped, so it runs on past a turn), \`mm\` for a distance. |
-| ` value ` | ` array<number> ` | Yes | At each sample. |
-| ` velocity ` | ` array<number> ` | Yes |  |
+| ` value ` | ` array ` of (` number `) | Yes | At each sample. |
+| ` velocity ` | ` array ` of (` number `) | Yes |  |
 | ` velocity_unit ` | ` string ` | Yes | \`unit\` per second with a \`duration\`, else per step. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` PlottedPoint `
+#### Output JSON Schema type PlottedPoint
 
 ` object `
 
@@ -242,14 +238,14 @@ The path of the point a plot follows.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` acceleration ` | ` array<array<number>> ` | Yes |  |
-| ` acceleration_norm ` | ` array<number> ` | Yes | The length of \`acceleration\` at each sample. |
+| ` acceleration ` | ` array ` of (` array ` of (` number `)) | Yes |  |
+| ` acceleration_norm ` | ` array ` of (` number `) | Yes | The length of \`acceleration\` at each sample. |
 | ` acceleration_unit ` | ` string ` | Yes |  |
 | ` occurrence ` | ` string ` | Yes | The part's name (\`root\` for the design's own bodies). |
-| ` position ` | ` array<array<number>> ` | Yes | Where it is at each sample, \[x, y, z\] in world mm. |
-| ` speed ` | ` array<number> ` | Yes | The length of \`velocity\` at each sample. |
+| ` position ` | ` array ` of (` array ` of (` number `)) | Yes | Where it is at each sample, \[x, y, z\] in world mm. |
+| ` speed ` | ` array ` of (` number `) | Yes | The length of \`velocity\` at each sample. |
 | ` unit ` | ` string ` | Yes | \`mm\`. |
-| ` velocity ` | ` array<array<number>> ` | Yes |  |
+| ` velocity ` | ` array ` of (` array ` of (` number `)) | Yes |  |
 | ` velocity_unit ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 

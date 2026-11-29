@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/document.units.html"
 }
 
-Change Design Units
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/document.units.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/document.units.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/document.units.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/document.units.json)
 
 ## Input JSON Schema
 
@@ -20,16 +16,16 @@ Change the units the design shows lengths in, and reads a bare number in. Values
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` units ` | ` DesignUnits ` | Yes | The design's new units: mm, cm, m, in or ft. |
+| ` units ` | [` DesignUnits `](#input-json-schema-type-designunits) | Yes | The design's new units: mm, cm, m, in or ft. |
 
 
 ### Referenced types
 
-#### ` DesignUnits `
+#### Input JSON Schema type DesignUnits
 
 ` string `
 
-The units the design shows lengths in.; enum: ` ["mm", "cm", "m", "in", "ft"] `
+The units the design shows lengths in. enum: ` ["mm", "cm", "m", "in", "ft"] `
 
 
 ### Exact Input JSON Schema
@@ -74,10 +70,10 @@ What \`document.units\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` kept ` | ` array<string> ` | Yes | The unit-less parameters now written with the old unit, so the lengths that read them stay where they were. Empty when nothing needed it, or the units didn't change. |
+| ` kept ` | ` array ` of (` string `) | Yes | The unit-less parameters now written with the old unit, so the lengths that read them stay where they were. Empty when nothing needed it, or the units didn't change. |
 | ` units ` | ` string ` | Yes | The design's units now. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` kept `

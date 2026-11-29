@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/pointcloud.delete.html"
 }
 
-Delete Point Cloud
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/pointcloud.delete.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/pointcloud.delete.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/pointcloud.delete.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/pointcloud.delete.json)
 
 ## Input JSON Schema
 
@@ -20,12 +16,12 @@ Delete a point cloud. Its file is left where it is; only the design forgets the 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` cloud ` | ` IdOrName ` | Yes | The point cloud, by id or name. |
+| ` cloud ` | [` IdOrName `](#input-json-schema-type-idorname) | Yes | The point cloud, by id or name. |
 
 
 ### Referenced types
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
@@ -70,9 +66,9 @@ What \`pointcloud.delete\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` deleted ` | ` integer ` | Yes | The cloud that was deleted, by id.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` deleted ` | ` integer ` | Yes | The cloud that was deleted, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

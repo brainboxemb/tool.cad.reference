@@ -23,12 +23,12 @@ Takes plate items (bodies and occurrences) off their print plates, back to the f
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "remove_from_plates" ` | Yes |  |
-| ` items ` | ` array<not specified \| not specified> ` | Yes | minItems: ` 1 ` |
+| ` items ` | ` array ` of (` not specified ` \| ` not specified `) | Yes | minItems: ` 1 ` |
 
 
 ### Structure: ` items `
 
-- ` Array item ` — ` not specified \| not specified `
+- ` Array item ` — ` not specified ` \| ` not specified `
     - ` body ` — ` string `: A printed body by its uid (F2.b0) or name; minLength: ` 1 `
     - ` count ` — ` integer `: Not read
     - ` occurrence ` — ` string `: An occurrence by its path of uids or names ("O1/O4", "Arm:1/Pin:2"): its printed bodies as assembled; minLength: ` 1 `

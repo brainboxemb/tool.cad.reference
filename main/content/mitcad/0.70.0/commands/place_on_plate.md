@@ -23,13 +23,13 @@ Puts bodies and occurrences on a print plate; an item on another plate moves. Re
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "place_on_plate" ` | Yes |  |
-| ` items ` | ` array<not specified \| not specified> ` | Yes | minItems: ` 1 ` |
+| ` items ` | ` array ` of (` not specified ` \| ` not specified `) | Yes | minItems: ` 1 ` |
 | ` plate ` | ` string ` | Yes | A print plate by its id (plate2) or name; minLength: ` 1 ` |
 
 
 ### Structure: ` items `
 
-- ` Array item ` — ` not specified \| not specified `
+- ` Array item ` — ` not specified ` \| ` not specified `
     - ` body ` — ` string `: A printed body by its uid (F2.b0) or name; minLength: ` 1 `
     - ` count ` — ` integer `: Copies printed; left out: the count the item has (here or on the plate it leaves), else 1; minimum: ` 1 `; maximum: ` 999 `
     - ` occurrence ` — ` string `: An occurrence by its path of uids or names ("O1/O4", "Arm:1/Pin:2"): its printed bodies as assembled; minLength: ` 1 `

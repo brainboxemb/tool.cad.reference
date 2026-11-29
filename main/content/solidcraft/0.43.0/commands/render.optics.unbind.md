@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/render.optics.unbind.html"
 }
 
-Remove Optical Binding
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/render.optics.unbind.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.optics.unbind.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/render.optics.unbind.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/render.optics.unbind.json)
 
 ## Input JSON Schema
 
@@ -20,17 +16,17 @@ Remove one body's optical binding from a saved render setup, in one undo step.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The saved render setup. |
 | ` target ` | ` object ` | Yes | A body, by the identity a render setup keeps for it, as the setup's \`surfaces\` or \`optics\` list gives it. A component and its occurrence path are both 0 and empty for a body outside components. |
 
 
 ### Structure: ` target `
 
-- ` component ` — ` integer ` (required in this object): The id of the component the body is in, or 0 outside components.; minimum: ` 0 `
+- ` component ` — ` integer ` (required in this object): The id of the component the body is in, or 0 outside components. minimum: ` 0 `
 - ` definition ` — ` string ` (required in this object): The design or component definition that holds the body: 1 to 1024 bytes, without control characters.
-- ` feature ` — ` integer ` (required in this object): The id of the feature that made the body: 1 or more.; minimum: ` 1 `
-- ` occurrence_path ` — ` array<integer> ` (required in this object): The occurrence ids from the top of the design down to the body's occurrence, each 1 or more and none twice; empty outside components.
+- ` feature ` — ` integer ` (required in this object): The id of the feature that made the body: 1 or more. minimum: ` 1 `
+- ` occurrence_path ` — ` array ` of (` integer `) (required in this object): The occurrence ids from the top of the design down to the body's occurrence, each 1 or more and none twice; empty outside components.
     - ` Array item ` — ` integer `: minimum: ` 1 `
 
 ### Exact Input JSON Schema
@@ -107,7 +103,7 @@ What \`render.optics.unbind\` returns.
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The render setup. |
 | ` removed ` | ` boolean ` | Yes | Whether the body had optics to remove; \`false\` leaves the setup as it was. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

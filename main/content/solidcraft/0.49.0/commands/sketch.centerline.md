@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/sketch.centerline.html"
 }
 
-Centerline
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.centerline.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.centerline.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/sketch.centerline.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/sketch.centerline.json)
 
 ## Input JSON Schema
 
@@ -20,31 +16,31 @@ Make lines centerlines (an axis: not in profiles), or ordinary lines again.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` LineIds ` | Yes | The lines, by id. |
-| ` sketch ` | ` SketchTarget \| null ` | No | The sketch (default: the one being edited). |
-| ` value ` | ` boolean \| null ` | No | True makes them centerlines, false ordinary lines. Default: each line switches.; default: ` null ` |
+| ` curves ` | [` LineIds `](#input-json-schema-type-lineids) | Yes | The lines, by id. |
+| ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch (default: the one being edited). |
+| ` value ` | ` boolean \| null ` | No | True makes them centerlines, false ordinary lines. Default: each line switches. default: ` null ` |
 
 
 ### Structure: ` sketch `
 
-- ` anyOf 1 ` — ` SketchTarget `
+- ` anyOf 1 ` — [` SketchTarget `](#input-json-schema-type-sketchtarget)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` LineIds `
+#### Input JSON Schema type LineIds
 
-` string \| array<string> `
+` string ` \| ` array ` of (` string `)
 
 The lines, by id: one id or a list of ids.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array<string> `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
-#### ` SketchTarget `
+#### Input JSON Schema type SketchTarget
 
-` integer \| string `
+` integer ` \| ` string `
 
 The sketch: its feature id or its name (default: the one being edited).
 
@@ -129,11 +125,11 @@ What \`sketch.centerline\` and \`sketch.infinite\` return.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` changed ` | ` integer ` | Yes | How many lines were changed.; minimum: ` 0 `; format: ` "uint" ` |
+| ` changed ` | ` integer ` | Yes | How many lines were changed. minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

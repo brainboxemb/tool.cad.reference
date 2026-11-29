@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.50.0/commands/assembly.bom.item.set.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.50.0/commands/assembly.bom.item.set.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/assembly.bom.item.set.json)
+
 Change Item Number
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/assembly.bom.item.set.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/assembly.bom.item.set.json)
 
 ## Input JSON Schema
 

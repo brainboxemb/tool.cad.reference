@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/tab.window.move_to_display.html"
 }
 
-Move Window to Display
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/tab.window.move_to_display.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/tab.window.move_to_display.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/tab.window.move_to_display.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/tab.window.move_to_display.json)
 
 ## Input JSON Schema
 

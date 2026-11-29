@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/edit.undo.html"
 }
 
-Undo
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/edit.undo.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/edit.undo.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/edit.undo.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/edit.undo.json)
 
 ## Input JSON Schema
 
@@ -40,7 +36,7 @@ What \`edit.undo\` returns. With nothing to undo it is refused.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` undone ` | ` string ` | Yes | The name of the step taken back, as the undo history labels it. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

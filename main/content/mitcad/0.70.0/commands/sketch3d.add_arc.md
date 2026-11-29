@@ -23,33 +23,33 @@ An arc, counter-clockwise about its normal. Result: made, center, start, end. It
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch3d.add_arc" ` | Yes |  |
-| ` end ` | ` string \| array<number \| string> ` | Yes | Its end: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
+| ` end ` | ` string ` \| ` array ` of (` number \| string `) | Yes | Its end: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
 | ` mode ` | ` string ` | Yes | three\_point (through), center (center, normal or normal\_axis) or tangent (from); enum: ` ["three_point", "center", "tangent"] ` |
 | ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` start ` | ` string \| array<number \| string> ` | Yes | Its start: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
+| ` start ` | ` string ` \| ` array ` of (` number \| string `) | Yes | Its start: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
 | ` arc_length ` | ` number \| string ` | No | A driving arc length: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` center ` | ` string \| array<number \| string> ` | No | center: its centre: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
+| ` center ` | ` string ` \| ` array ` of (` number \| string `) | No | center: its centre: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
 | ` construction ` | ` boolean ` | No | A construction arc; default: ` false ` |
 | ` end_source ` | ` string \| object ` | No | Attaches the end: "origin", or an object that names its kind by its keys (\{"body", "vertex"\}, \{"body", "edge", "at"\}, \{"body", "face"\}, \{"sketch", "point"\}, \{"sketch", "curve", "at"\}, \{"feature"\}), with "occurrence" (and "context") for another component's geometry |
 | ` from ` | ` string ` | No | tangent: the curve whose end start is (c\<n\>) |
-| ` normal ` | ` array<number> ` | No | center: its normal: \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 ` |
+| ` normal ` | ` array ` of (` number `) | No | center: its normal: \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 ` |
 | ` normal_axis ` | ` string ` | No | Keep Plane: the normal along this frame axis; enum: ` ["x", "y", "z"] ` |
 | ` normal_sense ` | ` string ` | No | The normal's sense; default: ` "positive" `; enum: ` ["positive", "negative"] ` |
 | ` radius ` | ` number \| string ` | No | A driving radius: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | ` start_source ` | ` string \| object ` | No | Attaches the start: "origin", or an object that names its kind by its keys (\{"body", "vertex"\}, \{"body", "edge", "at"\}, \{"body", "face"\}, \{"sketch", "point"\}, \{"sketch", "curve", "at"\}, \{"feature"\}), with "occurrence" (and "context") for another component's geometry |
-| ` through ` | ` array<number> ` | No | three\_point: a place it passes (no point is made there): \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 ` |
+| ` through ` | ` array ` of (` number `) | No | three\_point: a place it passes (no point is made there): \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 ### Structure: ` center `
 
 - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-- ` oneOf 2 ` — ` array<number \| string> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` oneOf 2 ` — ` array ` of (` number \| string `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number \| string `
 
 ### Structure: ` end `
 
 - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-- ` oneOf 2 ` — ` array<number \| string> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` oneOf 2 ` — ` array ` of (` number \| string `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number \| string `
 
 ### Structure: ` normal `
@@ -59,7 +59,7 @@ An arc, counter-clockwise about its normal. Result: made, center, start, end. It
 ### Structure: ` start `
 
 - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-- ` oneOf 2 ` — ` array<number \| string> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` oneOf 2 ` — ` array ` of (` number \| string `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number \| string `
 
 ### Structure: ` through `

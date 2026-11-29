@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/browser.rename_group.html"
 }
 
-Rename Group
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/browser.rename_group.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/browser.rename_group.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/browser.rename_group.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/browser.rename_group.json)
 
 ## Input JSON Schema
 
@@ -20,20 +16,20 @@ Rename a Browser group. One undo step.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` group ` | ` GroupId ` | Yes |  |
-| ` name ` | ` NewName ` | Yes | The new name, 1 to 128 characters once surrounding spaces are cut. |
+| ` group ` | [` GroupId `](#input-json-schema-type-groupid) | Yes |  |
+| ` name ` | [` NewName `](#input-json-schema-type-newname) | Yes | The new name, 1 to 128 characters once surrounding spaces are cut. |
 
 
 ### Referenced types
 
-#### ` GroupId `
+#### Input JSON Schema type GroupId
 
 ` integer `
 
-A browser group's id (see \`browser.group\`).; minimum: ` 0 `
+A browser group's id (see \`browser.group\`). minimum: ` 0 `
 
 
-#### ` NewName `
+#### Input JSON Schema type NewName
 
 ` string `
 
@@ -87,7 +83,7 @@ What \`browser.rename\_group\` returns.
 | ` group ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The name now, without surrounding spaces. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

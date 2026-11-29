@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/file.slicers.html"
 }
 
-Installed Slicers
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/file.slicers.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/file.slicers.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/file.slicers.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/file.slicers.json)
 
 ## Input JSON Schema
 
@@ -39,9 +35,9 @@ What \`file.slicers\` returns: the slicers found on this machine, known ones in 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` slicers ` | ` array<SlicerInfo> ` | Yes | The slicers installed on this machine. |
+| ` slicers ` | ` array ` of ([` SlicerInfo `](#output-json-schema-type-slicerinfo)) | Yes | The slicers installed on this machine. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -50,11 +46,11 @@ What \`file.slicers\` returns: the slicers found on this machine, known ones in 
 
 ### Structure: ` slicers `
 
-- ` Array item ` — ` SlicerInfo `
+- ` Array item ` — [` SlicerInfo `](#output-json-schema-type-slicerinfo)
 
 ### Referenced types
 
-#### ` SlicerInfo `
+#### Output JSON Schema type SlicerInfo
 
 ` object `
 

@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.43.0/commands/canvas.calibrate.html"
 }
 
-Calibrate Canvas
-
-[Registry JSON](../../../../solidcraft/0.43.0/commands/canvas.calibrate.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/canvas.calibrate.json)
+[Registry JSON](../../../../solidcraft/0.43.0/commands/canvas.calibrate.json) · [Exact engine.describe JSON](../../../../solidcraft/0.43.0/describe/canvas.calibrate.json)
 
 ## Input JSON Schema
 
@@ -20,35 +16,35 @@ Scale a canvas so that two points on it are a known distance apart: the image is
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` a ` | ` Point2 ` | Yes | A point on the canvas's plane, in mm, \[x, y\]: the one the image is scaled about. |
-| ` b ` | ` Point2 ` | Yes | Another point on the plane, in mm, \[x, y\], not the same as \`a\`. |
-| ` canvas ` | ` CanvasRef ` | Yes | The canvas, by id or name. |
-| ` distance ` | ` Distance ` | Yes | What the distance from \`a\` to \`b\` really is, in mm (above 0). |
+| ` a ` | [` Point2 `](#input-json-schema-type-point2) | Yes | A point on the canvas's plane, in mm, \[x, y\]: the one the image is scaled about. |
+| ` b ` | [` Point2 `](#input-json-schema-type-point2) | Yes | Another point on the plane, in mm, \[x, y\], not the same as \`a\`. |
+| ` canvas ` | [` CanvasRef `](#input-json-schema-type-canvasref) | Yes | The canvas, by id or name. |
+| ` distance ` | [` Distance `](#input-json-schema-type-distance) | Yes | What the distance from \`a\` to \`b\` really is, in mm (above 0). |
 
 
 ### Referenced types
 
-#### ` CanvasRef `
+#### Input JSON Schema type CanvasRef
 
 ` number \| string `
 
 A canvas's id (a number) or its name.
 
 
-#### ` Distance `
+#### Input JSON Schema type Distance
 
 ` number `
 
-A distance in mm: above 0 (more than 0.000000001) and below 1 000 000 000.; exclusiveMinimum: ` 1e-09 `; exclusiveMaximum: ` 1000000000.0 `
+A distance in mm: above 0 (more than 0.000000001) and below 1 000 000 000. exclusiveMinimum: ` 1e-09 `; exclusiveMaximum: ` 1000000000.0 `
 
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -147,9 +143,9 @@ What \`canvas.calibrate\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` canvas ` | ` integer ` | Yes | The canvas's id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` width ` | ` number ` | Yes | Its width now, in mm.; format: ` "double" ` |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` canvas ` | ` integer ` | Yes | The canvas's id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` width ` | ` number ` | Yes | Its width now, in mm. format: ` "double" ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

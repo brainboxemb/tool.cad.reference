@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.48.1/commands/diagnostics.crash_report.html"
 }
 
-Crash Report
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/diagnostics.crash_report.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/diagnostics.crash_report.json)
+[Registry JSON](../../../../solidcraft/0.48.1/commands/diagnostics.crash_report.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/diagnostics.crash_report.json)
 
 ## Input JSON Schema
 
@@ -56,7 +52,7 @@ A crash report as saved, with where its files are. A report from an earlier rele
 | ` backtrace ` | ` not specified ` | No | The stack, one frame \`symbol (file:line)\` each. |
 | ` base ` | ` not specified ` | No | What the replay starts from. |
 | ` command ` | ` not specified ` | No | The command running when it happened, with its parameters, if one was. |
-| ` count ` | ` integer ` | No | How many times it happened.; minimum: ` 0 ` |
+| ` count ` | ` integer ` | No | How many times it happened. minimum: ` 0 ` |
 | ` design_path ` | ` string ` | No | Where the report's design is on this computer; only when it has one. |
 | ` files ` | ` not specified ` | No | The files saved with the report, by what they are. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
@@ -68,7 +64,7 @@ A crash report as saved, with where its files are. A report from an earlier rele
 | ` message ` | ` not specified ` | No | The internal error's message. |
 | ` minidump_path ` | ` string ` | No | Where the report's minidump is on this computer; only when it has one. |
 | ` notes ` | ` not specified ` | No | What the report could not record, and why. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` path ` | ` string ` | No | The report's folder on this computer. |
 | ` recent_commands ` | ` not specified ` | No | The commands run before it. |
 | ` replay_path ` | ` string ` | No | Where the report's replay (\`solidcraft-cli run \<replay\_path\> --in \<design\_path\>\`) is on this computer; only when it has one. |

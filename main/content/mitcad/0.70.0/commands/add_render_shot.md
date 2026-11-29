@@ -23,13 +23,13 @@ Adds a shot of the Render workspace: a named camera an image is rendered through
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "add_render_shot" ` | Yes |  |
-| ` eye ` | ` array<number> ` | No | Where the camera is, mm; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` eye ` | ` array ` of (` number `) | No | Where the camera is, mm; minItems: ` 3 `; maxItems: ` 3 ` |
 | ` height ` | ` number ` | No | How much of the design the image shows: its height at the target, mm |
 | ` id ` | ` string ` | No | Its id (the next free shot\<n\> when left out) |
 | ` name ` | ` string ` | No | Its name, unique among the shots (Shot\<n\> when left out) |
 | ` perspective ` | ` boolean ` | No | A perspective projection; orthographic when false; default: ` true ` |
-| ` target ` | ` array<number> ` | No | The point it looks at, mm; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` up ` | ` array<number> ` | No | Upwards in the image, a vector not along the line of sight; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` target ` | ` array ` of (` number `) | No | The point it looks at, mm; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` up ` | ` array ` of (` number `) | No | Upwards in the image, a vector not along the line of sight; minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 ### Structure: ` eye `

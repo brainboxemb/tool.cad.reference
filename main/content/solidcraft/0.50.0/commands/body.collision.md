@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/body.collision.html"
 }
 
-Collision Shape
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/body.collision.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/body.collision.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/body.collision.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/body.collision.json)
 
 ## Input JSON Schema
 
@@ -21,18 +17,18 @@ Set what a body, or every body of a component, looks like to a simulator.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` shape ` | ` string ` | Yes | \`auto\` (the export decides), \`mesh\`, \`box\`, \`cylinder\`, \`sphere\` or \`none\`. |
-| ` body ` | ` string \| null ` | No | The body, by name. Give this or \`component\`.; default: ` null ` |
-| ` component ` | ` IdOrName \| null ` | No | The component whose bodies to set, by id or name. Give this or \`body\`. |
+| ` body ` | ` string \| null ` | No | The body, by name. Give this or \`component\`. default: ` null ` |
+| ` component ` | [` IdOrName `](#input-json-schema-type-idorname) \| ` null ` | No | The component whose bodies to set, by id or name. Give this or \`body\`. |
 
 
 ### Structure: ` component `
 
-- ` anyOf 1 ` — ` IdOrName `
+- ` anyOf 1 ` — [` IdOrName `](#input-json-schema-type-idorname)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` IdOrName `
+#### Input JSON Schema type IdOrName
 
 ` number \| string `
 
@@ -96,10 +92,10 @@ What \`body.collision\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array<string> ` | Yes | The bodies set. |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies set. |
 | ` shape ` | ` string ` | Yes | The shape they now have. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

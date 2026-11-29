@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.50.0/commands/drawing.scene.line.html"
 }
 
-Line Under a Point
-
-[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.scene.line.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.scene.line.json)
+[Registry JSON](../../../../solidcraft/0.50.0/commands/drawing.scene.line.json) · [Exact engine.describe JSON](../../../../solidcraft/0.50.0/describe/drawing.scene.line.json)
 
 ## Input JSON Schema
 
@@ -20,20 +16,20 @@ The line under a point of one sheet of the open drawing. Read-only.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` point_mm ` | ` Point2 ` | Yes | The point, in paper millimetres from the sheet's lower-left corner. |
+| ` point_mm ` | [` Point2 `](#input-json-schema-type-point2) | Yes | The point, in paper millimetres from the sheet's lower-left corner. |
 | ` sheet ` | ` string ` | Yes | The sheet, by id or name. |
-| ` band_mm ` | ` number ` | No | How far from a line the point may be and still name it, in paper millimetres: 0 or more (1 when not given).; default: ` 1.0 `; format: ` "double" ` |
+| ` band_mm ` | ` number ` | No | How far from a line the point may be and still name it, in paper millimetres: 0 or more (1 when not given). default: ` 1.0 `; format: ` "double" ` |
 
 
 ### Referenced types
 
-#### ` Point2 `
+#### Input JSON Schema type Point2
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -115,14 +111,14 @@ What \`drawing.scene.line\` returns: the line, or null when the point names none
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` line ` | ` LineHitResult \| null ` | Yes |  |
+| ` line ` | [` LineHitResult `](#output-json-schema-type-linehitresult) \| ` null ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` line `
 
-- ` anyOf 1 ` — ` LineHitResult `
+- ` anyOf 1 ` — [` LineHitResult `](#output-json-schema-type-linehitresult)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -131,7 +127,7 @@ What \`drawing.scene.line\` returns: the line, or null when the point names none
 
 ### Referenced types
 
-#### ` LineHitResult `
+#### Output JSON Schema type LineHitResult
 
 ` object `
 
@@ -141,16 +137,16 @@ The line a point names: its view, what drew it in \`drawing.view.snapshot\`'s wo
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | Its body's name in its definition. |
 | ` distance_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` occurrence ` | ` array<integer> ` | Yes | The occurrences that place its body, from the design's root. |
+| ` occurrence ` | ` array ` of (` integer `) | Yes | The occurrences that place its body, from the design's root. |
 | ` reference ` | ` boolean ` | Yes | Whether the body is a reference part. |
-| ` source ` | ` LineSourceResult ` | Yes |  |
+| ` source ` | [` LineSourceResult `](#output-json-schema-type-linesourceresult) | Yes |  |
 | ` view ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
-#### ` LineSourceResult `
+#### Output JSON Schema type LineSourceResult
 
-` object \| object `
+` object ` \| ` object `
 
 What drew a line: an edge of the body (as \`model.edges\` numbers them), or a silhouette across one of its faces.
 

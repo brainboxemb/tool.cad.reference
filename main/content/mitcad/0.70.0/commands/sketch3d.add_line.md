@@ -23,15 +23,15 @@ A line. Result: made, start, end. Its reference: model\_reference \{"command": "
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch3d.add_line" ` | Yes |  |
-| ` end ` | ` string \| array<number \| string> ` | Yes | Its end: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
+| ` end ` | ` string ` \| ` array ` of (` number \| string `) | Yes | Its end: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
 | ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` start ` | ` string \| array<number \| string> ` | Yes | Its start: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
+| ` start ` | ` string ` \| ` array ` of (` number \| string `) | Yes | Its start: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
 | ` axis ` | ` string ` | No | Kept along this frame axis; enum: ` ["x", "y", "z"] ` |
 | ` construction ` | ` boolean ` | No | A construction line; default: ` false ` |
 | ` end_source ` | ` string \| object ` | No | Attaches the end: "origin", or an object that names its kind by its keys (\{"body", "vertex"\}, \{"body", "edge", "at"\}, \{"body", "face"\}, \{"sketch", "point"\}, \{"sketch", "curve", "at"\}, \{"feature"\}), with "occurrence" (and "context") for another component's geometry |
 | ` frame ` | ` object ` | No | A rotated placement plane \{"x", "normal"\}: axis and offsets along its axes |
 | ` length ` | ` number \| string ` | No | A driving true length: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| ` offsets ` | ` array<number \| string \| null> ` | No | Driving signed offsets from start to end along X, Y and Z; null leaves one free; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` offsets ` | ` array ` of (` number \| string \| null `) | No | Driving signed offsets from start to end along X, Y and Z; null leaves one free; minItems: ` 3 `; maxItems: ` 3 ` |
 | ` sense ` | ` string ` | No | Along the axis from start to end; default: ` "positive" `; enum: ` ["positive", "negative"] ` |
 | ` start_source ` | ` string \| object ` | No | Attaches the start: "origin", or an object that names its kind by its keys (\{"body", "vertex"\}, \{"body", "edge", "at"\}, \{"body", "face"\}, \{"sketch", "point"\}, \{"sketch", "curve", "at"\}, \{"feature"\}), with "occurrence" (and "context") for another component's geometry |
 
@@ -39,7 +39,7 @@ A line. Result: made, start, end. Its reference: model\_reference \{"command": "
 ### Structure: ` end `
 
 - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-- ` oneOf 2 ` — ` array<number \| string> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` oneOf 2 ` — ` array ` of (` number \| string `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number \| string `
 
 ### Structure: ` offsets `
@@ -49,7 +49,7 @@ A line. Result: made, start, end. Its reference: model\_reference \{"command": "
 ### Structure: ` start `
 
 - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-- ` oneOf 2 ` — ` array<number \| string> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` oneOf 2 ` — ` array ` of (` number \| string `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number \| string `
 
 ### Upstream examples (not replay-verified)

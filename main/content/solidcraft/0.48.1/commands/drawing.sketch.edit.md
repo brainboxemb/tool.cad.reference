@@ -8,11 +8,9 @@
   "url": "/solidcraft/0.48.1/commands/drawing.sketch.edit.html"
 }
 
+[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.sketch.edit.json) · [Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.sketch.edit.json)
+
 Edit Sheet Sketch
-
-[Registry JSON](../../../../solidcraft/0.48.1/commands/drawing.sketch.edit.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.48.1/describe/drawing.sketch.edit.json)
 
 ## Input JSON Schema
 
@@ -57,18 +55,18 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array<string> ` | Yes |  |
-| ` curves ` | ` array<string> ` | Yes |  |
+| ` constraints ` | ` array ` of (` string `) | Yes |  |
+| ` curves ` | ` array ` of (` string `) | Yes |  |
 | ` dof ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` drawing ` | ` string ` | Yes |  |
 | ` editing ` | ` boolean ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` points ` | ` array<Point> ` | Yes |  |
+| ` points ` | ` array ` of ([` Point `](#output-json-schema-type-point)) | Yes |  |
 | ` sheet ` | ` string ` | Yes |  |
 | ` sketch ` | ` string ` | Yes |  |
 | ` solved ` | ` boolean ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` sketching_view ` | ` integer \| null ` | No | Stable host Sheet tile; distinct from the drawing view owning the geometry.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` sketching_view ` | ` integer \| null ` | No | Stable host Sheet tile; distinct from the drawing view owning the geometry. minimum: ` 0 `; format: ` "uint64" ` |
 | ` view ` | ` string \| null ` | No | The view it belongs to; left out for a sheet's own sketch. |
 
 
@@ -82,11 +80,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` points `
 
-- ` Array item ` — ` Point `
+- ` Array item ` — [` Point `](#output-json-schema-type-point)
 
 ### Referenced types
 
-#### ` Point `
+#### Output JSON Schema type Point
 
 ` object `
 
@@ -94,7 +92,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array<number> ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` fixed ` | ` boolean ` | Yes |  |
 | ` id ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |

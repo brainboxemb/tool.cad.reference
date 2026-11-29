@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.45.0/commands/render.shot.duplicate.html"
 }
 
-Duplicate Render Shot
-
-[Registry JSON](../../../../solidcraft/0.45.0/commands/render.shot.duplicate.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/render.shot.duplicate.json)
+[Registry JSON](../../../../solidcraft/0.45.0/commands/render.shot.duplicate.json) · [Exact engine.describe JSON](../../../../solidcraft/0.45.0/describe/render.shot.duplicate.json)
 
 ## Input JSON Schema
 
@@ -20,9 +16,9 @@ Duplicate, rename or remove a saved render shot (a named render setup) in one un
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` expected_revision ` | ` integer ` | Yes | The design's revision when the caller last read it, as \`document.inspect\` gives it. If the design changed since, the call is refused: read it again and retry. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The saved shot's exact name. |
-| ` new_name ` | ` string \| null ` | No | The name for the copy or the renamed shot: 1 to 128 bytes, without spaces at either end or control characters, and not in use. A name in use is refused, never replaced. Duplicate and rename need it; remove refuses it. A design holds at most 32 shots.; default: ` null ` |
+| ` new_name ` | ` string \| null ` | No | The name for the copy or the renamed shot: 1 to 128 bytes, without spaces at either end or control characters, and not in use. A name in use is refused, never replaced. Duplicate and rename need it; remove refuses it. A design holds at most 32 shots. default: ` null ` |
 
 
 ### Exact Input JSON Schema
@@ -73,10 +69,10 @@ What \`render.shot.duplicate\`, \`render.shot.rename\` and \`render.shot.remove\
 | ` captured_jobs_unchanged ` | ` boolean ` | Yes | Always true: captured render results are kept. |
 | ` engineering_properties_unchanged ` | ` boolean ` | Yes | Always true: the design's engineering data doesn't change. |
 | ` name ` | ` string \| null ` | Yes | The copy's or the renamed shot's name; \`null\` after a removal. |
-| ` operation ` | ` ShotOperation ` | Yes |  |
+| ` operation ` | [` ShotOperation `](#output-json-schema-type-shotoperation) | Yes |  |
 | ` resources_preserved ` | ` boolean ` | Yes | Always true: the resources the shot uses are kept. |
 | ` source ` | ` string ` | Yes | The shot's name before the change. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -85,11 +81,11 @@ What \`render.shot.duplicate\`, \`render.shot.rename\` and \`render.shot.remove\
 
 ### Referenced types
 
-#### ` ShotOperation `
+#### Output JSON Schema type ShotOperation
 
 ` string `
 
-What was done to the shot.; enum: ` ["duplicate", "rename", "remove"] `
+What was done to the shot. enum: ` ["duplicate", "rename", "remove"] `
 
 
 ### Exact Output JSON Schema

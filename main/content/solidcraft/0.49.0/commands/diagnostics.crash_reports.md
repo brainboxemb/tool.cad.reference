@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.49.0/commands/diagnostics.crash_reports.html"
 }
 
-Crash Reports
-
-[Registry JSON](../../../../solidcraft/0.49.0/commands/diagnostics.crash_reports.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/diagnostics.crash_reports.json)
+[Registry JSON](../../../../solidcraft/0.49.0/commands/diagnostics.crash_reports.json) · [Exact engine.describe JSON](../../../../solidcraft/0.49.0/describe/diagnostics.crash_reports.json)
 
 ## Input JSON Schema
 
@@ -20,7 +16,7 @@ List this computer's crash reports, newest first. They stay on this computer and
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` limit ` | ` integer \| null ` | No | How many reports to list, newest first. Default: 20; at most 1000 are listed, whatever the limit.; default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
+| ` limit ` | ` integer \| null ` | No | How many reports to list, newest first. Default: 20; at most 1000 are listed, whatever the limit. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
 
 
 ### Exact Input JSON Schema
@@ -56,9 +52,9 @@ What \`diagnostics.crash\_reports\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` dir ` | ` string ` | Yes | The crash report folder on this computer. |
-| ` reports ` | ` array<Summary> ` | Yes | The reports, newest first. |
+| ` reports ` | ` array ` of ([` Summary `](#output-json-schema-type-summary)) | Yes | The reports, newest first. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -67,11 +63,11 @@ What \`diagnostics.crash\_reports\` returns.
 
 ### Structure: ` reports `
 
-- ` Array item ` — ` Summary `
+- ` Array item ` — [` Summary `](#output-json-schema-type-summary)
 
 ### Referenced types
 
-#### ` Summary `
+#### Output JSON Schema type Summary
 
 ` object `
 
@@ -80,7 +76,7 @@ One report, as listed (and as \`diagnostics.crash\_reports\` describes it, #1090
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` command ` | ` string \| null ` | Yes | The command running when it happened, if one was. |
-| ` count ` | ` integer ` | Yes | Times it happened.; minimum: ` 0 `; format: ` "uint64" ` |
+| ` count ` | ` integer ` | Yes | Times it happened. minimum: ` 0 `; format: ` "uint64" ` |
 | ` id ` | ` string ` | Yes | The report's id, which \`diagnostics.crash\_report\` reads. |
 | ` kind ` | ` string ` | Yes | \`command\_panic\`, \`panic\`, \`kernel\_panic\_recovered\` or \`unclean\_exit\`. |
 | ` message ` | ` string ` | Yes | The internal error's message. |

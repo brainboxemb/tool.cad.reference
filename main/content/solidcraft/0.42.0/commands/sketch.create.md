@@ -8,11 +8,7 @@
   "url": "/solidcraft/0.42.0/commands/sketch.create.html"
 }
 
-Create Sketch
-
-[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.create.json)
-
-[Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.create.json)
+[Registry JSON](../../../../solidcraft/0.42.0/commands/sketch.create.json) · [Exact engine.describe JSON](../../../../solidcraft/0.42.0/describe/sketch.create.json)
 
 ## Input JSON Schema
 
@@ -20,102 +16,102 @@ The keys of a \`sketch.create\` call.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` activate_part ` | ` boolean \| null ` | No | Only on a face of a body of another component than the active one: activate that component at the picked placement first, as \`component.activate\` would, and make the sketch there. It stays active afterwards and the reply's \`activated\` names it. Default: false.; default: ` null ` |
-| ` face ` | ` InsidePlane ` | No | Refused: it belongs inside \`plane\`. |
-| ` flip ` | ` Flip \| null ` | No | Not on a face: sketch the plane from its other side, so the normal and the default extrude direction are reversed. Default: false. |
-| ` frame ` | ` Frame \| null ` | No | Which coordinates an explicit plane is in. Default: world. Only for an explicit plane \`\{origin, x\_dir, y\_dir\}\`; the reply's \`frame\` says which, with a \`note\` when the active component is moved or turned.; default: ` null ` |
-| ` name ` | ` string \| null ` | No | The sketch's name. Default: numbered.; default: ` null ` |
-| ` offset ` | ` LengthExpr \| null ` | No | Move the plane this far along its normal (mm or a length expression), before \`flip\`. |
-| ` origin ` | ` InsidePlane ` | No | Refused: it belongs inside \`plane\`. |
-| ` plane ` | ` SketchPlane ` | No | The plane to sketch on: XY, XZ or YZ (also Top, Front, Right), a construction plane's name or id, a picked planar face \`\{face: \[x, y, z\], body?, index?, path?, fixed?\}\`, or an explicit plane \`\{origin?, x\_dir, y\_dir\}\` in mm. Default: XY. On XY, the sketch's x and y run along world +X and +Y; on XZ, +X and -Z; on YZ, +Y and +Z. A face of a sheet metal body attaches to its panel instead, in the flat pattern's coordinates; \`fixed: true\` keeps the plane where the face is now. A named plane is the active component's own. |
-| ` project_edges ` | ` boolean \| null ` | No | Only on a picked face: project the face's edges into the sketch. Default: the session's Auto Project setting.; default: ` null ` |
-| ` x_dir ` | ` InsidePlane ` | No | Refused: it belongs inside \`plane\`. |
-| ` y_dir ` | ` InsidePlane ` | No | Refused: it belongs inside \`plane\`. |
+| ` activate_part ` | ` boolean \| null ` | No | Only on a face of a body of another component than the active one: activate that component at the picked placement first, as \`component.activate\` would, and make the sketch there. It stays active afterwards and the reply's \`activated\` names it. Default: false. default: ` null ` |
+| ` face ` | [` InsidePlane `](#input-json-schema-type-insideplane) | No | Refused: it belongs inside \`plane\`. |
+| ` flip ` | [` Flip `](#input-json-schema-type-flip) \| ` null ` | No | Not on a face: sketch the plane from its other side, so the normal and the default extrude direction are reversed. Default: false. |
+| ` frame ` | [` Frame `](#input-json-schema-type-frame) \| ` null ` | No | Which coordinates an explicit plane is in. Default: world. Only for an explicit plane \`\{origin, x\_dir, y\_dir\}\`; the reply's \`frame\` says which, with a \`note\` when the active component is moved or turned. default: ` null ` |
+| ` name ` | ` string \| null ` | No | The sketch's name. Default: numbered. default: ` null ` |
+| ` offset ` | [` LengthExpr `](#input-json-schema-type-lengthexpr) \| ` null ` | No | Move the plane this far along its normal (mm or a length expression), before \`flip\`. |
+| ` origin ` | [` InsidePlane `](#input-json-schema-type-insideplane) | No | Refused: it belongs inside \`plane\`. |
+| ` plane ` | [` SketchPlane `](#input-json-schema-type-sketchplane) | No | The plane to sketch on: XY, XZ or YZ (also Top, Front, Right), a construction plane's name or id, a picked planar face \`\{face: \[x, y, z\], body?, index?, path?, fixed?\}\`, or an explicit plane \`\{origin?, x\_dir, y\_dir\}\` in mm. Default: XY. On XY, the sketch's x and y run along world +X and +Y; on XZ, +X and -Z; on YZ, +Y and +Z. A face of a sheet metal body attaches to its panel instead, in the flat pattern's coordinates; \`fixed: true\` keeps the plane where the face is now. A named plane is the active component's own. |
+| ` project_edges ` | ` boolean \| null ` | No | Only on a picked face: project the face's edges into the sketch. Default: the session's Auto Project setting. default: ` null ` |
+| ` x_dir ` | [` InsidePlane `](#input-json-schema-type-insideplane) | No | Refused: it belongs inside \`plane\`. |
+| ` y_dir ` | [` InsidePlane `](#input-json-schema-type-insideplane) | No | Refused: it belongs inside \`plane\`. |
 
 
 ### Structure: ` flip `
 
-- ` anyOf 1 ` — ` Flip `
+- ` anyOf 1 ` — [` Flip `](#input-json-schema-type-flip)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` frame `
 
-- ` anyOf 1 ` — ` Frame `
+- ` anyOf 1 ` — [` Frame `](#input-json-schema-type-frame)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` offset `
 
-- ` anyOf 1 ` — ` LengthExpr `
+- ` anyOf 1 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` null `
 
 ### Referenced types
 
-#### ` Flip `
+#### Input JSON Schema type Flip
 
-` boolean \| string `
+` boolean ` \| ` string `
 
 false keeps the plane's own side; true turns it about its y axis (about x when y does not point upward) so the sketch's y axis stays upward; "x" or "y" (any case) turns it about that axis of the plane.
 
 - ` anyOf 1 ` — ` boolean `
 - ` anyOf 2 ` — ` string `: pattern: ` "^[xXyY]$" `
 
-#### ` Frame `
+#### Input JSON Schema type Frame
 
 ` string `
 
-Which coordinates an explicit plane is in: \`world\` (the default) or the active component's own, \`component\`.; enum: ` ["world", "component"] `
+Which coordinates an explicit plane is in: \`world\` (the default) or the active component's own, \`component\`. enum: ` ["world", "component"] `
 
 
-#### ` InsidePlane `
+#### Input JSON Schema type InsidePlane
 
 ` not specified `
 
 Not taken here, in any form: the call is refused, and the message says where it belongs. Put it inside \`plane\`.
 
 
-#### ` LengthExpr `
+#### Input JSON Schema type LengthExpr
 
-` number \| string `
+` number ` \| ` string `
 
 A length: a number in the design's length unit, or an expression such as "w / 2" or "30 mm".
 
 - ` anyOf 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: minLength: ` 1 `; maxLength: ` 4096 `; pattern: ` "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]" `
 
-#### ` Point3 `
+#### Input JSON Schema type Point3
 
-` array<number> \| object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array<number> `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` y ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
     - ` z ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
-#### ` SketchPlane `
+#### Input JSON Schema type SketchPlane
 
-` string \| integer \| object \| object `
+` string ` \| ` integer ` \| ` object ` \| ` object `
 
 A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's name or feature id, a picked planar face \{"face": \[x, y, z\], "body"?, "index"?, "path"?, "fixed"?\}, or an explicit plane \{"origin"?, "x\_dir", "y\_dir"\}: two directions \[x, y, z\] that aren't parallel and an origin in mm, numbers only (default: the origin).
 
 - ` anyOf 1 ` — ` string `
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
 - ` anyOf 3 ` — ` object `
-    - ` body ` — ` string `: Goes with \`index\`: give both or neither.; minLength: ` 1 `
-    - ` face ` — ` Point3 ` (required in this object)
+    - ` body ` — ` string `: Goes with \`index\`: give both or neither. minLength: ` 1 `
+    - ` face ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
     - ` fixed ` — ` boolean `
-    - ` index ` — ` integer `: Goes with \`body\`: give both or neither.; minimum: ` 0 `
-    - ` path ` — ` array<integer> `: maxItems: ` 64 `
+    - ` index ` — ` integer `: Goes with \`body\`: give both or neither. minimum: ` 0 `
+    - ` path ` — ` array ` of (` integer `): maxItems: ` 64 `
         - ` Array item ` — ` integer `: minimum: ` 1 `
 - ` anyOf 4 ` — ` object `
-    - ` origin ` — ` Point3 \| null `
-        - ` anyOf 1 ` — ` Point3 `
+    - ` origin ` — [` Point3 `](#input-json-schema-type-point3) \| ` null `
+        - ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
         - ` anyOf 2 ` — ` null `
-    - ` x_dir ` — ` Point3 ` (required in this object)
-    - ` y_dir ` — ` Point3 ` (required in this object)
+    - ` x_dir ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
+    - ` y_dir ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
 
 ### Exact Input JSON Schema
 
@@ -374,29 +370,29 @@ What \`sketch.create\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` attachment ` | ` Attachment \| null ` | Yes | How the sketch is attached to its plane. |
+| ` attachment ` | [` Attachment `](#output-json-schema-type-attachment) \| ` null ` | Yes | How the sketch is attached to its plane. |
 | ` name ` | ` string ` | Yes | Its name. |
 | ` projected ` | ` string \| null ` | Yes | On a face, the link id of the face's projected edges; null when none were projected. |
-| ` sketch ` | ` integer ` | Yes | The new sketch's feature id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` activated ` | ` Activated \| null ` | No | With \`activate\_part\`, when it made another component active. |
-| ` frame ` | ` Frame \| null ` | No | For an explicit plane: which coordinates it was read in. |
+| ` sketch ` | ` integer ` | Yes | The new sketch's feature id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` activated ` | [` Activated `](#output-json-schema-type-activated) \| ` null ` | No | With \`activate\_part\`, when it made another component active. |
+| ` frame ` | [` Frame `](#output-json-schema-type-frame) \| ` null ` | No | For an explicit plane: which coordinates it was read in. |
 | ` note ` | ` string \| null ` | No | With a world \`frame\`, when the active component is moved or turned: that the plane was stored at its world place in the component. |
-| ` param_warnings ` | ` array<string> ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` activated `
 
-- ` anyOf 1 ` — ` Activated `
+- ` anyOf 1 ` — [` Activated `](#output-json-schema-type-activated)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` attachment `
 
-- ` anyOf 1 ` — ` Attachment `
+- ` anyOf 1 ` — [` Attachment `](#output-json-schema-type-attachment)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` frame `
 
-- ` anyOf 1 ` — ` Frame `
+- ` anyOf 1 ` — [` Frame `](#output-json-schema-type-frame)
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` param_warnings `
@@ -405,7 +401,7 @@ What \`sketch.create\` returns.
 
 ### Referenced types
 
-#### ` Activated `
+#### Output JSON Schema type Activated
 
 ` object `
 
@@ -413,22 +409,22 @@ The component \`activate\_part\` made active.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` component ` | ` integer ` | Yes | The component, by id.; minimum: ` 0 `; format: ` "uint64" ` |
-| ` path ` | ` array<integer> ` | Yes | The placement's occurrence path (empty at the root). |
+| ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
+| ` path ` | ` array ` of (` integer `) | Yes | The placement's occurrence path (empty at the root). |
 
 
-#### ` Attachment `
-
-` string `
-
-How a new sketch is attached to its plane: \`exact\_face\`, \`sheet\_face\`, \`internal\_legacy\_face\` or \`fixed\`.; enum: ` ["exact_face", "sheet_face", "internal_legacy_face", "fixed"] `
-
-
-#### ` Frame `
+#### Output JSON Schema type Attachment
 
 ` string `
 
-Which coordinates an explicit plane is in: \`world\` (the default) or the active component's own, \`component\`.; enum: ` ["world", "component"] `
+How a new sketch is attached to its plane: \`exact\_face\`, \`sheet\_face\`, \`internal\_legacy\_face\` or \`fixed\`. enum: ` ["exact_face", "sheet_face", "internal_legacy_face", "fixed"] `
+
+
+#### Output JSON Schema type Frame
+
+` string `
+
+Which coordinates an explicit plane is in: \`world\` (the default) or the active component's own, \`component\`. enum: ` ["world", "component"] `
 
 
 ### Exact Output JSON Schema
