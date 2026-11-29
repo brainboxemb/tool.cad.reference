@@ -1,0 +1,28 @@
+name: Historical SolidCraft capture
+on:
+  push:
+    branches: [issue/6-historical-capture]
+permissions:
+  contents: write
+  packages: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Capture and verify both immutable runtimes
+        run: python -m scripts.capture_historical
+      - run: python -m unittest discover -s tests -v
+      - run: python -m cad_reference build --out build/reference
+      - name: Commit only captured evidence to issue branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reference/solidcraft/versions/0.42.0/canonical reference/solidcraft/versions/0.43.0
+          if ! git diff --cached --quiet; then
+            git commit -m "Capture verified SolidCraft 0.42.0 and 0.43.0 registries"
+            git push origin HEAD:refs/heads/issue/6-historical-capture
+          fi

@@ -35,7 +35,13 @@ class ReferenceTests(unittest.TestCase):
             index = json.loads((a / "index.json").read_text())
             versions = {x["version"]: x for x in index["solidcraft"]}
             self.assertTrue({"0.42.0", "0.45.0", "0.48.1", "0.49.0", "0.50.0"} <= versions.keys())
-            self.assertFalse(versions["0.42.0"]["registry"])
+            self.assertEqual(versions["0.42.0"]["registry"], (ROOT / "reference/solidcraft/versions/0.42.0/canonical/commands.json").is_file())
+            if versions["0.42.0"]["registry"]:
+                self.assertTrue((a / "solidcraft/0.42.0/HISTORICAL_SOURCE.md").is_file())
+            if "0.43.0" in versions:
+                self.assertTrue(versions["0.43.0"]["registry"])
+                self.assertEqual(versions["0.43.0"]["compared_to"], "0.42.0")
+                self.assertEqual(versions["0.45.0"]["compared_to"], "0.43.0")
             self.assertEqual(len(json.loads((a / "solidcraft/0.50.0/index.json").read_text())), 930)
             self.assertTrue((a / "solidcraft/0.50.0/commands/solid.box.json").is_file())
             self.assertTrue(any((a / "solidcraft/0.50.0").glob("changes-from-*.json")))

@@ -4,10 +4,13 @@ Imported byte-for-byte from [Forge main at 11d876a](https://github.com/brainboxe
 
 | Version | Evidence |
 | --- | --- |
-| [0.42.0](versions/0.42.0/SOURCE.md) | Historical Markdown only; no canonical JSON |
+| [0.42.0](versions/0.42.0/SOURCE.md) | Historical Markdown; new capture kept in canonical/ |
+| 0.43.0 | New runtime capture (not the removed migration note) |
 | [0.45.0](versions/0.45.0/SOURCE.md) | Complete registry |
 | [0.48.1](versions/0.48.1/SOURCE.md) | Complete registry |
 | [0.49.0](versions/0.49.0/SOURCE.md) | Complete registry + targeted describe |
 | [0.50.0](versions/0.50.0/SOURCE.md) | Complete registry + targeted describe |
 
-The removed noncanonical 0.43.0 migration is deliberately not recreated. Existing notes and original catalogs are preserved as imported evidence. New automated diffs use exact JSON registry fields only; 0.42.0 is excluded. Describe snapshots are retained separately; their automated comparison is follow-up work.
+The removed noncanonical 0.43.0 migration is deliberately not recreated. Existing notes and original catalogs are preserved as imported evidence. New automated diffs use exact JSON registry fields only; the historic 0.42.0 Markdown is never used as a registry. The 0.42.0 canonical capture, when present, has its own SOURCE.md. Describe snapshots are retained separately; their automated comparison is follow-up work.
+
+Reproduce the two historical captures from the repository root with `python -m scripts.capture_historical`. Existing captures are verified, never overwritten.
