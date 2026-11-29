@@ -34,7 +34,11 @@ def detail(base, backend, version, record, versions, target, page):
         body.append(f'<p><a href="../describe/{escape(key)}.json">Exact engine.describe response (JSON)</a></p>')
         for field in ("input", "output"):
             if field in contract:
-                body.append(f'<h3>{field.title()} JSON Schema</h3><pre>{formatted(contract[field])}</pre>')
+                body.append(f"<h3>{field.title()} JSON Schema</h3>")
+                if contract[field] is None:
+                    body.append("<p>Upstream returned null: no typed schema is published for this field.</p>")
+                else:
+                    body.append(f"<pre>{formatted(contract[field])}</pre>")
     else:
         body.append("<p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p>")
     body.append("<h2>Other versions</h2><ul>")
