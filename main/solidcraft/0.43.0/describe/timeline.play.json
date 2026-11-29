@@ -1,0 +1,56 @@
+[
+  {
+    "id": "timeline.play",
+    "input": {
+      "$defs": {
+        "PlaybackAction": {
+          "description": "Display-only timeline playback requests. The connected UI owns the animation clock.",
+          "enum": [
+            "toggle",
+            "play",
+            "stop"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/PlaybackAction",
+          "default": "toggle",
+          "description": "Omit to toggle; explicit play/stop requests are idempotent."
+        }
+      },
+      "title": "TimelinePlayParams",
+      "type": "object"
+    },
+    "label": "Play History",
+    "output": {
+      "$defs": {
+        "PlaybackAction": {
+          "description": "Display-only timeline playback requests. The connected UI owns the animation clock.",
+          "enum": [
+            "toggle",
+            "play",
+            "stop"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/PlaybackAction",
+          "description": "Validated display request. A connected UI applies it; a headless engine has no clock."
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "TimelinePlayResult",
+      "type": "object"
+    },
+    "params": "action?: toggle|play|stop (default toggle) \u2192 action: validated display request; the connected UI plays from the marker to the end with a half-second pause per rebuilt step. Headless callers only validate the request; no dialog, document edit or animation clock is created"
+  }
+]

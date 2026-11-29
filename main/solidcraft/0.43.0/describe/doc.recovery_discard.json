@@ -1,0 +1,65 @@
+[
+  {
+    "id": "doc.recovery_discard",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Delete one autosaved design, or all of them.",
+      "properties": {
+        "all": {
+          "default": null,
+          "description": "Delete every entry left by an app that is no longer running. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "dir": {
+          "default": null,
+          "description": "The recovery folder. Default: the app's own; a blank value, or one of 4096 bytes or more, counts as no value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "default": null,
+          "description": "The entry to delete: an `id` from `doc.recovery_list`. Needed unless `all` is true, and\nignored then.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "title": "RecoveryDiscardParams",
+      "type": "object"
+    },
+    "label": "Discard Recovered Design",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `doc.recovery_discard` returns.",
+      "properties": {
+        "discarded": {
+          "description": "The ids deleted.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "discarded"
+      ],
+      "title": "RecoveryDiscardResult",
+      "type": "object"
+    },
+    "params": "id, or all: true; dir?"
+  }
+]

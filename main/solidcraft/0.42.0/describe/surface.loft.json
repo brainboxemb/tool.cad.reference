@@ -1,0 +1,647 @@
+[
+  {
+    "id": "surface.loft",
+    "input": {
+      "$defs": {
+        "LoftRails": {
+          "description": "Guide rails (the command checks how many a loft takes), each {\"sketch\": the sketch its curves are in, \"curves\": its curve ids in order, 1 to 1000 (one id may be given as text)}. Sketch sections only, both ends g0.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "curves": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 1000,
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                ]
+              },
+              "sketch": {
+                "$ref": "#/$defs/SketchRef"
+              }
+            },
+            "required": [
+              "sketch",
+              "curves"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "Point2": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+        },
+        "Point3": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "z": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+        },
+        "Profiles": {
+          "anyOf": [
+            {
+              "pattern": "^[Aa][Ll][Ll]$",
+              "type": "string"
+            },
+            {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "items": {
+                "maximum": 18446744073709551615,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 10000,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "items": {
+                "properties": {
+                  "point": {
+                    "$ref": "#/$defs/Point2"
+                  }
+                },
+                "required": [
+                  "point"
+                ],
+                "type": "object"
+              },
+              "maxItems": 10000,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  {
+                    "properties": {
+                      "curves": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "items": {
+                              "type": "string"
+                            },
+                            "minItems": 1,
+                            "type": "array"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "curves"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "not": {
+                      "required": [
+                        "curves"
+                      ]
+                    },
+                    "properties": {
+                      "loops": {
+                        "items": {
+                          "properties": {
+                            "curves": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "minItems": 1,
+                                  "type": "array"
+                                }
+                              ]
+                            },
+                            "outer": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "curves"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "loops"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "maxItems": 10000,
+              "minItems": 1,
+              "not": {
+                "items": {
+                  "required": [
+                    "point"
+                  ],
+                  "type": "object"
+                }
+              },
+              "type": "array"
+            },
+            {
+              "anyOf": [
+                {
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "whole_boundaries"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "not": {
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "whole_boundaries"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  "properties": {
+                    "offset_boundaries": {
+                      "items": {
+                        "maxLength": 512,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "maxItems": 128,
+                      "minItems": 1,
+                      "type": "array",
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "offset_boundaries"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "not": {
+                    "required": [
+                      "offset_boundaries"
+                    ]
+                  },
+                  "properties": {
+                    "associations": {
+                      "items": {
+                        "maxLength": 512,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "maxItems": 128,
+                      "minItems": 1,
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "type": {
+                      "enum": [
+                        "offset_boundaries"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "associations"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "description": "Internal selections written by the app."
+            }
+          ],
+          "description": "Which sketch profiles to use: \"all\" (the default, any case), an index, or a list of indices, of {\"point\": [x, y]} inside a profile, or of curve selections (a list of curve ids, {\"curves\": [ids]} or {\"loops\": [...]}). Picks by index or point are stored by the curves around the profile."
+        },
+        "RailFit": {
+          "description": "How guide rails reshape the profile: scale (the default) grows and shrinks it evenly with the distance from the path to the rail (between the rails); stretch only across to the rail (between the rails). Matching ignores case.",
+          "enum": [
+            "scale",
+            "stretch"
+          ],
+          "type": "string"
+        },
+        "SketchRef": {
+          "description": "A sketch's feature id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "StringList": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10000,
+              "type": "array"
+            }
+          ],
+          "description": "A name, or a list of names."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "A surface body through sections in order, ruled between two and smooth through three or more,\nwith no caps. One undo step.",
+      "properties": {
+        "body_name": {
+          "default": null,
+          "description": "The new body's name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "body_names": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StringList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Names for the new bodies, in order."
+        },
+        "continuity": {
+          "description": "How much of the surface at the first and at the last section the loft repeats: g0 (the default), g1 the tangent plane, g2 also the curvature, g3 also how that curvature changes.",
+          "items": {
+            "pattern": "^\\s*[gG][0-3]\\s*$",
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "crown": {
+          "description": "How full each end leaves, -0.9 flattest to 3 fullest. Default: 0 at both.",
+          "items": {
+            "maximum": 3.0,
+            "minimum": -0.9,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "name": {
+          "default": null,
+          "description": "The feature's name in the timeline.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "participants": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StringList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The bodies taking part, each an existing body or `*`; what that changes depends on the\nfeature."
+        },
+        "rail_fit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RailFit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How the rails reshape the sections. Default: scale. Used only with `rails`."
+        },
+        "rails": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LoftRails"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sections": {
+          "description": "The sections in order, 2 to 50, all open or all closed. Each is one chain: {\"sketch\", \"curves\"?, \"profiles\"?} (a profile without holes, or curves meeting end to end) or {\"body\", \"edges\"} (points on a chain of a body's edges; the face the chain bounds is the surface that end repeats).",
+          "items": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "curves": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "items": {
+                          "type": "string"
+                        },
+                        "maxItems": 1000,
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "profiles": {
+                    "$ref": "#/$defs/Profiles"
+                  },
+                  "sketch": {
+                    "$ref": "#/$defs/SketchRef"
+                  }
+                },
+                "required": [
+                  "sketch"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "body": {
+                    "type": "string"
+                  },
+                  "edges": {
+                    "items": {
+                      "$ref": "#/$defs/Point3"
+                    },
+                    "maxItems": 10000,
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "body",
+                  "edges"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "maxItems": 50,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "sections"
+      ],
+      "title": "SurfaceLoftParams",
+      "type": "object"
+    },
+    "label": "Surface Loft",
+    "output": {
+      "$defs": {
+        "FeatureNotice": {
+          "description": "Something a feature's result tells the user without stopping them, with an action to take.",
+          "properties": {
+            "action": {
+              "$ref": "#/$defs/NoticeAction",
+              "description": "The command that changes the feature as the notice offers."
+            },
+            "contact": {
+              "description": "How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don't hold).",
+              "type": "string"
+            },
+            "message": {
+              "description": "The text to show.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "message",
+            "contact",
+            "action"
+          ],
+          "type": "object"
+        },
+        "NoticeAction": {
+          "description": "A command a notice offers to run.",
+          "properties": {
+            "command": {
+              "description": "The command's id.",
+              "type": "string"
+            },
+            "label": {
+              "description": "The action's label.",
+              "type": "string"
+            },
+            "params": {
+              "description": "Its parameters."
+            }
+          },
+          "required": [
+            "label",
+            "command",
+            "params"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What a feature command returns.",
+      "properties": {
+        "bodies": {
+          "description": "Every body after the feature.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "changed_bodies": {
+          "description": "Bodies that were there before and now have other geometry.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "created_bodies": {
+          "description": "The bodies the feature made.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "feature": {
+          "description": "The new feature's id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ms": {
+          "description": "How long the feature took to evaluate, in milliseconds.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The new feature's name.",
+          "type": "string"
+        },
+        "notice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FeatureNotice"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body."
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "removed_bodies": {
+          "description": "Bodies that are gone.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "warning": {
+          "description": "A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "feature",
+        "name",
+        "bodies",
+        "created_bodies",
+        "changed_bodies",
+        "removed_bodies",
+        "warning",
+        "ms"
+      ],
+      "title": "FeatureResult",
+      "type": "object"
+    },
+    "params": "sections: [{sketch, curves?: [curve ids], profiles?} | {body, edges: [[x,y,z]]}] (2\u202650 in order; each one chain: a profile without holes, or curves meeting end to end; all open or all closed; a body edge chain takes the face the chain bounds as the surface the end repeats); continuity?: [g0|g1|g2|g3, g0|g1|g2|g3] (each end, default g0: how much of the surface at the first and last section the loft repeats \u2014 the tangent plane, the curvature, or how that curvature changes); crown?: [number, number] (default 0: how full each end leaves, -0.9 flattest to 3 fullest); rails?, rail_fit? (as solid.loft; sketch sections only, both ends g0); name?, body_name? (a surface body: ruled between two sections, smooth through three or more; no caps)"
+  }
+]

@@ -1,0 +1,95 @@
+[
+  {
+    "id": "sketch.cancel",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "restore_marker": {
+          "description": "Restore the temporary editor marker (default true). False transfers it directly to\nanother editor without rebuilding the intermediate timeline.",
+          "type": "boolean"
+        }
+      },
+      "title": "ExitParams",
+      "type": "object"
+    },
+    "label": "Cancel Sketch",
+    "output": {
+      "$defs": {
+        "CancelResult": {
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "param_warnings": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "removed": {
+              "type": "boolean"
+            },
+            "sketch": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "sketch",
+            "removed"
+          ],
+          "type": "object"
+        },
+        "Cancelled": {
+          "description": "The sheet Cancel reply names its exact drawing, sheet, view (a view's sketch only) and sketch\nby encoded ids.",
+          "properties": {
+            "drawing": {
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "removed": {
+              "type": "boolean"
+            },
+            "sheet": {
+              "type": "string"
+            },
+            "sketch": {
+              "type": "string"
+            },
+            "view": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "drawing",
+            "sheet",
+            "sketch",
+            "removed"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CancelResult"
+        },
+        {
+          "$ref": "#/$defs/Cancelled"
+        }
+      ],
+      "description": "The one Cancel command reports the active receiver's existing reply, without\nconverting model feature ids into drawing object ids or adding a wire tag.",
+      "title": "CancelResult"
+    },
+    "params": "Leaves the sketch without keeping what changed since it was created or opened for editing: the design goes back to how it was then (a new sketch is removed), as one step that Undo brings back. Refused when the undo history no longer leads back to that point (use Undo instead). restore_marker?: bool (default true); false transfers the temporary marker to another editor"
+  }
+]

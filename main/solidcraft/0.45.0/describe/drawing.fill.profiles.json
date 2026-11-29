@@ -1,0 +1,90 @@
+[
+  {
+    "id": "drawing.fill.profiles",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "sketch": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sketch"
+      ],
+      "title": "ProfileParams",
+      "type": "object"
+    },
+    "label": "List Fill Profiles",
+    "output": {
+      "$defs": {
+        "Boundary": {
+          "additionalProperties": false,
+          "properties": {
+            "holes": {
+              "items": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "outer": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "outer",
+            "holes"
+          ],
+          "type": "object"
+        },
+        "Profiles": {
+          "description": "Current certified whole-profile choices; identities are saved instead of indices.",
+          "properties": {
+            "boundaries": {
+              "items": {
+                "$ref": "#/$defs/Boundary"
+              },
+              "type": "array"
+            },
+            "uncertified": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "boundaries",
+            "uncertified"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "drawing": {
+          "type": "string"
+        },
+        "fill_profiles": {
+          "$ref": "#/$defs/Profiles"
+        },
+        "sketch": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "drawing",
+        "sketch",
+        "fill_profiles"
+      ],
+      "title": "ProfileChoices",
+      "type": "object"
+    },
+    "params": "sketch: exact sheet-sketch id. Lists certified complete outer-and-hole curve identities and counts uncertified profiles. Incomplete or inexact source conversion refuses. Read-only; ordinary sketch inspection remains available separately."
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "component.unlock",
+    "input": {
+      "$defs": {
+        "ComponentRef": {
+          "description": "A component's id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Remove the rigid joints that hold a component's contents together (an imported assembly's\nrigid group), so its parts move and take joints one by one. Refused for the design and when\nnothing holds the contents together.",
+      "properties": {
+        "component": {
+          "$ref": "#/$defs/ComponentRef",
+          "description": "The component, by id or name."
+        }
+      },
+      "required": [
+        "component"
+      ],
+      "title": "UnlockParams",
+      "type": "object"
+    },
+    "label": "Unlock Contents",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `component.unlock` returns.",
+      "properties": {
+        "component": {
+          "description": "The component, by id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "joints": {
+          "description": "The joints removed, by id.",
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "component",
+        "joints"
+      ],
+      "title": "UnlockResult",
+      "type": "object"
+    },
+    "params": "component: removes the rigid joints that hold its contents together (an imported assembly's rigid group), so its parts move and take joints one by one \u2192 joints (the ids removed)"
+  }
+]

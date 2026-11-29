@@ -1,0 +1,70 @@
+[
+  {
+    "id": "sketch.spline.handles",
+    "input": {
+      "$defs": {
+        "SketchRef": {
+          "description": "A sketch's feature id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Give a fit point spline a tangent handle at each fit point, where the curve already runs.",
+      "properties": {
+        "curve": {
+          "description": "The spline's curve id.",
+          "type": "string"
+        },
+        "sketch": {
+          "$ref": "#/$defs/SketchRef",
+          "description": "The sketch (default: the one being edited)."
+        }
+      },
+      "required": [
+        "curve"
+      ],
+      "title": "SplineHandlesParams",
+      "type": "object"
+    },
+    "label": "Add Tangent Handles",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.spline.handles` returns.",
+      "properties": {
+        "curve": {
+          "description": "The spline's curve id (unchanged).",
+          "type": "string"
+        },
+        "handles": {
+          "description": "The handle point ids, in fit point order.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The sketch's solve: `{solved, dof}`."
+        }
+      },
+      "required": [
+        "curve",
+        "handles",
+        "sketch"
+      ],
+      "title": "SplineHandlesResult",
+      "type": "object"
+    },
+    "params": "curve: fit point spline id: gives it a tangent handle at each fit point (a free point joined to it by a construction line) where the curve already runs, so its shape does not change until a handle is moved; moving a fit point moves the handles nobody has turned with it. In the app a selected spline shows its handles and the first drag of one adds them. Refused for a spline that has handles already, a control point, projected, offset, patterned or equation spline. Returns curve, handles: the handle point ids in fit point order"
+  }
+]

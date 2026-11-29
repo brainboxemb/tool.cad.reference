@@ -1,0 +1,178 @@
+[
+  {
+    "id": "sketch.constraint.parallel",
+    "input": {
+      "$defs": {
+        "Point3": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "z": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+        },
+        "SketchKey": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "A sketch's feature id (a whole number, 0 or more) or its name."
+        },
+        "SketchOperand": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "edge"
+                  ]
+                },
+                {
+                  "required": [
+                    "vertex"
+                  ]
+                }
+              ],
+              "properties": {
+                "body": {
+                  "type": "string"
+                },
+                "edge": {
+                  "$ref": "#/$defs/Point3"
+                },
+                "vertex": {
+                  "$ref": "#/$defs/Point3"
+                }
+              },
+              "type": "object"
+            }
+          ],
+          "description": "A sketch point or curve by its id, or a model edge {\"edge\": [x, y, z], \"body\"?} or vertex {\"vertex\": [x, y, z], \"body\"?}, projected into the sketch first."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Make two lines, or a line and a sketch axis, parallel. Two different lines are needed.",
+      "properties": {
+        "a": {
+          "$ref": "#/$defs/SketchOperand",
+          "description": "A line's id, or `x` / `y` for the sketch's own axis (a curve with that id wins; an axis becomes a linked construction line, reported in `created`), or a model edge."
+        },
+        "b": {
+          "$ref": "#/$defs/SketchOperand",
+          "description": "The other line, as `a`."
+        },
+        "if_redundant": {
+          "default": null,
+          "description": "`refuse` (in any case) refuses the call when the sketch already determines the new\nconstraint, instead of keeping it as a redundant one (any other text keeps it).\nRead only when the constraint turns out redundant.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchKey"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch (default: the one being edited)."
+        }
+      },
+      "required": [
+        "a",
+        "b"
+      ],
+      "title": "ParallelParams",
+      "type": "object"
+    },
+    "label": "Parallel",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.constraint.horizontal_vertical`, `parallel`, `perpendicular`, `collinear`,\n`concentric` and `midpoint` return.",
+      "properties": {
+        "constraint": {
+          "description": "The new constraint's id.",
+          "type": "string"
+        },
+        "determined_by": {
+          "description": "With `redundant`: the constraints that determine it, as \"id (Name)\".",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "redundant": {
+          "description": "`true` when other constraints already determined it: it is kept, shown as redundant (not\nwhen `if_redundant` is `refuse`, which refuses the call instead). Absent otherwise.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "sketch": {
+          "description": "The sketch's solve: `{solved, dof}`."
+        }
+      },
+      "required": [
+        "constraint",
+        "sketch"
+      ],
+      "title": "ConstraintResult",
+      "type": "object"
+    },
+    "params": "a, b: lines or sketch axes (x / y: the sketch's own axes, unless a curve has that id; an axis becomes a linked construction line on it, reported in created); in a 3D sketch, two drawn 3D lines, or a drawn 3D line and an origin plane xy / yz / xz; any of them may be a model edge {edge: [x,y,z], body?} or vertex {vertex: [x,y,z], body?}, projected into the sketch first (reported in created)"
+  }
+]

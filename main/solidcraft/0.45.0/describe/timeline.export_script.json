@@ -1,0 +1,151 @@
+[
+  {
+    "id": "timeline.export_script",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Write the design's history as a command script that rebuilds it (`solidcraft-cli eval` and\n`run` replay it): one step per setting and feature, and a list of what the script leaves out.\nA design with components or joints is refused for now. The design is not changed.",
+      "properties": {
+        "path": {
+          "description": "A file to write the script to, as JSON. Default: none, the script is only returned.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "title": "ExportScriptParams",
+      "type": "object"
+    },
+    "label": "Export Command Script",
+    "output": {
+      "$defs": {
+        "Script": {
+          "description": "A command script. Fields stay in alphabetical order (see [`ScriptAbout`]).",
+          "properties": {
+            "about": {
+              "$ref": "#/$defs/ScriptAbout"
+            },
+            "commands": {
+              "description": "The steps that rebuild the design on an empty one.",
+              "items": {
+                "$ref": "#/$defs/ScriptStep"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "about",
+            "commands"
+          ],
+          "type": "object"
+        },
+        "ScriptAbout": {
+          "description": "Where a script came from and how to replay it. Fields stay in alphabetical order: a script file\nis written from this type, and its keys have always been sorted.",
+          "properties": {
+            "design": {
+              "description": "The design's name.",
+              "type": "string"
+            },
+            "format": {
+              "description": "The design file format the `timeline.add` steps hold features in.",
+              "type": "string"
+            },
+            "replay": {
+              "description": "How to replay the script.",
+              "type": "string"
+            },
+            "version": {
+              "description": "The version of SolidCraft that wrote it.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "design",
+            "format",
+            "replay",
+            "version"
+          ],
+          "type": "object"
+        },
+        "ScriptStep": {
+          "description": "One step of a command script.",
+          "properties": {
+            "command": {
+              "description": "The command the step runs.",
+              "type": "string"
+            },
+            "params": {
+              "description": "Its parameters."
+            }
+          },
+          "required": [
+            "command",
+            "params"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `timeline.export_script` returns.",
+      "properties": {
+        "absolute_path": {
+          "description": "With `path`: the file written as an absolute path (a relative `path` resolved against the\nfolder SolidCraft runs in; on Linux and macOS a `..` is kept, as a symbolic link before\nit would make removing it name another file). Left out when it can't be worked out: in browser storage,\nor when that folder's name isn't valid UTF-8.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bytes": {
+          "description": "With `path`: the size of the file written, in bytes.",
+          "format": "uint",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "omitted": {
+          "description": "What the script leaves out (appearances, folders, views, configurations a replay cannot rebuild, print-face\nassignments\u2026).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "path": {
+          "description": "The file written, as the call's `path` gave it, or null.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "script": {
+          "$ref": "#/$defs/Script",
+          "description": "The script."
+        },
+        "steps": {
+          "description": "How many steps it has.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "omitted",
+        "path",
+        "script",
+        "steps"
+      ],
+      "title": "ExportScriptResult",
+      "type": "object"
+    },
+    "params": "path?: write the script to this file \u2192 script: {commands: [...]} that rebuilds the design (solidcraft-cli eval/run), steps, path (as given), absolute_path (with path: the file written as an absolute path, left out when it can't be worked out), bytes (with path: the size of the file written), omitted: what the script leaves out (appearances, folders, views, configurations a replay cannot rebuild, print-face assignments); components and assemblies are not supported yet"
+  }
+]

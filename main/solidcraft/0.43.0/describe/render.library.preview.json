@@ -1,0 +1,76 @@
+[
+  {
+    "id": "render.library.preview",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Read a library surface's original base-colour map, as PNG bytes checked against their\nrecorded hash. This is the source picture, not a render of the material. It needs a build\nwith the bundled render library.",
+      "properties": {
+        "id": {
+          "description": "The surface's id: `SURF-` and its number, as `render.library.list` gives it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "LibraryPreviewParams",
+      "type": "object"
+    },
+    "label": "Inspect Original Surface Map",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `render.library.preview` returns: a surface's original base-colour map.",
+      "properties": {
+        "bytes": {
+          "description": "The PNG file's bytes, each 0 to 255.",
+          "items": {
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "document_changed": {
+          "description": "Always false.",
+          "type": "boolean"
+        },
+        "fidelity": {
+          "description": "Always `authored_base_color_source_map_not_a_render`: the source picture, not a render.",
+          "type": "string"
+        },
+        "id": {
+          "description": "The surface's id.",
+          "type": "string"
+        },
+        "mime": {
+          "description": "Always `image/png`.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sha256": {
+          "description": "The picture's SHA-256, in hex.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "mime",
+        "sha256",
+        "bytes",
+        "fidelity",
+        "document_changed"
+      ],
+      "title": "LibraryPreview",
+      "type": "object"
+    },
+    "params": "id: SURF-*. Returns bounded hash-verified original base-color PNG bytes and source-map fidelity label, not a rendered material thumbnail. No external paths, rendering or document edits."
+  }
+]
