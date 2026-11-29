@@ -41,6 +41,11 @@ def verify(site, out):
                     visit("solidcraft/0.50.0/", "catalog")
                     sidebar = page.locator(".reference-sidebar")
                     assert sidebar.count() == 1
+                    nav = sidebar.locator("details")
+                    assert nav.evaluate("(e) => e.open") == (size == "desktop")
+                    if size == "mobile":
+                        assert sidebar.bounding_box()["height"] < 65
+                        nav.locator("summary").click()
                     sidebar.locator('a[href*="?namespace=solid#commands"]').click()
                     page.wait_for_url("**/?namespace=solid#commands")
                     assert page.locator("#namespace").input_value() == "solid"
@@ -59,6 +64,15 @@ def verify(site, out):
                     assert raw.count() == 1
                     assert page.request.get(raw.evaluate("(e) => e.href")).ok
                     visit("solidcraft/0.50.0/commands/solid.box.html", "box")
+                    type_link = page.locator('#input .field-table a[href="#input-json-schema-type-lengthexpr"]').first
+                    type_link.click()
+                    page.wait_for_function("location.hash === '#input-json-schema-type-lengthexpr'")
+                    target = page.locator("#input-json-schema-type-lengthexpr")
+                    assert target.count() == 1
+                    assert target.evaluate("(e) => e.closest('details').open")
+                    assert target.locator("..").is_visible()
+                    page.wait_for_function("""() => { const h = document.getElementById("input-json-schema-type-lengthexpr").closest("h4"); const r = h.getBoundingClientRect(); return r.top >= 56 && r.top < innerHeight; }""")
+                    page.screenshot(path=str(out / f"{size}-type-definition.png"), animations="disabled")
                     visit("solidcraft/0.50.0/commands/config.rule.html", "config")
                     if size == "mobile":
                         assert page.locator("#input > .table-scroll").evaluate("(e) => e.scrollWidth <= e.clientWidth + 2")
@@ -67,6 +81,8 @@ def verify(site, out):
                     assert rule.evaluate("(e) => e.open")
                     page.screenshot(path=str(out / f"{size}-nested-rule.png"), animations="disabled")
                     visit("dev/mitcad/0.70.0/commands/add_feature.html", "mitcad-command")
+                    if size == "mobile":
+                        page.locator(".reference-sidebar summary").click()
                     page.locator('.reference-sidebar a[href$="#category-features"]').click()
                     page.wait_for_url("**/dev/mitcad/0.70.0/#category-features")
                     assert page.locator("#category-features").count() == 1
@@ -74,6 +90,19 @@ def verify(site, out):
                     assert page.locator(".native-markdown pre").count() >= 1
                     assert page.request.get(base + "dev/mitcad/0.70.0/commands/add_feature.json").ok
                     visit("solidcraft/0.50.0/changes.html", "changes")
+                    group = page.locator(".change-group").filter(has=page.locator("summary", has_text="Typed schema: changed"))
+                    assert group.count() == 1
+                    detail = group.locator('a[href*="/changes/schema-"]').first
+                    detail.click()
+                    page.wait_for_url("**/changes/schema-*.html")
+                    assert page.locator(".change-table").count() >= 1
+                    assert page.locator(".change-table th").first.text_content() == "Field or JSON Pointer"
+                    if size == "mobile":
+                        assert page.locator(".change-table").first.evaluate("(e) => e.scrollWidth <= e.clientWidth + 2")
+                        row = page.locator(".change-table tbody tr").first
+                        assert row.locator("td").nth(2).locator(".change-cell-label").inner_text() == "0.50.0"
+                        assert row.locator("td").nth(2).bounding_box()["y"] > row.locator("td").nth(1).bounding_box()["y"]
+                    page.screenshot(path=str(out / f"{size}-change-detail.png"), animations="disabled")
                     context.close()
                 browser.close()
         finally:
