@@ -1,0 +1,168 @@
+[
+  {
+    "id": "sketch.dimension_text",
+    "input": {
+      "$defs": {
+        "Point2": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+        },
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "at"
+          ]
+        },
+        {
+          "properties": {
+            "reset": {
+              "enum": [
+                true
+              ]
+            }
+          },
+          "required": [
+            "reset"
+          ]
+        }
+      ],
+      "description": "Move the text of a dimension to a position in the sketch, or back to its default place. The text is kept relative to the dimension, so it follows the dimension when the sketch changes. One undo step.",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/Point2",
+          "description": "Where the text's centre goes, in sketch coordinates (mm). Not read with `reset: true`."
+        },
+        "dimension": {
+          "description": "The dimension: a constraint id, or the name of the parameter it drives.",
+          "type": "string"
+        },
+        "reset": {
+          "description": "True puts the text back in its default place; `at` is then not read. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch. Default: the one being edited."
+        }
+      },
+      "required": [
+        "dimension"
+      ],
+      "title": "DimensionTextParams",
+      "type": "object"
+    },
+    "label": "Move Dimension Text",
+    "output": {
+      "$defs": {
+        "SketchSolve": {
+          "description": "The sketch's solve after an edit.",
+          "properties": {
+            "dof": {
+              "description": "The degrees of freedom left.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "solved": {
+              "description": "Whether the constraints solved, keeping the sketch's orientation.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "solved",
+            "dof"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.dimension_text` returns.",
+      "properties": {
+        "dimension": {
+          "description": "The dimension's constraint id.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchSolve"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch's solve; null when it was not solved again."
+        }
+      },
+      "required": [
+        "dimension",
+        "sketch"
+      ],
+      "title": "DimensionTextResult",
+      "type": "object"
+    },
+    "params": "dimension: constraint id or parameter name; at: [x,y] text centre (sketch coordinates) | reset: true (default place)"
+  }
+]

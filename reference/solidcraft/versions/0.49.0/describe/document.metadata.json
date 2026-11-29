@@ -1,0 +1,40 @@
+[
+  {
+    "id": "document.metadata",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Read the design's properties: its `metadata` object as saved, and SolidCraft's own design\nproperties (project, part number, revision\u2026) as text.",
+      "title": "MetadataParams",
+      "type": "object"
+    },
+    "label": "Design Properties",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `document.metadata` returns.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "description": "The design's metadata object as saved, other tools' keys included.",
+          "type": "object"
+        },
+        "properties": {
+          "additionalProperties": true,
+          "description": "Each of SolidCraft's design properties, by key: its text, or null when it is absent or\nnot text.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "metadata",
+        "properties"
+      ],
+      "title": "MetadataResult",
+      "type": "object"
+    },
+    "params": "\u2192 metadata: the design's metadata object as saved (other tools' keys too); properties: each of SolidCraft's design properties (project, part number, revision\u2026), its text or null (absent, or not text)"
+  }
+]

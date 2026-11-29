@@ -1,0 +1,786 @@
+[
+  {
+    "id": "drawing.view.inspect",
+    "input": {
+      "$defs": {
+        "DrawingViewId": {
+          "description": "A view's id: 13 characters of lowercase Crockford base32.",
+          "pattern": "^[0-9a-hjkmnp-tv-z]{13}$",
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "What `drawing.view.inspect` takes.",
+      "properties": {
+        "view": {
+          "$ref": "#/$defs/DrawingViewId"
+        }
+      },
+      "required": [
+        "view"
+      ],
+      "title": "InspectParams",
+      "type": "object"
+    },
+    "label": "Inspect Drawing View",
+    "output": {
+      "$defs": {
+        "BoxResult": {
+          "description": "A box on the sheet, in paper millimetres.",
+          "properties": {
+            "max": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "min": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ],
+          "type": "object"
+        },
+        "ChoicesResult": {
+          "description": "The values a window offers for a view's settings.",
+          "properties": {
+            "scale": {
+              "description": "ISO 5455's preset scales, largest first.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "visual_style": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "visual_style",
+            "scale"
+          ],
+          "type": "object"
+        },
+        "ConfigurationResult": {
+          "description": "A view's configuration as inspect shows it: the setting, and what it draws.",
+          "properties": {
+            "drawn": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DrawnRowResult"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The row it draws: the one it names, or for `\"active\"` the design's active row while the design\nmatches it. Null when it draws none: the row is no longer in the design or can't be applied to\nit, or the design matches none of its rows."
+            },
+            "errors": {
+              "description": "The features its row fails to build that the design builds, each as `name: error`, as\n`config.activate` lists them.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "from": {
+              "$ref": "#/$defs/FromResult"
+            },
+            "parent": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "set": true,
+            "value": true
+          },
+          "required": [
+            "value",
+            "from",
+            "set",
+            "drawn"
+          ],
+          "type": "object"
+        },
+        "DrawnJointResult": {
+          "description": "One joint as a view in a position of its own draws it.",
+          "properties": {
+            "joint": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "values": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "joint",
+            "name",
+            "values"
+          ],
+          "type": "object"
+        },
+        "DrawnRowResult": {
+          "description": "A row of the design's configuration table as a view draws it.",
+          "properties": {
+            "id": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "type": "object"
+        },
+        "ExtentsResult": {
+          "description": "A view's extents on its own plane, in model millimetres.",
+          "properties": {
+            "error_mm": {
+              "description": "How far the display mesh may lie inside a curved face: the largest display tolerance.",
+              "format": "double",
+              "type": "number"
+            },
+            "max": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "min": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "provenance": {
+              "description": "`display_mesh` or `flat_pattern`; with a placeholder, why: `past_walk_limit`, `no_bodies`,\n`not_placed`, `nothing_chosen` or `no_flat`.",
+              "type": "string"
+            },
+            "status": {
+              "description": "`approximate`: measured on the display mesh; `exact`: a flat pattern view's flat; `placeholder`:\nnothing to measure, so the box is the placeholder's.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "min",
+            "max",
+            "error_mm",
+            "status",
+            "provenance"
+          ],
+          "type": "object"
+        },
+        "FromResult": {
+          "description": "Where a setting's value comes from.",
+          "oneOf": [
+            {
+              "enum": [
+                "this",
+                "parent",
+                "default"
+              ],
+              "type": "string"
+            },
+            {
+              "const": "sheet",
+              "description": "No view of the chain sets it: the view's sheet does.",
+              "type": "string"
+            },
+            {
+              "const": "drawing",
+              "description": "No view of the chain nor its sheet sets it: the drawing does.",
+              "type": "string"
+            }
+          ]
+        },
+        "LabelResult": {
+          "description": "A view's label as inspect answers it (#13044).",
+          "properties": {
+            "box_mm": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/BoxResult"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The box round it on the sheet, when it is drawn and its text is set."
+            },
+            "letter": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "needed": {
+              "description": "Whether the view needs its label: it is placed apart from its projection place.",
+              "type": "boolean"
+            },
+            "offset": {
+              "description": "From the view's centre; none: above the view.",
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "scale_words": {
+              "type": "string"
+            },
+            "show_letter": {
+              "type": "boolean"
+            },
+            "show_scale": {
+              "type": "boolean"
+            },
+            "shown": {
+              "type": "boolean"
+            },
+            "text": {
+              "description": "What it reads on the sheet, a line for each part shown; null when it isn't drawn.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "words": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "letter",
+            "words",
+            "scale_words",
+            "name",
+            "show_letter",
+            "show_scale",
+            "shown",
+            "needed",
+            "text"
+          ],
+          "type": "object"
+        },
+        "PlaceParam": {
+          "description": "Where a saved view's centre sits on its sheet, in paper millimetres.",
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "description": "At this point of the sheet, from its lower-left corner.",
+              "properties": {
+                "at": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "at"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "description": "Lined up with its parent, this far along the free axis (a projected view only).",
+              "properties": {
+                "aligned": {
+                  "format": "double",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "aligned"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "PoseResult": {
+          "description": "A view's position as inspect shows it: the setting, and for a position of its own what it draws.",
+          "properties": {
+            "drawn": {
+              "description": "The joints it draws, at the values they take once driven (a value past a limit draws at the\nlimit), in degrees and mm. Empty when the joints can't be driven.",
+              "items": {
+                "$ref": "#/$defs/DrawnJointResult"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "from": {
+              "$ref": "#/$defs/FromResult"
+            },
+            "parent": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "set": true,
+            "skipped": {
+              "description": "The ids of the joints it names that the design no longer has.",
+              "items": {
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "study": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StudyStepResult"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The motion study step it draws, for a step of a study the design has: a saved step past the\nstudy's end draws its last."
+            },
+            "value": true
+          },
+          "required": [
+            "value",
+            "from",
+            "set"
+          ],
+          "type": "object"
+        },
+        "SettingResult": {
+          "description": "One of a saved view's settings: its value, where it comes from (the parent's id when it is a\nparent), and what the view sets itself (null when it follows).",
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/FromResult"
+            },
+            "parent": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "set": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "value",
+            "from",
+            "set"
+          ],
+          "type": "object"
+        },
+        "SettingResult2": {
+          "description": "One of a saved view's settings: its value, where it comes from (the parent's id when it is a\nparent), and what the view sets itself (null when it follows).",
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/FromResult"
+            },
+            "parent": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "set": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "value",
+            "from",
+            "set"
+          ],
+          "type": "object"
+        },
+        "SettingResult3": {
+          "description": "One of a saved view's settings: its value, where it comes from (the parent's id when it is a\nparent), and what the view sets itself (null when it follows).",
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/FromResult"
+            },
+            "parent": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "set": {
+              "items": {
+                "items": {
+                  "format": "uint64",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "value": {
+              "items": {
+                "items": {
+                  "format": "uint64",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "from",
+            "set"
+          ],
+          "type": "object"
+        },
+        "SettingResult4": {
+          "description": "One of a saved view's settings: its value, where it comes from (the parent's id when it is a\nparent), and what the view sets itself (null when it follows).",
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/FromResult"
+            },
+            "parent": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "set": true,
+            "value": true
+          },
+          "required": [
+            "value",
+            "from",
+            "set"
+          ],
+          "type": "object"
+        },
+        "SettingsResult": {
+          "description": "A saved view's settings.",
+          "properties": {
+            "configuration": {
+              "$ref": "#/$defs/ConfigurationResult",
+              "description": "The configuration of the design it draws: `\"active\"`, or `{\"row\": id}` for a row of the\ndesign's configuration table."
+            },
+            "exploded": {
+              "$ref": "#/$defs/SettingResult4",
+              "description": "The state of the assembly it draws: `\"assembled\"`, or `{\"view\": id}` for an exploded view."
+            },
+            "hide": {
+              "$ref": "#/$defs/SettingResult3",
+              "description": "Occurrence paths it leaves out, with everything under them: none when null."
+            },
+            "line_group": {
+              "$ref": "#/$defs/SettingResult",
+              "description": "The ISO 128 line group it is drawn in, by its wide line."
+            },
+            "occurrences": {
+              "$ref": "#/$defs/SettingResult3",
+              "description": "The occurrence subtrees it draws: every body when null."
+            },
+            "pose": {
+              "$ref": "#/$defs/PoseResult",
+              "description": "The position of its assembly it draws: `\"designed\"`, `{\"joints\": [...]}` as saved (radians\nand mm), or `{\"study\": {\"id\": .., \"step\": ..}}`."
+            },
+            "reference_hides_model": {
+              "$ref": "#/$defs/SettingResult2"
+            },
+            "reference_style": {
+              "$ref": "#/$defs/SettingResult"
+            },
+            "scale": {
+              "$ref": "#/$defs/SettingResult"
+            },
+            "tangent_edges": {
+              "$ref": "#/$defs/SettingResult"
+            },
+            "visual_style": {
+              "$ref": "#/$defs/SettingResult"
+            }
+          },
+          "required": [
+            "scale",
+            "visual_style",
+            "reference_style",
+            "reference_hides_model",
+            "tangent_edges",
+            "line_group",
+            "occurrences",
+            "hide",
+            "exploded",
+            "pose",
+            "configuration"
+          ],
+          "type": "object"
+        },
+        "StudyStepResult": {
+          "description": "A motion study's step as a view draws it.",
+          "properties": {
+            "id": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "step": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "step"
+          ],
+          "type": "object"
+        },
+        "ViewResult": {
+          "description": "The view's basis as resolved: its name when it has one, the line of sight and the paper axes.",
+          "properties": {
+            "direction": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "named": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "origin": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "x": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "y": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "direction",
+            "x",
+            "y",
+            "origin"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `drawing.view.inspect` returns.",
+      "properties": {
+        "balloons": {
+          "description": "Its balloons' ids, in id order.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "boundary_mm": {
+          "$ref": "#/$defs/BoxResult",
+          "description": "Where it sits on its sheet: its extents grown by `reference_shown_percent`, at its scale,\nwith the model's middle on its centre; a placeholder 20 mm each way when there's nothing to measure."
+        },
+        "choices": {
+          "$ref": "#/$defs/ChoicesResult"
+        },
+        "dimensions": {
+          "description": "Its dimensions' ids, in id order.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "direction": {
+          "$ref": "#/$defs/ViewResult",
+          "description": "Which way it looks, as resolved through its parents."
+        },
+        "extents": {
+          "$ref": "#/$defs/ExtentsResult",
+          "description": "The extents on its plane of what it shows."
+        },
+        "kind": {
+          "description": "`base`, `projected`, `section`, `pictorial`, `auxiliary` or `flat`.",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LabelResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its label, when it has one."
+        },
+        "linked": {
+          "description": "A projected or pictorial view's display settings: `true` when all follow its parent, `false`\nwhen none does, `\"partly\"` otherwise. None for a base view."
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "parent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "place": {
+          "$ref": "#/$defs/PlaceParam"
+        },
+        "reference_shown_percent": {
+          "format": "double",
+          "type": "number"
+        },
+        "settings": {
+          "$ref": "#/$defs/SettingsResult"
+        },
+        "sheet": {
+          "type": "string"
+        },
+        "side": {
+          "description": "The side of its parent a projected view sits on, or the diagonal a pictorial view sits on.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "description": "The design it draws: its own source, or its base view's.",
+          "type": "string"
+        },
+        "toward": {
+          "description": "The side of its parent an auxiliary view sits on: a unit `[dx, dy]` on the parent's paper.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "view": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "view",
+        "sheet",
+        "kind",
+        "source",
+        "direction",
+        "place",
+        "settings",
+        "reference_shown_percent",
+        "boundary_mm",
+        "extents",
+        "dimensions",
+        "balloons",
+        "choices"
+      ],
+      "title": "InspectResult",
+      "type": "object"
+    },
+    "params": "view: a saved view's id \u2192 {view, sheet, kind: base|projected|flat, source, parent?, side?, direction, place: {at: [x, y]} or {aligned: n}, settings: {scale, visual_style, reference_style, reference_hides_model, tangent_edges, occurrences (null: every body), exploded (\"assembled\" or {view: id}), pose (\"designed\", {joints: [...]} as saved, in radians and mm, or {study: {id, step}}; with drawn?, skipped? and study? for a position of its own), configuration (\"active\" or {row: id}, with drawn: {id, name} or null, and errors?), hide: {value, from: this|parent|default, parent?, set}}, reference_shown_percent, boundary_mm: {min, max} on the sheet (a 20 x 20 mm placeholder round the view's centre when there's nothing to measure), extents: {min, max, error_mm, status: approximate|exact (a flat pattern view's)|placeholder, provenance (a placeholder's reason: past_walk_limit, no_bodies, not_placed, nothing_chosen, no_exploded_view, not_posed, no_configuration, not_configured, no_flat or cut_away; a flat pattern view's: flat_pattern)} in model mm on the view's plane, linked? (a projected view's display settings: true, false or \"partly\"), dimensions: [its dimensions' ids, in id order], balloons: [its balloons' ids, in id order], choices: {visual_style, scale}}. Read-only; a view of another configuration evaluates a copy of the design; the design is unchanged."
+  }
+]

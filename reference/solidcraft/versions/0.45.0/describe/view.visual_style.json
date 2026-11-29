@@ -1,0 +1,76 @@
+[
+  {
+    "id": "view.visual_style",
+    "input": {
+      "$defs": {
+        "VisualStyle": {
+          "description": "How the model is drawn in the viewport: `view.visual_style`'s `style`. The order of the\nvariants is the index the window uses for the style.",
+          "enum": [
+            "shaded_with_edges",
+            "shaded",
+            "wireframe",
+            "shaded_with_hidden_edges"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "`view.visual_style`: how the model is drawn in the viewport. A display setting the window\napplies; the design and the camera are not changed, and it never opens a dialog.",
+      "properties": {
+        "style": {
+          "$ref": "#/$defs/VisualStyle",
+          "description": "`shaded_with_edges`, `shaded`, `wireframe` or `shaded_with_hidden_edges`."
+        }
+      },
+      "required": [
+        "style"
+      ],
+      "title": "VisualStyleParams",
+      "type": "object"
+    },
+    "label": "Visual Style",
+    "output": {
+      "$defs": {
+        "VisualStyle": {
+          "description": "How the model is drawn in the viewport: `view.visual_style`'s `style`. The order of the\nvariants is the index the window uses for the style.",
+          "enum": [
+            "shaded_with_edges",
+            "shaded",
+            "wireframe",
+            "shaded_with_hidden_edges"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `view.visual_style` returns: the style asked for and the index the window uses for it.",
+      "properties": {
+        "index": {
+          "description": "0 for `shaded_with_edges`, 1 for `shaded`, 2 for `wireframe`, 3 for `shaded_with_hidden_edges`.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "style": {
+          "$ref": "#/$defs/VisualStyle"
+        }
+      },
+      "required": [
+        "style",
+        "index"
+      ],
+      "title": "VisualStyleResult",
+      "type": "object"
+    },
+    "params": "style: shaded_with_edges|shaded|wireframe|shaded_with_hidden_edges \u2192 style, index (0..3 in that order)"
+  }
+]

@@ -1,0 +1,360 @@
+[
+  {
+    "id": "sketch.offset",
+    "input": {
+      "$defs": {
+        "LengthExpr": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+              "type": "string"
+            }
+          ],
+          "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+        },
+        "Point2": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+        },
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        },
+        "StringList": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10000,
+              "type": "array"
+            }
+          ],
+          "description": "A name, or a list of names."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Offset a chain of sketch curves by a distance, as new curves driven by one dimension (a\nparameter, `param`). The chain is the connected curves through the ones picked (`chain`).\nA corner is trimmed back to the crossing when the offset runs past it, and extended until the\noffset curves intersect when the corner falls short. Each side is its own offset association,\nlisted in the reply's `sides`. One undo step.",
+      "properties": {
+        "chain": {
+          "default": null,
+          "description": "Offset the whole connected chain, ends that only coincide included. Default: true.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "curves": {
+          "$ref": "#/$defs/StringList",
+          "description": "The curves to offset, 1 to 500 ids (one id is taken as a list of one)."
+        },
+        "direction": {
+          "default": null,
+          "description": "`one_side` (the default) or `symmetric` (the same distance each way; no `side`). Read\nwithout regard to case. Text that is not one of these, and `negative`, `reverse` and\n`flip`, which mean nothing here, are refused; a value that is not text is ignored.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "distance": {
+          "$ref": "#/$defs/LengthExpr",
+          "description": "The distance: a number in mm or a length expression (it creates an editable dimension).\nPositive is left of the chain, or toward `side`; negative is the other way."
+        },
+        "distance2": {
+          "$ref": "#/$defs/LengthExpr",
+          "description": "An independent distance the other way, as for `solid.extrude`: a number in mm or a\npositive length expression. Not with `symmetric`."
+        },
+        "flip": {
+          "default": null,
+          "description": "Reverse the primary side. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "instances": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How many offsets stand one behind the other, 1 to 100 (a whole number or a unitless\nexpression). Each instance after the first offsets the one before it by the same\ndistance again. Default: 1."
+        },
+        "side": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A point on the side to offset toward, in mm. Not with `symmetric`."
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch (default: the one being edited)."
+        },
+        "symmetric": {
+          "default": null,
+          "description": "The same distance each way, as `direction: symmetric` does; read unless `direction` is\n`symmetric`. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "curves",
+        "distance"
+      ],
+      "title": "OffsetParams",
+      "type": "object"
+    },
+    "label": "Offset",
+    "output": {
+      "$defs": {
+        "Created": {
+          "description": "What a command added to its sketch: the ids that the sketch has now and did not before.",
+          "properties": {
+            "constraints": {
+              "description": "Constraint ids, dimensions not among them.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "curves": {
+              "description": "Curve ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "dimensions": {
+              "description": "Dimension ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "points": {
+              "description": "Point ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "wires": {
+              "description": "The ids of 3D curves, when the command made any.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "points",
+            "curves",
+            "constraints",
+            "dimensions"
+          ],
+          "type": "object"
+        },
+        "OffsetSide": {
+          "description": "One side of an offset.",
+          "properties": {
+            "association": {
+              "description": "Its offset association, when the boundary has one.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "curves": {
+              "description": "The curves it made.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "distance": {
+              "description": "The signed distance of this side, in mm.",
+              "format": "double",
+              "type": "number"
+            },
+            "instance": {
+              "description": "Which instance it belongs to, counting from 1.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "param": {
+              "description": "The parameter that drives it; `null` when this side has no distance of its own.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "distance",
+            "curves",
+            "param",
+            "instance"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.offset` returns.",
+      "properties": {
+        "association": {
+          "description": "The offset association, when the offset made one side only and has one; with two sides\nor several instances each side of `sides` has its own.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "constraints": {
+          "description": "Every constraint it added.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "created": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Created"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Everything the call added to the sketch: `{points, curves, constraints, dimensions}`."
+        },
+        "curves": {
+          "description": "Every curve the offset made, side by side and instance by instance.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "instances": {
+          "description": "How many instances were made.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "param": {
+          "description": "The parameter that drives the primary distance; `null` when the offset made no\ndistance of its own.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "param2": {
+          "description": "The parameter that drives `distance2`, when it was given and drives something.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sides": {
+          "description": "Each side of each instance.",
+          "items": {
+            "$ref": "#/$defs/OffsetSide"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The sketch's solve: `{solved, dof}`."
+        }
+      },
+      "required": [
+        "curves",
+        "constraints",
+        "sketch",
+        "sides",
+        "param",
+        "instances"
+      ],
+      "title": "OffsetResult",
+      "type": "object"
+    },
+    "params": "curves: [ids], distance: number in mm or length expression (creates an editable dimension; positive = left of the chain, or toward `side`), side?: [x,y], chain?: bool (default true: the connected chain, including ends that only coincide). A corner is trimmed back to the crossing when the offset runs past it, and extended until the offset curves intersect when the corner falls short; direction?: one_side|symmetric (default one_side) or symmetric?: bool (the same distance each way; no `side`, whose job it takes over), distance2?: positive length expression (Two Sides: an independent distance the other way, as for `solid.extrude`). Each side is its own offset association, listed in `sides`; flip?: bool reverses the primary side; `param`/`param2` name the driving dimensions; instances?: whole number or unitless expression, 1\u2026100 (default 1): each instance after the first offsets the instance before it by the same distance again, so instance n stands n distances from the curves picked. Every instance of a side is driven by that side's own dimension, and each entry of `sides` names its `instance`; an instance the shape cannot take refuses the whole command. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete\u2026)"
+  }
+]

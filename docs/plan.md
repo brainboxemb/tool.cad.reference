@@ -1,24 +1,22 @@
 # Development plan
 
-## 1. SolidCraft baseline
-- Preserve the five Forge version trees with their original file hashes.
-- Extract independent runtime capture/verification from Forge's existing module; retain explicit runtime pins.
-- Generate deterministic machine-readable and Markdown command diffs, full catalogs and small per-command JSON records.
-- Run offline tests and build in CI.
+## Completed
+- Six SolidCraft registries: 0.42.0, 0.43.0, 0.45.0, 0.48.1, 0.49.0, 0.50.0. Preserve original Forge files and native capture provenance.
+- Full engine.describe capture for all six, each independently re-read for equality; retained null fields.
+- Deterministic registry and input/output schema diffs, full registries, per-command machine JSON and readable HTML.
+- Shared build branch with main/ and dev/ scopes; separate gh-pages assembly and Pages deployment.
 
-## 2. Capture expansion
-- Inventory additional SolidCraft versions from runtime owner; capture only exact available runtime pins.
-- Compare targeted engine.describe contracts separately from registry metadata, add lookup and command-level history across versions.
-- Investigate Mitcad release/source capture, define coverage and native type schema, add adapter and tests.
+## Next: Mitcad (#7)
+- Inspect the pinned 0.70.0 runtime's MCP reference resource, tools/list and upstream command/type sources.
+- Capture exact native machine data with provenance and explicit coverage; distinguish native declarations from tested contracts.
+- Add a dedicated adapter and tests; reuse shared views only where data contracts fit.
+- Generate developer and agent views and version diffs once comparable evidence exists.
 
-## 3. Publication
-- Use one generated build branch with main/ and dev/ scopes. Assemble one gh-pages branch separately, stable at / and development at /dev/. Start with generated HTML; refine presentation via Hugo/Hextra separately if needed.
-- Keep publication separate from capture; no generated output on main/dev.
-- Add controlled new-release detection; discovery does not auto-accept unverified runtime snapshots.
-
-## 4. Research and consumers
+## Follow-up
+- Improve website presentation (Hugo/Hextra where useful), navigation and per-command cross-version history; no hand-authored duplicate API catalog.
+- Add controlled new-release detection and repeatable capture/verification for new runtime versions; discovery does not auto-accept unverified snapshots.
 - Add version-scoped concepts, file format studies, examples and limitations with reproductions.
 - Migrate Forge and other consumers only after compatibility and access are verified.
 - Evaluate CLI search and optional MCP after file-based access is stable.
 
-Baseline offline CI passed; publication is being aligned with the CAD template under #9. Historical live capture and registry equality verification for SolidCraft 0.42.0 and 0.43.0 passed in run 46243920906. Remaining: Mitcad, typed-contract comparison, developer website and consumer integration.
+Historical SolidCraft registry verification: run 46243920906; full current describe: run 46245480472; historical describe: run 46246594154. These are capture evidence, not proof of runtime behavior for each operation.

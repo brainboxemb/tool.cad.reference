@@ -1,0 +1,88 @@
+[
+  {
+    "id": "parameters.complete",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Suggest completions for the word at the end of some expression text: parameters (by name,\nanywhere in it), functions, constants and units. Changes nothing.",
+      "properties": {
+        "prefix": {
+          "default": null,
+          "description": "The text before the cursor; the word being typed is its trailing letters, digits and\nunderscores. Default: empty, which lists every parameter, function and constant.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "title": "ExprCompleteParams",
+      "type": "object"
+    },
+    "label": "Complete Expression",
+    "output": {
+      "$defs": {
+        "Completion": {
+          "description": "One suggestion.",
+          "properties": {
+            "detail": {
+              "description": "A parameter's expression and value, a function's signature, or a unit's kind.",
+              "type": "string"
+            },
+            "kind": {
+              "$ref": "#/$defs/CompletionKind"
+            },
+            "text": {
+              "description": "The text to insert: a parameter's name, a function's name and `(`, a constant or a unit.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "kind",
+            "detail"
+          ],
+          "type": "object"
+        },
+        "CompletionKind": {
+          "description": "What a completion is.",
+          "enum": [
+            "parameter",
+            "function",
+            "unit",
+            "constant"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `parameters.complete` returns.",
+      "properties": {
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "suggestions": {
+          "description": "Parameters first (names that start with the word, then the rest; favourites and user\nparameters first, at most 200), then functions, the constant `pi` and units.",
+          "items": {
+            "$ref": "#/$defs/Completion"
+          },
+          "type": "array"
+        },
+        "word": {
+          "description": "The word being completed; empty when the text ends in something else.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "word",
+        "suggestions"
+      ],
+      "title": "ExprCompletions",
+      "type": "object"
+    },
+    "params": "prefix?: the text before the cursor \u2192 word, suggestions [{text, kind: parameter|function|unit|constant, detail}]"
+  }
+]

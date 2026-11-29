@@ -1,0 +1,262 @@
+[
+  {
+    "id": "config.configure",
+    "input": {
+      "$defs": {
+        "ComponentKey": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "minimum": 0,
+              "type": "integer"
+            }
+          ],
+          "description": "A component's name or id, or an occurrence's name (its component)."
+        },
+        "NameList": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10000,
+              "type": "array"
+            }
+          ],
+          "description": "A name, or a list of names (at most 10000)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Add columns to the configuration table: parameters, feature suppressions, and bodies' and\ncomponents' materials and looks, each filled in every row with the design's current value. A\ncolumn the table has is left as it is. With no rows yet, a \"Default\" row takes the current\nvalues and becomes the active row. One undo step.",
+      "properties": {
+        "appearances": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NameList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Bodies whose look to configure, by name."
+        },
+        "component_appearances": {
+          "description": "Components whose look to configure: each a component's name or id, or an occurrence's name\n(its component). At most 500.",
+          "items": {
+            "$ref": "#/$defs/ComponentKey"
+          },
+          "maxItems": 500,
+          "type": "array"
+        },
+        "face_appearances": {
+          "description": "Faces whose look to configure, each picked as `face_appearance` is for `config.column`\n(not by a column key). At most 500.",
+          "items": {
+            "anyOf": [
+              {
+                "required": [
+                  "target"
+                ]
+              },
+              {
+                "required": [
+                  "body",
+                  "point"
+                ]
+              }
+            ],
+            "description": "A face: `{body, point}` picks the face of the body (by name) at the point [x, y, z] (world, mm), which must be on a solid's face; or `{target}` gives a face column's target as `config.table` lists it.",
+            "properties": {
+              "body": {
+                "type": "string"
+              },
+              "point": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "target": {
+                "type": "object"
+              }
+            },
+            "type": "object"
+          },
+          "maxItems": 500,
+          "type": "array"
+        },
+        "features": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NameList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Features whose suppression to configure, by name."
+        },
+        "materials": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NameList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Bodies whose material to configure, by name."
+        },
+        "params": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NameList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Parameters to configure, by name, as `parameters.list` gives them."
+        }
+      },
+      "title": "ConfigConfigureParams",
+      "type": "object"
+    },
+    "label": "Configure",
+    "output": {
+      "$defs": {
+        "ConfigTableRow": {
+          "description": "One row of the table.",
+          "properties": {
+            "id": {
+              "description": "Its fixed id: a rename keeps it.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "values": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Its cell for each column, by column key.",
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "values"
+          ],
+          "type": "object"
+        },
+        "ConfigTarget": {
+          "description": "One column of the table.",
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "label": {
+              "description": "What to show for it, such as `Component: Bracket`.",
+              "type": "string"
+            },
+            "target": {
+              "description": "What it drives, as the design file saves it."
+            }
+          },
+          "required": [
+            "key",
+            "label",
+            "target"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `config.table` and `config.rules` return.",
+      "properties": {
+        "active": {
+          "description": "The active row's name, or `null`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "columns": {
+          "description": "Each column's key: `param:<name>`, `suppress:<feature>`, or a material or appearance\ncolumn's.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "matches": {
+          "description": "Whether the design still has the active row's values.",
+          "type": "boolean"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rows": {
+          "description": "The rows, in order.",
+          "items": {
+            "$ref": "#/$defs/ConfigTableRow"
+          },
+          "type": "array"
+        },
+        "rules": {
+          "description": "The rules, in the order they run: `{id, name, enabled, condition, effect}` each.",
+          "items": true,
+          "type": "array"
+        },
+        "style_error": {
+          "description": "Why the style columns' state couldn't be worked out.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "style_status": {
+          "description": "Each style column's state, when it could be worked out.",
+          "items": true,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "targets": {
+          "description": "Each column: its key, a label to show, and what it drives.",
+          "items": {
+            "$ref": "#/$defs/ConfigTarget"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "columns",
+        "targets",
+        "rows",
+        "rules",
+        "active",
+        "matches",
+        "style_status",
+        "style_error"
+      ],
+      "title": "ConfigTableReply",
+      "type": "object"
+    },
+    "params": "params?: [parameter names]; features?: [feature names]; materials?: [body names]; appearances?: [body names] (columns to add; with no rows yet, a \"Default\" row takes the current values)"
+  }
+]

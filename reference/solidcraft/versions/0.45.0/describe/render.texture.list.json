@@ -1,0 +1,74 @@
+[
+  {
+    "id": "render.texture.list",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "title": "ListParams",
+      "type": "object"
+    },
+    "label": "List Embedded Surface Images",
+    "output": {
+      "$defs": {
+        "ResourceInfo": {
+          "properties": {
+            "dimensions": {
+              "items": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "encoded_bytes": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "provenance": true,
+            "sha256": {
+              "type": "string"
+            },
+            "users": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "sha256",
+            "encoded_bytes",
+            "dimensions",
+            "provenance",
+            "users"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "encoded_bytes": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "resources": {
+          "items": {
+            "$ref": "#/$defs/ResourceInfo"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "resources",
+        "encoded_bytes"
+      ],
+      "title": "ListResult",
+      "type": "object"
+    },
+    "params": "No parameters. Lists bounded design-owned texture digests, byte counts, dimensions, declared provenance and referencing setups; never returns image bytes or source filesystem paths."
+  }
+]

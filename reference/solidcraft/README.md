@@ -8,10 +8,10 @@ Imported byte-for-byte from [Forge main at 11d876a](https://github.com/brainboxe
 | [0.43.0](versions/0.43.0/SOURCE.md) | 658 captured commands (not the removed migration note) |
 | [0.45.0](versions/0.45.0/SOURCE.md) | Complete registry |
 | [0.48.1](versions/0.48.1/SOURCE.md) | Complete registry |
-| [0.49.0](versions/0.49.0/SOURCE.md) | Complete registry + targeted describe |
-| [0.50.0](versions/0.50.0/SOURCE.md) | Complete registry + targeted describe |
+| [0.49.0](versions/0.49.0/SOURCE.md) | Complete registry + full describe |
+| [0.50.0](versions/0.50.0/SOURCE.md) | Complete registry + full describe |
 
-The removed noncanonical 0.43.0 migration is deliberately not recreated. Existing notes and original catalogs are preserved as imported evidence. New automated diffs use exact JSON registry fields only; the historic 0.42.0 Markdown is never used as a registry. The 0.42.0 canonical capture, has its own SOURCE.md. Describe snapshots are retained separately; their automated comparison is follow-up work.
+The removed noncanonical 0.43.0 migration is deliberately not recreated. Existing notes and original catalogs are preserved as imported evidence. Registry diffs use exact JSON registry fields; the historic 0.42.0 Markdown is never used as a registry. The 0.42.0 canonical capture has its own SOURCE.md. Describe snapshots are retained separately and automatically compared across adjacent fully captured versions.
 
 Reproduce the two historical captures from the repository root with `python -m scripts.capture_historical`. Existing captures are verified, never overwritten.
 
@@ -19,4 +19,15 @@ Both missing registries were captured and independently re-read for equality in 
 
 ## Full typed contracts
 
-0.50.0 now includes 930 independently re-read `engine.describe` responses (864 input and 862 output schemas; null means the native runtime does not expose a typed contract for that field). See [capture provenance](versions/0.50.0/DESCRIBE_SOURCE.json). Reproduce with `python -m cad_reference.describe --version 0.50.0 --image ghcr.io/brainboxemb/cad-solidcraft:v0.3.8 --version-dir reference/solidcraft/versions/0.50.0`. Accepted targeted captures are preserved unchanged. Historical full-contract capture and contract diffs remain follow-ups.
+0.50.0 now includes 930 independently re-read `engine.describe` responses (864 input and 862 output schemas; null means the native runtime does not expose a typed contract for that field). See [capture provenance](versions/0.50.0/DESCRIBE_SOURCE.json). Reproduce with `python -m cad_reference.describe --version 0.50.0 --image ghcr.io/brainboxemb/cad-solidcraft:v0.3.8 --version-dir reference/solidcraft/versions/0.50.0`. Accepted targeted captures are preserved unchanged. All five historical runtimes were captured and independently re-read for equality in [run 46246594154](https://github.com/brainboxemb/tool.cad.reference/actions/runs/46246594154). Reproduce with `python -m scripts.capture_historical_describe`.
+
+| Version | Describe records | Input schemas | Output schemas |
+| --- | ---: | ---: | ---: |
+| 0.42.0 | 647 | 612 | 612 |
+| 0.43.0 | 658 | 628 | 628 |
+| 0.45.0 | 819 | 738 | 736 |
+| 0.48.1 | 866 | 801 | 799 |
+| 0.49.0 | 886 | 821 | 819 |
+| 0.50.0 | 930 | 864 | 862 |
+
+Generated schema differences are available as schema-changes-from-<version>.json and .md in the build branch and as readable version-page sections. Exact metadata changes (including documentation changes) are not a breaking-change classification.

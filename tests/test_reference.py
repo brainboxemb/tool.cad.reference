@@ -45,6 +45,19 @@ class ReferenceTests(unittest.TestCase):
             self.assertEqual(len(json.loads((a / "solidcraft/0.50.0/index.json").read_text())), 930)
             self.assertTrue((a / "solidcraft/0.50.0/commands/solid.box.json").is_file())
             self.assertTrue(any((a / "solidcraft/0.50.0").glob("changes-from-*.json")))
+            expected = {"0.42.0":647,"0.43.0":658,"0.45.0":819,"0.48.1":866,"0.49.0":886,"0.50.0":930}
+            previous = None
+            for version, count in expected.items():
+                entry = versions[version]
+                self.assertEqual(entry["describe"]["command_count"], count)
+                base = a / "solidcraft" / version
+                self.assertEqual(len(list((base / "describe").glob("*.json"))), count)
+                if previous:
+                    self.assertEqual(entry["schema_compared_to"], previous)
+                    delta = json.loads((base / f"schema-changes-from-{previous}.json").read_text())
+                    self.assertEqual(entry["schema_changes"]["changed"], len(delta["changed"]))
+                    self.assertEqual(delta["unchanged"] + len(delta["changed"]) + len(delta["added"]), count)
+                previous = version
             files = sorted(p.relative_to(a) for p in a.rglob("*") if p.is_file())
             self.assertEqual(files, sorted(p.relative_to(b) for p in b.rglob("*") if p.is_file()))
             for path in files:
