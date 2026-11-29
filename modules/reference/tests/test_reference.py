@@ -62,6 +62,17 @@ class ReferenceTests(unittest.TestCase):
             self.assertFalse(list(a.rglob("*.html")))
             nav = json.loads((a / "data/reference_navigation.json").read_text())
             self.assertEqual(sum(row["count"] for row in nav["solidcraft"]["categories"]["0.50.0"]), 930)
+            for page, prefix in ((a / "content/_index.md", "solidcraft/"),
+                                 (a / "content/solidcraft/_index.md", "")):
+                overview = page.read_text()
+                self.assertIn(f"[0.50.0]({prefix}0.50.0/_index.md) | 930 | 864 / 862", overview)
+                self.assertIn(f"[0.49.0: +44 / −0 / 72 changed]({prefix}0.50.0/changes.md)", overview)
+                self.assertIn(f"[0.49.0: +44 / −0 / 81 changed]({prefix}0.50.0/changes.md)", overview)
+                self.assertIn(f"[0.42.0]({prefix}0.42.0/_index.md) | 647 | 612 / 612 | Baseline | Baseline", overview)
+                self.assertLess(overview.index("[0.50.0]"), overview.index("[0.42.0]"))
+            mitcad = (a / "content/mitcad/_index.md").read_text()
+            self.assertIn("[0.70.0](0.70.0/_index.md) | 345 / 343 | 177 | 118 | 10 | Baseline", mitcad)
+            self.assertIn("[0.70.0](mitcad/0.70.0/_index.md)", (a / "content/_index.md").read_text())
             self.assertEqual(len(list((a / "content/solidcraft/0.50.0/commands").glob("*.md"))), 930)
             self.assertEqual(len(list((a / "content/mitcad/0.70.0/features").glob("*.md"))), 118)
             doc = a / "content/solidcraft/0.50.0/commands/solid.box.md"
