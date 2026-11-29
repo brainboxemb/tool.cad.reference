@@ -39,6 +39,11 @@ def verify(site, out):
                         results.append({"page":route,"size":size,**metrics})
                         page.screenshot(path=str(out / f"{size}-{label}.png"), animations="disabled")
                     visit("solidcraft/0.50.0/", "catalog")
+                    sidebar = page.locator(".reference-sidebar")
+                    assert sidebar.count() == 1
+                    sidebar.locator('a[href*="?namespace=solid#commands"]').click()
+                    page.wait_for_url("**/?namespace=solid#commands")
+                    assert page.locator("#namespace").input_value() == "solid"
                     page.locator("#namespace").select_option("solid")
                     page.locator("#filter").fill("solid.box")
                     assert page.locator(".command:visible").count() >= 1
@@ -59,6 +64,9 @@ def verify(site, out):
                     assert rule.locator(".nested-schema").evaluate("(e) => e.open")
                     page.screenshot(path=str(out / f"{size}-nested-rule.png"), animations="disabled")
                     visit("dev/mitcad/0.70.0/commands/add_feature.html", "mitcad-command")
+                    page.locator('.reference-sidebar a[href$="#category-features"]').click()
+                    page.wait_for_url("**/dev/mitcad/0.70.0/#category-features")
+                    assert page.locator("#category-features").count() == 1
                     visit("dev/mitcad/0.70.0/features/box.html", "mitcad-feature")
                     assert page.locator(".native-markdown pre").count() >= 1
                     visit("solidcraft/0.50.0/changes.html", "changes")
