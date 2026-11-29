@@ -1,1 +1,32 @@
-# tool.cad.reference
+# CAD reference
+
+Independent versioned engineering reference for SolidCraft and Mitcad. Raw evidence is the source of truth; developer and agent views are generated from it.
+
+## Start here
+
+- [SolidCraft versions](reference/solidcraft/README.md)
+- [Mitcad status](reference/mitcad/README.md)
+- [Development plan](docs/plan.md)
+- [Research format](docs/research.md)
+
+Python 3.10+; no Python dependencies. Docker is needed only for live SolidCraft capture or verification. Run from the repository root:
+
+```sh
+python -m unittest discover -s tests -v
+python -m cad_reference build --out build/reference
+python -m cad_reference diff reference/solidcraft/versions/0.49.0/commands.json reference/solidcraft/versions/0.50.0/commands.json --out build/diff
+```
+
+Open build/reference/README.md for generated navigation. A build creates a fresh output directory and refuses to overwrite a non-empty one. CI runs tests and uploads the complete generated reference as an artifact. Raw version snapshots are browsable directly on GitHub, including their original command catalogs.
+
+## New SolidCraft release
+
+Capture from an exact released runtime image, recording the upstream commit and runtime release. Example syntax (substitute real pins):
+
+```sh
+python -m cad_reference capture --image IMAGE --version X.Y.Z --upstream-commit COMMIT --runtime-release RELEASE --out reference/solidcraft/versions/X.Y.Z
+```
+
+Use `python -m cad_reference --help` for verification, targeted describe capture and comparison. Never overwrite accepted evidence. Commit new snapshots through a PR; CI generates adjacent-version differences automatically. Registry changes do not prove behavioral or binary compatibility.
+
+No Forge dependency at runtime. Forge retains its existing copies until a separate consumer migration has been tested.
