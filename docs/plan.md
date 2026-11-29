@@ -1,31 +1,41 @@
 # Development plan
 
-## Completed
-- Six SolidCraft registries: 0.42.0, 0.43.0, 0.45.0, 0.48.1, 0.49.0, 0.50.0. Preserve original Forge files and native capture provenance.
-- Full engine.describe capture for all six, each independently re-read for equality; retained null fields.
-- Deterministic registry and input/output schema diffs, full registries, per-command machine JSON and readable HTML.
-- Shared build branch with main/ and dev/ scopes; separate gh-pages assembly and Pages deployment.
+## Objective
 
-## Completed: Mitcad (#7)
-- Inspect the pinned 0.70.0 runtime's MCP reference resource, tools/list and upstream command/type sources.
-- Capture exact native machine data with provenance and explicit coverage; distinguish native declarations from tested contracts.
-- Add a dedicated adapter and tests; reuse shared views only where data contracts fit.
-- Generate developer and agent views and version diffs once comparable evidence exists.
+Maintain an independent, reproducible CAD API reference for developers and agents, with exact versioned native evidence, searchable documentation and reliable metadata comparisons. Runtime behavior verification and consumer integration remain separate concerns.
 
-## Completed: website layout qualification (#27, #30, #32)
-- Hextra theme and exact route preservation; tune API catalogs and typed field views before promotion.
-- Browser checks and screenshot evidence at desktop and mobile sizes; retain full native JSON.
+## 1. API reference presentation — [#38](https://github.com/brainboxemb/tool.cad.reference/issues/38)
 
-## Current: Markdown and module architecture (#34)
-- Phase 1: owned Python packages and tests; completed in PR #35.
-- Phase 2: native Markdown, structured metadata and preserved data routes; qualify issue branch before merging.
-- Phase 3: source-pinned Hugo assembly and format-transition guard; qualify full routes and browser interactions before promotion.
+- Make command pages and catalogs efficient to read on desktop and mobile.
+- Provide scoped datatype links and a compact navigation hierarchy.
+- Present adjacent-version differences with exact old/new values and JSON Pointer paths.
+- Keep generated Markdown readable independently; Hugo/Hextra owns HTML and layout.
 
-## Follow-up
-- Improve website presentation (Hugo/Hextra where useful), navigation and per-command cross-version history; no hand-authored duplicate API catalog.
-- Add controlled new-release detection and repeatable capture/verification for new runtime versions; discovery does not auto-accept unverified snapshots.
-- Add version-scoped concepts, file format studies, examples and limitations with reproductions.
-- Migrate Forge and other consumers only after compatibility and access are verified.
-- Evaluate CLI search and optional MCP after file-based access is stable.
+Acceptance: representative desktop/mobile browser interactions and screenshots, preserved native routes and bytes, and no Python HTML generation.
 
-Historical SolidCraft registry verification: run 46243920906; full current describe: run 46245480472; historical describe: run 46246594154. These are capture evidence, not proof of runtime behavior for each operation.
+## 2. Repeatable capture and version maintenance
+
+- Define a uniform version discovery, capture and verification procedure for both backends.
+- Record exact runtime image and upstream provenance, verify independent captures, and report unsupported or missing native evidence.
+- Produce automatic adjacent-version comparisons; qualify Mitcad comparison when a second actual version is available.
+
+Acceptance: a new release can be added reproducibly without modifying accepted snapshots or automatically accepting unverified evidence.
+
+## 3. Agent reference access
+
+- Provide a compact entrypoint and a documented lookup flow for backend, version, command, schema and provenance.
+- Evaluate a CLI lookup/search interface and optional MCP only where direct JSON lookup is insufficient.
+
+Acceptance: an agent can resolve exact native command contracts without loading the complete registry or assuming geometric behavior.
+
+## 4. Engineering reference extensions
+
+- Add version-scoped concepts, file-format studies, examples and limitations where useful.
+- Keep reproductions and evidence explicit; distinguish native declarations from verified behavior.
+
+## 5. Consumer adoption
+
+- Evaluate Forge and MCP-workspace integration after the reference access contract is stable.
+- Treat each consumer migration as separate work in its owning repository, with compatibility verification and approval where required.
+
+The plan contains forward work, not completion history. Use issues, PRs and Actions for implementation history and qualification. Permanent constraints are in [AGENTS.md](../AGENTS.md).
