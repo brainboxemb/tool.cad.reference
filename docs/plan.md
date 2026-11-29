@@ -12,14 +12,14 @@
 - Add a dedicated adapter and tests; reuse shared views only where data contracts fit.
 - Generate developer and agent views and version diffs once comparable evidence exists.
 
-## Completed: website layout qualification (#27, #30)
+## Completed: website layout qualification (#27, #30, #32)
 - Hextra theme and exact route preservation; tune API catalogs and typed field views before promotion.
 - Browser checks and screenshot evidence at desktop and mobile sizes; retain full native JSON.
 
-## Current: architecture correction (#34)
-- Python module ownership: PR #35 merged to dev, green.
-- Native Markdown build content and source-pinned Hugo assembly: PR #36 under qualification. Preserve current Pages until both scopes qualify.
-- See docs/handoff.md for resumption instructions and live-state checks.
+## Current: Markdown and module architecture (#34)
+- Phase 1: owned Python packages and tests; completed in PR #35.
+- Phase 2: native Markdown, structured metadata and preserved data routes; qualify issue branch before merging.
+- Phase 3: source-pinned Hugo assembly and format-transition guard; qualify full routes and browser interactions before promotion.
 
 ## Follow-up
 - Improve website presentation (Hugo/Hextra where useful), navigation and per-command cross-version history; no hand-authored duplicate API catalog.

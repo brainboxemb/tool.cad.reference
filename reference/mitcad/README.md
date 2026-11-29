@@ -19,7 +19,7 @@ The native API uses `model_command` with `cmd`, `model_query` with `query`, and 
 Reproduce into a new empty directory:
 
 ```sh
-python -m cad_reference.mitcad --image ghcr.io/brainboxemb/cad-mitcad:v0.3.8 --version 0.70.0 --upstream-commit 806a4210126ab977ba678708dd476496ddbd2968 --out build/mitcad-capture
+python -m cad_reference_mitcad.capture --image ghcr.io/brainboxemb/cad-mitcad:v0.3.8 --version 0.70.0 --upstream-commit 806a4210126ab977ba678708dd476496ddbd2968 --out build/mitcad-capture
 ```
 
 Source reference and examples retain the [Mitcad MIT license](LICENSE); examples are upstream documentation, not replay-verified models.
