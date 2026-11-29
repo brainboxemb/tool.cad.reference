@@ -1,0 +1,179 @@
+[
+  {
+    "id": "parameters.list",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "List the parameters: the user's, the sketch dimensions' and the feature inputs', favourites\nfirst, with each one's expression, value, uses and users, and any cycles. Changes nothing.",
+      "properties": {
+        "favorites": {
+          "default": null,
+          "description": "Only the favourites. When true, `filter` isn't read. Default: false.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "filter": {
+          "default": null,
+          "description": "Which parameters, ignoring case: `all`, `user`, `sketch` (dimensions), `feature` (inputs),\n`model` (every one but the user's) or `favorites`. Anything else lists all. Default: all.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "title": "ParamListParams",
+      "type": "object"
+    },
+    "label": "List Parameters",
+    "output": {
+      "$defs": {
+        "ParameterRow": {
+          "description": "One row of the parameters table.",
+          "properties": {
+            "comment": {
+              "type": "string"
+            },
+            "display_value": {
+              "description": "Its value in its own unit, as the Parameters window shows it.",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "error": {
+              "description": "Why it can't be worked out, when it can't.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "expression": {
+              "type": "string"
+            },
+            "favorite": {
+              "type": "boolean"
+            },
+            "feature": {
+              "description": "For a feature input: the feature.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "input": {
+              "description": "For a feature input: the input's label.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": "string"
+            },
+            "source": {
+              "description": "`user`, `sketch` (a dimension) or `feature` (a feature's named input).",
+              "type": "string"
+            },
+            "text": {
+              "description": "A text parameter's text.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "unit": {
+              "description": "Its unit; `\"\"` for none, `text` for a text parameter.",
+              "type": "string"
+            },
+            "used_by": {
+              "description": "The names whose expressions use it.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "uses": {
+              "description": "The names its expression uses.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "value": {
+              "description": "Its value in mm for a length and degrees for an angle, whatever its own unit; `null` if\nit can't be worked out (a text parameter has none).",
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "expression",
+            "unit",
+            "value",
+            "display_value",
+            "error",
+            "comment",
+            "source",
+            "favorite",
+            "uses",
+            "used_by"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `parameters.list` returns.",
+      "properties": {
+        "count": {
+          "description": "How many there are.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cycles": {
+          "description": "The names whose expressions refer to themselves, directly or through others.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "parameters": {
+          "description": "The parameters listed, favourites first.",
+          "items": {
+            "$ref": "#/$defs/ParameterRow"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "parameters",
+        "count",
+        "cycles"
+      ],
+      "title": "ParamListResult",
+      "type": "object"
+    },
+    "params": "favorites?: bool (only favourites), filter?: all|user|sketch|feature|favorites \u2192 parameters (name, expression, unit, value (mm/deg in every reply), display_value (in its own unit), source, feature/input, comment, favorite, uses, used_by, error) and cycles"
+  }
+]

@@ -5,4 +5,315 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="component.capture_position.json">Raw command JSON</a></nav><h1>Capture Position</h1><p><code>component.capture_position</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>keeps pending occurrence moves and saves every moving joint&#x27;s values → captured, joints</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;capture&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;POSITION&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/component.capture_position.html">0.42.0</a></li><li><a href="../../0.43.0/commands/component.capture_position.html">0.43.0</a></li><li><a href="../../0.45.0/commands/component.capture_position.html">0.45.0</a></li><li><a href="../../0.48.1/commands/component.capture_position.html">0.48.1</a></li><li><a href="../../0.49.0/commands/component.capture_position.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="component.capture_position.json">Raw command JSON</a></nav><h1>Capture Position</h1><p><code>component.capture_position</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>keeps pending occurrence moves and saves every moving joint&#x27;s values → captured, joints</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;capture&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;POSITION&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/component.capture_position.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;AngleExpr&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;maxLength&quot;: 4096,
+          &quot;minLength&quot;: 1,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;An angle: a number of degrees, or an expression such as \&quot;30 deg\&quot; or \&quot;a / 2\&quot;.&quot;
+    },
+    &quot;CapturedJointParam&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;One non-rigid joint snapshot in explicit [`CapturePositionParams::joints`] (used by `timeline.redefine`).&quot;,
+      &quot;properties&quot;: {
+        &quot;exprs&quot;: {
+          &quot;default&quot;: [],
+          &quot;description&quot;: &quot;Optional expressions per DOF.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;string&quot;,
+              &quot;null&quot;
+            ]
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;joint&quot;: {
+          &quot;description&quot;: &quot;The non-rigid joint, by id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;values&quot;: {
+          &quot;default&quot;: [],
+          &quot;description&quot;: &quot;Captured DOF values (mm for translations, radians for angles).&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;joint&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;CapturedMoveParam&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;One occurrence move in explicit [`CapturePositionParams::moves`] (used by `timeline.redefine`).&quot;,
+      &quot;properties&quot;: {
+        &quot;angle&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/AngleExpr&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;Optional rotation angle (degrees if numeric, or angle expression like `\&quot;30 deg\&quot;`).&quot;
+        },
+        &quot;occurrence&quot;: {
+          &quot;description&quot;: &quot;The occurrence, by id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;origin&quot;: {
+          &quot;description&quot;: &quot;Optional rotation pivot [x, y, z] as length numbers or expressions.&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;path&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/OccurrencePath&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;Optional placement path from root to `occurrence` for nested `world` moves.&quot;
+        },
+        &quot;rotate_axis&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;Optional rotation axis `[x, y, z]` (default `[0, 0, 1]`).&quot;
+        },
+        &quot;rotation&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;Optional column-major 4×4 pure rotation matrix (`col 3 == [0, 0, 0, 1]`).&quot;,
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;format&quot;: &quot;double&quot;,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;maxItems&quot;: 4,
+            &quot;minItems&quot;: 4,
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;maxItems&quot;: 4,
+          &quot;minItems&quot;: 4,
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;space&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/MoveSpace&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;Frame for `translate` and `rotate_axis`: `local` (default) or `world`.&quot;
+        },
+        &quot;translate&quot;: {
+          &quot;description&quot;: &quot;Translation [x, y, z] as length numbers (design unit) or expressions.&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;occurrence&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;LengthExpr&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;maxLength&quot;: 4096,
+          &quot;minLength&quot;: 1,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A length: a number in the design&#x27;s length unit, or an expression such as \&quot;w / 2\&quot; or \&quot;30 mm\&quot;.&quot;
+    },
+    &quot;MoveSpace&quot;: {
+      &quot;description&quot;: &quot;Which frame `occurrence.move` reads its move in: `local` or `world`.&quot;,
+      &quot;enum&quot;: [
+        &quot;local&quot;,
+        &quot;world&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;OccurrencePath&quot;: {
+      &quot;description&quot;: &quot;An exact placement path: 1 to 64 occurrence ids from the root down.&quot;,
+      &quot;items&quot;: {
+        &quot;maximum&quot;: 18446744073709551615,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;maxItems&quot;: 64,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Make every pending occurrence move a timeline `CapturePosition` feature and save every moving\njoint&#x27;s current values for Revert Position, or record explicit moves and joints (`timeline.redefine`).\nThe exploded view is shown, never captured: it stays shown, and the design keeps its placements.&quot;,
+  &quot;properties&quot;: {
+    &quot;joints&quot;: {
+      &quot;description&quot;: &quot;Explicit non-rigid joint snapshots to record instead of reading current joints.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/CapturedJointParam&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;moves&quot;: {
+      &quot;description&quot;: &quot;Explicit occurrence moves to record instead of draining pending moves.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/CapturedMoveParam&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Optional timeline feature name.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;title&quot;: &quot;CapturePositionParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `component.capture_position` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;captured&quot;: {
+      &quot;description&quot;: &quot;How many pending moves became the occurrences&#x27; placements.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;feature&quot;: {
+      &quot;description&quot;: &quot;The timeline feature created, when at least one move or joint was captured.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;joints&quot;: {
+      &quot;description&quot;: &quot;How many joints had their current values saved, for Revert Position to put back.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;captured&quot;,
+    &quot;joints&quot;
+  ],
+  &quot;title&quot;: &quot;CapturePositionResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/component.capture_position.html">0.42.0</a></li><li><a href="../../0.43.0/commands/component.capture_position.html">0.43.0</a></li><li><a href="../../0.45.0/commands/component.capture_position.html">0.45.0</a></li><li><a href="../../0.48.1/commands/component.capture_position.html">0.48.1</a></li><li><a href="../../0.49.0/commands/component.capture_position.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

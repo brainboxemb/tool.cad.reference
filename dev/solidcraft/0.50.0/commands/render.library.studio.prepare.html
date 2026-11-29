@@ -5,4 +5,503 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.library.studio.prepare.json">Raw command JSON</a></nav><h1>Prepare Authored Studio Lights</h1><p><code>render.library.studio.prepare</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>id: RIG-*; variant: complete for emitter-only rigs, emitters_only for rigs with passive cards; center_mm and subject_extent_mm required. Converts exact rectangular half-edges and solar direction/radius. Optional name and typed CPU set return the complete CPU projection and explicit indirect-lighting adoption plan; authored radiance beyond CPU intensity64 refuses without scaling. Blocked calibration and external-sun rigs refuse. Returns a geometry-clearance review requirement; does not create cards or modify the scene.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.library.studio.prepare.html">0.42.0</a></li><li><a href="../../0.43.0/commands/render.library.studio.prepare.html">0.43.0</a></li><li><a href="../../0.45.0/commands/render.library.studio.prepare.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.library.studio.prepare.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.library.studio.prepare.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.library.studio.prepare.json">Raw command JSON</a></nav><h1>Prepare Authored Studio Lights</h1><p><code>render.library.studio.prepare</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>id: RIG-*; variant: complete for emitter-only rigs, emitters_only for rigs with passive cards; center_mm and subject_extent_mm required. Converts exact rectangular half-edges and solar direction/radius. Optional name and typed CPU set return the complete CPU projection and explicit indirect-lighting adoption plan; authored radiance beyond CPU intensity64 refuses without scaling. Blocked calibration and external-sun rigs refuse. Returns a geometry-clearance review requirement; does not create cards or modify the scene.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/render.library.studio.prepare.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Convert an authored lighting rig to the numbers the renderers use, for a subject: its\nrectangular lights, a sun, and its passive cards as a stage. With `name`, also the setup a\nCPU raytrace would save, and what adopting a sun&#x27;s indirect lighting needs. Nothing is\nchanged. Rigs whose calibration is unresolved or that use an external sun are refused, and a\nlight brighter than the CPU takes is refused, not scaled.&quot;,
+  &quot;properties&quot;: {
+    &quot;center_mm&quot;: {
+      &quot;description&quot;: &quot;The subject&#x27;s centre, in mm: each within ±1e12.&quot;,
+      &quot;items&quot;: {
+        &quot;maximum&quot;: 1000000000000.0,
+        &quot;minimum&quot;: -1000000000000.0,
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 3,
+      &quot;minItems&quot;: 3,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;enable_indirect&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Has no effect when `name` is given: the reply&#x27;s `cpu.indirect_adoption` already shows what\n`render.library.studio.apply` would adopt. Without `name`, `true` is refused (as is a\nnon-empty `set`). Default: false.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;id&quot;: {
+      &quot;description&quot;: &quot;The rig (`RIG-…`).&quot;,
+      &quot;pattern&quot;: &quot;^[A-Za-z0-9_-]{1,128}$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The render setup to work out the CPU projection in, saved or new. Without it, only the\nrig&#x27;s numbers are returned, and `set` and `enable_indirect` are refused. Default: none.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;set&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;default&quot;: {},
+      &quot;description&quot;: &quot;Changes to the setup before the rig is projected, as `render.settings.set` takes them: an\nobject of at most 15 of the setup&#x27;s fields. Only with `name`; the setup must render with\nthe CPU raytracer. Default: none.&quot;,
+      &quot;maxProperties&quot;: 15,
+      &quot;properties&quot;: {
+        &quot;backend&quot;: {},
+        &quot;background&quot;: {},
+        &quot;camera&quot;: {},
+        &quot;coats&quot;: {},
+        &quot;environment_intensity&quot;: {},
+        &quot;environment_rotation&quot;: {},
+        &quot;exposure_ev&quot;: {},
+        &quot;format&quot;: {},
+        &quot;height&quot;: {},
+        &quot;job&quot;: {},
+        &quot;mode&quot;: {},
+        &quot;optics&quot;: {},
+        &quot;stage&quot;: {},
+        &quot;surfaces&quot;: {},
+        &quot;width&quot;: {}
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;subject_extent_mm&quot;: {
+      &quot;description&quot;: &quot;The subject&#x27;s largest size, in mm: 0.001 to 1000000.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;maximum&quot;: 1000000.0,
+      &quot;minimum&quot;: 0.001,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;variant&quot;: {
+      &quot;description&quot;: &quot;`complete`, or `emitters_only` for a rig with passive cards, which it leaves out.&quot;,
+      &quot;enum&quot;: [
+        &quot;complete&quot;,
+        &quot;emitters_only&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;id&quot;,
+    &quot;variant&quot;,
+    &quot;center_mm&quot;,
+    &quot;subject_extent_mm&quot;
+  ],
+  &quot;title&quot;: &quot;StudioPrepareParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;IndirectAdoption&quot;: {
+      &quot;description&quot;: &quot;The indirect lighting a CPU sun rig adopts.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;path_depth&quot;: {
+          &quot;description&quot;: &quot;Always 8.&quot;,
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;primary_samples&quot;: {
+          &quot;description&quot;: &quot;Always 1.&quot;,
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;progressive_if_absent&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/ProgressiveDefaults&quot;,
+          &quot;description&quot;: &quot;The progressive settings given when the setup has none.&quot;
+        },
+        &quot;shadows&quot;: {
+          &quot;description&quot;: &quot;Always true.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;path_depth&quot;,
+        &quot;progressive_if_absent&quot;,
+        &quot;primary_samples&quot;,
+        &quot;shadows&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ProgressiveDefaults&quot;: {
+      &quot;description&quot;: &quot;The progressive sampling a CPU setup gets when it has none.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;samples_per_pixel&quot;: {
+          &quot;description&quot;: &quot;Always 16.&quot;,
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;seed&quot;: {
+          &quot;description&quot;: &quot;Always 0.&quot;,
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;samples_per_pixel&quot;,
+        &quot;seed&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;RigProjection&quot;: {
+      &quot;description&quot;: &quot;What a rig was scaled to.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;id&quot;: {
+          &quot;description&quot;: &quot;The rig.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;passive_cards_included&quot;: {
+          &quot;description&quot;: &quot;The passive cards in the stage: all of them for `complete`.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;passive_cards_omitted&quot;: {
+          &quot;description&quot;: &quot;The passive cards left out: all of them for `emitters_only`.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;physical_units&quot;: {
+          &quot;description&quot;: &quot;Always says the lengths are world millimetres and the radiance is relative linear sRGB.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;reference_calibration_not_remeasured&quot;: {
+          &quot;description&quot;: &quot;Always true: the rig&#x27;s calibration is as authored.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;scale&quot;: {
+          &quot;description&quot;: &quot;The rig&#x27;s size in mm divided by 1000.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;variant&quot;: {
+          &quot;description&quot;: &quot;The variant asked for.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;variant&quot;,
+        &quot;passive_cards_omitted&quot;,
+        &quot;passive_cards_included&quot;,
+        &quot;scale&quot;,
+        &quot;physical_units&quot;,
+        &quot;reference_calibration_not_remeasured&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `render.library.studio.prepare` returns. With `name`, also the CPU projection.&quot;,
+  &quot;properties&quot;: {
+    &quot;document_changed&quot;: {
+      &quot;description&quot;: &quot;Always false.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;executor&quot;: {
+      &quot;description&quot;: &quot;Always `cpu-raytrace`.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;indirect_adoption&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/IndirectAdoption&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;What `enable_indirect` adopts; `null` when no sun needs it.&quot;
+    },
+    &quot;lighting&quot;: {
+      &quot;description&quot;: &quot;The rig&#x27;s lights as the renderers take them.&quot;,
+      &quot;properties&quot;: {
+        &quot;area_lights&quot;: {
+          &quot;items&quot;: {
+            &quot;properties&quot;: {
+              &quot;center&quot;: {
+                &quot;items&quot;: {
+                  &quot;maximum&quot;: 1.7976931348623157e+308,
+                  &quot;minimum&quot;: -1.7976931348623157e+308,
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;maxItems&quot;: 3,
+                &quot;minItems&quot;: 3,
+                &quot;type&quot;: &quot;array&quot;
+              },
+              &quot;radiance&quot;: {
+                &quot;items&quot;: {
+                  &quot;maximum&quot;: 1.7976931348623157e+308,
+                  &quot;minimum&quot;: -1.7976931348623157e+308,
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;maxItems&quot;: 3,
+                &quot;minItems&quot;: 3,
+                &quot;type&quot;: &quot;array&quot;
+              },
+              &quot;u&quot;: {
+                &quot;items&quot;: {
+                  &quot;maximum&quot;: 1.7976931348623157e+308,
+                  &quot;minimum&quot;: -1.7976931348623157e+308,
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;maxItems&quot;: 3,
+                &quot;minItems&quot;: 3,
+                &quot;type&quot;: &quot;array&quot;
+              },
+              &quot;v&quot;: {
+                &quot;items&quot;: {
+                  &quot;maximum&quot;: 1.7976931348623157e+308,
+                  &quot;minimum&quot;: -1.7976931348623157e+308,
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;maxItems&quot;: 3,
+                &quot;minItems&quot;: 3,
+                &quot;type&quot;: &quot;array&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;center&quot;,
+              &quot;u&quot;,
+              &quot;v&quot;,
+              &quot;radiance&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;environment&quot;: {
+          &quot;items&quot;: {
+            &quot;maximum&quot;: 1.7976931348623157e+308,
+            &quot;minimum&quot;: -1.7976931348623157e+308,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;sun&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;properties&quot;: {
+                &quot;angular_radius_rad&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;direction&quot;: {
+                  &quot;description&quot;: &quot;Unit vector toward the sun.&quot;,
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;number&quot;
+                  },
+                  &quot;maxItems&quot;: 3,
+                  &quot;minItems&quot;: 3,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;radiance&quot;: {
+                  &quot;items&quot;: {
+                    &quot;maximum&quot;: 1.7976931348623157e+308,
+                    &quot;minimum&quot;: -1.7976931348623157e+308,
+                    &quot;type&quot;: &quot;number&quot;
+                  },
+                  &quot;maxItems&quot;: 3,
+                  &quot;minItems&quot;: 3,
+                  &quot;type&quot;: &quot;array&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;direction&quot;,
+                &quot;angular_radius_rad&quot;,
+                &quot;radiance&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;A distant disk; `null` when the rig has none.&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;sun&quot;,
+        &quot;environment&quot;,
+        &quot;area_lights&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;projection&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/RigProjection&quot;,
+      &quot;description&quot;: &quot;What the rig was scaled to.&quot;
+    },
+    &quot;requires_geometry_clearance_review&quot;: {
+      &quot;description&quot;: &quot;Always true: the lights&#x27; distance from the subject needs a look.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;requires_indirect&quot;: {
+      &quot;description&quot;: &quot;Whether a sun needs indirect lighting the setup lacks.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;revision&quot;: {
+      &quot;description&quot;: &quot;The design&#x27;s revision it was read at: pass it as `expected_revision` to apply.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;setup&quot;: {
+      &quot;description&quot;: &quot;The setup the rig would give, not saved.&quot;,
+      &quot;properties&quot;: {
+        &quot;backend&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;background&quot;: {
+          &quot;items&quot;: {
+            &quot;maximum&quot;: 255,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;camera&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;coats&quot;: {},
+        &quot;environment_intensity&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;environment_rotation&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;exposure_ev&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;format&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;height&quot;: {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;job&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;mode&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;optics&quot;: {},
+        &quot;stage&quot;: {
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;surfaces&quot;: {},
+        &quot;width&quot;: {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;backend&quot;,
+        &quot;mode&quot;,
+        &quot;camera&quot;,
+        &quot;width&quot;,
+        &quot;height&quot;,
+        &quot;format&quot;,
+        &quot;exposure_ev&quot;,
+        &quot;environment_rotation&quot;,
+        &quot;environment_intensity&quot;,
+        &quot;background&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;stage&quot;: {
+      &quot;description&quot;: &quot;The rig&#x27;s passive cards as stage panels; empty for `emitters_only` and for a rig without\ncards.&quot;,
+      &quot;items&quot;: {
+        &quot;properties&quot;: {
+          &quot;center_mm&quot;: {
+            &quot;items&quot;: {
+              &quot;maximum&quot;: 1.7976931348623157e+308,
+              &quot;minimum&quot;: -1.7976931348623157e+308,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;maxItems&quot;: 3,
+            &quot;minItems&quot;: 3,
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;half_u_mm&quot;: {
+            &quot;items&quot;: {
+              &quot;maximum&quot;: 1.7976931348623157e+308,
+              &quot;minimum&quot;: -1.7976931348623157e+308,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;maxItems&quot;: 3,
+            &quot;minItems&quot;: 3,
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;half_v_mm&quot;: {
+            &quot;items&quot;: {
+              &quot;maximum&quot;: 1.7976931348623157e+308,
+              &quot;minimum&quot;: -1.7976931348623157e+308,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;maxItems&quot;: 3,
+            &quot;minItems&quot;: 3,
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;id&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;reflectance_linear&quot;: {
+            &quot;items&quot;: {
+              &quot;maximum&quot;: 1.7976931348623157e+308,
+              &quot;minimum&quot;: -1.7976931348623157e+308,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;maxItems&quot;: 3,
+            &quot;minItems&quot;: 3,
+            &quot;type&quot;: &quot;array&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;id&quot;,
+          &quot;center_mm&quot;,
+          &quot;half_u_mm&quot;,
+          &quot;half_v_mm&quot;,
+          &quot;reflectance_linear&quot;
+        ],
+        &quot;type&quot;: &quot;object&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;lighting&quot;,
+    &quot;stage&quot;,
+    &quot;projection&quot;,
+    &quot;requires_geometry_clearance_review&quot;,
+    &quot;document_changed&quot;
+  ],
+  &quot;title&quot;: &quot;StudioPrepared&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.library.studio.prepare.html">0.42.0</a></li><li><a href="../../0.43.0/commands/render.library.studio.prepare.html">0.43.0</a></li><li><a href="../../0.45.0/commands/render.library.studio.prepare.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.library.studio.prepare.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.library.studio.prepare.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

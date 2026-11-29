@@ -5,4 +5,369 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="assembly.bom.json">Raw command JSON</a></nav><h1>Bill of Materials</h1><p><code>assembly.bom</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>component?: id or name (default the design); levels?: flat (default: every part at any depth, counted through its subassemblies) | top (the component&#x27;s direct children, subassemblies as one row each) | all (as top, each subassembly&#x27;s own rows listed after it, to any depth: items 1.1, 1.1.1, as in the CSV); show_purchased_contents?: true (in all, a purchased part&#x27;s contents listed under it too); show_suppressed_parts?: true (a part a configuration switches off, with no bodies and a suppressed feature of its own, listed as placed; by default it counts nowhere); group_by?: [&quot;part_number&quot;] (default; components without a part number get a row per definition) | [&quot;definition&quot;]; group_children?: true (a component with a part number is one row, the parts placed inside it listed under it as children: [{item, part_number, description, revision, each, count, definition, material, mass_g?}], not as rows of their own); mass?: true (measures each part: mass_g, what one of the row&#x27;s parts weighs in grams with what is placed inside it, except what the list shows as rows of their own beside it (in parts only a part&#x27;s contents are rows of their own, but not a folded part&#x27;s or a purchased one&#x27;s, and of an inseparable one&#x27;s only its purchased parts are), so the rows add up to the assembly; a reference placement adds nothing; null when nothing in it has a body, a body can&#x27;t be measured or the row&#x27;s definitions differ); path?: write a .csv (columns item, part_number, description, revision, count, definition, material, quantity, finish) or .json file (children as items 1.1, 1.2…); format?: csv|json (default from the path). Each placement counts as its occurrence&#x27;s bom_type, else its component&#x27;s: phantom has no row (what it holds counts here; its own bodies, if it has any, are a row of their own), reference counts nowhere, purchased and inseparable are one row (in flat, an inseparable one&#x27;s purchased parts are listed too, under it with group_children and a part number); placements of one component that count as different types are different rows → rows: [{item, part_number, description, revision, bom_type, count, definition, finish (the part&#x27;s finish property, else a free property named finish), material (the physical materials of the definitions&#x27; own bodies, &quot;; &quot; between them; a row that weighs what is placed inside it shows the one material all of that shares, else &quot;&quot;), mass_g?, quantity? (when its definitions have a bom_quantity: what its placements add up to, a number with quantity_unit pieces or mm, a placement without one counting 1 piece; null with quantity_unknown mixed (pieces and a length) or invalid (a quantity that no longer evaluates)), components, properties, children?, static? ([&quot;material&quot;]: a value typed in for the component, shown in place of the worked-out one)}] sorted by part number, total_occurrences (children included), total_mass_g (with mass: what the assembly weighs, measured from the design rather than added up from rows; null when unknown), numbered (the view&#x27;s item numbers are saved: assembly.bom.renumber). In a numbered view each level is listed by item number and a row says provisional (its number not saved yet: a row added since shows the next number at its level, saved by the next change), locked and duplicate when true</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;bom&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSPECT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/assembly.bom.html">0.42.0</a></li><li><a href="../../0.43.0/commands/assembly.bom.html">0.43.0</a></li><li><a href="../../0.45.0/commands/assembly.bom.html">0.45.0</a></li><li><a href="../../0.48.1/commands/assembly.bom.html">0.48.1</a></li><li><a href="../../0.49.0/commands/assembly.bom.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="assembly.bom.json">Raw command JSON</a></nav><h1>Bill of Materials</h1><p><code>assembly.bom</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>component?: id or name (default the design); levels?: flat (default: every part at any depth, counted through its subassemblies) | top (the component&#x27;s direct children, subassemblies as one row each) | all (as top, each subassembly&#x27;s own rows listed after it, to any depth: items 1.1, 1.1.1, as in the CSV); show_purchased_contents?: true (in all, a purchased part&#x27;s contents listed under it too); show_suppressed_parts?: true (a part a configuration switches off, with no bodies and a suppressed feature of its own, listed as placed; by default it counts nowhere); group_by?: [&quot;part_number&quot;] (default; components without a part number get a row per definition) | [&quot;definition&quot;]; group_children?: true (a component with a part number is one row, the parts placed inside it listed under it as children: [{item, part_number, description, revision, each, count, definition, material, mass_g?}], not as rows of their own); mass?: true (measures each part: mass_g, what one of the row&#x27;s parts weighs in grams with what is placed inside it, except what the list shows as rows of their own beside it (in parts only a part&#x27;s contents are rows of their own, but not a folded part&#x27;s or a purchased one&#x27;s, and of an inseparable one&#x27;s only its purchased parts are), so the rows add up to the assembly; a reference placement adds nothing; null when nothing in it has a body, a body can&#x27;t be measured or the row&#x27;s definitions differ); path?: write a .csv (columns item, part_number, description, revision, count, definition, material, quantity, finish) or .json file (children as items 1.1, 1.2…); format?: csv|json (default from the path). Each placement counts as its occurrence&#x27;s bom_type, else its component&#x27;s: phantom has no row (what it holds counts here; its own bodies, if it has any, are a row of their own), reference counts nowhere, purchased and inseparable are one row (in flat, an inseparable one&#x27;s purchased parts are listed too, under it with group_children and a part number); placements of one component that count as different types are different rows → rows: [{item, part_number, description, revision, bom_type, count, definition, finish (the part&#x27;s finish property, else a free property named finish), material (the physical materials of the definitions&#x27; own bodies, &quot;; &quot; between them; a row that weighs what is placed inside it shows the one material all of that shares, else &quot;&quot;), mass_g?, quantity? (when its definitions have a bom_quantity: what its placements add up to, a number with quantity_unit pieces or mm, a placement without one counting 1 piece; null with quantity_unknown mixed (pieces and a length) or invalid (a quantity that no longer evaluates)), components, properties, children?, static? ([&quot;material&quot;]: a value typed in for the component, shown in place of the worked-out one)}] sorted by part number, total_occurrences (children included), total_mass_g (with mass: what the assembly weighs, measured from the design rather than added up from rows; null when unknown), numbered (the view&#x27;s item numbers are saved: assembly.bom.renumber). In a numbered view each level is listed by item number and a row says provisional (its number not saved yet: a row added since shows the next number at its level, saved by the next change), locked and duplicate when true</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;bom&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSPECT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/assembly.bom.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;The bill of materials below a component: its parts, counted through subassemblies, by part\nnumber. Each placement counts as its occurrence&#x27;s bom type, else its component&#x27;s: a phantom has\nno row (what it holds counts where it is placed), a reference counts nowhere, and a purchased or\ninseparable component is one row.&quot;,
+  &quot;properties&quot;: {
+    &quot;component&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The component, by id or name (default: the design).&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;format&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;With `path`: `csv` or `json`, in any case (default: from the path&#x27;s extension).&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;group_by&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;anyOf&quot;: [
+            {
+              &quot;enum&quot;: [
+                &quot;part_number&quot;,
+                &quot;definition&quot;
+              ]
+            },
+            {
+              &quot;items&quot;: {
+                &quot;enum&quot;: [
+                  &quot;part_number&quot;,
+                  &quot;definition&quot;
+                ]
+              },
+              &quot;maxItems&quot;: 1,
+              &quot;minItems&quot;: 1,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;What makes two components one row: part_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list.&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;group_children&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;A component with a part number is one row, the parts placed inside it listed under it as\n`children` rather than as rows of their own (default false).&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;levels&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;`flat` (the default): every part at any depth, counted through its subassemblies; `top`:\nthe component&#x27;s direct children, subassemblies as one row each; `all`: as top, each\nsubassembly&#x27;s own rows listed after it, to any depth.&quot;,
+      &quot;enum&quot;: [
+        &quot;flat&quot;,
+        &quot;top&quot;,
+        &quot;all&quot;,
+        null
+      ]
+    },
+    &quot;mass&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Measure each part: `mass_g` on its row, and `total_mass_g` (default false).&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;path&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Also write the bill of materials to this `.csv` or `.json` file (children as items 1.1,\n1.2…).&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;show_purchased_contents&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;In all levels, a purchased part&#x27;s contents listed under it too (default false).&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;show_suppressed_parts&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;A part a configuration switches off (no bodies, a suppressed feature of its own) listed as\nplaced (default false: it counts nowhere).&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;title&quot;: &quot;BomParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;BomRow&quot;: {
+      &quot;description&quot;: &quot;One row of a bill of materials.&quot;,
+      &quot;properties&quot;: {
+        &quot;bom_type&quot;: {
+          &quot;description&quot;: &quot;`normal`, `phantom`, `purchased` or `inseparable`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;children&quot;: {
+          &quot;description&quot;: &quot;The parts placed inside it, listed under it.&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/BomRow&quot;
+          },
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;components&quot;: {
+          &quot;description&quot;: &quot;At the top level: the components&#x27; ids.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;uint64&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;count&quot;: {
+          &quot;description&quot;: &quot;How many are placed.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;definition&quot;: {
+          &quot;description&quot;: &quot;The components&#x27; names, `; ` between them.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;description&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;duplicate&quot;: {
+          &quot;description&quot;: &quot;Another row at its level has its number.&quot;,
+          &quot;type&quot;: [
+            &quot;boolean&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;each&quot;: {
+          &quot;description&quot;: &quot;Under another row: how many are in one of that row&#x27;s component.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: [
+            &quot;integer&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;finish&quot;: {
+          &quot;description&quot;: &quot;The part&#x27;s finish: its finish property, else a free property named `finish`; empty when it\nhas none.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;item&quot;: {
+          &quot;description&quot;: &quot;Its number: from 1 at the top level, and as text such as `2.1` under another row.&quot;,
+          &quot;type&quot;: [
+            &quot;integer&quot;,
+            &quot;string&quot;
+          ]
+        },
+        &quot;locked&quot;: {
+          &quot;description&quot;: &quot;A renumber keeps its number.&quot;,
+          &quot;type&quot;: [
+            &quot;boolean&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;mass_g&quot;: {
+          &quot;description&quot;: &quot;With `mass`: what one of the row&#x27;s parts weighs, in grams; null when unknown.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;material&quot;: {
+          &quot;description&quot;: &quot;The physical materials of the definitions&#x27; own bodies, `; ` between them.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;part_number&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;properties&quot;: {
+          &quot;additionalProperties&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;description&quot;: &quot;At the top level: their free properties, by name.&quot;,
+          &quot;type&quot;: [
+            &quot;object&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;provisional&quot;: {
+          &quot;description&quot;: &quot;In a numbered view, its number isn&#x27;t saved yet.&quot;,
+          &quot;type&quot;: [
+            &quot;boolean&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;quantity&quot;: {
+          &quot;description&quot;: &quot;When its definitions have a `bom_quantity`: what its placements add up to; null with\n`quantity_unknown`.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;quantity_unit&quot;: {
+          &quot;description&quot;: &quot;`pieces` or `mm`.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;quantity_unknown&quot;: {
+          &quot;description&quot;: &quot;`mixed` (pieces and a length) or `invalid` (a quantity that no longer evaluates).&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;revision&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;static&quot;: {
+          &quot;description&quot;: &quot;The values typed in for the component, shown in place of the worked-out ones.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;item&quot;,
+        &quot;part_number&quot;,
+        &quot;description&quot;,
+        &quot;revision&quot;,
+        &quot;bom_type&quot;,
+        &quot;count&quot;,
+        &quot;definition&quot;,
+        &quot;material&quot;,
+        &quot;finish&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `assembly.bom` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;component&quot;: {
+      &quot;description&quot;: &quot;The component listed, by id (0: the design).&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;format&quot;: {
+      &quot;description&quot;: &quot;With `path`: `csv` or `json`.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;group_by&quot;: {
+      &quot;description&quot;: &quot;`[\&quot;part_number\&quot;]` or `[\&quot;definition\&quot;]`.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;group_children&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;levels&quot;: {
+      &quot;description&quot;: &quot;`flat`, `top` or `all`.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;mass&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;numbered&quot;: {
+      &quot;description&quot;: &quot;Whether the view&#x27;s item numbers are saved.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;With `path`: the file written.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;rows&quot;: {
+      &quot;description&quot;: &quot;The rows, by part number; rows without one after them, by name. In a numbered view each\nlevel goes by item number; in all levels each row is followed by the rows under it.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/BomRow&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;show_purchased_contents&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;show_suppressed_parts&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;total_mass_g&quot;: {
+      &quot;description&quot;: &quot;With `mass`: what the assembly weighs, in grams; null when unknown.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;total_occurrences&quot;: {
+      &quot;description&quot;: &quot;How many occurrences the rows count, children included.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;component&quot;,
+    &quot;levels&quot;,
+    &quot;group_by&quot;,
+    &quot;group_children&quot;,
+    &quot;show_purchased_contents&quot;,
+    &quot;show_suppressed_parts&quot;,
+    &quot;mass&quot;,
+    &quot;rows&quot;,
+    &quot;total_occurrences&quot;,
+    &quot;numbered&quot;
+  ],
+  &quot;title&quot;: &quot;Bom&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/assembly.bom.html">0.42.0</a></li><li><a href="../../0.43.0/commands/assembly.bom.html">0.43.0</a></li><li><a href="../../0.45.0/commands/assembly.bom.html">0.45.0</a></li><li><a href="../../0.48.1/commands/assembly.bom.html">0.48.1</a></li><li><a href="../../0.49.0/commands/assembly.bom.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

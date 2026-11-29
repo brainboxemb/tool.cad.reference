@@ -5,4 +5,221 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="inspect.isocurve.json">Raw command JSON</a></nav><h1>Isocurve Analysis</h1><p><code>inspect.isocurve</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>faces: [[x,y,z]…] points on faces (1…100); count?: whole number of curves each way, 1…100 (default 8); add?: true keeps the faces already shown; clear?: true turns the analysis off. → each face&#x27;s isoparametric curves, u = const and v = const of its surface, evenly spaced across it and cut to its trims, as points (`curves`) and per face (`faces`); the viewport draws them</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;iso_analysis&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSPECT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/inspect.isocurve.html">0.42.0</a></li><li><a href="../../0.43.0/commands/inspect.isocurve.html">0.43.0</a></li><li><a href="../../0.45.0/commands/inspect.isocurve.html">0.45.0</a></li><li><a href="../../0.48.1/commands/inspect.isocurve.html">0.48.1</a></li><li><a href="../../0.49.0/commands/inspect.isocurve.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="inspect.isocurve.json">Raw command JSON</a></nav><h1>Isocurve Analysis</h1><p><code>inspect.isocurve</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>faces: [[x,y,z]…] points on faces (1…100); count?: whole number of curves each way, 1…100 (default 8); add?: true keeps the faces already shown; clear?: true turns the analysis off. → each face&#x27;s isoparametric curves, u = const and v = const of its surface, evenly spaced across it and cut to its trims, as points (`curves`) and per face (`faces`); the viewport draws them</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;iso_analysis&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSPECT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/inspect.isocurve.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;The isoparametric curves of faces, u = const and v = const of each face&#x27;s surface, cut to its\ntrims; `faces` unless `clear`.&quot;,
+  &quot;properties&quot;: {
+    &quot;add&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Keep the faces already shown.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;clear&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Turn the analysis off.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;count&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;How many curves each way (default 8; 1 to 100).&quot;,
+      &quot;maximum&quot;: 100,
+      &quot;minimum&quot;: 1,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;faces&quot;: {
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+      },
+      &quot;maxItems&quot;: 100,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;title&quot;: &quot;IsocurveParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;AnalysisCleared&quot;: {
+      &quot;description&quot;: &quot;What a view analysis&#x27;s `clear` returns.&quot;,
+      &quot;properties&quot;: {
+        &quot;analysis&quot;: {
+          &quot;description&quot;: &quot;The analysis turned off.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;cleared&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;param_warnings&quot;: {
+          &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;analysis&quot;,
+        &quot;cleared&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;IsoFace&quot;: {
+      &quot;description&quot;: &quot;One face whose isocurves are shown.&quot;,
+      &quot;properties&quot;: {
+        &quot;body&quot;: {
+          &quot;description&quot;: &quot;The body, by name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;count&quot;: {
+          &quot;description&quot;: &quot;Curves asked for each way.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;face&quot;: {
+          &quot;description&quot;: &quot;The face&#x27;s index in the body.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;u_curves&quot;: {
+          &quot;description&quot;: &quot;Curves along u (v = const) and along v (u = const), as cut to the face.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;v_curves&quot;: {
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;body&quot;,
+        &quot;face&quot;,
+        &quot;count&quot;,
+        &quot;u_curves&quot;,
+        &quot;v_curves&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;Isocurves&quot;: {
+      &quot;description&quot;: &quot;The isocurves of the faces `inspect.isocurve` picked.&quot;,
+      &quot;properties&quot;: {
+        &quot;curves&quot;: {
+          &quot;description&quot;: &quot;Each isoparametric curve as points along it, `count` each way per face.&quot;,
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;faces&quot;: {
+          &quot;description&quot;: &quot;Each face picked.&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/IsoFace&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;param_warnings&quot;: {
+          &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;curves&quot;,
+        &quot;faces&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;anyOf&quot;: [
+    {
+      &quot;$ref&quot;: &quot;#/$defs/Isocurves&quot;
+    },
+    {
+      &quot;$ref&quot;: &quot;#/$defs/AnalysisCleared&quot;
+    }
+  ],
+  &quot;description&quot;: &quot;What `inspect.isocurve` returns: the curves, or the analysis turned off.&quot;,
+  &quot;title&quot;: &quot;IsocurveReply&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/inspect.isocurve.html">0.42.0</a></li><li><a href="../../0.43.0/commands/inspect.isocurve.html">0.43.0</a></li><li><a href="../../0.45.0/commands/inspect.isocurve.html">0.45.0</a></li><li><a href="../../0.48.1/commands/inspect.isocurve.html">0.48.1</a></li><li><a href="../../0.49.0/commands/inspect.isocurve.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

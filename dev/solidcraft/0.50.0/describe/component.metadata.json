@@ -1,0 +1,132 @@
+[
+  {
+    "id": "component.metadata",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Read the part properties of a component, or of the design itself (`0` or `root`): part\nnumber, description, revision, bill of materials type, the `metadata` object as saved and the\nfree properties.",
+      "properties": {
+        "component": {
+          "description": "The component, by id or name (0 or \"root\": the design itself).",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "component"
+      ],
+      "title": "ComponentMetadataParams",
+      "type": "object"
+    },
+    "label": "Part Properties",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `component.metadata` returns.",
+      "properties": {
+        "bom_quantity": {
+          "description": "What one placement means in a bill of materials, as an expression, or null when it has\nnone (one piece). Not given for the design.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bom_type": {
+          "description": "`normal`, `phantom`, `reference`, `purchased` or `inseparable`. Not given for the design.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "component": {
+          "description": "The component, by id (0: the design).",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "description": {
+          "description": "The description, or null when it has none.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finish": {
+          "description": "Its finish, free text (\"powder coat, RAL 9005, matt\"), or null when it has none. The\ndesign's own too.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "material": {
+          "description": "Its static material (what its bill of materials rows say it is made of), or null when it\nhas none. The design's own too: a single part holds its material itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "description": "The metadata object as saved, other tools' keys included.",
+          "type": "object"
+        },
+        "name": {
+          "description": "Its name (the design's name for 0).",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "part_number": {
+          "description": "The part number, or null when it has none.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "properties": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "The free properties, `{name: text}`. Empty for the design.",
+          "type": "object"
+        },
+        "revision": {
+          "description": "The revision, or null when it has none.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "virtual": {
+          "description": "Whether it is virtual: no geometry, listed in bills of materials. Not given for the design.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "component",
+        "name",
+        "part_number",
+        "description",
+        "revision",
+        "metadata",
+        "properties"
+      ],
+      "title": "ComponentMetadataResult",
+      "type": "object"
+    },
+    "params": "component: id or name (0 or \"root\": the design's own properties) \u2192 component, name, part_number, description, revision, material (its static material or null), finish (or null), bom_type, bom_quantity (or null) and virtual (components only), metadata (as saved, other tools' keys too), properties: {name: text}"
+  }
+]

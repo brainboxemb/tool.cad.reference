@@ -5,4 +5,956 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="joint.origin.json">Raw command JSON</a></nav><h1>Joint Origin</h1><p><code>joint.origin</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>name?, export_frame?: bool (robot exports write it as a frame of its own), occurrence?: id|name (default: from the pick, or the named face&#x27;s component), path?: [occurrence ids from the root] (the placement picked on, ending at the occurrence: a part in a sub-assembly placed more than once is then on that copy; default: the occurrence&#x27;s first placement, or with no occurrence the placement nearest the pick), face: [x,y,z] | &quot;&lt;name&gt;&quot; (centre of a planar face) | circle: [x,y,z] | &quot;&lt;name&gt;&quot; (centre of a round end: a point on its wall or rim, the end&#x27;s centre, or the round face&#x27;s name as model.faces lists it) | edge: [x,y,z] (a point on an edge of a planar face: the edge&#x27;s middle, z out of the face, y into it; on?: [x,y,z] a point on the face (default: the larger planar face beside the edge); corner?: [x,y,z] near one end: the corner there, x and y along its two edges into the face; found again by name, so it follows the face as it changes size; z?: [x,y,z] the frame&#x27;s z instead of the face&#x27;s normal, along the edge when it runs that way, x chosen from z: an edge or corner picked as it is, kept as a point where it can&#x27;t be found by name) | point: [x,y,z], z?: [x,y,z] | plane: &quot;XY&quot;|&quot;XZ&quot;|&quot;YZ&quot;|&quot;o:&lt;ids&gt;/origin/&lt;item&gt;&quot;|&quot;&lt;name&gt;&quot; | axis: &quot;X&quot;|&quot;Y&quot;|&quot;Z&quot;|&quot;o:&lt;ids&gt;/origin/&lt;item&gt;&quot;|&quot;&lt;name&gt;&quot;; a circle&#x27;s z?: [x,y,z] (a round edge&#x27;s centre with the way out of it: its end by name when that is the frame it shows, else a point there); body?: the named face&#x27;s body; end?: &quot;&lt;name&gt;&quot; (a circle&#x27;s end: the face across its rim there; default the end nearer the pick); x?: [x,y,z] (a direction, world) | &quot;&lt;face name&gt;&quot; | {face: [x,y,z]} (the frame&#x27;s x: a direction, a plane&#x27;s normal, or the way to another hole&#x27;s axis; keeps a round origin&#x27;s turn; a point&#x27;s x is a direction, laid square to its z, default: chosen from z alone). Faces are kept by name: the origin follows its face, and a circle its end, when the design changes</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;joint_origin&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;CREATE&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/joint.origin.html">0.42.0</a></li><li><a href="../../0.43.0/commands/joint.origin.html">0.43.0</a></li><li><a href="../../0.45.0/commands/joint.origin.html">0.45.0</a></li><li><a href="../../0.48.1/commands/joint.origin.html">0.48.1</a></li><li><a href="../../0.49.0/commands/joint.origin.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="joint.origin.json">Raw command JSON</a></nav><h1>Joint Origin</h1><p><code>joint.origin</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>name?, export_frame?: bool (robot exports write it as a frame of its own), occurrence?: id|name (default: from the pick, or the named face&#x27;s component), path?: [occurrence ids from the root] (the placement picked on, ending at the occurrence: a part in a sub-assembly placed more than once is then on that copy; default: the occurrence&#x27;s first placement, or with no occurrence the placement nearest the pick), face: [x,y,z] | &quot;&lt;name&gt;&quot; (centre of a planar face) | circle: [x,y,z] | &quot;&lt;name&gt;&quot; (centre of a round end: a point on its wall or rim, the end&#x27;s centre, or the round face&#x27;s name as model.faces lists it) | edge: [x,y,z] (a point on an edge of a planar face: the edge&#x27;s middle, z out of the face, y into it; on?: [x,y,z] a point on the face (default: the larger planar face beside the edge); corner?: [x,y,z] near one end: the corner there, x and y along its two edges into the face; found again by name, so it follows the face as it changes size; z?: [x,y,z] the frame&#x27;s z instead of the face&#x27;s normal, along the edge when it runs that way, x chosen from z: an edge or corner picked as it is, kept as a point where it can&#x27;t be found by name) | point: [x,y,z], z?: [x,y,z] | plane: &quot;XY&quot;|&quot;XZ&quot;|&quot;YZ&quot;|&quot;o:&lt;ids&gt;/origin/&lt;item&gt;&quot;|&quot;&lt;name&gt;&quot; | axis: &quot;X&quot;|&quot;Y&quot;|&quot;Z&quot;|&quot;o:&lt;ids&gt;/origin/&lt;item&gt;&quot;|&quot;&lt;name&gt;&quot;; a circle&#x27;s z?: [x,y,z] (a round edge&#x27;s centre with the way out of it: its end by name when that is the frame it shows, else a point there); body?: the named face&#x27;s body; end?: &quot;&lt;name&gt;&quot; (a circle&#x27;s end: the face across its rim there; default the end nearer the pick); x?: [x,y,z] (a direction, world) | &quot;&lt;face name&gt;&quot; | {face: [x,y,z]} (the frame&#x27;s x: a direction, a plane&#x27;s normal, or the way to another hole&#x27;s axis; keeps a round origin&#x27;s turn; a point&#x27;s x is a direction, laid square to its z, default: chosen from z alone). Faces are kept by name: the origin follows its face, and a circle its end, when the design changes</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;joint_origin&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;CREATE&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/joint.origin.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;OccurrenceKey&quot;: {
+      &quot;description&quot;: &quot;An occurrence by id or name (0 or `root`: the root), or the name of a component: its first occurrence.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;OccurrencePath&quot;: {
+      &quot;description&quot;: &quot;An exact placement path: 1 to 64 occurrence ids from the root down.&quot;,
+      &quot;items&quot;: {
+        &quot;maximum&quot;: 18446744073709551615,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;maxItems&quot;: 64,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;OriginAxis&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;minLength&quot;: 1,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;An axis to sit on: \&quot;X\&quot;, \&quot;Y\&quot; or \&quot;Z\&quot;, \&quot;o:&lt;ids&gt;/origin/&lt;item&gt;\&quot; (a placement&#x27;s origin axis), a construction axis&#x27;s name, or an axis definition object.&quot;
+    },
+    &quot;OriginFace&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/WorldPoint&quot;
+        },
+        {
+          &quot;minLength&quot;: 1,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in world coordinates, or a face&#x27;s name as model.faces lists it (1 to 16384 characters).&quot;
+    },
+    &quot;OriginFrame&quot;: {
+      &quot;description&quot;: &quot;An explicit frame in world coordinates.&quot;,
+      &quot;properties&quot;: {
+        &quot;origin&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/WorldPoint&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The frame&#x27;s origin.&quot;
+        },
+        &quot;x&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/WorldDirection&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The frame&#x27;s x axis. Default: chosen from z.&quot;
+        },
+        &quot;z&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/WorldDirection&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The frame&#x27;s z axis.&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;origin&quot;,
+        &quot;z&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;OriginPlane&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;minLength&quot;: 1,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A plane to sit on: \&quot;XY\&quot;, \&quot;XZ\&quot; or \&quot;YZ\&quot; (the design&#x27;s own), \&quot;o:&lt;ids&gt;/origin/&lt;item&gt;\&quot; (a placement&#x27;s origin plane), a construction plane&#x27;s name, or a plane definition object.&quot;
+    },
+    &quot;OriginX&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/WorldDirection&quot;
+        },
+        {
+          &quot;minLength&quot;: 1,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;not&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;required&quot;: [
+                  &quot;reference&quot;
+                ]
+              },
+              {
+                &quot;required&quot;: [
+                  &quot;planar_face&quot;
+                ]
+              }
+            ]
+          },
+          &quot;properties&quot;: {
+            &quot;face&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;$ref&quot;: &quot;#/$defs/WorldPoint&quot;
+                },
+                {
+                  &quot;minLength&quot;: 1,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;face&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;anyOf&quot;: [
+            {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;reference&quot;: {
+                  &quot;anyOf&quot;: [
+                    {
+                      &quot;additionalProperties&quot;: false,
+                      &quot;properties&quot;: {
+                        &quot;name&quot;: {
+                          &quot;maxLength&quot;: 512,
+                          &quot;minLength&quot;: 1,
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;type&quot;: {
+                          &quot;enum&quot;: [
+                            &quot;edge&quot;
+                          ]
+                        }
+                      },
+                      &quot;required&quot;: [
+                        &quot;type&quot;,
+                        &quot;name&quot;
+                      ],
+                      &quot;type&quot;: &quot;object&quot;
+                    },
+                    {
+                      &quot;additionalProperties&quot;: false,
+                      &quot;properties&quot;: {
+                        &quot;name&quot;: {
+                          &quot;maxLength&quot;: 512,
+                          &quot;minLength&quot;: 1,
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;type&quot;: {
+                          &quot;enum&quot;: [
+                            &quot;cylinder&quot;
+                          ]
+                        }
+                      },
+                      &quot;required&quot;: [
+                        &quot;type&quot;,
+                        &quot;name&quot;
+                      ],
+                      &quot;type&quot;: &quot;object&quot;
+                    },
+                    {
+                      &quot;additionalProperties&quot;: false,
+                      &quot;properties&quot;: {
+                        &quot;end&quot;: {
+                          &quot;maxLength&quot;: 512,
+                          &quot;minLength&quot;: 1,
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;name&quot;: {
+                          &quot;maxLength&quot;: 512,
+                          &quot;minLength&quot;: 1,
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;type&quot;: {
+                          &quot;enum&quot;: [
+                            &quot;circle_center&quot;
+                          ]
+                        }
+                      },
+                      &quot;required&quot;: [
+                        &quot;type&quot;,
+                        &quot;name&quot;,
+                        &quot;end&quot;
+                      ],
+                      &quot;type&quot;: &quot;object&quot;
+                    },
+                    {
+                      &quot;additionalProperties&quot;: false,
+                      &quot;properties&quot;: {
+                        &quot;feature&quot;: {
+                          &quot;minimum&quot;: 1,
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;type&quot;: {
+                          &quot;enum&quot;: [
+                            &quot;construction&quot;
+                          ]
+                        }
+                      },
+                      &quot;required&quot;: [
+                        &quot;type&quot;,
+                        &quot;feature&quot;
+                      ],
+                      &quot;type&quot;: &quot;object&quot;
+                    },
+                    {
+                      &quot;additionalProperties&quot;: false,
+                      &quot;properties&quot;: {
+                        &quot;feature&quot;: {
+                          &quot;minimum&quot;: 1,
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;type&quot;: {
+                          &quot;enum&quot;: [
+                            &quot;construction_plane&quot;
+                          ]
+                        }
+                      },
+                      &quot;required&quot;: [
+                        &quot;type&quot;,
+                        &quot;feature&quot;
+                      ],
+                      &quot;type&quot;: &quot;object&quot;
+                    },
+                    {
+                      &quot;additionalProperties&quot;: false,
+                      &quot;properties&quot;: {
+                        &quot;curve&quot;: {
+                          &quot;maxLength&quot;: 512,
+                          &quot;minLength&quot;: 1,
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;sketch&quot;: {
+                          &quot;minimum&quot;: 1,
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;type&quot;: {
+                          &quot;enum&quot;: [
+                            &quot;sketch_line&quot;
+                          ]
+                        }
+                      },
+                      &quot;required&quot;: [
+                        &quot;type&quot;,
+                        &quot;sketch&quot;,
+                        &quot;curve&quot;
+                      ],
+                      &quot;type&quot;: &quot;object&quot;
+                    },
+                    {
+                      &quot;additionalProperties&quot;: false,
+                      &quot;properties&quot;: {
+                        &quot;axis&quot;: {
+                          &quot;enum&quot;: [
+                            &quot;X&quot;,
+                            &quot;Y&quot;,
+                            &quot;Z&quot;
+                          ]
+                        },
+                        &quot;type&quot;: {
+                          &quot;enum&quot;: [
+                            &quot;origin_axis&quot;
+                          ]
+                        }
+                      },
+                      &quot;required&quot;: [
+                        &quot;type&quot;,
+                        &quot;axis&quot;
+                      ],
+                      &quot;type&quot;: &quot;object&quot;
+                    },
+                    {
+                      &quot;additionalProperties&quot;: false,
+                      &quot;properties&quot;: {
+                        &quot;plane&quot;: {
+                          &quot;enum&quot;: [
+                            &quot;XY&quot;,
+                            &quot;XZ&quot;,
+                            &quot;YZ&quot;
+                          ]
+                        },
+                        &quot;type&quot;: {
+                          &quot;enum&quot;: [
+                            &quot;origin_plane&quot;
+                          ]
+                        }
+                      },
+                      &quot;required&quot;: [
+                        &quot;type&quot;,
+                        &quot;plane&quot;
+                      ],
+                      &quot;type&quot;: &quot;object&quot;
+                    }
+                  ]
+                },
+                &quot;reverse&quot;: {
+                  &quot;type&quot;: &quot;boolean&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;reference&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;planar_face&quot;: {
+                  &quot;maxLength&quot;: 512,
+                  &quot;minLength&quot;: 1,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;reverse&quot;: {
+                  &quot;type&quot;: &quot;boolean&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;planar_face&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          ]
+        }
+      ],
+      &quot;description&quot;: &quot;A world direction, a face&#x27;s name or {face}, or {reference: {type: construction, feature: id}} for a secondary construction axis on the origin&#x27;s component. A two-point axis keeps the direction from its first point to its second. Point origins take only a direction.&quot;
+    },
+    &quot;WorldDirection&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A direction [x, y, z] or {x, y, z} of numbers below 1e9 in size, not the zero vector.&quot;
+    },
+    &quot;WorldPoint&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point [x, y, z] in mm, or {x, y, z}, each number below 1e9 in size.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;allOf&quot;: [
+    {
+      &quot;anyOf&quot;: [
+        {
+          &quot;not&quot;: {
+            &quot;properties&quot;: {
+              &quot;x&quot;: {
+                &quot;anyOf&quot;: [
+                  {
+                    &quot;required&quot;: [
+                      &quot;reference&quot;
+                    ]
+                  },
+                  {
+                    &quot;required&quot;: [
+                      &quot;planar_face&quot;
+                    ]
+                  }
+                ],
+                &quot;type&quot;: &quot;object&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;x&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          }
+        },
+        {
+          &quot;allOf&quot;: [
+            {
+              &quot;properties&quot;: {
+                &quot;x&quot;: {
+                  &quot;anyOf&quot;: [
+                    {
+                      &quot;additionalProperties&quot;: false,
+                      &quot;properties&quot;: {
+                        &quot;reference&quot;: {
+                          &quot;anyOf&quot;: [
+                            {
+                              &quot;additionalProperties&quot;: false,
+                              &quot;properties&quot;: {
+                                &quot;name&quot;: {
+                                  &quot;maxLength&quot;: 512,
+                                  &quot;minLength&quot;: 1,
+                                  &quot;type&quot;: &quot;string&quot;
+                                },
+                                &quot;type&quot;: {
+                                  &quot;enum&quot;: [
+                                    &quot;edge&quot;
+                                  ]
+                                }
+                              },
+                              &quot;required&quot;: [
+                                &quot;type&quot;,
+                                &quot;name&quot;
+                              ],
+                              &quot;type&quot;: &quot;object&quot;
+                            },
+                            {
+                              &quot;additionalProperties&quot;: false,
+                              &quot;properties&quot;: {
+                                &quot;name&quot;: {
+                                  &quot;maxLength&quot;: 512,
+                                  &quot;minLength&quot;: 1,
+                                  &quot;type&quot;: &quot;string&quot;
+                                },
+                                &quot;type&quot;: {
+                                  &quot;enum&quot;: [
+                                    &quot;cylinder&quot;
+                                  ]
+                                }
+                              },
+                              &quot;required&quot;: [
+                                &quot;type&quot;,
+                                &quot;name&quot;
+                              ],
+                              &quot;type&quot;: &quot;object&quot;
+                            },
+                            {
+                              &quot;additionalProperties&quot;: false,
+                              &quot;properties&quot;: {
+                                &quot;end&quot;: {
+                                  &quot;maxLength&quot;: 512,
+                                  &quot;minLength&quot;: 1,
+                                  &quot;type&quot;: &quot;string&quot;
+                                },
+                                &quot;name&quot;: {
+                                  &quot;maxLength&quot;: 512,
+                                  &quot;minLength&quot;: 1,
+                                  &quot;type&quot;: &quot;string&quot;
+                                },
+                                &quot;type&quot;: {
+                                  &quot;enum&quot;: [
+                                    &quot;circle_center&quot;
+                                  ]
+                                }
+                              },
+                              &quot;required&quot;: [
+                                &quot;type&quot;,
+                                &quot;name&quot;,
+                                &quot;end&quot;
+                              ],
+                              &quot;type&quot;: &quot;object&quot;
+                            },
+                            {
+                              &quot;additionalProperties&quot;: false,
+                              &quot;properties&quot;: {
+                                &quot;feature&quot;: {
+                                  &quot;minimum&quot;: 1,
+                                  &quot;type&quot;: &quot;integer&quot;
+                                },
+                                &quot;type&quot;: {
+                                  &quot;enum&quot;: [
+                                    &quot;construction&quot;
+                                  ]
+                                }
+                              },
+                              &quot;required&quot;: [
+                                &quot;type&quot;,
+                                &quot;feature&quot;
+                              ],
+                              &quot;type&quot;: &quot;object&quot;
+                            },
+                            {
+                              &quot;additionalProperties&quot;: false,
+                              &quot;properties&quot;: {
+                                &quot;feature&quot;: {
+                                  &quot;minimum&quot;: 1,
+                                  &quot;type&quot;: &quot;integer&quot;
+                                },
+                                &quot;type&quot;: {
+                                  &quot;enum&quot;: [
+                                    &quot;construction_plane&quot;
+                                  ]
+                                }
+                              },
+                              &quot;required&quot;: [
+                                &quot;type&quot;,
+                                &quot;feature&quot;
+                              ],
+                              &quot;type&quot;: &quot;object&quot;
+                            },
+                            {
+                              &quot;additionalProperties&quot;: false,
+                              &quot;properties&quot;: {
+                                &quot;curve&quot;: {
+                                  &quot;maxLength&quot;: 512,
+                                  &quot;minLength&quot;: 1,
+                                  &quot;type&quot;: &quot;string&quot;
+                                },
+                                &quot;sketch&quot;: {
+                                  &quot;minimum&quot;: 1,
+                                  &quot;type&quot;: &quot;integer&quot;
+                                },
+                                &quot;type&quot;: {
+                                  &quot;enum&quot;: [
+                                    &quot;sketch_line&quot;
+                                  ]
+                                }
+                              },
+                              &quot;required&quot;: [
+                                &quot;type&quot;,
+                                &quot;sketch&quot;,
+                                &quot;curve&quot;
+                              ],
+                              &quot;type&quot;: &quot;object&quot;
+                            },
+                            {
+                              &quot;additionalProperties&quot;: false,
+                              &quot;properties&quot;: {
+                                &quot;axis&quot;: {
+                                  &quot;enum&quot;: [
+                                    &quot;X&quot;,
+                                    &quot;Y&quot;,
+                                    &quot;Z&quot;
+                                  ]
+                                },
+                                &quot;type&quot;: {
+                                  &quot;enum&quot;: [
+                                    &quot;origin_axis&quot;
+                                  ]
+                                }
+                              },
+                              &quot;required&quot;: [
+                                &quot;type&quot;,
+                                &quot;axis&quot;
+                              ],
+                              &quot;type&quot;: &quot;object&quot;
+                            },
+                            {
+                              &quot;additionalProperties&quot;: false,
+                              &quot;properties&quot;: {
+                                &quot;plane&quot;: {
+                                  &quot;enum&quot;: [
+                                    &quot;XY&quot;,
+                                    &quot;XZ&quot;,
+                                    &quot;YZ&quot;
+                                  ]
+                                },
+                                &quot;type&quot;: {
+                                  &quot;enum&quot;: [
+                                    &quot;origin_plane&quot;
+                                  ]
+                                }
+                              },
+                              &quot;required&quot;: [
+                                &quot;type&quot;,
+                                &quot;plane&quot;
+                              ],
+                              &quot;type&quot;: &quot;object&quot;
+                            }
+                          ]
+                        },
+                        &quot;reverse&quot;: {
+                          &quot;type&quot;: &quot;boolean&quot;
+                        }
+                      },
+                      &quot;required&quot;: [
+                        &quot;reference&quot;
+                      ],
+                      &quot;type&quot;: &quot;object&quot;
+                    },
+                    {
+                      &quot;additionalProperties&quot;: false,
+                      &quot;properties&quot;: {
+                        &quot;planar_face&quot;: {
+                          &quot;maxLength&quot;: 512,
+                          &quot;minLength&quot;: 1,
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;reverse&quot;: {
+                          &quot;type&quot;: &quot;boolean&quot;
+                        }
+                      },
+                      &quot;required&quot;: [
+                        &quot;planar_face&quot;
+                      ],
+                      &quot;type&quot;: &quot;object&quot;
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;required&quot;: [
+                    &quot;plane&quot;
+                  ]
+                },
+                {
+                  &quot;not&quot;: {
+                    &quot;anyOf&quot;: [
+                      {
+                        &quot;required&quot;: [
+                          &quot;edge&quot;
+                        ]
+                      },
+                      {
+                        &quot;required&quot;: [
+                          &quot;point&quot;
+                        ]
+                      }
+                    ]
+                  },
+                  &quot;required&quot;: [
+                    &quot;axis&quot;
+                  ]
+                },
+                {
+                  &quot;properties&quot;: {
+                    &quot;face&quot;: {
+                      &quot;anyOf&quot;: [
+                        {
+                          &quot;items&quot;: {
+                            &quot;type&quot;: &quot;number&quot;
+                          },
+                          &quot;maxItems&quot;: 3,
+                          &quot;minItems&quot;: 3,
+                          &quot;type&quot;: &quot;array&quot;
+                        },
+                        {
+                          &quot;properties&quot;: {
+                            &quot;x&quot;: {
+                              &quot;type&quot;: &quot;number&quot;
+                            },
+                            &quot;y&quot;: {
+                              &quot;type&quot;: &quot;number&quot;
+                            },
+                            &quot;z&quot;: {
+                              &quot;type&quot;: &quot;number&quot;
+                            }
+                          },
+                          &quot;required&quot;: [
+                            &quot;x&quot;,
+                            &quot;y&quot;,
+                            &quot;z&quot;
+                          ],
+                          &quot;type&quot;: &quot;object&quot;
+                        },
+                        {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      ]
+                    }
+                  },
+                  &quot;required&quot;: [
+                    &quot;face&quot;
+                  ]
+                },
+                {
+                  &quot;properties&quot;: {
+                    &quot;circle&quot;: {
+                      &quot;anyOf&quot;: [
+                        {
+                          &quot;items&quot;: {
+                            &quot;type&quot;: &quot;number&quot;
+                          },
+                          &quot;maxItems&quot;: 3,
+                          &quot;minItems&quot;: 3,
+                          &quot;type&quot;: &quot;array&quot;
+                        },
+                        {
+                          &quot;properties&quot;: {
+                            &quot;x&quot;: {
+                              &quot;type&quot;: &quot;number&quot;
+                            },
+                            &quot;y&quot;: {
+                              &quot;type&quot;: &quot;number&quot;
+                            },
+                            &quot;z&quot;: {
+                              &quot;type&quot;: &quot;number&quot;
+                            }
+                          },
+                          &quot;required&quot;: [
+                            &quot;x&quot;,
+                            &quot;y&quot;,
+                            &quot;z&quot;
+                          ],
+                          &quot;type&quot;: &quot;object&quot;
+                        },
+                        {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      ]
+                    }
+                  },
+                  &quot;required&quot;: [
+                    &quot;circle&quot;
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  &quot;anyOf&quot;: [
+    {
+      &quot;required&quot;: [
+        &quot;face&quot;
+      ]
+    },
+    {
+      &quot;required&quot;: [
+        &quot;circle&quot;
+      ]
+    },
+    {
+      &quot;required&quot;: [
+        &quot;edge&quot;
+      ]
+    },
+    {
+      &quot;required&quot;: [
+        &quot;point&quot;
+      ]
+    },
+    {
+      &quot;required&quot;: [
+        &quot;plane&quot;
+      ]
+    },
+    {
+      &quot;required&quot;: [
+        &quot;axis&quot;
+      ]
+    },
+    {
+      &quot;required&quot;: [
+        &quot;frame&quot;
+      ]
+    }
+  ],
+  &quot;description&quot;: &quot;Make a named joint origin: a frame on a face, a round edge, an edge, a point, or given\noutright, that joints can then take for a side by its name. Give one of `face`, `circle`,\n`edge`, `point` or `frame`; a face or circle given by its name is found again by name, so the\norigin follows its face as the design changes. Keys that apply only to some of these (`on` and\n`corner` to an edge; `end` to a circle; `body` to a name) are read only then.&quot;,
+  &quot;properties&quot;: {
+    &quot;axis&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/OriginAxis&quot;,
+      &quot;description&quot;: &quot;The axis to sit on: `X`, `Y` or `Z`, `o:&lt;ids&gt;/origin/&lt;item&gt;` (a placement&#x27;s origin axis),\na construction axis&#x27;s name, or an axis definition object. Read when no `edge` or `point`\nis given, after `plane`.&quot;
+    },
+    &quot;body&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;With a face or circle given by its name: the body the face is on.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;circle&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/OriginFace&quot;,
+      &quot;description&quot;: &quot;The centre of a round end: a point on its wall or rim, the end&#x27;s centre, or the round\nface&#x27;s name.&quot;
+    },
+    &quot;corner&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/WorldPoint&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;With `edge`: a point near one end of the edge, for the corner there (x and y along its two\nedges into the face), found again by name.&quot;
+    },
+    &quot;edge&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/WorldPoint&quot;,
+      &quot;description&quot;: &quot;A point on an edge of a planar face: the edge&#x27;s middle, z out of the face, y into it.&quot;
+    },
+    &quot;end&quot;: {
+      &quot;description&quot;: &quot;With `circle`: the end, by the name of the face across its rim there. Default: the end\nnearer the pick. Refused for any other origin; for a circle given as a point with `z` it\nis not checked.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;export_frame&quot;: {
+      &quot;description&quot;: &quot;Robot exports write the origin as a frame of its own: an empty link on a fixed joint.\nDefault false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;face&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/OriginFace&quot;,
+      &quot;description&quot;: &quot;The centre of a planar face: a point on it, or its name. The first of `face` and `circle`\ngiven by name wins; then the first given as a point of `face`, `circle`, `edge` and `point`.&quot;
+    },
+    &quot;frame&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/OriginFrame&quot;,
+      &quot;description&quot;: &quot;An explicit frame, read only when no point is given in `face`, `circle`, `edge` or `point`.&quot;
+    },
+    &quot;name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The origin&#x27;s name. Default: `Joint Origin` and the first number no origin&#x27;s name has.\nBlank text gives the default. A name already taken is refused.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;occurrence&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/OccurrenceKey&quot;,
+      &quot;description&quot;: &quot;The occurrence the origin is on, by id or name. Default: found from the point, or the\nnamed face&#x27;s component.&quot;
+    },
+    &quot;on&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/WorldPoint&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;With `edge`: a point on the face to use. Default: the larger planar face beside the edge.&quot;
+    },
+    &quot;path&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/OccurrencePath&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The placement picked on: occurrence ids from the top of the assembly down, ending at\n`occurrence`, so a part in a sub-assembly placed more than once is on that copy. Default:\nthe occurrence&#x27;s first placement, or with no occurrence the placement nearest the pick.&quot;
+    },
+    &quot;plane&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/OriginPlane&quot;,
+      &quot;description&quot;: &quot;The plane to sit on: `XY`, `XZ` or `YZ` (the design&#x27;s own), `o:&lt;ids&gt;/origin/&lt;item&gt;` (a\nplacement&#x27;s origin plane), a construction plane&#x27;s name, or a plane definition object. Read\nbefore the other keys: an origin with `plane` sits on the plane.&quot;
+    },
+    &quot;point&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/WorldPoint&quot;,
+      &quot;description&quot;: &quot;A point: the frame&#x27;s origin there, z along `z` (default: the world&#x27;s z), x along `x`.&quot;
+    },
+    &quot;x&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/OriginX&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The frame&#x27;s x, its turn about z: a direction, a face&#x27;s name or {face}. Read for a `face`,\na `circle` and a `point` (a direction there). Default: chosen from z alone, or the x the\nface&#x27;s frame has now.&quot;
+    },
+    &quot;z&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/WorldDirection&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The frame&#x27;s z, a direction in world coordinates, instead of the face&#x27;s normal. Read for an\n`edge` (then along the edge when it runs that way), a `circle` given as a point (the way\nout of its end) and a `point`.&quot;
+    }
+  },
+  &quot;title&quot;: &quot;MakeJointOriginParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `joint.origin` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;origin&quot;: {
+      &quot;description&quot;: &quot;The new joint origin&#x27;s name, as joints take it for a side.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;origin&quot;
+  ],
+  &quot;title&quot;: &quot;MakeJointOriginResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/joint.origin.html">0.42.0</a></li><li><a href="../../0.43.0/commands/joint.origin.html">0.43.0</a></li><li><a href="../../0.45.0/commands/joint.origin.html">0.45.0</a></li><li><a href="../../0.48.1/commands/joint.origin.html">0.48.1</a></li><li><a href="../../0.49.0/commands/joint.origin.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
