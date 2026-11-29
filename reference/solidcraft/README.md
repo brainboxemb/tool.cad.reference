@@ -8,10 +8,10 @@ Imported byte-for-byte from [Forge main at 11d876a](https://github.com/brainboxe
 | [0.43.0](versions/0.43.0/SOURCE.md) | 658 captured commands (not the removed migration note) |
 | [0.45.0](versions/0.45.0/SOURCE.md) | Complete registry |
 | [0.48.1](versions/0.48.1/SOURCE.md) | Complete registry |
-| [0.49.0](versions/0.49.0/SOURCE.md) | Complete registry + targeted describe |
-| [0.50.0](versions/0.50.0/SOURCE.md) | Complete registry + targeted describe |
+| [0.49.0](versions/0.49.0/SOURCE.md) | Complete registry + full describe |
+| [0.50.0](versions/0.50.0/SOURCE.md) | Complete registry + full describe |
 
-The removed noncanonical 0.43.0 migration is deliberately not recreated. Existing notes and original catalogs are preserved as imported evidence. New automated diffs use exact JSON registry fields only; the historic 0.42.0 Markdown is never used as a registry. The 0.42.0 canonical capture, has its own SOURCE.md. Describe snapshots are retained separately; their automated comparison is follow-up work.
+The removed noncanonical 0.43.0 migration is deliberately not recreated. Existing notes and original catalogs are preserved as imported evidence. Registry diffs use exact JSON registry fields; the historic 0.42.0 Markdown is never used as a registry. The 0.42.0 canonical capture has its own SOURCE.md. Describe snapshots are retained separately and automatically compared across adjacent fully captured versions.
 
 Reproduce the two historical captures from the repository root with `python -m scripts.capture_historical`. Existing captures are verified, never overwritten.
 
@@ -30,4 +30,4 @@ Both missing registries were captured and independently re-read for equality in 
 | 0.49.0 | 886 | 821 | 819 |
 | 0.50.0 | 930 | 864 | 862 |
 
-Schema comparison is implemented separately.
+Generated schema differences are available as schema-changes-from-<version>.json and .md in the build branch and as readable version-page sections. Exact metadata changes (including documentation changes) are not a breaking-change classification.
