@@ -13,13 +13,13 @@ Imported byte-for-byte from [Forge main at 11d876a](https://github.com/brainboxe
 
 The removed noncanonical 0.43.0 migration is deliberately not recreated. Existing notes and original catalogs are preserved as imported evidence. Registry diffs use exact JSON registry fields; the historic 0.42.0 Markdown is never used as a registry. The 0.42.0 canonical capture has its own SOURCE.md. Describe snapshots are retained separately and automatically compared across adjacent fully captured versions.
 
-Reproduce the two historical captures from the repository root with `python -m scripts.capture_historical`. Existing captures are verified, never overwritten.
+Reproduce the two historical captures from the repository root with `python -m cad_reference_solidcraft.historical_registry`. Existing captures are verified, never overwritten.
 
 Both missing registries were captured and independently re-read for equality in [CI run 46243920906](https://github.com/brainboxemb/tool.cad.reference/actions/runs/46243920906).
 
 ## Full typed contracts
 
-0.50.0 now includes 930 independently re-read `engine.describe` responses (864 input and 862 output schemas; null means the native runtime does not expose a typed contract for that field). See [capture provenance](versions/0.50.0/DESCRIBE_SOURCE.json). Reproduce with `python -m cad_reference.describe --version 0.50.0 --image ghcr.io/brainboxemb/cad-solidcraft:v0.3.8 --version-dir reference/solidcraft/versions/0.50.0`. Accepted targeted captures are preserved unchanged. All five historical runtimes were captured and independently re-read for equality in [run 46246594154](https://github.com/brainboxemb/tool.cad.reference/actions/runs/46246594154). Reproduce with `python -m scripts.capture_historical_describe`.
+0.50.0 now includes 930 independently re-read `engine.describe` responses (864 input and 862 output schemas; null means the native runtime does not expose a typed contract for that field). See [capture provenance](versions/0.50.0/DESCRIBE_SOURCE.json). Reproduce with `python -m cad_reference_solidcraft.describe --version 0.50.0 --image ghcr.io/brainboxemb/cad-solidcraft:v0.3.8 --version-dir reference/solidcraft/versions/0.50.0`. Accepted targeted captures are preserved unchanged. All five historical runtimes were captured and independently re-read for equality in [run 46246594154](https://github.com/brainboxemb/tool.cad.reference/actions/runs/46246594154). Reproduce with `python -m cad_reference_solidcraft.historical_describe`.
 
 | Version | Describe records | Input schemas | Output schemas |
 | --- | ---: | ---: | ---: |

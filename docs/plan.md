@@ -12,9 +12,14 @@
 - Add a dedicated adapter and tests; reuse shared views only where data contracts fit.
 - Generate developer and agent views and version diffs once comparable evidence exists.
 
-## Current: website layout qualification (#27, #30)
+## Completed: website layout qualification (#27, #30, #32)
 - Hextra theme and exact route preservation; tune API catalogs and typed field views before promotion.
 - Browser checks and screenshot evidence at desktop and mobile sizes; retain full native JSON.
+
+## Current: Markdown and module architecture (#34)
+- Phase 1: owned Python packages and tests; preserve current output.
+- Phase 2: generate plain Markdown + structured metadata into build scopes; preserve existing native data routes; remove Python HTML renderers.
+- Phase 3: Hugo assembles matching main/dev source templates and corresponding build scopes; qualify full routes and browser interactions before promotion.
 
 ## Follow-up
 - Improve website presentation (Hugo/Hextra where useful), navigation and per-command cross-version history; no hand-authored duplicate API catalog.
