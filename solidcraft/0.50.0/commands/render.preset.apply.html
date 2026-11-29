@@ -5,4 +5,178 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.preset.apply.json">Raw command JSON</a></nav><h1>Apply Native Studio</h1><p><code>render.preset.apply</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>Same reviewed input as render.preset.resolve, expected_revision required, replace_lighting_and_environment:true and replace_stage:true when an existing stage would change. Re-resolves the complete candidate and publishes one undo or no mutation; camera, optical bindings, geometry and engineering materials are preserved.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;render_scene&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.preset.apply.html">0.42.0</a></li><li><a href="../../0.43.0/commands/render.preset.apply.html">0.43.0</a></li><li><a href="../../0.45.0/commands/render.preset.apply.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.preset.apply.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.preset.apply.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.preset.apply.json">Raw command JSON</a></nav><h1>Apply Native Studio</h1><p><code>render.preset.apply</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>Same reviewed input as render.preset.resolve, expected_revision required, replace_lighting_and_environment:true and replace_stage:true when an existing stage would change. Re-resolves the complete candidate and publishes one undo or no mutation; camera, optical bindings, geometry and engineering materials are preserved.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;render_scene&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/render.preset.apply.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Fit a native studio to the visible product: its HDR environment, a ground, its light rig\nwhen it has one, and its exposure. `render.preset.resolve` reports what would be saved,\nwithout changing the design. `render.preset.apply` saves it, in one undo step, after that\nreview. The camera, the output size, sampling, optical bindings and the design itself are\nkept. Needs a build with the bundled render library.&quot;,
+  &quot;properties&quot;: {
+    &quot;expected_revision&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The design&#x27;s revision when the caller resolved the studio, as `render.preset.resolve`\ngives it. If the design changed since, the call is refused: resolve it again. Apply needs\nit; resolve takes it to check the same way. Default: no check.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;id&quot;: {
+      &quot;description&quot;: &quot;The native studio: `NATIVE-STUDIO-` and its number, as `render.library.list` with\n`kind: native_scenes` gives it.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The render setup to fit it into, saved or new.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;replace_lighting_and_environment&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Apply only: agree that the studio replaces the setup&#x27;s lighting, environment and exposure.\nApply refuses without it.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;replace_stage&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Apply only: agree that the studio replaces a stage the setup already has. Apply refuses\nwithout it when the resolved studio says `requires_stage_consent`.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;set&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;default&quot;: {},
+      &quot;description&quot;: &quot;Changes to the setup before the studio is fitted, as `render.settings.set` takes them: at most 15 of the setup&#x27;s fields. The setup they make must render with the CPU or GPU path tracer. Default: none.&quot;,
+      &quot;maxProperties&quot;: 15,
+      &quot;properties&quot;: {
+        &quot;backend&quot;: {},
+        &quot;background&quot;: {},
+        &quot;camera&quot;: {},
+        &quot;coats&quot;: {},
+        &quot;environment_intensity&quot;: {},
+        &quot;environment_rotation&quot;: {},
+        &quot;exposure_ev&quot;: {},
+        &quot;format&quot;: {},
+        &quot;height&quot;: {},
+        &quot;job&quot;: {},
+        &quot;mode&quot;: {},
+        &quot;optics&quot;: {},
+        &quot;stage&quot;: {},
+        &quot;surfaces&quot;: {},
+        &quot;width&quot;: {}
+      },
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;id&quot;,
+    &quot;name&quot;
+  ],
+  &quot;title&quot;: &quot;PresetParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `render.preset.resolve` and `render.preset.apply` return: the fitted studio.&quot;,
+  &quot;properties&quot;: {
+    &quot;clearance&quot;: {
+      &quot;description&quot;: &quot;How the product&#x27;s clearance from the stage and lights is checked.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;document_changed&quot;: {
+      &quot;description&quot;: &quot;Whether the design changed: always false for resolve; for apply, false when the setup\nalready was the studio.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;executor&quot;: {
+      &quot;description&quot;: &quot;`cpu-raytrace` or `gpu-path`, matching the selected setup executor.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;id&quot;: {
+      &quot;description&quot;: &quot;The native studio.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;limitations&quot;: {
+      &quot;description&quot;: &quot;The studio&#x27;s limits, in sentences.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The render setup.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;preserves&quot;: {
+      &quot;description&quot;: &quot;What it keeps.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;replaces&quot;: {
+      &quot;description&quot;: &quot;What the studio replaces in the setup.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;requires_lighting_consent&quot;: {
+      &quot;description&quot;: &quot;Always true: applying needs `replace_lighting_and_environment`.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;requires_stage_consent&quot;: {
+      &quot;description&quot;: &quot;Whether applying needs `replace_stage`: the setup has a stage, or the patch gives one.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;resource_sha256&quot;: {
+      &quot;description&quot;: &quot;The SHA-256 of the studio&#x27;s HDR environment.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;revision&quot;: {
+      &quot;description&quot;: &quot;The design&#x27;s revision the studio was fitted at: give it to `render.preset.apply` as\n`expected_revision`.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;rig_projection&quot;: {
+      &quot;description&quot;: &quot;How the studio&#x27;s light rig was fitted, as `render.library.studio.prepare` reports it;\n`null` for a studio without a rig.&quot;
+    },
+    &quot;setup&quot;: {
+      &quot;description&quot;: &quot;The setup with the studio fitted, as the render settings commands give it.&quot;
+    },
+    &quot;source&quot;: {
+      &quot;additionalProperties&quot;: true,
+      &quot;description&quot;: &quot;The native studio&#x27;s recipe, as `render.library.describe` gives it.&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;status&quot;: {
+      &quot;description&quot;: &quot;Always `resolved_native_projection`.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;id&quot;,
+    &quot;name&quot;,
+    &quot;revision&quot;,
+    &quot;source&quot;,
+    &quot;setup&quot;,
+    &quot;resource_sha256&quot;,
+    &quot;rig_projection&quot;,
+    &quot;status&quot;,
+    &quot;document_changed&quot;,
+    &quot;executor&quot;,
+    &quot;requires_lighting_consent&quot;,
+    &quot;requires_stage_consent&quot;,
+    &quot;replaces&quot;,
+    &quot;preserves&quot;,
+    &quot;clearance&quot;,
+    &quot;limitations&quot;
+  ],
+  &quot;title&quot;: &quot;StudioComposition&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.preset.apply.html">0.42.0</a></li><li><a href="../../0.43.0/commands/render.preset.apply.html">0.43.0</a></li><li><a href="../../0.45.0/commands/render.preset.apply.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.preset.apply.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.preset.apply.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

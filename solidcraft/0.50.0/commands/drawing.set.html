@@ -5,4 +5,83 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.set.json">Raw command JSON</a></nav><h1>Drawing Settings</h1><p><code>drawing.set</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>name?, language?: a BCP 47 tag, units?: &quot;follow_model&quot; or one length unit such as &quot;mm&quot;, projection?: first or third (angle), which every projected view follows, updates?: automatic, or deferred: its views follow a changed model only on drawing.update, font?: the font family its text is set in, by name, never a file (&quot;&quot;: the built-in font). line_group?: the ISO 128 line group its lines are drawn in, by its wide line: 0.25, 0.35, 0.5, 0.7, 1, 1.4 or 2; a sheet or a view may choose another. revision_numbering?: {start: 0 or 1}, the number new revisions count from: rows already there stay as typed. view_letters_reuse?: whether a deleted view&#x27;s letter is given again (true, the default) or never (false). One undo step.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;settings&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/drawing.set.html">0.45.0</a></li><li><a href="../../0.48.1/commands/drawing.set.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.set.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.set.json">Raw command JSON</a></nav><h1>Drawing Settings</h1><p><code>drawing.set</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>name?, language?: a BCP 47 tag, units?: &quot;follow_model&quot; or one length unit such as &quot;mm&quot;, projection?: first or third (angle), which every projected view follows, updates?: automatic, or deferred: its views follow a changed model only on drawing.update, font?: the font family its text is set in, by name, never a file (&quot;&quot;: the built-in font). line_group?: the ISO 128 line group its lines are drawn in, by its wide line: 0.25, 0.35, 0.5, 0.7, 1, 1.4 or 2; a sheet or a view may choose another. revision_numbering?: {start: 0 or 1}, the number new revisions count from: rows already there stay as typed. view_letters_reuse?: whether a deleted view&#x27;s letter is given again (true, the default) or never (false). One undo step.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;settings&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/drawing.set.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;LineGroup&quot;: {
+      &quot;description&quot;: &quot;An ISO 128 line group, by its wide line in millimetres.&quot;,
+      &quot;enum&quot;: [
+        &quot;0.25&quot;,
+        &quot;0.35&quot;,
+        &quot;0.5&quot;,
+        &quot;0.7&quot;,
+        &quot;1&quot;,
+        &quot;1.4&quot;,
+        &quot;2&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Change the open drawing&#x27;s own settings: one undo step.&quot;,
+  &quot;properties&quot;: {
+    &quot;font&quot;: {
+      &quot;description&quot;: &quot;The font family its text is set in, by name, never a file (\&quot;\&quot;: the built-in font).&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;language&quot;: {
+      &quot;description&quot;: &quot;Its content language, a BCP 47 tag.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;line_group&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/LineGroup&quot;,
+      &quot;description&quot;: &quot;The ISO 128 line group its lines are drawn in; a sheet or a view may choose another.&quot;
+    },
+    &quot;name&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;projection&quot;: {
+      &quot;description&quot;: &quot;Which every projected view follows.&quot;,
+      &quot;enum&quot;: [
+        &quot;first&quot;,
+        &quot;third&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;revision_numbering&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;The number new revisions count from: rows already there stay as typed.&quot;,
+      &quot;properties&quot;: {
+        &quot;start&quot;: {
+          &quot;enum&quot;: [
+            0,
+            1
+          ],
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;start&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;units&quot;: {
+      &quot;description&quot;: &quot;\&quot;follow_model\&quot; (the model&#x27;s unit), or one length unit such as \&quot;mm\&quot;.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;updates&quot;: {
+      &quot;description&quot;: &quot;When its views follow a changed model: automatic, or deferred (only on drawing.update).&quot;,
+      &quot;enum&quot;: [
+        &quot;automatic&quot;,
+        &quot;deferred&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;view_letters_reuse&quot;: {
+      &quot;description&quot;: &quot;Whether a deleted view&#x27;s letter is given again (true) or never (false).&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;title&quot;: &quot;DrawingSetParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><p>Upstream returned null: no typed schema is published for this field.</p><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/drawing.set.html">0.45.0</a></li><li><a href="../../0.48.1/commands/drawing.set.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.set.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

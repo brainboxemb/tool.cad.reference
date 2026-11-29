@@ -5,4 +5,379 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="surface.midsurface.json">Raw command JSON</a></nav><h1>Midsurface</h1><p><code>surface.midsurface</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>body; max_thickness?: expr (default: the analysis&#x27;s suggestion); min_thickness?: expr (default 0); min_aspect?: number (default 5: walls whose span is less than this many times their thickness need a decision; lower flags fewer, higher more); pairs?: [[[x,y,z], [x,y,z]]] (a point on each face of each pair to build, as surface.midsurface_analyze lists them; default: the pairs it is sure of); exclude?: [[x,y,z]] (points on faces whose pairs are left out); include_review_pairs?: bool (default false); carry_holes?: bool (default true: holes through both faces stay holes); suppress_holes_below?: expr (default 0: holes no wider are filled); keep_original?: bool (default true); stitch?: bool (default true: one surface body sewn where sheets meet, edges where three meet left open, a solid where the sheets close, as surface.stitch&#x27;s; false: a body per sheet, and per piece of a sheet a joint cut in pieces across a carried hole); name?, body_name?. The surface halfway between each pair of faces that face each other across material (flat and round walls), joined where walls meet. The feature stores the pairs chosen (a round pair not built yet among them); the reply&#x27;s warning lists what is not covered</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;surface_offset&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;CREATE&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SURFACE&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="surface.midsurface.json">Raw command JSON</a></nav><h1>Midsurface</h1><p><code>surface.midsurface</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>body; max_thickness?: expr (default: the analysis&#x27;s suggestion); min_thickness?: expr (default 0); min_aspect?: number (default 5: walls whose span is less than this many times their thickness need a decision; lower flags fewer, higher more); pairs?: [[[x,y,z], [x,y,z]]] (a point on each face of each pair to build, as surface.midsurface_analyze lists them; default: the pairs it is sure of); exclude?: [[x,y,z]] (points on faces whose pairs are left out); include_review_pairs?: bool (default false); carry_holes?: bool (default true: holes through both faces stay holes); suppress_holes_below?: expr (default 0: holes no wider are filled); keep_original?: bool (default true); stitch?: bool (default true: one surface body sewn where sheets meet, edges where three meet left open, a solid where the sheets close, as surface.stitch&#x27;s; false: a body per sheet, and per piece of a sheet a joint cut in pieces across a carried hole); name?, body_name?. The surface halfway between each pair of faces that face each other across material (flat and round walls), joined where walls meet. The feature stores the pairs chosen (a round pair not built yet among them); the reply&#x27;s warning lists what is not covered</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;surface_offset&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;CREATE&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SURFACE&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/surface.midsurface.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;LengthExpr&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;maxLength&quot;: 4096,
+          &quot;minLength&quot;: 1,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A length: a number in the design&#x27;s length unit, or an expression such as \&quot;w / 2\&quot; or \&quot;30 mm\&quot;.&quot;
+    },
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    },
+    &quot;StringList&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A name, or a list of names.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Make the mid-surfaces of a thin-walled solid: for each pair of faces that face each other\nacross material (flat walls and round walls), the surface halfway between them, joined where\nwalls meet, holes through both faces carried. Without `pairs`, the pairs the analysis is sure\nof are built (see `surface.midsurface_analyze`); pairs that need a decision are left out unless\n`include_review_pairs`. The feature stores the pairs chosen, including a chosen round pair that\nis not built yet (its `warning` names it on every rebuild, and an edit that makes its two faces\ncover the same part of the wall builds it): a rebuild chooses no other pairs, and checks the\nstored ones again (a pair that no longer faces across a wall within the thickness limits makes\nthe rebuild fail). The reply&#x27;s `warning` lists what is not covered. A new body: with `stitch`\none, a solid where the sewn sheets close up and otherwise a surface body; without it a surface\nbody per sheet, or per piece of a sheet a joint cut in pieces. One undo step.&quot;,
+  &quot;properties&quot;: {
+    &quot;body&quot;: {
+      &quot;description&quot;: &quot;The solid, by name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;body_name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The new body&#x27;s name.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;body_names&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Names for the new bodies, in order.&quot;
+    },
+    &quot;carry_holes&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Carry holes through both faces into the sheets. Default: true. A round wall&#x27;s holes cannot\nbe filled yet: false with a built round pair that has holes refuses the build, whatever\ntheir size; keep the holes, or leave that pair out (`exclude`).&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;exclude&quot;: {
+      &quot;description&quot;: &quot;Points on faces whose pairs are not built, 10,000 at most. Default: none.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+      },
+      &quot;maxItems&quot;: 10000,
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;include_review_pairs&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Also build the pairs that need a decision (chunky, partial, competing, blocked). A round\nwall whose two faces do not cover the same part of the wall (partial, or an opening in one\nface only) is not built even then: the reply&#x27;s `warning` names its faces. Default: false.\nIgnored with `pairs`.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;keep_original&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Keep the solid. Default: true.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;max_thickness&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The thickest wall to pair across. Default: the analysis&#x27;s suggestion (the thickest\nconfident wall thickness found, half as much again, below the next one).&quot;
+    },
+    &quot;min_aspect&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Walls whose span is less than this many times their thickness need a decision (chunky,\nnot shell-like). Default: 5. With `pairs`, it only decides which of the pairs not chosen\nthe `warning` says need a decision.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;min_thickness&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The thinnest wall to pair across. Default: 0.&quot;
+    },
+    &quot;name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The feature&#x27;s name in the timeline.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;pairs&quot;: {
+      &quot;description&quot;: &quot;The pairs to build, each two points `[[x,y,z], [x,y,z]]`, one on each face (as\n`surface.midsurface_analyze` lists them), 1 to 10,000 of them. Default: the confident\npairs.&quot;,
+      &quot;items&quot;: {
+        &quot;items&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+        },
+        &quot;maxItems&quot;: 2,
+        &quot;minItems&quot;: 2,
+        &quot;type&quot;: &quot;array&quot;
+      },
+      &quot;maxItems&quot;: 10000,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;participants&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The bodies taking part, each an existing body or `*`; what that changes depends on the\nfeature.&quot;
+    },
+    &quot;stitch&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Sew the sheets where they meet into one body (edges where three sheets meet stay open): a\nsolid where the sewn sheets close up, as a sealed hollow box&#x27;s six walls do, otherwise a\nsurface body. False: a surface body per sheet, and one per piece of a sheet that a joint\ncut in pieces across a carried hole. Default: true.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;suppress_holes_below&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Fill holes no wider than this. Default: 0 (keep all). Any size above 0 with a built round\npair that has holes refuses the build, even when every hole is wider: keep all holes, or\nleave that pair out (`exclude`).&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;body&quot;
+  ],
+  &quot;title&quot;: &quot;MidsurfaceParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;FeatureNotice&quot;: {
+      &quot;description&quot;: &quot;Something a feature&#x27;s result tells the user without stopping them, with an action to take.&quot;,
+      &quot;properties&quot;: {
+        &quot;action&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/NoticeAction&quot;,
+          &quot;description&quot;: &quot;The command that changes the feature as the notice offers.&quot;
+        },
+        &quot;contact&quot;: {
+          &quot;description&quot;: &quot;How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don&#x27;t hold).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;message&quot;: {
+          &quot;description&quot;: &quot;The text to show.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;message&quot;,
+        &quot;contact&quot;,
+        &quot;action&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;NoticeAction&quot;: {
+      &quot;description&quot;: &quot;A command a notice offers to run.&quot;,
+      &quot;properties&quot;: {
+        &quot;command&quot;: {
+          &quot;description&quot;: &quot;The command&#x27;s id.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;label&quot;: {
+          &quot;description&quot;: &quot;The action&#x27;s label.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;params&quot;: {
+          &quot;description&quot;: &quot;Its parameters.&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;label&quot;,
+        &quot;command&quot;,
+        &quot;params&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What a feature command returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;bodies&quot;: {
+      &quot;description&quot;: &quot;Every body after the feature.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;changed_bodies&quot;: {
+      &quot;description&quot;: &quot;Bodies that were there before and now have other geometry.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;created_bodies&quot;: {
+      &quot;description&quot;: &quot;The bodies the feature made.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;feature&quot;: {
+      &quot;description&quot;: &quot;The new feature&#x27;s id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;ms&quot;: {
+      &quot;description&quot;: &quot;How long the feature took to evaluate, in milliseconds.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The new feature&#x27;s name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;notice&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/FeatureNotice&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body.&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;removed_bodies&quot;: {
+      &quot;description&quot;: &quot;Bodies that are gone.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;warning&quot;: {
+      &quot;description&quot;: &quot;A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;feature&quot;,
+    &quot;name&quot;,
+    &quot;bodies&quot;,
+    &quot;created_bodies&quot;,
+    &quot;changed_bodies&quot;,
+    &quot;removed_bodies&quot;,
+    &quot;warning&quot;,
+    &quot;ms&quot;
+  ],
+  &quot;title&quot;: &quot;FeatureResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

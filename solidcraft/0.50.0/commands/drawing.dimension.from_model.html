@@ -5,4 +5,231 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.dimension.from_model.json">Raw command JSON</a></nav><h1>Model Dimensions</h1><p><code>drawing.dimension.from_model</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>view: a saved view&#x27;s id; sketch?: a sketch&#x27;s id or name (only its dimensions); feature?: a feature&#x27;s id or name (only its own dimensions and its sketch&#x27;s); body?: a body&#x27;s name (only dimensions of features that made a face of it); the filters narrow together → {added: [{dimension, from}], skipped: [{from, reason, why, shown_as?}]}, in timeline order, then the sketch&#x27;s own order: the model&#x27;s own dimensions brought into the view as dimensions of the drawing, each placed where drawing.dimension.add places one (they can overlap: nothing is laid out). from is {kind: sketch, sketch, constraint} or {kind: feature, feature, param}. A sketch&#x27;s Length, Distance, DistanceX, DistanceY, Radius, Diameter and Angle come in on a view that sees the sketch face on, found at the sketch&#x27;s points on the model; an extrude&#x27;s Distance comes in as the distance between its two caps, a box&#x27;s Length, Width and Height as the distance between its two faces along x, y or z, a fillet&#x27;s Radius and a hole&#x27;s Diameter as the radial dimension of a circular edge of that size on a face it made. Each is kept only when it reads the model dimension&#x27;s value. reason is one of a closed list: already_shown (a dimension of the drawing shows it: shown_as), not_supported, driven (a driven sketch dimension), not_face_on, not_found (no edge, corner or face, or several, at its points), not_drawn (the view doesn&#x27;t draw its body), unmeasurable, value_differs (what was found reads another value), in_component (a sketch or feature of a placed component, not supported yet). Each model dimension shows once on the drawing: deleting its dimension frees it. One undo step; none when nothing is added.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;dimension&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/drawing.dimension.from_model.html">0.45.0</a></li><li><a href="../../0.48.1/commands/drawing.dimension.from_model.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.dimension.from_model.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.dimension.from_model.json">Raw command JSON</a></nav><h1>Model Dimensions</h1><p><code>drawing.dimension.from_model</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>view: a saved view&#x27;s id; sketch?: a sketch&#x27;s id or name (only its dimensions); feature?: a feature&#x27;s id or name (only its own dimensions and its sketch&#x27;s); body?: a body&#x27;s name (only dimensions of features that made a face of it); the filters narrow together → {added: [{dimension, from}], skipped: [{from, reason, why, shown_as?}]}, in timeline order, then the sketch&#x27;s own order: the model&#x27;s own dimensions brought into the view as dimensions of the drawing, each placed where drawing.dimension.add places one (they can overlap: nothing is laid out). from is {kind: sketch, sketch, constraint} or {kind: feature, feature, param}. A sketch&#x27;s Length, Distance, DistanceX, DistanceY, Radius, Diameter and Angle come in on a view that sees the sketch face on, found at the sketch&#x27;s points on the model; an extrude&#x27;s Distance comes in as the distance between its two caps, a box&#x27;s Length, Width and Height as the distance between its two faces along x, y or z, a fillet&#x27;s Radius and a hole&#x27;s Diameter as the radial dimension of a circular edge of that size on a face it made. Each is kept only when it reads the model dimension&#x27;s value. reason is one of a closed list: already_shown (a dimension of the drawing shows it: shown_as), not_supported, driven (a driven sketch dimension), not_face_on, not_found (no edge, corner or face, or several, at its points), not_drawn (the view doesn&#x27;t draw its body), unmeasurable, value_differs (what was found reads another value), in_component (a sketch or feature of a placed component, not supported yet). Each model dimension shows once on the drawing: deleting its dimension frees it. One undo step; none when nothing is added.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;dimension&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/drawing.dimension.from_model.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;DrawingViewId&quot;: {
+      &quot;description&quot;: &quot;A view&#x27;s id: 13 characters of lowercase Crockford base32.&quot;,
+      &quot;pattern&quot;: &quot;^[0-9a-hjkmnp-tv-z]{13}$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Bring the model&#x27;s own dimensions into a view.&quot;,
+  &quot;properties&quot;: {
+    &quot;body&quot;: {
+      &quot;description&quot;: &quot;Only dimensions of this body, by name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;feature&quot;: {
+      &quot;description&quot;: &quot;Only this feature&#x27;s own dimensions and its sketch&#x27;s, by id or name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;Only this sketch&#x27;s dimensions, by id or name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;view&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/DrawingViewId&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;view&quot;
+  ],
+  &quot;title&quot;: &quot;FromModelParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Added&quot;: {
+      &quot;description&quot;: &quot;A model dimension brought in.&quot;,
+      &quot;properties&quot;: {
+        &quot;dimension&quot;: {
+          &quot;description&quot;: &quot;The new dimension, by id.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;from&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/ModelSource&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;dimension&quot;,
+        &quot;from&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ModelSource&quot;: {
+      &quot;description&quot;: &quot;A model dimension: a sketch and its constraint&#x27;s id, or a feature and its parameter&#x27;s label.&quot;,
+      &quot;properties&quot;: {
+        &quot;constraint&quot;: {
+          &quot;description&quot;: &quot;The constraint&#x27;s id, for a sketch&#x27;s dimension.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;feature&quot;: {
+          &quot;description&quot;: &quot;The feature&#x27;s id, for a feature&#x27;s parameter.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: [
+            &quot;integer&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;kind&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/SourceKind&quot;
+        },
+        &quot;param&quot;: {
+          &quot;description&quot;: &quot;The parameter&#x27;s label, for a feature&#x27;s parameter.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;sketch&quot;: {
+          &quot;description&quot;: &quot;The sketch&#x27;s feature id, for a sketch&#x27;s dimension.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: [
+            &quot;integer&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;kind&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;SkipReason&quot;: {
+      &quot;description&quot;: &quot;Why a model dimension wasn&#x27;t brought in. A closed list, so a script can act on it.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;const&quot;: &quot;already_shown&quot;,
+          &quot;description&quot;: &quot;A dimension of the drawing already shows it.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;not_supported&quot;,
+          &quot;description&quot;: &quot;A kind this command doesn&#x27;t bring in yet.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;driven&quot;,
+          &quot;description&quot;: &quot;A driven (reference) sketch dimension.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;not_face_on&quot;,
+          &quot;description&quot;: &quot;The view doesn&#x27;t look along the sketch&#x27;s normal.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;not_found&quot;,
+          &quot;description&quot;: &quot;What it measures isn&#x27;t found as one edge, corner or face.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;not_drawn&quot;,
+          &quot;description&quot;: &quot;The view doesn&#x27;t draw its body.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;unmeasurable&quot;,
+          &quot;description&quot;: &quot;The view can&#x27;t measure it so.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;value_differs&quot;,
+          &quot;description&quot;: &quot;What it found reads another value.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;in_component&quot;,
+          &quot;description&quot;: &quot;A sketch in a component placed through an occurrence.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    },
+    &quot;Skipped&quot;: {
+      &quot;description&quot;: &quot;A model dimension left out, and why.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;from&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/ModelSource&quot;
+        },
+        &quot;reason&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/SkipReason&quot;
+        },
+        &quot;shown_as&quot;: {
+          &quot;description&quot;: &quot;The dimension that already shows it, by id.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;why&quot;: {
+          &quot;description&quot;: &quot;Why, in words.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;from&quot;,
+        &quot;reason&quot;,
+        &quot;why&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;SourceKind&quot;: {
+      &quot;description&quot;: &quot;What defines a model dimension. A closed list.&quot;,
+      &quot;enum&quot;: [
+        &quot;sketch&quot;,
+        &quot;feature&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `drawing.dimension.from_model` returns, each list in timeline order, then in the sketch&#x27;s\nown order of dimensions.&quot;,
+  &quot;properties&quot;: {
+    &quot;added&quot;: {
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Added&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;skipped&quot;: {
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Skipped&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;added&quot;,
+    &quot;skipped&quot;
+  ],
+  &quot;title&quot;: &quot;FromModelResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/drawing.dimension.from_model.html">0.45.0</a></li><li><a href="../../0.48.1/commands/drawing.dimension.from_model.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.dimension.from_model.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

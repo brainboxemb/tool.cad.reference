@@ -1,0 +1,123 @@
+[
+  {
+    "id": "drawing.status",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Where the drawing open stands. It takes nothing.",
+      "title": "DrawingStatusParams",
+      "type": "object"
+    },
+    "label": "Drawing Status",
+    "output": {
+      "$defs": {
+        "DimensionStatusResult": {
+          "description": "One dimension, in the words `drawing.dimension.inspect` uses.",
+          "properties": {
+            "dimension": {
+              "type": "string"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "out_of_date": {
+              "description": "Its sheet shows it as it last was, or not at all: its view is out of date, or it was read from\nanother model or record than it has now.",
+              "type": "boolean"
+            },
+            "status": {
+              "type": "string"
+            },
+            "why": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "dimension",
+            "status"
+          ],
+          "type": "object"
+        },
+        "ViewStatusResult": {
+          "description": "One view: `current`, `out_of_date`, `placeholder` or `failed`, with why for the last two.",
+          "properties": {
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sheet": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "view": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "view",
+            "sheet",
+            "status"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `drawing.status` returns.",
+      "properties": {
+        "dimensions": {
+          "description": "Each dimension, in id order.",
+          "items": {
+            "$ref": "#/$defs/DimensionStatusResult"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "held": {
+          "description": "A deferred drawing: its views and dimensions out of date wait for `drawing.update`.",
+          "type": "boolean"
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "views": {
+          "description": "Each view of the drawing, in id order.",
+          "items": {
+            "$ref": "#/$defs/ViewStatusResult"
+          },
+          "type": "array"
+        },
+        "waiting": {
+          "description": "How many views are out of date on the sheet page. An automatic drawing's scenes and exports\ndraw from the model at once and don't change it.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "views",
+        "dimensions",
+        "waiting"
+      ],
+      "title": "DrawingStatusResult",
+      "type": "object"
+    },
+    "params": "\u2192 {views: [{view, sheet, status: current|out_of_date|placeholder|failed, reason?}], dimensions: [{dimension, status: ok|overridden|ambiguous|suppressed|lost|unmeasurable, why?, out_of_date?: true when its sheet shows it as it last was, or not at all}], waiting: how many views are out of date, held?: true when a deferred drawing's views or dimensions out of date wait for drawing.update}. current: drawn, from the model and with the settings the view has now. current, out_of_date and waiting say what the sheet page shows: the page draws the views one at a time. drawing.scene and an export of an automatic drawing draw every view from the model at once and don't change them, so without a sheet page (the CLI, MCP) views can stay out_of_date while scenes and exports show them whole. A dimension's status is its reading from the model now; out_of_date says the sheet doesn't show that yet: its view is out of date, or it was read from another model or record than it has now (as drawing.scene's out_of_date lists it). Balloons, centre marks and centre lines are read by their inspect commands. Read-only: nothing is drawn, and each body a dimension names is read once for the call."
+  }
+]

@@ -5,4 +5,164 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.template.apply.json">Raw command JSON</a></nav><h1>Apply Drawing Template</h1><p><code>drawing.template.apply</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>template: a built-in&#x27;s name (drawing.template.list) or a .json or .scdwg template file (drawing.template.save); dry_run?: true to answer without changing anything. Each sheet takes the paper, drawing border and title block of the template&#x27;s sheet in its place (its last for sheets past its own); text typed over a cell stays while the new block has a text cell of that name. Nothing moves → changed: [{sheet, paper, border, title_block, lost: [cells whose typed text is dropped]}] for each sheet that changes, outside: the views on a restyled sheet that fall outside its drawing space or over its title block (as drawing.sheet.set lists them), dry_run. One undo step, none when nothing changes.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;settings&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/drawing.template.apply.html">0.45.0</a></li><li><a href="../../0.48.1/commands/drawing.template.apply.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.template.apply.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.template.apply.json">Raw command JSON</a></nav><h1>Apply Drawing Template</h1><p><code>drawing.template.apply</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>template: a built-in&#x27;s name (drawing.template.list) or a .json or .scdwg template file (drawing.template.save); dry_run?: true to answer without changing anything. Each sheet takes the paper, drawing border and title block of the template&#x27;s sheet in its place (its last for sheets past its own); text typed over a cell stays while the new block has a text cell of that name. Nothing moves → changed: [{sheet, paper, border, title_block, lost: [cells whose typed text is dropped]}] for each sheet that changes, outside: the views on a restyled sheet that fall outside its drawing space or over its title block (as drawing.sheet.set lists them), dry_run. One undo step, none when nothing changes.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;settings&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/drawing.template.apply.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Give each sheet of the drawing open the paper, drawing border and title block of a template&#x27;s\nsheet, moving nothing.&quot;,
+  &quot;properties&quot;: {
+    &quot;dry_run&quot;: {
+      &quot;description&quot;: &quot;True to answer what would change without changing anything. Default: false.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;template&quot;: {
+      &quot;description&quot;: &quot;A built-in&#x27;s name, as `drawing.template.list` lists it, or a .json or .scdwg template file\n(`drawing.template.save`). Its sheet in each sheet&#x27;s place is applied, its last for the\nsheets past its own.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;template&quot;
+  ],
+  &quot;title&quot;: &quot;TemplateApplyParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;BoxResult&quot;: {
+      &quot;description&quot;: &quot;A box on the sheet, in paper millimetres.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;max&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;min&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;min&quot;,
+        &quot;max&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;OutsideResult&quot;: {
+      &quot;description&quot;: &quot;A view whose boundary leaves its sheet&#x27;s drawing space, and where it sits.&quot;,
+      &quot;properties&quot;: {
+        &quot;boundary_mm&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/BoxResult&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;unmeasured&quot;: {
+          &quot;description&quot;: &quot;With nothing to measure, why its boundary is the placeholder&#x27;s, as `extents.provenance`\nnames it in `drawing.view.inspect`.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;view&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;view&quot;,
+        &quot;boundary_mm&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;SheetTemplateChange&quot;: {
+      &quot;description&quot;: &quot;A sheet a template changes, and what of it.&quot;,
+      &quot;properties&quot;: {
+        &quot;border&quot;: {
+          &quot;description&quot;: &quot;It takes the template sheet&#x27;s drawing border.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;lost&quot;: {
+          &quot;description&quot;: &quot;The cells whose typed text is dropped: the new block has no text cell of their name.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;paper&quot;: {
+          &quot;description&quot;: &quot;It takes the template sheet&#x27;s paper.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;sheet&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;title_block&quot;: {
+          &quot;description&quot;: &quot;It takes the template sheet&#x27;s title block.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;sheet&quot;,
+        &quot;paper&quot;,
+        &quot;border&quot;,
+        &quot;title_block&quot;,
+        &quot;lost&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `drawing.template.apply` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;changed&quot;: {
+      &quot;description&quot;: &quot;Each sheet that changes, in order.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/SheetTemplateChange&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;dry_run&quot;: {
+      &quot;description&quot;: &quot;Whether the call only answered, changing nothing.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;outside&quot;: {
+      &quot;description&quot;: &quot;The views on a restyled sheet that fall outside its drawing space or over its title block.\nNone is moved.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/OutsideResult&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;changed&quot;,
+    &quot;outside&quot;,
+    &quot;dry_run&quot;
+  ],
+  &quot;title&quot;: &quot;TemplateApplyResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/drawing.template.apply.html">0.45.0</a></li><li><a href="../../0.48.1/commands/drawing.template.apply.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.template.apply.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

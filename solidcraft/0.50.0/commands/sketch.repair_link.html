@@ -5,4 +5,91 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.repair_link.json">Raw command JSON</a></nav><h1>Repair Link</h1><p><code>sketch.repair_link</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>link: id; ref: a reference as sketch.project takes it (with path?: [occurrence ids]). The link reads the new source; its curves and points keep their ids, and the constraints on them, where the new geometry has the same shape</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;project&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.repair_link.json">Raw command JSON</a></nav><h1>Repair Link</h1><p><code>sketch.repair_link</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>link: id; ref: a reference as sketch.project takes it (with path?: [occurrence ids]). The link reads the new source; its curves and points keep their ids, and the constraints on them, where the new geometry has the same shape</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;project&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/sketch.repair_link.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;RepairLinkId&quot;: {
+      &quot;description&quot;: &quot;The id of the link to repair.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Point a link of the sketch being edited at a new source. Its curves and points keep their\nids, and the constraints on them, where the new geometry has the same shape.&quot;,
+  &quot;properties&quot;: {
+    &quot;body&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The body whose placement a pick is read in (read by the engine&#x27;s frame mapping, before\nthe command runs). Usually given inside `ref` instead.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;link&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/RepairLinkId&quot;,
+      &quot;description&quot;: &quot;The link to repair.&quot;
+    },
+    &quot;ref&quot;: {
+      &quot;description&quot;: &quot;The new source, as one entry of `sketch.project`&#x27;s `refs` takes it (`{edge: [x,y,z],\nbody?, path?}`, `{face: …}`, `{vertex: …}`, `{body}`, `{sketch, curve}`, …); `path` names\nthe exact occurrence placement by occurrence ids.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;link&quot;,
+    &quot;ref&quot;
+  ],
+  &quot;title&quot;: &quot;RepairLinkParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `sketch.repair_link` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;curves&quot;: {
+      &quot;description&quot;: &quot;Its curves&#x27; ids now.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;dropped_constraints&quot;: {
+      &quot;description&quot;: &quot;The constraints removed with geometry the new source doesn&#x27;t have.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;link&quot;: {
+      &quot;description&quot;: &quot;The link&#x27;s id.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;points&quot;: {
+      &quot;description&quot;: &quot;Its points&#x27; ids now.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;rebuilt&quot;: {
+      &quot;description&quot;: &quot;The new geometry has another shape, so the link&#x27;s curves were made again.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;link&quot;,
+    &quot;rebuilt&quot;,
+    &quot;dropped_constraints&quot;,
+    &quot;curves&quot;,
+    &quot;points&quot;
+  ],
+  &quot;title&quot;: &quot;RepairLinkResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

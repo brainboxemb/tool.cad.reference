@@ -5,4 +5,336 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.redefine.json">Raw command JSON</a></nav><h1>Redefine Sketch Plane</h1><p><code>sketch.redefine</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>sketch: id or name; plane: as sketch.create; flip?: bool | &quot;x&quot; | &quot;y&quot; as sketch.create (not on a face; default: when the new plane faces the other way, it is turned so the sketch keeps facing the way it did and stays upright, and the reply&#x27;s `flip` says about which axis; false keeps the new plane&#x27;s own side); frame?: as sketch.create; author_path?: exact owner occurrence ids; explicitly rebinds or freezes the plane while preserving geometry and dimension names; a construction plane later in the timeline that the sketch can&#x27;t use where it is moves the sketch to just after that plane in the same step (note says so), refused with why when the plane uses the sketch or the move breaks a feature</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;plane&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.redefine.html">0.42.0</a></li><li><a href="../../0.43.0/commands/sketch.redefine.html">0.43.0</a></li><li><a href="../../0.45.0/commands/sketch.redefine.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.redefine.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.redefine.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.redefine.json">Raw command JSON</a></nav><h1>Redefine Sketch Plane</h1><p><code>sketch.redefine</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>sketch: id or name; plane: as sketch.create; flip?: bool | &quot;x&quot; | &quot;y&quot; as sketch.create (not on a face; default: when the new plane faces the other way, it is turned so the sketch keeps facing the way it did and stays upright, and the reply&#x27;s `flip` says about which axis; false keeps the new plane&#x27;s own side); frame?: as sketch.create; author_path?: exact owner occurrence ids; explicitly rebinds or freezes the plane while preserving geometry and dimension names; a construction plane later in the timeline that the sketch can&#x27;t use where it is moves the sketch to just after that plane in the same step (note says so), refused with why when the plane uses the sketch or the move breaks a feature</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;plane&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/sketch.redefine.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;AuthorPath&quot;: {
+      &quot;description&quot;: &quot;Occurrence ids, outermost first: at most 64 whole numbers above 0.&quot;,
+      &quot;items&quot;: {
+        &quot;minimum&quot;: 1,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;maxItems&quot;: 64,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;CanvasPlane&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;maximum&quot;: 18446744073709551615,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;body&quot;: {
+              &quot;description&quot;: &quot;Goes with `index`: give both or neither.&quot;,
+              &quot;minLength&quot;: 1,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;face&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            },
+            &quot;fixed&quot;: {
+              &quot;type&quot;: &quot;boolean&quot;
+            },
+            &quot;index&quot;: {
+              &quot;description&quot;: &quot;Goes with `body`: give both or neither.&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;path&quot;: {
+              &quot;items&quot;: {
+                &quot;minimum&quot;: 1,
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;maxItems&quot;: 64,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;face&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;not&quot;: {
+            &quot;required&quot;: [
+              &quot;face&quot;
+            ]
+          },
+          &quot;properties&quot;: {
+            &quot;origin&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ]
+            },
+            &quot;x_dir&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            },
+            &quot;y_dir&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x_dir&quot;,
+            &quot;y_dir&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane&#x27;s name or feature id, a picked planar face {\&quot;face\&quot;: [x, y, z], \&quot;body\&quot;?, \&quot;index\&quot;?, \&quot;path\&quot;?, \&quot;fixed\&quot;?}, or an explicit plane {\&quot;origin\&quot;?, \&quot;x_dir\&quot;, \&quot;y_dir\&quot;}: two directions [x, y, z] that aren&#x27;t parallel and an origin in mm, numbers only (default: the origin).&quot;
+    },
+    &quot;FlipAxis&quot;: {
+      &quot;description&quot;: &quot;The in-plane axis a half turn is about.&quot;,
+      &quot;enum&quot;: [
+        &quot;x&quot;,
+        &quot;y&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;LengthExpr&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;maxLength&quot;: 4096,
+          &quot;minLength&quot;: 1,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A length: a number in the design&#x27;s length unit, or an expression such as \&quot;w / 2\&quot; or \&quot;30 mm\&quot;.&quot;
+    },
+    &quot;PlaneFrame&quot;: {
+      &quot;description&quot;: &quot;The coordinates an explicit plane `{origin, x_dir, y_dir}` is given in: `world` or\n`component`, the component&#x27;s own. (No doc on the variants: they would make the schema a\n`oneOf` of constants instead of a plain `enum`.)&quot;,
+      &quot;enum&quot;: [
+        &quot;world&quot;,
+        &quot;component&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    },
+    &quot;SketchFlip&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        {
+          &quot;$ref&quot;: &quot;#/$defs/FlipAxis&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A sketch plane&#x27;s half turn: `true` or either in-plane axis.&quot;
+    },
+    &quot;SketchKey&quot;: {
+      &quot;description&quot;: &quot;A sketch&#x27;s feature id (a number) or its name.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Move a sketch to another plane, keeping its geometry and its dimension names: an origin or\nconstruction plane, an explicit plane, or a planar face of the model. A face it follows is\nrefused where the sketch&#x27;s own geometry would depend on later features. One undo step.&quot;,
+  &quot;properties&quot;: {
+    &quot;author_path&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/AuthorPath&quot;,
+      &quot;description&quot;: &quot;The placement the sketch is authored in, as occurrence ids from the outermost down. Default: the\nsketch&#x27;s saved one, else the active occurrence, else the component&#x27;s only placement; a\ncomponent sketch in a design with several placements needs it.&quot;
+    },
+    &quot;flip&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/SketchFlip&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Not on a face: `true`, `\&quot;x\&quot;` or `\&quot;y\&quot;` turns the new plane half way about that in-plane axis\n(as `sketch.create`&#x27;s `flip`), `false` keeps the new plane&#x27;s own side. Default: when the new\nplane faces the other way, it is turned so the sketch keeps facing the way it did and stays\nupright (the reply&#x27;s `flip` says about which axis).&quot;
+    },
+    &quot;frame&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/PlaneFrame&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;For an explicit plane `{origin, x_dir, y_dir}`: whether it is in the world&#x27;s or the\ncomponent&#x27;s own coordinates. Default: world. A named plane or a face takes none.&quot;
+    },
+    &quot;offset&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Move the plane this far along its normal (mm or a length expression). Default: 0.&quot;
+    },
+    &quot;plane&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/CanvasPlane&quot;,
+      &quot;description&quot;: &quot;The new plane, as `sketch.create` takes it. A picked face is read as it reads one.&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/SketchKey&quot;,
+      &quot;description&quot;: &quot;The sketch to move, by feature id or name.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;sketch&quot;,
+    &quot;plane&quot;
+  ],
+  &quot;title&quot;: &quot;RedefineSketchParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;FlipAxis&quot;: {
+      &quot;description&quot;: &quot;The in-plane axis a half turn is about.&quot;,
+      &quot;enum&quot;: [
+        &quot;x&quot;,
+        &quot;y&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;PlaneFrame&quot;: {
+      &quot;description&quot;: &quot;The coordinates an explicit plane `{origin, x_dir, y_dir}` is given in: `world` or\n`component`, the component&#x27;s own. (No doc on the variants: they would make the schema a\n`oneOf` of constants instead of a plain `enum`.)&quot;,
+      &quot;enum&quot;: [
+        &quot;world&quot;,
+        &quot;component&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;RedefineAttachment&quot;: {
+      &quot;description&quot;: &quot;How a redefined sketch is attached to its plane: `exact_face` (to a face of a body, which it\nfollows) or `fixed` (where it is: an origin, construction or explicit plane).&quot;,
+      &quot;enum&quot;: [
+        &quot;exact_face&quot;,
+        &quot;fixed&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `sketch.redefine` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;attachment&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/RedefineAttachment&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;How it is attached now.&quot;
+    },
+    &quot;created&quot;: {
+      &quot;description&quot;: &quot;What the session reports for every sketch command: the ids of the points, curves,\nconstraints and dimensions the sketch gained, `{points, curves, constraints, dimensions}`.\nThe handler leaves it out; the session adds it.&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;flip&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/FlipAxis&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;When the new plane was turned half way: the in-plane axis it was turned about.&quot;
+    },
+    &quot;frame&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/PlaneFrame&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;For an explicit plane: the coordinates it was read in.&quot;
+    },
+    &quot;note&quot;: {
+      &quot;description&quot;: &quot;For a world plane put into a component that is moved or turned: how it was stored.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch&#x27;s feature id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;sketch&quot;,
+    &quot;attachment&quot;
+  ],
+  &quot;title&quot;: &quot;RedefineSketchResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.redefine.html">0.42.0</a></li><li><a href="../../0.43.0/commands/sketch.redefine.html">0.43.0</a></li><li><a href="../../0.45.0/commands/sketch.redefine.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.redefine.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.redefine.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

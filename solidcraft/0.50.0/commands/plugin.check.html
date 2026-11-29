@@ -5,4 +5,309 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="plugin.check.json">Raw command JSON</a></nav><h1>Check Plugin</h1><p><code>plugin.check</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>path: plugin package folder or .zip; checks it as Install and a call would (manifest, size limits, permissions, the component&#x27;s WIT world and version) and lists each problem with how to fix it; runs no plugin code and installs nothing</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/plugin.check.html">0.45.0</a></li><li><a href="../../0.48.1/commands/plugin.check.html">0.48.1</a></li><li><a href="../../0.49.0/commands/plugin.check.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="plugin.check.json">Raw command JSON</a></nav><h1>Check Plugin</h1><p><code>plugin.check</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>path: plugin package folder or .zip; checks it as Install and a call would (manifest, size limits, permissions, the component&#x27;s WIT world and version) and lists each problem with how to fix it; runs no plugin code and installs nothing</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/plugin.check.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Check a plugin package without running it: what Install and a call would check.&quot;,
+  &quot;properties&quot;: {
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;A package folder (`plugin.json` and its component; its `tests` folder is left out) or a\nplugin `.zip`; subject to the caller&#x27;s file scope.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;path&quot;
+  ],
+  &quot;title&quot;: &quot;CheckParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;CheckProblem&quot;: {
+      &quot;description&quot;: &quot;One thing wrong with a package, and how to fix it.&quot;,
+      &quot;properties&quot;: {
+        &quot;field&quot;: {
+          &quot;description&quot;: &quot;The manifest field (`runtime.limits.fuel`), `plugin.json`, `package` or `component`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;fix&quot;: {
+          &quot;description&quot;: &quot;What to change.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;problem&quot;: {
+          &quot;description&quot;: &quot;What is wrong, as the app says it when it refuses the package.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;severity&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Severity&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;severity&quot;,
+        &quot;field&quot;,
+        &quot;problem&quot;,
+        &quot;fix&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;Effect&quot;: {
+      &quot;oneOf&quot;: [
+        {
+          &quot;const&quot;: &quot;read&quot;,
+          &quot;description&quot;: &quot;Reads the open design and changes nothing.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;edit&quot;,
+          &quot;description&quot;: &quot;Changes the open design.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;open&quot;,
+          &quot;description&quot;: &quot;Opens a file as a new design and leaves the open one as it is: every importer&#x27;s effect.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    },
+    &quot;Entry&quot;: {
+      &quot;properties&quot;: {
+        &quot;dialog_hook&quot;: {
+          &quot;description&quot;: &quot;Opt in to the read-only dialog-provider export (dialog@0.1).&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;effect&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Effect&quot;
+        },
+        &quot;extensions&quot;: {
+          &quot;description&quot;: &quot;The file extensions an import or export slot claims: lowercase, without the dot. Empty for\na command.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;file_first&quot;: {
+          &quot;description&quot;: &quot;Importers only: File &gt; Open, a drop and the importer&#x27;s menu entry choose the file first and\nthen show the options, so they can match it. Absent or false shows the options first.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;input_property_order&quot;: {
+          &quot;additionalProperties&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;description&quot;: &quot;Property names in declaration order, keyed by the object schema&#x27;s JSON Pointer (the\nempty string for the root). Host metadata keeps that order across entry round trips;\nordinary JSON maps remain sorted. Missing keys use the dialog&#x27;s usual field order.&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;input_schema&quot;: {
+          &quot;description&quot;: &quot;The entry&#x27;s options, as an object schema. A format slot&#x27;s options are drawn as a form\nbefore the import or export.&quot;
+        },
+        &quot;job&quot;: {
+          &quot;description&quot;: &quot;A long job: it runs for up to [`JOB_DEADLINE_SECONDS`] instead of the runtime&#x27;s `deadline_ms`,\nand shows its progress in the app&#x27;s operations.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;kind&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/EntryKind&quot;
+        },
+        &quot;label&quot;: {
+          &quot;description&quot;: &quot;A format slot&#x27;s name in the app&#x27;s Open and Export lists (\&quot;Sample mesh\&quot;). Empty: the\nplugin&#x27;s name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;name&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;needs_plugin_data&quot;: {
+          &quot;description&quot;: &quot;Export slots only: the export also reads the design&#x27;s own data of this plugin (RFC 0015\n§5). Accepted now; the data is passed once per-design plugin data lands.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;slots&quot;: {
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/UiSlot&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;name&quot;,
+        &quot;kind&quot;,
+        &quot;extensions&quot;,
+        &quot;effect&quot;,
+        &quot;input_schema&quot;,
+        &quot;dialog_hook&quot;,
+        &quot;slots&quot;,
+        &quot;job&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;EntryKind&quot;: {
+      &quot;description&quot;: &quot;What an entry is: a command the plugin runs on the open design, or a file-format slot (RFC\n0015 §4): an importer turns a file of a claimed extension into a new design, and an exporter\nwrites the open design as a file of a claimed extension.&quot;,
+      &quot;enum&quot;: [
+        &quot;command&quot;,
+        &quot;importer&quot;,
+        &quot;exporter&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;Severity&quot;: {
+      &quot;description&quot;: &quot;How bad a problem is: an error stops the plugin installing or running; a warning does not.&quot;,
+      &quot;enum&quot;: [
+        &quot;error&quot;,
+        &quot;warning&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;UiSlot&quot;: {
+      &quot;description&quot;: &quot;Apps decide which named slots exist. Plugins only declare placement preferences.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;finished_sketch&quot;: {
+              &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;menu&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;name&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;name&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;finished_sketch&quot;: {
+              &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;ribbon&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;name&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;name&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;properties&quot;: {
+    &quot;approval&quot;: {
+      &quot;description&quot;: &quot;SHA-256 of the exact manifest and component, as `plugin.inspect` and `plugin.install` report it.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;entries&quot;: {
+      &quot;description&quot;: &quot;The entries it declares.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Entry&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;extensions&quot;: {
+      &quot;additionalProperties&quot;: true,
+      &quot;description&quot;: &quot;Optional metadata reserved for future hosts; never grants permissions.&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;granted_capabilities&quot;: {
+      &quot;description&quot;: &quot;Required capabilities and the optional capabilities this host supports; grants no permissions.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;id&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;kind&quot;: {
+      &quot;description&quot;: &quot;`command`, `importer`, or `metadata` for a manifest with no runtime.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;min_host_version&quot;: {
+      &quot;description&quot;: &quot;Oldest SolidCraft version it supports, when declared.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;ok&quot;: {
+      &quot;description&quot;: &quot;Whether the package has no errors: it installs, and its component links to this app.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;optional_capabilities&quot;: {
+      &quot;description&quot;: &quot;Capabilities it uses when available, as `name@major.minor`.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;path&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;problems&quot;: {
+      &quot;description&quot;: &quot;Every problem found, errors first.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/CheckProblem&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;version&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;ok&quot;,
+    &quot;path&quot;,
+    &quot;problems&quot;
+  ],
+  &quot;title&quot;: &quot;CheckResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/plugin.check.html">0.45.0</a></li><li><a href="../../0.48.1/commands/plugin.check.html">0.48.1</a></li><li><a href="../../0.49.0/commands/plugin.check.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

@@ -1,0 +1,124 @@
+[
+  {
+    "id": "diagnostics.crash_reports",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "List this computer's crash reports, newest first. They stay on this computer and are never\nsent anywhere. Read one with `diagnostics.crash_report`; reproduce one with\n`solidcraft-cli crashes replay <id>`.",
+      "properties": {
+        "limit": {
+          "default": null,
+          "description": "How many reports to list, newest first. Default: 20; at most 1000 are listed, whatever\nthe limit.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "title": "CrashReportsParams",
+      "type": "object"
+    },
+    "label": "Crash Reports",
+    "output": {
+      "$defs": {
+        "Summary": {
+          "description": "One report, as listed (and as `diagnostics.crash_reports` describes it, #10909).",
+          "properties": {
+            "command": {
+              "description": "The command running when it happened, if one was.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "count": {
+              "description": "Times it happened.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "finished_sketch": {
+              "description": "Name of the sketch finished before this edit started.",
+              "type": "string"
+            },
+            "id": {
+              "description": "The report's id, which `diagnostics.crash_report` reads.",
+              "type": "string"
+            },
+            "kind": {
+              "description": "`command_panic`, `panic`, `kernel_panic_recovered` or `unclean_exit`.",
+              "type": "string"
+            },
+            "message": {
+              "description": "The internal error's message.",
+              "type": "string"
+            },
+            "path": {
+              "description": "The report's folder.",
+              "type": "string"
+            },
+            "replayable": {
+              "description": "`replay.json` and the design (`design.sc`) are there: the crash can be replayed.",
+              "type": "boolean"
+            },
+            "time": {
+              "description": "When the report was first recorded (UTC). Unclean exits are recorded at a later launch,\nwhich may be days after the session ended, rather than at the exact exit time.",
+              "type": "string"
+            },
+            "version": {
+              "description": "The version of SolidCraft it happened in.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "time",
+            "message",
+            "command",
+            "count",
+            "version",
+            "path",
+            "replayable"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `diagnostics.crash_reports` returns.",
+      "properties": {
+        "dir": {
+          "description": "The crash report folder on this computer.",
+          "type": "string"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "reports": {
+          "description": "The reports, newest first.",
+          "items": {
+            "$ref": "#/$defs/Summary"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "dir",
+        "reports"
+      ],
+      "title": "CrashReportList",
+      "type": "object"
+    },
+    "params": "limit?: number (default 20). Lists this computer's crash reports, newest first: {dir, reports: [{id, kind, time, message, command, count, version, path, replayable}]}. kind: command_panic | panic | kernel_panic_recovered | unclean_exit. Read one with diagnostics.crash_report; reproduce it with `solidcraft-cli crashes replay <id>`"
+  }
+]

@@ -5,4 +5,227 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="plastic.rules.json">Raw command JSON</a></nav><h1>List Plastic Rules</h1><p><code>plastic.rules</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>→ rules with their expressions and values, the active rule and the rules assigned to bodies</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;plastic_rule&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/plastic.rules.html">0.42.0</a></li><li><a href="../../0.43.0/commands/plastic.rules.html">0.43.0</a></li><li><a href="../../0.45.0/commands/plastic.rules.html">0.45.0</a></li><li><a href="../../0.48.1/commands/plastic.rules.html">0.48.1</a></li><li><a href="../../0.49.0/commands/plastic.rules.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="plastic.rules.json">Raw command JSON</a></nav><h1>List Plastic Rules</h1><p><code>plastic.rules</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>→ rules with their expressions and values, the active rule and the rules assigned to bodies</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;plastic_rule&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/plastic.rules.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;List the plastic rules (the library&#x27;s and the design&#x27;s), the active rule and the rules\nassigned to bodies. No parameters.&quot;,
+  &quot;title&quot;: &quot;RulesParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;RuleExpressions&quot;: {
+      &quot;description&quot;: &quot;A rule&#x27;s values as written: numbers or expressions, as text.&quot;,
+      &quot;properties&quot;: {
+        &quot;clearance&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;draft&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;knife_edge&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;max_thickness&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;min_draft&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;min_thickness&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;nominal_radius&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;reveal_height&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;thickness&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;thickness_variation&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;thickness&quot;,
+        &quot;nominal_radius&quot;,
+        &quot;clearance&quot;,
+        &quot;knife_edge&quot;,
+        &quot;reveal_height&quot;,
+        &quot;thickness_variation&quot;,
+        &quot;draft&quot;,
+        &quot;max_thickness&quot;,
+        &quot;min_thickness&quot;,
+        &quot;min_draft&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;RuleInfo&quot;: {
+      &quot;description&quot;: &quot;A plastic rule, as the rule commands give it back.&quot;,
+      &quot;properties&quot;: {
+        &quot;expressions&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/RuleExpressions&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;library&quot;: {
+          &quot;description&quot;: &quot;Whether the rule is one of the library&#x27;s (edited in this design, or not).&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;material&quot;: {
+          &quot;description&quot;: &quot;The material the rule is for, as a note; may be empty.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;name&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;values&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/RuleValuesOrError&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;name&quot;,
+        &quot;material&quot;,
+        &quot;library&quot;,
+        &quot;expressions&quot;,
+        &quot;values&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;RuleValues&quot;: {
+      &quot;description&quot;: &quot;A rule&#x27;s values, evaluated: lengths in mm, angles in degrees.&quot;,
+      &quot;properties&quot;: {
+        &quot;clearance&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;draft_deg&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;knife_edge&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;max_thickness&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;min_draft_deg&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;min_thickness&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;nominal_radius&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;reveal_height&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;thickness&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;thickness_variation&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;thickness&quot;,
+        &quot;nominal_radius&quot;,
+        &quot;clearance&quot;,
+        &quot;knife_edge&quot;,
+        &quot;reveal_height&quot;,
+        &quot;thickness_variation&quot;,
+        &quot;draft_deg&quot;,
+        &quot;max_thickness&quot;,
+        &quot;min_thickness&quot;,
+        &quot;min_draft_deg&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;RuleValuesOrError&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/RuleValues&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;error&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;finished_sketch&quot;: {
+              &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;error&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A rule&#x27;s evaluated values, or why they don&#x27;t evaluate (an expression naming a parameter the\ndesign no longer has, say).&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `plastic.rules` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;active&quot;: {
+      &quot;description&quot;: &quot;The active rule, if any.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;assigned&quot;: {
+      &quot;additionalProperties&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;description&quot;: &quot;Each body with a rule of its own: body name to rule name.&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;rules&quot;: {
+      &quot;description&quot;: &quot;The library&#x27;s rules, as this design has edited them, then the design&#x27;s own.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/RuleInfo&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;rules&quot;,
+    &quot;active&quot;,
+    &quot;assigned&quot;
+  ],
+  &quot;title&quot;: &quot;RulesResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/plastic.rules.html">0.42.0</a></li><li><a href="../../0.43.0/commands/plastic.rules.html">0.43.0</a></li><li><a href="../../0.45.0/commands/plastic.rules.html">0.45.0</a></li><li><a href="../../0.48.1/commands/plastic.rules.html">0.48.1</a></li><li><a href="../../0.49.0/commands/plastic.rules.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

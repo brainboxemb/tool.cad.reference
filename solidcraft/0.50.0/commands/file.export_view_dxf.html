@@ -5,4 +5,303 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="file.export_view_dxf.json">Raw command JSON</a></nav><h1>Export Current View as DXF</h1><p><code>file.export_view_dxf</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>camera: Camera (current view); hidden?: omit|dashed (default omit); tolerance?: 0.0001..1 mm (curve chord tolerance, default 0.01); curves?: lines|arcs (lines, default, writes the short lines the view is built from; arcs writes visible circles and arcs as CIRCLE and ARC); zero?: target|origin (where the drawing&#x27;s 0,0 is: the camera target, default, or the model origin as seen from the camera); path?: .dxf file (else returns dxf text). Visible placed bodies and shown sketches&#x27; profile curves (no construction geometry, points, dimensions or constraints); 2D LINE/LWPOLYLINE entities on VISIBLE/HIDDEN layers (sketch curves on SKETCH), mm; finished sketches are hidden behind bodies, the active sketch is drawn on top; perspective projected onto the camera target plane; no viewport crop or overlays.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;export&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/file.export_view_dxf.html">0.42.0</a></li><li><a href="../../0.43.0/commands/file.export_view_dxf.html">0.43.0</a></li><li><a href="../../0.45.0/commands/file.export_view_dxf.html">0.45.0</a></li><li><a href="../../0.48.1/commands/file.export_view_dxf.html">0.48.1</a></li><li><a href="../../0.49.0/commands/file.export_view_dxf.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="file.export_view_dxf.json">Raw command JSON</a></nav><h1>Export Current View as DXF</h1><p><code>file.export_view_dxf</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>camera: Camera (current view); hidden?: omit|dashed (default omit); tolerance?: 0.0001..1 mm (curve chord tolerance, default 0.01); curves?: lines|arcs (lines, default, writes the short lines the view is built from; arcs writes visible circles and arcs as CIRCLE and ARC); zero?: target|origin (where the drawing&#x27;s 0,0 is: the camera target, default, or the model origin as seen from the camera); path?: .dxf file (else returns dxf text). Visible placed bodies and shown sketches&#x27; profile curves (no construction geometry, points, dimensions or constraints); 2D LINE/LWPOLYLINE entities on VISIBLE/HIDDEN layers (sketch curves on SKETCH), mm; finished sketches are hidden behind bodies, the active sketch is drawn on top; perspective projected onto the camera target plane; no viewport crop or overlays.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;export&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/file.export_view_dxf.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Camera&quot;: {
+      &quot;description&quot;: &quot;A camera orbiting a target point, as the view commands give it back. Angles are in radians, measured in the frame of the up axis.&quot;,
+      &quot;properties&quot;: {
+        &quot;distance&quot;: {
+          &quot;description&quot;: &quot;From the target to the eye, in mm.&quot;,
+          &quot;exclusiveMinimum&quot;: 0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;fov&quot;: {
+          &quot;default&quot;: 0.0,
+          &quot;description&quot;: &quot;Vertical field of view; 0 is orthographic. Default: 0.&quot;,
+          &quot;exclusiveMaximum&quot;: 3.141592653589793,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;pitch&quot;: {
+          &quot;description&quot;: &quot;Elevation above the ground plane, from -π/2 (looking up) to π/2 (looking down).&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;roll&quot;: {
+          &quot;default&quot;: 0.0,
+          &quot;description&quot;: &quot;Turn about the viewing direction; 0 keeps the up axis upright. Default: 0.&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;target&quot;: {
+          &quot;description&quot;: &quot;The point the camera looks at, in mm: [x, y, z].&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;up&quot;: {
+          &quot;default&quot;: &quot;z&quot;,
+          &quot;description&quot;: &quot;The world&#x27;s up axis. Default: z.&quot;,
+          &quot;enum&quot;: [
+            &quot;z&quot;,
+            &quot;y&quot;
+          ]
+        },
+        &quot;yaw&quot;: {
+          &quot;description&quot;: &quot;Turn about the up axis; 0 looks along +Y, from the front.&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;target&quot;,
+        &quot;yaw&quot;,
+        &quot;pitch&quot;,
+        &quot;distance&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Draw the visible placed bodies and the shown sketches&#x27; profile curves from a camera as a\n2D DXF drawing in mm: LINE and LWPOLYLINE entities on the VISIBLE and HIDDEN layers, sketch\ncurves on SKETCH. No construction geometry, points, dimensions or constraints; finished\nsketches are hidden behind bodies and the active sketch is drawn on top; a perspective\ncamera is projected onto the target plane; there is no viewport crop and no overlay. Writes\nthe file when `path` is given, else returns the text.&quot;,
+  &quot;properties&quot;: {
+    &quot;camera&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Camera&quot;,
+      &quot;description&quot;: &quot;The camera to draw from, as `ui.inspect` gives it. Its yaw and roll must also be within\n±1e6 and its pitch within ±π/2.&quot;
+    },
+    &quot;curves&quot;: {
+      &quot;default&quot;: &quot;lines&quot;,
+      &quot;description&quot;: &quot;How curved edges are written: as short lines or, for visible circles and arcs, as CIRCLE\nand ARC. Default: lines.&quot;,
+      &quot;enum&quot;: [
+        &quot;lines&quot;,
+        &quot;arcs&quot;
+      ]
+    },
+    &quot;hidden&quot;: {
+      &quot;default&quot;: &quot;omit&quot;,
+      &quot;description&quot;: &quot;Whether to draw the hidden lines (dashed) or leave them out. Default: omit.&quot;,
+      &quot;enum&quot;: [
+        &quot;omit&quot;,
+        &quot;dashed&quot;
+      ]
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;The `.dxf` file to write. Default: the reply carries the DXF text instead.&quot;,
+      &quot;maxLength&quot;: 4095,
+      &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;tolerance&quot;: {
+      &quot;default&quot;: 0.01,
+      &quot;description&quot;: &quot;The chord tolerance for curves, in mm: 0.0001 to 1. Default: 0.01.&quot;,
+      &quot;maximum&quot;: 1.0,
+      &quot;minimum&quot;: 0.0001,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;zero&quot;: {
+      &quot;default&quot;: &quot;target&quot;,
+      &quot;description&quot;: &quot;Where the drawing&#x27;s zero point is: the camera target or the model&#x27;s origin. Default: target.&quot;,
+      &quot;enum&quot;: [
+        &quot;target&quot;,
+        &quot;origin&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;camera&quot;
+  ],
+  &quot;title&quot;: &quot;ExportViewDxfParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;DxfProjection&quot;: {
+      &quot;description&quot;: &quot;How the drawing is projected.&quot;,
+      &quot;enum&quot;: [
+        &quot;perspective&quot;,
+        &quot;orthographic&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;DxfUnits&quot;: {
+      &quot;description&quot;: &quot;The drawing&#x27;s unit.&quot;,
+      &quot;enum&quot;: [
+        &quot;mm&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;ViewDxfStats&quot;: {
+      &quot;description&quot;: &quot;What the export measured while it ran.&quot;,
+      &quot;properties&quot;: {
+        &quot;bodies&quot;: {
+          &quot;description&quot;: &quot;The placed bodies drawn.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;mesh_bytes&quot;: {
+          &quot;description&quot;: &quot;The memory the meshes take, in bytes.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;occlusion_ms&quot;: {
+          &quot;description&quot;: &quot;The time for the hidden-line test, in ms.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;occlusion_work&quot;: {
+          &quot;description&quot;: &quot;The work the hidden-line test took.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;prepare_ms&quot;: {
+          &quot;description&quot;: &quot;The time to mesh the bodies, in ms.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;projection_ms&quot;: {
+          &quot;description&quot;: &quot;The time to project them, in ms.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;segments&quot;: {
+          &quot;description&quot;: &quot;The projected edge segments.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;shared_meshes&quot;: {
+          &quot;description&quot;: &quot;The distinct meshes among them (placements that share geometry share a mesh).&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;triangles&quot;: {
+          &quot;description&quot;: &quot;The triangles of those meshes.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;worker_limit&quot;: {
+          &quot;description&quot;: &quot;The most worker threads the meshing used.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;bodies&quot;,
+        &quot;shared_meshes&quot;,
+        &quot;triangles&quot;,
+        &quot;mesh_bytes&quot;,
+        &quot;worker_limit&quot;,
+        &quot;segments&quot;,
+        &quot;occlusion_work&quot;,
+        &quot;prepare_ms&quot;,
+        &quot;projection_ms&quot;,
+        &quot;occlusion_ms&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;anyOf&quot;: [
+    {
+      &quot;description&quot;: &quot;With `path`: the file written.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;path&quot;: {
+          &quot;description&quot;: &quot;The path the drawing was written to, as given.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;path&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    {
+      &quot;description&quot;: &quot;Without `path`: the DXF text.&quot;,
+      &quot;properties&quot;: {
+        &quot;dxf&quot;: {
+          &quot;description&quot;: &quot;The drawing, as DXF text.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;dxf&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  ],
+  &quot;description&quot;: &quot;What `file.export_view_dxf` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;hidden&quot;: {
+      &quot;description&quot;: &quot;The hidden lines drawn: always 0 unless `hidden` is dashed.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;projection&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/DxfProjection&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The entities drawn on the SKETCH layer.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;stats&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ViewDxfStats&quot;
+    },
+    &quot;tolerance&quot;: {
+      &quot;description&quot;: &quot;The chord tolerance used, in mm.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;units&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/DxfUnits&quot;
+    },
+    &quot;visible&quot;: {
+      &quot;description&quot;: &quot;The lines found visible, before neighbouring ones are joined into polylines.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;visible&quot;,
+    &quot;hidden&quot;,
+    &quot;sketch&quot;,
+    &quot;units&quot;,
+    &quot;tolerance&quot;,
+    &quot;projection&quot;,
+    &quot;stats&quot;
+  ],
+  &quot;title&quot;: &quot;ViewDxfResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/file.export_view_dxf.html">0.42.0</a></li><li><a href="../../0.43.0/commands/file.export_view_dxf.html">0.43.0</a></li><li><a href="../../0.45.0/commands/file.export_view_dxf.html">0.45.0</a></li><li><a href="../../0.48.1/commands/file.export_view_dxf.html">0.48.1</a></li><li><a href="../../0.49.0/commands/file.export_view_dxf.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

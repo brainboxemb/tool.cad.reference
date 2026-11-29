@@ -5,4 +5,303 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="library.export.json">Raw command JSON</a></nav><h1>Export Design Library</h1><p><code>library.export</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>path: .json; id? (default user.local), name?, provenance?, overwrite? false, format? solidcraft-library/2 (default) | solidcraft-library/1 (refuses PBR/cards). Copies assigned looks and design-local physical definitions; never changes the design</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;export&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/library.export.html">0.42.0</a></li><li><a href="../../0.43.0/commands/library.export.html">0.43.0</a></li><li><a href="../../0.45.0/commands/library.export.html">0.45.0</a></li><li><a href="../../0.48.1/commands/library.export.html">0.48.1</a></li><li><a href="../../0.49.0/commands/library.export.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="library.export.json">Raw command JSON</a></nav><h1>Export Design Library</h1><p><code>library.export</code> · solidcraft 0.50.0</p><h2>Parameters</h2><pre>path: .json; id? (default user.local), name?, provenance?, overwrite? false, format? solidcraft-library/2 (default) | solidcraft-library/1 (refuses PBR/cards). Copies assigned looks and design-local physical definitions; never changes the design</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;export&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/library.export.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Write the looks assigned in this design and its own physical materials to a library file.\nThe design is never changed.&quot;,
+  &quot;properties&quot;: {
+    &quot;format&quot;: {
+      &quot;default&quot;: &quot;solidcraft-library/2&quot;,
+      &quot;description&quot;: &quot;The file format. `solidcraft-library/1` refuses a design whose looks or materials have\nPBR or physical cards, before writing anything.&quot;,
+      &quot;enum&quot;: [
+        &quot;solidcraft-library/2&quot;,
+        &quot;solidcraft-library/1&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;id&quot;: {
+      &quot;default&quot;: &quot;user.local&quot;,
+      &quot;description&quot;: &quot;The library&#x27;s id, which qualifies each entry&#x27;s id: lowercase letters, digits, `.`, `_`\nand `-`, starting with a letter, at most 64.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;name&quot;: {
+      &quot;default&quot;: &quot;My library&quot;,
+      &quot;description&quot;: &quot;The library&#x27;s name: 1 to 128 bytes, without surrounding spaces or control characters.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;overwrite&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Replace the file if it exists. Without it, an existing file is refused and left as it is.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;Where to write it: a `.json` file.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;provenance&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;default&quot;: {
+        &quot;license&quot;: &quot;LicenseRef-User-Provided&quot;
+      },
+      &quot;description&quot;: &quot;Where the entries come from, saved with each entry.&quot;,
+      &quot;properties&quot;: {
+        &quot;author&quot;: {
+          &quot;description&quot;: &quot;Who made it: 1 to 256 bytes, without surrounding spaces or control characters.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;license&quot;: {
+          &quot;description&quot;: &quot;Its licence, such as an SPDX expression: 1 to 128 bytes, without surrounding spaces or control characters.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;source_url&quot;: {
+          &quot;description&quot;: &quot;Where it was published: 1 to 2048 bytes, without surrounding spaces or control characters.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;license&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;path&quot;
+  ],
+  &quot;title&quot;: &quot;LibraryExportParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `library.export` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;bytes&quot;: {
+      &quot;description&quot;: &quot;Its size in bytes.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;catalog&quot;: {
+      &quot;description&quot;: &quot;The library as written.&quot;,
+      &quot;properties&quot;: {
+        &quot;entries&quot;: {
+          &quot;items&quot;: {
+            &quot;properties&quot;: {
+              &quot;definition&quot;: {
+                &quot;anyOf&quot;: [
+                  {
+                    &quot;properties&quot;: {
+                      &quot;kind&quot;: {
+                        &quot;enum&quot;: [
+                          &quot;appearance&quot;
+                        ],
+                        &quot;type&quot;: &quot;string&quot;
+                      },
+                      &quot;value&quot;: {
+                        &quot;description&quot;: &quot;A look: its name, colour and opacity, and a physically based response when it has one.&quot;,
+                        &quot;properties&quot;: {
+                          &quot;color&quot;: {
+                            &quot;description&quot;: &quot;Red, green and blue, 0 to 255.&quot;,
+                            &quot;items&quot;: {
+                              &quot;maximum&quot;: 255,
+                              &quot;minimum&quot;: 0,
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;maxItems&quot;: 3,
+                            &quot;minItems&quot;: 3,
+                            &quot;type&quot;: &quot;array&quot;
+                          },
+                          &quot;name&quot;: {
+                            &quot;type&quot;: &quot;string&quot;
+                          },
+                          &quot;opacity&quot;: {
+                            &quot;maximum&quot;: 1,
+                            &quot;minimum&quot;: 0,
+                            &quot;type&quot;: &quot;number&quot;
+                          },
+                          &quot;pbr&quot;: {
+                            &quot;description&quot;: &quot;metallic (0 to 1), roughness (0.045 to 1) and dielectric_ior (1 to 3).&quot;,
+                            &quot;type&quot;: &quot;object&quot;
+                          }
+                        },
+                        &quot;required&quot;: [
+                          &quot;name&quot;,
+                          &quot;color&quot;,
+                          &quot;opacity&quot;
+                        ],
+                        &quot;type&quot;: &quot;object&quot;
+                      }
+                    },
+                    &quot;required&quot;: [
+                      &quot;kind&quot;,
+                      &quot;value&quot;
+                    ],
+                    &quot;type&quot;: &quot;object&quot;
+                  },
+                  {
+                    &quot;properties&quot;: {
+                      &quot;kind&quot;: {
+                        &quot;enum&quot;: [
+                          &quot;material&quot;
+                        ],
+                        &quot;type&quot;: &quot;string&quot;
+                      },
+                      &quot;value&quot;: {
+                        &quot;description&quot;: &quot;A physical material: its name and density, with its default look and a physical card when it has them.&quot;,
+                        &quot;properties&quot;: {
+                          &quot;appearance&quot;: {
+                            &quot;description&quot;: &quot;A look: its name, colour and opacity, and a physically based response when it has one.&quot;,
+                            &quot;properties&quot;: {
+                              &quot;color&quot;: {
+                                &quot;description&quot;: &quot;Red, green and blue, 0 to 255.&quot;,
+                                &quot;items&quot;: {
+                                  &quot;maximum&quot;: 255,
+                                  &quot;minimum&quot;: 0,
+                                  &quot;type&quot;: &quot;integer&quot;
+                                },
+                                &quot;maxItems&quot;: 3,
+                                &quot;minItems&quot;: 3,
+                                &quot;type&quot;: &quot;array&quot;
+                              },
+                              &quot;name&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              },
+                              &quot;opacity&quot;: {
+                                &quot;maximum&quot;: 1,
+                                &quot;minimum&quot;: 0,
+                                &quot;type&quot;: &quot;number&quot;
+                              },
+                              &quot;pbr&quot;: {
+                                &quot;description&quot;: &quot;metallic (0 to 1), roughness (0.045 to 1) and dielectric_ior (1 to 3).&quot;,
+                                &quot;type&quot;: &quot;object&quot;
+                              }
+                            },
+                            &quot;required&quot;: [
+                              &quot;name&quot;,
+                              &quot;color&quot;,
+                              &quot;opacity&quot;
+                            ],
+                            &quot;type&quot;: &quot;object&quot;
+                          },
+                          &quot;density_g_cm3&quot;: {
+                            &quot;exclusiveMinimum&quot;: 0,
+                            &quot;type&quot;: &quot;number&quot;
+                          },
+                          &quot;name&quot;: {
+                            &quot;type&quot;: &quot;string&quot;
+                          },
+                          &quot;physical_card&quot;: {
+                            &quot;description&quot;: &quot;Its validated engineering data, as material.inspect shows it.&quot;,
+                            &quot;type&quot;: &quot;object&quot;
+                          }
+                        },
+                        &quot;required&quot;: [
+                          &quot;name&quot;,
+                          &quot;density_g_cm3&quot;
+                        ],
+                        &quot;type&quot;: &quot;object&quot;
+                      }
+                    },
+                    &quot;required&quot;: [
+                      &quot;kind&quot;,
+                      &quot;value&quot;
+                    ],
+                    &quot;type&quot;: &quot;object&quot;
+                  }
+                ]
+              },
+              &quot;id&quot;: {
+                &quot;description&quot;: &quot;`&lt;library id&gt;/&lt;kind&gt;-&lt;the revision&#x27;s first 16 hex digits&gt;`, as library.apply takes it.&quot;,
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;provenance&quot;: {
+                &quot;additionalProperties&quot;: false,
+                &quot;description&quot;: &quot;Where a library entry comes from. Information only: the source URL is never fetched.&quot;,
+                &quot;properties&quot;: {
+                  &quot;author&quot;: {
+                    &quot;description&quot;: &quot;Who made it: 1 to 256 bytes, without surrounding spaces or control characters.&quot;,
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;license&quot;: {
+                    &quot;description&quot;: &quot;Its licence, such as an SPDX expression: 1 to 128 bytes, without surrounding spaces or control characters.&quot;,
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;source_url&quot;: {
+                    &quot;description&quot;: &quot;Where it was published: 1 to 2048 bytes, without surrounding spaces or control characters.&quot;,
+                    &quot;type&quot;: &quot;string&quot;
+                  }
+                },
+                &quot;required&quot;: [
+                  &quot;license&quot;
+                ],
+                &quot;type&quot;: &quot;object&quot;
+              },
+              &quot;revision&quot;: {
+                &quot;description&quot;: &quot;The SHA-256 of the entry&#x27;s content, 64 hex digits, as library.apply takes it.&quot;,
+                &quot;type&quot;: &quot;string&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;id&quot;,
+              &quot;revision&quot;,
+              &quot;provenance&quot;,
+              &quot;definition&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;maxItems&quot;: 1024,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;format&quot;: {
+          &quot;enum&quot;: [
+            &quot;solidcraft-library/2&quot;,
+            &quot;solidcraft-library/1&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;id&quot;: {
+          &quot;description&quot;: &quot;The library&#x27;s id.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;The library&#x27;s name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;format&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;entries&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;entries&quot;: {
+      &quot;description&quot;: &quot;How many entries it holds.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;The file written.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;path&quot;,
+    &quot;entries&quot;,
+    &quot;bytes&quot;,
+    &quot;catalog&quot;
+  ],
+  &quot;title&quot;: &quot;LibraryExported&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/library.export.html">0.42.0</a></li><li><a href="../../0.43.0/commands/library.export.html">0.43.0</a></li><li><a href="../../0.45.0/commands/library.export.html">0.45.0</a></li><li><a href="../../0.48.1/commands/library.export.html">0.48.1</a></li><li><a href="../../0.49.0/commands/library.export.html">0.49.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
