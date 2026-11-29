@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import shutil
 
+from .command_pages import detail, catalog
 from .publish import git, remote_sha, fetch_parent, output_tree, publish_tree
 
 
@@ -15,7 +16,7 @@ def page(title, body):
 body{{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding:0 1.3rem;color:#203040}}
 a{{color:#1261a0}} code{{overflow-wrap:anywhere}} table{{border-collapse:collapse;width:100%}}
 td,th{{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}}
-nav{{padding-bottom:1rem;border-bottom:1px solid #d5dce2}} small{{color:#526371}}
+pre{{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}} input{{width:min(100%,36rem);padding:.6rem;font:inherit}} details{{margin:.7rem 0}} nav{{padding-bottom:1rem;border-bottom:1px solid #d5dce2}} small{{color:#526371}}
 </style></head><body>{body}</body></html>"""
 
 
@@ -39,10 +40,12 @@ def render_scope(source, target, lane):
             base = target / prefix
             ids = json.loads((base / "index.json").read_text(encoding="utf-8"))
             parts.append(f'<li><a href="{escape(prefix)}/">{escape(version)}</a> — {len(ids)} commands</li>')
-            rows = []
+            records = []
             for key in ids:
                 record = json.loads((base / "commands" / f"{key}.json").read_text(encoding="utf-8"))
-                rows.append(f'<tr><td><a href="commands/{escape(key)}.json"><code>{escape(key)}</code></a></td><td>{escape(str(record.get("label", "")))}</td><td>{escape(str(record.get("params", "")))}</td></tr>')
+                records.append(record)
+                detail(base, backend, version, record, versions, target, page)
+            registry = catalog(records)
             changes = ""
             if "compared_to" in item:
                 old = item["compared_to"]
@@ -53,7 +56,7 @@ def render_scope(source, target, lane):
                     changes += f"<details><summary>{category.title()} ({len(entries)})</summary><ul>"
                     changes += "".join(f"<li><code>{escape(key)}</code></li>" for key in entries)
                     changes += "</ul></details>"
-            content = f'<nav><a href="../../">Reference index</a> · <a href="index.json">Command index (JSON)</a> · <a href="SOURCE.md">Source evidence</a></nav><h1>{escape(backend)} {escape(version)}</h1><p>{len(ids)} registered commands. Registry metadata does not prove runtime behavior.</p>{changes}<h2>Command registry</h2><table><thead><tr><th>Command ID</th><th>Label</th><th>Parameters</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
+            content = f'<nav><a href="../../">Reference index</a> · <a href="index.json">Command index (JSON)</a> · <a href="SOURCE.md">Source evidence</a></nav><h1>{escape(backend)} {escape(version)}</h1><p>{len(ids)} registered commands. Registry metadata does not prove runtime behavior.</p>{changes}{registry}'
             (base / "index.html").write_text(page(f"{backend} {version}", content), encoding="utf-8")
         parts.append("</ul>")
     (target / "index.html").write_text(page("CAD reference", "".join(parts)), encoding="utf-8")
