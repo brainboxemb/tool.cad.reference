@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"derive\", \"bodies\": [\"F12.b0\"], \"links\": {\"F12.b0\": {\"source\": \"O3/O5\"}}}",
+    "feature": "derive",
+    "path": "Geometry of other components > derive",
+    "permitted": true,
+    "section": "derive",
+    "text": "### derive\n\n```json\n{\"type\": \"derive\", \"bodies\": [\"F12.b0\"], \"links\": {\"F12.b0\": {\"source\": \"O3/O5\"}}}\n```\n\nCopies of bodies of other components as new bodies of the feature's\ncomponent (`Derive<n>`, mitcad#324): each body is read in its own component\nat the derive's point of the timeline and moved into the derive's\ncoordinates by the placements there (`links`: one occurrence link per body\nof another component, as a combine's `tool_links`; a body without one is\nthe derive's own component's), so a copy follows when its source changes\nor its occurrence moves. The sources stay where they are. The copies are\nthe bodies `<derive>.b<j>` in the order listed, their faces named\n`<derive>:inst1(<name>)`. A body is listed once; a link for a body that is\nnot listed, and an empty list, are refused. Paste New and moves of\noccurrences carry the links like a combine's (Paste New of a component that\nholds the source's occurrence links the copy to its own copy of it).\n\nThe `.f3d` import brings a design's derived bodies in so: each body's\ndocument is imported from its own file like the other documents the design\nrefers to ([Components of other documents](#components-of-other-documents)),\nplaced as a hidden occurrence of a component filled with its copy, where\nthe derive puts the body (the source design's placement of the body's\noccurrence seen from the deriving design's placement there), and the\nderive copies the body from it; `report.designs[0].components` then lists\nthe documents among `references` as for occurrences.\n",
+    "truncated": false
+  }
+]
