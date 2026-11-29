@@ -7,6 +7,7 @@ import re
 import shutil
 
 from .compare import compare, load_registry, render_diff
+from .schema_diff import load_complete, compare_schemas, render_schema_diff
 from .solidcraft import render_commands, normalized_registry
 
 
@@ -28,6 +29,7 @@ def build(source: Path, out: Path) -> None:
             continue
         versions = sorted((p for p in root.iterdir() if p.is_dir()), key=lambda p: tuple(int(x) for x in p.name.split(".")))
         previous = None
+        previous_schemas = None
         index[backend.name] = []
         for version in versions:
             dest = out / backend.name / version.name
@@ -44,16 +46,19 @@ def build(source: Path, out: Path) -> None:
             if not registry.is_file():
                 (dest / "README.md").write_text("# Historical evidence only\n\nNo machine-readable registry; automatic diff unavailable.\n", encoding="utf-8")
                 previous = None
+                previous_schemas = None
                 continue
             records = load_registry(registry)
             shutil.copyfile(registry, dest / "commands.json")
-            descriptions = version / "describe"
+            descriptions = evidence / "describe"
             if descriptions.is_dir():
                 shutil.copytree(descriptions, dest / "describe")
-            manifest = version / "DESCRIBE_SOURCE.json"
+            manifest = evidence / "DESCRIBE_SOURCE.json"
+            schemas = None
             if manifest.is_file():
                 shutil.copyfile(manifest, dest / manifest.name)
                 entry["describe"] = json.loads(manifest.read_text(encoding="utf-8"))
+                schemas = load_complete(evidence, records)
             if backend.name == "solidcraft":
                 (dest / "commands.md").write_text(render_commands(normalized_registry(list(records.values()))), encoding="utf-8")
             write_json(dest / "index.json", sorted(records))
@@ -69,6 +74,15 @@ def build(source: Path, out: Path) -> None:
                 (dest / f"{name}.md").write_text(render_diff(diff, old_version, version.name), encoding="utf-8")
                 entry["compared_to"] = old_version
                 entry["changes"] = {key: len(diff[key]) for key in ("added", "removed", "changed")}
+            if schemas is not None and previous_schemas is not None:
+                old_version, old_schemas = previous_schemas
+                delta = compare_schemas(old_schemas, schemas)
+                name = f"schema-changes-from-{old_version}"
+                write_json(dest / f"{name}.json", delta)
+                (dest / f"{name}.md").write_text(render_schema_diff(delta, old_version, version.name), encoding="utf-8")
+                entry["schema_compared_to"] = old_version
+                entry["schema_changes"] = {key: len(delta[key]) for key in ("added", "removed", "changed")}
+            previous_schemas = (version.name, schemas) if schemas is not None else None
             previous = (version.name, records)
     write_json(out / "index.json", index)
     lines = ["# CAD backend reference", ""]
