@@ -9,10 +9,12 @@ Independent versioned engineering reference for SolidCraft and Mitcad. Raw evide
 - [Development plan](docs/plan.md)
 - [Research format](docs/research.md)
 
-Python 3.10+; the website uses a pinned Markdown parser. Install with `python -m pip install -r requirements.txt`. Docker is needed only for live backend capture or verification. Run from the repository root:
+Python 3.10+; install the owned local Python packages. Install with `python -m pip install -r requirements.txt`. Docker is needed only for live backend capture or verification. Run from the repository root:
 
 ```sh
-python -m unittest discover -s tests -v
+for owner in solidcraft mitcad comparison reference publication pages; do
+  python -m unittest discover -s modules/$owner/tests -v
+done
 python -m cad_reference build --out build/reference
 python -m cad_reference diff reference/solidcraft/versions/0.49.0/commands.json reference/solidcraft/versions/0.50.0/commands.json --out build/diff
 ```
@@ -36,3 +38,5 @@ No Forge dependency at runtime. Forge retains its existing copies until a separa
 The Pages workflow assembles both generated build scopes into one `gh-pages` tree. It renders a searchable catalog and individual command pages, including raw JSON and captured typed contracts where available. To activate public hosting, choose **Settings → Pages → Deploy from a branch → gh-pages → / (root)**, or **GitHub Actions**. The Pages workflow detects the selected source and avoids duplicate deployments. In Actions mode, run the **Pages** workflow from `main` to deploy. Subsequent source builds dispatch it automatically. If Pages is disabled, the generated `gh-pages` branch remains available without claiming a public deployment.
 
 See [website architecture](docs/website.md) for the separation between Python-generated reference content and Hugo/Hextra presentation.
+
+See [module ownership and CLI entrypoints](docs/modules.md).
