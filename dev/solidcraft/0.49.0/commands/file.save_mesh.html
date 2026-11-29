@@ -141,8 +141,8 @@ Field Type Required here Description / constraints path MeshPath Yes The file to
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Save bodies as a mesh file: binary or ASCII STL, 3MF, or 3MF with a face tag on each triangle. The format is `format`, else the extension of `path`, else STL. With `slicer`, the saved file is then sent to that program. Nothing is added to undo.
 Field Type Required here Description / constraints path MeshPath Yes The file to write: not blank, fewer than 4096 UTF-8 bytes. ascii not specified No STL only (read only when `format` is `stl`): true writes ASCII STL instead of binary. Default: false. bodies MeshBodies | null No The bodies to save, by name. Default: every body. format MeshFormat | null No The file format, in any case: `stl`, `3mf`, or `3mf-tagged` (3MF with a face tag on each triangle, docs/formats/3mf-face-tags.md). Default: from the extension of `path` (`.3mf` gives 3mf), else stl. lay_on_print_faces boolean | null No True saves each body with a print face (`body.print_face`) laid on it, as a slicer export lays it: turned so the face points down at Z = 0, its centre of mass over the origin. Each body is laid on its own, so several land on the origin together; a part of a 3MF object (`objects: component`) stays as it lies. A file sent to `slicer` is laid on them whatever this says. Default: false. default: null objects MeshObjects | null No 3MF only: `body` is one object per body; `component` is one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts (other bodies stay objects of their own). `component` is refused for other formats. Default: body. quality MeshQualityParam | null No How closely the mesh follows curved faces (STL, OBJ and 3MF), in any case: `standard`, `fine` or `finest`, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body’s size. Default: standard. single_instance not specified No Read only when `slicer` is given: true opens the file in the window the slicer already has open, for slicers that load files that way (see `file.send_to_slicer`). Default: true. slicer string | null No A slicer to send the saved file to, after it is written where `path` says, through the same steps as `file.send_to_slicer`: an id or a name from `file.slicers`, the program path it lists, or a program the user added under Custom…. A slicer that has to be started first is waited for. Kept for scripts; may be deprecated later in favour of `file.send_to_slicer` or a Send to App workflow. Default: none. default: null Structure: bodies anyOf 1 — MeshBodies anyOf 2 — null Structure: format anyOf 1 — MeshFormat anyOf 2 — null Structure: objects anyOf 1 — MeshObjects anyOf 2 — null Structure: quality anyOf 1 — MeshQualityParam anyOf 2 — null Referenced types Input JSON Schema type MeshBodies string | array of (string)">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.20c913f274ceb01d58f6404f08a8b16a020b03be28d1d7d017357ae086388525.css" as="style" integrity="sha256-IMkT8nTOsB1Y9kBPCKixagILA74o0dfQFzV64IY4hSU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.20c913f274ceb01d58f6404f08a8b16a020b03be28d1d7d017357ae086388525.css" rel="stylesheet" integrity="sha256-IMkT8nTOsB1Y9kBPCKixagILA74o0dfQFzV64IY4hSU=" />
 
   
 
@@ -263,6 +263,7 @@ Field Type Required here Description / constraints path MeshPath Yes The file to
     <summary>API navigation · 0.49.0</summary>
     <nav>
       <a class="reference-nav-heading" href="/tool.cad.reference/dev/solidcraft/">SolidCraft</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/">Version overview</a>
       <p class="reference-nav-label">Version</p>
       <div class="reference-release-links">
       
@@ -279,6 +280,9 @@ Field Type Required here Description / constraints path MeshPath Yes The file to
         <a href="/tool.cad.reference/dev/solidcraft/0.42.0/">0.42.0</a>
       
       </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/changes.html">Version changes</a>
       
       <p class="reference-nav-label">Namespaces</p>
       <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/">All entries</a>
@@ -482,9 +486,6 @@ Field Type Required here Description / constraints path MeshPath Yes The file to
         
         
         <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=window#commands"><span>window</span><small>1</small></a>
-      
-      
-        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/changes.html">Version changes</a>
       
     </nav>
   </details>

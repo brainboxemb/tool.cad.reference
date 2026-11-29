@@ -236,8 +236,8 @@ Back to version changes Current command Native metadata { &#34;input&#34;: { &#3
 	<meta name="twitter:description" content="Added · 0.43.0 → 0.45.0
 Back to version changes Current command Native metadata { &#34;input&#34;: { &#34;$defs&#34;: { &#34;BranchParam&#34;: { &#34;description&#34;: &#34;Another leader of a note on a view, picked as its anchor&#39;s edge or corner is.&#34;, &#34;oneOf&#34;: [ { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Its leader ends on the edge&#39;s middle.&#34;, &#34;properties&#34;: { &#34;edge&#34;: { &#34;$ref&#34;: &#34;#/$defs/DrawingDimensionEdge&#34; } }, &#34;required&#34;: [ &#34;edge&#34; ], &#34;type&#34;: &#34;object&#34; }, { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;Its leader ends on the corner or the centre.&#34;, &#34;properties&#34;: { &#34;corner&#34;: { &#34;$ref&#34;: &#34;#/$defs/DrawingDimensionCorner&#34; } }, &#34;required&#34;: [ &#34;corner&#34; ], &#34;type&#34;: &#34;object&#34; } ] }, &#34;BranchesSet&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;The branches an edit takes out and adds, as a dimension set&#39;s targets edit does.&#34;, &#34;properties&#34;: { &#34;add&#34;: { &#34;description&#34;: &#34;Branches added after those that stay.&#34;, &#34;items&#34;: { &#34;$ref&#34;: &#34;#/$defs/BranchParam&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;remove&#34;: { &#34;default&#34;: [], &#34;description&#34;: &#34;Branches taken out, by their numbers from 0 as the list is now; each once.&#34;, &#34;items&#34;: { &#34;format&#34;: &#34;uint&#34;, &#34;minimum&#34;: 0, &#34;type&#34;: &#34;integer&#34; }, &#34;type&#34;: &#34;array&#34; } }, &#34;type&#34;: &#34;object&#34; }, &#34;DrawingDimensionCorner&#34;: { &#34;anyOf&#34;: [ { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;object&#34; } ], &#34;description&#34;: &#34;A corner: a point [x, y, z] in the design&#39;s frame, or {point} or {edges: [2 to 16 edges that meet there]}, or {centre: an edge that is a circle or an arc} for its centre (a hole&#39;s), with path? as an edge&#39;s.&#34; }, &#34;DrawingDimensionEdge&#34;: { &#34;anyOf&#34;: [ { &#34;items&#34;: { &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 3, &#34;minItems&#34;: 3, &#34;type&#34;: &#34;array&#34; }, { &#34;type&#34;: &#34;object&#34; } ], &#34;description&#34;: &#34;An edge: a point on it [x, y, z] in the design&#39;s frame, or {point} or {body, index} (its index among the body&#39;s edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top.&#34; }, &#34;DrawingNoteId&#34;: { &#34;description&#34;: &#34;A note&#39;s id: 13 characters of lowercase Crockford base32.&#34;, &#34;type&#34;: &#34;string&#34; }, &#34;NoteContent&#34;: { &#34;anyOf&#34;: [ { &#34;type&#34;: &#34;string&#34; }, { &#34;type&#34;: &#34;array&#34; } ], &#34;description&#34;: &#34;What a note says: plain text, or a list of {text} and {field: {source: component|drawing|sheet|revision, key, format?}}.&#34; }, &#34;NoteSet&#34;: { &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;What `drawing.note.edit` changes, each only when given. What a note belongs to isn&#39;t one of them:\nto point at something else, add a new one.&#34;, &#34;properties&#34;: { &#34;at&#34;: { &#34;items&#34;: { &#34;format&#34;: &#34;double&#34;, &#34;type&#34;: &#34;number&#34; }, &#34;maxItems&#34;: 2, &#34;minItems&#34;: 2, &#34;type&#34;: &#34;array&#34; }, &#34;branches&#34;: { &#34;$ref&#34;: &#34;#/$defs/BranchesSet&#34; }, &#34;cap_mm&#34;: { &#34;description&#34;: &#34;Its text height, or `null` for the drawing&#39;s.&#34;, &#34;format&#34;: &#34;double&#34;, &#34;type&#34;: [ &#34;number&#34;, &#34;null&#34; ] }, &#34;content&#34;: { &#34;$ref&#34;: &#34;#/$defs/NoteContent&#34; } }, &#34;type&#34;: &#34;object&#34; } }, &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;additionalProperties&#34;: false, &#34;description&#34;: &#34;What `drawing.note.edit` takes: the note, and what to change.&#34;, &#34;properties&#34;: { &#34;note&#34;: { &#34;$ref&#34;: &#34;#/$defs/DrawingNoteId&#34; }, &#34;set&#34;: { &#34;$ref&#34;: &#34;#/$defs/NoteSet&#34; } }, &#34;required&#34;: [ &#34;note&#34;, &#34;set&#34; ], &#34;title&#34;: &#34;EditParams&#34;, &#34;type&#34;: &#34;object&#34; }, &#34;output&#34;: { &#34;$schema&#34;: &#34;https://json-schema.org/draft/2020-12/schema&#34;, &#34;description&#34;: &#34;What `drawing.note.edit` returns.&#34;, &#34;properties&#34;: { &#34;changed&#34;: { &#34;description&#34;: &#34;The fields the edit changed.&#34;, &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; }, &#34;note&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;param_warnings&#34;: { &#34;items&#34;: { &#34;type&#34;: &#34;string&#34; }, &#34;type&#34;: &#34;array&#34; } }, &#34;required&#34;: [ &#34;note&#34;, &#34;changed&#34; ], &#34;title&#34;: &#34;EditResult&#34;, &#34;type&#34;: &#34;object&#34; } } Native metadata comparison only; runtime compatibility is not verified.">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.20c913f274ceb01d58f6404f08a8b16a020b03be28d1d7d017357ae086388525.css" as="style" integrity="sha256-IMkT8nTOsB1Y9kBPCKixagILA74o0dfQFzV64IY4hSU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.20c913f274ceb01d58f6404f08a8b16a020b03be28d1d7d017357ae086388525.css" rel="stylesheet" integrity="sha256-IMkT8nTOsB1Y9kBPCKixagILA74o0dfQFzV64IY4hSU=" />
 
   
 
@@ -358,6 +358,7 @@ Back to version changes Current command Native metadata { &#34;input&#34;: { &#3
     <summary>API navigation · 0.45.0</summary>
     <nav>
       <a class="reference-nav-heading" href="/tool.cad.reference/dev/solidcraft/">SolidCraft</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/">Version overview</a>
       <p class="reference-nav-label">Version</p>
       <div class="reference-release-links">
       
@@ -374,6 +375,9 @@ Back to version changes Current command Native metadata { &#34;input&#34;: { &#3
         <a href="/tool.cad.reference/dev/solidcraft/0.42.0/">0.42.0</a>
       
       </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.45.0/changes.html">Version changes</a>
       
       <p class="reference-nav-label">Namespaces</p>
       <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.45.0/">All entries</a>
@@ -573,9 +577,6 @@ Back to version changes Current command Native metadata { &#34;input&#34;: { &#3
         
         
         <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.45.0/?namespace=view#commands"><span>view</span><small>46</small></a>
-      
-      
-        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.45.0/changes.html">Version changes</a>
       
     </nav>
   </details>

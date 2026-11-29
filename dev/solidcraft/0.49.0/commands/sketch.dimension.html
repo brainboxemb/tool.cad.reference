@@ -134,8 +134,8 @@ Field Type Required here Description / constraints entities DimensionEntities Ye
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema Dimension one or two sketch entities: a length, distance, radius, diameter, angle or ellipse half-axis, driving the sketch (it adds a parameter) or only measuring (`driven: true`). The kind follows from the entities, `type` and where `text_at` is. One undo step.
 Field Type Required here Description / constraints entities DimensionEntities Yes The entities to dimension, one or two. driven boolean No True to place a driven (reference) dimension: it measures, has no parameter and does not constrain. Default: false. half_axes boolean No For an ellipse with type auto: true gives the half-axis `text_at` picks, false the minor radius wherever `text_at` is. Default: true. if_redundant string No `driven` (any case): when the sketch already determines the dimension, place it as a driven (reference) dimension instead of refusing it; the reply then has `redundant` and `determined_by`. Any other text refuses it. Read only when the dimension turns out to be determined, and not for a driven dimension. orientation string No With type auto or distance: `horizontal` or `vertical` measures along that axis, as type does. Any other text is ignored. previous_axis string No For an ellipse with type auto: `major` or `minor`, the half-axis an earlier placement chose, kept while `text_at` is near the boundary between them (any case; other text is ignored). scale_about_origin boolean No Scale about the sketch origin even when the drawing is free. Default: false. Not read for a driven dimension. scale_sketch boolean No When this is the sketch’s first length dimension and nothing in the sketch fixes a size (no other driving length dimension, nothing fixed or projected), scale the whole sketch to the value instead of distorting it (the reply’s `scaled` is the factor). A free drawing uses its own centre. A drawing tied to the origin scales about the origin. Default: false. Not read for a driven dimension. sketch SketchTarget No The sketch (default: the one being edited). text_at Point2 No Where the dimension’s text goes, in sketch coordinates [x, y] (mm): with type auto it also chooses what is measured (horizontal or vertical distance, an angle’s sector, an ellipse’s half-axis). type string No What to measure, in any case: auto (the default: from the entities and where `text_at` is), distance, horizontal (or distance_x), vertical (or distance_y), length, radius, diameter, major or minor (an ellipse’s half-axis), angle, sweep (an arc’s angle), arc_length (arclength), overall_length (a slot’s overall length), offset. Other text is no known type: the entities’ default measure (a length or a radius), with no choice by `text_at`. value LengthExpr No The dimension’s value: a number (in the design’s units, or degrees for an angle) or an expression such as `“width / 2”` or `“50 mm”`; or `name = expression` (also `#name = expression`), which adds the user parameter `name` and dimensions with it (refused when the name is taken or reserved; the reply’s `defined` names it). Default: what the geometry measures now. Not read for a driven dimension, which has no value (a definition is refused there). Referenced types Input JSON Schema type DimensionEntities string | array of (string | object | object)">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.20c913f274ceb01d58f6404f08a8b16a020b03be28d1d7d017357ae086388525.css" as="style" integrity="sha256-IMkT8nTOsB1Y9kBPCKixagILA74o0dfQFzV64IY4hSU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.20c913f274ceb01d58f6404f08a8b16a020b03be28d1d7d017357ae086388525.css" rel="stylesheet" integrity="sha256-IMkT8nTOsB1Y9kBPCKixagILA74o0dfQFzV64IY4hSU=" />
 
   
 
@@ -256,6 +256,7 @@ Field Type Required here Description / constraints entities DimensionEntities Ye
     <summary>API navigation · 0.49.0</summary>
     <nav>
       <a class="reference-nav-heading" href="/tool.cad.reference/dev/solidcraft/">SolidCraft</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/">Version overview</a>
       <p class="reference-nav-label">Version</p>
       <div class="reference-release-links">
       
@@ -272,6 +273,9 @@ Field Type Required here Description / constraints entities DimensionEntities Ye
         <a href="/tool.cad.reference/dev/solidcraft/0.42.0/">0.42.0</a>
       
       </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/changes.html">Version changes</a>
       
       <p class="reference-nav-label">Namespaces</p>
       <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/">All entries</a>
@@ -475,9 +479,6 @@ Field Type Required here Description / constraints entities DimensionEntities Ye
         
         
         <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/?namespace=window#commands"><span>window</span><small>1</small></a>
-      
-      
-        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.49.0/changes.html">Version changes</a>
       
     </nav>
   </details>

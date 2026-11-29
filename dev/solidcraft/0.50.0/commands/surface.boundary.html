@@ -262,8 +262,8 @@ Field Type Required here Description / constraints body_name string | null No Th
 	<meta name="twitter:description" content="Registry JSON · Exact engine.describe JSON Input JSON Schema A surface through curves: either one patch through a loop of two to four curves of one sketch (`curves`, with `continuity`, `crown` and `samples`), or one surface through a curve network (`u`, with `v` and `operation`). The keys of one form are refused with the other’s.
 Field Type Required here Description / constraints body_name string | null No The new body’s name. default: null body_names StringList | null No Names for the new bodies, in order. continuity string | array of (string) | null No crown number | null No With two curves: how full the middle is, without touching a boundary, -0.9 to 3 (default 0). default: null; minimum: -0.9; maximum: 3.0 curves string | array of (string) | null No The loop: 2 to 4 sketch curve ids in loop order, each ending where the next begins and the last where the first does. Two: the patch spans between them, leaving each along the tangent across it. Three or four: the flat patch of the loop, three collapsing the side opposite the first curve to the corner there. default: null name string | null No The feature’s name in the timeline. default: null operation Operation | null No A network’s: `new` (the default) or `join`, which sews the surface into the body of its first edge curve, a solid when it closes the gap. participants StringList | null No The bodies taking part, each an existing body or `*`; what that changes depends on the feature. samples number | null No Stations per boundary: a whole number from 8 to 512 (default 25). default: null; minimum: 8; maximum: 512 sketch IdOrName No The sketch the loop’s curves, or a network’s bare curve ids, are in (default: the one being edited). u array | null No maxItems: 32 v array | null No maxItems: 32 Structure: body_names anyOf 1 — StringList anyOf 2 — null Structure: continuity anyOf 1 — string | array of (string): How much of the surface across each boundary the patch repeats: g0, g1 (the default), g2 or g3 for every curve, or one per curve. A sketch curve’s own plane, so g1 and up hold exactly and g0 lets the middle bow. anyOf 1 — string: pattern: &#34;^[gG][0-3]$&#34; anyOf 2 — array of (string) Array item — string: pattern: &#34;^[gG][0-3]$&#34; anyOf 2 — null Structure: curves anyOf 1 — string anyOf 2 — array of (string): maxItems: 10000 Array item — string anyOf 3 — null Structure: operation anyOf 1 — Operation anyOf 2 — null Structure: participants anyOf 1 — StringList anyOf 2 — null Structure: u Array item — string | object | object | object anyOf 1 — string: A curve of `sketch`, by id. anyOf 2 — object: Sketch curves meeting end to end (planar or 3D). continuity — string: g0 (the default), or on a body’s edges g1 (tangent to the face beside a surface’s open edge) or g2 (its curvature too). pattern: &#34;^[gG][0-2]$&#34; curves — string | array of (string) (required in this object) anyOf 1 — string anyOf 2 — array of (string): minItems: 1; maxItems: 1000 Further nesting: see exact JSON Schema. sketch — number \| string anyOf 3 — object: Points on a chain of a body’s edges. body — string (required in this object) continuity — string: g0 (the default), or on a body’s edges g1 (tangent to the face beside a surface’s open edge) or g2 (its curvature too). pattern: &#34;^[gG][0-2]$&#34; edges — array of (Point3 ) (required in this object): minItems: 1; maxItems: 10000 Array item — Point3 anyOf 4 — object: A side collapsed to a point: a three-sided patch. point — Point3 (required in this object) Structure: v Array item — string | object | object | object anyOf 1 — string: A curve of `sketch`, by id. anyOf 2 — object: Sketch curves meeting end to end (planar or 3D). continuity — string: g0 (the default), or on a body’s edges g1 (tangent to the face beside a surface’s open edge) or g2 (its curvature too). pattern: &#34;^[gG][0-2]$&#34; curves — string | array of (string) (required in this object) anyOf 1 — string anyOf 2 — array of (string): minItems: 1; maxItems: 1000 Further nesting: see exact JSON Schema. sketch — number \| string anyOf 3 — object: Points on a chain of a body’s edges. body — string (required in this object) continuity — string: g0 (the default), or on a body’s edges g1 (tangent to the face beside a surface’s open edge) or g2 (its curvature too). pattern: &#34;^[gG][0-2]$&#34; edges — array of (Point3 ) (required in this object): minItems: 1; maxItems: 10000 Array item — Point3 anyOf 4 — object: A side collapsed to a point: a three-sided patch. point — Point3 (required in this object) Referenced types Input JSON Schema type IdOrName number \| string">
 
-    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" as="style" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
-    <link href="/tool.cad.reference/dev/css/compiled/main.min.c78a591158b4d08584c950316819809fad0696a951a55c141bee8c1456862cde.css" rel="stylesheet" integrity="sha256-x4pZEVi00IWEyVAxaBmAn60GlqlRpVwUG&#43;6MFFaGLN4=" />
+    <link rel="preload" href="/tool.cad.reference/dev/css/compiled/main.min.20c913f274ceb01d58f6404f08a8b16a020b03be28d1d7d017357ae086388525.css" as="style" integrity="sha256-IMkT8nTOsB1Y9kBPCKixagILA74o0dfQFzV64IY4hSU=" />
+    <link href="/tool.cad.reference/dev/css/compiled/main.min.20c913f274ceb01d58f6404f08a8b16a020b03be28d1d7d017357ae086388525.css" rel="stylesheet" integrity="sha256-IMkT8nTOsB1Y9kBPCKixagILA74o0dfQFzV64IY4hSU=" />
 
   
 
@@ -384,6 +384,7 @@ Field Type Required here Description / constraints body_name string | null No Th
     <summary>API navigation · 0.50.0</summary>
     <nav>
       <a class="reference-nav-heading" href="/tool.cad.reference/dev/solidcraft/">SolidCraft</a>
+      <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/">Version overview</a>
       <p class="reference-nav-label">Version</p>
       <div class="reference-release-links">
       
@@ -400,6 +401,9 @@ Field Type Required here Description / constraints body_name string | null No Th
         <a href="/tool.cad.reference/dev/solidcraft/0.42.0/">0.42.0</a>
       
       </div>
+      
+      
+        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/changes.html">Version changes</a>
       
       <p class="reference-nav-label">Namespaces</p>
       <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/">All entries</a>
@@ -607,9 +611,6 @@ Field Type Required here Description / constraints body_name string | null No Th
         
         
         <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/?namespace=window#commands"><span>window</span><small>1</small></a>
-      
-      
-        <a class="reference-category" href="/tool.cad.reference/dev/solidcraft/0.50.0/changes.html">Version changes</a>
       
     </nav>
   </details>
