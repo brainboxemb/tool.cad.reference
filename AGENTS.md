@@ -5,3 +5,5 @@ Read docs/plan.md and the backend README before changing reference tooling. Sele
 Keep capture, comparison and rendering independent; preserve source snapshots byte-for-byte, never invent missing command data. New research needs version, source links, reproduction and limitations. Use issue branches from dev, squash into dev after checks; integrate dev into main with a merge commit. Generated output does not belong on source branches. Do not change Forge or runtime repositories from this project.
 
 Run python -m unittest discover -s tests -v and python -m cad_reference build --out build/reference (fresh output) before integration.
+
+Generated output is on one branch `build`, in `main/` and `dev/` directories. Never create `build/main` or `build/dev` Git refs. Each publication replaces only its own scope, and must preserve the other scope. Pages is a separate workflow assembling the two scopes into `gh-pages` (stable at `/`, development at `/dev/`).
