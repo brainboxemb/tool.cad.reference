@@ -72,7 +72,7 @@ What \`doc.recover\` returns.
 | ` name ` | ` string ` | Yes | The name the entry was saved under. |
 | ` path ` | ` string \| null ` | Yes | The design's file, or null when it never had one. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

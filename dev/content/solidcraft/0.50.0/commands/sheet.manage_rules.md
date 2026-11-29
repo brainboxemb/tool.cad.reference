@@ -375,19 +375,19 @@ Required flags describe the current object only. The exact JSON Schema remains a
 A successful rule edit or deletion, preserving the existing reply alternatives.
 
 - ` anyOf 1 ` — ` object `
-    - ` errors ` — ` array< `[` RuleFeatureError `](#output-json-schema-type-rulefeatureerror)` > ` (required in this object)
+    - ` errors ` — ` array ` of ([` RuleFeatureError `](#output-json-schema-type-rulefeatureerror)) (required in this object)
         - ` Array item ` — [` RuleFeatureError `](#output-json-schema-type-rulefeatureerror)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` notes ` — ` array< `` string `` > `: What a standard library pick estimated or found (#18304): a K-factor from the bend model, a radius under the material's published minimum.
+    - ` notes ` — ` array ` of (` string `): What a standard library pick estimated or found (#18304): a K-factor from the bend model, a radius under the material's published minimum.
         - ` Array item ` — ` string `
-    - ` param_warnings ` — ` array< `` string `` > `
+    - ` param_warnings ` — ` array ` of (` string `)
         - ` Array item ` — ` string `
     - ` rule ` — [` RuleReply `](#output-json-schema-type-rulereply) (required in this object)
     - ` values ` — [` RuleValuesReply `](#output-json-schema-type-rulevaluesreply) (required in this object)
 - ` anyOf 2 ` — ` object `
     - ` deleted ` — ` string ` (required in this object)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array< `` string `` > `
+    - ` param_warnings ` — ` array ` of (` string `)
         - ` Array item ` — ` string `
 
 ### Referenced types

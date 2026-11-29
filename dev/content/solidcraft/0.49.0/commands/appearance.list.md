@@ -50,12 +50,12 @@ What \`appearance.list\` returns: the looks the design assigns, by look and by t
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` bodies ` | ` object ` | Yes | The bodies with a look of their own, by name. |
-| ` components ` | ` array< `[` ComponentLookReply `](#output-json-schema-type-componentlookreply)` > ` | Yes | The components with a look of their own. |
-| ` faces ` | ` array< `[` FaceLookReply `](#output-json-schema-type-facelookreply)` > ` | Yes | The faces with a look of their own. |
-| ` in_design ` | ` array< `[` LookInDesign `](#output-json-schema-type-lookindesign)` > ` | Yes | Each look the design uses, with where it is used. |
+| ` components ` | ` array ` of ([` ComponentLookReply `](#output-json-schema-type-componentlookreply)) | Yes | The components with a look of their own. |
+| ` faces ` | ` array ` of ([` FaceLookReply `](#output-json-schema-type-facelookreply)) | Yes | The faces with a look of their own. |
+| ` in_design ` | ` array ` of ([` LookInDesign `](#output-json-schema-type-lookindesign)) | Yes | Each look the design uses, with where it is used. |
 | ` body ` | [` BodyLooks `](#output-json-schema-type-bodylooks) \| ` null ` | No | With \`body\`: that body's resolved look and its faces'. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` body `
@@ -91,7 +91,7 @@ A body's resolved look and its faces' looks.
 | --- | --- | --- | --- |
 | ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | Yes | The look it shows (its own, else its component's, else its material's), or \`null\`. |
 | ` color ` | ` array \| null ` | Yes | The colour it is drawn in, \`\[r, g, b\]\` from 0 to 1, or \`null\` for the default. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` faces ` | ` array< `[` FaceIndexLook `](#output-json-schema-type-faceindexlook)` > ` | Yes | Its faces with a look (their own or imported), by face index. |
+| ` faces ` | ` array ` of ([` FaceIndexLook `](#output-json-schema-type-faceindexlook)) | Yes | Its faces with a look (their own or imported), by face index. |
 | ` name ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
@@ -132,7 +132,7 @@ A face's own look.
 | --- | --- | --- | --- |
 | ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) | Yes |  |
 | ` body ` | ` string ` | Yes |  |
-| ` point ` | ` array< `` number `` > ` | Yes | \`\[x, y, z\]\` in mm: the point the look was given at. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array ` of (` number `) | Yes | \`\[x, y, z\]\` in mm: the point the look was given at. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -145,7 +145,7 @@ A face with a look of its own: its body and the point on it the look was given a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes |  |
-| ` point ` | ` array< `` number `` > ` | Yes | \`\[x, y, z\]\` in mm. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array ` of (` number `) | Yes | \`\[x, y, z\]\` in mm. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -157,10 +157,10 @@ A look the design uses, and the bodies, faces and components it is given to.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes |  |
+| ` bodies ` | ` array ` of (` string `) | Yes |  |
 | ` color ` | ` string ` | Yes | \`"#rrggbb"\`. |
-| ` components ` | ` array< `` integer `` > ` | Yes | Components, by id. |
-| ` faces ` | ` array< `[` FaceSpot `](#output-json-schema-type-facespot)` > ` | Yes |  |
+| ` components ` | ` array ` of (` integer `) | Yes | Components, by id. |
+| ` faces ` | ` array ` of ([` FaceSpot `](#output-json-schema-type-facespot)) | Yes |  |
 | ` name ` | ` string ` | Yes | The library appearance's or recipe's name, or the look's label (\`Custom\` for a plain colour). |
 | ` opacity ` | ` number ` | Yes | 0 (clear) to 1 (opaque). format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |

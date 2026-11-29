@@ -42,11 +42,11 @@ A length: a number in the design's length unit, or an expression such as "w / 2"
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -54,11 +54,11 @@ A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -76,12 +76,12 @@ The sketch: its feature id or its name (default: the one being edited).
 
 #### Input JSON Schema type SnapPoint
 
-[` Point2 `](#input-json-schema-type-point2) \| ` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > ` \| ` string ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
+[` Point2 `](#input-json-schema-type-point2) \| ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)) \| ` string ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
 
 A sketch point: \[x, y\] in mm (a coordinate may be an expression), an existing point's id ("l1.end"), \{ref\} or \{at\}, a snap as text ("mid:\<line\>", "on:\<curve\>:x,y", "x:\<a\>+\<b\>:x,y", "vertex:x,y,z"), or a model \{vertex\} or \{on\_edge\}.
 
 - ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
-- ` anyOf 2 ` — ` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > `: \[x, y\] where a coordinate may be an expression over the design's parameters, such as \["w / 2", 5\]: a point that follows the parameters and is fixed; text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point. minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 2 ` — ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)): \[x, y\] where a coordinate may be an expression over the design's parameters, such as \["w / 2", 5\]: a point that follows the parameters and is fixed; text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the point. minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 3 ` — ` string `: An existing point's id such as "l1.end" or "p3", or a snap such as "mid:l1".
 - ` anyOf 4 ` — ` object `: An existing point by id.
@@ -332,11 +332,11 @@ What a drawing command returns for a line, a circle, an arc or a slot.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array< `` string `` > ` | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |
-| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the curves drawn, in order. |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves drawn, in order. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `
@@ -366,11 +366,11 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array< `` string `` > ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array< `` string `` > ` | Yes | Curve ids. |
-| ` dimensions ` | ` array< `` string `` > ` | Yes | Dimension ids. |
-| ` points ` | ` array< `` string `` > ` | Yes | Point ids. |
-| ` wires ` | ` array< `` string `` > ` | No | The ids of 3D curves, when the command made any. |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
 
 
 ### Exact Output JSON Schema

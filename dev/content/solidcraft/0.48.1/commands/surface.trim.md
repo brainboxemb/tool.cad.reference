@@ -17,12 +17,12 @@ Cut a surface body with a plane, a face or sketch curves and keep the side or re
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The surface body, by name. |
-| ` keep ` | [` Point3 `](#input-json-schema-type-point3) \| ` array< `[` Point3 `](#input-json-schema-type-point3)` > ` | Yes | A point on the side to keep, or points on the regions to keep: the pieces that hang together once cut. |
+| ` keep ` | [` Point3 `](#input-json-schema-type-point3) \| ` array ` of ([` Point3 `](#input-json-schema-type-point3)) | Yes | A point on the side to keep, or points on the regions to keep: the pieces that hang together once cut. |
 | ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
 | ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
 | ` curves ` | ` object ` | No | Sketch curves to cut with. |
 | ` extend ` | ` boolean \| null ` | No | Mutual trim: a surface that stops short of the other is extended to meet it. default: ` null ` |
-| ` keep_with ` | [` Point3 `](#input-json-schema-type-point3) \| ` array< `[` Point3 `](#input-json-schema-type-point3)` > ` | No | A point on the side to keep, or points on the regions to keep: the pieces that hang together once cut. |
+| ` keep_with ` | [` Point3 `](#input-json-schema-type-point3) \| ` array ` of ([` Point3 `](#input-json-schema-type-point3)) | No | A point on the side to keep, or points on the regions to keep: the pieces that hang together once cut. |
 | ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
 | ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
 | ` plane ` | [` Plane `](#input-json-schema-type-plane) \| ` null ` | No | The plane to cut with. |
@@ -38,7 +38,7 @@ Cut a surface body with a plane, a face or sketch curves and keep the side or re
 
 ### Structure: ` curves `
 
-- ` curves ` — ` array< `` string `` > `: Curve ids, chains meeting end to end. Default: every curve. maxItems: ` 1000 `
+- ` curves ` — ` array ` of (` string `): Curve ids, chains meeting end to end. Default: every curve. maxItems: ` 1000 `
     - ` Array item ` — ` string `
 - ` direction ` — ` not specified `: \`normal\`, along the sketch's normal (the default), or a direction \[x, y, z\] to sweep the curves onto the surface along; or \`face\_normal\`, to project them along the surface's own normal (each point of a curve to its nearest point of the surface).
 - ` sketch ` — ` integer \| string ` (required in this object): The sketch: its id or name.
@@ -46,13 +46,13 @@ Cut a surface body with a plane, a face or sketch curves and keep the side or re
 ### Structure: ` keep `
 
 - ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
-- ` anyOf 2 ` — ` array< `[` Point3 `](#input-json-schema-type-point3)` > `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of ([` Point3 `](#input-json-schema-type-point3)): minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
 
 ### Structure: ` keep_with `
 
 - ` anyOf 1 ` — [` Point3 `](#input-json-schema-type-point3)
-- ` anyOf 2 ` — ` array< `[` Point3 `](#input-json-schema-type-point3)` > `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of ([` Point3 `](#input-json-schema-type-point3)): minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
 
 ### Structure: ` participants `
@@ -99,11 +99,11 @@ A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -112,11 +112,11 @@ A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
 #### Input JSON Schema type PointExpr3
 
-` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > ` \| ` object `
+` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)) \| ` object `
 
 A point: \[x, y, z\] or \{"x", "y", "z"\}, each a number in mm or a length expression.
 
-- ` anyOf 1 ` — ` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` object `
     - ` x ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
@@ -125,12 +125,12 @@ A point: \[x, y, z\] or \{"x", "y", "z"\}, each a number in mm or a length expre
 
 #### Input JSON Schema type StringList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -484,17 +484,17 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array< `` string `` > ` | Yes | The bodies the feature made. |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
 | ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

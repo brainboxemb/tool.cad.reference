@@ -36,7 +36,7 @@ Add a joint between two occurrences that stay where they are: its frame is a joi
 
 #### Input JSON Schema type JointLimits
 
-` array< `` null ` \| ` array<not specified> `` > `
+` array ` of (` null ` \| ` array<not specified> `)
 
 The limits of each value in order: \[min, max\] (degrees or mm, or expressions), or null for a value without limits. Not more pairs than the joint has values.
 
@@ -58,39 +58,39 @@ A joint origin: the name of a joint origin made with joint.origin, or an object 
         - ` anyOf 1 ` — ` string `: minLength: ` 1 `
         - ` anyOf 2 ` — ` object `
     - ` body ` — ` string `: The body a face name is on.
-    - ` circle ` — ` array< `` number `` > ` \| ` object ` \| ` string `: The centre of a round end: a point \[x, y, z\] on its wall, rim or centre, or the round face's name.
-        - ` anyOf 1 ` — ` array< `` number `` > ` \| ` object `
-            - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` circle ` — ` array ` of (` number `) \| ` object ` \| ` string `: The centre of a round end: a point \[x, y, z\] on its wall, rim or centre, or the round face's name.
+        - ` anyOf 1 ` — ` array ` of (` number `) \| ` object `
+            - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
                 - Further nesting: see exact JSON Schema.
             - ` anyOf 2 ` — ` object `
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 2 ` — ` string `
-    - ` corner ` — ` array< `` number `` > ` \| ` object `: An edge origin: a point near one end of the edge, for the corner there.
-        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` corner ` — ` array ` of (` number `) \| ` object `: An edge origin: a point near one end of the edge, for the corner there.
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
             - ` y ` — ` number ` (required in this object)
             - ` z ` — ` number ` (required in this object)
-    - ` edge ` — ` array< `` number `` > ` \| ` object `: A point \[x, y, z\] on an edge of a planar face.
-        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` edge ` — ` array ` of (` number `) \| ` object `: A point \[x, y, z\] on an edge of a planar face.
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
             - ` y ` — ` number ` (required in this object)
             - ` z ` — ` number ` (required in this object)
     - ` end ` — ` string `: A circle's end: the name of the face across its rim there.
-    - ` face ` — ` array< `` number `` > ` \| ` object ` \| ` string `: The centre of a planar face: a point on it \[x, y, z\], or its name.
-        - ` anyOf 1 ` — ` array< `` number `` > ` \| ` object `
-            - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` face ` — ` array ` of (` number `) \| ` object ` \| ` string `: The centre of a planar face: a point on it \[x, y, z\], or its name.
+        - ` anyOf 1 ` — ` array ` of (` number `) \| ` object `
+            - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
                 - Further nesting: see exact JSON Schema.
             - ` anyOf 2 ` — ` object `
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 2 ` — ` string `
     - ` frame ` — ` object `: An explicit frame \{origin: \[x, y, z\], z: \[x, y, z\], x?: \[x, y, z\]\}.
     - ` occurrence ` — ` number \| string `: The occurrence the origin is on, by id or name. Default: found from the point, or the named face's component.
-    - ` on ` — ` array< `` number `` > ` \| ` object `: An edge origin: a point on the face to use.
-        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` on ` — ` array ` of (` number `) \| ` object `: An edge origin: a point on the face to use.
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
@@ -102,23 +102,23 @@ A joint origin: the name of a joint origin made with joint.origin, or an object 
     - ` plane ` — ` string ` \| ` object `: The plane to sit on: "XY", "XZ" or "YZ" (the design's own), "o:\<ids\>/origin/\<item\>" (a placement's origin plane), a construction plane's name, or a plane definition object.
         - ` anyOf 1 ` — ` string `: minLength: ` 1 `
         - ` anyOf 2 ` — ` object `
-    - ` point ` — ` array< `` number `` > ` \| ` object `: A point \[x, y, z\].
-        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` point ` — ` array ` of (` number `) \| ` object `: A point \[x, y, z\].
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
             - ` y ` — ` number ` (required in this object)
             - ` z ` — ` number ` (required in this object)
-    - ` x ` — ` array< `` number `` > ` \| ` object ` \| ` string ` \| ` object `: The frame's turn about z: a direction \[x, y, z\], a face's name or \{face: \[x, y, z\]\}.
-        - ` anyOf 1 ` — ` array< `` number `` > ` \| ` object `
-            - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` x ` — ` array ` of (` number `) \| ` object ` \| ` string ` \| ` object `: The frame's turn about z: a direction \[x, y, z\], a face's name or \{face: \[x, y, z\]\}.
+        - ` anyOf 1 ` — ` array ` of (` number `) \| ` object `
+            - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
                 - Further nesting: see exact JSON Schema.
             - ` anyOf 2 ` — ` object `
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 2 ` — ` string `
         - ` anyOf 3 ` — ` object `
-    - ` z ` — ` array< `` number `` > ` \| ` object `: The frame's z axis, a direction \[x, y, z\], where it is not the face's normal.
-        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` z ` — ` array ` of (` number `) \| ` object `: The frame's z axis, a direction \[x, y, z\], where it is not the face's normal.
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
@@ -150,7 +150,7 @@ An occurrence by id or name (0 or \`root\`: the root), or the name of a componen
 
 #### Input JSON Schema type OccurrencePath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
@@ -662,14 +662,14 @@ What \`joint.create\` and \`joint.as\_built\` return: the solve after the joint 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` conflicts ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes | The joints that disagree with the placement found through others. |
-| ` errors ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
 | ` joint ` | ` integer ` | Yes | The new joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | Its name. |
 | ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
 | ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` warnings ` | ` array< `` string `` > ` | No | A value that starts inside its limits, not where it was given: the part moved there as it was joined. Left out when there is none. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` warnings ` | ` array ` of (` string `) | No | A value that starts inside its limits, not where it was given: the part moved there as it was joined. Left out when there is none. |
 
 
 ### Structure: ` conflicts `

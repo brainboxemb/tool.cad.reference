@@ -46,21 +46,21 @@ What \`drawing.export\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` bytes ` | ` integer ` | Yes | The document's size in bytes. minimum: ` 0 `; format: ` "uint" ` |
-| ` dimensions ` | ` array< `[` SheetSceneDimension `](#output-json-schema-type-sheetscenedimension)` > ` | Yes | Each dimension of a view on the sheet, as \`drawing.scene\` reports it: one that isn't drawn leaves the file written, and says why here. |
-| ` fills ` | ` array< `[` SheetSceneFill `](#output-json-schema-type-sheetscenefill)` > ` | Yes | Each fill and its boundary/expansion status, as drawing.scene reports it. |
+| ` dimensions ` | ` array ` of ([` SheetSceneDimension `](#output-json-schema-type-sheetscenedimension)) | Yes | Each dimension of a view on the sheet, as \`drawing.scene\` reports it: one that isn't drawn leaves the file written, and says why here. |
+| ` fills ` | ` array ` of ([` SheetSceneFill `](#output-json-schema-type-sheetscenefill)) | Yes | Each fill and its boundary/expansion status, as drawing.scene reports it. |
 | ` format ` | [` ExportFormat `](#output-json-schema-type-exportformat) | Yes |  |
 | ` report ` | [` ExportReport `](#output-json-schema-type-exportreport) | Yes |  |
 | ` sheet ` | ` string ` | Yes | The sheet, or a PDF's first page's. |
-| ` sketches ` | ` array< `[` SheetSceneSketch `](#output-json-schema-type-sheetscenesketch)` > ` | Yes | Each sheet sketch on the sheet, in id order, as \`drawing.scene\` reports it. |
-| ` tables ` | ` array< `[` SheetSceneTable `](#output-json-schema-type-sheetscenetable)` > ` | Yes | Each table on the sheet, as \`drawing.scene\` reports it: one that isn't drawn leaves the file written, and says why here. |
-| ` views ` | ` array< `[` SheetSceneView `](#output-json-schema-type-sheetsceneview)` > ` | Yes | Each view on the sheet, in id order, as \`drawing.scene\` reports it. |
-| ` balloons ` | ` array< `[` SheetSceneBalloon `](#output-json-schema-type-sheetsceneballoon)` > ` | No | Each balloon of a view on the sheet, as \`drawing.scene\` reports it. |
+| ` sketches ` | ` array ` of ([` SheetSceneSketch `](#output-json-schema-type-sheetscenesketch)) | Yes | Each sheet sketch on the sheet, in id order, as \`drawing.scene\` reports it. |
+| ` tables ` | ` array ` of ([` SheetSceneTable `](#output-json-schema-type-sheetscenetable)) | Yes | Each table on the sheet, as \`drawing.scene\` reports it: one that isn't drawn leaves the file written, and says why here. |
+| ` views ` | ` array ` of ([` SheetSceneView `](#output-json-schema-type-sheetsceneview)) | Yes | Each view on the sheet, in id order, as \`drawing.scene\` reports it. |
+| ` balloons ` | ` array ` of ([` SheetSceneBalloon `](#output-json-schema-type-sheetsceneballoon)) | No | Each balloon of a view on the sheet, as \`drawing.scene\` reports it. |
 | ` dxf ` | ` string \| null ` | No | The DXF's text when no path was given. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` notes ` | ` array< `[` SheetSceneNote `](#output-json-schema-type-sheetscenenote)` > ` | No | Each note on the sheet or its views, as \`drawing.scene\` reports it. |
-| ` out_of_date ` | ` array< `` string `` > ` | No | What a deferred drawing wrote as it last was, as \`drawing.scene\` reports it. |
-| ` pages ` | ` array< `` string `` > ` | No | A PDF's sheets, one page each, in page order. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` notes ` | ` array ` of ([` SheetSceneNote `](#output-json-schema-type-sheetscenenote)) | No | Each note on the sheet or its views, as \`drawing.scene\` reports it. |
+| ` out_of_date ` | ` array ` of (` string `) | No | What a deferred drawing wrote as it last was, as \`drawing.scene\` reports it. |
+| ` pages ` | ` array ` of (` string `) | No | A PDF's sheets, one page each, in page order. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` path ` | ` string \| null ` | No | The file written, when a path was given. |
 | ` svg ` | ` string \| null ` | No | The SVG's text when no path was given. |
 
@@ -284,7 +284,7 @@ One view on the sheet: \`drawn\`, \`placeholder\` (nothing to measure, so no lin
 | ` status ` | ` string ` | Yes |  |
 | ` view ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` hatches ` | ` array< `[` SheetSceneHatch `](#output-json-schema-type-sheetscenehatch)` > ` | No | A section view's hatching, one entry per body it cut, in the order the view shows them. |
+| ` hatches ` | ` array ` of ([` SheetSceneHatch `](#output-json-schema-type-sheetscenehatch)) | No | A section view's hatching, one entry per body it cut, in the order the view shows them. |
 | ` label ` | [` SheetSceneLabel `](#output-json-schema-type-sheetscenelabel) \| ` null ` | No | Its label, when it draws one (a view placed apart from its projection place). |
 | ` reason ` | ` string \| null ` | No |  |
 | ` stats ` | [` LinesStatsResult `](#output-json-schema-type-linesstatsresult) \| ` null ` | No | What working out its lines cost, when they were. |

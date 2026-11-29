@@ -42,11 +42,11 @@ A length: a number in the design's length unit, or an expression such as "w / 2"
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -209,13 +209,13 @@ What \`sketch.slot.arc\_three\_point\` and \`sketch.slot.arc\_center\` return.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` centre_arc ` | ` string \| null ` | Yes | The id of the construction arc along the slot's middle. |
-| ` constraints ` | ` array< `` string `` > ` | Yes | The ids of the constraints made. |
-| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the curves made. |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints made. |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves made. |
 | ` middle ` | ` string \| null ` | Yes | The point held halfway along the construction centre arc. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `

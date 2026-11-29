@@ -31,11 +31,11 @@ Trace a canvas or decal image into a new sketch lying exactly on its plane: the 
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -145,7 +145,7 @@ What \`canvas.to\_sketch\` returns.
 | ` outlines ` | ` integer ` | Yes | How many outlines the image held. minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` integer ` | Yes | The new sketch's feature id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` info `

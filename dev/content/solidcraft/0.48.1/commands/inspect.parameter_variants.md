@@ -16,7 +16,7 @@ Compare independent sets of parameter values without editing the design.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` variants ` | ` array< `[` ParameterVariant `](#input-json-schema-type-parametervariant)` > ` | Yes | Candidates to evaluate, in order, each starting from the open design. minItems: ` 1 `; maxItems: ` 12 ` |
+| ` variants ` | ` array ` of ([` ParameterVariant `](#input-json-schema-type-parametervariant)) | Yes | Candidates to evaluate, in order, each starting from the open design. minItems: ` 1 `; maxItems: ` 12 ` |
 
 
 ### Structure: ` variants `
@@ -120,7 +120,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` baseline ` | [` VariantMetrics `](#output-json-schema-type-variantmetrics) | Yes |  |
-| ` results ` | ` array< `[` VariantResult `](#output-json-schema-type-variantresult)` > ` | Yes |  |
+| ` results ` | ` array ` of ([` VariantResult `](#output-json-schema-type-variantresult)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -203,8 +203,8 @@ A sketch whose solve fails or folds at this value.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` failing ` | ` array< `` string `` > ` | Yes | The constraints its solve can't meet. |
-| ` folded ` | ` array< `` string `` > ` | Yes | The constraints it meets only by flipping a triangle's turn or an offset's side. |
+| ` failing ` | ` array ` of (` string `) | Yes | The constraints its solve can't meet. |
+| ` folded ` | ` array ` of (` string `) | Yes | The constraints it meets only by flipping a triangle's turn or an offset's side. |
 | ` name ` | ` string ` | Yes |  |
 | ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
@@ -232,12 +232,12 @@ What changed at one value against the design as it is.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` failed ` | ` array< `[` FeatureFailed `](#output-json-schema-type-featurefailed)` > ` | Yes | Features that build now and fail at this value. |
-| ` joints_flipped ` | ` array< `[` JointFlipped `](#output-json-schema-type-jointflipped)` > ` | Yes | Joints with an origin whose z axis turned more than 90° on its own part. |
-| ` joints_lost ` | ` array< `[` JointLost `](#output-json-schema-type-jointlost)` > ` | Yes | Joints that lose an origin, or that the joint solve can no longer apply. |
-| ` sketches_failed ` | ` array< `[` SketchFailed `](#output-json-schema-type-sketchfailed)` > ` | Yes | Sketches whose solve fails, or keeps a triangle's turn or an offset's side only by flipping it, where it doesn't now. |
-| ` sketches_flipped ` | ` array< `[` SketchFlipped `](#output-json-schema-type-sketchflipped)` > ` | Yes | Sketches whose plane's normal turned more than 90°. |
-| ` warned ` | ` array< `[` FeatureWarned `](#output-json-schema-type-featurewarned)` > ` | Yes | Features that warn at this value, with a warning they don't have now. |
+| ` failed ` | ` array ` of ([` FeatureFailed `](#output-json-schema-type-featurefailed)) | Yes | Features that build now and fail at this value. |
+| ` joints_flipped ` | ` array ` of ([` JointFlipped `](#output-json-schema-type-jointflipped)) | Yes | Joints with an origin whose z axis turned more than 90° on its own part. |
+| ` joints_lost ` | ` array ` of ([` JointLost `](#output-json-schema-type-jointlost)) | Yes | Joints that lose an origin, or that the joint solve can no longer apply. |
+| ` sketches_failed ` | ` array ` of ([` SketchFailed `](#output-json-schema-type-sketchfailed)) | Yes | Sketches whose solve fails, or keeps a triangle's turn or an offset's side only by flipping it, where it doesn't now. |
+| ` sketches_flipped ` | ` array ` of ([` SketchFlipped `](#output-json-schema-type-sketchflipped)) | Yes | Sketches whose plane's normal turned more than 90°. |
+| ` warned ` | ` array ` of ([` FeatureWarned `](#output-json-schema-type-featurewarned)) | Yes | Features that warn at this value, with a warning they don't have now. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

@@ -64,7 +64,7 @@ What \`drawing.table.delete\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` table ` | ` string ` | Yes |  |
-| ` balloons ` | ` array< `` string `` > ` | No | The balloons that named it, which name no list now. |
+| ` balloons ` | ` array ` of (` string `) | No | The balloons that named it, which name no list now. |
 
 
 ### Structure: ` balloons `

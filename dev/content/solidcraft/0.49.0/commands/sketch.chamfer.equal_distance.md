@@ -190,14 +190,14 @@ What the \`sketch.chamfer.\*\` commands return.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array< `` string `` > ` | Yes | The lines made, one per corner, in order. |
-| ` moved_to_virtual_corner ` | ` array< `` string `` > ` | Yes | The constraints and dimensions that moved to a virtual corner. |
+| ` curves ` | ` array ` of (` string `) | Yes | The lines made, one per corner, in order. |
+| ` moved_to_virtual_corner ` | ` array ` of (` string `) | Yes | The constraints and dimensions that moved to a virtual corner. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` virtual_corners ` | ` array< `` string `` > ` | Yes | The points of corners kept as virtual sharp corners. |
+| ` virtual_corners ` | ` array ` of (` string `) | Yes | The points of corners kept as virtual sharp corners. |
 | ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` offset_released ` | ` array< `` string `` > ` | No | The offsets whose corners were cut, released into ordinary curves: their curve ids. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` offset_released ` | ` array ` of (` string `) | No | The offsets whose corners were cut, released into ordinary curves: their curve ids. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` created `
@@ -235,12 +235,12 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array< `` string `` > ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array< `` string `` > ` | Yes | Curve ids. |
-| ` dimensions ` | ` array< `` string `` > ` | Yes | Dimension ids. |
-| ` points ` | ` array< `` string `` > ` | Yes | Point ids. |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array< `` string `` > ` | No | The ids of 3D curves, when the command made any. |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
 
 
 ### Exact Output JSON Schema

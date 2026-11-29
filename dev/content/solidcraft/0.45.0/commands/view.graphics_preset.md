@@ -72,7 +72,7 @@ What \`view.graphics\_preset\` returns: the preset and the settings it stands fo
 | ` preset ` | [` GraphicsPreset `](#output-json-schema-type-graphicspreset) | Yes |  |
 | ` supersampling ` | ` number ` | Yes | The supersampling factor: 2 for Quality, 1 for Performance. format: ` "double" ` |
 | ` supersampling_adaptive ` | ` boolean ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

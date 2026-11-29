@@ -30,25 +30,25 @@ Replaces the cage whole (an editor's own edit, an import), keeping the earlier c
 
 ### Structure: ` cage `
 
-- ` corners ` — ` array< `` integer `` > `
+- ` corners ` — ` array ` of (` integer `)
     - ` Array item ` — ` integer `
-- ` creases ` — ` array< `` object `` > `
+- ` creases ` — ` array ` of (` object `)
     - ` Array item ` — ` object `
-- ` faces ` — ` array< `` object `` > ` (required in this object)
+- ` faces ` — ` array ` of (` object `) (required in this object)
     - ` Array item ` — ` object `
         - ` id ` — ` integer ` (required in this object): minimum: ` 1 `
-        - ` vertices ` — ` array< `` integer `` > ` (required in this object): minItems: ` 3 `
+        - ` vertices ` — ` array ` of (` integer `) (required in this object): minItems: ` 3 `
             - ` Array item ` — ` integer `
 - ` next_face ` — ` integer `: minimum: ` 0 `
 - ` next_vertex ` — ` integer `: minimum: ` 0 `
 - ` symmetry ` — ` object `
-    - ` normal ` — ` array< `` number `` > ` (required in this object): Towards the stored half; minItems: ` 3 `; maxItems: ` 3 `
+    - ` normal ` — ` array ` of (` number `) (required in this object): Towards the stored half; minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
-    - ` origin ` — ` array< `` number `` > ` (required in this object): A point of the plane; minItems: ` 3 `; maxItems: ` 3 `
+    - ` origin ` — ` array ` of (` number `) (required in this object): A point of the plane; minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
-- ` vertices ` — ` array< `` object `` > ` (required in this object)
+- ` vertices ` — ` array ` of (` object `) (required in this object)
     - ` Array item ` — ` object `
-        - ` at ` — ` array< `` number `` > ` (required in this object): mm; minItems: ` 3 `; maxItems: ` 3 `
+        - ` at ` — ` array ` of (` number `) (required in this object): mm; minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` id ` — ` integer ` (required in this object): minimum: ` 1 `
 

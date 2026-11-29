@@ -103,7 +103,7 @@ What the \`tab.view.\*\` commands return. The engine echoes the request it check
 | ` index ` | ` integer \| null ` | No | The place asked for (\`tab.view.activate\`). minimum: ` 0 `; format: ` "uint64" ` |
 | ` kind ` | [` TabViewKind `](#output-json-schema-type-tabviewkind) \| ` null ` | No | The kind asked for. |
 | ` name ` | ` string \| null ` | No | The name asked for, trimmed (\`tab.view.rename\`). |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` reuse ` | ` boolean \| null ` | No | Whether reuse was asked for (after the default). |
 | ` subject ` | ` string \| null ` | No | The subject asked for. |
 | ` to ` | ` integer \| null ` | No | The place asked to move to (\`tab.view.move\`). minimum: ` 0 `; format: ` "uint64" ` |

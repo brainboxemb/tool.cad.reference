@@ -98,16 +98,16 @@ What \`sketch.replace\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array< `` string `` > ` | Yes | Its new constraints' and dimensions' ids. |
-| ` curves ` | ` array< `` string `` > ` | Yes | The sketch's new curves' ids. |
+| ` constraints ` | ` array ` of (` string `) | Yes | Its new constraints' and dimensions' ids. |
+| ` curves ` | ` array ` of (` string `) | Yes | The sketch's new curves' ids. |
 | ` from ` | ` string ` | Yes | The sketch the contents came from. |
 | ` ids ` | ` object ` | Yes | Each curve and point id of \`from\` with the id its copy has in this sketch. |
-| ` points ` | ` array< `` string `` > ` | Yes | Its new lone points' ids. |
+| ` points ` | ` array ` of (` string `) | Yes | Its new lone points' ids. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` sketch_id ` | ` integer ` | Yes | The replaced sketch's feature id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` file ` | ` string \| null ` | No | The design file it is in, when not this design. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `

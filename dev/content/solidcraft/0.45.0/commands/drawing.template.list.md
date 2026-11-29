@@ -35,8 +35,8 @@ What \`drawing.template.list\` returns: the built-in templates, ISO A4 to A0 for
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` templates ` | ` array< `[` TemplateEntry `](#output-json-schema-type-templateentry)` > ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` templates ` | ` array ` of ([` TemplateEntry `](#output-json-schema-type-templateentry)) | Yes |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

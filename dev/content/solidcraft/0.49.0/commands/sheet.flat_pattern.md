@@ -49,23 +49,23 @@ What \`sheet.flat\_pattern\` returns: the sheet's flat pattern in flat coordinat
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bend_zones ` | ` array< `` array< `` number `` > `` > ` | Yes | Each bend zone's bounding box, \`\[min x, max x, min y, max y\]\` in mm. |
-| ` bends ` | ` array< `[` FlatBend `](#output-json-schema-type-flatbend)` > ` | Yes |  |
+| ` bend_zones ` | ` array ` of (` array ` of (` number `)) | Yes | Each bend zone's bounding box, \`\[min x, max x, min y, max y\]\` in mm. |
+| ` bends ` | ` array ` of ([` FlatBend `](#output-json-schema-type-flatbend)) | Yes |  |
 | ` body ` | ` string ` | Yes | The sheet metal body. |
-| ` cutout_shapes ` | ` array< `[` FlatShape `](#output-json-schema-type-flatshape)` > ` | Yes | The same cut-outs exactly, in the same order. |
-| ` cutouts ` | ` array< `` array< `` array< `` number `` > `` > `` > ` | Yes | The cut-outs through the sheet, as points within 0.001 mm. |
-| ` flat_size_mm ` | ` array< `` number `` > ` | Yes | The flat pattern's width and height (its bounding box) and its thickness, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` cutout_shapes ` | ` array ` of ([` FlatShape `](#output-json-schema-type-flatshape)) | Yes | The same cut-outs exactly, in the same order. |
+| ` cutouts ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes | The cut-outs through the sheet, as points within 0.001 mm. |
+| ` flat_size_mm ` | ` array ` of (` number `) | Yes | The flat pattern's width and height (its bounding box) and its thickness, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` k_factor ` | ` number ` | Yes | The K-factor its bends unfold with. format: ` "double" ` |
-| ` outline ` | ` array< `` array< `` array< `` number `` > `` > `` > ` | Yes | The outer contours, one per piece, as points within 0.001 mm. |
-| ` perforations ` | ` array< `[` FlatPerforation `](#output-json-schema-type-flatperforation)` > ` | Yes |  |
-| ` pockets ` | ` array< `[` FlatPocket `](#output-json-schema-type-flatpocket)` > ` | Yes |  |
+| ` outline ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes | The outer contours, one per piece, as points within 0.001 mm. |
+| ` perforations ` | ` array ` of ([` FlatPerforation `](#output-json-schema-type-flatperforation)) | Yes |  |
+| ` pockets ` | ` array ` of ([` FlatPocket `](#output-json-schema-type-flatpocket)) | Yes |  |
 | ` rule ` | ` string ` | Yes | Its sheet metal rule, by name. |
 | ` thickness ` | ` number ` | Yes | The sheet's thickness, in mm. format: ` "double" ` |
 | ` unfolded ` | ` boolean ` | Yes | Whether the sheet is unfolded now. |
-| ` beads ` | ` array< `[` FlatBead `](#output-json-schema-type-flatbead)` > ` | No | Left out when there are none. |
-| ` bores ` | ` array< `[` FlatBore `](#output-json-schema-type-flatbore)` > ` | No | Left out when there are none. |
+| ` beads ` | ` array ` of ([` FlatBead `](#output-json-schema-type-flatbead)) | No | Left out when there are none. |
+| ` bores ` | ` array ` of ([` FlatBore `](#output-json-schema-type-flatbore)) | No | Left out when there are none. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` beads `
@@ -74,7 +74,7 @@ What \`sheet.flat\_pattern\` returns: the sheet's flat pattern in flat coordinat
 
 ### Structure: ` bend_zones `
 
-- ` Array item ` — ` array< `` number `` > `: minItems: ` 4 `; maxItems: ` 4 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 4 `; maxItems: ` 4 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 ### Structure: ` bends `
@@ -91,8 +91,8 @@ What \`sheet.flat\_pattern\` returns: the sheet's flat pattern in flat coordinat
 
 ### Structure: ` cutouts `
 
-- ` Array item ` — ` array< `` array< `` number `` > `` > `
-    - ` Array item ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of (` array ` of (` number `))
+    - ` Array item ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
 
 ### Structure: ` flat_size_mm `
@@ -101,8 +101,8 @@ What \`sheet.flat\_pattern\` returns: the sheet's flat pattern in flat coordinat
 
 ### Structure: ` outline `
 
-- ` Array item ` — ` array< `` array< `` number `` > `` > `
-    - ` Array item ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of (` array ` of (` number `))
+    - ` Array item ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
 
 ### Structure: ` param_warnings `
@@ -142,11 +142,11 @@ A formed bead (\`sheet.bead\`): pressed after cutting, not in the outline (the b
 | ` curve ` | ` string ` | Yes |  |
 | ` depth ` | ` number ` | Yes | Its depth and width on the side it stands out of, in mm, and its flanks' angle to the face, in degrees. format: ` "double" ` |
 | ` direction ` | [` FlatBeadDirection `](#output-json-schema-type-flatbeaddirection) | Yes |  |
-| ` end ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` end ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` end_length ` | ` number ` | Yes | format: ` "double" ` |
 | ` feature ` | ` integer ` | Yes | The \`sheet.bead\` feature's id, and the sketch curve its centreline is. minimum: ` 0 `; format: ` "uint64" ` |
-| ` footprint ` | ` array< `` array< `` number `` > `` > ` | Yes | minItems: ` 4 `; maxItems: ` 4 ` |
-| ` start ` | ` array< `` number `` > ` | Yes | Its centreline's ends, where the end ramps meet the face, and its footprint's four corners. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` footprint ` | ` array ` of (` array ` of (` number `)) | Yes | minItems: ` 4 `; maxItems: ` 4 ` |
+| ` start ` | ` array ` of (` number `) | Yes | Its centreline's ends, where the end ramps meet the face, and its footprint's four corners. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` width ` | ` number ` | Yes | format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
@@ -170,11 +170,11 @@ A bend of the flat pattern.
 | ` angle_deg ` | ` number ` | Yes | The bend angle, in degrees. format: ` "double" ` |
 | ` bend ` | ` integer ` | Yes | The bend's number, from 1. The stretches that cut-outs leave of one bend each have a row, with the same number. minimum: ` 0 `; format: ` "uint" ` |
 | ` direction ` | [` BendDirection `](#output-json-schema-type-benddirection) | Yes |  |
-| ` end ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` end ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` included_angle_deg ` | ` number ` | Yes | The angle left between the bend's sides, in degrees: 180 less \`angle\_deg\`. format: ` "double" ` |
 | ` length ` | ` number ` | Yes | The length of this stretch of the bend's centre line, in mm. format: ` "double" ` |
 | ` radius ` | ` number ` | Yes | The inner bend radius, in mm. format: ` "double" ` |
-| ` start ` | ` array< `` number `` > ` | Yes | The bend's centre line, from \`start\` to \`end\`. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` start ` | ` array ` of (` number `) | Yes | The bend's centre line, from \`start\` to \`end\`. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -186,10 +186,10 @@ A hole drilled along a panel into its rim, drilled after cutting and not in the 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` axis ` | ` array< `` number `` > ` | Yes | Its direction, a unit vector. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` axis ` | ` array ` of (` number `) | Yes | Its direction, a unit vector. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` diameter ` | ` number ` | Yes | Its diameter and length, in mm. format: ` "double" ` |
 | ` length ` | ` number ` | Yes | format: ` "double" ` |
-| ` start ` | ` array< `` number `` > ` | Yes | Where it starts, in flat coordinates with z up from the bottom face, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` start ` | ` array ` of (` number `) | Yes | Where it starts, in flat coordinates with z up from the bottom face, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -201,7 +201,7 @@ A circle's centre and radius, in mm.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` center ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` center ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` radius ` | ` number ` | Yes | format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
@@ -241,10 +241,10 @@ A pocket: material machined to a depth, not through the sheet.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` cutout_shapes ` | ` array< `[` FlatShape `](#output-json-schema-type-flatshape)` > ` | Yes | The same islands exactly, in the same order. |
-| ` cutouts ` | ` array< `` array< `` array< `` number `` > `` > `` > ` | Yes | Islands inside it that keep their material, as points within 0.001 mm. |
+| ` cutout_shapes ` | ` array ` of ([` FlatShape `](#output-json-schema-type-flatshape)) | Yes | The same islands exactly, in the same order. |
+| ` cutouts ` | ` array ` of (` array ` of (` array ` of (` number `))) | Yes | Islands inside it that keep their material, as points within 0.001 mm. |
 | ` depth_mm ` | ` number ` | Yes | \`z1\_mm\` less \`z0\_mm\`. format: ` "double" ` |
-| ` outline ` | ` array< `` array< `` number `` > `` > ` | Yes | Its outer contour, as points within 0.001 mm. |
+| ` outline ` | ` array ` of (` array ` of (` number `)) | Yes | Its outer contour, as points within 0.001 mm. |
 | ` side ` | [` PocketSide `](#output-json-schema-type-pocketside) | Yes |  |
 | ` z0_mm ` | ` number ` | Yes | The pocket's bottom and top, measured from the flat's bottom face, in mm. format: ` "double" ` |
 | ` z1_mm ` | ` number ` | Yes | format: ` "double" ` |
@@ -259,12 +259,12 @@ One curve of a cut-out's exact shape.
 
 - ` oneOf 1 ` — ` object `: A straight line from its first point to its second.
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` line ` — ` array< `` array< `` number `` > `` > ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
-        - ` Array item ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` line ` — ` array ` of (` array ` of (` number `)) (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+        - ` Array item ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
             - ` Array item ` — ` number `: format: ` "double" `
 - ` oneOf 2 ` — ` object `: A circular arc.
     - ` arc ` — ` object ` (required in this object)
-        - ` center ` — ` array< `` number `` > ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+        - ` center ` — ` array ` of (` number `) (required in this object): minItems: ` 2 `; maxItems: ` 2 `
             - ` Array item ` — ` number `: format: ` "double" `
         - ` radius ` — ` number ` (required in this object): format: ` "double" `
         - ` start_deg ` — ` number ` (required in this object): Where the arc starts, in degrees counterclockwise from +X. format: ` "double" `
@@ -272,8 +272,8 @@ One curve of a cut-out's exact shape.
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 3 ` — ` object `: Any other curve (an ellipse, a spline), as points within 0.001 mm of it.
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` polyline ` — ` array< `` array< `` number `` > `` > ` (required in this object)
-        - ` Array item ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+    - ` polyline ` — ` array ` of (` array ` of (` number `)) (required in this object)
+        - ` Array item ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
             - ` Array item ` — ` number `: format: ` "double" `
 
 #### Output JSON Schema type FlatShape
@@ -287,7 +287,7 @@ A cut-out's exact shape: a whole circle, or its curves in order.
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` anyOf 2 ` — ` object `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` segments ` — ` array< `[` FlatSegment `](#output-json-schema-type-flatsegment)` > ` (required in this object)
+    - ` segments ` — ` array ` of ([` FlatSegment `](#output-json-schema-type-flatsegment)) (required in this object)
         - ` Array item ` — [` FlatSegment `](#output-json-schema-type-flatsegment)
 
 #### Output JSON Schema type PocketSide

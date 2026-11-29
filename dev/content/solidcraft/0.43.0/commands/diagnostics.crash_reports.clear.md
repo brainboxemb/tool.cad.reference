@@ -50,7 +50,7 @@ What \`diagnostics.crash\_reports.clear\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` deleted ` | ` integer ` | Yes | How many reports were deleted. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

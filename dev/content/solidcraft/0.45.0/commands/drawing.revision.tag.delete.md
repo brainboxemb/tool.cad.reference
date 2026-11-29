@@ -64,16 +64,16 @@ What the revision commands return.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` next ` | ` string \| null ` | Yes | The revision the next row gets, or none when nothing follows the highest. |
-| ` rows ` | ` array< `[` RowResult `](#output-json-schema-type-rowresult)` > ` | Yes | Every row, the oldest first: the newest is the drawing's revision. |
-| ` changed ` | ` array< `` string `` > ` | No | What an edit changed. |
-| ` issued ` | ` array< `[` RowResult `](#output-json-schema-type-rowresult)` > ` | No | The issued history, the oldest first: each copy as it read when issued. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` rows ` | ` array ` of ([` RowResult `](#output-json-schema-type-rowresult)) | Yes | Every row, the oldest first: the newest is the drawing's revision. |
+| ` changed ` | ` array ` of (` string `) | No | What an edit changed. |
+| ` issued ` | ` array ` of ([` RowResult `](#output-json-schema-type-rowresult)) | No | The issued history, the oldest first: each copy as it read when issued. |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 | ` row ` | ` string \| null ` | No | The row added, changed or deleted. |
 | ` tag ` | ` string \| null ` | No | The tag added, changed or deleted. |
-| ` tags ` | ` array< `[` TagResult `](#output-json-schema-type-tagresult)` > ` | No | Every revision tag on the drawing's sheets. |
-| ` tags_lost ` | ` array< `` string `` > ` | No | The tags a deleted row leaves showing the revision they had, marked lost. |
+| ` tags ` | ` array ` of ([` TagResult `](#output-json-schema-type-tagresult)) | No | Every revision tag on the drawing's sheets. |
+| ` tags_lost ` | ` array ` of (` string `) | No | The tags a deleted row leaves showing the revision they had, marked lost. |
 | ` version ` | [` VersionResult `](#output-json-schema-type-versionresult) \| ` null ` | No | What \`drawing.revise\` issued against, when there is a version to name. |
-| ` warnings ` | ` array< `` string `` > ` | No | A revision in letters with a letter the lettering skips, kept as typed. |
+| ` warnings ` | ` array ` of (` string `) | No | A revision in letters with a letter the lettering skips, kept as typed. |
 
 
 ### Structure: ` changed `
@@ -137,7 +137,7 @@ One revision tag.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` lost ` | ` boolean ` | Yes | Its row was deleted. |
 | ` row ` | ` string ` | Yes |  |
 | ` sheet ` | ` string ` | Yes |  |

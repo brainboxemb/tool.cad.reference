@@ -53,10 +53,10 @@ What \`drawing.template.apply\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` changed ` | ` array< `[` SheetTemplateChange `](#output-json-schema-type-sheettemplatechange)` > ` | Yes | Each sheet that changes, in order. |
+| ` changed ` | ` array ` of ([` SheetTemplateChange `](#output-json-schema-type-sheettemplatechange)) | Yes | Each sheet that changes, in order. |
 | ` dry_run ` | ` boolean ` | Yes | Whether the call only answered, changing nothing. |
-| ` outside ` | ` array< `[` OutsideResult `](#output-json-schema-type-outsideresult)` > ` | Yes | The views on a restyled sheet that fall outside its drawing space or over its title block. None is moved. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | Yes | The views on a restyled sheet that fall outside its drawing space or over its title block. None is moved. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` changed `
@@ -81,8 +81,8 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type OutsideResult
@@ -107,7 +107,7 @@ A sheet a template changes, and what of it.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` border ` | ` boolean ` | Yes | It takes the template sheet's drawing border. |
-| ` lost ` | ` array< `` string `` > ` | Yes | The cells whose typed text is dropped: the new block has no text cell of their name. |
+| ` lost ` | ` array ` of (` string `) | Yes | The cells whose typed text is dropped: the new block has no text cell of their name. |
 | ` paper ` | ` boolean ` | Yes | It takes the template sheet's paper. |
 | ` sheet ` | ` string ` | Yes |  |
 | ` title_block ` | ` boolean ` | Yes | It takes the template sheet's title block. |

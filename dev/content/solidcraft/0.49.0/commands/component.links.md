@@ -35,9 +35,9 @@ What \`component.links\` returns: every linked component and whether its file is
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` links ` | ` array< `[` LinkInfo `](#output-json-schema-type-linkinfo)` > ` | Yes |  |
+| ` links ` | ` array ` of ([` LinkInfo `](#output-json-schema-type-linkinfo)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` links `

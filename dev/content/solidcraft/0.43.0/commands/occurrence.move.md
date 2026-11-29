@@ -46,11 +46,11 @@ Move an occurrence: by \`translate\`, or turned by \`angle\` about \`axis\` thro
 
 #### Input JSON Schema type BaseTransform
 
-` array< `` array< `` number `` > `` > `
+` array ` of (` array ` of (` number `))
 
 A 4x4 matrix as 4 columns of 4 numbers, as a placement's \`transform\` is given (the translation is the last column): finite, affine (the fourth number of the first three columns is 0, of the last column 1) and invertible. minItems: ` 4 `; maxItems: ` 4 `
 
-- ` Array item ` — ` array< `` number `` > `: minItems: ` 4 `; maxItems: ` 4 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 4 `; maxItems: ` 4 `
     - ` Array item ` — ` number `
 
 #### Input JSON Schema type LengthExpr
@@ -78,16 +78,16 @@ An angle in radians (a number) or an angle expression such as "30 deg".
 
 #### Input JSON Schema type MoveMatrix
 
-` array< `` number `` > ` \| ` array< `` number `` > ` \| ` array< `` array< `` number `` > `` > `
+` array ` of (` number `) \| ` array ` of (` number `) \| ` array ` of (` array ` of (` number `))
 
 A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 12 `; maxItems: ` 12 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 12 `; maxItems: ` 12 `
     - ` Array item ` — ` number `
-- ` anyOf 2 ` — ` array< `` number `` > `: minItems: ` 16 `; maxItems: ` 16 `
+- ` anyOf 2 ` — ` array ` of (` number `): minItems: ` 16 `; maxItems: ` 16 `
     - ` Array item ` — ` number `
-- ` anyOf 3 ` — ` array< `` array< `` number `` > `` > `: minItems: ` 3 `; maxItems: ` 4 `
-    - ` Array item ` — ` array< `` number `` > `: minItems: ` 4 `; maxItems: ` 4 `
+- ` anyOf 3 ` — ` array ` of (` array ` of (` number `)): minItems: ` 3 `; maxItems: ` 4 `
+    - ` Array item ` — ` array ` of (` number `): minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` number `
 
 #### Input JSON Schema type MoveMatrixExprs
@@ -148,7 +148,7 @@ A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or
         - ` Item 2 ` — ` number `
         - ` Item 3 ` — ` number `
         - ` Item 4 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
-    - ` Item 4 ` — ` array< `` number `` > `: minItems: ` 4 `; maxItems: ` 4 `
+    - ` Item 4 ` — ` array ` of (` number `): minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` number `
 
 #### Input JSON Schema type MoveSpace
@@ -173,7 +173,7 @@ Which frame \`occurrence.move\` reads its move in: \`local\` or \`world\`. enum:
 
 #### Input JSON Schema type OccurrencePath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
@@ -188,11 +188,11 @@ An occurrence's id (a number) or its name.
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -201,11 +201,11 @@ A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
 #### Input JSON Schema type PointExpr3
 
-` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > ` \| ` object `
+` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)) \| ` object `
 
 A point: \[x, y, z\] or \{"x", "y", "z"\}, each a number in mm or a length expression.
 
-- ` anyOf 1 ` — ` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` object `
     - ` x ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
@@ -849,8 +849,8 @@ What \`occurrence.move\` returns.
 | --- | --- | --- | --- |
 | ` occurrence ` | ` integer ` | Yes | The occurrence, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` pending ` | ` boolean ` | Yes | Whether the move is pending, not captured. |
-| ` transform ` | ` array< `` array< `` number `` > `` > ` | Yes | Its placement in its parent now, as a 4×4 matrix (its pending one with \`capture: false\`). minItems: ` 4 `; maxItems: ` 4 ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` transform ` | ` array ` of (` array ` of (` number `)) | Yes | Its placement in its parent now, as a 4×4 matrix (its pending one with \`capture: false\`). minItems: ` 4 `; maxItems: ` 4 ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` reverted ` | ` boolean ` | No | Present, and \`true\`, when joints hold the occurrence to something fixed and put it back: \`transform\` is where it is. |
 | ` warning ` | ` string \| null ` | No | With \`reverted\`: the joint that holds it and what to change instead. |
 
@@ -861,7 +861,7 @@ What \`occurrence.move\` returns.
 
 ### Structure: ` transform `
 
-- ` Array item ` — ` array< `` number `` > `: minItems: ` 4 `; maxItems: ` 4 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 4 `; maxItems: ` 4 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 ### Exact Output JSON Schema

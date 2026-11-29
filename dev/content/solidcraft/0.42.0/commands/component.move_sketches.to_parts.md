@@ -16,7 +16,7 @@ Move sketches to the part whose face they are drawn on (\`component.move\_sketch
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` sketches ` | ` array< `[` IdOrName `](#input-json-schema-type-idorname)` > ` | No | The sketches to look at, by id or name. Default: every sketch in the design. |
+| ` sketches ` | ` array ` of ([` IdOrName `](#input-json-schema-type-idorname)) | No | The sketches to look at, by id or name. Default: every sketch in the design. |
 
 
 ### Structure: ` sketches `
@@ -70,11 +70,11 @@ What \`component.move\_sketches.to\_parts\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` kept ` | ` array< `[` SketchKeptInPlace `](#output-json-schema-type-sketchkeptinplace)` > ` | Yes | The sketches that stayed, each with the reason. |
+| ` kept ` | ` array ` of ([` SketchKeptInPlace `](#output-json-schema-type-sketchkeptinplace)) | Yes | The sketches that stayed, each with the reason. |
 | ` moved ` | ` integer ` | Yes | How many sketches moved, and how many stayed. minimum: ` 0 `; format: ` "uint" ` |
-| ` sketches ` | ` array< `[` SketchMovedToPart `](#output-json-schema-type-sketchmovedtopart)` > ` | Yes | The sketches that moved, each with the part it went to. |
+| ` sketches ` | ` array ` of ([` SketchMovedToPart `](#output-json-schema-type-sketchmovedtopart)) | Yes | The sketches that moved, each with the part it went to. |
 | ` stayed ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` kept `

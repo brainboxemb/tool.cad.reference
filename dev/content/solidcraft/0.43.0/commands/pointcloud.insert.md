@@ -68,7 +68,7 @@ Insert a point cloud: the points of a \`.ply\`, \`.xyz\` or \`.pts\` file join t
 
 #### Input JSON Schema type CloudColor
 
-` array< `` number `` > `
+` array ` of (` number `)
 
 A colour as \[r, g, b\], each from 0 to 1. minItems: ` 3 `; maxItems: ` 3 `
 
@@ -83,11 +83,11 @@ A colour as \[r, g, b\], each from 0 to 1. minItems: ` 3 `; maxItems: ` 3 `
 
 #### Input JSON Schema type CloudFilters
 
-` array< `[` PointCloudFilter `](#input-json-schema-type-pointcloudfilter)` > ` \| ` null `
+` array ` of ([` PointCloudFilter `](#input-json-schema-type-pointcloudfilter)) \| ` null `
 
 At most 8 filters, each \{property, range: \[low, high\]\} (both ends included) or \{property, values: \[whole numbers\]\} for a property with named values, at most 256 of them. The cloud must have the property. \`null\` means no filters.
 
-- ` anyOf 1 ` — ` array< `[` PointCloudFilter `](#input-json-schema-type-pointcloudfilter)` > `: maxItems: ` 8 `
+- ` anyOf 1 ` — ` array ` of ([` PointCloudFilter `](#input-json-schema-type-pointcloudfilter)): maxItems: ` 8 `
     - ` Array item ` — [` PointCloudFilter `](#input-json-schema-type-pointcloudfilter)
 - ` anyOf 2 ` — ` null `
 
@@ -100,7 +100,7 @@ A point's size on screen, in pixels. minimum: ` 0.5 `; maximum: ` 16.0 `
 
 #### Input JSON Schema type CloudRange
 
-` array< `` number `` > `
+` array ` of (` number `)
 
 A range as \[low, high\], lowest first, each end a finite coordinate within 1e9. minItems: ` 2 `; maxItems: ` 2 `
 
@@ -391,13 +391,13 @@ What \`pointcloud.insert\` returns.
 | ` segments ` | ` integer ` | Yes | How many segments it has. minimum: ` 0 `; format: ` "uint" ` |
 | ` source_points ` | ` integer ` | Yes | How many points the file had (more than \`points\` when the cloud was thinned coming in). minimum: ` 0 `; format: ` "uint64" ` |
 | ` triangles ` | ` integer ` | Yes | How many triangles it has. minimum: ` 0 `; format: ` "uint" ` |
-| ` warnings ` | ` array< `` string `` > ` | Yes | What could not be read from the file, or was thinned out of it. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What could not be read from the file, or was thinned out of it. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bounds `
 
-- ` Array item ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 ### Structure: ` param_warnings `

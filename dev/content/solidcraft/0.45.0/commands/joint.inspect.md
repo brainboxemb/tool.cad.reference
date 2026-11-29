@@ -178,9 +178,9 @@ What \`joint.inspect\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joints ` | ` array< `[` InspectedJoint `](#output-json-schema-type-inspectedjoint)` > ` | Yes | The joint asked for, or every joint the filters keep. |
+| ` joints ` | ` array ` of ([` InspectedJoint `](#output-json-schema-type-inspectedjoint)) | Yes | The joint asked for, or every joint the filters keep. |
 | ` omitted ` | [` Omitted `](#output-json-schema-type-omitted) \| ` null ` | No | What the filters left out. Left out when nothing was. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` joints `
@@ -231,7 +231,7 @@ What an edge's persistent name refers to: its two faces.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` faces ` | ` array< `[` FaceReference `](#output-json-schema-type-facereference)` > ` | Yes | What each of the edge's faces refers to. |
+| ` faces ` | ` array ` of ([` FaceReference `](#output-json-schema-type-facereference)) | Yes | What each of the edge's faces refers to. |
 | ` name ` | ` string ` | Yes | The persistent name, as saved. |
 | ` unverified ` | ` boolean \| null ` | No | A name saved before exact names. |
 
@@ -262,18 +262,18 @@ A joint as \`joint.inspect\` gives it.
 | ` a ` | [` JointSide `](#output-json-schema-type-jointside) | Yes | Side a. |
 | ` angle ` | ` number ` | Yes | The turn about that distance, in degrees. format: ` "double" ` |
 | ` b ` | [` JointSide `](#output-json-schema-type-jointside) | Yes | Side b. |
-| ` conflicts ` | ` array< `` string `` > ` | Yes | Where it disagrees with the placement found through other joints. |
-| ` dofs ` | ` array< `` string `` > ` | Yes | The names of its coordinates. |
-| ` errors ` | ` array< `` string `` > ` | Yes | Why the solve could not apply it. |
+| ` conflicts ` | ` array ` of (` string `) | Yes | Where it disagrees with the placement found through other joints. |
+| ` dofs ` | ` array ` of (` string `) | Yes | The names of its coordinates. |
+| ` errors ` | ` array ` of (` string `) | Yes | Why the solve could not apply it. |
 | ` flip ` | ` boolean ` | Yes | Whether b's z lies along a's. |
 | ` id ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` links ` | ` array< `[` JointLink `](#output-json-schema-type-jointlink)` > ` | Yes | The motion links it takes part in. |
+| ` links ` | ` array ` of ([` JointLink `](#output-json-schema-type-jointlink)) | Yes | The motion links it takes part in. |
 | ` name ` | ` string ` | Yes | Its name. |
 | ` offset ` | ` number ` | Yes | The distance from a's frame to b's along z, in mm. format: ` "double" ` |
-| ` offset_xy ` | ` array< `` number `` > ` | Yes | The offsets along a's frame x and y, in mm, before the joint's motion. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` offset_xy ` | ` array ` of (` number `) | Yes | The offsets along a's frame x and y, in mm, before the joint's motion. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` suppressed ` | ` boolean ` | Yes | Whether the joint is suppressed. |
 | ` type ` | [` JointKindName `](#output-json-schema-type-jointkindname) | Yes | Its type. |
-| ` values ` | ` array< `[` NamedValue `](#output-json-schema-type-namedvalue)` > ` | Yes | Its values as the solver places them, as joint.list gives them. |
+| ` values ` | ` array ` of ([` NamedValue `](#output-json-schema-type-namedvalue)) | Yes | Its values as the solver places them, as joint.list gives them. |
 | ` visible ` | ` boolean ` | Yes | Whether the joint is shown in the viewport. |
 | ` constraint ` | ` string \| null ` | No | The assembly constraint it was made as (mate, flush…). Left out for a joint made as a joint. |
 | ` expressions ` | [` JointExpressions `](#output-json-schema-type-jointexpressions) | No | The expressions it follows. Left out when it has none. |
@@ -289,7 +289,7 @@ The expressions a joint's numbers follow, over the design's parameters.
 | --- | --- | --- | --- |
 | ` angle ` | ` string \| null ` | No | The angle's expression. |
 | ` offset ` | ` string \| null ` | No | The offset's expression. |
-| ` values ` | ` array< `` string \| null `` > ` | No | The expression of each value by index, \`null\` for a value that is a number. |
+| ` values ` | ` array ` of (` string \| null `) | No | The expression of each value by index, \`null\` for a value that is a number. |
 
 
 #### Output JSON Schema type JointKindName
@@ -334,12 +334,12 @@ One of a joint's origins.
 | ` occurrence ` | ` integer ` | Yes | The occurrence the origin is on, by id (0 is the root). minimum: ` 0 `; format: ` "uint64" ` |
 | ` occurrence_name ` | ` string ` | Yes | Its name (\`root\` for the root). |
 | ` path ` | ` string ` | Yes | The occurrence names from the top of the assembly down, with \`/\` between. |
-| ` references ` | ` array< `[` Reference `](#output-json-schema-type-reference)` > ` | Yes | The persistent names the snap holds. |
+| ` references ` | ` array ` of ([` Reference `](#output-json-schema-type-reference)) | Yes | The persistent names the snap holds. |
 | ` resolves ` | ` boolean ` | Yes | Whether the origin is found now. |
 | ` snap ` | [` Snap `](#output-json-schema-type-snap) | Yes | The snap as saved, in the component's coordinates. |
 | ` error ` | ` string \| null ` | No | Why the origin is lost. Left out when it is found. |
 | ` frame ` | [` WorldFrame `](#output-json-schema-type-worldframe) \| ` null ` | No | Where it is in the world. Left out when it is not found. |
-| ` inside ` | ` array< `` integer `` > ` | No | The occurrences inside it down to the part the snap is on, by id: set for an origin on a part in a later copy of a sub-assembly. Left out when there are none. |
+| ` inside ` | ` array ` of (` integer `) | No | The occurrences inside it down to the part the snap is on, by id: set for an origin on a part in a later copy of a sub-assembly. Left out when there are none. |
 
 
 #### Output JSON Schema type LinkRole
@@ -430,11 +430,11 @@ Where a joint origin sits on its component's geometry, as saved: \`type\` is fra
 | ` edge ` | ` string ` | No |  |
 | ` end ` | ` string ` | No |  |
 | ` face ` | ` string ` | No |  |
-| ` origin ` | ` array< `` number `` > ` | No | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` pick ` | ` array< `` number `` > ` | No | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` point ` | ` array< `` number `` > ` | No | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | No | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` pick ` | ` array ` of (` number `) | No | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array ` of (` number `) | No | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` x ` | ` not specified ` | No | A direction \[x, y, z\], or \{face, pick?\}: a face the turn is taken from. |
-| ` z ` | ` array< `` number `` > ` | No | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` z ` | ` array ` of (` number `) | No | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Output JSON Schema type SweptFrom
@@ -469,9 +469,9 @@ A joint origin's frame in the world.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` origin ` | ` array< `` number `` > ` | Yes | The origin \[x, y, z\], in mm. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x ` | ` array< `` number `` > ` | Yes | The x axis \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` z ` | ` array< `` number `` > ` | Yes | The z axis \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | The origin \[x, y, z\], in mm. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array ` of (` number `) | Yes | The x axis \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` z ` | ` array ` of (` number `) | Yes | The z axis \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 ### Exact Output JSON Schema

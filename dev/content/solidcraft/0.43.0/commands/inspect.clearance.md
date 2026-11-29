@@ -39,12 +39,12 @@ Find the solid bodies that overlap, and those closer than \`clearance\`, in worl
 
 #### Input JSON Schema type StringList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -162,15 +162,15 @@ What \`inspect.clearance\` returns.
 | --- | --- | --- | --- |
 | ` bodies ` | ` integer ` | Yes | How many solid bodies were checked. minimum: ` 0 `; format: ` "uint" ` |
 | ` ms ` | ` number ` | Yes | How long it took (ms). format: ` "double" ` |
-| ` near ` | ` array< `[` NearPair `](#output-json-schema-type-nearpair)` > ` | Yes | Pairs closer than \`clearance\`, nearest first; a pair in contact is at 0. |
+| ` near ` | ` array ` of ([` NearPair `](#output-json-schema-type-nearpair)) | Yes | Pairs closer than \`clearance\`, nearest first; a pair in contact is at 0. |
 | ` nearest ` | ` object ` | Yes | With \`nearest\`: each body of \`bodies\`, with its nearest others. |
-| ` overlaps ` | ` array< `[` Overlap `](#output-json-schema-type-overlap)` > ` | Yes | Pairs that share at least \`min\_volume\`. |
+| ` overlaps ` | ` array ` of ([` Overlap `](#output-json-schema-type-overlap)) | Yes | Pairs that share at least \`min\_volume\`. |
 | ` pairs_checked ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` pairs_pruned ` | ` integer ` | Yes | Pairs ruled out by their boxes. minimum: ` 0 `; format: ` "uint" ` |
 | ` pairs_reused ` | ` integer ` | Yes | Of those, the pairs measured by an earlier call: neither body changed or moved since. minimum: ` 0 `; format: ` "uint" ` |
 | ` truncated ` | ` boolean ` | Yes | Whether there were more pairs than one call measures. |
-| ` unchecked ` | ` array< `[` Unchecked `](#output-json-schema-type-unchecked)` > ` | Yes | Pairs whose overlap couldn't be worked out, and each mesh body, which isn't measured (\`b\` is then \`null\`). |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` unchecked ` | ` array ` of ([` Unchecked `](#output-json-schema-type-unchecked)) | Yes | Pairs whose overlap couldn't be worked out, and each mesh body, which isn't measured (\`b\` is then \`null\`). |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` near `
@@ -202,8 +202,8 @@ Two bodies closer than \`clearance\`.
 | ` a ` | ` string ` | Yes |  |
 | ` b ` | ` string ` | Yes |  |
 | ` distance_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` from ` | ` array< `` number `` > ` | Yes | The nearest point on \`a\`. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` to ` | ` array< `` number `` > ` | Yes | The nearest point on \`b\`. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` from ` | ` array ` of (` number `) | Yes | The nearest point on \`a\`. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` to ` | ` array ` of (` number `) | Yes | The nearest point on \`b\`. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` exact ` | ` boolean \| null ` | No | \`false\` when measured on the meshes; absent when measured on the exact faces and edges. |
 | ` overlap_mm3 ` | ` number \| null ` | No | For a contact: the volume they share, below \`min\_volume\` (mm³). format: ` "double" ` |
 
@@ -232,7 +232,7 @@ Two bodies that overlap.
 | ` area_mm2 ` | ` number ` | Yes | The area of the shared volume's surface (mm²). format: ` "double" ` |
 | ` b ` | ` string ` | Yes |  |
 | ` bbox ` | [` OverlapBounds `](#output-json-schema-type-overlapbounds) | Yes |  |
-| ` center ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` volume_mm3 ` | ` number ` | Yes | The volume they share (mm³). format: ` "double" ` |
 
 
@@ -244,8 +244,8 @@ A box, by its corners.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Output JSON Schema type Unchecked

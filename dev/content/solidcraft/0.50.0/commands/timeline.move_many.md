@@ -32,7 +32,7 @@ Move features and folders (with everything in them) to a place in the timeline a
 
 #### Input JSON Schema type FeatureList
 
-` array< `[` FeatureRef `](#input-json-schema-type-featureref)` > `
+` array ` of ([` FeatureRef `](#input-json-schema-type-featureref))
 
 Features, each by id or name. minItems: ` 0 `; maxItems: ` 10000 `
 
@@ -54,7 +54,7 @@ A timeline folder, by id. minimum: ` 0 `
 
 #### Input JSON Schema type FolderIds
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 Timeline folder ids. maxItems: ` 10000 `
 
@@ -172,12 +172,12 @@ What \`timeline.move\_many\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` features ` | ` array< `` integer `` > ` | Yes | The features moved, by id, in the order they now have: those given and those of the folders, each once. |
+| ` features ` | ` array ` of (` integer `) | Yes | The features moved, by id, in the order they now have: those given and those of the folders, each once. |
 | ` group ` | ` integer \| null ` | Yes | The folder they are in now, by id; \`null\` at the top level. minimum: ` 0 `; format: ` "uint64" ` |
-| ` groups ` | ` array< `` integer `` > ` | Yes | The folders moved, by id. |
+| ` groups ` | ` array ` of (` integer `) | Yes | The folders moved, by id. |
 | ` position ` | ` integer ` | Yes | The slot asked for, as a whole number of at least 0. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` features `

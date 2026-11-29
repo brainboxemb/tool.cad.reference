@@ -59,7 +59,7 @@ What \`component.metadata\` returns.
 | ` properties ` | ` object ` | Yes | The free properties, \`\{name: text\}\`. Empty for the design. |
 | ` revision ` | ` string \| null ` | Yes | The revision, or null when it has none. |
 | ` bom_type ` | ` string \| null ` | No | \`normal\`, \`phantom\`, \`reference\`, \`purchased\` or \`inseparable\`. Not given for the design. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

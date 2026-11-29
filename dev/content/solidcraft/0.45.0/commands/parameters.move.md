@@ -90,8 +90,8 @@ What \`parameters.move\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes |  |
-| ` order ` | ` array< `` string `` > ` | Yes | The user parameters' names, in their new order. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` order ` | ` array ` of (` string `) | Yes | The user parameters' names, in their new order. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` order `

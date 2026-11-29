@@ -59,10 +59,10 @@ What \`parameters.list\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` count ` | ` integer ` | Yes | How many there are. minimum: ` 0 `; format: ` "uint" ` |
-| ` cycles ` | ` array< `` string `` > ` | Yes | The names whose expressions refer to themselves, directly or through others. |
-| ` parameters ` | ` array< `[` ParameterRow `](#output-json-schema-type-parameterrow)` > ` | Yes | The parameters listed, favourites first. |
+| ` cycles ` | ` array ` of (` string `) | Yes | The names whose expressions refer to themselves, directly or through others. |
+| ` parameters ` | ` array ` of ([` ParameterRow `](#output-json-schema-type-parameterrow)) | Yes | The parameters listed, favourites first. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` cycles `
@@ -95,8 +95,8 @@ One row of the parameters table.
 | ` name ` | ` string ` | Yes |  |
 | ` source ` | ` string ` | Yes | \`user\`, \`sketch\` (a dimension) or \`feature\` (a feature's named input). |
 | ` unit ` | ` string ` | Yes | Its unit; \`""\` for none, \`text\` for a text parameter. |
-| ` used_by ` | ` array< `` string `` > ` | Yes | The names whose expressions use it. |
-| ` uses ` | ` array< `` string `` > ` | Yes | The names its expression uses. |
+| ` used_by ` | ` array ` of (` string `) | Yes | The names whose expressions use it. |
+| ` uses ` | ` array ` of (` string `) | Yes | The names its expression uses. |
 | ` value ` | ` number \| null ` | Yes | Its value in mm for a length and degrees for an angle, whatever its own unit; \`null\` if it can't be worked out (a text parameter has none). format: ` "double" ` |
 | ` feature ` | ` string \| null ` | No | For a feature input: the feature. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |

@@ -48,10 +48,10 @@ What \`file.gerber\_files\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` files ` | ` array< `[` SetFileInfo `](#output-json-schema-type-setfileinfo)` > ` | Yes | The Gerber and Excellon files found; other files are left out. |
+| ` files ` | ` array ` of ([` SetFileInfo `](#output-json-schema-type-setfileinfo)) | Yes | The Gerber and Excellon files found; other files are left out. |
 | ` name ` | ` string ` | Yes | The board's default name: the zip's or the folder's. |
 | ` source ` | ` string ` | Yes | The zip or folder read. |
-| ` warnings ` | ` array< `` string `` > ` | Yes | What was noticed, such as two files for one layer. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What was noticed, such as two files for one layer. |
 | ` finish ` | ` string \| null ` | No | The finish the job file gives, when it is one the import draws (\`hasl\` or \`enig\`). |
 | ` thickness ` | ` number \| null ` | No | The board's thickness the job file gives, in mm. format: ` "double" ` |
 

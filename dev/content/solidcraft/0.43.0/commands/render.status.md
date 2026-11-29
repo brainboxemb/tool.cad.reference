@@ -175,7 +175,7 @@ Render Progress for a job: its status and the shot queue.
 | ` resolved ` | ` object ` | Yes | The backend and executor the request resolved to, and their limits. |
 | ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. minimum: ` 0 `; format: ` "uint64" ` |
 | ` textures ` | ` object \| null ` | Yes | The textures it uploaded, or \`null\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 #### Output JSON Schema type QueueReply
@@ -187,7 +187,7 @@ Render Progress without a job: the shot queue only.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` queue ` | [` RenderQueueState `](#output-json-schema-type-renderqueuestate) | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 #### Output JSON Schema type RenderJob

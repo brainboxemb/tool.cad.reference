@@ -82,7 +82,7 @@ What \`browser.rename\_group\` returns.
 | --- | --- | --- | --- |
 | ` group ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The name now, without surrounding spaces. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

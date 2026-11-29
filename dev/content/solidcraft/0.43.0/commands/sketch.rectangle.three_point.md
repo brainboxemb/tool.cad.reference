@@ -33,11 +33,11 @@ Draw a rectangle from one edge and a point on the opposite edge, at any angle.
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -166,11 +166,11 @@ What a drawing command returns for a line, a circle, an arc or a slot.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array< `` string `` > ` | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |
-| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the curves drawn, in order. |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added besides the curves' own: a coincident for a point that landed on an existing one, a point on the curve for a point that was given by id, a radius for a size given as an expression, what \`infer\` added. |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves drawn, in order. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `
@@ -200,11 +200,11 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array< `` string `` > ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array< `` string `` > ` | Yes | Curve ids. |
-| ` dimensions ` | ` array< `` string `` > ` | Yes | Dimension ids. |
-| ` points ` | ` array< `` string `` > ` | Yes | Point ids. |
-| ` wires ` | ` array< `` string `` > ` | No | The ids of 3D curves, when the command made any. |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
 
 
 ### Exact Output JSON Schema

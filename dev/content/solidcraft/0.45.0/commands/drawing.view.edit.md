@@ -37,11 +37,11 @@ Which way the view looks: a named view (front when not given; iso is iso\_front\
 
 - ` anyOf 1 ` — ` string `: enum: ` ["front", "back", "top", "bottom", "left", "right", "iso_front_right", "iso_front_left", "iso_back_right", "iso_back_left", "iso"] `
 - ` anyOf 2 ` — ` object `
-    - ` direction ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` direction ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
-    - ` origin ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` origin ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
-    - ` up ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` up ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
 
 #### Input JSON Schema type DrawingViewId
@@ -83,7 +83,7 @@ An ISO 128 line group, by its wide line in millimetres. enum: ` ["0.25", "0.35",
 Where a saved view's centre sits on its sheet, in paper millimetres.
 
 - ` oneOf 1 ` — ` object `: At this point of the sheet, from its lower-left corner.
-    - ` at ` — ` array< `` number `` > ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` at ` — ` array ` of (` number `) (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
 - ` oneOf 2 ` — ` object `: Lined up with its parent, this far along the free axis (a projected view only).
     - ` aligned ` — ` number ` (required in this object): format: ` "double" `
@@ -96,7 +96,7 @@ What a view draws: occurrence paths from the design's root, each the subtree it 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` occurrences ` | ` array< `` array< `` integer `` > `` > ` | Yes |  |
+| ` occurrences ` | ` array ` of (` array ` of (` integer `)) | Yes |  |
 
 
 #### Input JSON Schema type TangentEdges
@@ -126,17 +126,17 @@ Which state of the assembly the view draws: "assembled" (as the design places it
 
 #### Input JSON Schema type ViewPose
 
-` string ` \| ` array< `` object `` > ` \| ` object `
+` string ` \| ` array ` of (` object `) \| ` object `
 
 The position of its assembly the view draws: "designed" (as the design places its parts), some of the design's joints at values of their own, driven as \`joint.drive\` drives them (limits, closed loops and motion links alike), or a step of one of its motion studies, driven as \`motion.play\` drives it. A study step follows the study when it changes. The design never changes.
 
 - ` oneOf 1 ` — ` string `: enum: ` ["designed"] `
-- ` oneOf 2 ` — ` array< `` object `` > `: minItems: ` 1 `; maxItems: ` 64 `
+- ` oneOf 2 ` — ` array ` of (` object `): minItems: ` 1 `; maxItems: ` 64 `
     - ` Array item ` — ` object `
         - ` joint ` — ` string ` \| ` integer ` (required in this object): The joint, by its id or name.
             - ` oneOf 1 ` — ` string `
             - ` oneOf 2 ` — ` integer `: minimum: ` 0 `
-        - ` values ` — ` array< `` number ` \| ` string `` > ` (required in this object): Its values in the order \`joint.drive\` takes them: degrees and millimetres, numbers or expressions. minItems: ` 1 `; maxItems: ` 6 `
+        - ` values ` — ` array ` of (` number ` \| ` string `) (required in this object): Its values in the order \`joint.drive\` takes them: degrees and millimetres, numbers or expressions. minItems: ` 1 `; maxItems: ` 6 `
             - ` Array item ` — ` number ` \| ` string `
                 - Further nesting: see exact JSON Schema.
 - ` oneOf 3 ` — ` object `
@@ -676,11 +676,11 @@ What \`drawing.view.edit\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` changed ` | ` array< `` string `` > ` | Yes | The fields the edit changed. |
-| ` followers ` | ` array< `` string `` > ` | Yes | The other views whose resolved settings changed with it: the views projected from it. |
+| ` changed ` | ` array ` of (` string `) | Yes | The fields the edit changed. |
+| ` followers ` | ` array ` of (` string `) | Yes | The other views whose resolved settings changed with it: the views projected from it. |
 | ` view ` | ` string ` | Yes |  |
-| ` outside ` | ` array< `[` OutsideResult `](#output-json-schema-type-outsideresult)` > ` | No | It and the views lined up with it, when the edit moved it or changed its size and their boundary leaves the sheet's drawing space or lies over its title block; none is moved back in. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | It and the views lined up with it, when the edit moved it or changed its size and their boundary leaves the sheet's drawing space or lies over its title block; none is moved back in. |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` changed `
@@ -709,8 +709,8 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type OutsideResult

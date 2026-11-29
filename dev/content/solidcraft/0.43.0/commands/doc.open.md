@@ -297,10 +297,10 @@ What \`doc.open\` says about a design a newer SolidCraft saved.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` format ` | ` integer ` | Yes | The design file format it was saved in. minimum: ` 0 `; format: ` "uint32" ` |
-| ` not_understood ` | ` array< `` string `` > ` | Yes | What this version couldn't read, by name; saving keeps it. |
+| ` not_understood ` | ` array ` of (` string `) | Yes | What this version couldn't read, by name; saving keeps it. |
 | ` notice ` | ` string ` | Yes | What to tell the user. |
 | ` reads_up_to ` | ` integer ` | Yes | The newest format this version reads. minimum: ` 0 `; format: ` "uint32" ` |
-| ` unknown_changes ` | ` array< `` string `` > ` | Yes | The format changes it names that this version doesn't know. |
+| ` unknown_changes ` | ` array ` of (` string `) | Yes | The format changes it names that this version doesn't know. |
 
 
 #### Output JSON Schema type OpenElsewhere
@@ -331,7 +331,7 @@ What \`doc.open\` returns for a design.
 | ` path ` | ` string ` | Yes | The file opened. |
 | ` newer_file ` | [` NewerFileReport `](#output-json-schema-type-newerfilereport) \| ` null ` | No | Only when a newer SolidCraft saved the design: it opened all the same, and what this version can't read is named here and kept by saving. |
 | ` open_elsewhere ` | [` OpenElsewhere `](#output-json-schema-type-openelsewhere) \| ` null ` | No | Only when another SolidCraft has the design open (its lock file is fresh). |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` read_only ` | ` boolean \| null ` | No | Only with \`read\_only\`: true. |
 | ` signature ` | [` SignatureReport `](#output-json-schema-type-signaturereport) \| ` null ` | No | With \`verify: true\`, when the file carries a signature: what verification found. |
 | ` warnings ` | ` array \| null ` | No | Only with \`newer\_file\`: its notice, then a line for each part this version didn't read. |
@@ -354,7 +354,7 @@ What \`doc.open\` returns for a \`.dxf\` or \`.svg\` drawing: what \`sketch.inse
 | ` path ` | ` string ` | Yes | The file opened. |
 | ` sketch ` | ` integer ` | Yes | The sketch that holds the drawing. minimum: ` 0 `; format: ` "uint64" ` |
 | ` texts ` | ` integer ` | Yes | How many texts were added. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 #### Output JSON Schema type OpenedFile
@@ -365,14 +365,14 @@ What \`doc.open\` returns for a STEP, IGES, FreeCAD, Rhino, 3MF, STL, OBJ or glT
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | The bodies the file made, by name. |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies the file made, by name. |
 | ` component ` | ` integer ` | Yes | The component made for the file (its id); it is the one being worked in. minimum: ` 0 `; format: ` "uint64" ` |
 | ` component_name ` | ` string ` | Yes | The component's name. |
 | ` errors ` | ` integer ` | Yes | How many of them failed to evaluate. minimum: ` 0 `; format: ` "uint" ` |
 | ` features ` | ` integer ` | Yes | How many features the design has. minimum: ` 0 `; format: ` "uint" ` |
 | ` occurrence ` | ` integer \| null ` | Yes | The component's occurrence in the design; null when it has none. minimum: ` 0 `; format: ` "uint64" ` |
 | ` path ` | ` string ` | Yes | The file opened. |
-| ` warnings ` | ` array< `` string `` > ` | Yes | What the reading could not carry over. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the reading could not carry over. |
 | ` board_path ` | ` string \| null ` | No | A KiCad PCB opened from a project file: the board file that was read. |
 | ` board_solid ` | ` boolean \| null ` | No | A KiCad PCB whose substrate came in as a solid rather than a mesh. |
 | ` content_sha256 ` | ` string \| null ` | No | STEP and IGES only: the SHA-256 of the file's exact bytes, as lower-case hex. |
@@ -381,7 +381,7 @@ What \`doc.open\` returns for a STEP, IGES, FreeCAD, Rhino, 3MF, STL, OBJ or glT
 | ` history ` | ` string \| null ` | No | A FreeCAD file only: \`"features"\` when its sketches and features were rebuilt; absent when its solids came in as one Import feature. |
 | ` import_reused ` | ` boolean \| null ` | No | STEP and IGES only: true when an unchanged earlier import was reused from the local saved-model cache, false when the file was imported afresh. |
 | ` moved_to_origin ` | ` array \| null ` | No | A mesh file opened with \`origin\`: the shift \[x, y, z\] that moved it to the origin. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` rigid_joints ` | ` integer \| null ` | No | How many rigid joints hold those together; only when there are subcomponents. minimum: ` 0 `; format: ` "uint" ` |
 | ` stand_up ` | ` integer \| null ` | No | Only when \`up\` turned the file Y up to Z up: the occurrence that was turned. minimum: ` 0 `; format: ` "uint64" ` |
 | ` subcomponents ` | ` integer \| null ` | No | How many components below it an assembly's parts and sub-assemblies made; only when there are some. minimum: ` 0 `; format: ` "uint" ` |
@@ -403,8 +403,8 @@ What \`doc.open\` returns for a point cloud file.
 | ` path ` | ` string ` | Yes | The file opened. |
 | ` points ` | ` integer ` | Yes | How many points were kept. minimum: ` 0 `; format: ` "uint" ` |
 | ` source_points ` | ` integer ` | Yes | How many points the file has. minimum: ` 0 `; format: ` "uint64" ` |
-| ` warnings ` | ` array< `` string `` > ` | Yes | What the reading could not carry over. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the reading could not carry over. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 #### Output JSON Schema type SignatureRecord
@@ -432,7 +432,7 @@ What a signature check found: the reply of \`file.verify\`, and part of \`doc.op
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` records ` | ` array< `[` SignatureRecord `](#output-json-schema-type-signaturerecord)` > ` | Yes | The records, oldest first; the last is the newest save. |
+| ` records ` | ` array ` of ([` SignatureRecord `](#output-json-schema-type-signaturerecord)) | Yes | The records, oldest first; the last is the newest save. |
 | ` status ` | ` string ` | Yes | \`unsigned\`, \`valid\`, \`not\_covered\`, \`invalid\` or \`unsupported\`. |
 | ` truncated ` | ` boolean ` | Yes | Older records were dropped: the history is incomplete but the newest record names this file's first record. |
 | ` reason ` | ` string \| null ` | No | Why the signature is invalid or unsupported. |

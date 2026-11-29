@@ -32,8 +32,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` grants ` | ` array< `[` StoredGrant `](#output-json-schema-type-storedgrant)` > ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` grants ` | ` array ` of ([` StoredGrant `](#output-json-schema-type-storedgrant)) | Yes |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` grants `
@@ -79,8 +79,8 @@ What the user approved for one plugin.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` command_groups ` | ` array< `` string `` > ` | Yes |  |
-| ` folders ` | ` array< `[` FileGrant `](#output-json-schema-type-filegrant)` > ` | Yes |  |
+| ` command_groups ` | ` array ` of (` string `) | Yes |  |
+| ` folders ` | ` array ` of ([` FileGrant `](#output-json-schema-type-filegrant)) | Yes |  |
 | ` id ` | ` string ` | Yes |  |
 | ` package_hash ` | ` string \| null ` | Yes | The exact manifest and component approved (\`approval\` of \`plugin.install\`); none for a record from before approvals were bound to a package, which needs approval again. |
 | ` status ` | [` GrantStatus `](#output-json-schema-type-grantstatus) | Yes |  |

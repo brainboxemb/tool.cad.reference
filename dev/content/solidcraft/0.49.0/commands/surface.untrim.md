@@ -19,7 +19,7 @@ Remove a face's holes, or restore its outer boundary, as a surface body; the fac
 | ` face ` | ` object ` | Yes | The face to untrim: \`body\`, by name, and \`point\`, a point on the face. |
 | ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
 | ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
-| ` holes ` | ` string ` \| ` array< `[` Point3 `](#input-json-schema-type-point3)` > ` \| ` null ` \| ` null ` | No |  |
+| ` holes ` | ` string ` \| ` array ` of ([` Point3 `](#input-json-schema-type-point3)) \| ` null ` \| ` null ` | No |  |
 | ` in_place ` | ` boolean \| null ` | No | True: untrim a surface body's face where it is, not as a copy. A solid's face is always copied out. Default: false. default: ` null ` |
 | ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
 | ` outer ` | ` boolean \| null ` | No | True: restore the outer boundary to the surface's natural bounds (a free-form surface's own, an analytic surface's span of the face). Default: false. default: ` null ` |
@@ -38,9 +38,9 @@ Remove a face's holes, or restore its outer boundary, as a surface body; the fac
 
 ### Structure: ` holes `
 
-- ` anyOf 1 ` — ` string ` \| ` array< `[` Point3 `](#input-json-schema-type-point3)` > ` \| ` null `: The holes to remove: "all" (the default), or points on their inner loops (at most 10 000). An empty list removes none, for \`outer\` alone.
+- ` anyOf 1 ` — ` string ` \| ` array ` of ([` Point3 `](#input-json-schema-type-point3)) \| ` null `: The holes to remove: "all" (the default), or points on their inner loops (at most 10 000). An empty list removes none, for \`outer\` alone.
     - ` anyOf 1 ` — ` string `: enum: ` ["all"] `
-    - ` anyOf 2 ` — ` array< `[` Point3 `](#input-json-schema-type-point3)` > `: maxItems: ` 10000 `
+    - ` anyOf 2 ` — ` array ` of ([` Point3 `](#input-json-schema-type-point3)): maxItems: ` 10000 `
         - ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
     - ` anyOf 3 ` — ` null `
 - ` anyOf 2 ` — ` null `
@@ -54,11 +54,11 @@ Remove a face's holes, or restore its outer boundary, as a surface body; the fac
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -67,12 +67,12 @@ A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
 #### Input JSON Schema type StringList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -255,17 +255,17 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array< `` string `` > ` | Yes | The bodies the feature made. |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
 | ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

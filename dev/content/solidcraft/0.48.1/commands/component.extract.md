@@ -74,16 +74,16 @@ What \`component.extract\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | The component's bodies, by name. |
+| ` bodies ` | ` array ` of (` string `) | Yes | The component's bodies, by name. |
 | ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` copies ` | ` array< `[` CopyInfo `](#output-json-schema-type-copyinfo)` > ` | Yes | Components that build the same bodies (see \`component.replace\_with\_link\`). |
+| ` copies ` | ` array ` of ([` CopyInfo `](#output-json-schema-type-copyinfo)) | Yes | Components that build the same bodies (see \`component.replace\_with\_link\`). |
 | ` feature ` | ` integer ` | Yes | The Import feature that now holds its bodies, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` file ` | ` string ` | Yes | The file written. |
-| ` notices ` | ` array< `` string `` > ` | Yes | What stays behind in this design. |
+| ` notices ` | ` array ` of (` string `) | Yes | What stays behind in this design. |
 | ` path ` | ` string ` | Yes | The file as the link stores it. |
-| ` warnings ` | ` array< `` string `` > ` | Yes | Joints to check. |
+| ` warnings ` | ` array ` of (` string `) | Yes | Joints to check. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

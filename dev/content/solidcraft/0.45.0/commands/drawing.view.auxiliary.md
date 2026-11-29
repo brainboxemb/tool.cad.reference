@@ -20,7 +20,7 @@ What \`drawing.view.auxiliary\` takes: its parent, the edge or the face it looks
 | ` edge ` | [` DrawingDimensionEdge `](#input-json-schema-type-drawingdimensionedge) | No | A straight edge the parent shows as a line: the view looks square to it, so it shows at its true length. |
 | ` face ` | [` DrawingDimensionFace `](#input-json-schema-type-drawingdimensionface) | No | A flat face the parent shows edge-on: the view looks along its normal, so it shows at its true shape. |
 | ` place ` | [` PlaceParam `](#input-json-schema-type-placeparam) | No | Where its centre goes: \`\{at: \[x, y\]\}\` only (when not given, lined up with its parent, its boundary a gap past the parent's). |
-| ` toward ` | ` array< `` number `` > ` | No | The side of its parent it sits on, a direction on paper \`\[dx, dy\]\` (when not given, the side away from the middle of what the parent shows). minItems: ` 2 `; maxItems: ` 2 ` |
+| ` toward ` | ` array ` of (` number `) | No | The side of its parent it sits on, a direction on paper \`\[dx, dy\]\` (when not given, the side away from the middle of what the parent shows). minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` toward `
@@ -31,21 +31,21 @@ What \`drawing.view.auxiliary\` takes: its parent, the edge or the face it looks
 
 #### Input JSON Schema type DrawingDimensionEdge
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 An edge: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
 #### Input JSON Schema type DrawingDimensionFace
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A face: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's faces as the model lists them), with path? as an edge's.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
@@ -63,7 +63,7 @@ A view's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjk
 Where a saved view's centre sits on its sheet, in paper millimetres.
 
 - ` oneOf 1 ` — ` object `: At this point of the sheet, from its lower-left corner.
-    - ` at ` — ` array< `` number `` > ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` at ` — ` array ` of (` number `) (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
 - ` oneOf 2 ` — ` object `: Lined up with its parent, this far along the free axis (a projected view only).
     - ` aligned ` — ` number ` (required in this object): format: ` "double" `
@@ -200,8 +200,8 @@ What \`drawing.view.base\`, \`drawing.view.projected\`, \`drawing.view.auxiliary
 | ` sheet ` | ` string ` | Yes |  |
 | ` view ` | ` string ` | Yes | The new view. |
 | ` letter ` | ` string \| null ` | No | The letter it was given, placed apart from its projection place. |
-| ` outside ` | ` array< `[` OutsideResult `](#output-json-schema-type-outsideresult)` > ` | No | It, when its boundary leaves the sheet's drawing space; it isn't moved back in. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | It, when its boundary leaves the sheet's drawing space; it isn't moved back in. |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` outside `
@@ -222,8 +222,8 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type OutsideResult

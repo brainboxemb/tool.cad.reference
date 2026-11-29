@@ -23,7 +23,7 @@ Sets the purge volumes of pairs of materials by hand, or resets pairs to their c
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "set_purge_volumes" ` | Yes |  |
-| ` volumes ` | ` array< `` object `` > ` | Yes | One entry per pair; minItems: ` 1 ` |
+| ` volumes ` | ` array ` of (` object `) | Yes | One entry per pair; minItems: ` 1 ` |
 
 
 ### Structure: ` volumes `

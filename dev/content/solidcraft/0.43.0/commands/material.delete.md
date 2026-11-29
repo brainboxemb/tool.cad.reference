@@ -72,10 +72,10 @@ What \`material.delete\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | The bodies that used it. |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that used it. |
 | ` deleted ` | ` string ` | Yes | The deleted material's name. |
 | ` replaced_by ` | ` string \| null ` | Yes | The material its bodies and configuration cells now use; \`null\` when it wasn't in use. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

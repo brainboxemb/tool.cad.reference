@@ -50,7 +50,7 @@ A number (degrees for an angle, mm for a distance; below 1e9 in size), or an exp
 
 #### Input JSON Schema type JointValues
 
-` array< `[` JointValue `](#input-json-schema-type-jointvalue)` > `
+` array ` of ([` JointValue `](#input-json-schema-type-jointvalue))
 
 A list of values, one for each of the joint's coordinates in order (the angle first for a cylindrical joint). Angles in degrees, distances in mm, or expressions.
 
@@ -177,8 +177,8 @@ What \`joint.drive\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` conflicts ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes | The joints that disagree with the placement found through others. |
-| ` errors ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
 | ` joint ` | ` integer ` | Yes | The joint driven, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` moved ` | ` boolean ` | Yes | Whether any occurrence moved. |
 | ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | The bodies that touched, when contact stopped the drive short; \`null\` otherwise. |
@@ -188,7 +188,7 @@ What \`joint.drive\` returns.
 | ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
 | ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
 | ` held ` | ` array \| null ` | No | Each driven value that ended up elsewhere than asked, and why. Left out when there is none. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` reason ` | ` string \| null ` | No | Why the joint can move nothing: it is suppressed, its origins are lost, its chain joins nothing grounded, or, when nothing moved, the first held value's reason. |
 | ` requested ` | ` array \| null ` | No | The values asked for, in the same form as \`values\`. |
 | ` stopped_by_budget ` | [` BudgetStop `](#output-json-schema-type-budgetstop) \| ` null ` | No | With \`stop\_at\_budget\`: the budget that stopped the drive short; left out otherwise. |

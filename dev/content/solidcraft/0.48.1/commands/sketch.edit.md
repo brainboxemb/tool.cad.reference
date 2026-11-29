@@ -120,7 +120,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` sketching_view ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `

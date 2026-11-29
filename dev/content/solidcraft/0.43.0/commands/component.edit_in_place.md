@@ -85,8 +85,8 @@ What \`component.edit\_in\_place\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` path ` | ` array< `` integer `` > ` | Yes | The placement it is edited at. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` path ` | ` array ` of (` integer `) | Yes | The placement it is edited at. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` queued ` | ` boolean ` | No | In the app window, asked while the design's agent is in its turn: the part opens once the turn ends (Stop cancels it). |
 
 

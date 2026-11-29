@@ -147,7 +147,7 @@ What \`pointcloud.deviation\` returns. The statistics cover the measured points 
 | ` cloud_points ` | ` integer ` | Yes | How many points the cloud has. minimum: ` 0 `; format: ` "uint" ` |
 | ` faces ` | ` array \| null ` | Yes | The faces measured against, or \`null\` for every face. |
 | ` failed ` | ` integer ` | Yes | How many of them could not be measured: \`sampled\` = \`measured\` + \`failed\`. minimum: ` 0 `; format: ` "uint" ` |
-| ` failures ` | ` array< `[` DeviationFailure `](#output-json-schema-type-deviationfailure)` > ` | Yes | The first points that could not be measured (at most 100), with the reason. |
+| ` failures ` | ` array ` of ([` DeviationFailure `](#output-json-schema-type-deviationfailure)) | Yes | The first points that could not be measured (at most 100), with the reason. |
 | ` inside ` | ` integer \| null ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` max_abs_mm ` | ` number \| null ` | Yes | The largest distance without its sign among the measured points (mm). It is a sampled maximum: a point not in the cloud, or not sampled, may lie farther. format: ` "double" ` |
 | ` mean_abs_mm ` | ` number \| null ` | Yes | The mean of the distances without their sign (mm). format: ` "double" ` |
@@ -162,13 +162,13 @@ What \`pointcloud.deviation\` returns. The statistics cover the measured points 
 | ` sign_convention ` | ` string \| null ` | Yes | What the sign means, or \`null\` for unsigned distances. |
 | ` signed ` | ` boolean ` | Yes | Whether the distances carry a sign. |
 | ` tolerance_mm ` | ` number ` | Yes | The tolerance used (mm). format: ` "double" ` |
-| ` warnings ` | ` array< `` string `` > ` | Yes | What makes the result less certain or less complete. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What makes the result less certain or less complete. |
 | ` within_tolerance ` | ` integer ` | Yes | How many measured points lie within \`tolerance\_mm\` of the body. minimum: ` 0 `; format: ` "uint" ` |
 | ` within_tolerance_fraction ` | ` number \| null ` | Yes | \`within\_tolerance\` / \`measured\`. format: ` "double" ` |
-| ` worst ` | ` array< `[` DeviationPoint `](#output-json-schema-type-deviationpoint)` > ` | Yes | The farthest measured points, farthest first. |
+| ` worst ` | ` array ` of ([` DeviationPoint `](#output-json-schema-type-deviationpoint)) | Yes | The farthest measured points, farthest first. |
 | ` distances ` | ` array \| null ` | No | With \`per\_point\`: one distance per sampled point, in order (mm, signed as \`signed\` says), \`null\` for a point that could not be measured. Otherwise absent. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` distances `
@@ -218,10 +218,10 @@ One measured point.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` closest ` | ` array< `` number `` > ` | Yes | The closest point on the body's faces (mm). minItems: ` 3 `; maxItems: ` 3 ` |
+| ` closest ` | ` array ` of (` number `) | Yes | The closest point on the body's faces (mm). minItems: ` 3 `; maxItems: ` 3 ` |
 | ` distance_mm ` | ` number ` | Yes | The distance from \`point\` to \`closest\` (mm), with the sign of \`sign\_convention\` when the result is signed. format: ` "double" ` |
 | ` index ` | ` integer ` | Yes | The point's index in the cloud. minimum: ` 0 `; format: ` "uint" ` |
-| ` point ` | ` array< `` number `` > ` | Yes | The point in the design (mm). minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array ` of (` number `) | Yes | The point in the design (mm). minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

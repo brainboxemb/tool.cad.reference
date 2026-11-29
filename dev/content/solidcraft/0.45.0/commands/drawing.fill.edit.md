@@ -41,8 +41,8 @@ Edit Sheet Fill
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` holes ` | ` array< `` array< `` string `` > `` > ` | Yes |  |
-| ` outer ` | ` array< `` string `` > ` | Yes |  |
+| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes |  |
+| ` outer ` | ` array ` of (` string `) | Yes |  |
 
 
 #### Input JSON Schema type Paint
@@ -170,7 +170,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` drawing ` | ` string ` | Yes |  |
-| ` fills ` | ` array< `[` Reading `](#output-json-schema-type-reading)` > ` | Yes |  |
+| ` fills ` | ` array ` of ([` Reading `](#output-json-schema-type-reading)) | Yes |  |
 
 
 ### Structure: ` fills `
@@ -187,8 +187,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` holes ` | ` array< `` array< `` string `` > `` > ` | Yes |  |
-| ` outer ` | ` array< `` string `` > ` | Yes |  |
+| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes |  |
+| ` outer ` | ` array ` of (` string `) | Yes |  |
 
 
 #### Output JSON Schema type Paint

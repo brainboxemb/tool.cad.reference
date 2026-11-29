@@ -51,7 +51,7 @@ What \`sketch.auto\_project\` returns.
 | --- | --- | --- | --- |
 | ` auto_project ` | ` boolean ` | Yes | Whether a sketch created on a face projects its edges now. |
 | ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -16,7 +16,7 @@ What \`drawing.balloon.add\` takes.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array< `` number `` > ` | Yes | The balloon's centre on paper, in millimetres from the view's centre. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | Yes | The balloon's centre on paper, in millimetres from the view's centre. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` edge ` | [` DrawingDimensionEdge `](#input-json-schema-type-drawingdimensionedge) | Yes | The edge its arrow points at, with \`path\`: the occurrences its body is placed through, from the top, which is the part the balloon numbers. |
 | ` view ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
 | ` parts_list ` | [` DrawingTableId `](#input-json-schema-type-drawingtableid) | No | The parts list it reads. Left out, its sheet's only one, else the drawing's only one. |
@@ -30,11 +30,11 @@ What \`drawing.balloon.add\` takes.
 
 #### Input JSON Schema type DrawingDimensionEdge
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 An edge: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
@@ -130,18 +130,18 @@ A balloon as the model has it now.
 | --- | --- | --- | --- |
 | ` balloon ` | ` string ` | Yes |  |
 | ` exact ` | ` boolean ` | Yes | Its edge was found by exact history. |
-| ` occurrence ` | ` array< `` integer `` > ` | Yes | The part it numbers: the ids of the occurrences its edge's body is placed through. |
+| ` occurrence ` | ` array ` of (` integer `) | Yes | The part it numbers: the ids of the occurrences its edge's body is placed through. |
 | ` record ` | ` not specified ` | Yes | The record, as the drawing saves it. |
 | ` row_status ` | ` string ` | Yes | \`ok\`, \`no\_list\`, \`reference\`, \`no\_row\`, \`not\_found\` or \`unread\` (its list's design can't be read). |
 | ` status ` | ` string ` | Yes | \`ok\`, \`ambiguous\`, \`suppressed\`, \`failed\` or \`lost\`. |
 | ` view ` | ` string ` | Yes |  |
-| ` candidates ` | ` array< `[` CandidateResult `](#output-json-schema-type-candidateresult)` > ` | No | What its edge's name finds when ambiguous, or the leads when lost: never taken but by a repair. |
-| ` choices ` | ` array< `` string `` > ` | No | With no parts list to go by, the ones it could name. |
+| ` candidates ` | ` array ` of ([` CandidateResult `](#output-json-schema-type-candidateresult)) | No | What its edge's name finds when ambiguous, or the leads when lost: never taken but by a repair. |
+| ` choices ` | ` array ` of (` string `) | No | With no parts list to go by, the ones it could name. |
 | ` item ` | ` string \| null ` | No | Its row's item in that list ("1.2"). |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` parts_list ` | ` string \| null ` | No | The parts list it reads. |
 | ` point ` | ` array \| null ` | No | Where its arrow ends, the middle of its edge, in the design's frame. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` warnings ` | ` array< `` string `` > ` | No |  |
+| ` warnings ` | ` array ` of (` string `) | No |  |
 | ` why ` | ` string \| null ` | No | Why it failed or is lost. |
 
 
@@ -182,7 +182,7 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
         - ` body ` — ` string ` (required in this object)
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
 - ` oneOf 2 ` — ` object `: A point where the named edges meet, in the design's frame.
-    - ` corner ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` corner ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
 - ` oneOf 3 ` — ` object `: A face, as \`\{body, index\}\` names it.
     - ` face ` — ` object ` (required in this object)

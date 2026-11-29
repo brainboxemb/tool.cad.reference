@@ -25,7 +25,7 @@ Keeps the model's annotations a view draws as the drawing's own annotations of t
 | ` cmd ` | ` "keep_drawing_model_items" ` | Yes |  |
 | ` drawing ` | ` string ` | Yes | The drawing: its id (D1) or name |
 | ` view ` | ` integer ` | Yes | The view by its id in the drawing (the drawing query lists them); minimum: ` 1 ` |
-| ` names ` | ` array< `` string `` > ` | No | The model's annotations by the names the drawing query lists; all of the view's when left out |
+| ` names ` | ` array ` of (` string `) | No | The model's annotations by the names the drawing query lists; all of the view's when left out |
 
 
 ### Structure: ` names `

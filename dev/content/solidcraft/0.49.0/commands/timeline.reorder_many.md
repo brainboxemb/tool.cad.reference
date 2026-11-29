@@ -26,7 +26,7 @@ Move several features together to one place in the timeline, as one block that k
 
 #### Input JSON Schema type FeatureListNonEmpty
 
-` array< `[` FeatureRef `](#input-json-schema-type-featureref)` > `
+` array ` of ([` FeatureRef `](#input-json-schema-type-featureref))
 
 Features, each by id or name. minItems: ` 1 `; maxItems: ` 10000 `
 
@@ -118,11 +118,11 @@ What \`timeline.reorder\_many\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` features ` | ` array< `` integer `` > ` | Yes | The features moved, by id, in the order they now have. |
+| ` features ` | ` array ` of (` integer `) | Yes | The features moved, by id, in the order they now have. |
 | ` position ` | ` integer ` | Yes | The slot asked for, at most the number of features the timeline holds. minimum: ` 0 `; format: ` "uint" ` |
 | ` broken ` | ` array \| null ` | No | With \`allow\_errors\`: the features the move broke; empty when it broke none. Absent otherwise. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` broken `

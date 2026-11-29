@@ -58,7 +58,7 @@ Finish keeps the model reply and reports the drawing-owned receiver as a sheet r
 | ` profiles ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` integer \| null ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 #### Output JSON Schema type Point
@@ -69,7 +69,7 @@ Finish keeps the model reply and reports the drawing-owned receiver as a sheet r
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` fixed ` | ` boolean ` | Yes |  |
 | ` id ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
@@ -83,13 +83,13 @@ Finish keeps the model reply and reports the drawing-owned receiver as a sheet r
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array< `` string `` > ` | Yes |  |
-| ` curves ` | ` array< `` string `` > ` | Yes |  |
+| ` constraints ` | ` array ` of (` string `) | Yes |  |
+| ` curves ` | ` array ` of (` string `) | Yes |  |
 | ` dof ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` drawing ` | ` string ` | Yes |  |
 | ` editing ` | ` boolean ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` points ` | ` array< `[` Point `](#output-json-schema-type-point)` > ` | Yes |  |
+| ` points ` | ` array ` of ([` Point `](#output-json-schema-type-point)) | Yes |  |
 | ` sheet ` | ` string ` | Yes |  |
 | ` sketch ` | ` string ` | Yes |  |
 | ` solved ` | ` boolean ` | Yes |  |

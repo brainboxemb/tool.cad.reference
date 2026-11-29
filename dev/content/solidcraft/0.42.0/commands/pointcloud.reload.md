@@ -70,7 +70,7 @@ What \`pointcloud.reload\` returns.
 | ` points ` | ` integer ` | Yes | How many points it has now. minimum: ` 0 `; format: ` "uint" ` |
 | ` segments ` | ` integer ` | Yes | How many segments it has now. minimum: ` 0 `; format: ` "uint" ` |
 | ` triangles ` | ` integer ` | Yes | How many triangles it has now. minimum: ` 0 `; format: ` "uint" ` |
-| ` warnings ` | ` array< `` string `` > ` | Yes | What could not be read from the file, or was thinned out of it. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What could not be read from the file, or was thinned out of it. |
 
 
 ### Structure: ` warnings `

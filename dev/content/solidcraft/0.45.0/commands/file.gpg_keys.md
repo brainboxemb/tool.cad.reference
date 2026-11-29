@@ -36,7 +36,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` available ` | ` boolean ` | Yes | Whether GnuPG was found on this computer. |
-| ` keys ` | ` array< `[` GpgKeyInfo `](#output-json-schema-type-gpgkeyinfo)` > ` | Yes |  |
+| ` keys ` | ` array ` of ([` GpgKeyInfo `](#output-json-schema-type-gpgkeyinfo)) | Yes |  |
 
 
 ### Structure: ` keys `

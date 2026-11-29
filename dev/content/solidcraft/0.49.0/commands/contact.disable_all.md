@@ -38,7 +38,7 @@ What \`contact.enable\_sets\`, \`contact.enable\_all\` and \`contact.disable\_al
 | ` enabled ` | ` boolean ` | Yes | Whether contact is on. |
 | ` all ` | ` boolean \| null ` | No | From \`contact.enable\_all\`: always true, every occurrence takes part. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

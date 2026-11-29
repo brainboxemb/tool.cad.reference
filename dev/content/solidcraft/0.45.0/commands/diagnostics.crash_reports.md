@@ -52,8 +52,8 @@ What \`diagnostics.crash\_reports\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` dir ` | ` string ` | Yes | The crash report folder on this computer. |
-| ` reports ` | ` array< `[` Summary `](#output-json-schema-type-summary)` > ` | Yes | The reports, newest first. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` reports ` | ` array ` of ([` Summary `](#output-json-schema-type-summary)) | Yes | The reports, newest first. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

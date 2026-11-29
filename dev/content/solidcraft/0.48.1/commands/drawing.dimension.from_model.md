@@ -78,10 +78,10 @@ What \`drawing.dimension.from\_model\` returns, each list in timeline order, the
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` added ` | ` array< `[` Added `](#output-json-schema-type-added)` > ` | Yes |  |
-| ` skipped ` | ` array< `[` Skipped `](#output-json-schema-type-skipped)` > ` | Yes |  |
+| ` added ` | ` array ` of ([` Added `](#output-json-schema-type-added)) | Yes |  |
+| ` skipped ` | ` array ` of ([` Skipped `](#output-json-schema-type-skipped)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` added `

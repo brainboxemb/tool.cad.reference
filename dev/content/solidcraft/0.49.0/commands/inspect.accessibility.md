@@ -33,11 +33,11 @@ An axis: X, Y or Z (any case), or a direction \[x, y, z\] that isn't zero.
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -129,7 +129,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` analysis ` | [` Analysis `](#output-json-schema-type-analysis) \| ` null ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` analysis `
@@ -156,7 +156,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 - ` oneOf 2 ` — ` object `
     - ` angle ` — ` number ` (required in this object): format: ` "double" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` pull ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` pull ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "draft" ` (required in this object)
 - ` oneOf 3 ` — ` object `
@@ -167,7 +167,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` type ` — ` "environment" ` (required in this object)
 - ` oneOf 5 ` — ` object `
-    - ` dir ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` dir ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` type ` — ` "access" ` (required in this object)

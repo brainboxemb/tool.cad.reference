@@ -23,13 +23,13 @@ Copies in rows and columns. Result: constraints (the pattern's id). Its referenc
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.rectangular_pattern" ` | Yes |  |
-| ` count ` | ` array< `` integer `` > ` | Yes | \[n1, n2\]; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` entities ` | ` array< `` string `` > ` | Yes | The originals (p\<n\>, c\<n\>) |
+| ` count ` | ` array ` of (` integer `) | Yes | \[n1, n2\]; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` entities ` | ` array ` of (` string `) | Yes | The originals (p\<n\>, c\<n\>) |
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` spacing ` | ` array< `` number \| string `` > ` | Yes | \[s1, s2\]: values, signed, not zero; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` direction ` | ` array< `` number `` > ` | No | The first direction; default: ` [1, 0] `; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` direction2 ` | ` array< `` number `` > ` | No | The second direction, not parallel to the first; default a quarter turn from the first; minItems: ` 2 `; maxItems: ` 2 ` |
-| ` symmetric ` | ` array< `` boolean `` > ` | No | Per direction: the originals in the middle (an odd count); minItems: ` 2 `; maxItems: ` 2 ` |
+| ` spacing ` | ` array ` of (` number \| string `) | Yes | \[s1, s2\]: values, signed, not zero; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` direction ` | ` array ` of (` number `) | No | The first direction; default: ` [1, 0] `; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` direction2 ` | ` array ` of (` number `) | No | The second direction, not parallel to the first; default a quarter turn from the first; minItems: ` 2 `; maxItems: ` 2 ` |
+| ` symmetric ` | ` array ` of (` boolean `) | No | Per direction: the originals in the middle (an odd count); minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 ### Structure: ` count `

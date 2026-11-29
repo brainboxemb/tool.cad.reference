@@ -54,7 +54,7 @@ What \`browser.visibility\` returns.
 | ` changed ` | ` integer \| null ` | No | How many targets were changed. Not given by an isolate. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` isolated ` | [` Isolated `](#output-json-schema-type-isolated) \| ` null ` | No | What an isolate kept. Only given by an isolate. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` isolated `
@@ -70,14 +70,14 @@ What \`browser.visibility\` returns.
 
 #### Output JSON Schema type Isolated
 
-` array< `` string `` > ` \| ` array< `` array< `` integer `` > `` > `
+` array ` of (` string `) \| ` array ` of (` array ` of (` integer `))
 
 What an isolate kept.
 
-- ` anyOf 1 ` — ` array< `` string `` > `: The bodies kept, by name (\`items\`).
+- ` anyOf 1 ` — ` array ` of (` string `): The bodies kept, by name (\`items\`).
     - ` Array item ` — ` string `
-- ` anyOf 2 ` — ` array< `` array< `` integer `` > `` > `: The placements kept, by occurrence path (\`paths\`).
-    - ` Array item ` — ` array< `` integer `` > `
+- ` anyOf 2 ` — ` array ` of (` array ` of (` integer `)): The placements kept, by occurrence path (\`paths\`).
+    - ` Array item ` — ` array ` of (` integer `)
         - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
 
 #### Output JSON Schema type VisibilityState
@@ -88,19 +88,19 @@ What the browser hides and shows, as the design saves it.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` hidden_bodies ` | ` array< `` string `` > ` | Yes | Bodies hidden, by name. |
-| ` hidden_occurrences ` | ` array< `` array< `` integer `` > `` > ` | Yes | Placements hidden with all their descendants, by occurrence path. |
-| ` hidden_origin ` | ` array< `` string `` > ` | Yes | Origin items and construction geometry hidden, by name. |
-| ` hidden_sketches ` | ` array< `` integer `` > ` | Yes | Sketches hidden, by feature id. |
-| ` shown_sketches ` | ` array< `` integer `` > ` | Yes | Finished sketches shown although a feature uses them, by feature id. |
+| ` hidden_bodies ` | ` array ` of (` string `) | Yes | Bodies hidden, by name. |
+| ` hidden_occurrences ` | ` array ` of (` array ` of (` integer `)) | Yes | Placements hidden with all their descendants, by occurrence path. |
+| ` hidden_origin ` | ` array ` of (` string `) | Yes | Origin items and construction geometry hidden, by name. |
+| ` hidden_sketches ` | ` array ` of (` integer `) | Yes | Sketches hidden, by feature id. |
+| ` shown_sketches ` | ` array ` of (` integer `) | Yes | Finished sketches shown although a feature uses them, by feature id. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` hidden_folders ` | ` array< `` string `` > ` | No | Browser folders and groups hidden themselves, by tree key. Present when there are any. |
-| ` hidden_joints ` | ` array< `` integer `` > ` | No | Joints whose glyphs are hidden, by id. Present when there are any. |
-| ` hidden_profiles ` | ` array< `` integer `` > ` | No | Sketches whose closed profiles are not shaded, by feature id. Present when there are any. |
-| ` locked_bodies ` | ` array< `` string `` > ` | No | Bodies locked in the browser, by name. Present when there are any. |
+| ` hidden_folders ` | ` array ` of (` string `) | No | Browser folders and groups hidden themselves, by tree key. Present when there are any. |
+| ` hidden_joints ` | ` array ` of (` integer `) | No | Joints whose glyphs are hidden, by id. Present when there are any. |
+| ` hidden_profiles ` | ` array ` of (` integer `) | No | Sketches whose closed profiles are not shaded, by feature id. Present when there are any. |
+| ` locked_bodies ` | ` array ` of (` string `) | No | Bodies locked in the browser, by name. Present when there are any. |
 | ` origin_hidden ` | ` boolean \| null ` | No | Whether the Origin folder is hidden. Present when set. |
-| ` shown_component_origins ` | ` array< `` array< `` integer `` > `` > ` | No | Component Origin folders explicitly shown, by occurrence path. Present when there are any. |
-| ` shown_dimensions ` | ` array< `` integer `` > ` | No | Sketches whose dimensions are shown, by feature id. Present when there are any. |
+| ` shown_component_origins ` | ` array ` of (` array ` of (` integer `)) | No | Component Origin folders explicitly shown, by occurrence path. Present when there are any. |
+| ` shown_dimensions ` | ` array ` of (` integer `) | No | Sketches whose dimensions are shown, by feature id. Present when there are any. |
 
 
 ### Exact Output JSON Schema

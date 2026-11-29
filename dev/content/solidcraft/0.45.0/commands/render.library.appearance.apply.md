@@ -16,7 +16,7 @@ Apply a library surface's or a Selene appearance's original scalar look (colour,
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | The bodies to give the look, by exact name: 1 to 256, each 1 to 1024 bytes without control characters. minItems: ` 1 `; maxItems: ` 256 ` |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies to give the look, by exact name: 1 to 256, each 1 to 1024 bytes without control characters. minItems: ` 1 `; maxItems: ` 256 ` |
 | ` id ` | ` string ` | Yes | The appearance: a surface (\`SURF-…\`) or a Selene appearance (\`SELENE-AP-…\`), as \`render.library.list\` gives its id. pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
 | ` variant ` | ` string ` | Yes | Always \`uniform\_opaque\`: the original scalar look as one opaque colour. enum: ` ["uniform_opaque"] ` |
 
@@ -79,9 +79,9 @@ What \`render.library.appearance.apply\` returns.
 | ` assignment ` | [` AppearanceAssignResult `](#output-json-schema-type-appearanceassignresult) | Yes | What \`appearance.assign\` reports for the bodies. |
 | ` engineering_properties_unchanged ` | ` boolean ` | Yes | Always true: the bodies' materials and physical properties are as they were. |
 | ` id ` | ` string ` | Yes | The appearance's id. |
-| ` omitted ` | ` array< `` string `` > ` | Yes | What the library's description of the appearance leaves out of this look. |
+| ` omitted ` | ` array ` of (` string `) | Yes | What the library's description of the appearance leaves out of this look. |
 | ` variant ` | ` string ` | Yes | Always \`uniform\_opaque\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` omitted `
@@ -103,10 +103,10 @@ What \`appearance.assign\` returns: the targets, and the look they got (\`null\`
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | Yes |  |
-| ` bodies ` | ` array< `` string `` > ` | Yes |  |
-| ` components ` | ` array< `` integer `` > ` | Yes | The components, by id. |
-| ` faces ` | ` array< `[` FaceSpot `](#output-json-schema-type-facespot)` > ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` bodies ` | ` array ` of (` string `) | Yes |  |
+| ` components ` | ` array ` of (` integer `) | Yes | The components, by id. |
+| ` faces ` | ` array ` of ([` FaceSpot `](#output-json-schema-type-facespot)) | Yes |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 #### Output JSON Schema type FaceSpot
@@ -118,7 +118,7 @@ A face with a look of its own: its body and the point on it the look was given a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes |  |
-| ` point ` | ` array< `` number `` > ` | Yes | \`\[x, y, z\]\` in mm. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array ` of (` number `) | Yes | \`\[x, y, z\]\` in mm. minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Output JSON Schema type LibraryLook
@@ -129,8 +129,8 @@ A library appearance's look, as \`render.library.appearance.apply\` hands it to 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | The bodies it was given to. |
-| ` color ` | ` array< `` integer `` > ` \| ` string ` | Yes | A surface's colour is \`\[r, g, b\]\` (0 to 255), a Selene appearance's \`"#rrggbb"\`. |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies it was given to. |
+| ` color ` | ` array ` of (` integer `) \| ` string ` | Yes | A surface's colour is \`\[r, g, b\]\` (0 to 255), a Selene appearance's \`"#rrggbb"\`. |
 | ` name ` | ` string ` | Yes | The appearance's id and name, at most 128 characters. |
 | ` opacity ` | ` number ` | Yes | Always 1: the look is opaque. |
 | ` pbr ` | ` object ` | Yes | The PBR response. |

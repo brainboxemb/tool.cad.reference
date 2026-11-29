@@ -49,7 +49,7 @@ A plugin's data in the open design.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` blobs ` | ` array< `[` BlobInfo `](#output-json-schema-type-blobinfo)` > ` | Yes |  |
+| ` blobs ` | ` array ` of ([` BlobInfo `](#output-json-schema-type-blobinfo)) | Yes |  |
 | ` document ` | ` not specified ` | Yes | The main document; \`null\` when there is none. |
 | ` format ` | ` integer \| null ` | Yes | The data's format number as saved; \`null\` when the design has none of this plugin's data. minimum: ` 0 `; format: ` "uint32" ` |
 | ` name ` | ` string ` | Yes | The plugin's name as its data records it ("" when unknown). |

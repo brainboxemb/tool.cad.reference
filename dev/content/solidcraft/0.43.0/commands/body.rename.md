@@ -32,7 +32,7 @@ A body's name. A placed copy's name (\`KB (K:2)\`) means the body it shows.
 
 #### Input JSON Schema type BodyNames
 
-` array< `` string `` > `
+` array ` of (` string `)
 
 Body names, as \`body\` takes one. The first body gets \`name\`, the next ones \`name (2)\`, \`name (3)\` and so on; a numbered name another body already has is skipped. minItems: ` 1 `; maxItems: ` 1000 `
 
@@ -114,8 +114,8 @@ What \`body.rename\` returns.
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body's name before (the body a placed copy's name shows); with \`bodies\`, the first one's. |
 | ` name ` | ` string ` | Yes | Its name now, without surrounding spaces. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` renamed ` | ` array< `[` RenamedBody `](#output-json-schema-type-renamedbody)` > ` | No | With \`bodies\`: each body's name before and after, in the order given. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` renamed ` | ` array ` of ([` RenamedBody `](#output-json-schema-type-renamedbody)) | No | With \`bodies\`: each body's name before and after, in the order given. |
 
 
 ### Structure: ` param_warnings `

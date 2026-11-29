@@ -92,13 +92,13 @@ What \`sheet.export\_bend\_table\` returns: the file it wrote, or the table's te
 - ` anyOf 1 ` — ` object `: The table went to \`path\`.
     - ` bends ` — ` integer ` (required in this object): How many rows the table has: one per bend, or per stretch of a bend that cut-outs split. minimum: ` 0 `; format: ` "uint" `
     - ` format ` — [` BendTableFormat `](#output-json-schema-type-bendtableformat) (required in this object)
-    - ` param_warnings ` — ` array< `` string `` > `: In the warn parameter-check mode: what the call's parameters got wrong.
+    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
         - ` Array item ` — ` string `
     - ` path ` — ` string ` (required in this object)
 - ` anyOf 2 ` — ` object `: No \`path\`: the table's text.
     - ` bends ` — ` integer ` (required in this object): How many rows the table has: one per bend, or per stretch of a bend that cut-outs split. minimum: ` 0 `; format: ` "uint" `
     - ` format ` — [` BendTableFormat `](#output-json-schema-type-bendtableformat) (required in this object)
-    - ` param_warnings ` — ` array< `` string `` > `: In the warn parameter-check mode: what the call's parameters got wrong.
+    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
         - ` Array item ` — ` string `
     - ` text ` — ` string ` (required in this object)
 

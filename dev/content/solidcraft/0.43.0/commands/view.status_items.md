@@ -33,7 +33,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` items ` | ` array< `[` StatusItem `](#output-json-schema-type-statusitem)` > ` | Yes | Oldest active slot first; replacing an analysis retains its position. |
+| ` items ` | ` array ` of ([` StatusItem `](#output-json-schema-type-statusitem)) | Yes | Oldest active slot first; replacing an analysis retains its position. |
 
 
 ### Structure: ` items `
@@ -108,13 +108,13 @@ Structured settings, without unit formatting or translated text.
     - ` type ` — ` "zebra" ` (required in this object)
 - ` oneOf 2 ` — ` object `
     - ` angle_deg ` — ` number ` (required in this object): The stored Draft threshold is in degrees. format: ` "double" `
-    - ` pull ` — ` array< `` number `` > ` (required in this object): Normalised pull direction. minItems: ` 3 `; maxItems: ` 3 `
+    - ` pull ` — ` array ` of (` number `) (required in this object): Normalised pull direction. minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "draft" ` (required in this object)
 - ` oneOf 3 ` — ` object `
     - ` type ` — ` "environment" ` (required in this object)
 - ` oneOf 4 ` — ` object `
-    - ` direction ` — ` array< `` number `` > ` (required in this object): Normalised direction from which the tool approaches. minItems: ` 3 `; maxItems: ` 3 `
+    - ` direction ` — ` array ` of (` number `) (required in this object): Normalised direction from which the tool approaches. minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "accessibility" ` (required in this object)
 - ` oneOf 5 ` — ` object `
@@ -125,9 +125,9 @@ Structured settings, without unit formatting or translated text.
     - ` type ` — ` "continuity" ` (required in this object)
 - ` oneOf 7 ` — ` object `
     - ` hatch ` — ` boolean ` (required in this object)
-    - ` normal ` — ` array< `` number `` > ` (required in this object): Normalised world-space plane normal. minItems: ` 3 `; maxItems: ` 3 `
+    - ` normal ` — ` array ` of (` number `) (required in this object): Normalised world-space plane normal. minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
-    - ` origin_mm ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` origin_mm ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "section" ` (required in this object)
 

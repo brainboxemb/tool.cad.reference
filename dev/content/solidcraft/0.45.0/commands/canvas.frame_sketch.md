@@ -81,7 +81,7 @@ What \`canvas.frame\_sketch\` returns.
 | ` name ` | ` string ` | Yes | Its name. |
 | ` sketch ` | ` integer ` | Yes | The sketch holding the rectangle, by feature id: the one being edited, or the new one. minimum: ` 0 `; format: ` "uint64" ` |
 | ` top_left ` | ` string ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

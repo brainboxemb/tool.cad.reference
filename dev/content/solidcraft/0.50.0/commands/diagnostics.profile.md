@@ -78,11 +78,11 @@ What the profiler recorded: the reply of \`diagnostics.profile\`, and an import'
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` by_category ` | ` array< `[` ProfileCategory `](#output-json-schema-type-profilecategory)` > ` | Yes | Self time per category, the most first. |
+| ` by_category ` | ` array ` of ([` ProfileCategory `](#output-json-schema-type-profilecategory)) | Yes | Self time per category, the most first. |
 | ` compiled ` | ` boolean ` | Yes | The profiler is compiled into this build (the apps' \`profile\` feature). |
 | ` dropped ` | ` integer ` | Yes | Spans left out of the trace (past its cap); they are in the rows. minimum: ` 0 `; format: ` "uint64" ` |
 | ` enabled ` | ` boolean ` | Yes | It is recording (after this call's \`enabled\`). |
-| ` rows ` | ` array< `[` ProfileRow `](#output-json-schema-type-profilerow)` > ` | Yes | The span names with the most self time, the most first. |
+| ` rows ` | ` array ` of ([` ProfileRow `](#output-json-schema-type-profilerow)) | Yes | The span names with the most self time, the most first. |
 | ` rows_total ` | ` integer ` | Yes | Span names recorded (rows lists \`top\` of them). minimum: ` 0 `; format: ` "uint" ` |
 | ` spans ` | ` integer ` | Yes | Spans recorded. minimum: ` 0 `; format: ` "uint64" ` |
 | ` wall_ms ` | ` number ` | Yes | Wall time the report covers. format: ` "double" ` |

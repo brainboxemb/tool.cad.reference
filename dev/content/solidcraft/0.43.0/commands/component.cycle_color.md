@@ -66,9 +66,9 @@ What \`component.cycle\_color\` returns: the component it changed and the colour
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` color ` | ` array< `` integer `` > ` | Yes | Its identification colour now, as red, green and blue. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` color ` | ` array ` of (` integer `) | Yes | Its identification colour now, as red, green and blue. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` color `

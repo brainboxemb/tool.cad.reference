@@ -50,7 +50,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` manifest ` | [` Manifest `](#output-json-schema-type-manifest) | Yes |  |
 | ` within_host_limits ` | ` boolean ` | Yes | Whether the requested resources fit the current user ceilings; not an execution grant. |
 | ` limits_error ` | ` string \| null ` | No |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `
@@ -77,7 +77,7 @@ enum: ` ["read", "edit"] `
 | ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |
 | ` input_schema ` | ` any ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` slots ` | ` array< `[` UiSlot `](#output-json-schema-type-uislot)` > ` | Yes |  |
+| ` slots ` | ` array ` of ([` UiSlot `](#output-json-schema-type-uislot)) | Yes |  |
 
 
 #### Output JSON Schema type FilePermission
@@ -126,7 +126,7 @@ Metadata is inert; executing its runtime still requires the app's explicit appro
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` capabilities ` | ` array< `` string `` > ` | Yes | The host capabilities the plugin needs, as \`name@major.minor\` (\`commands@0.1\`). A runtime needs \`commands\`. The host refuses a capability it does not serve, before any code runs. default: ` [] ` |
+| ` capabilities ` | ` array ` of (` string `) | Yes | The host capabilities the plugin needs, as \`name@major.minor\` (\`commands@0.1\`). A runtime needs \`commands\`. The host refuses a capability it does not serve, before any code runs. default: ` [] ` |
 | ` description ` | ` string ` | Yes | default: ` "" ` |
 | ` id ` | ` string ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
@@ -143,8 +143,8 @@ Metadata is inert; executing its runtime still requires the app's explicit appro
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` clock ` | ` boolean ` | Yes | default: ` false ` |
-| ` command_groups ` | ` array< `` string `` > ` | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's. default: ` [] ` |
-| ` files ` | ` array< `[` FilePermission `](#output-json-schema-type-filepermission)` > ` | Yes | default: ` [] ` |
+| ` command_groups ` | ` array ` of (` string `) | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's. default: ` [] ` |
+| ` files ` | ` array ` of ([` FilePermission `](#output-json-schema-type-filepermission)) | Yes | default: ` [] ` |
 | ` net ` | ` boolean ` | Yes | Reserved: refused in this API regardless of app grants. default: ` false ` |
 
 
@@ -156,8 +156,8 @@ Metadata is inert; executing its runtime still requires the app's explicit appro
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` commands ` | ` array< `` string `` > ` | Yes | Exact app command ids, intersected with the app catalog by the runtime. |
-| ` entries ` | ` array< `[` Entry `](#output-json-schema-type-entry)` > ` | Yes |  |
+| ` commands ` | ` array ` of (` string `) | Yes | Exact app command ids, intersected with the app catalog by the runtime. |
+| ` entries ` | ` array ` of ([` Entry `](#output-json-schema-type-entry)) | Yes |  |
 | ` limits ` | [` Limits `](#output-json-schema-type-limits) | Yes | default: ` {"deadline_ms": 5000, "fuel": 10000000, "memory_mib": 64} ` |
 | ` module ` | ` string ` | Yes | A single file name within the package, never a directory or absolute path. |
 | ` permissions ` | [` Permissions `](#output-json-schema-type-permissions) | Yes | default: ` {"clock": false, "command_groups": [], "files": [], "net": false} ` |

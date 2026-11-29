@@ -33,7 +33,7 @@ A component's id (a number) or its name.
 
 #### Input JSON Schema type ReplaceTargets
 
-` array< `[` ComponentRef `](#input-json-schema-type-componentref)` > `
+` array ` of ([` ComponentRef `](#input-json-schema-type-componentref))
 
 Components, each by id or name; only the first 1000 are used.
 
@@ -127,9 +127,9 @@ What \`component.replace\_with\_link\` returns.
 | --- | --- | --- | --- |
 | ` component ` | ` integer ` | Yes | The linked component that now has the placements, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
-| ` replaced ` | ` array< `` string `` > ` | Yes | The components that went, by name. |
-| ` warnings ` | ` array< `` string `` > ` | Yes | Joints to check. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` replaced ` | ` array ` of (` string `) | Yes | The components that went, by name. |
+| ` warnings ` | ` array ` of (` string `) | Yes | Joints to check. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

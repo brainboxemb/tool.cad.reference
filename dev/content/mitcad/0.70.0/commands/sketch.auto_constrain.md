@@ -26,7 +26,7 @@ Auto Constrain: adds the relations the geometry has within the tolerances (joine
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` angle_tolerance ` | ` number ` | No | How far from level, square or parallel a direction may be (degrees, less than 45; 0.5 when left out) |
 | ` dimensions ` | ` boolean ` | No | Phase 2: dimensions for the degrees of freedom left; default: ` true ` |
-| ` entities ` | ` array< `` string `` > ` | No | The curves and points to constrain (c3, p4); the whole sketch when left out |
+| ` entities ` | ` array ` of (` string `) | No | The curves and points to constrain (c3, p4); the whole sketch when left out |
 | ` length_tolerance ` | ` number ` | No | How far apart two places may be and still count as one, and how far a point may move (mm; 0.01 when left out) |
 | ` relations ` | ` boolean ` | No | Phase 1: the relations the geometry has; default: ` true ` |
 

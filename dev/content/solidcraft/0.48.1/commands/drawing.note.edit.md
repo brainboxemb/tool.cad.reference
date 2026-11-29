@@ -41,27 +41,27 @@ The branches an edit takes out and adds, as a dimension set's targets edit does.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` add ` | ` array< `[` BranchParam `](#input-json-schema-type-branchparam)` > ` | No | Branches added after those that stay. |
-| ` remove ` | ` array< `` integer `` > ` | No | Branches taken out, by their numbers from 0 as the list is now; each once. default: ` [] ` |
+| ` add ` | ` array ` of ([` BranchParam `](#input-json-schema-type-branchparam)) | No | Branches added after those that stay. |
+| ` remove ` | ` array ` of (` integer `) | No | Branches taken out, by their numbers from 0 as the list is now; each once. default: ` [] ` |
 
 
 #### Input JSON Schema type DrawingDimensionCorner
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A corner: a point \[x, y, z\] in the design's frame, or \{point\} or \{edges: \[2 to 16 edges that meet there\]\}, or \{centre: an edge that is a circle or an arc\} for its centre (a hole's), with path? as an edge's.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
 #### Input JSON Schema type DrawingDimensionEdge
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 An edge: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
@@ -90,7 +90,7 @@ What \`drawing.note.edit\` changes, each only when given. What a note belongs to
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` align ` | ` string ` | No | Which end of its text sits at its place: \`left\`, \`centre\` or \`right\`. enum: ` ["left", "centre", "center", "right"] ` |
-| ` at ` | ` array< `` number `` > ` | No | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | No | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` branches ` | [` BranchesSet `](#input-json-schema-type-branchesset) | No |  |
 | ` cap_mm ` | ` number \| null ` | No | Its text height, or \`null\` for the drawing's. format: ` "double" ` |
 | ` content ` | [` NoteContent `](#input-json-schema-type-notecontent) | No |  |
@@ -272,10 +272,10 @@ What \`drawing.note.edit\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` changed ` | ` array< `` string `` > ` | Yes | The fields the edit changed. |
+| ` changed ` | ` array ` of (` string `) | Yes | The fields the edit changed. |
 | ` note ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` changed `

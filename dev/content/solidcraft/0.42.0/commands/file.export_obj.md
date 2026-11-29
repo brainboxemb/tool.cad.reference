@@ -45,12 +45,12 @@ How closely an exported mesh follows curved faces.
 
 #### Input JSON Schema type StringList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -144,10 +144,10 @@ What \`file.export\_step\`, \`file.export\_stl\`, \`file.export\_3mf\` and \`fil
 | ` bytes ` | ` integer ` | Yes | Its size in bytes. minimum: ` 0 `; format: ` "uint" ` |
 | ` format ` | ` string ` | Yes | The format written: Step, StlBinary, ThreeMf or Obj (and for \`file.export\` and \`file.save\_mesh\` also StlAscii or ThreeMfTagged, and for \`file.export\` also Design and Glb). |
 | ` path ` | ` string ` | Yes | The file written. |
-| ` files ` | ` array< `` string `` > ` | No | OBJ only: every file written, the material library first and the mesh file last. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` print_faces ` | ` array< `` string `` > ` | No | With \`lay\_on\_print\_faces\` only: the bodies that were written laid on their print face. |
-| ` warnings ` | ` array< `` string `` > ` | No | With \`lay\_on\_print\_faces\` only: a warning for each body that has a print face but was written as it lies. |
+| ` files ` | ` array ` of (` string `) | No | OBJ only: every file written, the material library first and the mesh file last. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` print_faces ` | ` array ` of (` string `) | No | With \`lay\_on\_print\_faces\` only: the bodies that were written laid on their print face. |
+| ` warnings ` | ` array ` of (` string `) | No | With \`lay\_on\_print\_faces\` only: a warning for each body that has a print face but was written as it lies. |
 
 
 ### Structure: ` files `

@@ -58,17 +58,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` capabilities ` | ` array< `` string `` > ` | Yes | Host capabilities it needs, as \`name@major.minor\`. |
-| ` commands ` | ` array< `` string `` > ` | Yes | App commands it calls. |
+| ` capabilities ` | ` array ` of (` string `) | Yes | Host capabilities it needs, as \`name@major.minor\`. |
+| ` commands ` | ` array ` of (` string `) | Yes | App commands it calls. |
 | ` description ` | ` string ` | Yes |  |
-| ` entries ` | ` array< `` string `` > ` | Yes | Its entries, as namespaced commands (\`id.entry\`). |
+| ` entries ` | ` array ` of (` string `) | Yes | Its entries, as namespaced commands (\`id.entry\`). |
 | ` folder ` | ` string ` | Yes | Its folder. |
 | ` id ` | ` string ` | Yes |  |
 | ` installed ` | ` boolean ` | Yes | Whether it was written (false for a dry run). |
 | ` name ` | ` string ` | Yes |  |
 | ` permissions ` | [` Permissions `](#output-json-schema-type-permissions) | Yes | What it asks for: command groups, named folders, the clock. |
 | ` version ` | ` string ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 | ` replaces ` | ` string \| null ` | No | The installed plugin of the same id, \`name version\`, when there is one. |
 
 
@@ -112,8 +112,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` clock ` | ` boolean ` | Yes | default: ` false ` |
-| ` command_groups ` | ` array< `` string `` > ` | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's. default: ` [] ` |
-| ` files ` | ` array< `[` FilePermission `](#output-json-schema-type-filepermission)` > ` | Yes | default: ` [] ` |
+| ` command_groups ` | ` array ` of (` string `) | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's. default: ` [] ` |
+| ` files ` | ` array ` of ([` FilePermission `](#output-json-schema-type-filepermission)) | Yes | default: ` [] ` |
 | ` net ` | ` boolean ` | Yes | Reserved: refused in this API regardless of app grants. default: ` false ` |
 
 

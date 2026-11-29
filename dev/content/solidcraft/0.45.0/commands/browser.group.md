@@ -58,7 +58,7 @@ A name of at most 128 characters once surrounding spaces are cut.
 
 #### Input JSON Schema type GroupedItems
 
-` array< `` string `` > `
+` array ` of (` string `)
 
 Item keys (strings). minItems: ` 0 `; maxItems: ` 10000 `
 
@@ -160,7 +160,7 @@ What \`browser.group\` returns.
 | ` group ` | ` integer ` | Yes | The new group's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
 | ` parent ` | ` integer \| null ` | Yes | The group it is in, or \`null\` at the folder's top level. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

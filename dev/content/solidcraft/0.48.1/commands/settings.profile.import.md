@@ -105,7 +105,7 @@ What \`settings.profile.import\` returns: the source it read, and the name when 
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` name ` | ` string \| null ` | No | The name the profile is added under, when the call gave one. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` path ` | ` string \| null ` | No | The file the profile was read from, when \`path\` was given. |
 | ` profile ` | ` object ` | No | The document that was added, when \`profile\` was given. |
 

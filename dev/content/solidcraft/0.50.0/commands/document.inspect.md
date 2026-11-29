@@ -144,22 +144,22 @@ What \`document.inspect\` returns.
 | --- | --- | --- | --- |
 | ` active_sketch ` | ` integer \| null ` | Yes | The sketch being edited, by feature id; \`null\` when none. minimum: ` 0 `; format: ` "uint64" ` |
 | ` dirty ` | ` boolean ` | Yes | Whether it has changes that are not saved. |
-| ` hidden_origin ` | ` array< `` string `` > ` | Yes | The parts of the origin that are hidden, by name. |
+| ` hidden_origin ` | ` array ` of (` string `) | Yes | The parts of the origin that are hidden, by name. |
 | ` marker ` | ` integer ` | Yes | The timeline marker: features from this index on are rolled back. minimum: ` 0 `; format: ` "uint" ` |
 | ` metadata ` | ` object ` | Yes | Its metadata object as saved, other tools' keys included. |
 | ` name ` | ` string ` | Yes | The design's name. |
-| ` params ` | ` array< `[` DocumentParam `](#output-json-schema-type-documentparam)` > ` | Yes | The design's parameters. |
+| ` params ` | ` array ` of ([` DocumentParam `](#output-json-schema-type-documentparam)) | Yes | The design's parameters. |
 | ` path ` | ` string \| null ` | Yes | The file it is saved in; \`null\` when it has none. |
 | ` redo ` | ` integer ` | Yes | How many redo steps there are. minimum: ` 0 `; format: ` "uint" ` |
 | ` revision ` | ` integer ` | Yes | How many times the session's design changed. minimum: ` 0 `; format: ` "uint64" ` |
-| ` selection ` | ` array< `` object `` > ` | Yes | What is selected, each as the selection commands take it. |
-| ` sketches ` | ` array< `[` DocumentSketch `](#output-json-schema-type-documentsketch)` > ` | Yes | Its sketches. |
+| ` selection ` | ` array ` of (` object `) | Yes | What is selected, each as the selection commands take it. |
+| ` sketches ` | ` array ` of ([` DocumentSketch `](#output-json-schema-type-documentsketch)) | Yes | Its sketches. |
 | ` undo ` | ` integer ` | Yes | How many undo steps there are. minimum: ` 0 `; format: ` "uint" ` |
 | ` units ` | ` string ` | Yes | Its length unit. |
 | ` bodies ` | [` DocumentBodies `](#output-json-schema-type-documentbodies) \| ` null ` | No | Its bodies (only their names with \`bodies: "names"\`); left out with \`bodies: false\`. |
-| ` defects ` | ` array< `[` GeometryDefect `](#output-json-schema-type-geometrydefect)` > ` | No | What imports found wrong with the geometry of the parts they brought in, as the Browser marks it; left out when nothing is. |
+| ` defects ` | ` array ` of ([` GeometryDefect `](#output-json-schema-type-geometrydefect)) | No | What imports found wrong with the geometry of the parts they brought in, as the Browser marks it; left out when nothing is. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` timeline ` | ` array \| null ` | No | Its features, in timeline order (in short with \`timeline: "summary"\`); left out with \`timeline: false\`. |
 
 
@@ -230,7 +230,7 @@ The measurements of a body.
 | ` faces ` | ` integer ` | Yes | Faces, with split pieces of one analytic surface counted once. These, the edges and the vertices count the body's stored B-rep: a sheet metal body's perforation holes, which its volume, area and centre of mass leave out, are not in it and are not counted. format: ` "int64" ` |
 | ` kernel ` | [` KernelCounts `](#output-json-schema-type-kernelcounts) | Yes | The kernel's own counts, which split closed curves and surfaces. |
 | ` measured_by ` | ` string ` | Yes | What volume, area and centre come from: \`smlib\` (exact) or \`mesh\` (a mesh body's own triangles). |
-| ` notes ` | ` array< `` string `` > ` | Yes | Anything the measurement says about itself. |
+| ` notes ` | ` array ` of (` string `) | Yes | Anything the measurement says about itself. |
 | ` vertices ` | ` integer ` | Yes | format: ` "int64" ` |
 | ` volume_mm3 ` | ` number \| null ` | Yes | Its volume (mm³); \`null\` unless it is closed. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
@@ -256,20 +256,20 @@ An axis-aligned box (mm).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
 #### Output JSON Schema type DocumentBodies
 
-` array< `[` DocumentBody `](#output-json-schema-type-documentbody)` > ` \| ` array< `` string `` > `
+` array ` of ([` DocumentBody `](#output-json-schema-type-documentbody)) \| ` array ` of (` string `)
 
 \`document.inspect\`'s bodies: each in full, or only their names with \`bodies: "names"\`.
 
-- ` anyOf 1 ` — ` array< `[` DocumentBody `](#output-json-schema-type-documentbody)` > `
+- ` anyOf 1 ` — ` array ` of ([` DocumentBody `](#output-json-schema-type-documentbody))
     - ` Array item ` — [` DocumentBody `](#output-json-schema-type-documentbody)
-- ` anyOf 2 ` — ` array< `` string `` > `
+- ` anyOf 2 ` — ` array ` of (` string `)
     - ` Array item ` — ` string `
 
 #### Output JSON Schema type DocumentBody

@@ -24,7 +24,7 @@ Read the linked designs again and replace the bodies of the components whose fil
 
 #### Input JSON Schema type ComponentList
 
-` array< `[` ComponentRef `](#input-json-schema-type-componentref)` > `
+` array ` of ([` ComponentRef `](#input-json-schema-type-componentref))
 
 Components, each by id or name. minItems: ` 1 `; maxItems: ` 10000 `
 
@@ -91,11 +91,11 @@ What \`component.update\_links\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` failed ` | ` array< `[` LinkFailure `](#output-json-schema-type-linkfailure)` > ` | Yes | With a \`components\` list: the designs that could not be read. |
-| ` unchanged ` | ` array< `` string `` > ` | Yes | The components read whose bodies did not change, by name. |
-| ` updated ` | ` array< `` string `` > ` | Yes | The components whose bodies changed, by name. |
-| ` warnings ` | ` array< `` string `` > ` | Yes | What the update noticed, also joints whose faces are gone or that no longer solve. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` failed ` | ` array ` of ([` LinkFailure `](#output-json-schema-type-linkfailure)) | Yes | With a \`components\` list: the designs that could not be read. |
+| ` unchanged ` | ` array ` of (` string `) | Yes | The components read whose bodies did not change, by name. |
+| ` updated ` | ` array ` of (` string `) | Yes | The components whose bodies changed, by name. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the update noticed, also joints whose faces are gone or that no longer solve. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` failed `

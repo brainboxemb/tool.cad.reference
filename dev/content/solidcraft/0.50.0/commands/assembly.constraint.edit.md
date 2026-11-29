@@ -215,12 +215,12 @@ What \`joint.edit\` returns: the joints that disagree with the solved placement,
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` conflicts ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes |  |
-| ` errors ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes |  |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes |  |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes |  |
 | ` dof ` | ` array \| null ` | No |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` fixed ` | ` array \| null ` | No |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` conflicts `

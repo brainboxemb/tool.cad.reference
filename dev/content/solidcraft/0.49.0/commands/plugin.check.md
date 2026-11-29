@@ -48,14 +48,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` ok ` | ` boolean ` | Yes | Whether the package has no errors: it installs, and its component links to this app. |
 | ` path ` | ` string ` | Yes |  |
-| ` problems ` | ` array< `[` CheckProblem `](#output-json-schema-type-checkproblem)` > ` | Yes | Every problem found, errors first. |
+| ` problems ` | ` array ` of ([` CheckProblem `](#output-json-schema-type-checkproblem)) | Yes | Every problem found, errors first. |
 | ` approval ` | ` string \| null ` | No | SHA-256 of the exact manifest and component, as \`plugin.inspect\` and \`plugin.install\` report it. |
-| ` entries ` | ` array< `[` Entry `](#output-json-schema-type-entry)` > ` | No | The entries it declares. |
+| ` entries ` | ` array ` of ([` Entry `](#output-json-schema-type-entry)) | No | The entries it declares. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` id ` | ` string \| null ` | No |  |
 | ` kind ` | ` string \| null ` | No | \`command\`, \`importer\`, or \`metadata\` for a manifest with no runtime. |
 | ` name ` | ` string \| null ` | No |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 | ` version ` | ` string \| null ` | No |  |
 
 
@@ -108,12 +108,12 @@ One thing wrong with a package, and how to fix it.
 | --- | --- | --- | --- |
 | ` dialog_hook ` | ` boolean ` | Yes | Opt in to the read-only dialog-provider export (dialog@0.1). |
 | ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |
-| ` extensions ` | ` array< `` string `` > ` | Yes | The file extensions an import or export slot claims: lowercase, without the dot. Empty for a command. |
+| ` extensions ` | ` array ` of (` string `) | Yes | The file extensions an import or export slot claims: lowercase, without the dot. Empty for a command. |
 | ` input_schema ` | ` not specified ` | Yes | The entry's options, as an object schema. A format slot's options are drawn as a form before the import or export. |
 | ` job ` | ` boolean ` | Yes | A long job: it runs for up to \[\`JOB\_DEADLINE\_SECONDS\`\] instead of the runtime's \`deadline\_ms\`, and shows its progress in the app's operations. |
 | ` kind ` | [` EntryKind `](#output-json-schema-type-entrykind) | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` slots ` | ` array< `[` UiSlot `](#output-json-schema-type-uislot)` > ` | Yes |  |
+| ` slots ` | ` array ` of ([` UiSlot `](#output-json-schema-type-uislot)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` label ` | ` string ` | No | A format slot's name in the app's Open and Export lists ("Sample mesh"). Empty: the plugin's name. |
 | ` needs_plugin_data ` | ` boolean ` | No | Export slots only: the export also reads the design's own data of this plugin (RFC 0015 §5). Accepted now; the data is passed once per-design plugin data lands. |

@@ -45,11 +45,11 @@ What \`drawing.dimension.edit\` changes, each only when given. What a dimension 
 
 #### Input JSON Schema type DrawingDimensionCorner
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A corner: a point \[x, y, z\] in the design's frame, or \{point\} or \{edges: \[2 to 16 edges that meet there\]\}, or \{centre: an edge that is a circle or an arc\} for its centre (a hole's), with path? as an edge's.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
@@ -62,11 +62,11 @@ A dimension's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -80,8 +80,8 @@ The targets a set's edit takes out and adds.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` add ` | ` array< `[` DrawingDimensionCorner `](#input-json-schema-type-drawingdimensioncorner)` > ` | No | Corners added after the targets that stay. |
-| ` remove ` | ` array< `` integer `` > ` | No | Targets taken out, by their numbers from 0 in the set as it is; each once. default: ` [] ` |
+| ` add ` | ` array ` of ([` DrawingDimensionCorner `](#input-json-schema-type-drawingdimensioncorner)) | No | Corners added after the targets that stay. |
+| ` remove ` | ` array ` of (` integer `) | No | Targets taken out, by their numbers from 0 in the set as it is; each once. default: ` [] ` |
 
 
 ### Exact Input JSON Schema
@@ -255,10 +255,10 @@ What \`drawing.dimension.edit\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` changed ` | ` array< `` string `` > ` | Yes | The fields the edit changed. |
+| ` changed ` | ` array ` of (` string `) | Yes | The fields the edit changed. |
 | ` dimension ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` changed `

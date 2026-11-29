@@ -39,7 +39,7 @@ Draw a motion as an animation, frame by frame with the headless renderer: a moti
 - ` fov ` — ` number `: Vertical field of view; 0 is orthographic. minimum: ` 0 `; exclusiveMaximum: ` 3 `
 - ` pitch ` — ` number `: Elevation of the eye above the ground plane. minimum: ` -1.5707963267948966 `; maximum: ` 1.5707963267948966 `
 - ` roll ` — ` number `: Turn about the viewing direction.
-- ` target ` — ` array< `` number `` > `: The point looked at, \[x, y, z\] in mm. minItems: ` 3 `; maxItems: ` 3 `
+- ` target ` — ` array ` of (` number `): The point looked at, \[x, y, z\] in mm. minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` up ` — ` enum `: The world's up axis. enum: ` ["z", "y"] `
 - ` yaw ` — ` number `: Turn about the up axis; 0 looks along +Y, from the front.
@@ -264,7 +264,7 @@ What \`motion.export\_animation\` returns.
 | ` stopped_by_loop ` | ` object \| null ` | Yes | The joint whose closed loop could no longer close (\`\{joint\}\`), or \`null\`. |
 | ` width ` | ` integer ` | Yes | The frame size, in pixels. minimum: ` 0 `; format: ` "uint32" ` |
 | ` fps ` | ` number \| null ` | No | A GIF's frames per second: the rate it plays at, which a GIF counts in hundredths of a second. Absent for PNG frames. format: ` "double" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` warning ` | ` string \| null ` | No | What frames drawn by the CPU rasterizer lack. Absent otherwise. |
 
 

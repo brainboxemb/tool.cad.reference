@@ -37,7 +37,7 @@ What \`edit.redo\` returns. With nothing to redo it is refused.
 | --- | --- | --- | --- |
 | ` redone ` | ` string ` | Yes | The name of the step done again, as the undo history labels it. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

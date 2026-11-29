@@ -77,13 +77,13 @@ What \`sketch.repair\_link\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array< `` string `` > ` | Yes | Its curves' ids now. |
-| ` dropped_constraints ` | ` array< `` string `` > ` | Yes | The constraints removed with geometry the new source doesn't have. |
+| ` curves ` | ` array ` of (` string `) | Yes | Its curves' ids now. |
+| ` dropped_constraints ` | ` array ` of (` string `) | Yes | The constraints removed with geometry the new source doesn't have. |
 | ` link ` | ` string ` | Yes | The link's id. |
-| ` points ` | ` array< `` string `` > ` | Yes | Its points' ids now. |
+| ` points ` | ` array ` of (` string `) | Yes | Its points' ids now. |
 | ` rebuilt ` | ` boolean ` | Yes | The new geometry has another shape, so the link's curves were made again. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` curves `

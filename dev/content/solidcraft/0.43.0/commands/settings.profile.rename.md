@@ -71,7 +71,7 @@ What \`settings.profile.rename\` returns: the old name and the new one. The app 
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes | The profile's name as it was given. |
 | ` to ` | ` string ` | Yes | The name it has now. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

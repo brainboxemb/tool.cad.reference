@@ -174,7 +174,7 @@ A table on a sheet.
 | ` record ` | ` not specified ` | Yes | The record, as the drawing saves it. |
 | ` sheet ` | ` string ` | Yes |  |
 | ` table ` | ` string ` | Yes |  |
-| ` warnings ` | ` array< `` string `` > ` | No | Its view's item numbers couldn't be saved, so they can still move, and why. |
+| ` warnings ` | ` array ` of (` string `) | No | Its view's item numbers couldn't be saved, so they can still move, and why. |
 
 
 ### Structure: ` warnings `

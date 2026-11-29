@@ -24,7 +24,7 @@ Export geometry to a new file inside the workspace. Defaults are metric. Files: 
 | ` animation ` | ` object ` | No | USDZ: a mechanism's motion as time-sampled placements of the occurrences and bodies; the meshes and materials are written once and the design does not change. Either tracks (poses given, one per frame) or study (a saved motion study's placements). model\_reference \{"section": "Animated USDZ"\} |
 | ` auto_orient ` | ` boolean ` | No | On the print bed: a piece without a usable print bed face turned onto the face the automatic orientation finds; default: ` true ` |
 | ` bed_face ` | ` object \| array ` | No | On the print bed: the print bed face that turns the piece it is in, \{"body": "F2.b0", "occurrence": "Arm:1"\} (occurrence "" or left out for the design itself), or a list of them, one per piece |
-| ` bodies ` | ` array< `` string `` > ` | No | Optional body identities, for example F7.b0 |
+| ` bodies ` | ` array ` of (` string `) | No | Optional body identities, for example F7.b0 |
 | ` center ` | ` boolean ` | No | On the print bed: each piece's middle over the plate's centre; a 3MF with a dialect without on\_bed: the whole build's middle over it (false keeps the design's X and Y); default: ` true ` |
 | ` construction ` | ` boolean ` | No | With sketch: also write its construction curves and center lines, on the layer construction (left out by default); default: ` false ` |
 | ` cut_sheet ` | ` string ` | No | A cut sheet kept in the design (its id like D2, or its name) written as DXF or SVG: its parts' outlines at 1:1 on the layers CUT\_OUTER and CUT\_INNER; minLength: ` 1 `; maxLength: ` 1024 ` |
@@ -44,7 +44,7 @@ Export geometry to a new file inside the workspace. Defaults are metric. Files: 
 | ` refinement ` | ` string \| object ` | No | STL, OBJ, 3MF, USDZ: the mesh's tolerances, a preset (low, medium the default, high) or \{"deviation": mm, "angle": radians\} with optional face\_triangles (a face's most triangles, 0 none) and max\_edge (mm, a triangle's longest edge, 0 none); deviation or angle left out is medium's (0.03 mm, 15 degrees), e.g. \{"deviation": 0.03, "angle": 0.052\} for a small printed part; minLength: ` 1 `; maxLength: ` 16 ` |
 | ` sketch ` | ` string ` | No | Sketch feature identity for DXF, for example F2; minLength: ` 1 `; maxLength: ` 1024 ` |
 | ` spacing ` | ` number ` | No | On the print bed: mm between neighbouring pieces beyond their brims (model\_reference \{"section": "Spacing beyond the brims"\}); default: ` 5 `; minimum: ` 0 `; maximum: ` 1000 ` |
-| ` whole ` | ` array< `` string `` > ` | No | 3MF on the print bed: occurrences sent whole, each one object as assembled |
+| ` whole ` | ` array ` of (` string `) | No | 3MF on the print bed: occurrences sent whole, each one object as assembled |
 
 
 ### Structure: ` animation `
@@ -55,15 +55,15 @@ Export geometry to a new file inside the workspace. Defaults are metric. Files: 
 - ` space ` — ` string `: tracks: parent (an occurrence's placement in its parent occurrence, a body's motion in its component) or design (where it is in the design); default: ` "parent" `; enum: ` ["parent", "design"] `
 - ` start ` — ` number `: The first frame's time code (default 0); the others follow one apart
 - ` study ` — ` string `: A saved motion study's name: its keyed joints solved at each frame's step, as play\_study solves them; minLength: ` 1 `; maxLength: ` 1024 `
-- ` times ` — ` array< `` number `` > `: Each frame's time code, increasing (instead of start); minItems: ` 1 `; maxItems: ` 100000 `
+- ` times ` — ` array ` of (` number `): Each frame's time code, increasing (instead of start); minItems: ` 1 `; maxItems: ` 100000 `
     - ` Array item ` — ` number `
 - ` to ` — ` number `: study: the last frame's step (default the study's steps)
-- ` tracks ` — ` array< `` object `` > `: Poses given: each an occurrence or a body and its transforms; minItems: ` 1 `; maxItems: ` 10000 `
+- ` tracks ` — ` array ` of (` object `): Poses given: each an occurrence or a body and its transforms; minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` object `
         - ` body ` — ` string `: A body (uid or name) written by one placement; one written by several is refused: name the occurrence; minLength: ` 1 `; maxLength: ` 1024 `
         - ` occurrence ` — ` string `: An occurrence path ("O1/O4" or "Arm:1/Pin:2"): each placement of a repeated or nested component moves on its own; minLength: ` 1 `; maxLength: ` 1024 `
-        - ` transforms ` — ` array< `` array< `` array \| number `` > `` > ` (required in this object): One pose per frame; every track has as many; minItems: ` 1 `; maxItems: ` 100000 `
-            - ` Array item ` — ` array< `` array \| number `` > `: Rows of the rotation with the translation last, \[\[r00, r01, r02, tx\], \[r10, r11, r12, ty\], \[r20, r21, r22, tz\]\] (a fourth row \[0, 0, 0, 1\] optional; p' = M p), or the same 12 or 16 numbers row by row; a rotation and a translation only; minItems: ` 3 `; maxItems: ` 16 `
+        - ` transforms ` — ` array ` of (` array ` of (` array \| number `)) (required in this object): One pose per frame; every track has as many; minItems: ` 1 `; maxItems: ` 100000 `
+            - ` Array item ` — ` array ` of (` array \| number `): Rows of the rotation with the translation last, \[\[r00, r01, r02, tx\], \[r10, r11, r12, ty\], \[r20, r21, r22, tz\]\] (a fourth row \[0, 0, 0, 1\] optional; p' = M p), or the same 12 or 16 numbers row by row; a rotation and a translation only; minItems: ` 3 `; maxItems: ` 16 `
                 - Further nesting: see exact JSON Schema.
 
 ### Structure: ` bodies `

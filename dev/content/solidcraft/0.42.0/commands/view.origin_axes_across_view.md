@@ -49,7 +49,7 @@ The accepted origin-axis display setting, applied by the app.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` enabled ` | ` boolean ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `

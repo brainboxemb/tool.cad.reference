@@ -23,7 +23,7 @@ Groups a run of features on the timeline. Result: name. Its reference: model\_re
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "group_features" ` | Yes |  |
-| ` features ` | ` array< `` string `` > ` | Yes | The features (uids, in any order), next to each other on the timeline; minItems: ` 1 ` |
+| ` features ` | ` array ` of (` string `) | Yes | The features (uids, in any order), next to each other on the timeline; minItems: ` 1 ` |
 | ` name ` | ` string ` | No | The group's name; the next free Group\<n\> when left out |
 
 

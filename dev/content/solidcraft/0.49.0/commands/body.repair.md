@@ -53,12 +53,12 @@ A length: a number in the design's length unit, or an expression such as "w / 2"
 
 #### Input JSON Schema type StringList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -180,17 +180,17 @@ What \`body.repair\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array< `` string `` > ` | Yes | The bodies the feature made. |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
 | ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` repair ` | [` RepairDone `](#output-json-schema-type-repairdone) | Yes |  |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a hole left open), or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -224,13 +224,13 @@ What the repair did, face by face.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` closed ` | ` boolean ` | Yes | The part is a closed solid now. |
-| ` faces ` | ` array< `` integer `` > ` | Yes | Faces before and after. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` holes ` | ` array< `[` RepairHole `](#output-json-schema-type-repairhole)` > ` | Yes |  |
-| ` largest_edge_tolerance ` | ` array< `` number `` > ` | Yes | The largest edge tolerance before and after, mm. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` faces ` | ` array ` of (` integer `) | Yes | Faces before and after. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` holes ` | ` array ` of ([` RepairHole `](#output-json-schema-type-repairhole)) | Yes |  |
+| ` largest_edge_tolerance ` | ` array ` of (` number `) | Yes | The largest edge tolerance before and after, mm. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` modelling ` | ` boolean ` | Yes | The modelling kernel takes the part now. |
-| ` rebuilt ` | ` array< `[` RepairFace `](#output-json-schema-type-repairface)` > ` | Yes |  |
-| ` refused ` | ` array< `[` RepairFace `](#output-json-schema-type-repairface)` > ` | Yes | Faces SMLib refuses that could not be rebuilt (the part may still be taken as a whole). |
-| ` sewn ` | ` array< `[` RepairSewn `](#output-json-schema-type-repairsewn)` > ` | Yes |  |
+| ` rebuilt ` | ` array ` of ([` RepairFace `](#output-json-schema-type-repairface)) | Yes |  |
+| ` refused ` | ` array ` of ([` RepairFace `](#output-json-schema-type-repairface)) | Yes | Faces SMLib refuses that could not be rebuilt (the part may still be taken as a whole). |
+| ` sewn ` | ` array ` of ([` RepairSewn `](#output-json-schema-type-repairsewn)) | Yes |  |
 | ` volume ` | ` number \| null ` | Yes | Its volume, mm³, when it is a closed solid. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` heal_failed ` | ` string \| null ` | No | That heal failed inside the kernel, and why: the repair went on from the part as it was. |
@@ -260,7 +260,7 @@ A loop of free edges no pair explains: a missing face.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` continuity ` | ` string ` | Yes | g0 (a patch in the plane of the faces around it) or g1 (tangent to curved neighbours). |
-| ` faces ` | ` array< `` integer `` > ` | Yes | The faces around it, by index before the repair. |
+| ` faces ` | ` array ` of (` integer `) | Yes | The faces around it, by index before the repair. |
 | ` patch ` | ` not specified ` | Yes | The Patch that fills it: \`\{command: "surface.patch", params\}\`. |
 | ` patched ` | ` boolean ` | Yes | The patch was made and sewn in. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
@@ -275,8 +275,8 @@ Two free edges sewn into one.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array< `` number `` > ` | Yes | A point halfway along the gap, \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` faces ` | ` array< `` integer `` > ` | Yes | The faces on either side, by index before the repair. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | Yes | A point halfway along the gap, \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` faces ` | ` array ` of (` integer `) | Yes | The faces on either side, by index before the repair. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` gap ` | ` number ` | Yes | The widest distance between the two edges, mm. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 

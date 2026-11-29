@@ -83,27 +83,27 @@ What \`sketch.inspect\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array< `[` SketchConstraint `](#output-json-schema-type-sketchconstraint)` > ` | Yes |  |
-| ` curves ` | ` array< `[` SketchCurve `](#output-json-schema-type-sketchcurve)` > ` | Yes |  |
+| ` constraints ` | ` array ` of ([` SketchConstraint `](#output-json-schema-type-sketchconstraint)) | Yes |  |
+| ` curves ` | ` array ` of ([` SketchCurve `](#output-json-schema-type-sketchcurve)) | Yes |  |
 | ` dof ` | ` integer ` | Yes | Its remaining degrees of freedom (0: fully constrained). minimum: ` 0 `; format: ` "uint" ` |
-| ` failing ` | ` array< `` string `` > ` | Yes | The constraints still violated after a failed solve. |
+| ` failing ` | ` array ` of (` string `) | Yes | The constraints still violated after a failed solve. |
 | ` fully_constrained ` | ` boolean ` | Yes |  |
 | ` id ` | ` integer ` | Yes | The sketch's feature id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` links ` | ` array< `` object `` > ` | Yes | Links to geometry outside the sketch (projections, intersections, includes), as saved. |
+| ` links ` | ` array ` of (` object `) | Yes | Links to geometry outside the sketch (projections, intersections, includes), as saved. |
 | ` name ` | ` string ` | Yes |  |
 | ` planar_dof ` | ` integer ` | Yes | The planar sketch's own degrees of freedom, its drawn 3D curves' left out (#10608). minimum: ` 0 `; format: ` "uint" ` |
 | ` plane ` | [` SketchPlaneReply `](#output-json-schema-type-sketchplanereply) | Yes | The evaluated plane in its component's coordinates, including resolved face attachments. |
-| ` points ` | ` array< `[` SketchPoint `](#output-json-schema-type-sketchpoint)` > ` | Yes |  |
-| ` profiles ` | ` array< `[` SketchProfile `](#output-json-schema-type-sketchprofile)` > ` | Yes |  |
-| ` profiles_3d ` | ` array< `` object `` > ` | Yes | Planar closed loops the 3D sketch curves take part in, in planes of their own (#741): each has \`index\`, \`area\_mm2\`, \`plane\` (origin and unit normal), \`centroid\`, \`curves\`, \`holes\`. |
+| ` points ` | ` array ` of ([` SketchPoint `](#output-json-schema-type-sketchpoint)) | Yes |  |
+| ` profiles ` | ` array ` of ([` SketchProfile `](#output-json-schema-type-sketchprofile)) | Yes |  |
+| ` profiles_3d ` | ` array ` of (` object `) | Yes | Planar closed loops the 3D sketch curves take part in, in planes of their own (#741): each has \`index\`, \`area\_mm2\`, \`plane\` (origin and unit normal), \`centroid\`, \`curves\`, \`holes\`. |
 | ` status ` | [` SketchStatus `](#output-json-schema-type-sketchstatus) | Yes |  |
 | ` visible ` | ` boolean ` | Yes | Whether it is shown. |
-| ` wire_constraints ` | ` array< `` object `` > ` | Yes | The 3D constraints and dimensions, as saved. |
-| ` wires ` | ` array< `[` SketchWire `](#output-json-schema-type-sketchwire)` > ` | Yes | Its 3D curves. |
+| ` wire_constraints ` | ` array ` of (` object `) | Yes | The 3D constraints and dimensions, as saved. |
+| ` wires ` | ` array ` of ([` SketchWire `](#output-json-schema-type-sketchwire)) | Yes | Its 3D curves. |
 | ` wires_solve ` | ` object \| null ` | Yes | The 3D constraints' solve (#10608): \`\{ok, dof, failing, ...\}\`, or null for a sketch with no drawn 3D curves. Its freedoms are counted in \`dof\`. |
 | ` world_plane ` | [` SketchPlaneReply `](#output-json-schema-type-sketchplanereply) | Yes | The frame used by \`points\[\].world\`, including pending moves and the active authoring path. Without an explicit authoring path for the sketch's component, uses its first placement. If the placed model has no copy of the sketch, uses the component-local \`plane\`, as the points do. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `
@@ -200,9 +200,9 @@ A sketch plane: its origin and orthonormal axes. Its normal is \`x\_dir\` crosse
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` origin ` | ` array< `` number `` > ` | Yes | The sketch origin, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x_dir ` | ` array< `` number `` > ` | Yes | Sketch X, a unit direction. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` y_dir ` | ` array< `` number `` > ` | Yes | Sketch Y, a unit direction perpendicular to X. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | The sketch origin, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x_dir ` | ` array ` of (` number `) | Yes | Sketch X, a unit direction. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` y_dir ` | ` array ` of (` number `) | Yes | Sketch Y, a unit direction perpendicular to X. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -214,12 +214,12 @@ A point of a sketch.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array< `` number `` > ` | Yes | Its position \`\[x, y\]\` in the sketch's plane (mm). minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | Yes | Its position \`\[x, y\]\` in the sketch's plane (mm). minItems: ` 2 `; maxItems: ` 2 ` |
 | ` fixed ` | ` boolean ` | Yes | Whether it is locked (fixed, or linked). |
 | ` fully_constrained ` | ` boolean ` | Yes |  |
 | ` id ` | ` string ` | Yes |  |
 | ` link ` | ` string \| null ` | Yes | For a linked point: the link that owns it; \`null\` otherwise. |
-| ` world ` | ` array< `` number `` > ` | Yes | Where that is in the design (mm). minItems: ` 3 `; maxItems: ` 3 ` |
+| ` world ` | ` array ` of (` number `) | Yes | Where that is in the design (mm). minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` fixed_by ` | [` PointFixedBy `](#output-json-schema-type-pointfixedby) \| ` null ` | No | For a point placed by parameters: the expressions that place it (a coordinate without one is the number in \`at\`). Such a point is \`fixed\` and follows them; release it with \`sketch.constraint.fix\` and \`fixed: false\`. Absent otherwise. |
 
@@ -233,9 +233,9 @@ A region the sketch closes.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` area_mm2 ` | ` number ` | Yes | format: ` "double" ` |
-| ` centroid_sketch ` | ` array< `` number `` > ` | Yes | Its centroid \`\[x, y\]\` in the sketch's plane. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` curves ` | ` array< `` string `` > ` | Yes | The curves of its outer loop, each once, in loop order. |
-| ` holes ` | ` array< `` array< `` string `` > `` > ` | Yes | The curves of each hole's loop. |
+| ` centroid_sketch ` | ` array ` of (` number `) | Yes | Its centroid \`\[x, y\]\` in the sketch's plane. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` curves ` | ` array ` of (` string `) | Yes | The curves of its outer loop, each once, in loop order. |
+| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes | The curves of each hole's loop. |
 | ` index ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
@@ -286,10 +286,10 @@ An exact circular arc of a 3D curve.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` center ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` end ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` end ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` radius ` | ` number ` | Yes | format: ` "double" ` |
-| ` start ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` start ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` sweep_deg ` | ` number ` | Yes | Its sweep (degrees). format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 

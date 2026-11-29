@@ -49,11 +49,11 @@ What \`parameters.users\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` drives ` | ` array< `[` DrivenFeature `](#output-json-schema-type-drivenfeature)` > ` | Yes | The features it drives, directly or through other parameters. |
+| ` drives ` | ` array ` of ([` DrivenFeature `](#output-json-schema-type-drivenfeature)) | Yes | The features it drives, directly or through other parameters. |
 | ` name ` | ` string ` | Yes | The parameter's name, spaces at either end dropped. |
-| ` users ` | ` array< `[` ParameterUser `](#output-json-schema-type-parameteruser)` > ` | Yes | What uses it directly. |
+| ` users ` | ` array ` of ([` ParameterUser `](#output-json-schema-type-parameteruser)) | Yes | What uses it directly. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` drives `

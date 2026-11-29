@@ -261,7 +261,7 @@ What \`sketch.equation\_curve.edit\` returns.
 | ` points ` | ` integer ` | Yes | How many points the spline now goes through (a closed curve's start counted once). minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What the edit added (the new points in between): \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

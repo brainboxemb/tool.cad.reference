@@ -286,11 +286,11 @@ The curves and constraints created, together with the sketch solve.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array< `` string `` > ` | Yes |  |
-| ` curves ` | ` array< `` string `` > ` | Yes |  |
+| ` constraints ` | ` array ` of (` string `) | Yes |  |
+| ` curves ` | ` array ` of (` string `) | Yes |  |
 | ` sketch ` | ` any ` | Yes |  |
 | ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` constraints `
@@ -320,11 +320,11 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array< `` string `` > ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array< `` string `` > ` | Yes | Curve ids. |
-| ` dimensions ` | ` array< `` string `` > ` | Yes | Dimension ids. |
-| ` points ` | ` array< `` string `` > ` | Yes | Point ids. |
-| ` wires ` | ` array< `` string `` > ` | No | The ids of 3D curves, when the command made any. |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
 
 
 ### Exact Output JSON Schema

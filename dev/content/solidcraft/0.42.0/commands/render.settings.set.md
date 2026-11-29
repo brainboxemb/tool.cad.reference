@@ -96,7 +96,7 @@ What \`render.settings.set\` returns: the setup as saved.
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes |  |
 | ` setup ` | ` object ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

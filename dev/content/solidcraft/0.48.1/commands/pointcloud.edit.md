@@ -74,7 +74,7 @@ Edit a point cloud: its name, whether it is drawn, the size of its points, how t
 
 #### Input JSON Schema type CloudColor
 
-` array< `` number `` > `
+` array ` of (` number `)
 
 A colour as \[r, g, b\], each from 0 to 1. minItems: ` 3 `; maxItems: ` 3 `
 
@@ -89,11 +89,11 @@ A colour as \[r, g, b\], each from 0 to 1. minItems: ` 3 `; maxItems: ` 3 `
 
 #### Input JSON Schema type CloudFilters
 
-` array< `[` PointCloudFilter `](#input-json-schema-type-pointcloudfilter)` > ` \| ` null `
+` array ` of ([` PointCloudFilter `](#input-json-schema-type-pointcloudfilter)) \| ` null `
 
 At most 8 filters, each \{property, range: \[low, high\]\} (both ends included) or \{property, values: \[whole numbers\]\} for a property with named values, at most 256 of them. The cloud must have the property. \`null\` means no filters.
 
-- ` anyOf 1 ` — ` array< `[` PointCloudFilter `](#input-json-schema-type-pointcloudfilter)` > `: maxItems: ` 8 `
+- ` anyOf 1 ` — ` array ` of ([` PointCloudFilter `](#input-json-schema-type-pointcloudfilter)): maxItems: ` 8 `
     - ` Array item ` — [` PointCloudFilter `](#input-json-schema-type-pointcloudfilter)
 - ` anyOf 2 ` — ` null `
 
@@ -106,7 +106,7 @@ A point's size on screen, in pixels. minimum: ` 0.5 `; maximum: ` 16.0 `
 
 #### Input JSON Schema type CloudRange
 
-` array< `` number `` > `
+` array ` of (` number `)
 
 A range as \[low, high\], lowest first, each end a finite coordinate within 1e9. minItems: ` 2 `; maxItems: ` 2 `
 
@@ -135,16 +135,16 @@ A number above 0 and at most 0.001. maximum: ` 0.001 `; exclusiveMinimum: ` 0 `
 
 #### Input JSON Schema type MoveMatrix
 
-` array< `` number `` > ` \| ` array< `` number `` > ` \| ` array< `` array< `` number `` > `` > `
+` array ` of (` number `) \| ` array ` of (` number `) \| ` array ` of (` array ` of (` number `))
 
 A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 12 `; maxItems: ` 12 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 12 `; maxItems: ` 12 `
     - ` Array item ` — ` number `
-- ` anyOf 2 ` — ` array< `` number `` > `: minItems: ` 16 `; maxItems: ` 16 `
+- ` anyOf 2 ` — ` array ` of (` number `): minItems: ` 16 `; maxItems: ` 16 `
     - ` Array item ` — ` number `
-- ` anyOf 3 ` — ` array< `` array< `` number `` > `` > `: minItems: ` 3 `; maxItems: ` 4 `
-    - ` Array item ` — ` array< `` number `` > `: minItems: ` 4 `; maxItems: ` 4 `
+- ` anyOf 3 ` — ` array ` of (` array ` of (` number `)): minItems: ` 3 `; maxItems: ` 4 `
+    - ` Array item ` — ` array ` of (` number `): minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` number `
 
 #### Input JSON Schema type PointCloudFilter
@@ -451,7 +451,7 @@ What \`pointcloud.edit\` returns.
 | --- | --- | --- | --- |
 | ` cloud ` | ` integer ` | Yes | The cloud that was edited, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

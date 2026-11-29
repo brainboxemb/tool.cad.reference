@@ -61,7 +61,7 @@ What \`parameters.export\` returns.
 | ` format ` | ` string ` | Yes | The format used, \`csv\` or \`json\`. |
 | ` path ` | ` string \| null ` | Yes | The file written; \`null\` if none was. |
 | ` text ` | ` string ` | Yes | The exported text. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

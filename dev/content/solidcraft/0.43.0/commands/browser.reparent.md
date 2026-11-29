@@ -55,12 +55,12 @@ A feature's id (a number) or its name.
 
 #### Input JSON Schema type PlacementRef
 
-` integer ` \| ` array< `` integer `` > `
+` integer ` \| ` array ` of (` integer `)
 
 A placement: an occurrence id, or its path of occurrence ids from the top of the design.
 
 - ` anyOf 1 ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
-- ` anyOf 2 ` — ` array< `` integer `` > `
+- ` anyOf 2 ` — ` array ` of (` integer `)
     - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
 
 ### Exact Input JSON Schema
@@ -167,11 +167,11 @@ What \`browser.reparent\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | The bodies that were transferred on their own. |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that were transferred on their own. |
 | ` component ` | ` integer ` | Yes | The component they went to. minimum: ` 0 `; format: ` "uint64" ` |
-| ` features ` | ` array< `` string `` > ` | Yes | The names of the features that moved. |
-| ` occurrences ` | ` array< `` integer `` > ` | Yes | The occurrence ids that moved. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` features ` | ` array ` of (` string `) | Yes | The names of the features that moved. |
+| ` occurrences ` | ` array ` of (` integer `) | Yes | The occurrence ids that moved. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

@@ -60,7 +60,7 @@ A browser group's id (see \`browser.group\`). minimum: ` 0 `
 
 #### Input JSON Schema type MovedEntries
 
-` array< `` string ` \| ` integer `` > `
+` array ` of (` string ` \| ` integer `)
 
 Item keys (strings) and group ids (numbers); a number is always a group. minItems: ` 1 `; maxItems: ` 10000 `
 
@@ -181,9 +181,9 @@ What \`browser.move\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` group ` | ` integer \| null ` | Yes | The group they went into, or \`null\` for the folder's top level. minimum: ` 0 `; format: ` "uint64" ` |
-| ` items ` | ` array< `[` EntryKey `](#output-json-schema-type-entrykey)` > ` | Yes | What was moved, as given. |
+| ` items ` | ` array ` of ([` EntryKey `](#output-json-schema-type-entrykey)) | Yes | What was moved, as given. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` items `

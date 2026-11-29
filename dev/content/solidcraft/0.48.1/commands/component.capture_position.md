@@ -38,7 +38,7 @@ What \`component.capture\_position\` returns.
 | ` captured ` | ` integer ` | Yes | How many pending moves became the occurrences' placements. minimum: ` 0 `; format: ` "uint" ` |
 | ` joints ` | ` integer ` | Yes | How many joints had their current values saved, for Revert Position to put back. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

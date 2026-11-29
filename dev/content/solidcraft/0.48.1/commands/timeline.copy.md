@@ -23,12 +23,12 @@ Copy features to the session's clipboard, and a snapshot of them for pasting int
 
 #### Input JSON Schema type FeatureKeys
 
-` string ` \| ` array< `` string ` \| ` integer `` > `
+` string ` \| ` array ` of (` string ` \| ` integer `)
 
 Features by name or id: one name, or a list of names and ids in any mix.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string ` \| ` integer `` > `: minItems: ` 1 `; maxItems: ` 1000 `
+- ` anyOf 2 ` — ` array ` of (` string ` \| ` integer `): minItems: ` 1 `; maxItems: ` 1000 `
     - ` Array item ` — ` string ` \| ` integer `
         - ` anyOf 1 ` — ` string `
         - ` anyOf 2 ` — ` integer `: minimum: ` 0 `
@@ -88,9 +88,9 @@ What \`timeline.copy\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` copied ` | ` array< `` string `` > ` | Yes | The names of the features copied, in timeline order. |
+| ` copied ` | ` array ` of (` string `) | Yes | The names of the features copied, in timeline order. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` copied `

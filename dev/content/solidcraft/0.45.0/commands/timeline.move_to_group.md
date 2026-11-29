@@ -31,7 +31,7 @@ Move features, joints and folders into a timeline folder, or to the top level. T
 
 #### Input JSON Schema type FeatureList
 
-` array< `[` FeatureRef `](#input-json-schema-type-featureref)` > `
+` array ` of ([` FeatureRef `](#input-json-schema-type-featureref))
 
 Features, each by id or name. minItems: ` 0 `; maxItems: ` 10000 `
 
@@ -53,7 +53,7 @@ A timeline folder, by id. minimum: ` 0 `
 
 #### Input JSON Schema type FolderIds
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 Timeline folder ids. maxItems: ` 10000 `
 
@@ -61,7 +61,7 @@ Timeline folder ids. maxItems: ` 10000 `
 
 #### Input JSON Schema type JointList
 
-` array< `` integer \| string `` > `
+` array ` of (` integer \| string `)
 
 Joints, each by id or name. maxItems: ` 10000 `
 
@@ -174,11 +174,11 @@ What \`timeline.move\_to\_group\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` features ` | ` array< `` integer `` > ` | Yes | The features moved, by id. |
+| ` features ` | ` array ` of (` integer `) | Yes | The features moved, by id. |
 | ` group ` | ` integer \| null ` | Yes | The folder they are in now, by id; \`null\` at the top level. minimum: ` 0 `; format: ` "uint64" ` |
-| ` groups ` | ` array< `` integer `` > ` | Yes | The folders moved, by id. |
-| ` joints ` | ` array< `` integer `` > ` | Yes | The joints moved, by id. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` groups ` | ` array ` of (` integer `) | Yes | The folders moved, by id. |
+| ` joints ` | ` array ` of (` integer `) | Yes | The joints moved, by id. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` features `

@@ -16,7 +16,7 @@ Move bodies so that a point, face, plane or frame on them meets another one, as 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` string ` \| ` array< `` string `` > ` | Yes | The bodies to move, by name: one, or a list of 1 to 10 000. |
+| ` bodies ` | ` string ` \| ` array ` of (` string `) | Yes | The bodies to move, by name: one, or a list of 1 to 10 000. |
 | ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | A turn about the target's direction (a face's normal, a plane's normal or a frame's z) after the move, in degrees or an expression. Needs a face, a plane or a frame as the target. Default: none. |
 | ` axes ` | [` AlignAxes `](#input-json-schema-type-alignaxes) | No | Which world axes the offset moves along, with a point on each side: \[x, y, z\] booleans, at least one true. Default: all three. Refused with a face, plane or frame. |
 | ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
@@ -42,7 +42,7 @@ Move bodies so that a point, face, plane or frame on them meets another one, as 
 ### Structure: ` bodies `
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Structure: ` body_names `
@@ -59,7 +59,7 @@ Move bodies so that a point, face, plane or frame on them meets another one, as 
 
 #### Input JSON Schema type AlignAxes
 
-` array< `` boolean `` > `
+` array ` of (` boolean `)
 
 Which world axes the move follows: \[x, y, z\] booleans, at least one true. minItems: ` 3 `; maxItems: ` 3 `
 
@@ -84,16 +84,16 @@ A frame that is found again whenever the design changes, so the bodies follow it
 
 #### Input JSON Schema type AlignPoint
 
-` array< `` number `` > ` \| ` string ` \| ` object `
+` array ` of (` number `) \| ` string ` \| ` object `
 
 A point: \[x, y, z\] in mm, the text "origin" (any case), or \{"snap"?, "at"\}: the nearest vertex, edge midpoint, planar face centre or circular edge centre of the model to the point \`at\`. \{"x", "y", "z"\} is not a point here.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` string `: pattern: ` "^[Oo][Rr][Ii][Gg][Ii][Nn]$" `
 - ` anyOf 3 ` — ` object `
-    - ` at ` — ` array< `` number `` > ` \| ` object ` (required in this object): The point to snap near: \[x, y, z\] or \{"x", "y", "z"\}, in mm.
-        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` at ` — ` array ` of (` number `) \| ` object ` (required in this object): The point to snap near: \[x, y, z\] or \{"x", "y", "z"\}, in mm.
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -122,39 +122,39 @@ A joint origin: the name of a joint origin made with joint.origin, or an object 
         - ` anyOf 1 ` — ` string `: minLength: ` 1 `
         - ` anyOf 2 ` — ` object `
     - ` body ` — ` string `: The body a face name is on.
-    - ` circle ` — ` array< `` number `` > ` \| ` object ` \| ` string `: The centre of a round end: a point \[x, y, z\] on its wall, rim or centre, or the round face's name.
-        - ` anyOf 1 ` — ` array< `` number `` > ` \| ` object `
-            - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` circle ` — ` array ` of (` number `) \| ` object ` \| ` string `: The centre of a round end: a point \[x, y, z\] on its wall, rim or centre, or the round face's name.
+        - ` anyOf 1 ` — ` array ` of (` number `) \| ` object `
+            - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
                 - Further nesting: see exact JSON Schema.
             - ` anyOf 2 ` — ` object `
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 2 ` — ` string `
-    - ` corner ` — ` array< `` number `` > ` \| ` object `: An edge origin: a point near one end of the edge, for the corner there.
-        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` corner ` — ` array ` of (` number `) \| ` object `: An edge origin: a point near one end of the edge, for the corner there.
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
             - ` y ` — ` number ` (required in this object)
             - ` z ` — ` number ` (required in this object)
-    - ` edge ` — ` array< `` number `` > ` \| ` object `: A point \[x, y, z\] on an edge of a planar face.
-        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` edge ` — ` array ` of (` number `) \| ` object `: A point \[x, y, z\] on an edge of a planar face.
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
             - ` y ` — ` number ` (required in this object)
             - ` z ` — ` number ` (required in this object)
     - ` end ` — ` string `: A circle's end: the name of the face across its rim there.
-    - ` face ` — ` array< `` number `` > ` \| ` object ` \| ` string `: The centre of a planar face: a point on it \[x, y, z\], or its name.
-        - ` anyOf 1 ` — ` array< `` number `` > ` \| ` object `
-            - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` face ` — ` array ` of (` number `) \| ` object ` \| ` string `: The centre of a planar face: a point on it \[x, y, z\], or its name.
+        - ` anyOf 1 ` — ` array ` of (` number `) \| ` object `
+            - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
                 - Further nesting: see exact JSON Schema.
             - ` anyOf 2 ` — ` object `
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 2 ` — ` string `
     - ` frame ` — ` object `: An explicit frame \{origin: \[x, y, z\], z: \[x, y, z\], x?: \[x, y, z\]\}.
     - ` occurrence ` — ` number \| string `: The occurrence the origin is on, by id or name. Default: found from the point, or the named face's component.
-    - ` on ` — ` array< `` number `` > ` \| ` object `: An edge origin: a point on the face to use.
-        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` on ` — ` array ` of (` number `) \| ` object `: An edge origin: a point on the face to use.
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
@@ -166,23 +166,23 @@ A joint origin: the name of a joint origin made with joint.origin, or an object 
     - ` plane ` — ` string ` \| ` object `: The plane to sit on: "XY", "XZ" or "YZ" (the design's own), "o:\<ids\>/origin/\<item\>" (a placement's origin plane), a construction plane's name, or a plane definition object.
         - ` anyOf 1 ` — ` string `: minLength: ` 1 `
         - ` anyOf 2 ` — ` object `
-    - ` point ` — ` array< `` number `` > ` \| ` object `: A point \[x, y, z\].
-        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` point ` — ` array ` of (` number `) \| ` object `: A point \[x, y, z\].
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
             - ` y ` — ` number ` (required in this object)
             - ` z ` — ` number ` (required in this object)
-    - ` x ` — ` array< `` number `` > ` \| ` object ` \| ` string ` \| ` object `: The frame's turn about z: a direction \[x, y, z\], a face's name or \{face: \[x, y, z\]\}.
-        - ` anyOf 1 ` — ` array< `` number `` > ` \| ` object `
-            - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` x ` — ` array ` of (` number `) \| ` object ` \| ` string ` \| ` object `: The frame's turn about z: a direction \[x, y, z\], a face's name or \{face: \[x, y, z\]\}.
+        - ` anyOf 1 ` — ` array ` of (` number `) \| ` object `
+            - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
                 - Further nesting: see exact JSON Schema.
             - ` anyOf 2 ` — ` object `
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 2 ` — ` string `
         - ` anyOf 3 ` — ` object `
-    - ` z ` — ` array< `` number `` > ` \| ` object `: The frame's z axis, a direction \[x, y, z\], where it is not the face's normal.
-        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` z ` — ` array ` of (` number `) \| ` object `: The frame's z axis, a direction \[x, y, z\], where it is not the face's normal.
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
@@ -207,7 +207,7 @@ A length: a number in the design's length unit, or an expression such as "w / 2"
 
 #### Input JSON Schema type OccurrencePath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
@@ -231,11 +231,11 @@ A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -244,11 +244,11 @@ A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
 #### Input JSON Schema type PointExpr3
 
-` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > ` \| ` object `
+` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)) \| ` object `
 
 A point: \[x, y, z\] or \{"x", "y", "z"\}, each a number in mm or a length expression.
 
-- ` anyOf 1 ` — ` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` object `
     - ` x ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
@@ -264,12 +264,12 @@ A sketch's feature id (a number) or its name.
 
 #### Input JSON Schema type StringList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -1509,17 +1509,17 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array< `` string `` > ` | Yes | The bodies the feature made. |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
 | ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

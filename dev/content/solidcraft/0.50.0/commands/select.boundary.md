@@ -82,12 +82,12 @@ What \`select.boundary\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body whose edges were selected. |
-| ` edges ` | ` array< `` integer `` > ` | Yes | The selected edges, loop by loop. |
+| ` edges ` | ` array ` of (` integer `) | Yes | The selected edges, loop by loop. |
 | ` holes_left ` | ` integer ` | Yes | How many loops were left out as holes (0 with \`holes: true\`). minimum: ` 0 `; format: ` "uint" ` |
 | ` loops ` | ` integer ` | Yes | How many closed loops were selected. minimum: ` 0 `; format: ` "uint" ` |
 | ` selected ` | ` integer ` | Yes | How many items are selected now. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` edges `

@@ -48,13 +48,13 @@ What \`timeline.export\_script\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` omitted ` | ` array< `` string `` > ` | Yes | What the script leaves out (appearances, folders, views, configurations a replay cannot rebuild, print-face assignments…). |
+| ` omitted ` | ` array ` of (` string `) | Yes | What the script leaves out (appearances, folders, views, configurations a replay cannot rebuild, print-face assignments…). |
 | ` path ` | ` string \| null ` | Yes | The file written, as the call's \`path\` gave it, or null. |
 | ` script ` | [` Script `](#output-json-schema-type-script) | Yes | The script. |
 | ` steps ` | ` integer ` | Yes | How many steps it has. minimum: ` 0 `; format: ` "uint" ` |
 | ` absolute_path ` | ` string \| null ` | No | With \`path\`: the file written as an absolute path (a relative \`path\` resolved against the folder SolidCraft runs in; on Linux and macOS a \`..\` is kept, as a symbolic link before it would make removing it name another file). Left out when it can't be worked out: in browser storage, or when that folder's name isn't valid UTF-8. |
 | ` bytes ` | ` integer \| null ` | No | With \`path\`: the size of the file written, in bytes. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` omitted `
@@ -76,7 +76,7 @@ A command script. Fields stay in alphabetical order (see \[\`ScriptAbout\`\]).
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` about ` | [` ScriptAbout `](#output-json-schema-type-scriptabout) | Yes |  |
-| ` commands ` | ` array< `[` ScriptStep `](#output-json-schema-type-scriptstep)` > ` | Yes | The steps that rebuild the design on an empty one. |
+| ` commands ` | ` array ` of ([` ScriptStep `](#output-json-schema-type-scriptstep)) | Yes | The steps that rebuild the design on an empty one. |
 
 
 #### Output JSON Schema type ScriptAbout

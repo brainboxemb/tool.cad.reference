@@ -28,12 +28,12 @@ The centre of mass of bodies, at uniform density, each and all together, where t
 
 #### Input JSON Schema type StringList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -86,12 +86,12 @@ What \`inspect.center\_of\_mass\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `[` BodyCenter `](#output-json-schema-type-bodycenter)` > ` | Yes | Each body measured. |
-| ` center ` | ` array< `` number `` > ` | Yes | The centre of mass of the bodies together. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` skipped ` | ` array< `[` SkippedBody `](#output-json-schema-type-skippedbody)` > ` | Yes | The bodies left out: those that enclose no volume or could not be measured. |
+| ` bodies ` | ` array ` of ([` BodyCenter `](#output-json-schema-type-bodycenter)) | Yes | Each body measured. |
+| ` center ` | ` array ` of (` number `) | Yes | The centre of mass of the bodies together. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` skipped ` | ` array ` of ([` SkippedBody `](#output-json-schema-type-skippedbody)) | Yes | The bodies left out: those that enclose no volume or could not be measured. |
 | ` volume ` | ` number ` | Yes | Their volume together (mm³). format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -121,7 +121,7 @@ One body's centre of mass.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | Its name, in the assembly. |
-| ` center ` | ` array< `` number `` > ` | Yes | Its centre of mass. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center ` | ` array ` of (` number `) | Yes | Its centre of mass. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` volume ` | ` number ` | Yes | Its volume (mm³). format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 

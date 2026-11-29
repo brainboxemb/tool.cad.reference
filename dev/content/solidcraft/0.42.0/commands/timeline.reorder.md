@@ -107,7 +107,7 @@ What \`timeline.reorder\` returns.
 | ` position ` | ` integer ` | Yes | Its index now. minimum: ` 0 `; format: ` "uint" ` |
 | ` broken ` | ` array \| null ` | No | With \`allow\_errors\`: the features the move broke; empty when it broke none. Absent otherwise. |
 | ` note ` | ` string \| null ` | No | Why nothing moved, or that a position past the end meant the last slot. Absent when there is nothing to say. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` broken `

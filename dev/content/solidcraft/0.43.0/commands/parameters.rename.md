@@ -58,7 +58,7 @@ What \`parameters.rename\` returns.
 | ` from ` | ` string ` | Yes | The old name. |
 | ` references_updated ` | ` integer ` | Yes | How many expressions, feature inputs and dimensions were changed to use the new name. minimum: ` 0 `; format: ` "uint" ` |
 | ` to ` | ` string ` | Yes | The new name. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

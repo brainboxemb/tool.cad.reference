@@ -64,9 +64,9 @@ What \`document.metadata.set\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` changed ` | ` array< `` string `` > ` | Yes | The keys whose value changed, in key order. |
+| ` changed ` | ` array ` of (` string `) | Yes | The keys whose value changed, in key order. |
 | ` metadata ` | ` object ` | Yes | The design's metadata object after the change. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` changed `

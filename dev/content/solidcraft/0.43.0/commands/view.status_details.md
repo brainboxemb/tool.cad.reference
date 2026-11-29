@@ -33,10 +33,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` continuity ` | ` array< `[` ContinuityDetail `](#output-json-schema-type-continuitydetail)` > ` | Yes |  |
+| ` continuity ` | ` array ` of ([` ContinuityDetail `](#output-json-schema-type-continuitydetail)) | Yes |  |
 | ` document_id ` | ` string ` | Yes |  |
-| ` items ` | ` array< `[` StatusDetailItem `](#output-json-schema-type-statusdetailitem)` > ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` items ` | ` array ` of ([` StatusDetailItem `](#output-json-schema-type-statusdetailitem)) | Yes |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` continuity `
@@ -64,17 +64,17 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` angle_tolerance_deg ` | ` number ` | Yes | format: ` "double" ` |
 | ` body ` | ` string ` | Yes |  |
 | ` current ` | ` boolean ` | Yes | True only while the exact evaluated geometry and occurrence placement still exist. |
-| ` curvature_jump_at ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` curvature_jump_at ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` curvature_jump_fraction ` | ` number ` | Yes | format: ` "double" ` |
 | ` curvature_jump_per_mm ` | ` number ` | Yes | format: ` "double" ` |
 | ` curvature_tolerance_per_mm ` | ` number ` | Yes | format: ` "double" ` |
 | ` edge ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` gap_at ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` gap_at ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` gap_fraction ` | ` number ` | Yes | format: ` "double" ` |
 | ` gap_mm ` | ` number ` | Yes | format: ` "double" ` |
 | ` gap_tolerance_mm ` | ` number ` | Yes | format: ` "double" ` |
 | ` length_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` normal_angle_at ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` normal_angle_at ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` normal_angle_deg ` | ` number ` | Yes | format: ` "double" ` |
 | ` normal_angle_fraction ` | ` number ` | Yes | format: ` "double" ` |
 | ` samples ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
@@ -168,13 +168,13 @@ Structured settings, without unit formatting or translated text.
     - ` type ` — ` "zebra" ` (required in this object)
 - ` oneOf 2 ` — ` object `
     - ` angle_deg ` — ` number ` (required in this object): The stored Draft threshold is in degrees. format: ` "double" `
-    - ` pull ` — ` array< `` number `` > ` (required in this object): Normalised pull direction. minItems: ` 3 `; maxItems: ` 3 `
+    - ` pull ` — ` array ` of (` number `) (required in this object): Normalised pull direction. minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "draft" ` (required in this object)
 - ` oneOf 3 ` — ` object `
     - ` type ` — ` "environment" ` (required in this object)
 - ` oneOf 4 ` — ` object `
-    - ` direction ` — ` array< `` number `` > ` (required in this object): Normalised direction from which the tool approaches. minItems: ` 3 `; maxItems: ` 3 `
+    - ` direction ` — ` array ` of (` number `) (required in this object): Normalised direction from which the tool approaches. minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "accessibility" ` (required in this object)
 - ` oneOf 5 ` — ` object `
@@ -185,9 +185,9 @@ Structured settings, without unit formatting or translated text.
     - ` type ` — ` "continuity" ` (required in this object)
 - ` oneOf 7 ` — ` object `
     - ` hatch ` — ` boolean ` (required in this object)
-    - ` normal ` — ` array< `` number `` > ` (required in this object): Normalised world-space plane normal. minItems: ` 3 `; maxItems: ` 3 `
+    - ` normal ` — ` array ` of (` number `) (required in this object): Normalised world-space plane normal. minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
-    - ` origin_mm ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` origin_mm ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "section" ` (required in this object)
 

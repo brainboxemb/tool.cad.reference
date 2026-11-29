@@ -24,7 +24,7 @@ Makes the cage symmetric about a plane, or takes the symmetry away; refused when
 | --- | --- | --- | --- |
 | ` cmd ` | ` "form.symmetry" ` | Yes |  |
 | ` form ` | ` string ` | Yes | The Form (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` center ` | ` array< `` number `` > ` | No | Where an axis name puts the plane; left out: the middle of the cage's box; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center ` | ` array ` of (` number `) | No | Where an axis name puts the plane; left out: the middle of the cage's box; minItems: ` 3 `; maxItems: ` 3 ` |
 | ` plane ` | ` string ` \| ` object ` \| ` null ` | No | The plane; null (or left out): none, the mirrored half becomes the cage's own |
 | ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag; default: ` false ` |
 
@@ -38,9 +38,9 @@ Makes the cage symmetric about a plane, or takes the symmetry away; refused when
 - ` anyOf 1 ` — ` string ` \| ` object `: The plane: "x", "y" or "z" (the plane square to that axis through center), or \{"origin": \[x, y, z\], "normal": \[x, y, z\]\} (the half on the side the normal points to is kept)
     - ` oneOf 1 ` — ` string `: enum: ` ["x", "y", "z"] `
     - ` oneOf 2 ` — ` object `
-        - ` normal ` — ` array< `` number `` > ` (required in this object): Its normal; minItems: ` 3 `; maxItems: ` 3 `
+        - ` normal ` — ` array ` of (` number `) (required in this object): Its normal; minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
-        - ` origin ` — ` array< `` number `` > ` (required in this object): A point of the plane; minItems: ` 3 `; maxItems: ` 3 `
+        - ` origin ` — ` array ` of (` number `) (required in this object): A point of the plane; minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` null `
 

@@ -35,11 +35,11 @@ What a click at a point in the sketch being edited would snap to or infer, best 
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -137,8 +137,8 @@ What \`sketch.snap\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` snaps ` | ` array< `[` Snap `](#output-json-schema-type-snap)` > ` | Yes | At most eight, best first: the first is what a click would use. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` snaps ` | ` array ` of ([` Snap `](#output-json-schema-type-snap)) | Yes | At most eight, best first: the first is what a click would use. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -158,26 +158,26 @@ What \`sketch.snap\` returns.
 One thing a click would snap to or infer.
 
 - ` oneOf 1 ` — ` object `: An existing point (an end point, a centre, the origin): the click is made coincident.
-    - ` at ` — ` array< `` number `` > ` (required in this object): Where it is, \[x, y\]. minItems: ` 2 `; maxItems: ` 2 `
+    - ` at ` — ` array ` of (` number `) (required in this object): Where it is, \[x, y\]. minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` point ` — ` string ` (required in this object): The point's id.
     - ` type ` — ` "coincident" ` (required in this object)
 - ` oneOf 2 ` — ` object `: The middle of a line.
-    - ` at ` — ` array< `` number `` > ` (required in this object): The middle, \[x, y\]. minItems: ` 2 `; maxItems: ` 2 `
+    - ` at ` — ` array ` of (` number `) (required in this object): The middle, \[x, y\]. minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` curve ` — ` string ` (required in this object): The line's id.
     - ` type ` — ` "midpoint" ` (required in this object)
 - ` oneOf 3 ` — ` object `: The nearest place on a curve.
-    - ` at ` — ` array< `` number `` > ` (required in this object): That place, \[x, y\]. minItems: ` 2 `; maxItems: ` 2 `
+    - ` at ` — ` array ` of (` number `) (required in this object): That place, \[x, y\]. minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` curve ` — ` string ` (required in this object): The curve's id.
     - ` type ` — ` "on_curve" ` (required in this object)
 - ` oneOf 4 ` — ` object `: Level with the previous click (\`from\`).
-    - ` at ` — ` array< `` number `` > ` (required in this object): The click moved to that level, \[x, y\]. minItems: ` 2 `; maxItems: ` 2 `
+    - ` at ` — ` array ` of (` number `) (required in this object): The click moved to that level, \[x, y\]. minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "horizontal" ` (required in this object)
 - ` oneOf 5 ` — ` object `: Straight above or below the previous click (\`from\`).
-    - ` at ` — ` array< `` number `` > ` (required in this object): The click moved to that line, \[x, y\]. minItems: ` 2 `; maxItems: ` 2 `
+    - ` at ` — ` array ` of (` number `) (required in this object): The click moved to that line, \[x, y\]. minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` type ` — ` "vertical" ` (required in this object)
 

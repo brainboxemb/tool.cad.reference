@@ -24,7 +24,7 @@ What \`drawing.symbol.define\` takes.
 
 #### Input JSON Schema type DrawingSymbolPieces
 
-` array< `` object `` > `
+` array ` of (` object `)
 
 A symbol's pieces, in mm from its insertion point: \{stroke: \{path: \[segments\], closed?, line: visible\|hidden\|centre\|thin\}\}, \{fill: \{path\}\} (a closed outline) or \{text: \{at: \[x, y\], content: \[\{text\} or \{field: \{source, key\}\}\], cap\_mm?, align?: left\|centre\|right\}\}. A segment is \{type: line, a, b\} or \{type: arc, center, radius, start, sweep\}, as a drawing saves it.
 
@@ -72,10 +72,10 @@ A symbol as the drawing has it.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` prompts ` | ` array< `` string `` > ` | Yes | The keys its texts prompt for, sorted: what a placement answers. |
+| ` prompts ` | ` array ` of (` string `) | Yes | The keys its texts prompt for, sorted: what a placement answers. |
 | ` record ` | ` not specified ` | Yes | The record, as the drawing saves it. |
 | ` symbol ` | ` string ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

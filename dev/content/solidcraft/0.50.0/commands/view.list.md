@@ -35,9 +35,9 @@ What \`view.list\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` views ` | ` array< `[` ViewEntry `](#output-json-schema-type-viewentry)` > ` | Yes | The design's named views, in the order they were made. |
+| ` views ` | ` array ` of ([` ViewEntry `](#output-json-schema-type-viewentry)) | Yes | The design's named views, in the order they were made. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -63,7 +63,7 @@ A named view, as \`view.list\` gives it. Only its schema is described here: the 
 | ` name ` | ` string ` | Yes | The view's name. |
 | ` pitch ` | ` number ` | Yes | Elevation of the eye, in radians. format: ` "double" ` |
 | ` roll ` | ` number ` | Yes | Rotation about the view direction in radians. format: ` "double" ` |
-| ` target ` | ` array< `` number `` > ` | Yes | The point the camera looks at, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` up ` | ` string ` | Yes | World axis pointing up, serialized as "z" or "y". |
 | ` yaw ` | ` number ` | Yes | Turn about the up axis, in radians. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |

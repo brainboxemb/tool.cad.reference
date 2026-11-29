@@ -35,8 +35,8 @@ What \`appearance.library\` returns: every appearance \`appearance.assign\` take
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` appearances ` | ` array< `[` LibraryAppearance `](#output-json-schema-type-libraryappearance)` > ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` appearances ` | ` array ` of ([` LibraryAppearance `](#output-json-schema-type-libraryappearance)) | Yes |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` appearances `

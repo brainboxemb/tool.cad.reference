@@ -51,7 +51,7 @@ What \`render.camera.fit\` returns: the fitted camera, now in the view.
 | ` camera ` | [` RenderCamera `](#output-json-schema-type-rendercamera) | Yes |  |
 | ` document_changed ` | ` boolean ` | Yes | Always false: the design doesn't change. |
 | ` empty ` | ` boolean ` | Yes | Whether nothing visible was there to frame. The camera then isn't moved: it stays the one set in the view, or the default camera when none was. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -71,7 +71,7 @@ A render camera orbiting a target point. Lengths are in mm and angles in radians
 | ` distance ` | ` number ` | Yes | From the target to the eye, in mm. exclusiveMinimum: ` 0 ` |
 | ` fov ` | ` number ` | Yes | Vertical field of view; 0 is orthographic. minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
 | ` pitch ` | ` number ` | Yes | Elevation above the ground plane: π/2 looks straight down. |
-| ` target ` | ` array< `` number `` > ` | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` yaw ` | ` number ` | Yes | Turn about the up axis; 0 looks along +Y, from the front. |
 | ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0. default: ` 0.0 ` |
 | ` up ` | ` enum ` | No | The world's up axis. Default: z. default: ` "z" `; enum: ` ["z", "y"] ` |

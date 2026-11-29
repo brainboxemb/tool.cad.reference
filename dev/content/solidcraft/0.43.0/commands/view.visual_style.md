@@ -71,7 +71,7 @@ What \`view.visual\_style\` returns: the style asked for and the index the windo
 | --- | --- | --- | --- |
 | ` index ` | ` integer ` | Yes | 0 for \`shaded\_with\_edges\`, 1 for \`shaded\`, 2 for \`wireframe\`, 3 for \`shaded\_with\_hidden\_edges\`. minimum: ` 0 `; maximum: ` 255 `; format: ` "uint8" ` |
 | ` style ` | [` VisualStyle `](#output-json-schema-type-visualstyle) | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

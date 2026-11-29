@@ -129,7 +129,7 @@ What a copy request answers: the look that went into the clipboard, which is wha
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` look ` | [` LookReply `](#output-json-schema-type-lookreply) | Yes | The look that was copied. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -79,17 +79,17 @@ A length: a number in the design's length unit, or an expression such as "w / 2"
 
 #### Input JSON Schema type OccurrenceList
 
-[` IdOrName `](#input-json-schema-type-idorname) \| ` array< `[` IdOrName `](#input-json-schema-type-idorname)` > `
+[` IdOrName `](#input-json-schema-type-idorname) \| ` array ` of ([` IdOrName `](#input-json-schema-type-idorname))
 
 An occurrence id/name, or 1 to 64 occurrence ids/names.
 
 - ` anyOf 1 ` — [` IdOrName `](#input-json-schema-type-idorname)
-- ` anyOf 2 ` — ` array< `[` IdOrName `](#input-json-schema-type-idorname)` > `: minItems: ` 1 `; maxItems: ` 64 `
+- ` anyOf 2 ` — ` array ` of ([` IdOrName `](#input-json-schema-type-idorname)): minItems: ` 1 `; maxItems: ` 64 `
     - ` Array item ` — [` IdOrName `](#input-json-schema-type-idorname)
 
 #### Input JSON Schema type OccurrencePath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
@@ -97,7 +97,7 @@ An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 
 
 #### Input JSON Schema type OccurrencePaths
 
-` array< `[` OccurrencePath `](#input-json-schema-type-occurrencepath)` > `
+` array ` of ([` OccurrencePath `](#input-json-schema-type-occurrencepath))
 
 1 to 64 exact occurrence placement paths. minItems: ` 1 `; maxItems: ` 64 `
 
@@ -105,11 +105,11 @@ An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -118,11 +118,11 @@ A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
 #### Input JSON Schema type PointExpr3
 
-` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > ` \| ` object `
+` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)) \| ` object `
 
 A point: \[x, y, z\] or \{"x", "y", "z"\}, each a number in mm or a length expression.
 
-- ` anyOf 1 ` — ` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` object `
     - ` x ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
@@ -416,13 +416,13 @@ Result of \`occurrence.align\`.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` occurrences ` | ` array< `` integer `` > ` | Yes | Occurrence ids whose placements were updated, in order. |
-| ` paths ` | ` array< `` array< `` integer `` > `` > ` | Yes | Exact placement paths aligned, in order. |
+| ` occurrences ` | ` array ` of (` integer `) | Yes | Occurrence ids whose placements were updated, in order. |
+| ` paths ` | ` array ` of (` array ` of (` integer `)) | Yes | Exact placement paths aligned, in order. |
 | ` pending ` | ` boolean ` | Yes | True when \`capture: false\` kept the aligned positions as pending moves. |
-| ` world_transform ` | ` array< `` array< `` number `` > `` > ` | Yes | World-space rigid transform applied (column-major 4×4 matrix). minItems: ` 4 `; maxItems: ` 4 ` |
+| ` world_transform ` | ` array ` of (` array ` of (` number `)) | Yes | World-space rigid transform applied (column-major 4×4 matrix). minItems: ` 4 `; maxItems: ` 4 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` shared ` | ` array< `` array< `` integer `` > `` > ` | No | Aligned paths that sit inside a component placed more than once: they moved in every placement of it. Left out when there are none. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` shared ` | ` array ` of (` array ` of (` integer `)) | No | Aligned paths that sit inside a component placed more than once: they moved in every placement of it. Left out when there are none. |
 
 
 ### Structure: ` occurrences `
@@ -435,17 +435,17 @@ Result of \`occurrence.align\`.
 
 ### Structure: ` paths `
 
-- ` Array item ` — ` array< `` integer `` > `
+- ` Array item ` — ` array ` of (` integer `)
     - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
 
 ### Structure: ` shared `
 
-- ` Array item ` — ` array< `` integer `` > `
+- ` Array item ` — ` array ` of (` integer `)
     - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
 
 ### Structure: ` world_transform `
 
-- ` Array item ` — ` array< `` number `` > `: minItems: ` 4 `; maxItems: ` 4 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 4 `; maxItems: ` 4 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 ### Exact Output JSON Schema

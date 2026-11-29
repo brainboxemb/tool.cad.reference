@@ -17,7 +17,7 @@ Open a file as the design: a SolidCraft design (\`.sc\`, or a \`.solidcraft\` de
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` path ` | [` OpenPath `](#input-json-schema-type-openpath) | Yes | The file to open; the kind of file is read from its extension. |
-| ` color ` | ` string ` \| ` array< `` integer `` > ` | No | For a KiCad board only (ignored for other files): the substrate colour. |
+| ` color ` | ` string ` \| ` array ` of (` integer `) | No | For a KiCad board only (ignored for other files): the substrate colour. |
 | ` components ` | ` boolean ` | No | For a KiCad board only (ignored for other files): the components' 3D models. Default: true. |
 | ` copper ` | ` string ` \| ` boolean ` | No | For a KiCad board only (ignored for other files): the copper, \`overlay\`, \`none\` or \`mesh\`. Default: overlay. |
 | ` folder ` | ` boolean \| null ` | No | For a STEP, IGES, FreeCAD or Rhino file (ignored for other files): true puts an import that brings more than one item into the history (its Import feature and the rigid joints holding its parts) into a new history folder named \`Group #N\`. Default: false. default: ` null ` |
@@ -45,7 +45,7 @@ Open a file as the design: a SolidCraft design (\`.sc\`, or a \`.solidcraft\` de
 ### Structure: ` color `
 
 - ` anyOf 1 ` — ` string `: #rrggbb
-- ` anyOf 2 ` — ` array< `` integer `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 2 ` — ` array ` of (` integer `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 255 `
 
 ### Structure: ` copper `
@@ -480,7 +480,7 @@ What an importer made: the new design, and what it could not carry over.
 | ` path ` | ` string ` | Yes | The file imported. |
 | ` plugin ` | ` string ` | Yes | That importer plugin's name. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 #### Output JSON Schema type LossItem
@@ -507,7 +507,7 @@ What an importer returns besides the design: what it could not carry over. The h
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` items ` | ` array< `[` LossItem `](#output-json-schema-type-lossitem)` > ` | Yes | default: ` [] ` |
+| ` items ` | ` array ` of ([` LossItem `](#output-json-schema-type-lossitem)) | Yes | default: ` [] ` |
 | ` summary ` | ` string ` | Yes | default: ` "" ` |
 | ` details ` | ` any ` | No |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
@@ -529,10 +529,10 @@ What \`doc.open\` says about a design a newer SolidCraft saved.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` format ` | ` integer ` | Yes | The design file format it was saved in. minimum: ` 0 `; format: ` "uint32" ` |
-| ` not_understood ` | ` array< `` string `` > ` | Yes | What this version couldn't read, by name; saving keeps it. |
+| ` not_understood ` | ` array ` of (` string `) | Yes | What this version couldn't read, by name; saving keeps it. |
 | ` notice ` | ` string ` | Yes | What to tell the user. |
 | ` reads_up_to ` | ` integer ` | Yes | The newest format this version reads. minimum: ` 0 `; format: ` "uint32" ` |
-| ` unknown_changes ` | ` array< `` string `` > ` | Yes | The format changes it names that this version doesn't know. |
+| ` unknown_changes ` | ` array ` of (` string `) | Yes | The format changes it names that this version doesn't know. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -566,7 +566,7 @@ What \`doc.open\` returns for a design.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` newer_file ` | [` NewerFileReport `](#output-json-schema-type-newerfilereport) \| ` null ` | No | Only when a newer SolidCraft saved the design: it opened all the same, and what this version can't read is named here and kept by saving. |
 | ` open_elsewhere ` | [` OpenElsewhere `](#output-json-schema-type-openelsewhere) \| ` null ` | No | Only when another SolidCraft has the design open (its lock file is fresh). |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` read_only ` | ` boolean \| null ` | No | Only with \`read\_only\`: true. |
 | ` signature ` | [` SignatureReport `](#output-json-schema-type-signaturereport) \| ` null ` | No | With \`verify: true\`, when the file carries a signature: what verification found. |
 | ` warnings ` | ` array \| null ` | No | Only with \`newer\_file\`: its notice, then a line for each part this version didn't read. |
@@ -590,7 +590,7 @@ What \`doc.open\` returns for a \`.dxf\` or \`.svg\` drawing: what \`sketch.inse
 | ` sketch ` | ` integer ` | Yes | The sketch that holds the drawing. minimum: ` 0 `; format: ` "uint64" ` |
 | ` texts ` | ` integer ` | Yes | How many texts were added. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 #### Output JSON Schema type OpenedFile
@@ -601,14 +601,14 @@ What \`doc.open\` returns for a STEP, IGES, FreeCAD, Rhino, 3MF, STL, OBJ or glT
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | The bodies the file made, by name. |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies the file made, by name. |
 | ` component ` | ` integer ` | Yes | The component made for the file (its id); it is the one being worked in. minimum: ` 0 `; format: ` "uint64" ` |
 | ` component_name ` | ` string ` | Yes | The component's name. |
 | ` errors ` | ` integer ` | Yes | How many of them failed to evaluate. minimum: ` 0 `; format: ` "uint" ` |
 | ` features ` | ` integer ` | Yes | How many features the design has. minimum: ` 0 `; format: ` "uint" ` |
 | ` occurrence ` | ` integer \| null ` | Yes | The component's occurrence in the design; null when it has none. minimum: ` 0 `; format: ` "uint64" ` |
 | ` path ` | ` string ` | Yes | The file opened. |
-| ` warnings ` | ` array< `` string `` > ` | Yes | What the reading could not carry over. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the reading could not carry over. |
 | ` board_path ` | ` string \| null ` | No | A KiCad PCB opened from a project file: the board file that was read. |
 | ` board_solid ` | ` boolean \| null ` | No | A KiCad PCB whose substrate came in as a solid rather than a mesh. |
 | ` content_sha256 ` | ` string \| null ` | No | STEP and IGES only: the SHA-256 of the file's exact bytes, as lower-case hex. |
@@ -618,7 +618,7 @@ What \`doc.open\` returns for a STEP, IGES, FreeCAD, Rhino, 3MF, STL, OBJ or glT
 | ` history ` | ` string \| null ` | No | A FreeCAD file only: \`"features"\` when its sketches and features were rebuilt; absent when its solids came in as one Import feature. |
 | ` import_reused ` | ` boolean \| null ` | No | STEP and IGES only: true when an unchanged earlier import was reused from the local saved-model cache, false when the file was imported afresh. |
 | ` moved_to_origin ` | ` array \| null ` | No | A mesh file opened with \`origin\`: the shift \[x, y, z\] that moved it to the origin. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` rigid_members ` | ` integer \| null ` | No | How many occurrences the import's rigid group holds together; only when there are subcomponents. minimum: ` 0 `; format: ` "uint" ` |
 | ` stand_up ` | ` integer \| null ` | No | Only when \`up\` turned the file Y up to Z up: the occurrence that was turned. minimum: ` 0 `; format: ` "uint64" ` |
 | ` subcomponents ` | ` integer \| null ` | No | How many components below it an assembly's parts and sub-assemblies made; only when there are some. minimum: ` 0 `; format: ` "uint" ` |
@@ -640,9 +640,9 @@ What \`doc.open\` returns for a point cloud file.
 | ` path ` | ` string ` | Yes | The file opened. |
 | ` points ` | ` integer ` | Yes | How many points were kept. minimum: ` 0 `; format: ` "uint" ` |
 | ` source_points ` | ` integer ` | Yes | How many points the file has. minimum: ` 0 `; format: ` "uint64" ` |
-| ` warnings ` | ` array< `` string `` > ` | Yes | What the reading could not carry over. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the reading could not carry over. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 #### Output JSON Schema type SignatureRecord
@@ -671,7 +671,7 @@ What a signature check found: the reply of \`file.verify\`, and part of \`doc.op
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` records ` | ` array< `[` SignatureRecord `](#output-json-schema-type-signaturerecord)` > ` | Yes | The records, oldest first; the last is the newest save. |
+| ` records ` | ` array ` of ([` SignatureRecord `](#output-json-schema-type-signaturerecord)) | Yes | The records, oldest first; the last is the newest save. |
 | ` status ` | ` string ` | Yes | \`unsigned\`, \`valid\`, \`not\_covered\`, \`invalid\` or \`unsupported\`. |
 | ` truncated ` | ` boolean ` | Yes | Older records were dropped: the history is incomplete but the newest record names this file's first record. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |

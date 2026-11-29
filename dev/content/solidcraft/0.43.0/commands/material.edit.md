@@ -45,12 +45,12 @@ Change a physical material this design defines: its name (its bodies and configu
 
 #### Input JSON Schema type Color
 
-` string ` \| ` array< `` number `` > `
+` string ` \| ` array ` of (` number `)
 
 A colour: "#rrggbb" or \[r, g, b\] with values 0–255.
 
 - ` anyOf 1 ` — ` string `: pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*#*(?:[0-9A-Fa-f]{2}\|\\+[0-9A-Fa-f]){3}[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
-- ` anyOf 2 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 2 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: minimum: ` 0 `; maximum: ` 255 `
 
 #### Input JSON Schema type Density
@@ -245,7 +245,7 @@ What \`material.create\` and \`material.edit\` return: the material as the desig
 | ` user ` | ` boolean ` | Yes | Always true: a material this design defines. |
 | ` bodies ` | ` array \| null ` | No | After an edit: the bodies the material is assigned to. |
 | ` density_comparison ` | [` DensityComparison `](#output-json-schema-type-densitycomparison) \| ` null ` | No | How the card's measured density compares with the assigned one, when the card gives one. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` physical_card ` | ` not specified ` | No | Its physical card, when it has one. |
 | ` physical_validation ` | [` CardValidation `](#output-json-schema-type-cardvalidation) \| ` null ` | No | The card's check, when it has a card. |
 
@@ -298,11 +298,11 @@ What checking a card found.
 | ` analysis_solver_available ` | ` boolean ` | Yes | Always false: there is no analysis solver. |
 | ` isotropic_moduli ` | [` CardModuli `](#output-json-schema-type-cardmoduli) \| ` null ` | Yes | The shear and bulk moduli an isotropic card's numbers imply. |
 | ` missing_condition_fields ` | ` object ` | Yes | Per property kind: the condition fields it lacks. |
-| ` property_kinds ` | ` array< `` string `` > ` | Yes | The kinds of property the card gives. |
+| ` property_kinds ` | ` array ` of (` string `) | Yes | The kinds of property the card gives. |
 | ` rendering_properties_available ` | ` boolean ` | Yes | Always false: a card holds no rendering properties. |
 | ` schema_version ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` source_review_required ` | ` array< `` string `` > ` | Yes | The sources the card's properties cite, which still need review. |
-| ` unspecified_conditions ` | ` array< `` string `` > ` | Yes | The property kinds given without every condition they hold at (temperature, state, and moisture for wood or strain rate for polymers). |
+| ` source_review_required ` | ` array ` of (` string `) | Yes | The sources the card's properties cite, which still need review. |
+| ` unspecified_conditions ` | ` array ` of (` string `) | Yes | The property kinds given without every condition they hold at (temperature, state, and moisture for wood or strain rate for polymers). |
 
 
 #### Output JSON Schema type DensityComparison

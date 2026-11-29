@@ -194,7 +194,7 @@ What \`parameters.change\` returns: one of three shapes, by what was asked.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -225,7 +225,7 @@ What changing one parameter returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` display_value ` | ` number \| null ` | Yes | Its value in its own unit; \`null\` if it can't be worked out. format: ` "double" ` |
-| ` errors ` | ` array< `[` FailedFeature `](#output-json-schema-type-failedfeature)` > ` | Yes | The features that failed to rebuild. |
+| ` errors ` | ` array ` of ([` FailedFeature `](#output-json-schema-type-failedfeature)) | Yes | The features that failed to rebuild. |
 | ` expression ` | ` string \| null ` | Yes | The expression it has now; \`null\` when only its name, comment or favourite changed. |
 | ` name ` | ` string ` | Yes | The parameter's name now. |
 | ` recomputed ` | ` integer ` | Yes | How many features were rebuilt. minimum: ` 0 `; format: ` "uint" ` |
@@ -234,7 +234,7 @@ What changing one parameter returns.
 | ` changed_through ` | ` string \| null ` | No | Set when \`name = expression\` set the parameter that the changed value's expression named: the name asked for. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` renamed ` | [` ParamRename `](#output-json-schema-type-paramrename) \| ` null ` | No | Set when the parameter was renamed (\`new\_name\`, or \`name = expression\`). |
-| ` switched ` | ` array< `[` SwitchedFeature `](#output-json-schema-type-switchedfeature)` > ` | No | The features the configuration rules switched, when they did. |
+| ` switched ` | ` array ` of ([` SwitchedFeature `](#output-json-schema-type-switchedfeature)) | No | The features the configuration rules switched, when they did. |
 | ` text ` | ` string \| null ` | No | A text parameter's text. |
 
 

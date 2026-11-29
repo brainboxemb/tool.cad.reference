@@ -262,13 +262,13 @@ What \`sketch.draw.dimensioned\` returns: what the creator returned, then the di
 | --- | --- | --- | --- |
 | ` dimensions ` | ` object ` | Yes | The \`sketch.dimension\` reply of each dimension placed, by role. |
 | ` centre_arc ` | ` string ` | No | A centre arc slot's middle arc. |
-| ` constraints ` | ` array< `` string `` > ` | No |  |
+| ` constraints ` | ` array ` of (` string `) | No |  |
 | ` corners ` | ` object ` | No | A rectangle's corners \{bottom\_left, bottom\_right, top\_right, top\_left\}, point ids. |
 | ` created ` | ` object ` | No | What the creator added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` curves ` | ` array< `` string `` > ` | No |  |
-| ` defined ` | ` array< `` string `` > ` | No | The names of the user parameters a typed \`name = expression\` defined. Only when there are any. |
+| ` curves ` | ` array ` of (` string `) | No |  |
+| ` defined ` | ` array ` of (` string `) | No | The names of the user parameters a typed \`name = expression\` defined. Only when there are any. |
 | ` located ` | ` array \| null ` | No | With \`locate\`: the \`sketch.dimension\` or \`sketch.constraint.coincident\` replies of what placed the shape, in order (empty when nothing was left to place). |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. When the call itself is fine, the creator's own warnings about \`params\` are kept here. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. When the call itself is fine, the creator's own warnings about \`params\` are kept here. |
 | ` sides ` | ` object ` | No | A rectangle's sides \{bottom, right, top, left\}, line ids. |
 | ` sketch ` | ` object ` | No | The sketch's solve after the dimensions and any \`locate\` placement: \`\{solved, dof\}\`. |
 | ` support_circle ` | ` string ` | No | A polygon's construction circle. |

@@ -41,12 +41,12 @@ A sketch's feature id (a number) or its name.
 
 #### Input JSON Schema type StringList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -117,12 +117,12 @@ What \`sketch.copy\` and \`sketch.cut\` return: what is on the clipboard.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` center ` | ` array< `` number `` > ` | Yes | The centre of what was copied, in sketch coordinates: where \`at\` puts it. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` center ` | ` array ` of (` number `) | Yes | The centre of what was copied, in sketch coordinates: where \`at\` puts it. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` constraints ` | ` integer ` | Yes | How many constraints and dimensions among them came along. minimum: ` 0 `; format: ` "uint" ` |
 | ` curves ` | ` integer ` | Yes | How many curves, those of copied text included. minimum: ` 0 `; format: ` "uint" ` |
 | ` points ` | ` integer ` | Yes | How many points that belong to no copied curve. minimum: ` 0 `; format: ` "uint" ` |
 | ` texts ` | ` integer ` | Yes | How many texts. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` center `

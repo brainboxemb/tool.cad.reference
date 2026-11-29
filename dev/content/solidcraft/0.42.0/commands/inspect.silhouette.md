@@ -26,12 +26,12 @@ A tightly framed, view-aligned union of the projected body meshes, as a run-leng
 
 #### Input JSON Schema type BodyNames
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 One body name, or a list of up to 10000.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 #### Input JSON Schema type SilhouetteCamera
@@ -44,7 +44,7 @@ An orbit camera, in mm and radians. Other keys are ignored.
 | --- | --- | --- | --- |
 | ` distance ` | ` number ` | Yes | From the target to the eye, in mm. exclusiveMinimum: ` 0 ` |
 | ` pitch ` | ` number ` | Yes | Elevation above the ground plane. |
-| ` target ` | ` array< `` number `` > ` | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` yaw ` | ` number ` | Yes | Turn about the vertical axis; 0 looks along +Y, from the front. |
 | ` fov ` | ` number ` | No | Vertical field of view; 0 is parallel. Default: 0. default: ` 0.0 `; minimum: ` 0 ` |
 
@@ -152,27 +152,27 @@ What \`inspect.silhouette\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` bodies ` | ` integer ` | Yes | How many bodies are in the outline. minimum: ` 0 `; format: ` "uint" ` |
-| ` box_mm ` | ` array< `` array< `` number `` > `` > ` | Yes | The view-plane box the mask frames, in mm: \`\[\[u\_min, v\_min\], \[u\_max, v\_max\]\]\`, u along \`right\` and v along \`up\`. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` box_mm ` | ` array ` of (` array ` of (` number `)) | Yes | The view-plane box the mask frames, in mm: \`\[\[u\_min, v\_min\], \[u\_max, v\_max\]\]\`, u along \`right\` and v along \`up\`. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` height ` | ` integer ` | Yes | The mask's height in pixels. minimum: ` 0 `; format: ` "uint" ` |
-| ` mask ` | ` array< `` array< `` array< `` integer `` > `` > `` > ` | Yes | One entry per pixel row, top first: the filled runs of that row as \`\[start, end)\` pixel columns. |
+| ` mask ` | ` array ` of (` array ` of (` array ` of (` integer `))) | Yes | One entry per pixel row, top first: the filled runs of that row as \`\[start, end)\` pixel columns. |
 | ` mm_per_px ` | ` number ` | Yes | The size of a pixel in the view plane, in mm. format: ` "double" ` |
 | ` projection ` | [` SilhouetteProjection `](#output-json-schema-type-silhouetteprojection) | Yes |  |
-| ` right ` | ` array< `` number `` > ` | Yes | The world direction of the mask's x axis. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` right ` | ` array ` of (` number `) | Yes | The world direction of the mask's x axis. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` triangles ` | ` integer ` | Yes | How many triangles they have. minimum: ` 0 `; format: ` "uint" ` |
-| ` up ` | ` array< `` number `` > ` | Yes | The world direction of the mask's rows going up. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` up ` | ` array ` of (` number `) | Yes | The world direction of the mask's rows going up. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` width ` | ` integer ` | Yes | The mask's width in pixels. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` box_mm `
 
-- ` Array item ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 ### Structure: ` mask `
 
-- ` Array item ` — ` array< `` array< `` integer `` > `` > `
-    - ` Array item ` — ` array< `` integer `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of (` array ` of (` integer `))
+    - ` Array item ` — ` array ` of (` integer `): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint" `
 
 ### Structure: ` param_warnings `

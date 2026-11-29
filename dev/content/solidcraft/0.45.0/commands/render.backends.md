@@ -35,11 +35,11 @@ What \`render.backends\` returns: metadata only; nothing renders and no GPU is p
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` backends ` | ` array< `` object `` > ` | Yes | Each backend with its executors, their availability, profiles and limits. |
-| ` cpu_resource_profiles ` | ` array< `[` CpuResourceProfile `](#output-json-schema-type-cpuresourceprofile)` > ` | Yes | The CPU raytracer's resource profiles. |
+| ` backends ` | ` array ` of (` object `) | Yes | Each backend with its executors, their availability, profiles and limits. |
+| ` cpu_resource_profiles ` | ` array ` of ([` CpuResourceProfile `](#output-json-schema-type-cpuresourceprofile)) | Yes | The CPU raytracer's resource profiles. |
 | ` default_backend ` | ` string ` | Yes | The backend a render uses unless a setup names another: \`builtin\`. |
 | ` schema_version ` | ` integer ` | Yes | The version of this reply's shape: 1. minimum: ` 0 `; format: ` "uint32" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` backends `

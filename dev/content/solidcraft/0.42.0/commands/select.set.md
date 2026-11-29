@@ -38,7 +38,7 @@ What to select, by \`type\`. Keys a type doesn't read are ignored. A face or edg
 - ` anyOf 2 ` — ` not specified ` \| ` not specified `: A face of a body, by index or by a point on it (world mm, within Measure's pick tolerance).
     - ` body ` — ` string ` (required in this object)
     - ` index ` — ` integer `: minimum: ` 0 `
-    - ` point ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` point ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
     - ` type ` — ` "face" ` (required in this object)
     - ` anyOf 1 ` — ` not specified `
@@ -46,18 +46,18 @@ What to select, by \`type\`. Keys a type doesn't read are ignored. A face or edg
 - ` anyOf 3 ` — ` not specified ` \| ` not specified `: An edge of a body, by index or by a point on it (world mm, within Measure's pick tolerance).
     - ` body ` — ` string ` (required in this object)
     - ` index ` — ` integer `: minimum: ` 0 `
-    - ` point ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` point ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
     - ` type ` — ` "edge" ` (required in this object)
     - ` anyOf 1 ` — ` not specified `
     - ` anyOf 2 ` — ` not specified `
 - ` anyOf 4 ` — ` object `: A vertex of a body, at a point.
     - ` body ` — ` string ` (required in this object)
-    - ` point ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` point ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
     - ` type ` — ` "vertex" ` (required in this object)
 - ` anyOf 5 ` — ` object `: A placed component, by its path of occurrence ids.
-    - ` path ` — ` array< `` integer `` > ` (required in this object)
+    - ` path ` — ` array ` of (` integer `) (required in this object)
         - ` Array item ` — ` integer `: minimum: ` 0 `
     - ` type ` — ` "occurrence" ` (required in this object)
 - ` anyOf 6 ` — ` object `: A timeline feature, by id.
@@ -487,7 +487,7 @@ What \`select.set\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` selected ` | ` integer ` | Yes | How many items are selected now. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

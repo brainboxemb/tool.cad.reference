@@ -18,9 +18,9 @@ A surface through curves: either one patch through a loop of two to four curves 
 | --- | --- | --- | --- |
 | ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
 | ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
-| ` continuity ` | ` string ` \| ` array< `` string `` > ` \| ` null ` | No |  |
+| ` continuity ` | ` string ` \| ` array ` of (` string `) \| ` null ` | No |  |
 | ` crown ` | ` number \| null ` | No | With two curves: how full the middle is, without touching a boundary, -0.9 to 3 (default 0). default: ` null `; minimum: ` -0.9 `; maximum: ` 3.0 ` |
-| ` curves ` | ` string ` \| ` array< `` string `` > ` \| ` null ` | No | The loop: 2 to 4 sketch curve ids in loop order, each ending where the next begins and the last where the first does. Two: the patch spans between them, leaving each along the tangent across it. Three or four: the flat patch of the loop, three collapsing the side opposite the first curve to the corner there. default: ` null ` |
+| ` curves ` | ` string ` \| ` array ` of (` string `) \| ` null ` | No | The loop: 2 to 4 sketch curve ids in loop order, each ending where the next begins and the last where the first does. Two: the patch spans between them, leaving each along the tangent across it. Three or four: the flat patch of the loop, three collapsing the side opposite the first curve to the corner there. default: ` null ` |
 | ` name ` | ` string \| null ` | No | The feature's name in the timeline. default: ` null ` |
 | ` operation ` | [` Operation `](#input-json-schema-type-operation) \| ` null ` | No | A network's: \`new\` (the default) or \`join\`, which sews the surface into the body of its first edge curve, a solid when it closes the gap. |
 | ` participants ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | The bodies taking part, each an existing body or \`\*\`; what that changes depends on the feature. |
@@ -37,16 +37,16 @@ A surface through curves: either one patch through a loop of two to four curves 
 
 ### Structure: ` continuity `
 
-- ` anyOf 1 ` — ` string ` \| ` array< `` string `` > `: How much of the surface across each boundary the patch repeats: g0, g1 (the default), g2 or g3 for every curve, or one per curve. A sketch curve's own plane, so g1 and up hold exactly and g0 lets the middle bow.
+- ` anyOf 1 ` — ` string ` \| ` array ` of (` string `): How much of the surface across each boundary the patch repeats: g0, g1 (the default), g2 or g3 for every curve, or one per curve. A sketch curve's own plane, so g1 and up hold exactly and g0 lets the middle bow.
     - ` anyOf 1 ` — ` string `: pattern: ` "^[gG][0-3]$" `
-    - ` anyOf 2 ` — ` array< `` string `` > `
+    - ` anyOf 2 ` — ` array ` of (` string `)
         - ` Array item ` — ` string `: pattern: ` "^[gG][0-3]$" `
 - ` anyOf 2 ` — ` null `
 
 ### Structure: ` curves `
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 - ` anyOf 3 ` — ` null `
 
@@ -66,15 +66,15 @@ A surface through curves: either one patch through a loop of two to four curves 
     - ` anyOf 1 ` — ` string `: A curve of \`sketch\`, by id.
     - ` anyOf 2 ` — ` object `: Sketch curves meeting end to end (planar or 3D).
         - ` continuity ` — ` string `: g0 (the default), or on a body's edges g1 (tangent to the face beside a surface's open edge) or g2 (its curvature too). pattern: ` "^[gG][0-2]$" `
-        - ` curves ` — ` string ` \| ` array< `` string `` > ` (required in this object)
+        - ` curves ` — ` string ` \| ` array ` of (` string `) (required in this object)
             - ` anyOf 1 ` — ` string `
-            - ` anyOf 2 ` — ` array< `` string `` > `: minItems: ` 1 `; maxItems: ` 1000 `
+            - ` anyOf 2 ` — ` array ` of (` string `): minItems: ` 1 `; maxItems: ` 1000 `
                 - Further nesting: see exact JSON Schema.
         - ` sketch ` — ` number \| string `
     - ` anyOf 3 ` — ` object `: Points on a chain of a body's edges.
         - ` body ` — ` string ` (required in this object)
         - ` continuity ` — ` string `: g0 (the default), or on a body's edges g1 (tangent to the face beside a surface's open edge) or g2 (its curvature too). pattern: ` "^[gG][0-2]$" `
-        - ` edges ` — ` array< `[` Point3 `](#input-json-schema-type-point3)` > ` (required in this object): minItems: ` 1 `; maxItems: ` 10000 `
+        - ` edges ` — ` array ` of ([` Point3 `](#input-json-schema-type-point3)) (required in this object): minItems: ` 1 `; maxItems: ` 10000 `
             - ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
     - ` anyOf 4 ` — ` object `: A side collapsed to a point: a three-sided patch.
         - ` point ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
@@ -85,15 +85,15 @@ A surface through curves: either one patch through a loop of two to four curves 
     - ` anyOf 1 ` — ` string `: A curve of \`sketch\`, by id.
     - ` anyOf 2 ` — ` object `: Sketch curves meeting end to end (planar or 3D).
         - ` continuity ` — ` string `: g0 (the default), or on a body's edges g1 (tangent to the face beside a surface's open edge) or g2 (its curvature too). pattern: ` "^[gG][0-2]$" `
-        - ` curves ` — ` string ` \| ` array< `` string `` > ` (required in this object)
+        - ` curves ` — ` string ` \| ` array ` of (` string `) (required in this object)
             - ` anyOf 1 ` — ` string `
-            - ` anyOf 2 ` — ` array< `` string `` > `: minItems: ` 1 `; maxItems: ` 1000 `
+            - ` anyOf 2 ` — ` array ` of (` string `): minItems: ` 1 `; maxItems: ` 1000 `
                 - Further nesting: see exact JSON Schema.
         - ` sketch ` — ` number \| string `
     - ` anyOf 3 ` — ` object `: Points on a chain of a body's edges.
         - ` body ` — ` string ` (required in this object)
         - ` continuity ` — ` string `: g0 (the default), or on a body's edges g1 (tangent to the face beside a surface's open edge) or g2 (its curvature too). pattern: ` "^[gG][0-2]$" `
-        - ` edges ` — ` array< `[` Point3 `](#input-json-schema-type-point3)` > ` (required in this object): minItems: ` 1 `; maxItems: ` 10000 `
+        - ` edges ` — ` array ` of ([` Point3 `](#input-json-schema-type-point3)) (required in this object): minItems: ` 1 `; maxItems: ` 10000 `
             - ` Array item ` — [` Point3 `](#input-json-schema-type-point3)
     - ` anyOf 4 ` — ` object `: A side collapsed to a point: a three-sided patch.
         - ` point ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
@@ -116,11 +116,11 @@ How the feature combines with existing bodies: new, join, cut or intersect. The 
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -129,12 +129,12 @@ A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
 #### Input JSON Schema type StringList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -534,16 +534,16 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array< `` string `` > ` | Yes | The bodies the feature made. |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
 | ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

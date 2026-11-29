@@ -63,7 +63,7 @@ What \`file.copy\` and \`file.move\` return: the design file and where it is now
 | ` destination ` | ` string ` | Yes | Where that file is now. For a copy this is a second file with the same contents; for a move the original name is gone. |
 | ` path ` | ` string ` | Yes | The design file that was copied or moved. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

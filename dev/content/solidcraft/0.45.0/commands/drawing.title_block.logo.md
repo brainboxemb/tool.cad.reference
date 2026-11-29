@@ -71,8 +71,8 @@ What \`drawing.title\_block.logo\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` image ` | ` string \| null ` | Yes | The image file the cell shows; null when it shows its text. |
-| ` sheets ` | ` array< `` string `` > ` | Yes | The sheets it set. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` sheets ` | ` array ` of (` string `) | Yes | The sheets it set. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

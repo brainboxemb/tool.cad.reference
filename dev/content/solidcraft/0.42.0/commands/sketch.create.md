@@ -80,11 +80,11 @@ A length: a number in the design's length unit, or an expression such as "w / 2"
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -104,7 +104,7 @@ A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's
     - ` face ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
     - ` fixed ` — ` boolean `
     - ` index ` — ` integer `: Goes with \`body\`: give both or neither. minimum: ` 0 `
-    - ` path ` — ` array< `` integer `` > `: maxItems: ` 64 `
+    - ` path ` — ` array ` of (` integer `): maxItems: ` 64 `
         - ` Array item ` — ` integer `: minimum: ` 1 `
 - ` anyOf 4 ` — ` object `
     - ` origin ` — [` Point3 `](#input-json-schema-type-point3) \| ` null `
@@ -377,7 +377,7 @@ What \`sketch.create\` returns.
 | ` activated ` | [` Activated `](#output-json-schema-type-activated) \| ` null ` | No | With \`activate\_part\`, when it made another component active. |
 | ` frame ` | [` Frame `](#output-json-schema-type-frame) \| ` null ` | No | For an explicit plane: which coordinates it was read in. |
 | ` note ` | ` string \| null ` | No | With a world \`frame\`, when the active component is moved or turned: that the plane was stored at its world place in the component. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` activated `
@@ -410,7 +410,7 @@ The component \`activate\_part\` made active.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` path ` | ` array< `` integer `` > ` | Yes | The placement's occurrence path (empty at the root). |
+| ` path ` | ` array ` of (` integer `) | Yes | The placement's occurrence path (empty at the root). |
 
 
 #### Output JSON Schema type Attachment

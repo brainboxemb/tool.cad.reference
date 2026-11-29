@@ -24,7 +24,7 @@ Deletes an annotation (name) or several (names). Its reference: model\_reference
 | --- | --- | --- | --- |
 | ` cmd ` | ` "delete_annotation" ` | Yes |  |
 | ` name ` | ` string ` | No | The annotation (measurement) by its name (Distance1); minLength: ` 1 ` |
-| ` names ` | ` array< `` string `` > ` | No | Several annotations by their names |
+| ` names ` | ` array ` of (` string `) | No | Several annotations by their names |
 
 
 ### Structure: ` names `

@@ -191,17 +191,17 @@ What \`file.insert\_mesh\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | The bodies the import made, by name. |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies the import made, by name. |
 | ` component ` | ` integer ` | Yes | The new component's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` component_name ` | ` string ` | Yes | The new component's name. |
-| ` created_bodies ` | ` array< `` string `` > ` | Yes | The same names as \`bodies\`. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The same names as \`bodies\`. |
 | ` feature ` | ` integer ` | Yes | The mesh import feature's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The feature's name. |
 | ` occurrence ` | ` integer \| null ` | Yes | The component's occurrence in the active component; null when it has none. minimum: ` 0 `; format: ` "uint64" ` |
 | ` path ` | ` string ` | Yes | The file, as given. |
-| ` warnings ` | ` array< `` string `` > ` | Yes | What the file reader noticed and put right. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the file reader noticed and put right. |
 | ` moved_to_origin ` | ` array \| null ` | No | With \`origin\`: the shift, \[x, y, z\] in mm, that moved the import to the origin; absent when it was not moved. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` rigid_joints ` | ` integer \| null ` | No | How many rigid joints hold its contents together. Only when \`subcomponents\` is given. minimum: ` 0 `; format: ` "uint" ` |
 | ` stand_up ` | ` integer \| null ` | No | For a glTF file stood up from Y up to Z up: the occurrence that was turned. minimum: ` 0 `; format: ` "uint64" ` |
 | ` subcomponents ` | ` integer \| null ` | No | How many components were made below it (a glTF file's nodes). Only when there are some. minimum: ` 0 `; format: ` "uint" ` |

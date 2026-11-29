@@ -53,8 +53,8 @@ What \`parts.library\` returns: every family, or the one asked for.
 | ` family ` | ` string ` | No | Its id, as \`parts.insert\` takes it. |
 | ` lengths ` | ` array \| null ` | No | The standard lengths (mm), for the families that have one; else \`null\`. |
 | ` name ` | ` string ` | No |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` sizes ` | ` array< `` object `` > ` | No | Each size with its dimensions in mm (which depend on the family), and \`default\_length\` where the part has a length. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` sizes ` | ` array ` of (` object `) | No | Each size with its dimensions in mm (which depend on the family), and \`default\_length\` where the part has a length. |
 | ` standard ` | ` string ` | No | The standard its sizes follow. |
 | ` system ` | ` string ` | No | \`metric\` or \`inch\`. |
 
@@ -89,7 +89,7 @@ A standard part family.
 | ` family ` | ` string ` | Yes | Its id, as \`parts.insert\` takes it. |
 | ` lengths ` | ` array \| null ` | Yes | The standard lengths (mm), for the families that have one; else \`null\`. |
 | ` name ` | ` string ` | Yes |  |
-| ` sizes ` | ` array< `` object `` > ` | Yes | Each size with its dimensions in mm (which depend on the family), and \`default\_length\` where the part has a length. |
+| ` sizes ` | ` array ` of (` object `) | Yes | Each size with its dimensions in mm (which depend on the family), and \`default\_length\` where the part has a length. |
 | ` standard ` | ` string ` | Yes | The standard its sizes follow. |
 | ` system ` | ` string ` | Yes | \`metric\` or \`inch\`. |
 

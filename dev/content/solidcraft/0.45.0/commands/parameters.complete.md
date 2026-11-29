@@ -49,9 +49,9 @@ What \`parameters.complete\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` suggestions ` | ` array< `[` Completion `](#output-json-schema-type-completion)` > ` | Yes | Parameters first (names that start with the word, then the rest; favourites and user parameters first, at most 200), then functions, the constant \`pi\` and units. |
+| ` suggestions ` | ` array ` of ([` Completion `](#output-json-schema-type-completion)) | Yes | Parameters first (names that start with the word, then the rest; favourites and user parameters first, at most 200), then functions, the constant \`pi\` and units. |
 | ` word ` | ` string ` | Yes | The word being completed; empty when the text ends in something else. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

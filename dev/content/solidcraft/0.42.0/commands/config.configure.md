@@ -17,8 +17,8 @@ Add columns to the configuration table: parameters, feature suppressions, and bo
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` appearances ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | Bodies whose look to configure, by name. |
-| ` component_appearances ` | ` array< `[` ComponentKey `](#input-json-schema-type-componentkey)` > ` | No | Components whose look to configure: each a component's name or id, or an occurrence's name (its component). At most 500. maxItems: ` 500 ` |
-| ` face_appearances ` | ` array< `` not specified ` \| ` not specified `` > ` | No | Faces whose look to configure, each picked as \`face\_appearance\` is for \`config.column\` (not by a column key). At most 500. maxItems: ` 500 ` |
+| ` component_appearances ` | ` array ` of ([` ComponentKey `](#input-json-schema-type-componentkey)) | No | Components whose look to configure: each a component's name or id, or an occurrence's name (its component). At most 500. maxItems: ` 500 ` |
+| ` face_appearances ` | ` array ` of (` not specified ` \| ` not specified `) | No | Faces whose look to configure, each picked as \`face\_appearance\` is for \`config.column\` (not by a column key). At most 500. maxItems: ` 500 ` |
 | ` features ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | Features whose suppression to configure, by name. |
 | ` materials ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | Bodies whose material to configure, by name. |
 | ` params ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | Parameters to configure, by name, as \`parameters.list\` gives them. |
@@ -37,7 +37,7 @@ Add columns to the configuration table: parameters, feature suppressions, and bo
 
 - ` Array item ` — ` not specified ` \| ` not specified `: A face: \`\{body, point\}\` picks the face of the body (by name) at the point \[x, y, z\] (world, mm), which must be on a solid's face; or \`\{target\}\` gives a face column's target as \`config.table\` lists it.
     - ` body ` — ` string `
-    - ` point ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` point ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
     - ` target ` — ` object `
     - ` anyOf 1 ` — ` not specified `
@@ -71,12 +71,12 @@ A component's name or id, or an occurrence's name (its component).
 
 #### Input JSON Schema type NameList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names (at most 10000).
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -221,14 +221,14 @@ What \`config.table\` and \`config.rules\` return.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` active ` | ` string \| null ` | Yes | The active row's name, or \`null\`. |
-| ` columns ` | ` array< `` string `` > ` | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
+| ` columns ` | ` array ` of (` string `) | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
 | ` matches ` | ` boolean ` | Yes | Whether the design still has the active row's values. |
-| ` rows ` | ` array< `[` ConfigTableRow `](#output-json-schema-type-configtablerow)` > ` | Yes | The rows, in order. |
+| ` rows ` | ` array ` of ([` ConfigTableRow `](#output-json-schema-type-configtablerow)) | Yes | The rows, in order. |
 | ` rules ` | ` array<any> ` | Yes | The rules, in the order they run: \`\{id, name, enabled, condition, effect\}\` each. |
 | ` style_error ` | ` string \| null ` | Yes | Why the style columns' state couldn't be worked out. |
 | ` style_status ` | ` array \| null ` | Yes | Each style column's state, when it could be worked out. |
-| ` targets ` | ` array< `[` ConfigTarget `](#output-json-schema-type-configtarget)` > ` | Yes | Each column: its key, a label to show, and what it drives. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` targets ` | ` array ` of ([` ConfigTarget `](#output-json-schema-type-configtarget)) | Yes | Each column: its key, a label to show, and what it drives. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` columns `

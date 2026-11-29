@@ -49,8 +49,8 @@ What \`model.body\_features\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `[` BodyFeatures `](#output-json-schema-type-bodyfeatures)` > ` | Yes | The bodies, in the model's order (the one asked for alone). |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` bodies ` | ` array ` of ([` BodyFeatures `](#output-json-schema-type-bodyfeatures)) | Yes | The bodies, in the model's order (the one asked for alone). |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -84,7 +84,7 @@ A body and the features that built it.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body's name. |
-| ` features ` | ` array< `[` BodyFeature `](#output-json-schema-type-bodyfeature)` > ` | Yes | In timeline order: the feature that created it, every later one that changed its geometry, and those of the bodies consumed into it (a Combine's tools, a body joined in). |
+| ` features ` | ` array ` of ([` BodyFeature `](#output-json-schema-type-bodyfeature)) | Yes | In timeline order: the feature that created it, every later one that changed its geometry, and those of the bodies consumed into it (a Combine's tools, a body joined in). |
 
 
 ### Exact Output JSON Schema

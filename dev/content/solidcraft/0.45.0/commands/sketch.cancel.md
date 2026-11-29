@@ -57,7 +57,7 @@ The one Cancel command reports the active receiver's existing reply, without con
 | --- | --- | --- | --- |
 | ` removed ` | ` boolean ` | Yes |  |
 | ` sketch ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 #### Output JSON Schema type Cancelled

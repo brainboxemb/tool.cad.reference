@@ -35,12 +35,12 @@ Apply the constraint one or two sketch entities nearly have already: horizontal 
 
 #### Input JSON Schema type NameList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names (at most 10000).
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 #### Input JSON Schema type SketchTarget
@@ -142,7 +142,7 @@ What \`sketch.constrainer\` returns.
 | ` created ` | ` not specified ` | No | What the command added to its sketch, \`\{points, curves, constraints, dimensions\}\` (lists of ids): the session adds it to the reply of a sketch command, so the handler leaves it out. |
 | ` determined_by ` | ` array \| null ` | No | The constraints that already determine it, as "id (Name)" (present only when redundant). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` redundant ` | ` boolean ` | No | \`true\` when the other constraints already determine it (present only then). |
 
 

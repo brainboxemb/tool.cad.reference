@@ -193,14 +193,14 @@ Both quality command projections; each serialized branch retains its existing fi
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` changed_fields ` | ` array< `` string `` > ` | Yes |  |
+| ` changed_fields ` | ` array ` of (` string `) | Yes |  |
 | ` cpu_context ` | [` CpuQualityContext `](#output-json-schema-type-cpuqualitycontext) | Yes |  |
 | ` cpu_options ` | [` CpuQualityOptions `](#output-json-schema-type-cpuqualityoptions) | Yes |  |
 | ` document_changed ` | ` boolean ` | Yes |  |
 | ` id ` | ` string ` | Yes |  |
 | ` name ` | ` string \| null ` | Yes |  |
-| ` omitted ` | ` array< `` string `` > ` | Yes |  |
-| ` preserves ` | ` array< `` string `` > ` | Yes |  |
+| ` omitted ` | ` array ` of (` string `) | Yes |  |
+| ` preserves ` | ` array ` of (` string `) | Yes |  |
 | ` requires_progressive ` | ` boolean ` | Yes |  |
 | ` revision ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` settings ` | [` QualitySize `](#output-json-schema-type-qualitysize) | Yes |  |
@@ -208,7 +208,7 @@ Both quality command projections; each serialized branch retains its existing fi
 | ` source_unchanged ` | ` boolean ` | Yes |  |
 | ` status ` | ` string ` | Yes |  |
 | ` variant ` | ` string ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 #### Output JSON Schema type QualityOptions
@@ -237,15 +237,15 @@ What \`render.quality.prepare\` returns: the fixed budget, to give to the render
 | ` gpu_options ` | [` QualityOptions `](#output-json-schema-type-qualityoptions) | Yes | The GPU path tracer's options the budget sets. |
 | ` id ` | ` string ` | Yes | The quality profile. |
 | ` name ` | ` string \| null ` | Yes | Its name. |
-| ` omitted ` | ` array< `` string `` > ` | Yes | What the profile asks for that a fixed budget leaves out. |
-| ` preserves ` | ` array< `` string `` > ` | Yes | What the budget keeps as the setup has it. |
+| ` omitted ` | ` array ` of (` string `) | Yes | What the profile asks for that a fixed budget leaves out. |
+| ` preserves ` | ` array ` of (` string `) | Yes | What the budget keeps as the setup has it. |
 | ` revision ` | ` integer ` | Yes | The design's revision when the budget was prepared. minimum: ` 0 `; format: ` "uint64" ` |
 | ` settings ` | [` QualitySize `](#output-json-schema-type-qualitysize) | Yes | The render setup fields the budget sets. |
 | ` source ` | ` object ` | Yes | The quality profile as its catalog holds it, unchanged. |
 | ` source_unchanged ` | ` boolean ` | Yes | Always true: the profile itself isn't changed. |
 | ` status ` | ` string ` | Yes | Always \`fixed\_budget\_projection\_not\_full\_quality\_profile\`. |
 | ` variant ` | ` string ` | Yes | Always \`fixed\_samples\_png\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 #### Output JSON Schema type QualitySize

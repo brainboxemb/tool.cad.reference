@@ -32,7 +32,7 @@ A component's id (a number) or its name.
 
 #### Input JSON Schema type OccurrencePath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
@@ -116,7 +116,7 @@ What \`component.activate\` returns.
 | --- | --- | --- | --- |
 | ` active ` | ` integer ` | Yes | The active component now, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -94,7 +94,7 @@ What \`timeline.inspect\` returns: a folder, or a feature.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -128,9 +128,9 @@ A feature as \`timeline.inspect\` describes it.
 | ` definition ` | ` object ` | Yes | The fields \`timeline.edit\`'s \`set\` changes, with their values now. |
 | ` error ` | ` string \| null ` | Yes | Why the feature fails to build; null when it doesn't. |
 | ` id ` | ` integer ` | Yes | The feature's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` inputs ` | ` array< `[` FeatureInput `](#output-json-schema-type-featureinput)` > ` | Yes | The named inputs \`parameters.change\` can also set. |
+| ` inputs ` | ` array ` of ([` FeatureInput `](#output-json-schema-type-featureinput)) | Yes | The named inputs \`parameters.change\` can also set. |
 | ` name ` | ` string ` | Yes |  |
-| ` omitted ` | ` array< `[` OmittedField `](#output-json-schema-type-omittedfield)` > ` | Yes | Fields left out of \`definition\` for their size, with what each holds. |
+| ` omitted ` | ` array ` of ([` OmittedField `](#output-json-schema-type-omittedfield)) | Yes | Fields left out of \`definition\` for their size, with what each holds. |
 | ` rolled_back ` | ` boolean ` | Yes | Whether the feature is after the history marker, so it is not built. |
 | ` suppressed ` | ` boolean ` | Yes |  |
 | ` type ` | ` string ` | Yes | The feature's type key (as the command that made it names it). |

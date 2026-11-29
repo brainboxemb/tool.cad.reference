@@ -25,7 +25,7 @@ Drive one value of a joint from \`from\` toward \`to\` on a copy of the design, 
 | ` contact_sets ` | ` boolean \| null ` | No | Check the pairs of the design's contact sets instead (not with \`occurrences\`). default: ` null ` |
 | ` exclude_pairs ` | ` array \| null ` | No | Pairs left out, such as a pin in its hole: \`\[a, b\]\`, each an occurrence's id or name; a pair of bodies is left out when one is under \`a\` and the other under \`b\`. Default: none. |
 | ` index ` | ` integer \| null ` | No | Which value (0 for a revolute's angle). Default: 0. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` occurrences ` | ` array< `[` PartRef `](#input-json-schema-type-partref)` > ` | No | The parts checked against each other. Default: every occurrence. |
+| ` occurrences ` | ` array ` of ([` PartRef `](#input-json-schema-type-partref)) | No | The parts checked against each other. Default: every occurrence. |
 | ` refine ` | ` number \| null ` | No | mm: the first contact is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01. default: ` null `; maximum: ` 1000.0 `; exclusiveMinimum: ` 0 ` |
 | ` report_gaps ` | ` boolean \| null ` | No | Report the nearest gap at every sample, and the nearest each part came to another (\`min\_gap\`). Default: false. default: ` null ` |
 | ` step ` | ` number \| null ` | No | Between samples, in the value's unit (degrees for angles, mm for distances; above 0, at most 1e9). Default: fine enough that no part passes through another between two. default: ` null `; maximum: ` 1000000000.0 `; exclusiveMinimum: ` 0 ` |
@@ -37,7 +37,7 @@ Drive one value of a joint from \`from\` toward \`to\` on a copy of the design, 
 
 ### Structure: ` exclude_pairs `
 
-- ` Array item ` — ` array< `[` PartRef `](#input-json-schema-type-partref)` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of ([` PartRef `](#input-json-schema-type-partref)): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — [` PartRef `](#input-json-schema-type-partref)
 
 ### Structure: ` occurrences `
@@ -238,15 +238,15 @@ What \`joint.sweep\` returns.
 | ` name ` | ` string ` | Yes |  |
 | ` pairs ` | ` integer ` | Yes | How many pairs of parts were checked. minimum: ` 0 `; format: ` "uint" ` |
 | ` refine_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` samples ` | ` array< `[` SweepSample `](#output-json-schema-type-sweepsample)` > ` | Yes | The values tested, \`from\` excluded, before the bisection. |
+| ` samples ` | ` array ` of ([` SweepSample `](#output-json-schema-type-sweepsample)) | Yes | The values tested, \`from\` excluded, before the bisection. |
 | ` stopped_at ` | ` number \| null ` | Yes | The last value clear of contact, or where a loop, limit or budget stopped it; \`null\`: it reached \`to\`. format: ` "double" ` |
 | ` stopped_by ` | [` Stop `](#output-json-schema-type-stop) \| ` null ` | Yes | What stopped it (two parts touching, a loop, a limit or a budget), or \`null\`. |
 | ` to ` | ` number ` | Yes | format: ` "double" ` |
-| ` touching_at_start ` | ` array< `` array< `` string `` > `` > ` | Yes | Pairs of parts touching at \`from\`, such as parts joined face to face: they stop it only once they pass into each other deeper than they start. |
-| ` touching_parts ` | ` array< `` array< `[` PartPlace `](#output-json-schema-type-partplace)` > `` > ` | Yes | Where the bodies of each of \`touching\_at\_start\` sit, in the same order. |
+| ` touching_at_start ` | ` array ` of (` array ` of (` string `)) | Yes | Pairs of parts touching at \`from\`, such as parts joined face to face: they stop it only once they pass into each other deeper than they start. |
+| ` touching_parts ` | ` array ` of (` array ` of ([` PartPlace `](#output-json-schema-type-partplace))) | Yes | Where the bodies of each of \`touching\_at\_start\` sit, in the same order. |
 | ` unit ` | ` string ` | Yes | \`deg\` for an angle, \`mm\` for a distance: the unit of \`from\`, \`to\`, \`stopped\_at\` and the samples. |
 | ` min_gap ` | ` object \| null ` | No | With \`report\_gaps\` only: by part name, the nearest it came to another. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -264,12 +264,12 @@ What \`joint.sweep\` returns.
 
 ### Structure: ` touching_at_start `
 
-- ` Array item ` — ` array< `` string `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of (` string `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` string `
 
 ### Structure: ` touching_parts `
 
-- ` Array item ` — ` array< `[` PartPlace `](#output-json-schema-type-partplace)` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of ([` PartPlace `](#output-json-schema-type-partplace)): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — [` PartPlace `](#output-json-schema-type-partplace)
 
 ### Referenced types
@@ -296,8 +296,8 @@ Where a body of a reported pair sits in the assembly: in an assembly of copies, 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` component ` | ` string ` | Yes | The component the body is in ("" at the top level). |
-| ` path ` | ` array< `` string `` > ` | Yes | The occurrences it is placed through, from the top: their names. |
-| ` path_ids ` | ` array< `` integer `` > ` | Yes | The same occurrences' ids. |
+| ` path ` | ` array ` of (` string `) | Yes | The occurrences it is placed through, from the top: their names. |
+| ` path_ids ` | ` array ` of (` integer `) | Yes | The same occurrences' ids. |
 
 
 #### Output JSON Schema type Stop
@@ -309,7 +309,7 @@ What stopped one side of a sweep.
 - ` anyOf 1 ` — ` object `: Two parts touch.
     - ` a ` — ` string ` (required in this object)
     - ` a_part ` — [` PartPlace `](#output-json-schema-type-partplace) (required in this object): Where \`a\`'s touching body sits in the assembly.
-    - ` at ` — ` array< `` number `` > ` (required in this object): Where they touch (world, mm). minItems: ` 3 `; maxItems: ` 3 `
+    - ` at ` — ` array ` of (` number `) (required in this object): Where they touch (world, mm). minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` b ` — ` string ` (required in this object)
     - ` b_part ` — [` PartPlace `](#output-json-schema-type-partplace) (required in this object): Where \`b\`'s touching body sits in the assembly.

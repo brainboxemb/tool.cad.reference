@@ -48,13 +48,13 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` ok ` | ` boolean ` | Yes | Whether the package has no errors: it installs, and its component links to this app. |
 | ` path ` | ` string ` | Yes |  |
-| ` problems ` | ` array< `[` CheckProblem `](#output-json-schema-type-checkproblem)` > ` | Yes | Every problem found, errors first. |
+| ` problems ` | ` array ` of ([` CheckProblem `](#output-json-schema-type-checkproblem)) | Yes | Every problem found, errors first. |
 | ` approval ` | ` string \| null ` | No | SHA-256 of the exact manifest and component, as \`plugin.inspect\` and \`plugin.install\` report it. |
-| ` entries ` | ` array< `[` Entry `](#output-json-schema-type-entry)` > ` | No | The entries it declares. |
+| ` entries ` | ` array ` of ([` Entry `](#output-json-schema-type-entry)) | No | The entries it declares. |
 | ` id ` | ` string \| null ` | No |  |
 | ` kind ` | ` string \| null ` | No | \`command\`, \`importer\`, or \`metadata\` for a manifest with no runtime. |
 | ` name ` | ` string \| null ` | No |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 | ` version ` | ` string \| null ` | No |  |
 
 
@@ -105,11 +105,11 @@ One thing wrong with a package, and how to fix it.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |
-| ` extensions ` | ` array< `` string `` > ` | Yes | The file extensions an importer claims: lowercase, without the dot. Empty for a command. |
+| ` extensions ` | ` array ` of (` string `) | Yes | The file extensions an importer claims: lowercase, without the dot. Empty for a command. |
 | ` input_schema ` | ` any ` | Yes |  |
 | ` kind ` | [` EntryKind `](#output-json-schema-type-entrykind) | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` slots ` | ` array< `[` UiSlot `](#output-json-schema-type-uislot)` > ` | Yes |  |
+| ` slots ` | ` array ` of ([` UiSlot `](#output-json-schema-type-uislot)) | Yes |  |
 
 
 #### Output JSON Schema type EntryKind

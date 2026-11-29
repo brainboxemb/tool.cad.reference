@@ -90,8 +90,8 @@ What \`sketch.chain\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array< `` string `` > ` | Yes | The chain's curves, by id, the given one included. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` curves ` | ` array ` of (` string `) | Yes | The chain's curves, by id, the given one included. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` curves `

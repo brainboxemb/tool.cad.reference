@@ -67,8 +67,8 @@ What \`doc.recovery\_discard\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` discarded ` | ` array< `` string `` > ` | Yes | The ids deleted. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` discarded ` | ` array ` of (` string `) | Yes | The ids deleted. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` discarded `

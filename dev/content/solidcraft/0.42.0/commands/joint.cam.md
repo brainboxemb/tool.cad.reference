@@ -54,7 +54,7 @@ The cam's outline, in a plane square to its axis, read again whenever the design
     - ` index ` — ` integer `: Which closed profile of the sketch, counted from zero. Default: the largest. minimum: ` 0 `
     - ` sketch ` — ` number \| string ` (required in this object): The sketch, by id or name.
 - ` anyOf 2 ` — ` object `
-    - ` edges ` — ` array< `[` WorldPoint `](#input-json-schema-type-worldpoint)` > ` (required in this object): Points on edges of the cam's bodies (world coordinates), 1 to 64, which form one closed loop. minItems: ` 1 `; maxItems: ` 64 `
+    - ` edges ` — ` array ` of ([` WorldPoint `](#input-json-schema-type-worldpoint)) (required in this object): Points on edges of the cam's bodies (world coordinates), 1 to 64, which form one closed loop. minItems: ` 1 `; maxItems: ` 64 `
         - ` Array item ` — [` WorldPoint `](#input-json-schema-type-worldpoint)
     - ` occurrence ` — [` OccurrenceKey `](#input-json-schema-type-occurrencekey)
 
@@ -91,39 +91,39 @@ A joint origin: the name of a joint origin made with joint.origin, or an object 
         - ` anyOf 1 ` — ` string `: minLength: ` 1 `
         - ` anyOf 2 ` — ` object `
     - ` body ` — ` string `: The body a face name is on.
-    - ` circle ` — ` array< `` number `` > ` \| ` object ` \| ` string `: The centre of a round end: a point \[x, y, z\] on its wall, rim or centre, or the round face's name.
-        - ` anyOf 1 ` — ` array< `` number `` > ` \| ` object `
-            - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` circle ` — ` array ` of (` number `) \| ` object ` \| ` string `: The centre of a round end: a point \[x, y, z\] on its wall, rim or centre, or the round face's name.
+        - ` anyOf 1 ` — ` array ` of (` number `) \| ` object `
+            - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
                 - Further nesting: see exact JSON Schema.
             - ` anyOf 2 ` — ` object `
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 2 ` — ` string `
-    - ` corner ` — ` array< `` number `` > ` \| ` object `: An edge origin: a point near one end of the edge, for the corner there.
-        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` corner ` — ` array ` of (` number `) \| ` object `: An edge origin: a point near one end of the edge, for the corner there.
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
             - ` y ` — ` number ` (required in this object)
             - ` z ` — ` number ` (required in this object)
-    - ` edge ` — ` array< `` number `` > ` \| ` object `: A point \[x, y, z\] on an edge of a planar face.
-        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` edge ` — ` array ` of (` number `) \| ` object `: A point \[x, y, z\] on an edge of a planar face.
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
             - ` y ` — ` number ` (required in this object)
             - ` z ` — ` number ` (required in this object)
     - ` end ` — ` string `: A circle's end: the name of the face across its rim there.
-    - ` face ` — ` array< `` number `` > ` \| ` object ` \| ` string `: The centre of a planar face: a point on it \[x, y, z\], or its name.
-        - ` anyOf 1 ` — ` array< `` number `` > ` \| ` object `
-            - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` face ` — ` array ` of (` number `) \| ` object ` \| ` string `: The centre of a planar face: a point on it \[x, y, z\], or its name.
+        - ` anyOf 1 ` — ` array ` of (` number `) \| ` object `
+            - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
                 - Further nesting: see exact JSON Schema.
             - ` anyOf 2 ` — ` object `
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 2 ` — ` string `
     - ` frame ` — ` object `: An explicit frame \{origin: \[x, y, z\], z: \[x, y, z\], x?: \[x, y, z\]\}.
     - ` occurrence ` — ` number \| string `: The occurrence the origin is on, by id or name. Default: found from the point, or the named face's component.
-    - ` on ` — ` array< `` number `` > ` \| ` object `: An edge origin: a point on the face to use.
-        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` on ` — ` array ` of (` number `) \| ` object `: An edge origin: a point on the face to use.
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
@@ -135,23 +135,23 @@ A joint origin: the name of a joint origin made with joint.origin, or an object 
     - ` plane ` — ` string ` \| ` object `: The plane to sit on: "XY", "XZ" or "YZ" (the design's own), "o:\<ids\>/origin/\<item\>" (a placement's origin plane), a construction plane's name, or a plane definition object.
         - ` anyOf 1 ` — ` string `: minLength: ` 1 `
         - ` anyOf 2 ` — ` object `
-    - ` point ` — ` array< `` number `` > ` \| ` object `: A point \[x, y, z\].
-        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` point ` — ` array ` of (` number `) \| ` object `: A point \[x, y, z\].
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
             - ` y ` — ` number ` (required in this object)
             - ` z ` — ` number ` (required in this object)
-    - ` x ` — ` array< `` number `` > ` \| ` object ` \| ` string ` \| ` object `: The frame's turn about z: a direction \[x, y, z\], a face's name or \{face: \[x, y, z\]\}.
-        - ` anyOf 1 ` — ` array< `` number `` > ` \| ` object `
-            - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` x ` — ` array ` of (` number `) \| ` object ` \| ` string ` \| ` object `: The frame's turn about z: a direction \[x, y, z\], a face's name or \{face: \[x, y, z\]\}.
+        - ` anyOf 1 ` — ` array ` of (` number `) \| ` object `
+            - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
                 - Further nesting: see exact JSON Schema.
             - ` anyOf 2 ` — ` object `
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 2 ` — ` string `
         - ` anyOf 3 ` — ` object `
-    - ` z ` — ` array< `` number `` > ` \| ` object `: The frame's z axis, a direction \[x, y, z\], where it is not the face's normal.
-        - ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` z ` — ` array ` of (` number `) \| ` object `: The frame's z axis, a direction \[x, y, z\], where it is not the face's normal.
+        - ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` anyOf 2 ` — ` object `
             - ` x ` — ` number ` (required in this object)
@@ -167,7 +167,7 @@ An occurrence by id or name (0 or \`root\`: the root), or the name of a componen
 
 #### Input JSON Schema type OccurrencePath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
@@ -175,11 +175,11 @@ An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 
 
 #### Input JSON Schema type WorldPoint
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point \[x, y, z\] in mm, or \{x, y, z\}, each number below 1e9 in size.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object)
@@ -797,15 +797,15 @@ What \`joint.cam\` returns: the solve, then the motion link made and the followe
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` conflicts ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes | The joints that disagree with the placement found through others. |
-| ` errors ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
 | ` lift ` | [` CamLift `](#output-json-schema-type-camlift) \| ` null ` | Yes | The follower's travel over one turn of the cam; \`null\` when the link's table is not whole. |
 | ` link ` | ` integer ` | Yes | The motion link made (or replaced), by its index in \`joint.list\`'s \`links\`. minimum: ` 0 `; format: ` "uint" ` |
 | ` reverse ` | ` boolean ` | Yes | Whether the follower rides the cam from the side \`flip\` chose, which the cam's direction of turn decides. |
 | ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
 | ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
 | ` follower_offset ` | ` number \| null ` | No | For a translating follower: how far its line passes from the cam's axis, in mm. Left out for an oscillating one. format: ` "double" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` conflicts `

@@ -124,10 +124,10 @@ What \`render.preset.resolve\` and \`render.preset.apply\` return: the fitted st
 | ` document_changed ` | ` boolean ` | Yes | Whether the design changed: always false for resolve; for apply, false when the setup already was the studio. |
 | ` executor ` | ` string ` | Yes | \`cpu-raytrace\` or \`gpu-path\`, matching the selected setup executor. |
 | ` id ` | ` string ` | Yes | The native studio. |
-| ` limitations ` | ` array< `` string `` > ` | Yes | The studio's limits, in sentences. |
+| ` limitations ` | ` array ` of (` string `) | Yes | The studio's limits, in sentences. |
 | ` name ` | ` string ` | Yes | The render setup. |
-| ` preserves ` | ` array< `` string `` > ` | Yes | What it keeps. |
-| ` replaces ` | ` array< `` string `` > ` | Yes | What the studio replaces in the setup. |
+| ` preserves ` | ` array ` of (` string `) | Yes | What it keeps. |
+| ` replaces ` | ` array ` of (` string `) | Yes | What the studio replaces in the setup. |
 | ` requires_lighting_consent ` | ` boolean ` | Yes | Always true: applying needs \`replace\_lighting\_and\_environment\`. |
 | ` requires_stage_consent ` | ` boolean ` | Yes | Whether applying needs \`replace\_stage\`: the setup has a stage, or the patch gives one. |
 | ` resource_sha256 ` | ` string ` | Yes | The SHA-256 of the studio's HDR environment. |
@@ -136,7 +136,7 @@ What \`render.preset.resolve\` and \`render.preset.apply\` return: the fitted st
 | ` setup ` | ` not specified ` | Yes | The setup with the studio fitted, as the render settings commands give it. |
 | ` source ` | ` object ` | Yes | The native studio's recipe, as \`render.library.describe\` gives it. |
 | ` status ` | ` string ` | Yes | Always \`resolved\_native\_projection\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` limitations `

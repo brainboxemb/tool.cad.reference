@@ -35,9 +35,9 @@ What \`appearance.library\` returns: every appearance \`appearance.assign\` take
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` appearances ` | ` array< `[` LibraryAppearance `](#output-json-schema-type-libraryappearance)` > ` | Yes |  |
+| ` appearances ` | ` array ` of ([` LibraryAppearance `](#output-json-schema-type-libraryappearance)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` appearances `

@@ -117,7 +117,7 @@ What \`file.save\` and \`file.save\_as\` return.
 | ` cache_not_saved ` | ` string \| null ` | No | A requested model cache was omitted and the next open will rebuild the design (#18815). Absent when the cache was included, disabled, or the format does not support it. |
 | ` kept_format ` | ` string \| null ` | No | A file a newer SolidCraft saved: the format number it keeps. |
 | ` not_kept ` | ` array \| null ` | No | A newer file: what could not be kept, one item each, when something could not. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` signature ` | [` SignedSave `](#output-json-schema-type-signedsave) \| ` null ` | No | With \`sign: true\`: who signed the file that was written. |
 | ` warnings ` | ` array \| null ` | No | Save notices shown in the desktop app, including an omitted model cache. |
 

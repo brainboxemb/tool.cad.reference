@@ -16,7 +16,7 @@ Put the sheets in a new order. One undo step, none when the order is the same.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` sheets ` | ` array< `` string `` > ` | Yes | Every sheet's id, once each, in the new order. |
+| ` sheets ` | ` array ` of (` string `) | Yes | Every sheet's id, once each, in the new order. |
 
 
 ### Structure: ` sheets `
@@ -55,10 +55,10 @@ What the sheet commands return: the drawing's sheets in order, the new sheet's i
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` sheets ` | ` array< `[` SheetName `](#output-json-schema-type-sheetname)` > ` | Yes |  |
-| ` lost ` | ` array< `` string `` > ` | No | After a new title block from \`drawing.sheet.set\`, the cells whose typed text it drops: it has no text cell of that name. |
-| ` outside ` | ` array< `[` OutsideResult `](#output-json-schema-type-outsideresult)` > ` | No | After a change of paper or title block, the sheet's views whose boundary leaves its drawing space or lies over its title block. None is moved: what goes where stays the drawing's author's choice. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` sheets ` | ` array ` of ([` SheetName `](#output-json-schema-type-sheetname)) | Yes |  |
+| ` lost ` | ` array ` of (` string `) | No | After a new title block from \`drawing.sheet.set\`, the cells whose typed text it drops: it has no text cell of that name. |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | After a change of paper or title block, the sheet's views whose boundary leaves its drawing space or lies over its title block. None is moved: what goes where stays the drawing's author's choice. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` sheet ` | ` string \| null ` | No |  |
 
 
@@ -88,8 +88,8 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type OutsideResult

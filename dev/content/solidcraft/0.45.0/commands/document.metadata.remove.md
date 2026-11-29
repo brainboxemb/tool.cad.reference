@@ -66,8 +66,8 @@ What \`document.metadata.remove\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` metadata ` | ` object ` | Yes | The design's metadata object after the change. |
-| ` removed ` | ` array< `` string `` > ` | Yes | The keys that were there and are removed, each once, in the order asked. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` removed ` | ` array ` of (` string `) | Yes | The keys that were there and are removed, each once, in the order asked. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

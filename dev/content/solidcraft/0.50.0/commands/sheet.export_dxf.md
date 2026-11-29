@@ -248,20 +248,20 @@ What \`sheet.export\_dxf\` returns: the file it wrote, the DXF text, or one of e
 - ` anyOf 1 ` — ` object `: The DXF went to \`path\`.
     - ` bends ` — ` integer ` (required in this object): How many bend lines the drawing has, which its notes and bend layers describe. minimum: ` 0 `; format: ` "uint" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array< `` string `` > `: In the warn parameter-check mode: what the call's parameters got wrong.
+    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
         - ` Array item ` — ` string `
     - ` path ` — ` string ` (required in this object)
 - ` anyOf 2 ` — ` object `: No \`path\`: the DXF text.
     - ` bends ` — ` integer ` (required in this object): How many bend lines the drawing has. minimum: ` 0 `; format: ` "uint" `
     - ` dxf ` — ` string ` (required in this object)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array< `` string `` > `: In the warn parameter-check mode: what the call's parameters got wrong.
+    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
         - ` Array item ` — ` string `
 - ` anyOf 3 ` — ` object `: \`per\_body\`: one entry per sheet body, in the order the design lists them.
-    - ` files ` — ` array< `[` DxfFile `](#output-json-schema-type-dxffile)` > ` (required in this object)
+    - ` files ` — ` array ` of ([` DxfFile `](#output-json-schema-type-dxffile)) (required in this object)
         - ` Array item ` — [` DxfFile `](#output-json-schema-type-dxffile)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array< `` string `` > `: In the warn parameter-check mode: what the call's parameters got wrong.
+    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
         - ` Array item ` — ` string `
 
 ### Referenced types

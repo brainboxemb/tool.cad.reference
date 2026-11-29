@@ -94,7 +94,7 @@ What an importer made: the new design, and what it could not carry over.
 | ` name ` | ` string ` | Yes | The new design's name. |
 | ` path ` | ` string ` | Yes | The file imported. |
 | ` plugin ` | ` string ` | Yes | That importer plugin's name. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `
@@ -126,7 +126,7 @@ What an importer returns besides the design: what it could not carry over. The h
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` items ` | ` array< `[` LossItem `](#output-json-schema-type-lossitem)` > ` | Yes | default: ` [] ` |
+| ` items ` | ` array ` of ([` LossItem `](#output-json-schema-type-lossitem)) | Yes | default: ` [] ` |
 | ` summary ` | ` string ` | Yes | default: ` "" ` |
 | ` details ` | ` any ` | No |  |
 

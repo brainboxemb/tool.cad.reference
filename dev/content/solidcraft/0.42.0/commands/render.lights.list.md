@@ -54,7 +54,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` lights ` | ` array< `[` Light `](#output-json-schema-type-light)` > ` | Yes |  |
+| ` lights ` | ` array ` of ([` Light `](#output-json-schema-type-light)) | Yes |  |
 
 
 ### Structure: ` lights `
@@ -71,7 +71,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` colour ` | ` array< `` number `` > ` | Yes | Linear RGB, independent of display exposure and tone mapping. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` colour ` | ` array ` of (` number `) | Yes | Linear RGB, independent of display exposure and tone mapping. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` id ` | ` string ` | Yes | Family and zero-based source slot: directional:N, point:N, spot:N or area:N. Point and spot share their punctual-list index. Stable across numerical edits, not across family changes, list reordering, removal or rig replacement. |
 | ` implicit ` | ` boolean ` | Yes | Renderer-provided default/preset light, rather than an explicit saved source. |
 | ` intensity ` | ` number ` | Yes | Relative linear intensity. For GPU radiance this is its largest RGB channel; colour \* intensity reconstructs radiance. This is not a watts or Kelvin value. format: ` "double" ` |

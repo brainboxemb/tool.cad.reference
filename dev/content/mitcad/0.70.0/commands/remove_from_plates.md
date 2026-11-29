@@ -23,7 +23,7 @@ Takes plate items (bodies and occurrences) off their print plates, back to the f
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "remove_from_plates" ` | Yes |  |
-| ` items ` | ` array< `` not specified ` \| ` not specified `` > ` | Yes | minItems: ` 1 ` |
+| ` items ` | ` array ` of (` not specified ` \| ` not specified `) | Yes | minItems: ` 1 ` |
 
 
 ### Structure: ` items `

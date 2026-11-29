@@ -27,7 +27,7 @@ Insert Points (mitcad#2232): x y coordinates, one point per line (two numbers se
 | ` airfoil ` | ` boolean ` | No | Read as an airfoil; default: when the points are one; false reads an airfoil as plain points |
 | ` angle ` | ` number ` | No | An airfoil's angle of attack, radians; positive raises the leading edge |
 | ` as ` | ` string ` | No | One spline (the default) or one sketch point per point; enum: ` ["spline", "points"] ` |
-| ` at ` | ` array< `` number `` > ` | No | Where the numbers' origin goes (an airfoil's leading edge, or its pivot): \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | No | Where the numbers' origin goes (an airfoil's leading edge, or its pivot): \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
 | ` chord ` | ` number ` | No | An airfoil's chord length, mm (default 100) |
 | ` close_trailing_edge ` | ` boolean ` | No | A line between a blunt trailing edge's two ends; default: ` true ` |
 | ` closed ` | ` boolean ` | No | The spline runs on from the last point to the first; default: when the first and last points coincide; never for an airfoil |

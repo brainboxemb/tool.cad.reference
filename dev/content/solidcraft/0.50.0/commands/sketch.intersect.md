@@ -27,11 +27,11 @@ Intersect the sketch plane with model bodies, faces, edges and other sketches' c
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -70,12 +70,12 @@ a reference: \`\{"edge": \[x, y, z\], "body"?\}\` (the edge through that point),
 
 #### Input JSON Schema type ProjectRefs
 
-[` ProjectRef `](#input-json-schema-type-projectref) \| ` array< `[` ProjectRef `](#input-json-schema-type-projectref)` > `
+[` ProjectRef `](#input-json-schema-type-projectref) \| ` array ` of ([` ProjectRef `](#input-json-schema-type-projectref))
 
 One reference or a non-empty list of them (the first 1000 count).
 
 - ` anyOf 1 ` — [` ProjectRef `](#input-json-schema-type-projectref)
-- ` anyOf 2 ` — ` array< `[` ProjectRef `](#input-json-schema-type-projectref)` > `: minItems: ` 1 `
+- ` anyOf 2 ` — ` array ` of ([` ProjectRef `](#input-json-schema-type-projectref)): minItems: ` 1 `
     - ` Array item ` — [` ProjectRef `](#input-json-schema-type-projectref)
 
 ### Exact Input JSON Schema
@@ -318,11 +318,11 @@ What \`sketch.project\`, \`sketch.intersect\` and \`sketch.include\_3d\` return.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` links ` | ` array< `[` ProjectedLink `](#output-json-schema-type-projectedlink)` > ` | Yes | One entry for each reference that added something, in order. |
-| ` already_projected ` | ` array< `` string `` > ` | No | What was left out because the sketch shows it already (\`sketch.project\` only). |
+| ` links ` | ` array ` of ([` ProjectedLink `](#output-json-schema-type-projectedlink)) | Yes | One entry for each reference that added something, in order. |
+| ` already_projected ` | ` array ` of (` string `) | No | What was left out because the sketch shows it already (\`sketch.project\` only). |
 | ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` already_projected `
@@ -347,9 +347,9 @@ One link a projection made, and what it brought into the sketch.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the curves it made. |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves it made. |
 | ` link ` | ` string \| null ` | Yes | The link's id (\`j1\`); null when \`projection\_link\` was false: the geometry is normal sketch geometry then. |
-| ` points ` | ` array< `` string `` > ` | Yes | The ids of the points it made. |
+| ` points ` | ` array ` of (` string `) | Yes | The ids of the points it made. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

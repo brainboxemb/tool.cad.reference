@@ -69,12 +69,12 @@ A board's image layers, each optional: a Gerber file's path (or text, in \`layer
 
 #### Input JSON Schema type StringList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -275,23 +275,23 @@ What \`file.insert\_gerber\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | Every body the extrude made: one per separate board in the outline, usually just one. |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body the extrude made: one per separate board in the outline, usually just one. |
 | ` body ` | ` string ` | Yes | The board body's name. |
 | ` component ` | ` integer ` | Yes | The new component's id: the board's sketch, extrude and body are in it. minimum: ` 0 `; format: ` "uint64" ` |
 | ` component_name ` | ` string ` | Yes | The new component's name: the board's name. |
 | ` feature ` | ` integer ` | Yes | The extrude's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` holes ` | ` integer ` | Yes | How many drilled holes the board has (vias not counted). minimum: ` 0 `; format: ` "uint" ` |
-| ` offset ` | ` array< `` number `` > ` | Yes | What was added to the files' coordinates to place the board, \[x, y\] in mm: \[0, 0\] with \`origin: file\`. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` offset ` | ` array ` of (` number `) | Yes | What was added to the files' coordinates to place the board, \[x, y\] in mm: \[0, 0\] with \`origin: file\`. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` sketch ` | ` integer ` | Yes | The new sketch's id (\`Outline\`): the outline, holes and slots. minimum: ` 0 `; format: ` "uint64" ` |
 | ` skipped ` | ` integer ` | Yes | How many holes and slots were left out (outside the board, across its edge, or repeated). minimum: ` 0 `; format: ` "uint" ` |
 | ` slots ` | ` integer ` | Yes | How many routed slots the board has. minimum: ` 0 `; format: ` "uint" ` |
 | ` thickness ` | ` number ` | Yes | The board's thickness, in mm. format: ` "double" ` |
 | ` vias ` | ` integer ` | Yes | How many vias (holes the drill file marks as vias, or unmarked plated ones of 0.5 mm or less). They are still holes to drill, each at its size, in the hidden sketch \`Vias\`; the body only shows them on its look, not cut, so it stays quick to build. default: ` 0 `; minimum: ` 0 `; format: ` "uint" ` |
-| ` warnings ` | ` array< `` string `` > ` | Yes | What the readers and the import noticed, worded for a person (things skipped or guessed). |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the readers and the import noticed, worded for a person (things skipped or guessed). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` layer_sketches ` | ` array< `` integer `` > ` | No | The layers' hidden sketches, by id, in the order the layers were given (a large layer fills more than one). |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` prints ` | ` array< `` string `` > ` | No | The images laid on the board for its look (\`Top print\`, \`Bottom print\`). |
+| ` layer_sketches ` | ` array ` of (` integer `) | No | The layers' hidden sketches, by id, in the order the layers were given (a large layer fills more than one). |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` prints ` | ` array ` of (` string `) | No | The images laid on the board for its look (\`Top print\`, \`Bottom print\`). |
 
 
 ### Structure: ` bodies `

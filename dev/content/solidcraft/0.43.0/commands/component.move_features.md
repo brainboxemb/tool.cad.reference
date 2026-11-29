@@ -16,7 +16,7 @@ Move timeline features (sketches too) into a component. Their ids, names and tim
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` features ` | ` array< `[` IdOrName `](#input-json-schema-type-idorname)` > ` | Yes | The features to move, by id or name. |
+| ` features ` | ` array ` of ([` IdOrName `](#input-json-schema-type-idorname)) | Yes | The features to move, by id or name. |
 | ` component ` | [` IdOrName `](#input-json-schema-type-idorname) \| ` null ` | No | The component they go to, by id or name. Default: the active component. |
 
 
@@ -90,10 +90,10 @@ What \`component.move\_features\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | The bodies that moved with them. |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies that moved with them. |
 | ` component ` | ` integer ` | Yes | The component they went to. minimum: ` 0 `; format: ` "uint64" ` |
-| ` moved ` | ` array< `` string `` > ` | Yes | The names of the features that moved. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` moved ` | ` array ` of (` string `) | Yes | The names of the features that moved. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

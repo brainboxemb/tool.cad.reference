@@ -63,10 +63,10 @@ What \`drawing.view.inspect\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` balloons ` | ` array< `` string `` > ` | Yes | Its balloons' ids, in id order. |
+| ` balloons ` | ` array ` of (` string `) | Yes | Its balloons' ids, in id order. |
 | ` boundary_mm ` | [` BoxResult `](#output-json-schema-type-boxresult) | Yes | Where it sits on its sheet: its extents grown by \`reference\_shown\_percent\`, at its scale, with the model's middle on its centre; a placeholder 20 mm each way when there's nothing to measure. |
 | ` choices ` | [` ChoicesResult `](#output-json-schema-type-choicesresult) | Yes |  |
-| ` dimensions ` | ` array< `` string `` > ` | Yes | Its dimensions' ids, in id order. |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Its dimensions' ids, in id order. |
 | ` direction ` | [` ViewResult `](#output-json-schema-type-viewresult) | Yes | Which way it looks, as resolved through its parents. |
 | ` extents ` | [` ExtentsResult `](#output-json-schema-type-extentsresult) | Yes | The extents on its plane of what it shows. |
 | ` kind ` | ` string ` | Yes | \`base\`, \`projected\`, \`section\`, \`pictorial\`, \`auxiliary\` or \`flat\`. |
@@ -78,7 +78,7 @@ What \`drawing.view.inspect\` returns.
 | ` view ` | ` string ` | Yes |  |
 | ` label ` | [` LabelResult `](#output-json-schema-type-labelresult) \| ` null ` | No | Its label, when it has one. |
 | ` linked ` | ` not specified ` | No | A projected or pictorial view's display settings: \`true\` when all follow its parent, \`false\` when none does, \`"partly"\` otherwise. None for a base view. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 | ` parent ` | ` string \| null ` | No |  |
 | ` side ` | ` string \| null ` | No | The side of its parent a projected view sits on, or the diagonal a pictorial view sits on. |
 | ` toward ` | ` array \| null ` | No | The side of its parent an auxiliary view sits on: a unit \`\[dx, dy\]\` on the parent's paper. minItems: ` 2 `; maxItems: ` 2 ` |
@@ -115,8 +115,8 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type ChoicesResult
@@ -127,8 +127,8 @@ The values a window offers for a view's settings.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` scale ` | ` array< `` string `` > ` | Yes | ISO 5455's preset scales, largest first. |
-| ` visual_style ` | ` array< `` string `` > ` | Yes |  |
+| ` scale ` | ` array ` of (` string `) | Yes | ISO 5455's preset scales, largest first. |
+| ` visual_style ` | ` array ` of (` string `) | Yes |  |
 
 
 #### Output JSON Schema type ConfigurationResult
@@ -143,7 +143,7 @@ A view's configuration as inspect shows it: the setting, and what it draws.
 | ` from ` | [` FromResult `](#output-json-schema-type-fromresult) | Yes |  |
 | ` set ` | ` any ` | Yes |  |
 | ` value ` | ` any ` | Yes |  |
-| ` errors ` | ` array< `` string `` > ` | No | The features its row fails to build that the design builds, each as \`name: error\`, as \`config.activate\` lists them. |
+| ` errors ` | ` array ` of (` string `) | No | The features its row fails to build that the design builds, each as \`name: error\`, as \`config.activate\` lists them. |
 | ` parent ` | ` string \| null ` | No |  |
 
 
@@ -157,7 +157,7 @@ One joint as a view in a position of its own draws it.
 | --- | --- | --- | --- |
 | ` joint ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
-| ` values ` | ` array< `` number `` > ` | Yes |  |
+| ` values ` | ` array ` of (` number `) | Yes |  |
 
 
 #### Output JSON Schema type DrawnRowResult
@@ -181,8 +181,8 @@ A view's extents on its own plane, in model millimetres.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` error_mm ` | ` number ` | Yes | How far the display mesh may lie inside a curved face: the largest display tolerance. format: ` "double" ` |
-| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` provenance ` | ` string ` | Yes | \`display\_mesh\` or \`flat\_pattern\`; with a placeholder, why: \`past\_walk\_limit\`, \`no\_bodies\`, \`not\_placed\`, \`nothing\_chosen\` or \`no\_flat\`. |
 | ` status ` | ` string ` | Yes | \`approximate\`: measured on the display mesh; \`exact\`: a flat pattern view's flat; \`placeholder\`: nothing to measure, so the box is the placeholder's. |
 
@@ -225,7 +225,7 @@ A view's label as inspect answers it (#13044).
 Where a saved view's centre sits on its sheet, in paper millimetres.
 
 - ` oneOf 1 ` — ` object `: At this point of the sheet, from its lower-left corner.
-    - ` at ` — ` array< `` number `` > ` (required in this object): minItems: ` 2 `; maxItems: ` 2 `
+    - ` at ` — ` array ` of (` number `) (required in this object): minItems: ` 2 `; maxItems: ` 2 `
         - ` Array item ` — ` number `: format: ` "double" `
 - ` oneOf 2 ` — ` object `: Lined up with its parent, this far along the free axis (a projected view only).
     - ` aligned ` — ` number ` (required in this object): format: ` "double" `
@@ -345,10 +345,10 @@ The view's basis as resolved: its name when it has one, the line of sight and th
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` direction ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` y ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` direction ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` y ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` named ` | ` string \| null ` | No |  |
 
 

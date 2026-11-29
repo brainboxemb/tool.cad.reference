@@ -40,11 +40,11 @@ Which way the view looks: a named view (front when not given; iso is iso\_front\
 
 - ` anyOf 1 ` — ` string `: enum: ` ["front", "back", "top", "bottom", "left", "right", "iso_front_right", "iso_front_left", "iso_back_right", "iso_back_left", "iso"] `
 - ` anyOf 2 ` — ` object `
-    - ` direction ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` direction ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
-    - ` origin ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` origin ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
-    - ` up ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` up ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
 
 ### Exact Input JSON Schema
@@ -161,8 +161,8 @@ What \`drawing.view.standard\` returns.
 | ` top ` | ` string ` | Yes | The view above or below it, lined up with it: its top view in the drawing's projection. |
 | ` view ` | ` string ` | Yes | The main view, a base view. |
 | ` iso ` | ` string \| null ` | No | The isometric view, a base view of its own, when one was asked for. |
-| ` outside ` | ` array< `[` OutsideResult `](#output-json-schema-type-outsideresult)` > ` | No | Those whose boundary leaves the sheet's drawing space or lies over its title block, at a given scale that doesn't fit; none is moved back in. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | Those whose boundary leaves the sheet's drawing space or lies over its title block, at a given scale that doesn't fit; none is moved back in. |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` outside `
@@ -183,8 +183,8 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type OutsideResult

@@ -104,14 +104,14 @@ What \`file.export\_urdf\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` files ` | ` array< `` string `` > ` | Yes | Every file written, the meshes first and the \`.urdf\` last. |
+| ` files ` | ` array ` of (` string `) | Yes | Every file written, the meshes first and the \`.urdf\` last. |
 | ` format ` | ` string ` | Yes | Always Urdf. |
 | ` joints ` | ` integer ` | Yes | How many joints the robot has. minimum: ` 0 `; format: ` "uint" ` |
 | ` links ` | ` integer ` | Yes | How many links the robot has. minimum: ` 0 `; format: ` "uint" ` |
 | ` path ` | ` string ` | Yes | The \`.urdf\` file written. |
-| ` warnings ` | ` array< `` string `` > ` | Yes | What the export could not carry over as it is in the design. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the export could not carry over as it is in the design. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` files `

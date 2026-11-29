@@ -115,7 +115,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` drawing ` | ` string ` | Yes |  |
-| ` patterns ` | ` array< `[` PatternReading `](#output-json-schema-type-patternreading)` > ` | Yes |  |
+| ` patterns ` | ` array ` of ([` PatternReading `](#output-json-schema-type-patternreading)) | Yes |  |
 
 
 ### Structure: ` patterns `
@@ -133,10 +133,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` angle ` | ` number ` | Yes | format: ` "double" ` |
-| ` dashes ` | ` array< `` number `` > ` | Yes |  |
+| ` dashes ` | ` array ` of (` number `) | Yes |  |
 | ` delta_x ` | ` number ` | Yes | format: ` "double" ` |
 | ` delta_y ` | ` number ` | Yes | format: ` "double" ` |
-| ` origin ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type PatternReading
@@ -148,7 +148,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` description ` | ` string ` | Yes |  |
-| ` families ` | ` array< `[` Family `](#output-json-schema-type-family)` > ` | Yes |  |
+| ` families ` | ` array ` of ([` Family `](#output-json-schema-type-family)) | Yes |  |
 | ` id ` | ` string ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
 

@@ -16,8 +16,8 @@ Trace a point on a part as a motion study plays or a joint is driven, on a copy:
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` occurrence ` | ` number \| string ` \| ` array< `` integer `` > ` | Yes | The part the point is on: an occurrence's id (a number) or name (0 or "root": the root), at its first placement, or an occurrence path of ids (one instance inside sub-assemblies, at most 64). |
-| ` point ` | ` array< `` number `` > ` \| ` object ` | Yes | The traced point, in world coordinates (mm) where the parts are placed now: \[x, y, z\] or \{x, y, z\}, smaller than 1e7 mm from the origin. |
+| ` occurrence ` | ` number \| string ` \| ` array ` of (` integer `) | Yes | The part the point is on: an occurrence's id (a number) or name (0 or "root": the root), at its first placement, or an occurrence path of ids (one instance inside sub-assemblies, at most 64). |
+| ` point ` | ` array ` of (` number `) \| ` object ` | Yes | The traced point, in world coordinates (mm) where the parts are placed now: \[x, y, z\] or \{x, y, z\}, smaller than 1e7 mm from the origin. |
 | ` from ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | With \`joint\`: the value the motion starts at. |
 | ` index ` | ` integer \| null ` | No | With \`joint\`: which of its values is driven (0 for a revolute's angle), below the joint's value count. Default: 0. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
 | ` joint ` | [` JointRef `](#input-json-schema-type-jointref) | No | The joint to drive, with \`from\` and \`to\`. |
@@ -29,12 +29,12 @@ Trace a point on a part as a motion study plays or a joint is driven, on a copy:
 ### Structure: ` occurrence `
 
 - ` anyOf 1 ` — ` number \| string `
-- ` anyOf 2 ` — ` array< `` integer `` > `: maxItems: ` 64 `
+- ` anyOf 2 ` — ` array ` of (` integer `): maxItems: ` 64 `
     - ` Array item ` — ` integer `: minimum: ` 0 `
 
 ### Structure: ` point `
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object)
@@ -194,12 +194,12 @@ What \`motion.trace\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` occurrence ` | ` string ` | Yes | The traced occurrence, by name ("root" for the root). |
-| ` points ` | ` array< `` array< `` number `` > `` > ` | Yes | The point's world positions, one per sample, in mm. |
+| ` points ` | ` array ` of (` array ` of (` number `)) | Yes | The point's world positions, one per sample, in mm. |
 | ` samples ` | ` integer ` | Yes | How many samples were taken. minimum: ` 0 `; format: ` "uint" ` |
 | ` stopped_at ` | ` integer \| null ` | Yes | The sample where the motion stopped short, or \`null\`: the trace ends there. minimum: ` 0 `; format: ` "uint" ` |
 | ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | Where contact stopped the joints, or \`null\`. |
 | ` stopped_by_loop ` | [` LoopStop `](#output-json-schema-type-loopstop) \| ` null ` | Yes | Where a loop stopped the joints, or \`null\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -208,7 +208,7 @@ What \`motion.trace\` returns.
 
 ### Structure: ` points `
 
-- ` Array item ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 ### Structure: ` stopped_by_contact `

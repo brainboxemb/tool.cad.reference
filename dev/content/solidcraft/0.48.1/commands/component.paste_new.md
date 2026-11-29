@@ -36,7 +36,7 @@ A component's id (a number) or its name.
 
 #### Input JSON Schema type OccurrencePath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
@@ -51,7 +51,7 @@ An occurrence's id (a number) or its name.
 
 #### Input JSON Schema type PlacementPath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 An exact placement path: up to 64 occurrence ids from the root down; empty for the design itself. maxItems: ` 64 `
 
@@ -59,11 +59,11 @@ An exact placement path: up to 64 occurrence ids from the root down; empty for t
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -207,12 +207,12 @@ What \`component.paste\_new\` returns.
 | ` bodies ` | ` integer ` | Yes | How many bodies the copy has. minimum: ` 0 `; format: ` "uint" ` |
 | ` component ` | ` integer ` | Yes | The copy of the component, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` components ` | ` integer ` | Yes | How many components were made: the copy and what is inside it. minimum: ` 0 `; format: ` "uint" ` |
-| ` features ` | ` array< `` integer `` > ` | Yes | The new features, by id. |
-| ` frozen_bodies ` | ` array< `` string `` > ` | Yes | The bodies copied as frozen geometry (their features stay with the original). |
-| ` notices ` | ` array< `` string `` > ` | Yes | What was left behind or kept pointing outside the copy: links to bodies, sketches, planes, parameters and features outside it, and joints and motion across its boundary. |
+| ` features ` | ` array ` of (` integer `) | Yes | The new features, by id. |
+| ` frozen_bodies ` | ` array ` of (` string `) | Yes | The bodies copied as frozen geometry (their features stay with the original). |
+| ` notices ` | ` array ` of (` string `) | Yes | What was left behind or kept pointing outside the copy: links to bodies, sketches, planes, parameters and features outside it, and joints and motion across its boundary. |
 | ` occurrence ` | ` integer ` | Yes | Its placement, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` features `

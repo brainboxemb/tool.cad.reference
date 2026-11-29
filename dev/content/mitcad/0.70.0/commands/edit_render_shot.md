@@ -24,12 +24,12 @@ Changes the given fields of a shot: name renames it, the camera's fields move it
 | --- | --- | --- | --- |
 | ` cmd ` | ` "edit_render_shot" ` | Yes |  |
 | ` id ` | ` string ` | Yes | The shot (shot1); needed |
-| ` eye ` | ` array< `` number `` > ` | No | Where the camera is, mm; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` eye ` | ` array ` of (` number `) | No | Where the camera is, mm; minItems: ` 3 `; maxItems: ` 3 ` |
 | ` height ` | ` number ` | No | How much of the design the image shows: its height at the target, mm |
 | ` name ` | ` string ` | No | Its name, unique among the shots (Shot\<n\> when left out) |
 | ` perspective ` | ` boolean ` | No | A perspective projection; orthographic when false; default: ` true ` |
-| ` target ` | ` array< `` number `` > ` | No | The point it looks at, mm; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` up ` | ` array< `` number `` > ` | No | Upwards in the image, a vector not along the line of sight; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` target ` | ` array ` of (` number `) | No | The point it looks at, mm; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` up ` | ` array ` of (` number `) | No | Upwards in the image, a vector not along the line of sight; minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 ### Structure: ` eye `

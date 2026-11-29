@@ -37,7 +37,7 @@ An origin plane (xy, yz or xz), a construction plane's name, or \{face: \[x,y,z\
 - ` oneOf 1 ` — ` string `: minLength: ` 1 `
 - ` oneOf 2 ` — ` object `
     - ` body ` — ` string `
-    - ` face ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` face ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
 
 #### Input JSON Schema type SketchRef
@@ -137,10 +137,10 @@ What \`sketch.constraint.on\_plane\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array< `` string `` > ` | Yes | The constraint ids, one per point (an existing one when the point already had it). |
+| ` constraints ` | ` array ` of (` string `) | Yes | The constraint ids, one per point (an existing one when the point already had it). |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `

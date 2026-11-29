@@ -48,13 +48,13 @@ The library and where its values come from.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` materials ` | ` array< `` string `` > ` | Yes |  |
+| ` materials ` | ` array ` of (` string `) | Yes |  |
 | ` name ` | ` string ` | Yes |  |
 | ` note ` | ` string ` | Yes |  |
-| ` rules ` | ` array< `[` LibraryRule `](#output-json-schema-type-libraryrule)` > ` | Yes |  |
-| ` sources ` | ` array< `[` LibrarySource `](#output-json-schema-type-librarysource)` > ` | Yes |  |
+| ` rules ` | ` array ` of ([` LibraryRule `](#output-json-schema-type-libraryrule)) | Yes |  |
+| ` sources ` | ` array ` of ([` LibrarySource `](#output-json-schema-type-librarysource)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` materials `
@@ -90,7 +90,7 @@ One material in one gauge: the rule \`sheet.manage\_rules\` makes from \`materia
 | ` min_bend_radius ` | ` string \| null ` | Yes | The material's published minimum inside radius at this thickness (an expression, and in millimetres), when there is one. The working radius is the tooling's. |
 | ` min_bend_radius_mm ` | ` number \| null ` | Yes | format: ` "double" ` |
 | ` name ` | ` string ` | Yes |  |
-| ` sources ` | ` array< `` string `` > ` | Yes | Ids of the sources of these values. |
+| ` sources ` | ` array ` of (` string `) | Yes | Ids of the sources of these values. |
 | ` thickness ` | ` string ` | Yes | The thickness as the rule takes it, and in millimetres. |
 | ` thickness_mm ` | ` number ` | Yes | format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |

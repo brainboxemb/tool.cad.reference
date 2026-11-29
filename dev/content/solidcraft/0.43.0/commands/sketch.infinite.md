@@ -30,12 +30,12 @@ Make lines infinite lines (construction geometry drawn across the whole view thr
 
 #### Input JSON Schema type LineIds
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 The lines, by id: one id or a list of ids.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 #### Input JSON Schema type SketchTarget
@@ -128,7 +128,7 @@ What \`sketch.centerline\` and \`sketch.infinite\` return.
 | ` changed ` | ` integer ` | Yes | How many lines were changed. minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

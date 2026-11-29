@@ -23,7 +23,7 @@ Continuity Analysis
 | ` curvature_change_rate_tolerance_per_mm3 ` | ` number ` | No | Tolerance on the jump of that change's rate (G4) in inverse mm³. format: ` "double" ` |
 | ` curvature_change_tolerance_per_mm2 ` | ` number ` | No | Tolerance on the jump of the curvature's change across the seam (G3) in inverse mm². format: ` "double" ` |
 | ` curvature_tolerance_per_mm ` | ` number ` | No | Curvature tolerance in inverse mm. Default .01. format: ` "double" ` |
-| ` edges ` | ` array< `[` EdgePick `](#input-json-schema-type-edgepick)` > ` | No | At most 512 edge indices or points. Empty/absent measures all seams. |
+| ` edges ` | ` array ` of ([` EdgePick `](#input-json-schema-type-edgepick)) | No | At most 512 edge indices or points. Empty/absent measures all seams. |
 | ` gap_tolerance_mm ` | ` number ` | No | Positional tolerance in mm, 0…1e9 exclusive. Default .001. format: ` "double" ` |
 | ` samples ` | ` number ` | No | Integer stations per edge, 3…257. Default 33. format: ` "double" ` |
 
@@ -46,11 +46,11 @@ Continuity Analysis
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -197,14 +197,14 @@ Required flags describe the current object only. The exact JSON Schema remains a
     - ` analysis ` — ` string ` (required in this object)
     - ` cleared ` — ` boolean ` (required in this object)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array< `` string `` > `
+    - ` param_warnings ` — ` array ` of (` string `)
         - ` Array item ` — ` string `
 - ` anyOf 2 ` — ` object `
     - ` analysis ` — ` string ` (required in this object)
-    - ` bodies ` — ` array< `[` BodyReport `](#output-json-schema-type-bodyreport)` > ` (required in this object)
+    - ` bodies ` — ` array ` of ([` BodyReport `](#output-json-schema-type-bodyreport)) (required in this object)
         - ` Array item ` — [` BodyReport `](#output-json-schema-type-bodyreport)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array< `` string `` > `
+    - ` param_warnings ` — ` array ` of (` string `)
         - ` Array item ` — ` string `
     - ` samples ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
     - ` summary ` — [` Summary `](#output-json-schema-type-summary) (required in this object)
@@ -221,7 +221,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes |  |
-| ` edges ` | ` array< `[` EdgeReport `](#output-json-schema-type-edgereport)` > ` | Yes |  |
+| ` edges ` | ` array ` of ([` EdgeReport `](#output-json-schema-type-edgereport)) | Yes |  |
 | ` skipped ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` unmeasured ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
@@ -256,7 +256,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` at ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` edge_fraction ` | ` number ` | Yes | format: ` "double" ` |
 | ` value ` | ` number ` | Yes | format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |

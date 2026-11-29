@@ -24,21 +24,21 @@ Places an occurrence. Result: feature (the position captured on the timeline, or
 | --- | --- | --- | --- |
 | ` cmd ` | ` "set_occurrence_transform" ` | Yes |  |
 | ` occurrence ` | ` string ` | Yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |
-| ` transform ` | ` array< `` array< `` number `` > `` > ` \| ` object ` | Yes | Its placement: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or \{"translation": \[x, y, z\] (mm, default 0), "rotation": \{"axis": \[x, y, z\], "angle": radians, right-handed\}\} (the rotation about an axis through the origin, applied first) |
+| ` transform ` | ` array ` of (` array ` of (` number `)) \| ` object ` | Yes | Its placement: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or \{"translation": \[x, y, z\] (mm, default 0), "rotation": \{"axis": \[x, y, z\], "angle": radians, right-handed\}\} (the rotation about an axis through the origin, applied first) |
 | ` capture ` | ` boolean ` | No | Capture the position as a feature on the timeline; default: ` false ` |
 
 
 ### Structure: ` transform `
 
-- ` oneOf 1 ` — ` array< `` array< `` number `` > `` > `: minItems: ` 3 `; maxItems: ` 4 `
-    - ` Array item ` — ` array< `` number `` > `: minItems: ` 4 `; maxItems: ` 4 `
+- ` oneOf 1 ` — ` array ` of (` array ` of (` number `)): minItems: ` 3 `; maxItems: ` 4 `
+    - ` Array item ` — ` array ` of (` number `): minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` number `
 - ` oneOf 2 ` — ` object `
     - ` rotation ` — ` object `
         - ` angle ` — ` number ` (required in this object)
-        - ` axis ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` axis ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
-    - ` translation ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` translation ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
 
 ### Upstream examples (not replay-verified)

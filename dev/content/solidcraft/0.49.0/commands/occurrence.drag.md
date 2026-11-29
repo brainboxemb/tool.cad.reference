@@ -27,7 +27,7 @@ Drag a placement by \`point - at\`, in world coordinates, and capture its positi
 
 #### Input JSON Schema type OccurrencePath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
@@ -42,11 +42,11 @@ An occurrence's id (a number) or its name.
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -176,12 +176,12 @@ What \`occurrence.drag\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` continuous ` | ` boolean ` | Yes | What the call gave as \`continuous\`. |
-| ` moved ` | ` array< `` integer `` > ` | Yes | The occurrences moved: it first, then those a chain of joints carries with it. |
+| ` moved ` | ` array ` of (` integer `) | Yes | The occurrences moved: it first, then those a chain of joints carries with it. |
 | ` occurrence ` | ` integer ` | Yes | The placement dragged, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` path ` | ` array< `` integer `` > ` | Yes | Its exact path. |
-| ` translate ` | ` array< `` number `` > ` | Yes | How far they moved, \`point - at\` (mm). minItems: ` 3 `; maxItems: ` 3 ` |
+| ` path ` | ` array ` of (` integer `) | Yes | Its exact path. |
+| ` translate ` | ` array ` of (` number `) | Yes | How far they moved, \`point - at\` (mm). minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` moved `

@@ -34,7 +34,7 @@ A face, by its body and a point on it.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body's name. |
-| ` point ` | ` array< `` number `` > ` | Yes | A point on the face. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array ` of (` number `) | Yes | A point on the face. minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Input JSON Schema type LibraryTargets
@@ -45,9 +45,9 @@ What a library entry is copied onto: at most 1024 targets in all.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | No | Bodies, by name. default: ` [] ` |
-| ` components ` | ` array< `` string `` > ` | No | Components, by name. default: ` [] ` |
-| ` faces ` | ` array< `[` LibraryFace `](#input-json-schema-type-libraryface)` > ` | No | Faces, each by its body and a point on it (each coordinate finite and under 1e9 in size). default: ` [] ` |
+| ` bodies ` | ` array ` of (` string `) | No | Bodies, by name. default: ` [] ` |
+| ` components ` | ` array ` of (` string `) | No | Components, by name. default: ` [] ` |
+| ` faces ` | ` array ` of ([` LibraryFace `](#input-json-schema-type-libraryface)) | No | Faces, each by its body and a point on it (each coordinate finite and under 1e9 in size). default: ` [] ` |
 
 
 ### Exact Input JSON Schema
@@ -168,7 +168,7 @@ What \`library.apply\` returns.
 | ` result ` | ` object ` \| ` object ` | Yes | What was done with it. |
 | ` revision ` | ` string ` | Yes | Its revision. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -179,17 +179,17 @@ What \`library.apply\` returns.
 
 - ` anyOf 1 ` — ` object `: An appearance: what appearance.assign assigned it to, and the look.
     - ` appearance ` — ` object \| null ` (required in this object): The look assigned: name, colour (\`#rrggbb\`), opacity and pbr when it has one.
-    - ` bodies ` — ` array< `` string `` > ` (required in this object): The bodies.
+    - ` bodies ` — ` array ` of (` string `) (required in this object): The bodies.
         - ` Array item ` — ` string `
-    - ` components ` — ` array< `` string `` > ` (required in this object): The components.
+    - ` components ` — ` array ` of (` string `) (required in this object): The components.
         - ` Array item ` — ` string `
-    - ` faces ` — ` array< `` object `` > ` (required in this object): The faces, each by its body and the point given.
+    - ` faces ` — ` array ` of (` object `) (required in this object): The faces, each by its body and the point given.
         - ` Array item ` — ` object `
             - ` body ` — ` string `
-            - ` point ` — ` array< `` number `` > `
+            - ` point ` — ` array ` of (` number `)
                 - Further nesting: see exact JSON Schema.
 - ` anyOf 2 ` — ` object `: A physical material: its name in this design, whether one already there was reused, and the bodies it was assigned to.
-    - ` bodies ` — ` array< `` string `` > ` (required in this object): The bodies.
+    - ` bodies ` — ` array ` of (` string `) (required in this object): The bodies.
         - ` Array item ` — ` string `
     - ` material ` — ` string ` (required in this object)
     - ` reused ` — ` boolean ` (required in this object)

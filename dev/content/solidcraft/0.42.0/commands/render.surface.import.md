@@ -51,9 +51,9 @@ Import Surface Maps
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` origin ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` u ` | ` array< `` number `` > ` | Yes | One physical repeat in world millimetres. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` v ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` u ` | ` array ` of (` number `) | Yes | One physical repeat in world millimetres. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` v ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Input JSON Schema type TextureFile
@@ -278,7 +278,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` mapping_space ` | ` string ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` resources ` | ` array< `` string `` > ` | Yes |  |
+| ` resources ` | ` array ` of (` string `) | Yes |  |
 | ` self_contained ` | ` boolean ` | Yes |  |
 | ` setup ` | ` any ` | Yes |  |
 

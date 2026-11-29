@@ -82,12 +82,12 @@ What \`sketch.glyphs\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` conflicts ` | ` array< `` string `` > ` | Yes | The ids of the constraints that fail. |
+| ` conflicts ` | ` array ` of (` string `) | Yes | The ids of the constraints that fail. |
 | ` dof ` | ` integer ` | Yes | The degrees of freedom left. minimum: ` 0 `; format: ` "uint" ` |
 | ` fully_constrained ` | ` boolean ` | Yes | Whether nothing is left free. |
-| ` glyphs ` | ` array< `[` Glyph `](#output-json-schema-type-glyph)` > ` | Yes | Its constraints, in order. |
+| ` glyphs ` | ` array ` of ([` Glyph `](#output-json-schema-type-glyph)) | Yes | Its constraints, in order. |
 | ` sketch ` | ` integer ` | Yes | The sketch's feature id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` conflicts `

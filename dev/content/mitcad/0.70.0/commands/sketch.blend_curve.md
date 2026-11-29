@@ -22,8 +22,8 @@ Blend Curve: a spline from the end of curve1 nearest at1 to the end of curve2 ne
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at1 ` | ` array< `` number `` > ` | Yes | Near the end of curve1 to join: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
-| ` at2 ` | ` array< `` number `` > ` | Yes | Near the end of curve2 to join: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at1 ` | ` array ` of (` number `) | Yes | Near the end of curve1 to join: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at2 ` | ` array ` of (` number `) | Yes | Near the end of curve2 to join: \[x, y\] in mm, sketch coordinates (numbers only); minItems: ` 2 `; maxItems: ` 2 ` |
 | ` cmd ` | ` "sketch.blend_curve" ` | Yes |  |
 | ` curve1 ` | ` string ` | Yes | The first curve (c\<n\>) |
 | ` curve2 ` | ` string ` | Yes | The second curve (c\<n\>), or curve1 again |

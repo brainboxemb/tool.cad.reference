@@ -43,17 +43,17 @@ A feature by id (a whole number) or by name. minimum: ` 0 `
 
 #### Input JSON Schema type FeatureSelection
 
-[` FeatureRef `](#input-json-schema-type-featureref) \| ` array< `[` FeatureRef `](#input-json-schema-type-featureref)` > `
+[` FeatureRef `](#input-json-schema-type-featureref) \| ` array ` of ([` FeatureRef `](#input-json-schema-type-featureref))
 
 One feature, or a list of features, by id or name.
 
 - ` anyOf 1 ` — [` FeatureRef `](#input-json-schema-type-featureref)
-- ` anyOf 2 ` — ` array< `[` FeatureRef `](#input-json-schema-type-featureref)` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of ([` FeatureRef `](#input-json-schema-type-featureref)): maxItems: ` 10000 `
     - ` Array item ` — [` FeatureRef `](#input-json-schema-type-featureref)
 
 #### Input JSON Schema type FolderIds
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 Timeline folder ids. maxItems: ` 10000 `
 
@@ -166,7 +166,7 @@ What \`timeline.suppress\` returns: one feature given alone is named by \`featur
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

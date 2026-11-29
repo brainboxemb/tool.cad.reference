@@ -130,7 +130,7 @@ What a copy request answers: the look that went into the clipboard, which is wha
 | --- | --- | --- | --- |
 | ` look ` | [` LookReply `](#output-json-schema-type-lookreply) | Yes | The look that was copied. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

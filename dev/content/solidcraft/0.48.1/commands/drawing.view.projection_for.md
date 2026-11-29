@@ -16,7 +16,7 @@ What \`drawing.view.projection\_for\` takes: the parent, and a point by its offs
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` offset_mm ` | ` array< `` number `` > ` | Yes | The point, in paper millimetres from the parent's centre: \`\[dx, dy\]\`, each at most 10000 either way. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` offset_mm ` | ` array ` of (` number `) | Yes | The point, in paper millimetres from the parent's centre: \`\[dx, dy\]\`, each at most 10000 either way. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` parent ` | [` DrawingViewId `](#input-json-schema-type-drawingviewid) | Yes |  |
 
 
@@ -123,10 +123,10 @@ The view's basis as resolved: its name when it has one, the line of sight and th
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` direction ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` y ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` direction ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` y ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` named ` | ` string \| null ` | No |  |
 

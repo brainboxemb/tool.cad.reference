@@ -26,7 +26,7 @@ Remove one body's optical binding from a saved render setup, in one undo step.
 - ` component ` — ` integer ` (required in this object): The id of the component the body is in, or 0 outside components. minimum: ` 0 `
 - ` definition ` — ` string ` (required in this object): The design or component definition that holds the body: 1 to 1024 bytes, without control characters.
 - ` feature ` — ` integer ` (required in this object): The id of the feature that made the body: 1 or more. minimum: ` 1 `
-- ` occurrence_path ` — ` array< `` integer `` > ` (required in this object): The occurrence ids from the top of the design down to the body's occurrence, each 1 or more and none twice; empty outside components.
+- ` occurrence_path ` — ` array ` of (` integer `) (required in this object): The occurrence ids from the top of the design down to the body's occurrence, each 1 or more and none twice; empty outside components.
     - ` Array item ` — ` integer `: minimum: ` 1 `
 
 ### Exact Input JSON Schema
@@ -104,7 +104,7 @@ What \`render.optics.unbind\` returns.
 | ` name ` | ` string ` | Yes | The render setup. |
 | ` removed ` | ` boolean ` | Yes | Whether the body had optics to remove; \`false\` leaves the setup as it was. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

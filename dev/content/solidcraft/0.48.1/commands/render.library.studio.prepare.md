@@ -16,7 +16,7 @@ Convert an authored lighting rig to the numbers the renderers use, for a subject
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` center_mm ` | ` array< `` number `` > ` | Yes | The subject's centre, in mm: each within ±1e12. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center_mm ` | ` array ` of (` number `) | Yes | The subject's centre, in mm: each within ±1e12. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` id ` | ` string ` | Yes | The rig (\`RIG-…\`). pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
 | ` subject_extent_mm ` | ` number ` | Yes | The subject's largest size, in mm: 0.001 to 1000000. minimum: ` 0.001 `; maximum: ` 1000000.0 `; format: ` "double" ` |
 | ` variant ` | ` string ` | Yes | \`complete\`, or \`emitters\_only\` for a rig with passive cards, which it leaves out. enum: ` ["complete", "emitters_only"] ` |
@@ -146,11 +146,11 @@ What \`render.library.studio.prepare\` returns. With \`name\`, also the CPU proj
 | ` lighting ` | ` object ` | Yes | The rig's lights as the renderers take them. |
 | ` projection ` | [` RigProjection `](#output-json-schema-type-rigprojection) | Yes | What the rig was scaled to. |
 | ` requires_geometry_clearance_review ` | ` boolean ` | Yes | Always true: the lights' distance from the subject needs a look. |
-| ` stage ` | ` array< `` object `` > ` | Yes | The rig's passive cards as stage panels; empty for \`emitters\_only\` and for a rig without cards. |
+| ` stage ` | ` array ` of (` object `) | Yes | The rig's passive cards as stage panels; empty for \`emitters\_only\` and for a rig without cards. |
 | ` executor ` | ` string ` | No | Always \`cpu-raytrace\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` indirect_adoption ` | [` IndirectAdoption `](#output-json-schema-type-indirectadoption) \| ` null ` | No | What \`enable\_indirect\` adopts; \`null\` when no sun needs it. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` requires_indirect ` | ` boolean ` | No | Whether a sun needs indirect lighting the setup lacks. |
 | ` revision ` | ` integer ` | No | The design's revision it was read at: pass it as \`expected\_revision\` to apply. minimum: ` 0 `; format: ` "uint64" ` |
 | ` setup ` | ` object ` | No | The setup the rig would give, not saved. |
@@ -163,24 +163,24 @@ What \`render.library.studio.prepare\` returns. With \`name\`, also the CPU proj
 
 ### Structure: ` lighting `
 
-- ` area_lights ` — ` array< `` object `` > ` (required in this object)
+- ` area_lights ` — ` array ` of (` object `) (required in this object)
     - ` Array item ` — ` object `
-        - ` center ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` center ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `: minimum: ` -1.7976931348623157e+308 `; maximum: ` 1.7976931348623157e+308 `
-        - ` radiance ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` radiance ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `: minimum: ` -1.7976931348623157e+308 `; maximum: ` 1.7976931348623157e+308 `
-        - ` u ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` u ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `: minimum: ` -1.7976931348623157e+308 `; maximum: ` 1.7976931348623157e+308 `
-        - ` v ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` v ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `: minimum: ` -1.7976931348623157e+308 `; maximum: ` 1.7976931348623157e+308 `
-- ` environment ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+- ` environment ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: minimum: ` -1.7976931348623157e+308 `; maximum: ` 1.7976931348623157e+308 `
 - ` sun ` — ` object ` \| ` null ` (required in this object): A distant disk; \`null\` when the rig has none.
     - ` anyOf 1 ` — ` object `
         - ` angular_radius_rad ` — ` number ` (required in this object)
-        - ` direction ` — ` array< `` number `` > ` (required in this object): Unit vector toward the sun. minItems: ` 3 `; maxItems: ` 3 `
+        - ` direction ` — ` array ` of (` number `) (required in this object): Unit vector toward the sun. minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
-        - ` radiance ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` radiance ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `: minimum: ` -1.7976931348623157e+308 `; maximum: ` 1.7976931348623157e+308 `
     - ` anyOf 2 ` — ` null `
 
@@ -191,7 +191,7 @@ What \`render.library.studio.prepare\` returns. With \`name\`, also the CPU proj
 ### Structure: ` setup `
 
 - ` backend ` — ` string ` (required in this object)
-- ` background ` — ` array< `` integer `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+- ` background ` — ` array ` of (` integer `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 255 `
 - ` camera ` — ` object ` (required in this object)
 - ` coats ` — ` not specified `
@@ -210,14 +210,14 @@ What \`render.library.studio.prepare\` returns. With \`name\`, also the CPU proj
 ### Structure: ` stage `
 
 - ` Array item ` — ` object `
-    - ` center_mm ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` center_mm ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: minimum: ` -1.7976931348623157e+308 `; maximum: ` 1.7976931348623157e+308 `
-    - ` half_u_mm ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` half_u_mm ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: minimum: ` -1.7976931348623157e+308 `; maximum: ` 1.7976931348623157e+308 `
-    - ` half_v_mm ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` half_v_mm ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: minimum: ` -1.7976931348623157e+308 `; maximum: ` 1.7976931348623157e+308 `
     - ` id ` — ` string ` (required in this object)
-    - ` reflectance_linear ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` reflectance_linear ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: minimum: ` -1.7976931348623157e+308 `; maximum: ` 1.7976931348623157e+308 `
 
 ### Referenced types

@@ -35,9 +35,9 @@ What \`motion.list\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` studies ` | ` array< `[` MotionStudyInfo `](#output-json-schema-type-motionstudyinfo)` > ` | Yes |  |
-| ` traces ` | ` array< `` object `` > ` | Yes | The design's associative traces, each \`\{sketch, motion, samples, error\}\`: the sketch (by id) the trace draws into, the motion it follows (a joint's range or a study), how many samples it takes (\`null\`: automatic), and why it last failed (\`null\` when it didn't). |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` studies ` | ` array ` of ([` MotionStudyInfo `](#output-json-schema-type-motionstudyinfo)) | Yes |  |
+| ` traces ` | ` array ` of (` object `) | Yes | The design's associative traces, each \`\{sketch, motion, samples, error\}\`: the sketch (by id) the trace draws into, the motion it follows (a joint's range or a study), how many samples it takes (\`null\`: automatic), and why it last failed (\`null\` when it didn't). |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -63,7 +63,7 @@ A motion study, in the form \`motion.study\` takes it back unchanged.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` keys ` | ` array< `[` MotionStudyKeyInfo `](#output-json-schema-type-motionstudykeyinfo)` > ` | Yes |  |
+| ` keys ` | ` array ` of ([` MotionStudyKeyInfo `](#output-json-schema-type-motionstudykeyinfo)) | Yes |  |
 | ` name ` | ` string ` | Yes |  |
 | ` steps ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
 
@@ -79,7 +79,7 @@ One key of a study.
 | ` index ` | ` integer ` | Yes | Which of its values. minimum: ` 0 `; format: ` "uint" ` |
 | ` joint ` | ` integer ` | Yes | The joint's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` joint_name ` | ` string ` | Yes | Its name; its id, as text, when the joint is gone. |
-| ` points ` | ` array< `` array< `` number `` > `` > ` | Yes | \[step, value\] pairs. |
+| ` points ` | ` array ` of (` array ` of (` number `)) | Yes | \[step, value\] pairs. |
 | ` unit ` | ` string ` | Yes | \`deg\` for an angle, \`mm\` for a distance: the unit of the points' values. |
 
 

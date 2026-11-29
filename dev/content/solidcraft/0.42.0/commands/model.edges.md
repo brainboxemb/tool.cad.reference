@@ -49,8 +49,8 @@ What \`model.edges\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body's name. |
-| ` edges ` | ` array< `[` ModelEdge `](#output-json-schema-type-modeledge)` > ` | Yes | Its edges, in the kernel's order. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` edges ` | ` array ` of ([` ModelEdge `](#output-json-schema-type-modeledge)) | Yes | Its edges, in the kernel's order. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` edges `
@@ -74,7 +74,7 @@ One edge of a body.
 | ` end ` | ` array \| null ` | Yes | Where it ends; \`null\` for an edge with no points. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` index ` | ` integer ` | Yes | Its index, which changes when the body is rebuilt differently. minimum: ` 0 `; format: ` "uint" ` |
 | ` length ` | ` number ` | Yes | Its length (mm). format: ` "double" ` |
-| ` mid ` | ` array< `` number `` > ` | Yes | The point halfway along it, which picks it. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` mid ` | ` array ` of (` number `) | Yes | The point halfway along it, which picks it. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` name ` | ` string \| null ` | Yes | Its name, \`\<face A\>\|\<face B\>\` from the faces it joins (numbered when repeated); \`null\` when it has none. |
 | ` start ` | ` array \| null ` | Yes | Where it starts; \`null\` for an edge with no points. minItems: ` 3 `; maxItems: ` 3 ` |
 

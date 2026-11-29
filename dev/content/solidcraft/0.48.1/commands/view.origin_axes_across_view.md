@@ -50,7 +50,7 @@ The accepted origin-axis display setting, applied by the app.
 | --- | --- | --- | --- |
 | ` enabled ` | ` boolean ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `

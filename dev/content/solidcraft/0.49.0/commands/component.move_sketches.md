@@ -17,13 +17,13 @@ Move sketches into another component. They keep their own coordinates (\`compone
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` component ` | [` ComponentRef `](#input-json-schema-type-componentref) | Yes | The component they go to, by id or name. |
-| ` sketches ` | ` string ` \| ` array< `` string ` \| ` integer `` > ` | Yes | The sketches: one name, or a list of 1 to 10000 names and ids. A number is an id; a string is an exact name, then an id. |
+| ` sketches ` | ` string ` \| ` array ` of (` string ` \| ` integer `) | Yes | The sketches: one name, or a list of 1 to 10000 names and ids. A number is an id; a string is an exact name, then an id. |
 
 
 ### Structure: ` sketches `
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string ` \| ` integer `` > `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string ` \| ` integer `): minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` string ` \| ` integer `
         - ` anyOf 1 ` — ` string `
         - ` anyOf 2 ` — ` integer `: minimum: ` 0 `
@@ -101,9 +101,9 @@ What \`component.move\_sketches\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` component ` | ` integer ` | Yes | The component they went to, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` sketches ` | ` array< `` integer `` > ` | Yes | The sketches that moved, by feature id. |
+| ` sketches ` | ` array ` of (` integer `) | Yes | The sketches that moved, by feature id. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

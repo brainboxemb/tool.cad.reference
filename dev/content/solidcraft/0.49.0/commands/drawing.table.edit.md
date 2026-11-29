@@ -167,7 +167,7 @@ A table on a sheet.
 | ` sheet ` | ` string ` | Yes |  |
 | ` table ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` warnings ` | ` array< `` string `` > ` | No | Its view's item numbers couldn't be saved, so they can still move, and why. |
+| ` warnings ` | ` array ` of (` string `) | No | Its view's item numbers couldn't be saved, so they can still move, and why. |
 
 
 ### Structure: ` warnings `

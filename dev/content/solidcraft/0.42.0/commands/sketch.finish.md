@@ -44,7 +44,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` profiles ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` integer \| null ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `

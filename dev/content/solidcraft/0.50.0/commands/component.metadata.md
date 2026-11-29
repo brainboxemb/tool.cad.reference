@@ -63,7 +63,7 @@ What \`component.metadata\` returns.
 | ` finish ` | ` string \| null ` | No | Its finish, free text ("powder coat, RAL 9005, matt"), or null when it has none. The design's own too. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` material ` | ` string \| null ` | No | Its static material (what its bill of materials rows say it is made of), or null when it has none. The design's own too: a single part holds its material itself. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` virtual ` | ` boolean \| null ` | No | Whether it is virtual: no geometry, listed in bills of materials. Not given for the design. |
 
 

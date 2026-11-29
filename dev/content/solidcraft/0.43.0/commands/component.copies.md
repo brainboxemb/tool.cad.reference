@@ -66,8 +66,8 @@ What \`component.copies\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` copies ` | ` array< `[` CopyInfo `](#output-json-schema-type-copyinfo)` > ` | Yes | The components that build the same bodies, not linked. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` copies ` | ` array ` of ([` CopyInfo `](#output-json-schema-type-copyinfo)) | Yes | The components that build the same bodies, not linked. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` copies `

@@ -37,7 +37,7 @@ What \`document.revision\` returns.
 | --- | --- | --- | --- |
 | ` document_id ` | ` string ` | Yes | This open design's id: kept while it stays open, another for each design started or opened. |
 | ` revision ` | ` integer ` | Yes | What the design was last seen under: a new number whenever the design, what is hidden or a component's uncaptured position changes, never on a selection or a view; from one counter for the whole run, so it never repeats. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

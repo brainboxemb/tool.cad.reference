@@ -47,9 +47,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` tools ` | ` array< `[` PluginTool `](#output-json-schema-type-plugintool)` > ` | Yes | One tool per entry of every installed, enabled plugin, sorted by name. |
+| ` tools ` | ` array ` of ([` PluginTool `](#output-json-schema-type-plugintool)) | Yes | One tool per entry of every installed, enabled plugin, sorted by name. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `
@@ -90,7 +90,7 @@ One installed plugin entry as a tool. Every text field except \`name\`, \`plugin
 | ` plugin_name ` | ` string ` | Yes | The plugin's name, version and description, from its manifest. |
 | ` plugin_version ` | ` string ` | Yes |  |
 | ` approval ` | ` string \| null ` | No | A command entry's package hash, which its \`\<plugin\>.\<entry\>\` call passes as \`approval\`; given when the tool is asked for by \`name\`. |
-| ` extensions ` | ` array< `` string `` > ` | No | The extensions a format entry opens or writes, lowercase, without the dot; empty for a command. |
+| ` extensions ` | ` array ` of (` string `) | No | The extensions a format entry opens or writes, lowercase, without the dot; empty for a command. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

@@ -20,14 +20,14 @@ Add, replace, delete or move the configuration table's rules, which drive parame
 | ` id ` | ` string \| null ` | No | Without \`rule\` or \`rules\`: the rule to delete or move, by id. default: ` null ` |
 | ` index ` | ` integer ` | No | With \`id\` and without \`delete\`: where to move the rule, from 0 (it runs first); less than the number of rules. minimum: ` 0 `; format: ` "uint64" ` |
 | ` rule ` | ` object ` | No | A rule to add, or to replace the rule with its id. |
-| ` rules ` | ` array< `` object `` > ` | No | Without \`rule\`: rules to add or replace together, the rows then checked once with all of them in place (rules that only hold together can be added). At most 2048. maxItems: ` 2048 ` |
+| ` rules ` | ` array ` of (` object `) | No | Without \`rule\`: rules to add or replace together, the rows then checked once with all of them in place (rules that only hold together can be added). At most 2048. maxItems: ` 2048 ` |
 
 
 ### Structure: ` rule `
 
 - ` condition ` — ` object ` (required in this object): When the rule applies, by \`type\`: \`always\`; \`all\` or \`any\` of \`conditions\` (1 to 64); \`not\` (\`condition\`); \`parameter\`, a parameter compared (\`operator\`) with an \`expression\`; or \`suppression\`, whether a feature (\`feature\`, by id) is suppressed (\`value\`). At most 64 conditions, 8 deep.
     - ` condition ` — ` object `
-    - ` conditions ` — ` array< `` object `` > `: minItems: ` 1 `; maxItems: ` 64 `
+    - ` conditions ` — ` array ` of (` object `): minItems: ` 1 `; maxItems: ` 64 `
         - ` Array item ` — ` object `
     - ` expression ` — ` string `: An expression the parameter is compared with. minLength: ` 1 `; maxLength: ` 4096 `
     - ` feature ` — ` integer `: A feature, by id. minimum: ` 0 `
@@ -50,7 +50,7 @@ Add, replace, delete or move the configuration table's rules, which drive parame
         - ` parameter ` — ` string ` (required in this object): A parameter, by name. minLength: ` 1 `; maxLength: ` 64 `
         - ` type ` — ` enum ` (required in this object): enum: ` ["parameter_range"] `
     - ` anyOf 4 ` — ` object `
-        - ` expressions ` — ` array< `` string `` > ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+        - ` expressions ` — ` array ` of (` string `) (required in this object): minItems: ` 1 `; maxItems: ` 128 `
             - ` Array item ` — ` string `: An allowed value. minLength: ` 1 `; maxLength: ` 4096 `
         - ` parameter ` — ` string ` (required in this object): A parameter, by name. minLength: ` 1 `; maxLength: ` 64 `
         - ` type ` — ` enum ` (required in this object): enum: ` ["allow_parameter_values"] `
@@ -64,7 +64,7 @@ Add, replace, delete or move the configuration table's rules, which drive parame
 - ` Array item ` — ` object `
     - ` condition ` — ` object ` (required in this object): When the rule applies, by \`type\`: \`always\`; \`all\` or \`any\` of \`conditions\` (1 to 64); \`not\` (\`condition\`); \`parameter\`, a parameter compared (\`operator\`) with an \`expression\`; or \`suppression\`, whether a feature (\`feature\`, by id) is suppressed (\`value\`). At most 64 conditions, 8 deep.
         - ` condition ` — ` object `
-        - ` conditions ` — ` array< `` object `` > `: minItems: ` 1 `; maxItems: ` 64 `
+        - ` conditions ` — ` array ` of (` object `): minItems: ` 1 `; maxItems: ` 64 `
             - ` Array item ` — ` object `
         - ` expression ` — ` string `: An expression the parameter is compared with. minLength: ` 1 `; maxLength: ` 4096 `
         - ` feature ` — ` integer `: A feature, by id. minimum: ` 0 `
@@ -87,7 +87,7 @@ Add, replace, delete or move the configuration table's rules, which drive parame
             - ` parameter ` — ` string ` (required in this object): A parameter, by name. minLength: ` 1 `; maxLength: ` 64 `
             - ` type ` — ` enum ` (required in this object): enum: ` ["parameter_range"] `
         - ` anyOf 4 ` — ` object `
-            - ` expressions ` — ` array< `` string `` > ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+            - ` expressions ` — ` array ` of (` string `) (required in this object): minItems: ` 1 `; maxItems: ` 128 `
                 - Further nesting: see exact JSON Schema.
             - ` parameter ` — ` string ` (required in this object): A parameter, by name. minLength: ` 1 `; maxLength: ` 64 `
             - ` type ` — ` enum ` (required in this object): enum: ` ["allow_parameter_values"] `
@@ -593,15 +593,15 @@ What \`config.table\` and \`config.rules\` return.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` active ` | ` string \| null ` | Yes | The active row's name, or \`null\`. |
-| ` columns ` | ` array< `` string `` > ` | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
+| ` columns ` | ` array ` of (` string `) | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
 | ` matches ` | ` boolean ` | Yes | Whether the design still has the active row's values. |
-| ` rows ` | ` array< `[` ConfigTableRow `](#output-json-schema-type-configtablerow)` > ` | Yes | The rows, in order. |
+| ` rows ` | ` array ` of ([` ConfigTableRow `](#output-json-schema-type-configtablerow)) | Yes | The rows, in order. |
 | ` rules ` | ` array<any> ` | Yes | The rules, in the order they run: \`\{id, name, enabled, condition, effect\}\` each. |
 | ` style_error ` | ` string \| null ` | Yes | Why the style columns' state couldn't be worked out. |
 | ` style_status ` | ` array \| null ` | Yes | Each style column's state, when it could be worked out. |
-| ` targets ` | ` array< `[` ConfigTarget `](#output-json-schema-type-configtarget)` > ` | Yes | Each column: its key, a label to show, and what it drives. |
+| ` targets ` | ` array ` of ([` ConfigTarget `](#output-json-schema-type-configtarget)) | Yes | Each column: its key, a label to show, and what it drives. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` columns `

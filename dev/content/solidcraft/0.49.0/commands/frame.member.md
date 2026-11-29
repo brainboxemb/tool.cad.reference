@@ -133,7 +133,7 @@ How members ending at one point are cut. enum: ` ["auto", "none", "mitre", "butt
 
 #### Input JSON Schema type CornersParam
 
-` array< `` not specified ` \| ` not specified `` > `
+` array ` of (` not specified ` \| ` not specified `)
 
 Corners, crossings and overlaps finished their own way: the 2 to 1000 members that meet there (lines' or pairs' ids), in order (the first runs through, or stays whole), and the corner type. An older script's \`corner\` reads as \`kind\`, and its \`flip\` is saved as today's order with the first two swapped. maxItems: ` 1000 `
 
@@ -142,7 +142,7 @@ Corners, crossings and overlaps finished their own way: the 2 to 1000 members th
     - ` flip ` — ` boolean `
     - ` gap ` — ` string \| number `
     - ` kind ` — ` string `: enum: ` ["auto", "none", "mitre", "butt"] `
-    - ` members ` — ` array< `` string ` \| ` object `` > ` (required in this object): minItems: ` 2 `; maxItems: ` 1000 `
+    - ` members ` — ` array ` of (` string ` \| ` object `) (required in this object): minItems: ` 2 `; maxItems: ` 1000 `
         - ` Array item ` — ` string ` \| ` object `
             - ` anyOf 1 ` — ` string `
             - ` anyOf 2 ` — ` object `
@@ -191,7 +191,7 @@ A length: a number in the design's length unit, or an expression such as "w / 2"
 
 #### Input JSON Schema type LineIds
 
-` array< `` string `` > `
+` array ` of (` string `)
 
 Curve ids of the frame sketch's lines, each once. minItems: ` 1 `; maxItems: ` 1000 `
 
@@ -209,13 +209,13 @@ One group's explicit lines and independent placement, in the feature's shared se
 | ` anchor ` | [` AnchorParam `](#input-json-schema-type-anchorparam) \| ` null ` | No | The profile point on each line. Default: origin. |
 | ` angle ` | [` AngleExpr `](#input-json-schema-type-angleexpr) \| ` null ` | No | The profile's rotation about each line. Default: zero. |
 | ` body_name ` | [` MemberName `](#input-json-schema-type-membername) \| ` null ` | No | The base name of this group's members. Default: the profile's description. |
-| ` locate ` | ` null ` \| ` array< `` number `` > ` | No | The profile point on each line, \[x, y\] in mm from the profile's own origin. Takes precedence over \`anchor\`. default: ` null ` |
+| ` locate ` | ` null ` \| ` array ` of (` number `) | No | The profile point on each line, \[x, y\] in mm from the profile's own origin. Takes precedence over \`anchor\`. default: ` null ` |
 | ` mirror ` | ` boolean \| null ` | No | Mirror the section before turning it. Default: false. default: ` null ` |
 
 
 #### Input JSON Schema type MemberGroups
 
-` array< `[` MemberGroupParams `](#input-json-schema-type-membergroupparams)` > `
+` array ` of ([` MemberGroupParams `](#input-json-schema-type-membergroupparams))
 
 minItems: ` 1 `; maxItems: ` 1000 `
 
@@ -250,7 +250,7 @@ One member between two points: from \`a\` to \`b\`.
 
 #### Input JSON Schema type MemberPairs
 
-` array< `[` MemberPairParam `](#input-json-schema-type-memberpairparam)` > `
+` array ` of ([` MemberPairParam `](#input-json-schema-type-memberpairparam))
 
 Pairs of points, one member each, from \`a\` to \`b\`. minItems: ` 1 `; maxItems: ` 1000 `
 
@@ -281,11 +281,11 @@ A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -293,11 +293,11 @@ A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -306,11 +306,11 @@ A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
 #### Input JSON Schema type PointExpr3
 
-` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > ` \| ` object `
+` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)) \| ` object `
 
 A point: \[x, y, z\] or \{"x", "y", "z"\}, each a number in mm or a length expression.
 
-- ` anyOf 1 ` — ` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 - ` anyOf 2 ` — ` object `
     - ` x ` — [` LengthExpr `](#input-json-schema-type-lengthexpr) (required in this object)
@@ -427,35 +427,35 @@ A built-in profile: \{"kind": bar \| round\_bar \| rect\_tube \| round\_tube \| 
 
 #### Input JSON Schema type Profiles
 
-` string ` \| ` integer ` \| ` array< `` integer `` > ` \| ` array< `` object `` > ` \| ` array< `` array< `` string `` > ` \| ` object ` \| ` object `` > ` \| ` object ` \| ` object ` \| ` object `
+` string ` \| ` integer ` \| ` array ` of (` integer `) \| ` array ` of (` object `) \| ` array ` of (` array ` of (` string `) \| ` object ` \| ` object `) \| ` object ` \| ` object ` \| ` object `
 
 Which sketch profiles to use: "all" (the default, any case), an index, or a list of indices, of \{"point": \[x, y\]\} inside a profile, or of curve selections (a list of curve ids, \{"curves": \[ids\]\} or \{"loops": \[...\]\}). Picks by index or point are stored by the curves around the profile.
 
 - ` anyOf 1 ` — ` string `: pattern: ` "^[Aa][Ll][Ll]$" `
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
-- ` anyOf 3 ` — ` array< `` integer `` > `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 3 ` — ` array ` of (` integer `): minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 18446744073709551615 `
-- ` anyOf 4 ` — ` array< `` object `` > `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 4 ` — ` array ` of (` object `): minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` object `
         - ` point ` — [` Point2 `](#input-json-schema-type-point2) (required in this object)
-- ` anyOf 5 ` — ` array< `` array< `` string `` > ` \| ` object ` \| ` object `` > `: minItems: ` 1 `; maxItems: ` 10000 `
-    - ` Array item ` — ` array< `` string `` > ` \| ` object ` \| ` object `
-        - ` anyOf 1 ` — ` array< `` string `` > `: minItems: ` 1 `
+- ` anyOf 5 ` — ` array ` of (` array ` of (` string `) \| ` object ` \| ` object `): minItems: ` 1 `; maxItems: ` 10000 `
+    - ` Array item ` — ` array ` of (` string `) \| ` object ` \| ` object `
+        - ` anyOf 1 ` — ` array ` of (` string `): minItems: ` 1 `
             - ` Array item ` — ` string `
         - ` anyOf 2 ` — ` object `
-            - ` curves ` — ` string ` \| ` array< `` string `` > ` (required in this object)
+            - ` curves ` — ` string ` \| ` array ` of (` string `) (required in this object)
                 - Further nesting: see exact JSON Schema.
         - ` anyOf 3 ` — ` object `
-            - ` loops ` — ` array< `` object `` > ` (required in this object): minItems: ` 1 `
+            - ` loops ` — ` array ` of (` object `) (required in this object): minItems: ` 1 `
                 - Further nesting: see exact JSON Schema.
 - ` anyOf 6 ` — ` object ` \| ` object ` \| ` object `: Internal selections written by the app.
     - ` anyOf 1 ` — ` object `
         - ` type ` — ` enum ` (required in this object): enum: ` ["whole_boundaries"] `
     - ` anyOf 2 ` — ` object `
-        - ` offset_boundaries ` — ` array< `` string `` > ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+        - ` offset_boundaries ` — ` array ` of (` string `) (required in this object): minItems: ` 1 `; maxItems: ` 128 `
             - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
     - ` anyOf 3 ` — ` object `
-        - ` associations ` — ` array< `` string `` > ` (required in this object): minItems: ` 1 `; maxItems: ` 128 `
+        - ` associations ` — ` array ` of (` string `) (required in this object): minItems: ` 1 `; maxItems: ` 128 `
             - ` Array item ` — ` string `: minLength: ` 1 `; maxLength: ` 512 `
         - ` type ` — ` enum ` (required in this object): enum: ` ["offset_boundaries"] `
 
@@ -468,12 +468,12 @@ A sketch's feature id (a number) or its name.
 
 #### Input JSON Schema type StringList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -2267,17 +2267,17 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array< `` string `` > ` | Yes | The bodies the feature made. |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
 | ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

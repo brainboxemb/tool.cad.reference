@@ -45,7 +45,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` drawing ` | ` string ` | Yes |  |
-| ` fills ` | ` array< `[` Reading `](#output-json-schema-type-reading)` > ` | Yes |  |
+| ` fills ` | ` array ` of ([` Reading `](#output-json-schema-type-reading)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -63,8 +63,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` holes ` | ` array< `` array< `` string `` > `` > ` | Yes |  |
-| ` outer ` | ` array< `` string `` > ` | Yes |  |
+| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes |  |
+| ` outer ` | ` array ` of (` string `) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

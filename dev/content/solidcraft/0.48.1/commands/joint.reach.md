@@ -38,7 +38,7 @@ A joint's id (a number) or its name.
 
 #### Input JSON Schema type JointKeyList
 
-` array< `[` JointKey `](#input-json-schema-type-jointkey)` > `
+` array ` of ([` JointKey `](#input-json-schema-type-jointkey))
 
 A list of joints, each by id or name. maxItems: ` 1000 `
 
@@ -53,22 +53,22 @@ An occurrence by id or name (0 or \`root\`: the root), or the name of a componen
 
 #### Input JSON Schema type ReachStarts
 
-` array< `` object `` > `
+` array ` of (` object `)
 
 Joints and the values each starts from, as joint.list gives them (degrees and mm), one value for each of the joint's coordinates. maxItems: ` 1000 `
 
 - ` Array item ` — ` object `
     - ` joint ` — [` JointKey `](#input-json-schema-type-jointkey) (required in this object)
-    - ` values ` — ` array< `` number `` > ` (required in this object)
+    - ` values ` — ` array ` of (` number `) (required in this object)
         - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 
 #### Input JSON Schema type WorldDirection
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A direction \[x, y, z\] or \{x, y, z\} of numbers below 1e9 in size, not the zero vector.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object)
@@ -77,11 +77,11 @@ A direction \[x, y, z\] or \{x, y, z\} of numbers below 1e9 in size, not the zer
 
 #### Input JSON Schema type WorldPoint
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point \[x, y, z\] in mm, or \{x, y, z\}, each number below 1e9 in size.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object)
@@ -276,23 +276,23 @@ What \`joint.reach\` returns: the solve, then how close the occurrence's point g
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` conflicts ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes | The joints that disagree with the placement found through others. |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
 | ` error_mm ` | ` number ` | Yes | How far that is from the target, in mm. format: ` "double" ` |
-| ` errors ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
 | ` moved ` | ` boolean ` | Yes | Whether any occurrence moved. |
 | ` occurrence ` | ` string ` | Yes | The occurrence moved, by name. |
-| ` point ` | ` array< `` number `` > ` | Yes | Where its point is now, in world coordinates (mm). minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array ` of (` number `) | Yes | Where its point is now, in world coordinates (mm). minItems: ` 3 `; maxItems: ` 3 ` |
 | ` reached ` | ` boolean ` | Yes | Whether the point (and the axis, with \`z\`) is at the target, within tolerance. |
 | ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | With contact sets on: the pair of a set that stopped it where they touch, as \`joint.drive\` says; \`null\` when none. |
 | ` stopped_by_limit ` | ` array \| null ` | Yes | The limits it rests on short of the point; \`null\` when none. |
 | ` stopped_by_loop ` | [` ReachLoopStop `](#output-json-schema-type-reachloopstop) \| ` null ` | Yes | The closed loop that stopped it (its chain alone gets closer); \`null\` when none. |
-| ` values ` | ` array< `[` ReachedJoint `](#output-json-schema-type-reachedjoint)` > ` | Yes | The joints that moved, with their values now. |
+| ` values ` | ` array ` of ([` ReachedJoint `](#output-json-schema-type-reachedjoint)) | Yes | The joints that moved, with their values now. |
 | ` continuous ` | ` boolean \| null ` | No | True for a \`continuous\` call; left out otherwise. |
 | ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
 | ` error_deg ` | ` number \| null ` | No | With \`z\`: how far the axis points from where it was asked to, in degrees. Left out without. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` reason ` | ` string \| null ` | No | Why nothing can move. Left out when the reach worked. |
 
 
@@ -441,7 +441,7 @@ A joint a reach moved.
 | --- | --- | --- | --- |
 | ` joint ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | Its name. |
-| ` values ` | ` array< `[` NamedValue `](#output-json-schema-type-namedvalue)` > ` | Yes | Its values now, as joint.list gives them. |
+| ` values ` | ` array ` of ([` NamedValue `](#output-json-schema-type-namedvalue)) | Yes | Its values now, as joint.list gives them. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

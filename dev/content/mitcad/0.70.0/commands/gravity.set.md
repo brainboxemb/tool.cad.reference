@@ -23,7 +23,7 @@ Sets the design's direction of gravity, which Flex items hang toward: a vector, 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "gravity.set" ` | Yes |  |
-| ` direction ` | ` array< `` number `` > ` | No | The direction as \[x, y, z\], any length (not zero); not with geometry; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` direction ` | ` array ` of (` number `) | No | The direction as \[x, y, z\], any length (not zero); not with geometry; minItems: ` 3 `; maxItems: ` 3 ` |
 | ` geometry ` | ` string \| object ` | No | Instead of direction: a reference to a planar face, a plane (xy, xz, yz, a construction plane) or an axis (x, y, z, a construction axis, a straight edge, a sketch line) |
 | ` occurrence ` | ` string ` | No | With geometry: the occurrence path the geometry was picked at, from the root |
 | ` reverse ` | ` boolean ` | No | With geometry: the other way; default: ` false ` |

@@ -25,12 +25,12 @@
 
 #### Input JSON Schema type Color
 
-` string ` \| ` array< `` number `` > `
+` string ` \| ` array ` of (` number `)
 
 A colour: "#rrggbb" or \[r, g, b\] with values 0–255.
 
 - ` anyOf 1 ` — ` string `: pattern: ` "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*#*(?:[0-9A-Fa-f]{2}\|\\+[0-9A-Fa-f]){3}[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$" `
-- ` anyOf 2 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 2 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: minimum: ` 0 `; maximum: ` 255 `
 
 #### Input JSON Schema type FavoriteLook
@@ -85,8 +85,8 @@ The saved overrides to search: \{bodies: \[names\]\} and/or \{components: \[name
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | No | maxItems: ` 10000 ` |
-| ` components ` | ` array< `` string ` \| ` integer `` > ` | No | maxItems: ` 10000 ` |
+| ` bodies ` | ` array ` of (` string `) | No | maxItems: ` 10000 ` |
+| ` components ` | ` array ` of (` string ` \| ` integer `) | No | maxItems: ` 10000 ` |
 
 
 ### Exact Input JSON Schema
@@ -287,7 +287,7 @@ What a replacement answers: how many saved overrides it rewrote. \`0\` means not
 | --- | --- | --- | --- |
 | ` count ` | ` integer ` | Yes | The overrides that were rewritten: bodies, faces and components that matched \`from\`. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

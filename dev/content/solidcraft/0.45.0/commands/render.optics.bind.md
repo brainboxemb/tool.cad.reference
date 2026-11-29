@@ -27,7 +27,7 @@ Bind a body of a render setup to optical numbers (glass, tinted media, subsurfac
 
 ### Structure: ` optics `
 
-- ` absorption_per_mm ` — ` array< `` number `` > `: How much light the inside absorbs per mm, as linear red, green and blue: each 0 or more. Default: none. minItems: ` 3 `; maxItems: ` 3 `
+- ` absorption_per_mm ` — ` array ` of (` number `): How much light the inside absorbs per mm, as linear red, green and blue: each 0 or more. Default: none. minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: minimum: ` 0 `
 - ` boundary ` — ` string `: How the body's surface bounds the medium: \`thin\_sheet\` (a sheet of \`thickness\_mm\`), \`closed\_box\` or \`closed\_mesh\` (the thickness comes from the geometry). Default: closed\_mesh. enum: ` ["thin_sheet", "closed_box", "closed_mesh"] `
 - ` ior ` — ` number `: Refractive index. Default: 1.5.
@@ -277,7 +277,7 @@ What \`render.optics.bind\` returns.
 | ` geometry_and_engineering_unchanged ` | ` boolean ` | Yes | Always true: the design's geometry and engineering data don't change. |
 | ` name ` | ` string ` | Yes | The render setup. |
 | ` setup ` | ` not specified ` | Yes | The setup as saved, as the render settings commands give it. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

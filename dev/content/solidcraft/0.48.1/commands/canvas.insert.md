@@ -70,7 +70,7 @@ A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's
     - ` face ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
     - ` fixed ` — ` boolean `
     - ` index ` — ` integer `: Goes with \`body\`: give both or neither. minimum: ` 0 `
-    - ` path ` — ` array< `` integer `` > `: maxItems: ` 64 `
+    - ` path ` — ` array ` of (` integer `): maxItems: ` 64 `
         - ` Array item ` — ` integer `: minimum: ` 1 `
 - ` anyOf 4 ` — ` object `
     - ` origin ` — [` Point3 `](#input-json-schema-type-point3) \| ` null `
@@ -113,11 +113,11 @@ A length: a number in the design's length unit, or an expression such as "w / 2"
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -125,11 +125,11 @@ A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -466,10 +466,10 @@ What \`canvas.insert\` and \`canvas.decal\` return.
 | --- | --- | --- | --- |
 | ` canvas ` | ` integer ` | Yes | The new canvas's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | Its name. |
-| ` pixels ` | ` array< `` integer `` > ` | Yes | The image's size in pixels, \[width, height\]. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` pixels ` | ` array ` of (` integer `) | Yes | The image's size in pixels, \[width, height\]. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` frame ` | [` CanvasFrame `](#output-json-schema-type-canvasframe) \| ` null ` | No | With \`frame\`: the rectangle the image follows. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` frame `

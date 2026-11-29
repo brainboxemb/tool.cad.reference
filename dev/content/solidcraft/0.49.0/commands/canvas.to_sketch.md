@@ -66,7 +66,7 @@ What \`canvas.to\_sketch\` returns.
 | ` outlines ` | ` integer ` | Yes | How many outlines the image held. minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` integer ` | Yes | The new sketch's feature id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` info `

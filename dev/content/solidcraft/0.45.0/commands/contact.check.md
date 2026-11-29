@@ -35,8 +35,8 @@ What \`contact.check\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` collisions ` | ` array< `[` ContactCollision `](#output-json-schema-type-contactcollision)` > ` | Yes | The pairs of occurrences in one contact set whose bodies pass through each other now; none while contact is off. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` collisions ` | ` array ` of ([` ContactCollision `](#output-json-schema-type-contactcollision)) | Yes | The pairs of occurrences in one contact set whose bodies pass through each other now; none while contact is off. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` collisions `

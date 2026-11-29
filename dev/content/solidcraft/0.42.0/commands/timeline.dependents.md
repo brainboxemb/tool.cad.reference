@@ -67,9 +67,9 @@ What \`timeline.dependents\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` deleted_with_it ` | ` array< `` string `` > ` | Yes | The names of the other features that deleting it would delete too. |
-| ` would_fail ` | ` array< `` string `` > ` | Yes | The names of the features that work now and would fail without it. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` deleted_with_it ` | ` array ` of (` string `) | Yes | The names of the other features that deleting it would delete too. |
+| ` would_fail ` | ` array ` of (` string `) | Yes | The names of the features that work now and would fail without it. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` deleted_with_it `

@@ -178,7 +178,7 @@ A render job's status: what Render Progress gives for a job, and what Cancel Ren
 | ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. minimum: ` 0 `; format: ` "uint64" ` |
 | ` textures ` | ` object \| null ` | Yes | The textures it uploaded, or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 #### Output JSON Schema type PreparationCancelled
@@ -193,7 +193,7 @@ Cancel Render while the shot queue is still preparing its first job, before it h
 | ` preparing ` | ` boolean ` | Yes | Always true. |
 | ` queue ` | [` RenderQueueState `](#output-json-schema-type-renderqueuestate) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 #### Output JSON Schema type RenderJob

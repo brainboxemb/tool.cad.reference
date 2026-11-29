@@ -48,13 +48,13 @@ What \`render.library.preview\` returns: a surface's original base-colour map.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bytes ` | ` array< `` integer `` > ` | Yes | The PNG file's bytes, each 0 to 255. |
+| ` bytes ` | ` array ` of (` integer `) | Yes | The PNG file's bytes, each 0 to 255. |
 | ` document_changed ` | ` boolean ` | Yes | Always false. |
 | ` fidelity ` | ` string ` | Yes | Always \`authored\_base\_color\_source\_map\_not\_a\_render\`: the source picture, not a render. |
 | ` id ` | ` string ` | Yes | The surface's id. |
 | ` mime ` | ` string ` | Yes | Always \`image/png\`. |
 | ` sha256 ` | ` string ` | Yes | The picture's SHA-256, in hex. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bytes `

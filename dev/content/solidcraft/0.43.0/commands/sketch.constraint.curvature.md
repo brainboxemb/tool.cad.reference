@@ -144,7 +144,7 @@ What the curvature constraint returns.
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What the command added to its sketch, \`\{points, curves, constraints, dimensions\}\` (lists of ids): the session adds it to the reply of a sketch command, so the handler leaves it out. |
 | ` determined_by ` | ` array \| null ` | No | The constraints that already determine it, as "id (Name)" (present only when redundant). |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` redundant ` | ` boolean ` | No | \`true\` when the other constraints already determine it (present only then). |
 
 

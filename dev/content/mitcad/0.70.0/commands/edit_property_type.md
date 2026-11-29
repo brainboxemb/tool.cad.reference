@@ -29,7 +29,7 @@ Changes an own property type. Result: name. Its reference: model\_reference \{"c
 | ` description ` | ` string ` | No | Its description |
 | ` new_name ` | ` string ` | No | Its new name; its properties follow |
 | ` unit ` | ` string \| null ` | No | Its unit; null removes it |
-| ` values ` | ` array< `` number \| string \| boolean `` > ` | No | The allowed values; each property's value must stay allowed |
+| ` values ` | ` array ` of (` number \| string \| boolean `) | No | The allowed values; each property's value must stay allowed |
 
 
 ### Structure: ` values `

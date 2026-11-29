@@ -32,7 +32,7 @@ An orbit camera. Angles are in radians, about the up axis, which comes from the 
 | --- | --- | --- | --- |
 | ` distance ` | ` number ` | Yes | From the target to the eye, in mm. exclusiveMinimum: ` 0 ` |
 | ` pitch ` | ` number ` | Yes | Elevation of the eye above the ground plane, within ±π/2; π/2 is Top. minimum: ` -1.5707963267948966 `; maximum: ` 1.5707963267948966 ` |
-| ` target ` | ` array< `` number `` > ` | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` yaw ` | ` number ` | Yes | Turn about the up axis; 0 looks along +Y (Front), π/2 along +X (Left), π (Back), -π/2 (Right). |
 | ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0. default: ` 0.0 `; minimum: ` 0 ` |
 | ` roll ` | ` number ` | No | Turn about the viewing direction, clockwise; a finite number, clamped to ±π. Default: 0. default: ` 0.0 ` |
@@ -145,7 +145,7 @@ What the standard views and \`view.normal\_to\` return: the camera after the tur
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` camera ` | [` Camera `](#output-json-schema-type-camera) | Yes | The camera now. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -164,7 +164,7 @@ A camera orbiting a target point, as the view commands give it back. Angles are 
 | --- | --- | --- | --- |
 | ` distance ` | ` number ` | Yes | From the target to the eye, in mm. exclusiveMinimum: ` 0 ` |
 | ` pitch ` | ` number ` | Yes | Elevation above the ground plane, from -π/2 (looking up) to π/2 (looking down). |
-| ` target ` | ` array< `` number `` > ` | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` target ` | ` array ` of (` number `) | Yes | The point the camera looks at, in mm: \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` yaw ` | ` number ` | Yes | Turn about the up axis; 0 looks along +Y, from the front. |
 | ` fov ` | ` number ` | No | Vertical field of view; 0 is orthographic. Default: 0. default: ` 0.0 `; minimum: ` 0 `; exclusiveMaximum: ` 3.141592653589793 ` |
 | ` roll ` | ` number ` | No | Turn about the viewing direction; 0 keeps the up axis upright. Default: 0. default: ` 0.0 ` |

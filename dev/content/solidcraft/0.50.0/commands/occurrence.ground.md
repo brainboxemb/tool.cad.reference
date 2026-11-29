@@ -25,7 +25,7 @@ Ground a placement, or let it go (a grounded part stays where it is when joints 
 
 #### Input JSON Schema type OccurrencePath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
@@ -99,16 +99,16 @@ What \`occurrence.ground\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` conflicts ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes | The joints that disagree with the placement found through others. |
-| ` errors ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
 | ` grounded ` | ` boolean ` | Yes | Whether it is grounded now. |
-| ` moved ` | ` array< `` string `` > ` | Yes | Names of occurrences whose world placement changed in the solve (their first path when nested in a component placed more than once). Empty also when already correctly placed. |
+| ` moved ` | ` array ` of (` string `) | Yes | Names of occurrences whose world placement changed in the solve (their first path when nested in a component placed more than once). Empty also when already correctly placed. |
 | ` occurrence ` | ` integer ` | Yes | The occurrence, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` transform ` | ` array< `` array< `` number `` > `` > ` | Yes | The resulting placement within its parent, in the design's column-major matrix form. minItems: ` 4 `; maxItems: ` 4 ` |
+| ` transform ` | ` array ` of (` array ` of (` number `)) | Yes | The resulting placement within its parent, in the design's column-major matrix form. minItems: ` 4 `; maxItems: ` 4 ` |
 | ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` conflicts `
@@ -137,7 +137,7 @@ What \`occurrence.ground\` returns.
 
 ### Structure: ` transform `
 
-- ` Array item ` — ` array< `` number `` > `: minItems: ` 4 `; maxItems: ` 4 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 4 `; maxItems: ` 4 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 ### Referenced types

@@ -117,7 +117,7 @@ What \`timeline.redefine\` returns.
 | ` restored ` | ` integer ` | Yes | How many features took an earlier result for the same inputs instead of being rebuilt. minimum: ` 0 `; format: ` "uint" ` |
 | ` rolled_back ` | ` boolean ` | Yes | Whether the feature is after the history marker, so the edit is not built yet. |
 | ` note ` | ` string \| null ` | No | With \`rolled\_back\`: that the feature is not built, and what to do about it. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` warning ` | ` string \| null ` | No | What the feature's command noticed building it. Absent when there is nothing. |
 
 

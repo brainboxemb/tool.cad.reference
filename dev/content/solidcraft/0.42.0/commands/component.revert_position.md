@@ -23,7 +23,7 @@ Drop pending occurrence moves, putting the occurrences back where they were capt
 
 #### Input JSON Schema type OccurrenceIds
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 1 to 10000 occurrence ids. minItems: ` 1 `; maxItems: ` 10000 `
 
@@ -70,7 +70,7 @@ What \`component.revert\_position\` returns.
 | --- | --- | --- | --- |
 | ` joints ` | ` integer ` | Yes | How many joints went back to the values Capture Position saved (clamped to their limits). Only when every occurrence is reverted (no \`occurrences\`). minimum: ` 0 `; format: ` "uint" ` |
 | ` reverted ` | ` integer ` | Yes | How many pending moves were dropped. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

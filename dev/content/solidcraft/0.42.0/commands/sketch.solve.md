@@ -83,10 +83,10 @@ What \`sketch.solve\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` dof ` | ` integer ` | Yes | The degrees of freedom left (0: fully constrained). minimum: ` 0 `; format: ` "uint" ` |
-| ` failing ` | ` array< `` string `` > ` | Yes | The constraints still violated after a failed solve, by id. |
+| ` failing ` | ` array ` of (` string `) | Yes | The constraints still violated after a failed solve, by id. |
 | ` profiles ` | ` integer ` | Yes | How many profiles the sketch has. minimum: ` 0 `; format: ` "uint" ` |
 | ` status ` | [` SolveOutcome `](#output-json-schema-type-solveoutcome) | Yes | The solver's status. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` failing `

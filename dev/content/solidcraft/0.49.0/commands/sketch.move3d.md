@@ -33,11 +33,11 @@ Move one fit point of a drawn 3D curve or point, or a point on the sketch plane,
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -210,10 +210,10 @@ What \`sketch.move3d\` returns.
 | --- | --- | --- | --- |
 | ` moved ` | ` integer ` | Yes | How many fit points moved: the one asked for and the points joined to it. minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` curves ` | ` array< `` string `` > ` | No | With \`point\`: the drawn 3D curves the plane geometry through it became. |
+| ` curves ` | ` array ` of (` string `) | No | With \`point\`: the drawn 3D curves the plane geometry through it became. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` index ` | ` integer \| null ` | No | With \`point\`: which fit point of \`wire\` it is, for moving it again with \`wire\` and \`index\`. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` wire ` | ` string \| null ` | No | With \`point\`: the drawn curve the moved point is on now (the first of \`curves\`). |
 
 

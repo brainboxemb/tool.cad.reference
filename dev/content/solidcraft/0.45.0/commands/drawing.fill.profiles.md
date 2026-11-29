@@ -59,8 +59,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` holes ` | ` array< `` array< `` string `` > `` > ` | Yes |  |
-| ` outer ` | ` array< `` string `` > ` | Yes |  |
+| ` holes ` | ` array ` of (` array ` of (` string `)) | Yes |  |
+| ` outer ` | ` array ` of (` string `) | Yes |  |
 
 
 #### Output JSON Schema type Profiles
@@ -71,7 +71,7 @@ Current certified whole-profile choices; identities are saved instead of indices
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` boundaries ` | ` array< `[` Boundary `](#output-json-schema-type-boundary)` > ` | Yes |  |
+| ` boundaries ` | ` array ` of ([` Boundary `](#output-json-schema-type-boundary)) | Yes |  |
 | ` uncertified ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 
 

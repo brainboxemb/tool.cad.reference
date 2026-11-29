@@ -122,14 +122,14 @@ What \`surface.midsurface\_analyze\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | The body analysed. |
-| ` clusters ` | ` array< `[` MidsurfaceCluster `](#output-json-schema-type-midsurfacecluster)` > ` | Yes | The wall thicknesses found, thinnest first. |
+| ` clusters ` | ` array ` of ([` MidsurfaceCluster `](#output-json-schema-type-midsurfacecluster)) | Yes | The wall thicknesses found, thinnest first. |
 | ` completeness ` | [` MidsurfaceCompleteness `](#output-json-schema-type-midsurfacecompleteness) | Yes | What building the confident pairs would cover. |
-| ` leftovers ` | ` array< `[` MidsurfaceLeftover `](#output-json-schema-type-midsurfaceleftover)` > ` | Yes | The faces in no pair, each with its reason; rims (the thin ends of paired walls) among them are accounted for by their pairs. |
+| ` leftovers ` | ` array ` of ([` MidsurfaceLeftover `](#output-json-schema-type-midsurfaceleftover)) | Yes | The faces in no pair, each with its reason; rims (the thin ends of paired walls) among them are accounted for by their pairs. |
 | ` max_thickness ` | ` number ` | Yes | The thickness limit the analysis used: the thickest wall it pairs across, mm (the given \`max\_thickness\` or the suggestion), not a measured thickness (see \`pairs\`). format: ` "double" ` |
 | ` min_thickness ` | ` number ` | Yes | The thickness limit the analysis used: the thinnest wall it pairs across, mm. format: ` "double" ` |
-| ` pairs ` | ` array< `[` MidsurfacePair `](#output-json-schema-type-midsurfacepair)` > ` | Yes | The pairs, in the order \`rim\` leftovers refer to. |
+| ` pairs ` | ` array ` of ([` MidsurfacePair `](#output-json-schema-type-midsurfacepair)) | Yes | The pairs, in the order \`rim\` leftovers refer to. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` clusters `
@@ -177,7 +177,7 @@ Where each face goes when the confident pairs are built.
 | ` faces ` | ` integer ` | Yes | How many faces the body has. minimum: ` 0 `; format: ` "uint" ` |
 | ` paired ` | ` integer ` | Yes | Faces in the confident pairs. minimum: ` 0 `; format: ` "uint" ` |
 | ` rims ` | ` integer ` | Yes | Faces that are the thin ends of those walls. minimum: ` 0 `; format: ` "uint" ` |
-| ` uncovered ` | ` array< `[` MidsurfaceUncovered `](#output-json-schema-type-midsurfaceuncovered)` > ` | Yes | Every other face, with its reason: nothing is left out silently. |
+| ` uncovered ` | ` array ` of ([` MidsurfaceUncovered `](#output-json-schema-type-midsurfaceuncovered)) | Yes | Every other face, with its reason: nothing is left out silently. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -193,7 +193,7 @@ A face in no pair.
 | ` reason ` | ` string ` | Yes | \`rim\` (the thin end of a paired wall: accounted for), \`not\_plane\_or\_cylinder\`, \`out\_of\_range\` (a face looks back, \`gap\` mm away, past \`max\_thickness\`), \`too\_thin\` (a face looks back nearer than \`min\_thickness\`), \`no\_overlap\` (a face looks back within the limits but the two do not overlap), or \`no\_facing\_face\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` gap ` | ` number \| null ` | No | For \`out\_of\_range\`, \`too\_thin\` and \`no\_overlap\`: how far away the facing face is, mm. format: ` "double" ` |
-| ` pairs ` | ` array< `` integer `` > ` | No | For \`rim\`: the pairs (indices into \`pairs\`) whose walls hold it. |
+| ` pairs ` | ` array ` of (` integer `) | No | For \`rim\`: the pairs (indices into \`pairs\`) whose walls hold it. |
 
 
 #### Output JSON Schema type MidsurfacePair
@@ -208,10 +208,10 @@ One proposed pair of faces.
 | ` aspect ` | ` number ` | Yes | The square root of the area over the thickness: below \`min\_aspect\`, not shell-like. format: ` "double" ` |
 | ` confidence ` | ` string ` | Yes | \`high\` (built by default) or \`review\` (needs a decision: see \`notes\`). |
 | ` coverage ` | ` number ` | Yes | The share of the smaller face the other covers, 0 to 1. format: ` "double" ` |
-| ` faces ` | ` array< `` integer `` > ` | Yes | The two faces' indices in the body. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` faces ` | ` array ` of (` integer `) | Yes | The two faces' indices in the body. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` filled_over ` | ` number ` | Yes | Openings that do not go straight through (in one face only, a boss's foot or a pocket; or closed or narrowing between the faces, a counterbored bore) the sheet is filled over, mm². format: ` "double" ` |
-| ` notes ` | ` array< `` string `` > ` | Yes | Why the pair needs a decision, in words. |
-| ` points ` | ` array< `` array< `` number `` > `` > ` | Yes | A point inside each face: what \`pairs\` takes to build this pair. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` notes ` | ` array ` of (` string `) | Yes | Why the pair needs a decision, in words. |
+| ` points ` | ` array ` of (` array ` of (` number `)) | Yes | A point inside each face: what \`pairs\` takes to build this pair. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` round ` | ` boolean ` | Yes | Whether the wall is round (two coaxial cylinders). |
 | ` thickness ` | ` number ` | Yes | The wall's thickness, mm. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |

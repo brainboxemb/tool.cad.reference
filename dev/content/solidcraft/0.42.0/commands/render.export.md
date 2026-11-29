@@ -147,7 +147,7 @@ What \`render.export\` returns.
 | ` linear_master ` | ` object \| null ` | Yes | The linear master the job kept, as the render crate describes it, or \`null\`. |
 | ` path ` | ` string ` | Yes | The file written, as given. |
 | ` presentation ` | ` object \| null ` | Yes | How a regraded image was presented, as the render crate describes it, or \`null\` for an image rendered directly. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

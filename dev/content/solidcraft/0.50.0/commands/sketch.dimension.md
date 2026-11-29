@@ -34,12 +34,12 @@ Dimension one or two sketch entities: a length, distance, radius, diameter, angl
 
 #### Input JSON Schema type DimensionEntities
 
-` string ` \| ` array< `` string ` \| ` object ` \| ` object ` \| ` object `` > `
+` string ` \| ` array ` of (` string ` \| ` object ` \| ` object ` \| ` object `)
 
 One or two entities: a curve or point id (\`l1\`, \`p3\`, \`l1.start\`, \`c1.center\`), \`x\` or \`y\` (a sketch axis), \`mid:\<line id\>\` (a line's midpoint), or a model edge \`\{edge: \[x, y, z\], body?\}\` or vertex \`\{vertex: \[x, y, z\], body?\}\`, projected into the sketch first and measured there. In a 3D sketch, a 3D point or line and a plane: \`xy\`, \`yz\`, \`xz\`, a construction plane's name, or a planar model face \`\{face: \[x, y, z\], body?\}\`. One id may be given as text instead of a list.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string ` \| ` object ` \| ` object ` \| ` object `` > `: minItems: ` 1 `; maxItems: ` 2 `
+- ` anyOf 2 ` — ` array ` of (` string ` \| ` object ` \| ` object ` \| ` object `): minItems: ` 1 `; maxItems: ` 2 `
     - ` Array item ` — ` string ` \| ` object ` \| ` object ` \| ` object `
         - ` anyOf 1 ` — ` string `
         - ` anyOf 2 ` — ` object `
@@ -63,11 +63,11 @@ A length: a number in the design's length unit, or an expression such as "w / 2"
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -75,11 +75,11 @@ A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -350,7 +350,7 @@ What \`sketch.dimension\` returns.
 | ` driven ` | ` boolean \| null ` | No | \`true\` for a driven (reference) dimension, as asked or placed instead of a redundant one. Absent for a driving one. |
 | ` expression ` | ` string \| null ` | No | The parameter's expression, as the design stores it, in the design's units (a driving dimension only). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` redundant ` | ` boolean \| null ` | No | \`true\` when the sketch already determined the dimension and \`if\_redundant\` was \`driven\`: it was placed as a driven dimension. |
 | ` scaled ` | ` number \| null ` | No | The factor the whole sketch was scaled by (\`scale\_sketch\`), when it was. format: ` "double" ` |
 

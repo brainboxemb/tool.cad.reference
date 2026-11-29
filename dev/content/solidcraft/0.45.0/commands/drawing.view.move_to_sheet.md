@@ -33,11 +33,11 @@ A view's id: 13 characters of lowercase Crockford base32. pattern: ` "^[0-9a-hjk
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -128,9 +128,9 @@ What \`drawing.view.move\_to\_sheet\` and \`drawing.view.copy\_to\_sheet\` retur
 | --- | --- | --- | --- |
 | ` sheet ` | ` string ` | Yes |  |
 | ` view ` | ` string ` | Yes | The view moved, or its copy. |
-| ` views ` | ` array< `` string `` > ` | Yes | Every view moved or made: the view's first, then the views lined up with it. |
-| ` outside ` | ` array< `[` OutsideResult `](#output-json-schema-type-outsideresult)` > ` | No | Those of them whose boundary leaves the sheet's drawing space; none is moved back in. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` views ` | ` array ` of (` string `) | Yes | Every view moved or made: the view's first, then the views lined up with it. |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | Those of them whose boundary leaves the sheet's drawing space; none is moved back in. |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` outside `
@@ -155,8 +155,8 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type OutsideResult

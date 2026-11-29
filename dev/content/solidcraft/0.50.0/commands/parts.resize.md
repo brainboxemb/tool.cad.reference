@@ -85,7 +85,7 @@ What \`parts.resize\` returns.
 | ` name ` | ` string ` | Yes | The component's new name. |
 | ` size ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` thread ` | ` string \| null ` | No | How its thread is made now (\`cosmetic\` or \`modeled\`), for a part with a metric thread. |
 
 

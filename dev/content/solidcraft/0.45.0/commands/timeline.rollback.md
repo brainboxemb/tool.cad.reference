@@ -105,7 +105,7 @@ What \`timeline.rollback\` and \`timeline.roll\_to\` return.
 | --- | --- | --- | --- |
 | ` features ` | ` integer ` | Yes | How many features the timeline holds. minimum: ` 0 `; format: ` "uint" ` |
 | ` marker ` | ` integer ` | Yes | How many features are active now (before the marker); all of them at the end. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

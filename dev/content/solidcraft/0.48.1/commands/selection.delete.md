@@ -60,7 +60,7 @@ Delete what is selected, in one undo step: sketch entities (while sketching), ti
 
 #### Input JSON Schema type IdList
 
-` array< `` string ` \| ` integer `` > `
+` array ` of (` string ` \| ` integer `)
 
 Ids (numbers) or names. Anything else is ignored.
 
@@ -70,7 +70,7 @@ Ids (numbers) or names. Anything else is ignored.
 
 #### Input JSON Schema type JointList
 
-` array< `` string ` \| ` integer `` > `
+` array ` of (` string ` \| ` integer `)
 
 Joint ids (numbers) or names. maxItems: ` 10000 `
 
@@ -80,13 +80,13 @@ Joint ids (numbers) or names. maxItems: ` 10000 `
 
 #### Input JSON Schema type SelectionItems
 
-` array< `` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `` > `
+` array ` of (` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `)
 
 Selection items: objects with a \`type\` and the keys that type needs. maxItems: ` 10000 `
 
 - ` Array item ` — ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object ` \| ` object `
     - ` anyOf 1 ` — ` object `
-        - ` path ` — ` array< `` integer `` > ` (required in this object)
+        - ` path ` — ` array ` of (` integer `) (required in this object)
             - ` Array item ` — ` integer `: minimum: ` 0 `
         - ` type ` — ` string ` (required in this object): enum: ` ["occurrence"] `
     - ` anyOf 2 ` — ` object `
@@ -95,13 +95,13 @@ Selection items: objects with a \`type\` and the keys that type needs. maxItems:
     - ` anyOf 3 ` — ` object `
         - ` body ` — ` string ` (required in this object)
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `
-        - ` point ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` point ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` type ` — ` string ` (required in this object): enum: ` ["edge"] `
     - ` anyOf 4 ` — ` object `
         - ` body ` — ` string ` (required in this object)
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `
-        - ` point ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` point ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` type ` — ` string ` (required in this object): enum: ` ["face"] `
     - ` anyOf 5 ` — ` object `
@@ -147,7 +147,7 @@ Selection items: objects with a \`type\` and the keys that type needs. maxItems:
         - ` type ` — ` string ` (required in this object): enum: ` ["axis"] `
     - ` anyOf 17 ` — ` object `
         - ` body ` — ` string ` (required in this object)
-        - ` point ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+        - ` point ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
             - ` Array item ` — ` number `
         - ` type ` — ` string ` (required in this object): enum: ` ["vertex"] `
 
@@ -670,17 +670,17 @@ What \`selection.delete\` returns. With \`dry\_run\` it says what would happen.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | The bodies still there that got a Remove feature, by name. |
-| ` deleted ` | ` array< `` string `` > ` | Yes | The names of the timeline features that went (or would go), the selected ones and those that depended on them. |
-| ` deleted_joints ` | ` array< `` integer `` > ` | Yes | The ids of the joints that went (or would go): the ones asked for, and those on an occurrence deleted. |
-| ` skipped ` | ` array< `` string `` > ` | Yes | Why some items were not deleted (an origin plane, an edge or vertex, …), each reason once. |
-| ` would_fail ` | ` array< `` string `` > ` | Yes | The names of the features that would fail (or now fail) to rebuild without what went, also those after a rolled-back marker. |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies still there that got a Remove feature, by name. |
+| ` deleted ` | ` array ` of (` string `) | Yes | The names of the timeline features that went (or would go), the selected ones and those that depended on them. |
+| ` deleted_joints ` | ` array ` of (` integer `) | Yes | The ids of the joints that went (or would go): the ones asked for, and those on an occurrence deleted. |
+| ` skipped ` | ` array ` of (` string `) | Yes | Why some items were not deleted (an origin plane, an edge or vertex, …), each reason once. |
+| ` would_fail ` | ` array ` of (` string `) | Yes | The names of the features that would fail (or now fail) to rebuild without what went, also those after a rolled-back marker. |
 | ` balloons ` | ` array \| null ` | No | A drawing's delete: the ids of the balloons that went, with their views or on their own. |
 | ` dimensions ` | ` array \| null ` | No | A drawing's delete: the ids of the dimensions that went, with their views or on their own. |
 | ` fills ` | ` array \| null ` | No | A drawing's delete: the ids of the fills that went with their views. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` notes ` | ` array \| null ` | No | A drawing's delete: the ids of the notes that went, with their views or on their own. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` sketches ` | ` array \| null ` | No | A drawing's delete: the ids of the sketches that went with their views. |
 | ` views ` | ` array \| null ` | No | A drawing's delete: the ids of the views that went, asked for or with them. |
 

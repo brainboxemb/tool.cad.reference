@@ -84,12 +84,12 @@ A frame member body name, or its creating feature and sketch line.
 
 #### Input JSON Schema type Members
 
-` string ` \| ` array< `[` Member `](#input-json-schema-type-member)` > `
+` string ` \| ` array ` of ([` Member `](#input-json-schema-type-member))
 
 One member or a list of members.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `[` Member `](#input-json-schema-type-member)` > `
+- ` anyOf 2 ` — ` array ` of ([` Member `](#input-json-schema-type-member))
     - ` Array item ` — [` Member `](#input-json-schema-type-member)
 
 #### Input JSON Schema type Side
@@ -101,12 +101,12 @@ A profile side of a target member. enum: ` ["right", "left", "top", "bottom"] `
 
 #### Input JSON Schema type StringList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 #### Input JSON Schema type Target
@@ -128,11 +128,11 @@ A member, its profile side, or a plane/planar face.
 
 #### Input JSON Schema type Targets
 
-` array< `[` Target `](#input-json-schema-type-target)` > ` \| [` Target `](#input-json-schema-type-target)
+` array ` of ([` Target `](#input-json-schema-type-target)) \| [` Target `](#input-json-schema-type-target)
 
 One target or a list of targets.
 
-- ` anyOf 1 ` — ` array< `[` Target `](#input-json-schema-type-target)` > `
+- ` anyOf 1 ` — ` array ` of ([` Target `](#input-json-schema-type-target))
     - ` Array item ` — [` Target `](#input-json-schema-type-target)
 - ` anyOf 2 ` — [` Target `](#input-json-schema-type-target)
 
@@ -387,17 +387,17 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array< `` string `` > ` | Yes | The bodies the feature made. |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
 | ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

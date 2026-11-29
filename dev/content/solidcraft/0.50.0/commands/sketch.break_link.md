@@ -29,12 +29,12 @@ Turn linked sketch geometry into normal sketch geometry, by its link or by any o
 
 #### Input JSON Schema type EntityIds
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 The id of a curve or point, or a list of ids (at most 10000).
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -107,10 +107,10 @@ What \`sketch.break\_link\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` broken ` | ` array< `` string `` > ` | Yes | The ids of the links that were broken. |
+| ` broken ` | ` array ` of (` string `) | Yes | The ids of the links that were broken. |
 | ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` broken `

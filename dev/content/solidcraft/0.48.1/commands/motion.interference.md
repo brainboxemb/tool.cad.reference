@@ -32,14 +32,14 @@ Play a motion study on a copy of the design and find the pairs of parts that pas
 
 ### Structure: ` exclude_pairs `
 
-- ` Array item ` — ` array< `[` PartRef `](#input-json-schema-type-partref)` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of ([` PartRef `](#input-json-schema-type-partref)): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — [` PartRef `](#input-json-schema-type-partref)
 
 ### Referenced types
 
 #### Input JSON Schema type PartList
 
-` array< `` number \| string `` > `
+` array ` of (` number \| string `)
 
 Occurrences, each by id (a number) or name; not the root. maxItems: ` 10000 `
 
@@ -159,7 +159,7 @@ What \`motion.interference\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` clear ` | ` boolean ` | Yes | Every sample was checked and no two parts collide. Never true when \`truncated\`. |
-| ` collisions ` | ` array< `[` CollidingPair `](#output-json-schema-type-collidingpair)` > ` | Yes | In the order they first collide. |
+| ` collisions ` | ` array ` of ([` CollidingPair `](#output-json-schema-type-collidingpair)) | Yes | In the order they first collide. |
 | ` pairs ` | ` integer ` | Yes | How many pairs of parts were checked. minimum: ` 0 `; format: ` "uint" ` |
 | ` samples ` | ` integer ` | Yes | How many samples were checked. minimum: ` 0 `; format: ` "uint" ` |
 | ` steps ` | ` integer ` | Yes | Its steps. minimum: ` 0 `; format: ` "uint32" ` |
@@ -170,7 +170,7 @@ What \`motion.interference\` returns.
 | ` budget_s ` | ` number \| null ` | No | The \`budget\_s\` given. format: ` "double" ` |
 | ` checked_to ` | ` number \| null ` | No | When \`truncated\`: the last step checked. format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` collisions `
@@ -198,7 +198,7 @@ One pair of parts that pass into each other along the study.
 | ` first_step ` | ` number \| null ` | Yes | The first and last study steps where they overlap. format: ` "double" ` |
 | ` last_step ` | ` number \| null ` | Yes | format: ` "double" ` |
 | ` not_measured ` | ` string \| null ` | Yes | Why the volume wasn't worked out at every sample they overlap, or \`null\`. |
-| ` steps ` | ` array< `` array< `` number `` > `` > ` | Yes | The step ranges where they overlap, \[from, to\]. |
+| ` steps ` | ` array ` of (` array ` of (` number `)) | Yes | The step ranges where they overlap, \[from, to\]. |
 | ` volume_mm3 ` | ` number \| null ` | Yes | The most volume they share at a sample, in mm³, worked out exactly from the bodies, or \`null\` with \`not\_measured\` (never an estimate). format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 

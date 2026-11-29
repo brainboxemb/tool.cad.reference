@@ -49,7 +49,7 @@ How to present the image again from its linear master. Every key is optional, an
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` backdrop ` | ` object \| null ` | No | A gradient behind the product, or \`null\` for none (the default): \`mode\` (\`vertical\`, \`horizontal\` or \`radial\`), \`first\_srgb\` and \`second\_srgb\` colours, and for \`radial\`, its \`center\` \[x, y\] as fractions of the image and its \`radius\`. |
-| ` background ` | ` array< `` integer `` > ` | No | The background colour, \[r, g, b\] from 0 to 255. Default: \[240, 243, 248\]. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` background ` | ` array ` of (` integer `) | No | The background colour, \[r, g, b\] from 0 to 255. Default: \[240, 243, 248\]. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` exposure_ev ` | ` number ` | No | Exposure, in stops, from -32 to 32. Default: 0. default: ` 0.0 ` |
 | ` finishing ` | ` object ` | No | Creative finishing: \`looks\` (at most 8 layers), \`photographic\`, \`bloom\`, \`rgb\_gain\` \[r, g, b\], \`contrast\`, \`saturation\` and \`vignette\`. \`render.effects.describe\` lists the looks and the photographic defaults. Default: none. |
 | ` tone_map ` | ` string ` | No | The tone response. Default: \`reinhard\`. default: ` "reinhard" `; enum: ` ["reinhard", "aces_fitted"] ` |
@@ -262,7 +262,7 @@ A render job's status: what Render Progress gives for a job, and what Cancel Ren
 | ` resolved ` | ` object ` | Yes | The backend and executor the request resolved to, and their limits. |
 | ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. minimum: ` 0 `; format: ` "uint64" ` |
 | ` textures ` | ` object \| null ` | Yes | The textures it uploaded, or \`null\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` error `

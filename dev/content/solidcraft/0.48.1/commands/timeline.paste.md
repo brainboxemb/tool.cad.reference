@@ -33,7 +33,7 @@ A component's id (a number) or its name.
 
 #### Input JSON Schema type PastePath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 The occurrence ids from the top of the design down to a placement. maxItems: ` 64 `
 
@@ -41,11 +41,11 @@ The occurrence ids from the top of the design down to a placement. maxItems: ` 6
 
 #### Input JSON Schema type PasteTranslation
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A distance in mm, as \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -148,11 +148,11 @@ What \`timeline.paste\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` errors ` | ` array< `[` PasteError `](#output-json-schema-type-pasteerror)` > ` | Yes | The pasted features that did not rebuild. |
-| ` notices ` | ` array< `` string `` > ` | Yes | What the paste left out or kept (body transfers, external face attachments). |
-| ` pasted ` | ` array< `[` Pasted `](#output-json-schema-type-pasted)` > ` | Yes | The features made, in timeline order. |
+| ` errors ` | ` array ` of ([` PasteError `](#output-json-schema-type-pasteerror)) | Yes | The pasted features that did not rebuild. |
+| ` notices ` | ` array ` of (` string `) | Yes | What the paste left out or kept (body transfers, external face attachments). |
+| ` pasted ` | ` array ` of ([` Pasted `](#output-json-schema-type-pasted)) | Yes | The features made, in timeline order. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` errors `

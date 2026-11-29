@@ -30,14 +30,14 @@ Compare two bodies laid over each other, in world placement: measure both, sampl
 - ` anyOf 1 ` — ` boolean ` \| ` object `: Colour the faces that hold a region: true for red where only \`a\` has material and green where only \`b\` has, or \{only\_in\_a?, only\_in\_b?\} to choose either colour ("#rrggbb" or \[r, g, b\], 0 to 255). false colours nothing.
     - ` anyOf 1 ` — ` boolean `
     - ` anyOf 2 ` — ` object `
-        - ` only_in_a ` — ` string ` \| ` array< `` number `` > ` \| ` null `
+        - ` only_in_a ` — ` string ` \| ` array ` of (` number `) \| ` null `
             - ` anyOf 1 ` — ` string `: "#rrggbb": six hex digits, the # optional. pattern: ` "^\\s*#?[0-9a-fA-F]{6}\\s*$" `
-            - ` anyOf 2 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+            - ` anyOf 2 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
                 - Further nesting: see exact JSON Schema.
             - ` anyOf 3 ` — ` null `
-        - ` only_in_b ` — ` string ` \| ` array< `` number `` > ` \| ` null `
+        - ` only_in_b ` — ` string ` \| ` array ` of (` number `) \| ` null `
             - ` anyOf 1 ` — ` string `: "#rrggbb": six hex digits, the # optional. pattern: ` "^\\s*#?[0-9a-fA-F]{6}\\s*$" `
-            - ` anyOf 2 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+            - ` anyOf 2 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
                 - Further nesting: see exact JSON Schema.
             - ` anyOf 3 ` — ` null `
 - ` anyOf 2 ` — ` null `
@@ -192,14 +192,14 @@ What \`inspect.compare\` returns.
 | ` identical ` | ` boolean ` | Yes | Whether no region differs by more than the tolerance. |
 | ` only_in_a ` | [` SideTotal `](#output-json-schema-type-sidetotal) | Yes | The regions with material only in \`a\`, and their volume together. |
 | ` only_in_b ` | [` SideTotal `](#output-json-schema-type-sidetotal) | Yes | The regions with material only in \`b\`, and their volume together. |
-| ` regions ` | ` array< `[` Region `](#output-json-schema-type-region)` > ` | Yes | The regions where only one body has material, largest first. |
+| ` regions ` | ` array ` of ([` Region `](#output-json-schema-type-region)) | Yes | The regions where only one body has material, largest first. |
 | ` sampling ` | [` Sampling `](#output-json-schema-type-sampling) | Yes | How the surfaces were sampled. |
 | ` tolerance_mm ` | ` number ` | Yes | The tolerance used (mm). format: ` "double" ` |
 | ` unlisted_regions ` | ` integer ` | Yes | Regions beyond \`max\_regions\`, counted but not measured. minimum: ` 0 `; format: ` "uint" ` |
 | ` verdict ` | ` string ` | Yes | The comparison in a sentence. |
-| ` warnings ` | ` array< `` string `` > ` | Yes | What makes the comparison less certain: a body whose surface doesn't enclose what it measures, a cut that couldn't be made, a body that encloses no volume. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What makes the comparison less certain: a body whose surface doesn't enclose what it measures, a cut that couldn't be made, a body that encloses no volume. |
 | ` colored_faces ` | ` integer \| null ` | No | With \`color\`: how many faces were coloured. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -224,8 +224,8 @@ A box, by its corners.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Output JSON Schema type CompareSide
@@ -245,7 +245,7 @@ One surface's distance to the other, over its samples.
 | --- | --- | --- | --- |
 | ` area_beyond_mm2 ` | ` number ` | Yes | The area further than the tolerance (mm²). format: ` "double" ` |
 | ` area_mm2 ` | ` number ` | Yes | The area sampled (mm²). format: ` "double" ` |
-| ` at ` | ` array< `` number `` > ` | Yes | Where the largest is. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` at ` | ` array ` of (` number `) | Yes | Where the largest is. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` max_mm ` | ` number ` | Yes | format: ` "double" ` |
 | ` mean_mm ` | ` number ` | Yes | format: ` "double" ` |
 | ` points ` | ` integer ` | Yes | How many samples. minimum: ` 0 `; format: ` "uint" ` |
@@ -301,11 +301,11 @@ A region where only one body has material.
 | ` area_a_mm2 ` | ` number ` | Yes | format: ` "double" ` |
 | ` area_b_mm2 ` | ` number ` | Yes | format: ` "double" ` |
 | ` area_mm2 ` | ` number ` | Yes | Its surface on both bodies (mm²). format: ` "double" ` |
-| ` at ` | ` array< `` number `` > ` | Yes | Where that is. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` at ` | ` array ` of (` number `) | Yes | Where that is. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` bbox ` | [` Bounds `](#output-json-schema-type-bounds) | Yes | The measured pieces' box, or the box the region was found in when it isn't measured. |
 | ` center ` | ` array \| null ` | Yes | Its centre of volume, measured with the volume; \`null\` when it isn't measured. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` faces_a ` | ` array< `` integer `` > ` | Yes | The faces of \`a\` it lies on, by index, as \`model.faces\` lists them. |
-| ` faces_b ` | ` array< `` integer `` > ` | Yes | The faces of \`b\` it lies on. |
+| ` faces_a ` | ` array ` of (` integer `) | Yes | The faces of \`a\` it lies on, by index, as \`model.faces\` lists them. |
+| ` faces_b ` | ` array ` of (` integer `) | Yes | The faces of \`b\` it lies on. |
 | ` index ` | ` integer ` | Yes | Its number, from 1, largest first. minimum: ` 0 `; format: ` "uint" ` |
 | ` material_of ` | ` string ` | Yes | The body that has the material. |
 | ` max_deviation_mm ` | ` number ` | Yes | How far the surfaces are apart there at most (mm). format: ` "double" ` |
@@ -325,7 +325,7 @@ The lines through a region the surfaces were sampled along.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` along ` | ` string ` | Yes | The axis they run along: \`X\`, \`Y\` or \`Z\`. |
-| ` line_spacing_mm ` | ` array< `` number `` > ` | Yes | Their spacing across the other two axes (mm). minItems: ` 2 `; maxItems: ` 2 ` |
+| ` line_spacing_mm ` | ` array ` of (` number `) | Yes | Their spacing across the other two axes (mm). minItems: ` 2 `; maxItems: ` 2 ` |
 | ` lines ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` skipped_lines ` | ` integer ` | Yes | Lines that crossed a gap in a surface and were left out. minimum: ` 0 `; format: ` "uint" ` |
 

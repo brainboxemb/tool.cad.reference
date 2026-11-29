@@ -31,7 +31,7 @@ A feature as the design file and timeline.inspect hold it: \{type, name?, id?, â
 
 #### Input JSON Schema type StepParams
 
-` array< `` object `` > `
+` array ` of (` object `)
 
 Model parameters the feature's sketch dimensions use. maxItems: ` 40000 `
 
@@ -129,7 +129,7 @@ What \`timeline.add\` returns.
 | ` name ` | ` string ` | Yes | Its name. |
 | ` warning ` | ` string \| null ` | Yes | A warning from building it, or null. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

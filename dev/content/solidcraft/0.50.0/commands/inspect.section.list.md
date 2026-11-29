@@ -35,10 +35,10 @@ What \`inspect.section.list\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` sections ` | ` array< `[` SectionEntry `](#output-json-schema-type-sectionentry)` > ` | Yes | The design's saved sections, in the order they were made. |
+| ` sections ` | ` array ` of ([` SectionEntry `](#output-json-schema-type-sectionentry)) | Yes | The design's saved sections, in the order they were made. |
 | ` shown ` | ` string \| null ` | Yes | The saved section the planes on show are exactly those of, if any. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `
@@ -61,7 +61,7 @@ One saved section, as \`inspect.section.list\` gives it.
 | --- | --- | --- | --- |
 | ` hatch ` | ` boolean ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` planes ` | ` array< `[` SectionPlaneState `](#output-json-schema-type-sectionplanestate)` > ` | Yes |  |
+| ` planes ` | ` array ` of ([` SectionPlaneState `](#output-json-schema-type-sectionplanestate)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -75,8 +75,8 @@ One saved section, as \`inspect.section.list\` gives it.
 | --- | --- | --- | --- |
 | ` hidden ` | ` boolean ` | Yes |  |
 | ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` normal ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` normal ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

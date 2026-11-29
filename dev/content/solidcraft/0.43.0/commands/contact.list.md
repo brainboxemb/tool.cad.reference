@@ -37,8 +37,8 @@ What \`contact.list\` returns.
 | --- | --- | --- | --- |
 | ` all ` | ` boolean ` | Yes | Whether every occurrence takes part, as one set, instead of \`sets\`. |
 | ` enabled ` | ` boolean ` | Yes | Whether contact is on. |
-| ` sets ` | ` array< `[` ContactSetInfo `](#output-json-schema-type-contactsetinfo)` > ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` sets ` | ` array ` of ([` ContactSetInfo `](#output-json-schema-type-contactsetinfo)) | Yes |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -61,7 +61,7 @@ A contact set, as the design saves it.
 | --- | --- | --- | --- |
 | ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
-| ` occurrences ` | ` array< `` integer `` > ` | Yes | Its occurrences' ids. |
+| ` occurrences ` | ` array ` of (` integer `) | Yes | Its occurrences' ids. |
 | ` suppressed ` | ` boolean ` | No | Present, and true, when the set is suppressed. |
 
 

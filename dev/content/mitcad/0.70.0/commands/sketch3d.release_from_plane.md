@@ -23,7 +23,7 @@ Takes points out of the On Sketch Plane relation. Its reference: model\_referenc
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch3d.release_from_plane" ` | Yes |  |
-| ` points ` | ` array< `` string `` > ` | Yes | The points (p\<n\>) |
+| ` points ` | ` array ` of (` string `) | Yes | The points (p\<n\>) |
 | ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 

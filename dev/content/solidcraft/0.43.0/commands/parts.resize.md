@@ -75,7 +75,7 @@ What \`parts.resize\` returns.
 | ` length ` | ` number \| null ` | Yes | Its length (mm), for a part that has one; else \`null\`. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The component's new name. |
 | ` size ` | ` string ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -36,7 +36,7 @@ What \`drawing.update\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` waiting ` | ` integer ` | Yes | How many views wait to be drawn on the sheet page. For a deferred drawing a command that reads their sheet draws them too; an automatic drawing's scenes and exports draw from the model at once and leave this as it is. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `

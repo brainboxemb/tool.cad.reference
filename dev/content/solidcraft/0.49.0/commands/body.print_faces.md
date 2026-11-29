@@ -28,12 +28,12 @@ Say whether bodies have a print face (\`body.print\_face\`), without changing an
 
 #### Input JSON Schema type StringList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -87,9 +87,9 @@ What \`body.print\_faces\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` all_set ` | ` boolean ` | Yes | True when at least one body was checked and every one has the status \`set\`. |
-| ` bodies ` | ` array< `[` BodyPrintFace `](#output-json-schema-type-bodyprintface)` > ` | Yes | Each body checked, in the order asked for (the design's order by default). |
+| ` bodies ` | ` array ` of ([` BodyPrintFace `](#output-json-schema-type-bodyprintface)) | Yes | Each body checked, in the order asked for (the design's order by default). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `

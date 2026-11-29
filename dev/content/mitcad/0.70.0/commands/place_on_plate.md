@@ -23,7 +23,7 @@ Puts bodies and occurrences on a print plate; an item on another plate moves. Re
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "place_on_plate" ` | Yes |  |
-| ` items ` | ` array< `` not specified ` \| ` not specified `` > ` | Yes | minItems: ` 1 ` |
+| ` items ` | ` array ` of (` not specified ` \| ` not specified `) | Yes | minItems: ` 1 ` |
 | ` plate ` | ` string ` | Yes | A print plate by its id (plate2) or name; minLength: ` 1 ` |
 
 

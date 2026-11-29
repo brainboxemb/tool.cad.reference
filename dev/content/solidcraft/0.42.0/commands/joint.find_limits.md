@@ -21,7 +21,7 @@ Find where each value of a joint can go before the parts it moves touch another 
 | ` contact_sets ` | ` boolean \| null ` | No | Check the pairs of the design's contact sets instead (not with \`occurrences\`). default: ` null ` |
 | ` exclude_pairs ` | ` array \| null ` | No | Pairs left out: \`\[a, b\]\`, each an occurrence's id or name; a pair of bodies is left out when one is under \`a\` and the other under \`b\`. Default: none. |
 | ` index ` | ` integer \| null ` | No | Which value (0 for a revolute's angle). Default: every value of the joint. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
-| ` occurrences ` | ` array< `[` PartRef `](#input-json-schema-type-partref)` > ` | No | The parts checked against each other. Default: every occurrence. |
+| ` occurrences ` | ` array ` of ([` PartRef `](#input-json-schema-type-partref)) | No | The parts checked against each other. Default: every occurrence. |
 | ` refine ` | ` number \| null ` | No | mm: each stop is bisected until no part moves more than this between the last clear value and the touching one (above 0, at most 1000). Default: 0.01. default: ` null `; format: ` "double" ` |
 | ` step ` | ` number \| null ` | No | Between samples, in the value's unit (degrees for angles, mm for distances; above 0). Default: fine enough that no part passes through another between two. default: ` null `; format: ` "double" ` |
 
@@ -32,7 +32,7 @@ Find where each value of a joint can go before the parts it moves touch another 
 
 ### Structure: ` exclude_pairs `
 
-- ` Array item ` — ` array< `[` PartRef `](#input-json-schema-type-partref)` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of ([` PartRef `](#input-json-schema-type-partref)): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — [` PartRef `](#input-json-schema-type-partref)
 
 ### Structure: ` occurrences `
@@ -171,12 +171,12 @@ What \`joint.find\_limits\` returns.
 | ` gap_tolerance_mm ` | ` number ` | Yes | How far those can be off: 0 when every face is flat. format: ` "double" ` |
 | ` joint ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
-| ` overlapping_at_start ` | ` array< `[` Overlap `](#output-json-schema-type-overlap)` > ` | Yes | Pairs of those already passing into each other, deeper than a touch. |
+| ` overlapping_at_start ` | ` array ` of ([` Overlap `](#output-json-schema-type-overlap)) | Yes | Pairs of those already passing into each other, deeper than a touch. |
 | ` pairs ` | ` integer ` | Yes | How many pairs of parts are checked. minimum: ` 0 `; format: ` "uint" ` |
 | ` refine_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` touching_at_start ` | ` array< `` array< `` string `` > `` > ` | Yes | Pairs of parts touching where the search starts: they stop it only once they pass into each other deeper than they start. |
-| ` values ` | ` array< `[` FoundLimits `](#output-json-schema-type-foundlimits)` > ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` touching_at_start ` | ` array ` of (` array ` of (` string `)) | Yes | Pairs of parts touching where the search starts: they stop it only once they pass into each other deeper than they start. |
+| ` values ` | ` array ` of ([` FoundLimits `](#output-json-schema-type-foundlimits)) | Yes |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` overlapping_at_start `
@@ -189,7 +189,7 @@ What \`joint.find\_limits\` returns.
 
 ### Structure: ` touching_at_start `
 
-- ` Array item ` — ` array< `` string `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of (` string `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` string `
 
 ### Structure: ` values `
@@ -239,8 +239,8 @@ Where a body of a reported pair sits in the assembly: in an assembly of copies, 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` component ` | ` string ` | Yes | The component the body is in ("" at the top level). |
-| ` path ` | ` array< `` string `` > ` | Yes | The occurrences it is placed through, from the top: their names. |
-| ` path_ids ` | ` array< `` integer `` > ` | Yes | The same occurrences' ids. |
+| ` path ` | ` array ` of (` string `) | Yes | The occurrences it is placed through, from the top: their names. |
+| ` path_ids ` | ` array ` of (` integer `) | Yes | The same occurrences' ids. |
 
 
 #### Output JSON Schema type Stop
@@ -252,7 +252,7 @@ What stopped one side of a sweep.
 - ` anyOf 1 ` — ` object `: Two parts touch.
     - ` a ` — ` string ` (required in this object)
     - ` a_part ` — [` PartPlace `](#output-json-schema-type-partplace) (required in this object): Where \`a\`'s touching body sits in the assembly.
-    - ` at ` — ` array< `` number `` > ` (required in this object): Where they touch (world, mm). minItems: ` 3 `; maxItems: ` 3 `
+    - ` at ` — ` array ` of (` number `) (required in this object): Where they touch (world, mm). minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` b ` — ` string ` (required in this object)
     - ` b_part ` — [` PartPlace `](#output-json-schema-type-partplace) (required in this object): Where \`b\`'s touching body sits in the assembly.

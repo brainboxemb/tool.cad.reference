@@ -35,11 +35,11 @@ What \`render.scene\` returns: the product scene, without modelling overlays or 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `[` SceneBody `](#output-json-schema-type-scenebody)` > ` | Yes |  |
+| ` bodies ` | ` array ` of ([` SceneBody `](#output-json-schema-type-scenebody)) | Yes |  |
 | ` bounds ` | [` Bounds `](#output-json-schema-type-bounds) \| ` null ` | Yes | The bounds of every body, or \`null\` when there is none. |
 | ` overlays ` | ` boolean ` | Yes | Always false: modelling overlays (sketches, planes, handles) are never in the scene. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bodies `
@@ -65,8 +65,8 @@ An axis-aligned box, in world millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -79,7 +79,7 @@ One body the renderer would draw.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` bounds ` | [` Bounds `](#output-json-schema-type-bounds) | Yes |  |
-| ` color ` | ` array< `` integer `` > ` | Yes | Its colour, \[r, g, b\] from 0 to 255. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` color ` | ` array ` of (` integer `) | Yes | Its colour, \[r, g, b\] from 0 to 255. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` face_appearances ` | ` integer ` | Yes | How many of its faces have an appearance of their own. minimum: ` 0 `; format: ` "uint" ` |
 | ` name ` | ` string ` | Yes | Its name: \`body\_name\` in those commands. |
 | ` opacity ` | ` number ` | Yes | How opaque it is: 1 is solid. format: ` "double" ` |

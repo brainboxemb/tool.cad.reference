@@ -36,7 +36,7 @@ A component's id (a number) or its name.
 
 #### Input JSON Schema type ParentPath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 An exact placement path: up to 63 occurrence ids from the root down; empty for the design itself. maxItems: ` 63 `
 
@@ -132,7 +132,7 @@ What \`component.create\` returns.
 | ` name ` | ` string ` | Yes | Its name. |
 | ` occurrence ` | ` integer \| null ` | Yes | Its placement, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` parent ` | ` integer ` | Yes | The component it is in, by id (0 is the design). minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

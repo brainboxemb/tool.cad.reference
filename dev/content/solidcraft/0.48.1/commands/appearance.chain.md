@@ -129,9 +129,9 @@ What a chain request answers: the four levels in precedence order and the one th
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` active ` | ` string \| null ` | Yes | Which step decides the target's look, \`null\` when none of them does. |
-| ` steps ` | ` array< `[` ChainStep `](#output-json-schema-type-chainstep)` > ` | Yes | The four levels, in precedence order: face, body, component, material. |
+| ` steps ` | ` array ` of ([` ChainStep `](#output-json-schema-type-chainstep)) | Yes | The four levels, in precedence order: face, body, component, material. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

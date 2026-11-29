@@ -36,7 +36,7 @@ A component's id (a number) or its name.
 
 #### Input JSON Schema type OccurrencePath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
@@ -51,7 +51,7 @@ An occurrence's id (a number) or its name.
 
 #### Input JSON Schema type PlacementPath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 An exact placement path: up to 64 occurrence ids from the root down; empty for the design itself. maxItems: ` 64 `
 
@@ -59,11 +59,11 @@ An exact placement path: up to 64 occurrence ids from the root down; empty for t
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -215,7 +215,7 @@ What \`occurrence.copy\` returns.
 | --- | --- | --- | --- |
 | ` component ` | ` integer ` | Yes | The component it places, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` occurrence ` | ` integer ` | Yes | The new placement, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

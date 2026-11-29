@@ -31,7 +31,7 @@ A timeline folder, by id. minimum: ` 0 `
 
 #### Input JSON Schema type FoldersToRemove
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 Timeline folders, by id. minItems: ` 1 `; maxItems: ` 10000 `
 
@@ -96,8 +96,8 @@ What \`timeline.ungroup\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` groups ` | ` array< `` integer `` > ` | Yes | The folders removed, by id, each once. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` groups ` | ` array ` of (` integer `) | Yes | The folders removed, by id, each once. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` groups `

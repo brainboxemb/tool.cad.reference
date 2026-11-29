@@ -69,9 +69,9 @@ What \`drawing.table.inspect\` returns: where a table sits and what it shows, or
 | ` table ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` outline_mm ` | ` array \| null ` | No | \`\[x0, y0, x1, y1\]\` on the sheet. minItems: ` 4 `; maxItems: ` 4 ` |
-| ` overrides ` | ` array< `[` InspectOverride `](#output-json-schema-type-inspectoverride)` > ` | No |  |
-| ` rows ` | ` array< `[` InspectRow `](#output-json-schema-type-inspectrow)` > ` | No | The rows it shows, in their order. |
-| ` warnings ` | ` array< `[` InspectWarning `](#output-json-schema-type-inspectwarning)` > ` | No |  |
+| ` overrides ` | ` array ` of ([` InspectOverride `](#output-json-schema-type-inspectoverride)) | No |  |
+| ` rows ` | ` array ` of ([` InspectRow `](#output-json-schema-type-inspectrow)) | No | The rows it shows, in their order. |
+| ` warnings ` | ` array ` of ([` InspectWarning `](#output-json-schema-type-inspectwarning)) | No |  |
 | ` why ` | ` string \| null ` | No |  |
 
 
@@ -117,7 +117,7 @@ One row of a table placed.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` key ` | ` string ` | Yes | What an override names it by. |
-| ` rect_mm ` | ` array< `` number `` > ` | Yes | \`\[x0, y0, x1, y1\]\` on the sheet. minItems: ` 4 `; maxItems: ` 4 ` |
+| ` rect_mm ` | ` array ` of (` number `) | Yes | \`\[x0, y0, x1, y1\]\` on the sheet. minItems: ` 4 `; maxItems: ` 4 ` |
 | ` balloons ` | ` integer \| null ` | No | How many balloons point at it: a parts list's only. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 

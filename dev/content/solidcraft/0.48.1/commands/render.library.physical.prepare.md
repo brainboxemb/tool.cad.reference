@@ -64,7 +64,7 @@ What \`render.library.physical.prepare\` returns: a plan, not a change.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` assigned_bodies ` | ` array< `` string `` > ` | Yes | Always empty: no body is assigned. |
+| ` assigned_bodies ` | ` array ` of (` string `) | Yes | Always empty: no body is assigned. |
 | ` command ` | [` PlannedCommand `](#output-json-schema-type-plannedcommand) | Yes | The \`material.create\` call that would make the material. |
 | ` document_changed ` | ` boolean ` | Yes | Always false. |
 | ` extended_profile ` | ` object ` | Yes | The profile as its catalog holds it, unchanged. |
@@ -72,10 +72,10 @@ What \`render.library.physical.prepare\` returns: a plan, not a change.
 | ` not_projected ` | ` not specified ` | Yes | The profile's properties the card leaves out, each with why. |
 | ` profile_id ` | ` string ` | Yes | The profile's id. |
 | ` receipts ` | [` ProfileReceipts `](#output-json-schema-type-profilereceipts) | Yes | The SHA-256 digests of the profiles and cards read. |
-| ` requirements ` | ` array< `` string `` > ` | Yes | What to do before running it. |
+| ` requirements ` | ` array ` of (` string `) | Yes | What to do before running it. |
 | ` status ` | ` string ` | Yes | Always \`plan\_only\_not\_executed\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` assigned_bodies `

@@ -33,12 +33,12 @@ Draw an axis-aligned rectangle from two opposite corners, its four corners round
 
 #### Input JSON Schema type CornerPoint
 
-[` Point2 `](#input-json-schema-type-point2) \| ` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > `
+[` Point2 `](#input-json-schema-type-point2) \| ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr))
 
 A corner: \[x, y\] or \{x, y\} in mm, or \[x, y\] where a coordinate is an expression over the design's parameters, such as \["w / 2", 5\]: the corner is then fixed and follows the parameters; text naming no parameter, such as "5", is just that number, in the design's length unit (a JSON number is mm), and does not itself fix the corner. Not a point's id or a snap.
 
 - ` anyOf 1 ` — [` Point2 `](#input-json-schema-type-point2)
-- ` anyOf 2 ` — ` array< `[` LengthExpr `](#input-json-schema-type-lengthexpr)` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 2 ` — ` array ` of ([` LengthExpr `](#input-json-schema-type-lengthexpr)): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
 
 #### Input JSON Schema type LengthExpr
@@ -52,11 +52,11 @@ A length: a number in the design's length unit, or an expression such as "w / 2"
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -217,16 +217,16 @@ What \`sketch.rectangle.rounded\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` arcs ` | ` array< `` string `` > ` | Yes | The corner arcs: bottom-left, bottom-right, top-right, top-left. |
+| ` arcs ` | ` array ` of (` string `) | Yes | The corner arcs: bottom-left, bottom-right, top-right, top-left. |
 | ` centre ` | ` string \| null ` | Yes | The point held at the midpoint of the construction diagonal. |
-| ` constraints ` | ` array< `` string `` > ` | Yes | The ids of the constraints added: the rectangle's, then the fillet's (tangencies and the arcs equal to the first). |
-| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the four sides, then the four corner arcs. |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added: the rectangle's, then the fillet's (tangencies and the arcs equal to the first). |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the four sides, then the four corner arcs. |
 | ` diagonal ` | ` string \| null ` | Yes | The construction diagonal between opposite corner-arc centres. |
 | ` param ` | ` string ` | Yes | The parameter that holds the corner radius. |
 | ` sides ` | [` RectSides `](#output-json-schema-type-rectsides) | Yes | The sides by place. They end at the arcs now; there are no sharp corners to name. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve after the rounding: \`\{solved, dof\}\`. |
 | ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` arcs `
@@ -260,11 +260,11 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array< `` string `` > ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array< `` string `` > ` | Yes | Curve ids. |
-| ` dimensions ` | ` array< `` string `` > ` | Yes | Dimension ids. |
-| ` points ` | ` array< `` string `` > ` | Yes | Point ids. |
-| ` wires ` | ` array< `` string `` > ` | No | The ids of 3D curves, when the command made any. |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
 
 
 #### Output JSON Schema type RectSides

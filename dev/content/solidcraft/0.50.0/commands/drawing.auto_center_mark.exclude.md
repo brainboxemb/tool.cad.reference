@@ -24,11 +24,11 @@ Exclude Automatic Center Mark
 
 #### Input JSON Schema type DrawingDimensionEdge
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 An edge: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
@@ -93,10 +93,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` changed ` | ` boolean ` | Yes |  |
 | ` enabled ` | ` boolean ` | Yes |  |
-| ` exclusions ` | ` array< `[` ExclusionResult `](#output-json-schema-type-exclusionresult)` > ` | Yes |  |
+| ` exclusions ` | ` array ` of ([` ExclusionResult `](#output-json-schema-type-exclusionresult)) | Yes |  |
 | ` view ` | ` string ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 | ` reason ` | ` string \| null ` | No | Why automatic marks cannot be scanned from the model as it is now, while the rule is on. A deferred drawing's sheet may still show its last marks until \`drawing.update\`. |
 
 
@@ -122,7 +122,7 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 2 ` — ` object `: A point where the named edges meet, in the design's frame.
-    - ` corner ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` corner ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 3 ` — ` object `: A face, as \`\{body, index\}\` names it.
@@ -142,7 +142,7 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
 | ` exact ` | ` boolean ` | Yes |  |
 | ` reference ` | ` any ` | Yes |  |
 | ` status ` | ` string ` | Yes |  |
-| ` candidates ` | ` array< `[` CandidateResult `](#output-json-schema-type-candidateresult)` > ` | No |  |
+| ` candidates ` | ` array ` of ([` CandidateResult `](#output-json-schema-type-candidateresult)) | No |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` why ` | ` string \| null ` | No |  |
 

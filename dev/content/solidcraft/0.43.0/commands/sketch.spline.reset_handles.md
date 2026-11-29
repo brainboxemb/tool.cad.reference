@@ -72,9 +72,9 @@ What \`sketch.spline.reset\_handles\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` curve ` | ` string ` | Yes | The spline's curve id (unchanged). |
-| ` removed ` | ` array< `` string `` > ` | Yes | The removed handle point ids, in fit point order. |
+| ` removed ` | ` array ` of (` string `) | Yes | The removed handle point ids, in fit point order. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

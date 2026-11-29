@@ -55,11 +55,11 @@ The profile point that is placed: its origin (the default; a built-in profile's 
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -856,7 +856,7 @@ What \`frame.profile.insert\` returns.
 | ` created ` | [` CreatedIds `](#output-json-schema-type-createdids) | Yes | What the insertion added to the sketch. |
 | ` section ` | [` ProfileSection `](#output-json-schema-type-profilesection) | Yes | The inserted profile's section, as \`frame.profile.properties\` reports it. |
 | ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve, or null when it was not solved again. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -878,11 +878,11 @@ The ids of what a sketch edit added, stable and never reused.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array< `` string `` > ` | Yes | The constraints added, dimensions apart. |
-| ` curves ` | ` array< `` string `` > ` | Yes | The curves added. |
-| ` dimensions ` | ` array< `` string `` > ` | Yes | The dimensions added. |
-| ` points ` | ` array< `` string `` > ` | Yes | The points added. |
-| ` wires ` | ` array< `` string `` > ` | No | The wires added. Left out when there are none. |
+| ` constraints ` | ` array ` of (` string `) | Yes | The constraints added, dimensions apart. |
+| ` curves ` | ` array ` of (` string `) | Yes | The curves added. |
+| ` dimensions ` | ` array ` of (` string `) | Yes | The dimensions added. |
+| ` points ` | ` array ` of (` string `) | Yes | The points added. |
+| ` wires ` | ` array ` of (` string `) | No | The wires added. Left out when there are none. |
 
 
 #### Output JSON Schema type ProfileOut
@@ -943,7 +943,7 @@ A profile's section, as \`frame.profile.properties\` and \`frame.profile.insert\
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` area ` | ` number ` | Yes | The section's area, mm². format: ` "double" ` |
-| ` centroid ` | ` array< `` number `` > ` | Yes | The centroid \[x, y\], mm, in the profile's own plane (x across, y up) from the centre of its bounding box. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` centroid ` | ` array ` of (` number `) | Yes | The centroid \[x, y\], mm, in the profile's own plane (x across, y up) from the centre of its bounding box. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` height ` | ` number ` | Yes | The bounding box's height, mm. format: ` "double" ` |
 | ` ixx ` | ` number ` | Yes | ∫ y² dA about the centroid: bending about the x axis, mm⁴. format: ` "double" ` |
 | ` ixy ` | ` number ` | Yes | ∫ x·y dA about the centroid, mm⁴. format: ` "double" ` |

@@ -68,7 +68,7 @@ What \`view.layout\` returns: the layout asked for.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` mode ` | [` LayoutMode `](#output-json-schema-type-layoutmode) | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

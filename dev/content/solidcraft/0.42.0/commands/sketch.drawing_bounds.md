@@ -103,10 +103,10 @@ What \`sketch.drawing\_bounds\` returns: the box around the drawing's geometry, 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` height ` | ` number ` | Yes | \`max\[1\] - min\[1\]\`: the box's height in mm. format: ` "double" ` |
-| ` max ` | ` array< `` number `` > ` | Yes | The box's upper right corner, \`\[x, y\]\` in mm. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | The box's lower left corner, \`\[x, y\]\` in mm. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | The box's upper right corner, \`\[x, y\]\` in mm. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | The box's lower left corner, \`\[x, y\]\` in mm. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` width ` | ` number ` | Yes | \`max\[0\] - min\[0\]\`: the box's width in mm. format: ` "double" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` sheet ` | [` DrawingBox `](#output-json-schema-type-drawingbox) \| ` null ` | No | The SVG's sheet: its viewBox, else its width and height. Left out for a DXF, and for an SVG that names no sheet. |
 
 
@@ -138,8 +138,8 @@ A box around drawn geometry, in millimetres: what \`sketch.insert\_dxf\` and \`s
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` height ` | ` number ` | Yes | \`max\[1\] - min\[1\]\`: the box's height in mm. format: ` "double" ` |
-| ` max ` | ` array< `` number `` > ` | Yes | The box's upper right corner, \`\[x, y\]\` in mm. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | The box's lower left corner, \`\[x, y\]\` in mm. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | The box's upper right corner, \`\[x, y\]\` in mm. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | The box's lower left corner, \`\[x, y\]\` in mm. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` width ` | ` number ` | Yes | \`max\[0\] - min\[0\]\`: the box's width in mm. format: ` "double" ` |
 
 

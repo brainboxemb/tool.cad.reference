@@ -80,7 +80,7 @@ What \`view.tool\` returns: the tool the window latches.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` tool ` | [` NavigationTool `](#output-json-schema-type-navigationtool) | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

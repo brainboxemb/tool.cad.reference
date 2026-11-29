@@ -24,16 +24,16 @@ Pulls points and spline end tangents toward targets as far as the relations allo
 | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch3d.drag" ` | Yes |  |
 | ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` points ` | ` array< `` object `` > ` | No | Points and their targets |
+| ` points ` | ` array ` of (` object `) | No | Points and their targets |
 | ` preview ` | ` boolean ` | No | Only say where they would go; default: ` false ` |
-| ` tangents ` | ` array< `` object `` > ` | No | End tangents and their targets |
+| ` tangents ` | ` array ` of (` object `) | No | End tangents and their targets |
 
 
 ### Structure: ` points `
 
 - ` Array item ` — ` object `
     - ` point ` — ` string ` (required in this object): p\<n\>
-    - ` to ` — ` array< `` number `` > ` (required in this object): Its target: \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 `
+    - ` to ` — ` array ` of (` number `) (required in this object): Its target: \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
 
 ### Structure: ` tangents `
@@ -41,7 +41,7 @@ Pulls points and spline end tangents toward targets as far as the relations allo
 - ` Array item ` — ` object `
     - ` curve ` — ` string ` (required in this object): An open fit-point spline (c\<n\>)
     - ` end ` — ` string ` (required in this object): Which end; enum: ` ["start", "end"] `
-    - ` to ` — ` array< `` number `` > ` (required in this object): The wanted end tangent: \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 `
+    - ` to ` — ` array ` of (` number `) (required in this object): The wanted end tangent: \[x, y, z\] in the sketch's frame (numbers only); minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
 
 ### Upstream examples (not replay-verified)

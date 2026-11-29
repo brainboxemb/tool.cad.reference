@@ -69,12 +69,12 @@ What each 3MF object holds.
 
 #### Input JSON Schema type StringList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -284,11 +284,11 @@ What \`file.export\_step\`, \`file.export\_stl\`, \`file.export\_3mf\` and \`fil
 | ` bytes ` | ` integer ` | Yes | Its size in bytes. minimum: ` 0 `; format: ` "uint" ` |
 | ` format ` | ` string ` | Yes | The format written: Step, StlBinary, ThreeMf or Obj (and for \`file.export\` and \`file.save\_mesh\` also StlAscii or ThreeMfTagged, and for \`file.export\` also Design and Glb). |
 | ` path ` | ` string ` | Yes | The file written. |
-| ` files ` | ` array< `` string `` > ` | No | OBJ only: every file written, the material library first and the mesh file last. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` print_faces ` | ` array< `` string `` > ` | No | With \`lay\_on\_print\_faces\` only: the bodies that were written laid on their print face. |
-| ` skipped ` | ` array< `` string `` > ` | No | Bodies that could not be meshed and were skipped in the export (#18780). |
-| ` warnings ` | ` array< `` string `` > ` | No | STL, OBJ and 3MF: a warning for each face the mesh path left short of its smallest angle or chord tolerance (and each edge whose sampling stopped off it), led by its body's name. With \`lay\_on\_print\_faces\`, also one for each body that has a print face but was written as it lies. |
+| ` files ` | ` array ` of (` string `) | No | OBJ only: every file written, the material library first and the mesh file last. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` print_faces ` | ` array ` of (` string `) | No | With \`lay\_on\_print\_faces\` only: the bodies that were written laid on their print face. |
+| ` skipped ` | ` array ` of (` string `) | No | Bodies that could not be meshed and were skipped in the export (#18780). |
+| ` warnings ` | ` array ` of (` string `) | No | STL, OBJ and 3MF: a warning for each face the mesh path left short of its smallest angle or chord tolerance (and each edge whose sampling stopped off it), led by its body's name. With \`lay\_on\_print\_faces\`, also one for each body that has a print face but was written as it lies. |
 
 
 #### Output JSON Schema type SdfExportResult
@@ -301,12 +301,12 @@ What \`file.export\_sdf\` returns.
 | --- | --- | --- | --- |
 | ` bodies ` | ` integer ` | Yes | How many bodies and decals the model draws. minimum: ` 0 `; format: ` "uint" ` |
 | ` decals ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` files ` | ` array< `` string `` > ` | Yes | Every file written, the meshes and images first, \`model.config\` and \`model.sdf\` last. |
+| ` files ` | ` array ` of (` string `) | Yes | Every file written, the meshes and images first, \`model.config\` and \`model.sdf\` last. |
 | ` format ` | ` string ` | Yes | Always Sdf. |
 | ` name ` | ` string ` | Yes | The model's name. |
 | ` path ` | ` string ` | Yes | The model folder written. |
-| ` warnings ` | ` array< `` string `` > ` | Yes | What the export could not carry over as it is in the design. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the export could not carry over as it is in the design. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 #### Output JSON Schema type UrdfExportResult
@@ -317,13 +317,13 @@ What \`file.export\_urdf\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` files ` | ` array< `` string `` > ` | Yes | Every file written, the meshes first and the \`.urdf\` last. |
+| ` files ` | ` array ` of (` string `) | Yes | Every file written, the meshes first and the \`.urdf\` last. |
 | ` format ` | ` string ` | Yes | Always Urdf. |
 | ` joints ` | ` integer ` | Yes | How many joints the robot has. minimum: ` 0 `; format: ` "uint" ` |
 | ` links ` | ` integer ` | Yes | How many links the robot has. minimum: ` 0 `; format: ` "uint" ` |
 | ` path ` | ` string ` | Yes | The \`.urdf\` file written. |
-| ` warnings ` | ` array< `` string `` > ` | Yes | What the export could not carry over as it is in the design. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the export could not carry over as it is in the design. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Exact Output JSON Schema

@@ -30,11 +30,11 @@ Switch curves between normal and construction. The selection switches together (
 
 #### Input JSON Schema type SketchEntityIds
 
-` array< `` string `` > ` \| ` string `
+` array ` of (` string `) \| ` string `
 
 Ids, as a list of text (at least one, at most 10000) or a single id.
 
-- ` anyOf 1 ` — ` array< `` string `` > `: minItems: ` 1 `; maxItems: ` 10000 `
+- ` anyOf 1 ` — ` array ` of (` string `): minItems: ` 1 `; maxItems: ` 10000 `
     - ` Array item ` — ` string `
 - ` anyOf 2 ` — ` string `
 
@@ -127,7 +127,7 @@ What \`sketch.construction\` returns.
 | ` changed ` | ` integer ` | Yes | How many curves changed. minimum: ` 0 `; format: ` "uint" ` |
 | ` construction ` | ` boolean ` | Yes | Whether they are construction now. |
 | ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

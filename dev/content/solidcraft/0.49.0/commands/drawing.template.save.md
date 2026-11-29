@@ -51,7 +51,7 @@ What \`drawing.template.save\` returns.
 | ` bytes ` | ` integer ` | Yes | How many bytes it holds. minimum: ` 0 `; format: ` "uint" ` |
 | ` path ` | ` string ` | Yes | The file written: always a .scdwg container. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` renamed_from ` | ` string \| null ` | No | The .json path asked for, when the template went beside it as .scdwg. |
 
 

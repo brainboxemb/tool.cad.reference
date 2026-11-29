@@ -23,7 +23,7 @@ Inserts an edge loop across the quads on either side of an edge. Result: vertice
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "form.insert_loop" ` | Yes |  |
-| ` edge ` | ` array< `` integer `` > ` | Yes | An edge the loop crosses: \[a, b\], its two vertices' ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them); minItems: ` 2 `; maxItems: ` 2 ` |
+| ` edge ` | ` array ` of (` integer `) | Yes | An edge the loop crosses: \[a, b\], its two vertices' ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them); minItems: ` 2 `; maxItems: ` 2 ` |
 | ` form ` | ` string ` | Yes | The Form (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` at ` | ` number ` | No | Where along the edge, from its first vertex; default: ` 0.5 `; minimum: ` 0 `; maximum: ` 1 ` |
 | ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag; default: ` false ` |

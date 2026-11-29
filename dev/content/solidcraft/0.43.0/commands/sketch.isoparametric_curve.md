@@ -34,11 +34,11 @@ u or v (any case): along the face's parametric direction; or a direction \[x, y,
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -145,12 +145,12 @@ What \`sketch.intersection\_curve\`, \`sketch.spun\_profile\` and \`sketch.isopa
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the curves it made. |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves it made. |
 | ` link ` | ` string ` | Yes | The link's id (\`j1\`). |
-| ` points ` | ` array< `` string `` > ` | Yes | The ids of the points it made. |
-| ` wires ` | ` array< `` string `` > ` | Yes | The ids of the wires it made. |
+| ` points ` | ` array ` of (` string `) | Yes | The ids of the points it made. |
+| ` wires ` | ` array ` of (` string `) | Yes | The ids of the wires it made. |
 | ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` curves `

@@ -143,7 +143,7 @@ What \`motion.trace.edit\` returns.
 | --- | --- | --- | --- |
 | ` auto_update ` | ` boolean ` | Yes | Whether the trace still follows: false once it was detached. |
 | ` sketch ` | ` integer ` | Yes | The trace's sketch, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

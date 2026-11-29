@@ -66,8 +66,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` result ` | ` any ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
-| ` sketch_exits ` | ` array< `` integer \| null `` > ` | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| ` sketch_exits ` | ` array ` of (` integer \| null `) | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |
 | ` view ` | [` PluginView `](#output-json-schema-type-pluginview) \| ` null ` | No | The last view command the plugin called. The window moves the camera from this after the run is accepted. Omitted when the plugin called none. |
 
 

@@ -70,7 +70,7 @@ One window in \`tab.window.list\`.
 | ` level ` | ` string ` | Yes | The window's chrome level. |
 | ` placement ` | [` TabWindowGeometry `](#output-json-schema-type-tabwindowgeometry) \| ` null ` | Yes |  |
 | ` tool_window ` | ` boolean ` | Yes |  |
-| ` views ` | ` array< `` integer `` > ` | Yes |  |
+| ` views ` | ` array ` of (` integer `) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -93,7 +93,7 @@ The windows that currently belong to the active design.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` windows ` | ` array< `[` TabWindowInfo `](#output-json-schema-type-tabwindowinfo)` > ` | Yes |  |
+| ` windows ` | ` array ` of ([` TabWindowInfo `](#output-json-schema-type-tabwindowinfo)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

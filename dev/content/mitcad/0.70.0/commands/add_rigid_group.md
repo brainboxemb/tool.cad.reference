@@ -23,7 +23,7 @@ Adds a rigid group: occurrences that move as one. Result: uid, name. Its referen
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "add_rigid_group" ` | Yes |  |
-| ` occurrences ` | ` array< `` string `` > ` | Yes | The occurrences (uids or names), placed in the group's component |
+| ` occurrences ` | ` array ` of (` string `) | Yes | The occurrences (uids or names), placed in the group's component |
 | ` component ` | ` string ` | No | The component (uid or name) it goes into; the active component when left out |
 | ` name ` | ` string ` | No | Its name |
 

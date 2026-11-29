@@ -24,8 +24,8 @@ Makes projected curves and points ordinary free sketch geometry; of profiles, th
 | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.convert_projected" ` | Yes |  |
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` entities ` | ` array< `` string `` > ` | No | The curves and points (c\<n\>, p\<n\>) |
-| ` profiles ` | ` array< `` string `` > ` | No | Region keys of the sketch's profiles (r\{...\}) |
+| ` entities ` | ` array ` of (` string `) | No | The curves and points (c\<n\>, p\<n\>) |
+| ` profiles ` | ` array ` of (` string `) | No | Region keys of the sketch's profiles (r\{...\}) |
 
 
 ### Structure: ` entities `

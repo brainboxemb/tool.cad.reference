@@ -56,10 +56,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` result ` | ` any ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` form_validation ` | [` FormValidation `](#output-json-schema-type-formvalidation) \| ` null ` | No |  |
-| ` forms ` | ` array< `[` FormRequest `](#output-json-schema-type-formrequest)` > ` | No |  |
-| ` messages ` | ` array< `[` PluginMessage `](#output-json-schema-type-pluginmessage)` > ` | No |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
-| ` sketch_exits ` | ` array< `` integer \| null `` > ` | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |
+| ` forms ` | ` array ` of ([` FormRequest `](#output-json-schema-type-formrequest)) | No |  |
+| ` messages ` | ` array ` of ([` PluginMessage `](#output-json-schema-type-pluginmessage)) | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
+| ` sketch_exits ` | ` array ` of (` integer \| null `) | No | Sketches closed by accepted guest commands, for the caller's authoring-state cleanup. |
 | ` view ` | [` PluginView `](#output-json-schema-type-pluginview) \| ` null ` | No | The last view command the plugin called. The window moves the camera from this after the run is accepted. Omitted when the plugin called none. |
 
 

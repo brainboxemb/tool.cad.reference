@@ -17,7 +17,7 @@ Copy features, bodies or components along a chain of sketch curves. Give one of 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` count ` | [` NumberExpr `](#input-json-schema-type-numberexpr) | Yes | How many, the original included: a whole number or an expression that gives one. |
-| ` path ` | ` string ` \| ` array< `` string `` > ` | Yes | The path's curve ids in the path sketch, in order along the path: 1 to 1000. |
+| ` path ` | ` string ` \| ` array ` of (` string `) | Yes | The path's curve ids in the path sketch, in order along the path: 1 to 1000. |
 | ` bodies ` | [` NameList `](#input-json-schema-type-namelist) \| ` null ` | No | The bodies to copy, by name. Used when \`components\` is left out or empty. |
 | ` body_name ` | ` string \| null ` | No | The new body's name. default: ` null ` |
 | ` body_names ` | [` StringList `](#input-json-schema-type-stringlist) \| ` null ` | No | Names for the new bodies, in order. |
@@ -71,7 +71,7 @@ Copy features, bodies or components along a chain of sketch curves. Give one of 
 ### Structure: ` path `
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: minItems: ` 1 `; maxItems: ` 1000 `
+- ` anyOf 2 ` — ` array ` of (` string `): minItems: ` 1 `; maxItems: ` 1000 `
     - ` Array item ` — ` string `
 
 ### Structure: ` spacing `
@@ -92,12 +92,12 @@ A length: a number in the design's length unit, or an expression such as "w / 2"
 
 #### Input JSON Schema type NameList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names (at most 10000).
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 #### Input JSON Schema type NumberExpr
@@ -125,12 +125,12 @@ A sketch's feature id (a number) or its name.
 
 #### Input JSON Schema type StringList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -380,9 +380,9 @@ What the patterns return: \`solid.pattern.rectangular\`, \`solid.pattern.circula
 
 - ` anyOf 1 ` — [` FeatureResult `](#output-json-schema-type-featureresult): With \`features\` or \`bodies\`.
 - ` anyOf 2 ` — ` object `: With \`components\`.
-    - ` occurrences ` — ` array< `` integer `` > ` (required in this object): The new occurrences' ids.
+    - ` occurrences ` — ` array ` of (` integer `) (required in this object): The new occurrences' ids.
         - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
-    - ` param_warnings ` — ` array< `` string `` > `: In the warn parameter-check mode: what the call's parameters got wrong.
+    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
         - ` Array item ` — ` string `
 
 ### Referenced types
@@ -408,16 +408,16 @@ What a feature command returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | Every body after the feature. |
-| ` changed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that were there before and now have other geometry. |
-| ` created_bodies ` | ` array< `` string `` > ` | Yes | The bodies the feature made. |
+| ` bodies ` | ` array ` of (` string `) | Yes | Every body after the feature. |
+| ` changed_bodies ` | ` array ` of (` string `) | Yes | Bodies that were there before and now have other geometry. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The bodies the feature made. |
 | ` feature ` | ` integer ` | Yes | The new feature's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` ms ` | ` number \| null ` | Yes | How long the feature took to evaluate, in milliseconds. format: ` "double" ` |
 | ` name ` | ` string ` | Yes | The new feature's name. |
-| ` removed_bodies ` | ` array< `` string `` > ` | Yes | Bodies that are gone. |
+| ` removed_bodies ` | ` array ` of (` string `) | Yes | Bodies that are gone. |
 | ` warning ` | ` string \| null ` | Yes | A warning from the evaluation (a Boolean that needed a retry, a reference found again elsewhere), or \`null\`. |
 | ` notice ` | [` FeatureNotice `](#output-json-schema-type-featurenotice) \| ` null ` | No | A join that split pieces into bodies of their own because they touch the others only along an edge or at a point (its \`touching: separate\`): what to tell the user, and the edit that makes them one body instead. Left out otherwise, also when the join kept pieces that touch nothing in one body. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 #### Output JSON Schema type NoticeAction

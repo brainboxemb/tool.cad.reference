@@ -65,13 +65,13 @@ What \`render.library.targets\` returns: a page of the bodies a render would sho
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` bounds ` | [` SceneBounds `](#output-json-schema-type-scenebounds) \| ` null ` | Yes | The box around every body shown (mm); \`null\` when none is. |
-| ` items ` | ` array< `[` RenderTarget `](#output-json-schema-type-rendertarget)` > ` | Yes |  |
+| ` items ` | ` array ` of ([` RenderTarget `](#output-json-schema-type-rendertarget)) | Yes |  |
 | ` next_offset ` | ` integer \| null ` | Yes | The \`offset\` of the next page; \`null\` on the last page. minimum: ` 0 `; format: ` "uint" ` |
 | ` offset ` | ` integer ` | Yes | How many matching bodies come before this page. minimum: ` 0 `; format: ` "uint" ` |
 | ` revision ` | ` integer ` | Yes | The design's revision the bodies were read at. minimum: ` 0 `; format: ` "uint64" ` |
 | ` total ` | ` integer ` | Yes | How many bodies match, on all pages together. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` bounds `
@@ -111,7 +111,7 @@ A body a render would show.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` color ` | ` array< `` integer `` > ` | Yes | Its colour: red, green and blue, 0 to 255. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` color ` | ` array ` of (` integer `) | Yes | Its colour: red, green and blue, 0 to 255. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` name ` | ` string ` | Yes | Its name, with its component's path when it is in one. |
 | ` opacity ` | ` number ` | Yes | How opaque it is: 1 is solid. format: ` "double" ` |
 | ` ordinal ` | ` integer ` | Yes | Its place in the render scene, from 0, among all bodies shown. minimum: ` 0 `; format: ` "uint" ` |
@@ -128,8 +128,8 @@ A box, by its corners (mm).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -144,7 +144,7 @@ A stable body identity accepted by saved surface, optical and clear-coat binding
 | ` component ` | ` integer ` | Yes | The owning component, or 0 for the root definition. minimum: ` 0 `; format: ` "uint64" ` |
 | ` definition ` | ` string ` | Yes | The saved body definition's name. |
 | ` feature ` | ` integer ` | Yes | The feature that produced the body. minimum: ` 0 `; format: ` "uint64" ` |
-| ` occurrence_path ` | ` array< `` integer `` > ` | Yes | The ordered occurrence ids from the root; empty for a root definition. |
+| ` occurrence_path ` | ` array ` of (` integer `) | Yes | The ordered occurrence ids from the root; empty for a root definition. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

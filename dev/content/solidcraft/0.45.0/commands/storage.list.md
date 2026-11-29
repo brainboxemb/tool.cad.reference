@@ -35,7 +35,7 @@ The plugins that keep data in the open design.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` plugins ` | ` array< `[` StoredPlugin `](#output-json-schema-type-storedplugin)` > ` | Yes |  |
+| ` plugins ` | ` array ` of ([` StoredPlugin `](#output-json-schema-type-storedplugin)) | Yes |  |
 
 
 ### Structure: ` plugins `

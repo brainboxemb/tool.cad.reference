@@ -53,8 +53,8 @@ A subset of the manifest's requested permissions; no unrequested access is accep
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` command_groups ` | ` array< `` string `` > ` | No | default: ` [] ` |
-| ` folders ` | ` array< `[` ApprovedFolder `](#input-json-schema-type-approvedfolder)` > ` | No |  |
+| ` command_groups ` | ` array ` of (` string `) | No | default: ` [] ` |
+| ` folders ` | ` array ` of ([` ApprovedFolder `](#input-json-schema-type-approvedfolder)) | No |  |
 | ` memory_mib ` | ` integer \| null ` | No | Memory in MiB to allow above the app's ceiling for plugins: exactly the manifest's \`runtime.limits.memory\_mib\`. Omitted: the plugin runs under the app's ceiling. default: ` null `; minimum: ` 0 `; format: ` "uint" ` |
 
 
@@ -182,11 +182,11 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | --- | --- | --- | --- |
 | ` approval ` | ` string ` | Yes | SHA-256 of the exact manifest and component. Send it as \`approval\` after reviewing this reply. |
 | ` archive ` | ` string ` | Yes | SHA-256 of the whole \`.zip\`. Send it as \`archive\` after reviewing this reply. |
-| ` capabilities ` | ` array< `` string `` > ` | Yes | Host capabilities it needs, as \`name@major.minor\`. |
-| ` commands ` | ` array< `` string `` > ` | Yes | App commands it calls. |
+| ` capabilities ` | ` array ` of (` string `) | Yes | Host capabilities it needs, as \`name@major.minor\`. |
+| ` commands ` | ` array ` of (` string `) | Yes | App commands it calls. |
 | ` description ` | ` string ` | Yes |  |
-| ` entries ` | ` array< `` string `` > ` | Yes | Its entries, as namespaced commands (\`id.entry\`). |
-| ` entry_points ` | ` array< `[` Entry `](#output-json-schema-type-entry)` > ` | Yes | Entry declarations, including where the host will show them. |
+| ` entries ` | ` array ` of (` string `) | Yes | Its entries, as namespaced commands (\`id.entry\`). |
+| ` entry_points ` | ` array ` of ([` Entry `](#output-json-schema-type-entry)) | Yes | Entry declarations, including where the host will show them. |
 | ` folder ` | ` string ` | Yes | Its folder. |
 | ` host_limits ` | [` HostLimits `](#output-json-schema-type-hostlimits) | Yes | The app's ceilings for plugins, before any approval. |
 | ` id ` | ` string ` | Yes |  |
@@ -195,7 +195,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` permissions ` | [` Permissions `](#output-json-schema-type-permissions) | Yes | What it asks for: command groups, named folders, the clock. |
 | ` version ` | ` string ` | Yes |  |
 | ` limits ` | [` Limits `](#output-json-schema-type-limits) \| ` null ` | No | The fuel, memory and time it asks for. Memory above \`host\_limits\` is approved at install (\`approve.memory\_mib\`); fuel is not, and must fit \`host\_limits\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 | ` replaces ` | ` string \| null ` | No | The installed plugin of the same id, \`name version\`, when there is one. |
 
 
@@ -244,7 +244,7 @@ enum: ` ["read", "edit"] `
 | ` effect ` | [` Effect `](#output-json-schema-type-effect) | Yes |  |
 | ` input_schema ` | ` any ` | Yes |  |
 | ` name ` | ` string ` | Yes |  |
-| ` slots ` | ` array< `[` UiSlot `](#output-json-schema-type-uislot)` > ` | Yes |  |
+| ` slots ` | ` array ` of ([` UiSlot `](#output-json-schema-type-uislot)) | Yes |  |
 
 
 #### Output JSON Schema type FilePermission
@@ -294,8 +294,8 @@ User-owned ceilings, separate from the package's exact content-approved request.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` clock ` | ` boolean ` | Yes | default: ` false ` |
-| ` command_groups ` | ` array< `` string `` > ` | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's. default: ` [] ` |
-| ` files ` | ` array< `[` FilePermission `](#output-json-schema-type-filepermission)` > ` | Yes | default: ` [] ` |
+| ` command_groups ` | ` array ` of (` string `) | Yes | Sensitive command groups the plugin asks for, such as \`file\` or \`doc\`. Each is refused unless the app grants it too; which groups exist is the app's. default: ` [] ` |
+| ` files ` | ` array ` of ([` FilePermission `](#output-json-schema-type-filepermission)) | Yes | default: ` [] ` |
 | ` net ` | ` boolean ` | Yes | Reserved: refused in this API regardless of app grants. default: ` false ` |
 
 

@@ -49,12 +49,12 @@ How closely an exported mesh follows curved faces.
 
 #### Input JSON Schema type StringList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -181,13 +181,13 @@ What \`file.export\_sdf\` returns.
 | --- | --- | --- | --- |
 | ` bodies ` | ` integer ` | Yes | How many bodies and decals the model draws. minimum: ` 0 `; format: ` "uint" ` |
 | ` decals ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` files ` | ` array< `` string `` > ` | Yes | Every file written, the meshes and images first, \`model.config\` and \`model.sdf\` last. |
+| ` files ` | ` array ` of (` string `) | Yes | Every file written, the meshes and images first, \`model.config\` and \`model.sdf\` last. |
 | ` format ` | ` string ` | Yes | Always Sdf. |
 | ` name ` | ` string ` | Yes | The model's name. |
 | ` path ` | ` string ` | Yes | The model folder written. |
-| ` warnings ` | ` array< `` string `` > ` | Yes | What the export could not carry over as it is in the design. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the export could not carry over as it is in the design. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` files `

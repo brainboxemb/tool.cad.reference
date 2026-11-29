@@ -30,12 +30,12 @@ Delete features, and the timeline folders given with their features, joints and 
 
 #### Input JSON Schema type FeatureKeys
 
-` string ` \| ` array< `` integer \| string `` > `
+` string ` \| ` array ` of (` integer \| string `)
 
 One feature name, or a list of feature names and ids.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` integer \| string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` integer \| string `): maxItems: ` 10000 `
     - ` Array item ` — ` integer \| string `: minimum: ` 0 `
 
 #### Input JSON Schema type FeatureRef
@@ -47,7 +47,7 @@ A feature by id (a whole number) or by name. minimum: ` 0 `
 
 #### Input JSON Schema type FolderIds
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 Timeline folder ids. maxItems: ` 10000 `
 
@@ -149,12 +149,12 @@ What \`timeline.delete\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` deleted ` | ` array< `` integer `` > ` | Yes | The features deleted, by id: those asked for, those that went with them and the features of the folders. |
+| ` deleted ` | ` array ` of (` integer `) | Yes | The features deleted, by id: those asked for, those that went with them and the features of the folders. |
 | ` failing ` | ` array \| null ` | No | Later features that worked before and fail now. Absent when there are none. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` groups ` | ` array \| null ` | No | The folders deleted, by id, nested ones included. Absent when there are none. |
 | ` joints ` | ` array \| null ` | No | The joints deleted with the folders, by id. Absent when there are none. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` deleted `

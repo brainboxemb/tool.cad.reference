@@ -49,12 +49,12 @@ What \`library.inspect\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` catalog ` | ` object ` | Yes | The library as read and checked. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` catalog `
 
-- ` entries ` — ` array< `` object `` > ` (required in this object): maxItems: ` 1024 `
+- ` entries ` — ` array ` of (` object `) (required in this object): maxItems: ` 1024 `
     - ` Array item ` — ` object `
         - ` definition ` — ` object ` \| ` object ` (required in this object)
             - ` anyOf 1 ` — ` object `

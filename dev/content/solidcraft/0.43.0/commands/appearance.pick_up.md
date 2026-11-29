@@ -138,7 +138,7 @@ What a pick-up request answers: one of the two objects the handler returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` look ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | No | The look the target resolves to, when a target was given. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` tool ` | ` string \| null ` | No | \`"pick\_up"\` when no target was given, which asks the UI to sample a look. |
 
 

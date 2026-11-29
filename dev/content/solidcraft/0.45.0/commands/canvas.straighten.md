@@ -38,11 +38,11 @@ A canvas's id (a number) or its name.
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -157,7 +157,7 @@ What \`canvas.straighten\` returns.
 | ` angle ` | ` number ` | Yes | Its rotation on the plane now, in degrees: above -180, at most 180. format: ` "double" ` |
 | ` canvas ` | ` integer ` | Yes | The canvas's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` turned ` | ` number ` | Yes | How far it turned, in degrees, counter-clockwise; above -90, at most 90. format: ` "double" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -93,13 +93,13 @@ What \`sketch.update\_references\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` captured ` | ` array< `` integer `` > ` | Yes | The occurrences whose moves were captured (with \`capture\`). |
-| ` failed ` | ` array< `[` FailedFeature `](#output-json-schema-type-failedfeature)` > ` | Yes |  |
+| ` captured ` | ` array ` of (` integer `) | Yes | The occurrences whose moves were captured (with \`capture\`). |
+| ` failed ` | ` array ` of ([` FailedFeature `](#output-json-schema-type-failedfeature)) | Yes |  |
 | ` files ` | [` FilesUpdate `](#output-json-schema-type-filesupdate) \| ` null ` | Yes | What updating linked designs did (with \`files\`), else \`null\`. |
-| ` links ` | ` array< `[` LinkUpdate `](#output-json-schema-type-linkupdate)` > ` | Yes |  |
+| ` links ` | ` array ` of ([` LinkUpdate `](#output-json-schema-type-linkupdate)) | Yes |  |
 | ` ok ` | ` boolean ` | Yes | Nothing failed, no reference is lost and every linked design could be read. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` captured `
@@ -147,9 +147,9 @@ What updating linked designs did.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` unavailable ` | ` array< `[` UnavailableFile `](#output-json-schema-type-unavailablefile)` > ` | Yes |  |
-| ` unchanged ` | ` array< `` string `` > ` | Yes | The ones it found unchanged, by name. |
-| ` updated ` | ` array< `` string `` > ` | Yes | The linked components \`component.update\_links\` updated, by name. |
+| ` unavailable ` | ` array ` of ([` UnavailableFile `](#output-json-schema-type-unavailablefile)) | Yes |  |
+| ` unchanged ` | ` array ` of (` string `) | Yes | The ones it found unchanged, by name. |
+| ` updated ` | ` array ` of (` string `) | Yes | The linked components \`component.update\_links\` updated, by name. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -168,7 +168,7 @@ One entry of what \`sketch.update\_references\` did: a link and how it went, or 
 - ` anyOf 2 ` — ` object `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
     - ` sketch ` — ` integer ` (required in this object): The sketch's feature id. minimum: ` 0 `; format: ` "uint64" `
-    - ` warnings ` — ` array< `` string `` > ` (required in this object): What updating its references reported.
+    - ` warnings ` — ` array ` of (` string `) (required in this object): What updating its references reported.
         - ` Array item ` — ` string `
 
 #### Output JSON Schema type UnavailableFile

@@ -91,7 +91,7 @@ What \`view.history\_layout\` returns: the keys given, checked.
 | --- | --- | --- | --- |
 | ` collapsed ` | ` boolean \| null ` | No |  |
 | ` dock ` | [` HistoryDock `](#output-json-schema-type-historydock) \| ` null ` | No |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` width ` | ` number \| null ` | No | format: ` "double" ` |
 
 

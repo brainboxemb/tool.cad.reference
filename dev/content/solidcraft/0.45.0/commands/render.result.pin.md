@@ -102,7 +102,7 @@ What \`render.result.pin\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` frame ` | [` Frame `](#output-json-schema-type-frame) \| ` null ` | Yes | The selected result's image, or \`null\` when the selection was cleared. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` frame `

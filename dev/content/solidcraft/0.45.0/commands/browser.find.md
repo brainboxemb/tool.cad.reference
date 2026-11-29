@@ -34,7 +34,7 @@ Search the Browser by name, as its search field does. Give \`text\`, \`kinds\` o
 
 #### Input JSON Schema type FindKinds
 
-` array< `` enum `` > `
+` array ` of (` enum `)
 
 A list of kinds: a placement of a component, a body, a sketch, a construction plane, axis or point, a joint. An empty list means every kind. maxItems: ` 5 `
 
@@ -112,10 +112,10 @@ What \`browser.find\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` found ` | ` array< `[` Found `](#output-json-schema-type-found)` > ` | Yes | The matches in browser order (folders, then joints, then placements, each placement's contents after it), at most 10000 (\`MAX\_LISTED\`). |
+| ` found ` | ` array ` of ([` Found `](#output-json-schema-type-found)) | Yes | The matches in browser order (folders, then joints, then placements, each placement's contents after it), at most 10000 (\`MAX\_LISTED\`). |
 | ` incomplete ` | ` boolean ` | Yes | The search stopped at 100000 placements (\`MAX\_PLACEMENTS\`): there may be more. |
 | ` total ` | ` integer ` | Yes | Every match, listed or not. minimum: ` 0 `; format: ` "uint" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` found `
@@ -139,7 +139,7 @@ One thing a search found, as the browser lists it.
 | ` key ` | ` string ` | Yes | The browser's key for it: a body's name in its component, a sketch's or construction feature's id, a placement's occurrence id, a joint's id. |
 | ` kind ` | [` Kind `](#output-json-schema-type-kind) | Yes |  |
 | ` name ` | ` string ` | Yes | The name it is listed under. |
-| ` path ` | ` array< `` integer `` > ` | Yes | The placement it is listed in, or a component's own placement (empty: the design itself). |
+| ` path ` | ` array ` of (` integer `) | Yes | The placement it is listed in, or a component's own placement (empty: the design itself). |
 | ` item ` | ` object \| null ` | No | What \`select.set\` takes for it (none for a joint). |
 
 

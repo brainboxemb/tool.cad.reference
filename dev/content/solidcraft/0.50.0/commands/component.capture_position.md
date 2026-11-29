@@ -49,8 +49,8 @@ One non-rigid joint snapshot in explicit \[\`CapturePositionParams::joints\`\] (
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` joint ` | ` integer ` | Yes | The non-rigid joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` exprs ` | ` array< `` string \| null `` > ` | No | Optional expressions per DOF. default: ` [] ` |
-| ` values ` | ` array< `` number `` > ` | No | Captured DOF values (mm for translations, radians for angles). default: ` [] ` |
+| ` exprs ` | ` array ` of (` string \| null `) | No | Optional expressions per DOF. default: ` [] ` |
+| ` values ` | ` array ` of (` number `) | No | Captured DOF values (mm for translations, radians for angles). default: ` [] ` |
 
 
 #### Input JSON Schema type CapturedMoveParam
@@ -89,7 +89,7 @@ Which frame \`occurrence.move\` reads its move in: \`local\` or \`world\`. enum:
 
 #### Input JSON Schema type OccurrencePath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
@@ -97,11 +97,11 @@ An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -394,7 +394,7 @@ What \`component.capture\_position\` returns.
 | ` joints ` | ` integer ` | Yes | How many joints had their current values saved, for Revert Position to put back. minimum: ` 0 `; format: ` "uint" ` |
 | ` feature ` | ` integer \| null ` | No | The timeline feature created, when at least one move or joint was captured. minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

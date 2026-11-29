@@ -85,7 +85,7 @@ A resource of a catalog, described.
 | ` projection ` | ` object ` | Yes | What the app can do with the resource: its \`status\`, and the forms it can take or why it can't. |
 | ` resource ` | ` object ` | Yes | The resource as its catalog holds it, unchanged. |
 | ` source_manifest_unchanged ` | ` boolean ` | Yes | Always true: describing a resource leaves its catalog as it is. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` physical_references ` | [` PhysicalReferences `](#output-json-schema-type-physicalreferences) \| ` null ` | No | For a material or a surface: the physical profiles that may suit it, which nothing assigns by itself. |
 
 
@@ -98,8 +98,8 @@ The physical profiles that may suit a material or a surface.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` auto_assign ` | ` boolean ` | Yes | Always false: no profile is assigned by itself. |
-| ` candidate_profiles ` | ` array< `[` ProfileSummary `](#output-json-schema-type-profilesummary)` > ` | Yes | The profiles that meet it, as a page lists them. |
-| ` specifications ` | ` array< `` object `` > ` | Yes | What the material or surface asks of a physical material, from the bindings catalog. |
+| ` candidate_profiles ` | ` array ` of ([` ProfileSummary `](#output-json-schema-type-profilesummary)) | Yes | The profiles that meet it, as a page lists them. |
+| ` specifications ` | ` array ` of (` object `) | Yes | What the material or surface asks of a physical material, from the bindings catalog. |
 | ` unknown_is_zero ` | ` boolean ` | Yes | Always false: a property a profile doesn't give is unknown, not zero. |
 
 
@@ -120,8 +120,8 @@ A physical profile, described.
 | ` receipts ` | [` ProfileReceipts `](#output-json-schema-type-profilereceipts) | Yes | The SHA-256 digests of the profiles and cards read. |
 | ` resource ` | ` object ` | Yes | The profile as its catalog holds it, unchanged. |
 | ` source_manifest_unchanged ` | ` boolean ` | Yes | Always true. |
-| ` sources ` | ` array< `` object `` > ` | Yes | The sources of the profile's properties. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` sources ` | ` array ` of (` object `) | Yes | The sources of the profile's properties. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 #### Output JSON Schema type ProfileReceipts

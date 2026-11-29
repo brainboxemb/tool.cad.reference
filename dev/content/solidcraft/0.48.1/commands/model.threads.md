@@ -35,9 +35,9 @@ What \`model.threads\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` threads ` | ` array< `[` ModelThread `](#output-json-schema-type-modelthread)` > ` | Yes | The cosmetic threads, in timeline order. |
+| ` threads ` | ` array ` of ([` ModelThread `](#output-json-schema-type-modelthread)) | Yes | The cosmetic threads, in timeline order. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -58,8 +58,8 @@ A cosmetic thread: on which cylinder, its size, and the threaded part of the axi
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` axis ` | ` array< `` number `` > ` | Yes | The axis direction, a unit vector. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` axis_point ` | ` array< `` number `` > ` | Yes | A point on the axis, which \`start\` and \`end\` are measured from. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` axis ` | ` array ` of (` number `) | Yes | The axis direction, a unit vector. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` axis_point ` | ` array ` of (` number `) | Yes | A point on the axis, which \`start\` and \`end\` are measured from. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` body ` | ` string ` | Yes | The body it is on. |
 | ` designation ` | ` string ` | Yes | Its size, such as \`M6x1\`. |
 | ` end ` | ` number ` | Yes | Where it ends (mm). format: ` "double" ` |

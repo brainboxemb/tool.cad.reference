@@ -19,7 +19,7 @@ What \`drawing.view.base\` takes: the sheet, which way the view looks, its scale
 | ` sheet ` | ` string ` | Yes | The sheet, by id or name. |
 | ` configuration ` | [` ViewConfiguration `](#input-json-schema-type-viewconfiguration) | No | The configuration of the design it draws (the active one when not given). |
 | ` exploded ` | [` ViewExploded `](#input-json-schema-type-viewexploded) | No | The state of the assembly it draws (assembled when not given). |
-| ` hide ` | ` array< `` array< `` integer `` > `` > ` | No | Occurrence paths it leaves out, with everything under them (none when not given). |
+| ` hide ` | ` array ` of (` array ` of (` integer `)) | No | Occurrence paths it leaves out, with everything under them (none when not given). |
 | ` pose ` | [` ViewPose `](#input-json-schema-type-viewpose) | No | The position of its assembly it draws (designed when not given). |
 | ` position_mm ` | [` Point2 `](#input-json-schema-type-point2) | No | Where its centre goes, in paper millimetres from the sheet's lower-left corner (the sheet's centre when not given). |
 | ` reference_hides_model ` | ` boolean ` | No |  |
@@ -34,7 +34,7 @@ What \`drawing.view.base\` takes: the sheet, which way the view looks, its scale
 
 ### Structure: ` hide `
 
-- ` Array item ` — ` array< `` integer `` > `
+- ` Array item ` — ` array ` of (` integer `)
     - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint64" `
 
 ### Referenced types
@@ -54,20 +54,20 @@ Which way the view looks: a named view (front when not given; iso is iso\_front\
 
 - ` anyOf 1 ` — ` string `: enum: ` ["front", "back", "top", "bottom", "left", "right", "iso_front_right", "iso_front_left", "iso_back_right", "iso_back_left", "iso"] `
 - ` anyOf 2 ` — ` object `
-    - ` direction ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` direction ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
-    - ` origin ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+    - ` origin ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
-    - ` up ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` up ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -81,7 +81,7 @@ What a view draws: occurrence paths from the design's root, each the subtree it 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` occurrences ` | ` array< `` array< `` integer `` > `` > ` | Yes |  |
+| ` occurrences ` | ` array ` of (` array ` of (` integer `)) | Yes |  |
 
 
 #### Input JSON Schema type TangentEdges
@@ -111,17 +111,17 @@ Which state of the assembly the view draws: "assembled" (as the design places it
 
 #### Input JSON Schema type ViewPose
 
-` string ` \| ` array< `` object `` > ` \| ` object `
+` string ` \| ` array ` of (` object `) \| ` object `
 
 The position of its assembly the view draws: "designed" (as the design places its parts), some of the design's joints at values of their own, driven as \`joint.drive\` drives them (limits, closed loops and motion links alike), or a step of one of its motion studies, driven as \`motion.play\` drives it. A study step follows the study when it changes. The design never changes.
 
 - ` oneOf 1 ` — ` string `: enum: ` ["designed"] `
-- ` oneOf 2 ` — ` array< `` object `` > `: minItems: ` 1 `; maxItems: ` 64 `
+- ` oneOf 2 ` — ` array ` of (` object `): minItems: ` 1 `; maxItems: ` 64 `
     - ` Array item ` — ` object `
         - ` joint ` — ` string ` \| ` integer ` (required in this object): The joint, by its id or name.
             - ` oneOf 1 ` — ` string `
             - ` oneOf 2 ` — ` integer `: minimum: ` 0 `
-        - ` values ` — ` array< `` number ` \| ` string `` > ` (required in this object): Its values in the order \`joint.drive\` takes them: degrees and millimetres, numbers or expressions. minItems: ` 1 `; maxItems: ` 6 `
+        - ` values ` — ` array ` of (` number ` \| ` string `) (required in this object): Its values in the order \`joint.drive\` takes them: degrees and millimetres, numbers or expressions. minItems: ` 1 `; maxItems: ` 6 `
             - ` Array item ` — ` number ` \| ` string `
                 - Further nesting: see exact JSON Schema.
 - ` oneOf 3 ` — ` object `
@@ -469,8 +469,8 @@ What \`drawing.view.base\`, \`drawing.view.projected\`, \`drawing.view.auxiliary
 | ` sheet ` | ` string ` | Yes |  |
 | ` view ` | ` string ` | Yes | The new view. |
 | ` letter ` | ` string \| null ` | No | The letter it was given, placed apart from its projection place. |
-| ` outside ` | ` array< `[` OutsideResult `](#output-json-schema-type-outsideresult)` > ` | No | It, when its boundary leaves the sheet's drawing space; it isn't moved back in. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` outside ` | ` array ` of ([` OutsideResult `](#output-json-schema-type-outsideresult)) | No | It, when its boundary leaves the sheet's drawing space; it isn't moved back in. |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` outside `
@@ -491,8 +491,8 @@ A box on the sheet, in paper millimetres.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type OutsideResult

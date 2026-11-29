@@ -17,7 +17,7 @@ An image request. With \`progressive: true\` it is the GPU form, without it the 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` adaptive ` | ` object \| null ` | No | GPU: adaptive sampling: \`pilot\_samples\`, \`min\_samples\`, \`relative\_error\`, \`absolute\_error\` and \`coverage\_error\`. Default: none, the same samples for every pixel. |
-| ` aging ` | ` array< `` object `` > ` | No | Aging layers for the bodies, at most 8: with \`integrator: raytrace\` on the CPU, or on the GPU with \`progressive: true\`; the raster executor refuses them. Default: none. maxItems: ` 8 ` |
+| ` aging ` | ` array ` of (` object `) | No | Aging layers for the bodies, at most 8: with \`integrator: raytrace\` on the CPU, or on the GPU with \`progressive: true\`; the raster executor refuses them. Default: none. maxItems: ` 8 ` |
 | ` backdrop ` | ` object \| null ` | No | GPU: a gradient behind the product, as Regrade Linear Master's \`presentation\` takes it. Default: none. |
 | ` caustics ` | ` object \| null ` | No | GPU: photon caustics: \`photons\`, \`radius\_mm\`, \`max\_depth\`, \`seed\` and the optional \`area\_lights\`, \`environment\`, \`guided\_emission\` and \`refresh\_per\_pass\`. Default: none. |
 | ` clamp_indirect ` | ` number \| null ` | No | GPU: cap each contribution from the first bounce on at this value, from 0.000001 to 1000000, keeping its hue. Biased. Without \`progressive: true\`, only \`null\`. Default: none. |
@@ -722,7 +722,7 @@ What Render Image (\`render.start\`) returns: the queued job's status, as Render
 | ` scene_generation ` | ` integer ` | Yes | The design revision its scene was captured from. minimum: ` 0 `; format: ` "uint64" ` |
 | ` textures ` | ` object \| null ` | Yes | The textures it uploaded, or \`null\`. |
 | ` ignored_controls ` | ` array \| null ` | No | For a runtime request: the setup's controls the raster image executor leaves out (\`exposure\_ev\`, \`environment\_rotation\`, \`environment\_intensity\`, those not at their neutral value), as in Check Render Request. Left out for a GPU request. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` error `

@@ -25,11 +25,11 @@ Project curves of other sketches along the active sketch's normal onto a face of
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -38,7 +38,7 @@ A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
 #### Input JSON Schema type SurfaceCurves
 
-` array< `` object `` > `
+` array ` of (` object `)
 
 From 1 to 500 curves of other sketches, each \{"sketch": id or name, "curve": curve id\}. minItems: ` 1 `; maxItems: ` 500 `
 
@@ -154,9 +154,9 @@ What \`sketch.project\_to\_surface\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` links ` | ` array< `[` LinkMade `](#output-json-schema-type-linkmade)` > ` | Yes | One link for each curve, in order. |
+| ` links ` | ` array ` of ([` LinkMade `](#output-json-schema-type-linkmade)) | Yes | One link for each curve, in order. |
 | ` created ` | ` not specified ` | No | What the command added to the sketch, as every sketch command reports it (the engine adds it): \`\{points, curves, constraints, dimensions\}\`, and \`wires\` when there are any. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` links `
@@ -177,10 +177,10 @@ The link one command made: what \`sketch.intersection\_curve\`, \`sketch.spun\_p
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array< `` string `` > ` | Yes | The ids of the curves it made. |
+| ` curves ` | ` array ` of (` string `) | Yes | The ids of the curves it made. |
 | ` link ` | ` string ` | Yes | The link's id (\`j1\`). |
-| ` points ` | ` array< `` string `` > ` | Yes | The ids of the points it made. |
-| ` wires ` | ` array< `` string `` > ` | Yes | The ids of the wires it made. |
+| ` points ` | ` array ` of (` string `) | Yes | The ids of the points it made. |
+| ` wires ` | ` array ` of (` string `) | Yes | The ids of the wires it made. |
 
 
 ### Exact Output JSON Schema

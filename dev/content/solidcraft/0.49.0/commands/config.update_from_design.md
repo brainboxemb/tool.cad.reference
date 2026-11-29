@@ -83,19 +83,19 @@ What \`config.update\_from\_design\` returns: the table after the update, and wh
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` active ` | ` string \| null ` | Yes | The active row's name, or \`null\`. |
-| ` columns ` | ` array< `` string `` > ` | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
-| ` driven_by_rule ` | ` array< `` string `` > ` | Yes | Columns a configuration rule drives: the design's value comes from the rule, so the cell keeps what it had. |
+| ` columns ` | ` array ` of (` string `) | Yes | Each column's key: \`param:\<name\>\`, \`suppress:\<feature\>\`, or a material or appearance column's. |
+| ` driven_by_rule ` | ` array ` of (` string `) | Yes | Columns a configuration rule drives: the design's value comes from the rule, so the cell keeps what it had. |
 | ` matches ` | ` boolean ` | Yes | Whether the design still has the active row's values. |
-| ` not_captured ` | ` array< `` string `` > ` | Yes | Changes the table has no column for, since a row was last activated or updated in this session (or else since the design was opened or saved), as the column key that would hold each (\`suppress:\<feature\>\`, \`param:\<name\>\`). Every configuration shares them. |
+| ` not_captured ` | ` array ` of (` string `) | Yes | Changes the table has no column for, since a row was last activated or updated in this session (or else since the design was opened or saved), as the column key that would hold each (\`suppress:\<feature\>\`, \`param:\<name\>\`). Every configuration shares them. |
 | ` row ` | ` string ` | Yes | The row that was updated, by name. |
-| ` rows ` | ` array< `[` ConfigTableRow `](#output-json-schema-type-configtablerow)` > ` | Yes | The rows, in order. |
+| ` rows ` | ` array ` of ([` ConfigTableRow `](#output-json-schema-type-configtablerow)) | Yes | The rows, in order. |
 | ` rules ` | ` array<any> ` | Yes | The rules, in the order they run: \`\{id, name, enabled, condition, effect\}\` each. |
 | ` style_error ` | ` string \| null ` | Yes | Why the style columns' state couldn't be worked out. |
 | ` style_status ` | ` array \| null ` | Yes | Each style column's state, when it could be worked out. |
-| ` targets ` | ` array< `[` ConfigTarget `](#output-json-schema-type-configtarget)` > ` | Yes | Each column: its key, a label to show, and what it drives. |
-| ` updated ` | ` array< `` string `` > ` | Yes | The columns whose cell changed, by column key. |
+| ` targets ` | ` array ` of ([` ConfigTarget `](#output-json-schema-type-configtarget)) | Yes | Each column: its key, a label to show, and what it drives. |
+| ` updated ` | ` array ` of (` string `) | Yes | The columns whose cell changed, by column key. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` columns `

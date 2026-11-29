@@ -131,7 +131,7 @@ A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or
         - ` Item 2 ` — ` number `
         - ` Item 3 ` — ` number `
         - ` Item 4 ` — [` LengthExpr `](#input-json-schema-type-lengthexpr)
-    - ` Item 4 ` — ` array< `` number `` > `: minItems: ` 4 `; maxItems: ` 4 `
+    - ` Item 4 ` — ` array ` of (` number `): minItems: ` 4 `; maxItems: ` 4 `
         - ` Array item ` — ` number `
 
 #### Input JSON Schema type NamesParam
@@ -503,23 +503,23 @@ What \`file.insert\_step\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `` string `` > ` | Yes | The bodies the import made, by name. |
+| ` bodies ` | ` array ` of (` string `) | Yes | The bodies the import made, by name. |
 | ` component ` | ` integer ` | Yes | The new component's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` component_name ` | ` string ` | Yes | The new component's name. |
 | ` content_sha256 ` | ` string ` | Yes | The SHA-256 of the file's exact bytes, as lower-case hex. |
-| ` created_bodies ` | ` array< `` string `` > ` | Yes | The same names as \`bodies\`. |
+| ` created_bodies ` | ` array ` of (` string `) | Yes | The same names as \`bodies\`. |
 | ` feature ` | ` integer ` | Yes | The Import feature's id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | The feature's name. |
 | ` occurrence ` | ` integer \| null ` | Yes | The component's occurrence in the active component; null when it has none. minimum: ` 0 `; format: ` "uint64" ` |
 | ` path ` | ` string ` | Yes | The file, as given. |
 | ` system ` | ` string ` | Yes | The program the file's header names as writing it. |
-| ` warnings ` | ` array< `` string `` > ` | Yes | What the file reader noticed and put right. |
+| ` warnings ` | ` array ` of (` string `) | Yes | What the file reader noticed and put right. |
 | ` exporter ` | ` string \| null ` | No | The exporter the file names, and which way up its files are known to be (\`y\` or \`z\`). Only for a program whose files are known to need standing up. |
 | ` exporter_up ` | ` string \| null ` | No |  |
 | ` features_added ` | ` array \| null ` | No | FreeCAD only, with \`history: features\`: the ids of the features the rebuild added. |
 | ` group ` | ` integer \| null ` | No | With \`folder: true\`: the history folder the import's feature and joints went into. Only when the import has joints to put in one. minimum: ` 0 `; format: ` "uint64" ` |
 | ` history ` | ` string \| null ` | No | A FreeCAD file only: \`"features"\` when its sketches and features were rebuilt; absent when its solids came in as one Import feature. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` profile ` | [` ProfileReport `](#output-json-schema-type-profilereport) \| ` null ` | No | While the profiler records: the import's share of what it recorded, as \`diagnostics.profile\` reports it. |
 | ` rigid_joints ` | ` integer \| null ` | No | How many rigid joints hold its contents together. Only when \`subcomponents\` is given. minimum: ` 0 `; format: ` "uint" ` |
 | ` stand_up ` | ` integer \| null ` | No | With \`up: y\`: the occurrence that was turned. minimum: ` 0 `; format: ` "uint64" ` |
@@ -550,7 +550,7 @@ What \`file.insert\_step\` returns.
 
 ### Structure: ` transform `
 
-- ` Array item ` — ` array< `` number `` > `: minItems: ` 4 `; maxItems: ` 4 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 4 `; maxItems: ` 4 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 ### Structure: ` warnings `
@@ -580,11 +580,11 @@ What the profiler recorded: the reply of \`diagnostics.profile\`, and an import'
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` by_category ` | ` array< `[` ProfileCategory `](#output-json-schema-type-profilecategory)` > ` | Yes | Self time per category, the most first. |
+| ` by_category ` | ` array ` of ([` ProfileCategory `](#output-json-schema-type-profilecategory)) | Yes | Self time per category, the most first. |
 | ` compiled ` | ` boolean ` | Yes | The profiler is compiled into this build (the apps' \`profile\` feature). |
 | ` dropped ` | ` integer ` | Yes | Spans left out of the trace (past its cap); they are in the rows. minimum: ` 0 `; format: ` "uint64" ` |
 | ` enabled ` | ` boolean ` | Yes | It is recording (after this call's \`enabled\`). |
-| ` rows ` | ` array< `[` ProfileRow `](#output-json-schema-type-profilerow)` > ` | Yes | The span names with the most self time, the most first. |
+| ` rows ` | ` array ` of ([` ProfileRow `](#output-json-schema-type-profilerow)) | Yes | The span names with the most self time, the most first. |
 | ` rows_total ` | ` integer ` | Yes | Span names recorded (rows lists \`top\` of them). minimum: ` 0 `; format: ` "uint" ` |
 | ` spans ` | ` integer ` | Yes | Spans recorded. minimum: ` 0 `; format: ` "uint64" ` |
 | ` wall_ms ` | ` number ` | Yes | Wall time the report covers. format: ` "double" ` |

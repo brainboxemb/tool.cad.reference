@@ -40,11 +40,11 @@ A face: a point in mm on it (\[x, y, z\], \{"x", "y", "z"\} or \{"point": \[x, y
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -157,10 +157,10 @@ A body measured as sheet metal (#6748): its own thickness, the inside radius of 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bend_radii_mm ` | ` array< `` number `` > ` | Yes |  |
-| ` surface ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` bend_radii_mm ` | ` array ` of (` number `) | Yes |  |
+| ` surface ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` thickness_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` bend_radii_mm `

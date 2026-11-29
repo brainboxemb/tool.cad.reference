@@ -37,7 +37,7 @@ Make a new timeline folder holding features, joints and other folders, inside an
 
 #### Input JSON Schema type FeatureList
 
-` array< `[` FeatureRef `](#input-json-schema-type-featureref)` > `
+` array ` of ([` FeatureRef `](#input-json-schema-type-featureref))
 
 Features, each by id or name. minItems: ` 0 `; maxItems: ` 10000 `
 
@@ -52,7 +52,7 @@ A feature by id (a whole number) or by name. minimum: ` 0 `
 
 #### Input JSON Schema type FolderIds
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 Timeline folder ids. maxItems: ` 10000 `
 
@@ -67,7 +67,7 @@ Text at most 128 bytes long once the whitespace around it is trimmed (the bytes 
 
 #### Input JSON Schema type JointList
 
-` array< `` integer \| string `` > `
+` array ` of (` integer \| string `)
 
 Joints, each by id or name. maxItems: ` 10000 `
 
@@ -186,10 +186,10 @@ What \`timeline.group\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` group ` | ` integer ` | Yes | The new folder, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` groups ` | ` array< `` integer `` > ` | Yes | The folders moved into it, by id. |
+| ` groups ` | ` array ` of (` integer `) | Yes | The folders moved into it, by id. |
 | ` name ` | ` string ` | Yes | Its name, without the whitespace around it. |
 | ` parent ` | ` integer \| null ` | Yes | The folder it is in, by id; \`null\` at the top level. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` groups `

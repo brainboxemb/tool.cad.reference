@@ -47,8 +47,8 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` tools ` | ` array< `[` PluginTool `](#output-json-schema-type-plugintool)` > ` | Yes | One tool per entry of every installed, enabled plugin, sorted by name. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` tools ` | ` array ` of ([` PluginTool `](#output-json-schema-type-plugintool)) | Yes | One tool per entry of every installed, enabled plugin, sorted by name. |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `
@@ -89,7 +89,7 @@ One installed plugin entry as a tool. Every text field except \`name\`, \`plugin
 | ` plugin_name ` | ` string ` | Yes | The plugin's name, version and description, from its manifest. |
 | ` plugin_version ` | ` string ` | Yes |  |
 | ` approval ` | ` string \| null ` | No | A command entry's package hash, which its \`\<plugin\>.\<entry\>\` call passes as \`approval\`; given when the tool is asked for by \`name\`. |
-| ` extensions ` | ` array< `` string `` > ` | No | The extensions an importer opens, lowercase, without the dot; empty for a command. |
+| ` extensions ` | ` array ` of (` string `) | No | The extensions an importer opens, lowercase, without the dot; empty for a command. |
 
 
 #### Output JSON Schema type PluginToolKind

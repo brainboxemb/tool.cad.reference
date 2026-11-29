@@ -37,11 +37,11 @@ A component's id (a number) or its name.
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -138,17 +138,17 @@ What \`component.properties\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `[` BodyProperties `](#output-json-schema-type-bodyproperties)` > ` | Yes |  |
+| ` bodies ` | ` array ` of ([` BodyProperties `](#output-json-schema-type-bodyproperties)) | Yes |  |
 | ` body_count ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` component ` | ` integer ` | Yes | The component, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` coordinate_frame ` | ` string ` | Yes | Always \`world\`. |
 | ` descendants ` | ` boolean ` | Yes | Whether what is inside the placement is included. |
 | ` name ` | ` string ` | Yes |  |
-| ` path ` | ` array< `` integer `` > ` | Yes | The placement measured, as occurrence ids from the top; empty for the design. |
+| ` path ` | ` array ` of (` integer `) | Yes | The placement measured, as occurrence ids from the top; empty for the design. |
 | ` placement_count ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` total ` | [` TotalProperties `](#output-json-schema-type-totalproperties) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` physical_override ` | [` PhysicalOverrideSaved `](#output-json-schema-type-physicaloverridesaved) \| ` null ` | No | What robot exports use instead of the measured values (\`component.physical\_override\`), when one is saved. |
 
 
@@ -189,7 +189,7 @@ One body's measurements at one placement. Volume, density, mass, centre of mass 
 | ` mass_g ` | ` number \| null ` | Yes | format: ` "double" ` |
 | ` material ` | ` string ` | Yes | Its material's name. |
 | ` name ` | ` string ` | Yes |  |
-| ` path ` | ` array< `` integer `` > ` | Yes | The placement it is measured at, as occurrence ids from the top. |
+| ` path ` | ` array ` of (` integer `) | Yes | The placement it is measured at, as occurrence ids from the top. |
 | ` volume_mm3 ` | ` number \| null ` | Yes | format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
@@ -202,8 +202,8 @@ A body's box, in world coordinates (mm).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -216,7 +216,7 @@ The inertia about the point \`about\` asked for.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` inertia_g_mm2 ` | ` array \| null ` | Yes | The total inertia tensor about it (g·mm²); null when it is not known. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` point ` | ` array< `` number `` > ` | Yes | The point, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array ` of (` number `) | Yes | The point, in mm. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -247,7 +247,7 @@ The totals of a physical-properties measurement, over the closed bodies unless s
 | ` center_of_mass ` | ` array \| null ` | Yes | The centre of mass (mm); null when the mass is zero. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` edges ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` faces ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` first_moment_g_mm ` | ` array< `` number `` > ` | Yes | Mass times centre of mass (g·mm). minItems: ` 3 `; maxItems: ` 3 ` |
+| ` first_moment_g_mm ` | ` array ` of (` number `) | Yes | Mass times centre of mass (g·mm). minItems: ` 3 `; maxItems: ` 3 ` |
 | ` inertia_g_mm2 ` | ` array \| null ` | Yes | The inertia tensor about the centre of mass, in world axes (g·mm²); null when it is not known. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` mass_g ` | ` number ` | Yes | format: ` "double" ` |
 | ` open_bodies_skipped ` | ` integer ` | Yes | How many open bodies are left out of the volume and mass totals. minimum: ` 0 `; format: ` "uint" ` |

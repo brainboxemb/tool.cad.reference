@@ -16,7 +16,7 @@ Resolve bore picks before placing custom hardware. Each pick names its world bod
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` picks ` | ` array< `[` BorePick `](#input-json-schema-type-borepick)` > ` | Yes | minItems: ` 1 `; maxItems: ` 1000 ` |
+| ` picks ` | ` array ` of ([` BorePick `](#input-json-schema-type-borepick)) | Yes | minItems: ` 1 `; maxItems: ` 1000 ` |
 | ` countersunk_shank_diameter ` | ` number \| null ` | No | Major shank diameter in mm for a 90-degree countersunk head. default: ` null `; format: ` "double" ` |
 
 
@@ -49,11 +49,11 @@ enum: ` ["edge", "face"] `
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -174,9 +174,9 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` seats ` | ` array< `[` BoreSeat `](#output-json-schema-type-boreseat)` > ` | Yes |  |
+| ` seats ` | ` array ` of ([` BoreSeat `](#output-json-schema-type-boreseat)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `
@@ -202,7 +202,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` end ` | ` string ` | Yes |  |
 | ` occurrence ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` path ` | ` array< `` integer `` > ` | No |  |
+| ` path ` | ` array ` of (` integer `) | No |  |
 
 
 #### Output JSON Schema type BoreSeat
@@ -213,12 +213,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` normal ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` normal ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` origin ` | [` BoreOrigin `](#output-json-schema-type-boreorigin) | Yes | Use as the host side of joint.create. |
 | ` pick_index ` | ` integer ` | Yes | Index of the first pick of this hole. minimum: ` 0 `; format: ` "uint" ` |
-| ` point ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` shank_offset ` | ` number ` | Yes | From the bore end to the shank/head junction along the outward normal, in mm. format: ` "double" ` |
-| ` x_dir ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x_dir ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

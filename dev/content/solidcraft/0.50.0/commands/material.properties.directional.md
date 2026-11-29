@@ -17,7 +17,7 @@ The Young modulus of an engineering material card in one direction, in the card'
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` card ` | ` object ` | Yes | A schema\_version 1 engineering material card in SI units (see docs/physical-material-cards.md). |
-| ` direction ` | ` array< `` number `` > ` | Yes | A direction in the card's material axes: three numbers, not all zero. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` direction ` | ` array ` of (` number `) | Yes | A direction in the card's material axes: three numbers, not all zero. minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 ### Structure: ` direction `
@@ -64,11 +64,11 @@ What \`material.properties.directional\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` axes ` | [` CardAxes `](#output-json-schema-type-cardaxes) \| ` null ` | Yes | The card's material axes, when it has directional properties. |
-| ` direction ` | ` array< `` number `` > ` | Yes | The direction, made a unit vector. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` direction ` | ` array ` of (` number `) | Yes | The direction, made a unit vector. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` validation ` | [` CardValidation `](#output-json-schema-type-cardvalidation) | Yes |  |
 | ` young_modulus_pa ` | ` number ` | Yes | The Young modulus in that direction (Pa). format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` axes `
@@ -119,11 +119,11 @@ What checking a card found.
 | ` analysis_solver_available ` | ` boolean ` | Yes | Always false: there is no analysis solver. |
 | ` isotropic_moduli ` | [` CardModuli `](#output-json-schema-type-cardmoduli) \| ` null ` | Yes | The shear and bulk moduli an isotropic card's numbers imply. |
 | ` missing_condition_fields ` | ` object ` | Yes | Per property kind: the condition fields it lacks. |
-| ` property_kinds ` | ` array< `` string `` > ` | Yes | The kinds of property the card gives. |
+| ` property_kinds ` | ` array ` of (` string `) | Yes | The kinds of property the card gives. |
 | ` rendering_properties_available ` | ` boolean ` | Yes | Always false: a card holds no rendering properties. |
 | ` schema_version ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` source_review_required ` | ` array< `` string `` > ` | Yes | The sources the card's properties cite, which still need review. |
-| ` unspecified_conditions ` | ` array< `` string `` > ` | Yes | The property kinds given without every condition they hold at (temperature, state, and moisture for wood or strain rate for polymers). |
+| ` source_review_required ` | ` array ` of (` string `) | Yes | The sources the card's properties cite, which still need review. |
+| ` unspecified_conditions ` | ` array ` of (` string `) | Yes | The property kinds given without every condition they hold at (temperature, state, and moisture for wood or strain rate for polymers). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

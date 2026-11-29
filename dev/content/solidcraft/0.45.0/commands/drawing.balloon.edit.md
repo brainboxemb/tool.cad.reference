@@ -30,7 +30,7 @@ What \`drawing.balloon.edit\` changes, each only when given. What a balloon poin
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array< `` number `` > ` | No | minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | No | minItems: ` 2 `; maxItems: ` 2 ` |
 | ` parts_list ` | [` DrawingTableId `](#input-json-schema-type-drawingtableid) \| ` null ` | No | The parts list it reads, or \`null\` to read its sheet's only one, else the drawing's. |
 
 
@@ -120,8 +120,8 @@ What \`drawing.balloon.edit\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` balloon ` | ` string ` | Yes |  |
-| ` changed ` | ` array< `` string `` > ` | Yes | The fields the edit changed. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` changed ` | ` array ` of (` string `) | Yes | The fields the edit changed. |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` changed `

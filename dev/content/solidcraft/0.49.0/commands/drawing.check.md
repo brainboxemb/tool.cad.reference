@@ -45,12 +45,12 @@ What \`drawing.check\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` counts ` | ` array< `[` KindCount `](#output-json-schema-type-kindcount)` > ` | Yes | Each kind found, with how many, in the schema's order. |
-| ` coverage ` | ` array< `[` Coverage `](#output-json-schema-type-coverage)` > ` | Yes | Each feature of the design, in timeline order. Not findings: a script reads the two apart. |
-| ` coverage_counts ` | ` array< `[` StateCount `](#output-json-schema-type-statecount)` > ` | Yes | Each state found, with how many, in the schema's order. |
-| ` findings ` | ` array< `[` Finding `](#output-json-schema-type-finding)` > ` | Yes | In sheet order, then by the record each names. |
+| ` counts ` | ` array ` of ([` KindCount `](#output-json-schema-type-kindcount)) | Yes | Each kind found, with how many, in the schema's order. |
+| ` coverage ` | ` array ` of ([` Coverage `](#output-json-schema-type-coverage)) | Yes | Each feature of the design, in timeline order. Not findings: a script reads the two apart. |
+| ` coverage_counts ` | ` array ` of ([` StateCount `](#output-json-schema-type-statecount)) | Yes | Each state found, with how many, in the schema's order. |
+| ` findings ` | ` array ` of ([` Finding `](#output-json-schema-type-finding)) | Yes | In sheet order, then by the record each names. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 | ` sheet ` | ` string \| null ` | No | The sheet checked, by id, when the request named one. |
 
 
@@ -110,7 +110,7 @@ One feature of the design, and whether the drawing dimensions or notes it. This 
 | ` feature ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | Its name in the timeline. |
 | ` state ` | [` CoverageState `](#output-json-schema-type-coveragestate) | Yes |  |
-| ` by ` | ` array< `[` CheckedObject `](#output-json-schema-type-checkedobject)` > ` | No | The dimensions and notes that point at a face it made. |
+| ` by ` | ` array ` of ([` CheckedObject `](#output-json-schema-type-checkedobject)) | No | The dimensions and notes that point at a face it made. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` why ` | ` string \| null ` | No | Why it is unknown or not applicable, in words. |
 

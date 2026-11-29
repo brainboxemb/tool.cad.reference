@@ -53,7 +53,7 @@ A rig as the studio commands take it: which authored rig, how much of it, and wh
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` center_mm ` | ` array< `` number `` > ` | Yes | The subject's centre, in mm: each within ±1e12. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center_mm ` | ` array ` of (` number `) | Yes | The subject's centre, in mm: each within ±1e12. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` id ` | ` string ` | Yes | The rig, as \`render.library.list\` gives its id with \`kind\` \`rigs\` (\`RIG-…\`). pattern: ` "^[A-Za-z0-9_-]{1,128}$" ` |
 | ` subject_extent_mm ` | ` number ` | Yes | The subject's largest size, in mm: 0.001 to 1000000. The rig scales to it. minimum: ` 0.001 `; maximum: ` 1000000.0 `; format: ` "double" ` |
 | ` variant ` | ` string ` | Yes | \`complete\` for every rig, \`emitters\_only\` for a rig with passive cards, which it leaves out. enum: ` ["complete", "emitters_only"] ` |
@@ -191,7 +191,7 @@ What \`render.library.studio.apply\` returns.
 | ` name ` | ` string ` | Yes | The render setup. |
 | ` projection ` | [` RigProjection `](#output-json-schema-type-rigprojection) | Yes | What the rig was scaled to. |
 | ` setup ` | ` object ` | Yes | The setup as saved, as the render settings commands give it. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -201,7 +201,7 @@ What \`render.library.studio.apply\` returns.
 ### Structure: ` setup `
 
 - ` backend ` — ` string ` (required in this object)
-- ` background ` — ` array< `` integer `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+- ` background ` — ` array ` of (` integer `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 255 `
 - ` camera ` — ` object ` (required in this object)
 - ` coats ` — ` not specified `

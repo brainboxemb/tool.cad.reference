@@ -54,7 +54,7 @@ What \`file.trash\` returns.
 | ` path ` | ` string ` | Yes | The design file that was moved to the system Trash. |
 | ` trashed ` | ` boolean ` | Yes | Always true: the file is in the system Trash, where the operating system can put it back. SolidCraft never deletes a design file for good. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

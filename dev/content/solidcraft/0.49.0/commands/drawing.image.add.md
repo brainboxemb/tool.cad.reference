@@ -17,7 +17,7 @@ What \`drawing.image.add\` takes.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` file ` | ` string ` | Yes | The PNG or JPEG file to read. Its bytes are saved in the design and its path isn't. |
-| ` rect_mm ` | ` array< `` number `` > ` | Yes | Where it sits, \`\[x0, y0, x1, y1\]\` in millimetres from the sheet's lower-left corner. minItems: ` 4 `; maxItems: ` 4 ` |
+| ` rect_mm ` | ` array ` of (` number `) | Yes | Where it sits, \`\[x0, y0, x1, y1\]\` in millimetres from the sheet's lower-left corner. minItems: ` 4 `; maxItems: ` 4 ` |
 | ` sheet ` | ` string ` | Yes | The sheet it goes on, by id or name. |
 
 
@@ -72,9 +72,9 @@ What \`drawing.image.add\` returns.
 | --- | --- | --- | --- |
 | ` format ` | ` string ` | Yes | \`png\` or \`jpeg\`. |
 | ` image ` | ` string ` | Yes | The placement's id. |
-| ` pixels ` | ` array< `` integer `` > ` | Yes | Its width and height in pixels. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` pixels ` | ` array ` of (` integer `) | Yes | Its width and height in pixels. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -37,11 +37,11 @@ Fit one spline to a contour of many points within a tolerance (#20048), passing 
 
 #### Input JSON Schema type ContourPoints
 
-` array< `` array< `` number `` > `` > `
+` array ` of (` array ` of (` number `))
 
 The contour's points, 2 to 10000, in order along it, each \[x, y\]. minItems: ` 2 `; maxItems: ` 10000 `
 
-- ` Array item ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 #### Input JSON Schema type EquationTolerance
@@ -171,13 +171,13 @@ What \`sketch.spline.fit\_tolerance\` returns.
 | --- | --- | --- | --- |
 | ` closed ` | ` boolean ` | Yes | The contour closes smoothly where it ends. |
 | ` curve ` | ` string ` | Yes | The new curve's id. |
-| ` curves ` | ` array< `` string `` > ` | Yes | The new curve's id, as a list (as other drawing commands return it). |
+| ` curves ` | ` array ` of (` string `) | Yes | The new curve's id, as a list (as other drawing commands return it). |
 | ` deviation ` | ` number ` | Yes | The largest distance (mm) found between the spline and the given points. format: ` "double" ` |
 | ` points ` | ` integer ` | Yes | How many of the given points the spline goes through (a closed contour's start counted once). minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What it added: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` curves `

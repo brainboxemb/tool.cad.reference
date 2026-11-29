@@ -17,10 +17,10 @@ What \`drawing.note.add\` takes.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` anchor ` | [` AnchorParam `](#input-json-schema-type-anchorparam) | Yes |  |
-| ` at ` | ` array< `` number `` > ` | Yes | Where it sits on paper, in millimetres from its sheet's lower-left corner, or from its view's centre. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | Yes | Where it sits on paper, in millimetres from its sheet's lower-left corner, or from its view's centre. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` content ` | [` NoteContent `](#input-json-schema-type-notecontent) | Yes |  |
 | ` align ` | ` string ` | No | Which end of its text sits at its place: \`left\` (the default: the note starts where it is placed), \`centre\` or \`right\`. Each line of a note with several stands the same way: starting at the place for \`left\`, centred on it for \`centre\`, ending at it for \`right\`. enum: ` ["left", "centre", "center", "right"] ` |
-| ` branches ` | ` array< `[` BranchParam `](#input-json-schema-type-branchparam)` > ` | No | More leaders, for a note on a view: 16 leaders in all, its anchor's included. |
+| ` branches ` | ` array ` of ([` BranchParam `](#input-json-schema-type-branchparam)) | No | More leaders, for a note on a view: 16 leaders in all, its anchor's included. |
 | ` cap_mm ` | ` number ` | No | The height of its capitals on paper, in millimetres: 0.5 to 100. format: ` "double" ` |
 
 
@@ -66,21 +66,21 @@ Another leader of a note on a view, picked as its anchor's edge or corner is.
 
 #### Input JSON Schema type DrawingDimensionCorner
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A corner: a point \[x, y, z\] in the design's frame, or \{point\} or \{edges: \[2 to 16 edges that meet there\]\}, or \{centre: an edge that is a circle or an arc\} for its centre (a hole's), with path? as an edge's.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
 #### Input JSON Schema type DrawingDimensionEdge
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 An edge: a point on it \[x, y, z\] in the design's frame, or \{point\} or \{body, index\} (its index among the body's edges as the model lists them), with path?: the ids of the occurrences its body is placed through, from the top.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
 
@@ -334,13 +334,13 @@ A note as the model has it now.
 | ` status ` | ` string ` | Yes | \`ok\`, \`ambiguous\`, \`suppressed\` or \`lost\`. A note that points at nothing is always \`ok\`. |
 | ` text ` | ` string ` | Yes | What it says now, each field read for its sheet: a field with no value says nothing. |
 | ` align ` | ` string ` | No | Which end of its text sits at its place; absent for a note saved before alignments, whose block is centred on it with its lines starting at the block's left edge. enum: ` ["left", "centre", "center", "right"] ` |
-| ` branches ` | ` array< `[` BranchResult `](#output-json-schema-type-branchresult)` > ` | No | Each branch, in order, as the model has it now: one lost loses only its own leader. |
-| ` candidates ` | ` array< `[` CandidateResult `](#output-json-schema-type-candidateresult)` > ` | No |  |
-| ` fields ` | ` array< `[` FieldResult `](#output-json-schema-type-fieldresult)` > ` | No | Each field it reads, in order, as its sheet reads it now. |
+| ` branches ` | ` array ` of ([` BranchResult `](#output-json-schema-type-branchresult)) | No | Each branch, in order, as the model has it now: one lost loses only its own leader. |
+| ` candidates ` | ` array ` of ([` CandidateResult `](#output-json-schema-type-candidateresult)) | No |  |
+| ` fields ` | ` array ` of ([` FieldResult `](#output-json-schema-type-fieldresult)) | No | Each field it reads, in order, as its sheet reads it now. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` warnings ` | ` array< `` string `` > ` | No | What to know about it: a view edited since to leave out what its leader points at, or its text running off the paper. |
+| ` warnings ` | ` array ` of (` string `) | No | What to know about it: a view edited since to leave out what its leader points at, or its text running off the paper. |
 | ` why ` | ` string \| null ` | No | Why it is lost. |
 
 
@@ -380,7 +380,7 @@ One branch of a note, as the model has it now.
 | --- | --- | --- | --- |
 | ` exact ` | ` boolean ` | Yes | What it points at was found by exact history. |
 | ` status ` | ` string ` | Yes | \`ok\`, \`ambiguous\`, \`suppressed\` or \`lost\`. |
-| ` candidates ` | ` array< `[` CandidateResult `](#output-json-schema-type-candidateresult)` > ` | No |  |
+| ` candidates ` | ` array ` of ([` CandidateResult `](#output-json-schema-type-candidateresult)) | No |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` point ` | ` array \| null ` | No | Where its leader ends, in the design's frame. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` why ` | ` string \| null ` | No | Why it is lost. |
@@ -398,7 +398,7 @@ One of the things an ambiguous reference's name finds, or a lead a lost one list
         - ` index ` — ` integer ` (required in this object): minimum: ` 0 `; format: ` "uint" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 2 ` — ` object `: A point where the named edges meet, in the design's frame.
-    - ` corner ` — ` array< `` number `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+    - ` corner ` — ` array ` of (` number `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `: format: ` "double" `
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
 - ` oneOf 3 ` — ` object `: A face, as \`\{body, index\}\` names it.

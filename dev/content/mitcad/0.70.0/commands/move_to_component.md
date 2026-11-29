@@ -23,13 +23,13 @@ Move Features into a Component: bodies (with the features that make them) or fea
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "move_to_component" ` | Yes |  |
-| ` bodies ` | ` array< `` string `` > ` | No | The bodies to move (body uids, F2.b0) |
+| ` bodies ` | ` array ` of (` string `) | No | The bodies to move (body uids, F2.b0) |
 | ` component ` | ` string ` | No | The component: its uid (C2; C0 the root) or name |
 | ` destination ` | ` object ` \| ` object ` | No | An explicit destination: an existing component seen at an occurrence path, or a new component under a parent seen at its occurrence path |
-| ` features ` | ` array< `` string `` > ` | No | Instead of bodies: the features to move (F3) |
-| ` groups ` | ` array< `` array< `` string `` > `` > ` | No | Instead: groups of bodies, a component of each |
+| ` features ` | ` array ` of (` string `) | No | Instead of bodies: the features to move (F3) |
+| ` groups ` | ` array ` of (` array ` of (` string `)) | No | Instead: groups of bodies, a component of each |
 | ` name ` | ` string ` | No | The new component's name (one component) |
-| ` names ` | ` array< `` string `` > ` | No | The components' names, one per group |
+| ` names ` | ` array ` of (` string `) | No | The components' names, one per group |
 | ` source_occurrence ` | ` string ` | No | Where the bodies are seen; default the first path to their component: occurrence ids from the root, "O1/O4"; "" the root itself |
 | ` together ` | ` boolean ` | No | Bodies a feature ties go into one component; default: ` false ` |
 
@@ -56,7 +56,7 @@ Move Features into a Component: bodies (with the features that make them) or fea
 
 ### Structure: ` groups `
 
-- ` Array item ` — ` array< `` string `` > `
+- ` Array item ` — ` array ` of (` string `)
     - ` Array item ` — ` string `
 
 ### Structure: ` names `

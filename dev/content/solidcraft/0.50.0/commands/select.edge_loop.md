@@ -76,11 +76,11 @@ What \`select.edge\_loop\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` edges ` | ` array< `` integer `` > ` | Yes | The loop's edges, in the order the loop runs, each once. |
+| ` edges ` | ` array ` of (` integer `) | Yes | The loop's edges, in the order the loop runs, each once. |
 | ` face ` | ` integer ` | Yes | The face whose loop was selected. minimum: ` 0 `; format: ` "uint" ` |
 | ` selected ` | ` integer ` | Yes | How many items are selected now. minimum: ` 0 `; format: ` "uint" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` edges `

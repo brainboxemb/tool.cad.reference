@@ -16,15 +16,15 @@ How \`inspect.measure\` selects: bodies, or one or two picked items. With \`item
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` string ` \| ` array< `` string `` > ` \| ` null ` | No | The bodies to measure, by name. Default: all. Not read with \`items\`. |
-| ` items ` | ` array< `` object `` > ` | No | One or two selections to measure, instead of bodies: a face or edge \`\{type, body, point\}\`, \`\{type, body, index\}\` (as \`model.faces\` and \`model.edges\` list it) or both, or a body, vertex, sketch curve or profile as \`Sel\` has it. minItems: ` 1 `; maxItems: ` 1000 ` |
+| ` bodies ` | ` string ` \| ` array ` of (` string `) \| ` null ` | No | The bodies to measure, by name. Default: all. Not read with \`items\`. |
+| ` items ` | ` array ` of (` object `) | No | One or two selections to measure, instead of bodies: a face or edge \`\{type, body, point\}\`, \`\{type, body, index\}\` (as \`model.faces\` and \`model.edges\` list it) or both, or a body, vertex, sketch curve or profile as \`Sel\` has it. minItems: ` 1 `; maxItems: ` 1000 ` |
 | ` names_only ` | ` boolean \| null ` | No | Give each body's name and its definition's and measure nothing. Default: false. Not read with \`items\`. default: ` null ` |
 
 
 ### Structure: ` bodies `
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 - ` anyOf 3 ` — ` null `
 
@@ -89,7 +89,7 @@ What \`inspect.measure\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -129,7 +129,7 @@ The measurements of a body.
 | ` faces ` | ` integer ` | Yes | Faces, with split pieces of one analytic surface counted once (a sheet metal body's in \`inspect.measure\`: with its round holes counted as the design shows them). format: ` "int64" ` |
 | ` kernel ` | [` KernelCounts `](#output-json-schema-type-kernelcounts) | Yes | The kernel's own counts, which split closed curves and surfaces. |
 | ` measured_by ` | ` string ` | Yes | What volume, area and centre come from: \`smlib\` (exact) or \`mesh\` (a mesh body's own triangles). |
-| ` notes ` | ` array< `` string `` > ` | Yes | Anything the measurement says about itself. |
+| ` notes ` | ` array ` of (` string `) | Yes | Anything the measurement says about itself. |
 | ` vertices ` | ` integer ` | Yes | format: ` "int64" ` |
 | ` volume_mm3 ` | ` number \| null ` | Yes | Its volume (mm³); \`null\` unless it is closed. format: ` "double" ` |
 
@@ -154,7 +154,7 @@ Each world body's name and its definition's.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `[` BodyName `](#output-json-schema-type-bodyname)` > ` | Yes |  |
+| ` bodies ` | ` array ` of ([` BodyName `](#output-json-schema-type-bodyname)) | Yes |  |
 | ` body_count ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 
 
@@ -166,8 +166,8 @@ An axis-aligned box (mm).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Output JSON Schema type KernelCounts
@@ -216,7 +216,7 @@ The bodies measured, with their totals.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` bodies ` | ` array< `[` MeasuredBody `](#output-json-schema-type-measuredbody)` > ` | Yes |  |
+| ` bodies ` | ` array ` of ([` MeasuredBody `](#output-json-schema-type-measuredbody)) | Yes |  |
 | ` body_count ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
 | ` total ` | [` MeasureTotal `](#output-json-schema-type-measuretotal) | Yes |  |
 
@@ -244,7 +244,7 @@ One or two picked items measured: each item, then what its shape gives (for one 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` items ` | ` array< `` object `` > ` | Yes | Each item described: its kind, what it is and its own figures. |
+| ` items ` | ` array ` of (` object `) | Yes | Each item described: its kind, what it is and its own figures. |
 | ` angle_deg ` | ` number \| null ` | No | An arc's sweep in degrees; two items: the angle between them. format: ` "double" ` |
 | ` arc_length ` | ` number \| null ` | No | An arc's length (mm). format: ` "double" ` |
 | ` center ` | ` array \| null ` | No | One round item's centre. minItems: ` 3 `; maxItems: ` 3 ` |

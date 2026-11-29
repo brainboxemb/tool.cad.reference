@@ -29,7 +29,7 @@ The rays to answer, and the app's pixel parameters, which only the running app c
 
 ### Structure: ` pixels `
 
-- ` Array item ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 ### Structure: ` rays `
@@ -46,8 +46,8 @@ One world-space ray.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dir ` | ` array< `` number `` > ` | Yes | Its direction (any length but zero). minItems: ` 3 `; maxItems: ` 3 ` |
-| ` origin ` | ` array< `` number `` > ` | Yes | Where the ray starts, in world millimetres. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` dir ` | ` array ` of (` number `) | Yes | Its direction (any length but zero). minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | Where the ray starts, in world millimetres. minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 ### Exact Input JSON Schema

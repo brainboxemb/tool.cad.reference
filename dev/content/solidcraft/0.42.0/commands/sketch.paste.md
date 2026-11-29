@@ -30,11 +30,11 @@ Paste what was copied into a sketch, with its constraints and dimensions, in one
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -131,12 +131,12 @@ What \`sketch.paste\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array< `` string `` > ` | Yes | The new constraints' and dimensions' ids. |
-| ` curves ` | ` array< `` string `` > ` | Yes | The new curves' ids. |
-| ` points ` | ` array< `` string `` > ` | Yes | The new lone points' ids. |
+| ` constraints ` | ` array ` of (` string `) | Yes | The new constraints' and dimensions' ids. |
+| ` curves ` | ` array ` of (` string `) | Yes | The new curves' ids. |
+| ` points ` | ` array ` of (` string `) | Yes | The new lone points' ids. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` translate ` | ` array< `` number `` > ` | Yes | How far the copy was moved from where it was (mm). minItems: ` 2 `; maxItems: ` 2 ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` translate ` | ` array ` of (` number `) | Yes | How far the copy was moved from where it was (mm). minItems: ` 2 `; maxItems: ` 2 ` |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `

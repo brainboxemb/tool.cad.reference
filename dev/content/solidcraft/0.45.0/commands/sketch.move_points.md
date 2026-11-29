@@ -16,7 +16,7 @@ Move several sketch points, each to its own target, in one edit (one undo step),
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` moves ` | ` array< `[` MoveOne `](#input-json-schema-type-moveone)` > ` | Yes | The points to move, each \`\{point \| near, to\}\`. minItems: ` 1 ` |
+| ` moves ` | ` array ` of ([` MoveOne `](#input-json-schema-type-moveone)) | Yes | The points to move, each \`\{point \| near, to\}\`. minItems: ` 1 ` |
 | ` sketch ` | [` SketchTarget `](#input-json-schema-type-sketchtarget) \| ` null ` | No | The sketch. Default: the one being edited. |
 | ` tolerance ` | ` number \| null ` | No | How close a sketch point must be to \`near\` to be the one moved, mm (default 0.1). exclusiveMinimum: ` 0.0 `; exclusiveMaximum: ` 1000000000.0 ` |
 
@@ -47,11 +47,11 @@ One point of the move: where it goes, and either its id or a position whose near
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -198,9 +198,9 @@ What \`sketch.move\_points\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` moved ` | ` array< `[` MovedPoint `](#output-json-schema-type-movedpoint)` > ` | Yes | The points it moved, in the order they were given. |
+| ` moved ` | ` array ` of ([` MovedPoint `](#output-json-schema-type-movedpoint)) | Yes | The points it moved, in the order they were given. |
 | ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` moved `
@@ -229,7 +229,7 @@ One point of a \`sketch.move\_points\` reply: where it was asked to go and where
 | ` at ` | ` array \| null ` | Yes | Where it is after the solve: \[x, y\]; null when the sketch no longer has the point. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` point ` | ` string \| null ` | Yes | The point's id; null when the sketch no longer has it. |
 | ` reached ` | ` boolean ` | Yes | Whether it reached \`to\` (constraints may stop it short of it). |
-| ` to ` | ` array< `` number `` > ` | Yes | Where it was asked to go: \[x, y\]. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` to ` | ` array ` of (` number `) | Yes | Where it was asked to go: \[x, y\]. minItems: ` 2 `; maxItems: ` 2 ` |
 
 
 #### Output JSON Schema type SketchSolve

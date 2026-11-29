@@ -45,12 +45,12 @@ A sketch's feature id (a whole number, 0 or more) or its name.
 
 #### Input JSON Schema type SketchNames
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 An id, or a list of ids.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -157,7 +157,7 @@ What \`sketch.constraint.fix\` returns.
 | ` result ` | [` FixOutcome `](#output-json-schema-type-fixoutcome) | Yes | What the call did. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -120,11 +120,11 @@ What the Auto Constrain commands return.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` added ` | ` array< `` string `` > ` | Yes | The ids of the constraints and dimensions it added. |
+| ` added ` | ` array ` of (` string `) | Yes | The ids of the constraints and dimensions it added. |
 | ` dof ` | ` integer ` | Yes | The degrees of freedom left (0: fully constrained). minimum: ` 0 `; format: ` "uint" ` |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | ` not specified ` | No | What the command added to its sketch, \`\{points, curves, constraints, dimensions\}\` (lists of ids): the session adds it to the reply of a sketch command, so the handler leaves it out. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` added `

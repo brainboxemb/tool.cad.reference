@@ -34,7 +34,7 @@ Tie each untied end to what it touches: coincident with another curve's end, or 
 
 #### Input JSON Schema type PointIds
 
-` array< `` string `` > `
+` array ` of (` string `)
 
 Point ids, such as \`p3\`. maxItems: ` 10000 `
 
@@ -114,11 +114,11 @@ What \`sketch.loose\_ends.tie\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array< `` string `` > ` | Yes | The ids of the constraints added, one per end tied. |
+| ` constraints ` | ` array ` of (` string `) | Yes | The ids of the constraints added, one per end tied. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` untied ` | ` array< `[` UntiedEnd `](#output-json-schema-type-untiedend)` > ` | Yes | The untied ends left. |
+| ` untied ` | ` array ` of ([` UntiedEnd `](#output-json-schema-type-untiedend)) | Yes | The untied ends left. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` constraints `

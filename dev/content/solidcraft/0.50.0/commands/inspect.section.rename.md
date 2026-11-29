@@ -57,7 +57,7 @@ What \`inspect.section.save\` and \`inspect.section.rename\` return.
 | ` planes ` | ` integer ` | Yes | How many planes it holds, hidden ones included. minimum: ` 0 `; format: ` "uint" ` |
 | ` section ` | ` string ` | Yes | The name the section is kept under. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `

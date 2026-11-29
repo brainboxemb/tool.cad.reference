@@ -35,11 +35,11 @@ What \`drawing.status\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` dimensions ` | ` array< `[` DimensionStatusResult `](#output-json-schema-type-dimensionstatusresult)` > ` | Yes | Each dimension, in id order. |
-| ` views ` | ` array< `[` ViewStatusResult `](#output-json-schema-type-viewstatusresult)` > ` | Yes | Each view of the drawing, in id order. |
+| ` dimensions ` | ` array ` of ([` DimensionStatusResult `](#output-json-schema-type-dimensionstatusresult)) | Yes | Each dimension, in id order. |
+| ` views ` | ` array ` of ([` ViewStatusResult `](#output-json-schema-type-viewstatusresult)) | Yes | Each view of the drawing, in id order. |
 | ` waiting ` | ` integer ` | Yes | How many views are out of date on the sheet page. An automatic drawing's scenes and exports draw from the model at once and don't change it. minimum: ` 0 `; format: ` "uint" ` |
 | ` held ` | ` boolean ` | No | A deferred drawing: its views and dimensions out of date wait for \`drawing.update\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` dimensions `

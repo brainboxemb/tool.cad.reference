@@ -29,9 +29,9 @@ Simulates the hanging item for a time, optionally with a point of it held by the
 
 ### Structure: ` grab `
 
-- ` point ` — ` array< `` number `` > ` (required in this object): Where the pointer took the chain, \[x, y, z\] in mm; minItems: ` 3 `; maxItems: ` 3 `
+- ` point ` — ` array ` of (` number `) (required in this object): Where the pointer took the chain, \[x, y, z\] in mm; minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
-- ` target ` — ` array< `` number `` > ` (required in this object): Where the pointer is now, \[x, y, z\] in mm; minItems: ` 3 `; maxItems: ` 3 `
+- ` target ` — ` array ` of (` number `) (required in this object): Where the pointer is now, \[x, y, z\] in mm; minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 
 ### Upstream examples (not replay-verified)

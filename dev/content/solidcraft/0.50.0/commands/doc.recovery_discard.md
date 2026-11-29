@@ -67,9 +67,9 @@ What \`doc.recovery\_discard\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` discarded ` | ` array< `` string `` > ` | Yes | The ids deleted. |
+| ` discarded ` | ` array ` of (` string `) | Yes | The ids deleted. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` discarded `

@@ -23,7 +23,7 @@ Fixes points and curves where they are, or frees them. Its reference: model\_ref
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.set_fixed" ` | Yes |  |
-| ` entities ` | ` array< `` string `` > ` | Yes | The points and curves (p\<n\>, c\<n\>) |
+| ` entities ` | ` array ` of (` string `) | Yes | The points and curves (p\<n\>, c\<n\>) |
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` fixed ` | ` boolean ` | No | Fixed; default: ` true ` |
 

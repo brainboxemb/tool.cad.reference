@@ -37,8 +37,8 @@ What \`plastic.rules\` returns.
 | --- | --- | --- | --- |
 | ` active ` | ` string \| null ` | Yes | The active rule, if any. |
 | ` assigned ` | ` object ` | Yes | Each body with a rule of its own: body name to rule name. |
-| ` rules ` | ` array< `[` RuleInfo `](#output-json-schema-type-ruleinfo)` > ` | Yes | The library's rules, as this design has edited them, then the design's own. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` rules ` | ` array ` of ([` RuleInfo `](#output-json-schema-type-ruleinfo)) | Yes | The library's rules, as this design has edited them, then the design's own. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

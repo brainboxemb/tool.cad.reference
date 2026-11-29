@@ -55,10 +55,10 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | ` body ` | ` string ` | Yes |  |
 | ` component ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` frame ` | ` string ` | Yes |  |
-| ` positions ` | ` array< `` array< `` number `` > `` > ` | Yes |  |
-| ` triangles ` | ` array< `` array< `` integer `` > `` > ` | Yes |  |
+| ` positions ` | ` array ` of (` array ` of (` number `)) | Yes |  |
+| ` triangles ` | ` array ` of (` array ` of (` integer `)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `
@@ -67,12 +67,12 @@ Required flags describe the current object only. The exact JSON Schema remains a
 
 ### Structure: ` positions `
 
-- ` Array item ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` Array item ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: format: ` "double" `
 
 ### Structure: ` triangles `
 
-- ` Array item ` — ` array< `` integer `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` Array item ` — ` array ` of (` integer `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` integer `: minimum: ` 0 `; format: ` "uint32" `
 
 ### Exact Output JSON Schema

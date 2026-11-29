@@ -36,8 +36,8 @@ The rule list and effective active name.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` active ` | ` string ` | Yes |  |
-| ` rules ` | ` array< `[` ListedRule `](#output-json-schema-type-listedrule)` > ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` rules ` | ` array ` of ([` ListedRule `](#output-json-schema-type-listedrule)) | Yes |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `

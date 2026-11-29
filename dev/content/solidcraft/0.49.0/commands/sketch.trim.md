@@ -30,11 +30,11 @@ Remove the piece between the nearest boundaries around the pick. Crossings with 
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -146,7 +146,7 @@ What \`sketch.trim\` returns.
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
 | ` created ` | [` Created `](#output-json-schema-type-created) \| ` null ` | No | Everything the call added to the sketch: \`\{points, curves, constraints, dimensions\}\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` created `
@@ -168,12 +168,12 @@ What a command added to its sketch: the ids that the sketch has now and did not 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` constraints ` | ` array< `` string `` > ` | Yes | Constraint ids, dimensions not among them. |
-| ` curves ` | ` array< `` string `` > ` | Yes | Curve ids. |
-| ` dimensions ` | ` array< `` string `` > ` | Yes | Dimension ids. |
-| ` points ` | ` array< `` string `` > ` | Yes | Point ids. |
+| ` constraints ` | ` array ` of (` string `) | Yes | Constraint ids, dimensions not among them. |
+| ` curves ` | ` array ` of (` string `) | Yes | Curve ids. |
+| ` dimensions ` | ` array ` of (` string `) | Yes | Dimension ids. |
+| ` points ` | ` array ` of (` string `) | Yes | Point ids. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` wires ` | ` array< `` string `` > ` | No | The ids of 3D curves, when the command made any. |
+| ` wires ` | ` array ` of (` string `) | No | The ids of 3D curves, when the command made any. |
 
 
 #### Output JSON Schema type TrimOutcome
@@ -185,18 +185,18 @@ What \`sketch.trim\` removed from a curve, and what became of it.
 - ` anyOf 1 ` — ` object `: Nothing crossed the curve: it went whole.
     - ` deleted ` — ` string ` (required in this object): The curve that went.
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` offset_released ` — ` array< `` string `` > `: Single-line offsets whose linked extents the trim released.
+    - ` offset_released ` — ` array ` of (` string `): Single-line offsets whose linked extents the trim released.
         - ` Array item ` — ` string `
 - ` anyOf 2 ` — ` object `: A free-form curve (a spline) was trimmed: it was replaced by pieces.
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` offset_released ` — ` array< `` string `` > `: Single-line offsets whose linked extents the trim released.
+    - ` offset_released ` — ` array ` of (` string `): Single-line offsets whose linked extents the trim released.
         - ` Array item ` — ` string `
     - ` pieces ` — ` array \| null ` (required in this object): The ids of the pieces that are left; \`null\` when nothing was left to cut at.
         - ` Array item ` — ` string `
     - ` trimmed ` — ` string ` (required in this object): The curve that was trimmed.
 - ` anyOf 3 ` — ` object `: The piece went; the curve keeps its id and the rest is joined to what cut it.
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` offset_released ` — ` array< `` string `` > `: Single-line offsets whose linked extents the trim released.
+    - ` offset_released ` — ` array ` of (` string `): Single-line offsets whose linked extents the trim released.
         - ` Array item ` — ` string `
     - ` trimmed ` — ` string ` (required in this object): The curve that was trimmed.
 

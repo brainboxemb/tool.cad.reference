@@ -43,7 +43,7 @@ Drag a sketch point or curve from where it was grabbed to a position: points and
 
 #### Input JSON Schema type DragWith
 
-` array< `` string `` > `
+` array ` of (` string `)
 
 Point and curve ids, as a list. No more than the sketch has points and curves together.
 
@@ -51,11 +51,11 @@ Point and curve ids, as a list. No more than the sketch has points and curves to
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -199,12 +199,12 @@ What \`sketch.drag\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array< `` number `` > ` | Yes | Where the grabbed position is now, for the next frame: \[x, y\]. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` at ` | ` array ` of (` number `) | Yes | Where the grabbed position is now, for the next frame: \[x, y\]. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` reached ` | ` number ` | Yes | How far the drag got: progress projected onto the requested move, 0 to 1. format: ` "double" ` |
 | ` retry ` | ` boolean ` | Yes | Whether work stopped at its budget after making progress: another frame can continue. |
 | ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` at `

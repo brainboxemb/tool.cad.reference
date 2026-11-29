@@ -72,7 +72,7 @@ What \`render.shot.duplicate\`, \`render.shot.rename\` and \`render.shot.remove\
 | ` operation ` | [` ShotOperation `](#output-json-schema-type-shotoperation) | Yes |  |
 | ` resources_preserved ` | ` boolean ` | Yes | Always true: the resources the shot uses are kept. |
 | ` source ` | ` string ` | Yes | The shot's name before the change. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

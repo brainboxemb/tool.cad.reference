@@ -50,7 +50,7 @@ What \`view.ribbon\_tabs\_only\` returns: the request echoed. The window applies
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` on ` | ` boolean \| null ` | No | The requested state; absent when the call asked to switch. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

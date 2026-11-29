@@ -37,7 +37,7 @@ A feature's id (a number) or its name.
 
 #### Input JSON Schema type OccurrencePath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 Occurrence ids from the design down to the placement. minItems: ` 1 `; maxItems: ` 64 `
 
@@ -119,7 +119,7 @@ What \`occurrence.bom\_type\` returns.
 | ` changed ` | ` boolean ` | Yes | Whether this call changed it (an undo step). |
 | ` effective ` | ` string ` | Yes | The type it counts as: its own, else its component's. |
 | ` occurrence ` | ` integer ` | Yes | The occurrence's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

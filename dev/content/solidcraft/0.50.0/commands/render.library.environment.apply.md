@@ -140,7 +140,7 @@ What \`render.library.environment.apply\` returns.
 | ` setup ` | ` object ` | Yes | The setup as saved, as the render settings commands give it. |
 | ` source_sha256 ` | ` string ` | Yes | The SHA-256 the library records for the image, in hex: the same as \`resource\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -150,7 +150,7 @@ What \`render.library.environment.apply\` returns.
 ### Structure: ` setup `
 
 - ` backend ` — ` string ` (required in this object)
-- ` background ` — ` array< `` integer `` > ` (required in this object): minItems: ` 3 `; maxItems: ` 3 `
+- ` background ` — ` array ` of (` integer `) (required in this object): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` integer `: minimum: ` 0 `; maximum: ` 255 `
 - ` camera ` — ` object ` (required in this object)
 - ` coats ` — ` not specified `

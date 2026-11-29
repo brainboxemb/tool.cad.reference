@@ -23,7 +23,7 @@ Make one new component per body, in the active component and named after the bod
 
 #### Input JSON Schema type DefinitionBodies
 
-` array< `` string `` > `
+` array ` of (` string `)
 
 1 to 1000 different body names. minItems: ` 1 `; maxItems: ` 1000 `
 
@@ -70,8 +70,8 @@ What \`component.from\_bodies\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` components ` | ` array< `[` BodyComponent `](#output-json-schema-type-bodycomponent)` > ` | Yes | The new components, in the order of \`bodies\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` components ` | ` array ` of ([` BodyComponent `](#output-json-schema-type-bodycomponent)) | Yes | The new components, in the order of \`bodies\`. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` components `

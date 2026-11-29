@@ -30,7 +30,7 @@ An occurrence by id or name (0 or \`root\`: the root), or the name of a componen
 
 #### Input JSON Schema type OccurrenceList
 
-` array< `[` OccurrenceKey `](#input-json-schema-type-occurrencekey)` > `
+` array ` of ([` OccurrenceKey `](#input-json-schema-type-occurrencekey))
 
 2 to 1000 occurrences, each by id or name. minItems: ` 2 `; maxItems: ` 1000 `
 
@@ -83,9 +83,9 @@ What \`joint.rigid\_group\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joints ` | ` array< `` integer `` > ` | Yes | The rigid joints made, by id: one for each occurrence after the first. |
+| ` joints ` | ` array ` of (` integer `) | Yes | The rigid joints made, by id: one for each occurrence after the first. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` joints `

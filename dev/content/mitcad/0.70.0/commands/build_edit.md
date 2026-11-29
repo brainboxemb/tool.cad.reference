@@ -36,7 +36,7 @@ Edits a placed part. Result: changed (offset, from, rotate, flip, detached, leng
 | ` length ` | ` number \| string \| object ` | No | Its length: a value detaches, a bind binds: a value, or \{"bind": \{"occurrence", "geometry"\}, "mode": "face"/"centre"/"through", "add"\}, or to a picked face \{"mode": "to\_face", "face": \{"occurrence", "geometry"\}, "offset"\}, or in parallel the target's \{"match": "target"\} |
 | ` lie ` | ` object ` | No | A member by two points: its lie again |
 | ` limits ` | ` object ` | No | A part that slides on another (a carriage on its rail): its travel limits again, both sent (each null for its default) |
-| ` machining ` | ` array< `` object `` > ` | No | The part's own end machining, replacing the whole list (\[\] takes it away): \[\{"end": "a"/"b", "hole": \{"diameter", "depth", "thread"\}\}\] |
+| ` machining ` | ` array ` of (` object `) | No | The part's own end machining, replacing the whole list (\[\] takes it away): \[\{"end": "a"/"b", "hole": \{"diameter", "depth", "thread"\}\}\] |
 | ` parameters ` | ` object ` | No | Other source parameters by name: values or expressions |
 | ` rotate ` | ` number \| string ` | No | Its turn about its axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | ` shared_mitre ` | ` string ` | No | On its own: the shared miter at this end with the profile end it meets, as a corner placement makes; of two profiles along sketch lines kept as the joint's condition mitre; enum: ` ["a", "b"] ` |
@@ -50,7 +50,7 @@ Edits a placed part. Result: changed (offset, from, rotate, flip, detached, leng
 - ` across ` — ` string `: enum: ` ["middle", "slot"] `
 - ` from ` — ` string `: enum: ` ["a", "b", "middle", "gap"] `
 - ` offset ` — ` number \| string `: The offset: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg")
-- ` point ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` point ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 
 ### Structure: ` joint `

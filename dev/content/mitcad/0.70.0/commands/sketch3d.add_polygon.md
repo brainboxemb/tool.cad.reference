@@ -22,12 +22,12 @@ A plane-bound regular polygon. Its reference: model\_reference \{"command": "ske
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` center ` | ` string ` \| ` array< `` number \| string `` > ` | Yes | Its centre: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
+| ` center ` | ` string ` \| ` array ` of (` number \| string `) | Yes | Its centre: an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
 | ` cmd ` | ` "sketch3d.add_polygon" ` | Yes |  |
 | ` plane ` | ` string ` \| ` object ` | Yes | The plane the shape lies on, through its first point given: a frame plane (xy, yz or zx), or a rotated plane \{"x": \[x, y, z\], "normal": \[x, y, z\]\} |
 | ` sides ` | ` integer ` | Yes | Its number of sides; minimum: ` 3 ` |
 | ` sketch ` | ` string ` | Yes | The 3D sketch (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` vertex ` | ` string ` \| ` array< `` number \| string `` > ` | Yes | Its first corner (inscribed), or a side's middle (circumscribed: a place of numbers): an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
+| ` vertex ` | ` string ` \| ` array ` of (` number \| string `) | Yes | Its first corner (inscribed), or a side's middle (circumscribed: a place of numbers): an existing point "p\<n\>", or \[x, y, z\] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model\_reference \{"section": "Point coordinates as expressions"\}) |
 | ` construction ` | ` boolean ` | No | Construction lines; default: ` false ` |
 | ` inscribed ` | ` boolean ` | No | Inscribed or circumscribed; default: ` true ` |
 | ` radius ` | ` number \| string ` | No | A driving radius of its construction circle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
@@ -36,7 +36,7 @@ A plane-bound regular polygon. Its reference: model\_reference \{"command": "ske
 ### Structure: ` center `
 
 - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-- ` oneOf 2 ` — ` array< `` number \| string `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` oneOf 2 ` — ` array ` of (` number \| string `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number \| string `
 
 ### Structure: ` plane `
@@ -49,7 +49,7 @@ A plane-bound regular polygon. Its reference: model\_reference \{"command": "ske
 ### Structure: ` vertex `
 
 - ` oneOf 1 ` — ` string `: pattern: ` "^p[0-9]+$" `
-- ` oneOf 2 ` — ` array< `` number \| string `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` oneOf 2 ` — ` array ` of (` number \| string `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number \| string `
 
 ### Upstream examples (not replay-verified)

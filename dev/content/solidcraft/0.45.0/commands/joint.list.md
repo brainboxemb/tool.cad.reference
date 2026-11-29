@@ -174,17 +174,17 @@ What \`joint.list\` returns: the solve, then every joint, motion link and joint 
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` conflicts ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes | The joints that disagree with the placement found through others. |
-| ` errors ` | ` array< `[` JointProblem `](#output-json-schema-type-jointproblem)` > ` | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
-| ` floating ` | ` array< `[` FloatingChain `](#output-json-schema-type-floatingchain)` > ` | Yes | Joint chains joined to nothing grounded (with a joint filter, only the chains holding a joint it keeps). |
-| ` joints ` | ` array< `[` ListedJoint `](#output-json-schema-type-listedjoint)` > ` | Yes | Every joint. |
-| ` links ` | ` array< `[` LinkInfo `](#output-json-schema-type-linkinfo)` > ` | Yes | Every motion link, by its index. |
-| ` origins ` | ` array< `[` ListedOrigin `](#output-json-schema-type-listedorigin)` > ` | Yes | Every named joint origin. |
+| ` conflicts ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that disagree with the placement found through others. |
+| ` errors ` | ` array ` of ([` JointProblem `](#output-json-schema-type-jointproblem)) | Yes | The joints that could not be applied (a lost origin, an expression that no longer works). |
+| ` floating ` | ` array ` of ([` FloatingChain `](#output-json-schema-type-floatingchain)) | Yes | Joint chains joined to nothing grounded (with a joint filter, only the chains holding a joint it keeps). |
+| ` joints ` | ` array ` of ([` ListedJoint `](#output-json-schema-type-listedjoint)) | Yes | Every joint. |
+| ` links ` | ` array ` of ([` LinkInfo `](#output-json-schema-type-linkinfo)) | Yes | Every motion link, by its index. |
+| ` origins ` | ` array ` of ([` ListedOrigin `](#output-json-schema-type-listedorigin)) | Yes | Every named joint origin. |
 | ` dof ` | ` array \| null ` | No | Each occurrence's remaining degrees of freedom (6 free, 0 fixed). Left out with \`quiet\`. |
 | ` fixed ` | ` array \| null ` | No | The occurrences fixed in place (grounded, or the root), by id. Left out with \`quiet\`. |
 | ` omitted ` | [` Omitted `](#output-json-schema-type-omitted) \| ` null ` | No | What the filters left out. Left out when nothing was. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` rigid_groups ` | ` array< `[` ListedRigidGroup `](#output-json-schema-type-listedrigidgroup)` > ` | No | Every rigid group: the parts an import placed, held where they are in their parents, one row however many parts it holds. Absent when there are none. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` rigid_groups ` | ` array ` of ([` ListedRigidGroup `](#output-json-schema-type-listedrigidgroup)) | No | Every rigid group: the parts an import placed, held where they are in their parents, one row however many parts it holds. Absent when there are none. |
 | ` summary ` | [` JointSummary `](#output-json-schema-type-jointsummary) \| ` null ` | No | Every joint in a few numbers, with \`summary\`. |
 
 
@@ -273,8 +273,8 @@ Joints joined to nothing grounded, which the solver places none of.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` joints ` | ` array< `` string `` > ` | Yes | Its joints, by name. Driving them moves nothing. |
-| ` occurrences ` | ` array< `` string `` > ` | Yes | The chain's occurrences, by name. |
+| ` joints ` | ` array ` of (` string `) | Yes | Its joints, by name. Driving them moves nothing. |
+| ` occurrences ` | ` array ` of (` string `) | Yes | The chain's occurrences, by name. |
 
 
 #### Output JSON Schema type JointExpressions
@@ -287,7 +287,7 @@ The expressions a joint's numbers follow, over the design's parameters.
 | --- | --- | --- | --- |
 | ` angle ` | ` string \| null ` | No | The angle's expression. |
 | ` offset ` | ` string \| null ` | No | The offset's expression. |
-| ` values ` | ` array< `` string \| null `` > ` | No | The expression of each value by index, \`null\` for a value that is a number. |
+| ` values ` | ` array ` of (` string \| null `) | No | The expression of each value by index, \`null\` for a value that is a number. |
 
 
 #### Output JSON Schema type JointFrame
@@ -298,8 +298,8 @@ A joint origin's frame in the world.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` origin ` | ` array< `` number `` > ` | Yes | The origin \[x, y, z\], in mm. minItems: ` 3 `; maxItems: ` 3 ` |
-| ` z ` | ` array< `` number `` > ` | Yes | The z axis \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | The origin \[x, y, z\], in mm. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` z ` | ` array ` of (` number `) | Yes | The z axis \[x, y, z\]. minItems: ` 3 `; maxItems: ` 3 ` |
 
 
 #### Output JSON Schema type JointKindName
@@ -332,7 +332,7 @@ Every joint in a few numbers, for an assembly too large to read row by row.
 | --- | --- | --- | --- |
 | ` by_type ` | ` object ` | Yes | How many of each type (as \`type\` names them). |
 | ` joints ` | ` integer ` | Yes | How many joints there are. minimum: ` 0 `; format: ` "uint" ` |
-| ` rigid_groups ` | ` array< `[` RigidGroupSummary `](#output-json-schema-type-rigidgroupsummary)` > ` | Yes | The rigid joints that hold components' contents together (an imported assembly's placements), one row per component: the innermost component holding both ends of each. The largest first, at most 20. |
+| ` rigid_groups ` | ` array ` of ([` RigidGroupSummary `](#output-json-schema-type-rigidgroupsummary)) | Yes | The rigid joints that hold components' contents together (an imported assembly's placements), one row per component: the innermost component holding both ends of each. The largest first, at most 20. |
 | ` suppressed ` | ` integer ` | Yes | How many are suppressed. minimum: ` 0 `; format: ` "uint" ` |
 | ` more_rigid_groups ` | [` MoreRigidGroups `](#output-json-schema-type-morerigidgroups) \| ` null ` | No | The components past the first 20 in \`rigid\_groups\`, counted. Left out when there are none. |
 
@@ -373,10 +373,10 @@ A joint as \`joint.list\` gives it.
 | ` id ` | ` integer ` | Yes | The joint, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes | Its name. |
 | ` offset ` | ` number ` | Yes | The distance from a's frame to b's along z, in mm. format: ` "double" ` |
-| ` offset_xy ` | ` array< `` number `` > ` | Yes | The offsets along a's frame x and y, in mm, before the joint's motion. minItems: ` 2 `; maxItems: ` 2 ` |
+| ` offset_xy ` | ` array ` of (` number `) | Yes | The offsets along a's frame x and y, in mm, before the joint's motion. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` suppressed ` | ` boolean ` | Yes | Whether the joint is suppressed (it places nothing). |
 | ` type ` | [` JointKindName `](#output-json-schema-type-jointkindname) | Yes | Its type. |
-| ` values ` | ` array< `[` NamedValue `](#output-json-schema-type-namedvalue)` > ` | Yes | Its values as the solver places them (after motion links), with their limits. |
+| ` values ` | ` array ` of ([` NamedValue `](#output-json-schema-type-namedvalue)) | Yes | Its values as the solver places them (after motion links), with their limits. |
 | ` visible ` | ` boolean ` | Yes | Whether the joint is shown in the viewport. |
 | ` constraint ` | ` string \| null ` | No | The assembly constraint the joint was made as (mate, flush…). Left out for a joint made as a joint. |
 | ` expressions ` | [` JointExpressions `](#output-json-schema-type-jointexpressions) | No | The expressions the joint follows. Left out when it has none. |

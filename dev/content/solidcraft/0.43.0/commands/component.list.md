@@ -59,9 +59,9 @@ What \`component.list\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` active ` | ` integer ` | Yes | The active component, by id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` components ` | ` array< `[` ComponentNode `](#output-json-schema-type-componentnode)` > ` | Yes | The design and its components. |
-| ` pending_moves ` | ` array< `` integer `` > ` | Yes | The occurrences with a move not captured yet, by id. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` components ` | ` array ` of ([` ComponentNode `](#output-json-schema-type-componentnode)) | Yes | The design and its components. |
+| ` pending_moves ` | ` array ` of (` integer `) | Yes | The occurrences with a move not captured yet, by id. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` components `
@@ -111,23 +111,23 @@ One component of \`component.list\`; the design itself is the first, with id 0.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` bodies ` | [` NamesOrCount `](#output-json-schema-type-namesorcount) | Yes | Its bodies by name; with \`compact\` their count unless \`bodies\` is true. |
-| ` children ` | ` array< `[` ChildEntry `](#output-json-schema-type-childentry)` > ` | Yes | The placements it holds. |
+| ` children ` | ` array ` of ([` ChildEntry `](#output-json-schema-type-childentry)) | Yes | The placements it holds. |
 | ` construction ` | [` NamesOrCount `](#output-json-schema-type-namesorcount) | Yes | Its construction planes, by name; with \`compact\` their count. |
 | ` features ` | [` NamesOrCount `](#output-json-schema-type-namesorcount) | Yes | Its features other than sketches and construction planes, by name; with \`compact\` their count. |
 | ` id ` | ` integer ` | Yes | The component, by id (0 is the design). minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
-| ` occurrences ` | ` array< `[` PlacementEntry `](#output-json-schema-type-placemententry)` > ` | Yes | Where it is placed. |
+| ` occurrences ` | ` array ` of ([` PlacementEntry `](#output-json-schema-type-placemententry)) | Yes | Where it is placed. |
 | ` parent ` | ` integer \| null ` | Yes | The component it is in; null for the design. minimum: ` 0 `; format: ` "uint64" ` |
 | ` sketches ` | [` NamesOrCount `](#output-json-schema-type-namesorcount) | Yes | Its sketches, by name; with \`compact\` their count. |
 
 
 #### Output JSON Schema type NamesOrCount
 
-` array< `` string `` > ` \| ` integer `
+` array ` of (` string `) \| ` integer `
 
 Names, or with \`compact\` how many there are.
 
-- ` anyOf 1 ` — ` array< `` string `` > `
+- ` anyOf 1 ` — ` array ` of (` string `)
     - ` Array item ` — ` string `
 - ` anyOf 2 ` — ` integer `: minimum: ` 0 `; format: ` "uint" `
 
@@ -153,7 +153,7 @@ A placement as \`component.list\` shows it, in full.
 | ` id ` | ` integer ` | Yes | The occurrence, by id. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string ` | Yes |  |
 | ` parent ` | ` integer ` | Yes | The component it sits in, by id (0 is the design). minimum: ` 0 `; format: ` "uint64" ` |
-| ` transform ` | ` array< `` array< `` number `` > `` > ` | Yes | Its placement in its parent, as a 4×4 matrix. minItems: ` 4 `; maxItems: ` 4 ` |
+| ` transform ` | ` array ` of (` array ` of (` number `)) | Yes | Its placement in its parent, as a 4×4 matrix. minItems: ` 4 `; maxItems: ` 4 ` |
 
 
 ### Exact Output JSON Schema

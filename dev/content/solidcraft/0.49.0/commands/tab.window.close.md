@@ -60,7 +60,7 @@ The views a closed window returned to the main window, in strip order.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` returned ` | ` array< `` integer `` > ` | Yes |  |
+| ` returned ` | ` array ` of (` integer `) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

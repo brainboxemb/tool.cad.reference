@@ -35,9 +35,9 @@ What \`pointcloud.list\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` clouds ` | ` array< `[` PointCloudInfo `](#output-json-schema-type-pointcloudinfo)` > ` | Yes | Every point cloud in the design. |
+| ` clouds ` | ` array ` of ([` PointCloudInfo `](#output-json-schema-type-pointcloudinfo)) | Yes | Every point cloud in the design. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` clouds `
@@ -77,14 +77,14 @@ One point cloud, as the design keeps it.
 | ` color_range ` | ` array \| null ` | Yes | The colour ramp's range now, exact over what the filters keep; null when it is not a ramp. minItems: ` 2 `; maxItems: ` 2 ` |
 | ` colored ` | ` boolean ` | Yes | Whether the file carries a colour of each point. |
 | ` file ` | ` string ` | Yes | The file it was read from (its name only). |
-| ` filters ` | ` array< `[` PointCloudFilter `](#output-json-schema-type-pointcloudfilter)` > ` | Yes | The filters on its properties: only what every filter keeps is shown. |
+| ` filters ` | ` array ` of ([` PointCloudFilter `](#output-json-schema-type-pointcloudfilter)) | Yes | The filters on its properties: only what every filter keeps is shown. |
 | ` height_auto ` | ` boolean ` | Yes | Whether the ramp's range is worked out from the points. |
 | ` height_range ` | ` array \| null ` | Yes | The ramp's own range, or the automatic one by height; null when it is worked out. minItems: ` 2 `; maxItems: ` 2 ` |
-| ` matrix ` | ` array< `` number `` > ` | Yes | Where the cloud sits: a rigid row-major 3×4 matrix, 12 numbers, row by row. |
+| ` matrix ` | ` array ` of (` number `) | Yes | Where the cloud sits: a rigid row-major 3×4 matrix, 12 numbers, row by row. |
 | ` name ` | ` string ` | Yes | Its name in the design. |
 | ` point_size ` | ` number ` | Yes | Size of a point on screen (pixels). format: ` "double" ` |
 | ` points ` | ` integer ` | Yes | How many points it has now. minimum: ` 0 `; format: ` "uint" ` |
-| ` properties ` | ` array< `[` PointCloudProperty `](#output-json-schema-type-pointcloudproperty)` > ` | Yes | The properties the file carries, the point coordinates first. |
+| ` properties ` | ` array ` of ([` PointCloudProperty `](#output-json-schema-type-pointcloudproperty)) | Yes | The properties the file carries, the point coordinates first. |
 | ` segments ` | ` integer ` | Yes | How many segments it has. minimum: ` 0 `; format: ` "uint" ` |
 | ` source ` | ` string ` | Yes | The path \`pointcloud.reload\` reads it again from; empty when the file was not kept. |
 | ` source_points ` | ` integer ` | Yes | How many points the file had (more than \`points\` when the cloud was thinned coming in). minimum: ` 0 `; format: ` "uint64" ` |

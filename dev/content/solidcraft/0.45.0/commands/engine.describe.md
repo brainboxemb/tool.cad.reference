@@ -53,7 +53,7 @@ What \`engine.describe\` returns.
 | ` label ` | ` string ` | Yes |  |
 | ` output ` | ` not specified ` | Yes | The successful result's JSON Schema, or \`null\` when not described yet. |
 | ` params ` | ` string ` | Yes | The command's parameter documentation, as prose. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

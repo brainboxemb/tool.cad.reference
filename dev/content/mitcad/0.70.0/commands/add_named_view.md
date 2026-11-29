@@ -23,10 +23,10 @@ Saves a camera as a named view. Result: name. Its reference: model\_reference \{
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "add_named_view" ` | Yes |  |
-| ` eye ` | ` array< `` number `` > ` | Yes | Where the camera is, mm; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` eye ` | ` array ` of (` number `) | Yes | Where the camera is, mm; minItems: ` 3 `; maxItems: ` 3 ` |
 | ` height ` | ` number ` | Yes | The height the view shows, mm; exclusiveMinimum: ` 0 ` |
-| ` target ` | ` array< `` number `` > ` | Yes | What it looks at, mm; minItems: ` 3 `; maxItems: ` 3 ` |
-| ` up ` | ` array< `` number `` > ` | Yes | Its up direction; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` target ` | ` array ` of (` number `) | Yes | What it looks at, mm; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` up ` | ` array ` of (` number `) | Yes | Its up direction; minItems: ` 3 `; maxItems: ` 3 ` |
 | ` name ` | ` string ` | No | Its name; the next free NamedView\<n\> when left out |
 | ` perspective ` | ` boolean ` | No | A perspective view (else orthographic); default: ` false ` |
 | ` replace ` | ` boolean ` | No | Replace a view of the same name instead of refusing; default: ` false ` |

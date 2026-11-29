@@ -148,7 +148,7 @@ What \`render.export\` returns.
 | ` path ` | ` string ` | Yes | The file written, as given. |
 | ` presentation ` | ` object \| null ` | Yes | How a regraded image was presented, as the render crate describes it, or \`null\` for an image rendered directly. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

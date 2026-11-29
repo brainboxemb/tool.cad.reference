@@ -119,7 +119,7 @@ What \`file.save\` and \`file.save\_as\` return.
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` kept_format ` | ` string \| null ` | No | A file a newer SolidCraft saved: the format number it keeps. |
 | ` not_kept ` | ` array \| null ` | No | A newer file: what could not be kept, one item each, when something could not. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` signature ` | [` SignedSave `](#output-json-schema-type-signedsave) \| ` null ` | No | With \`sign: true\`: who signed the file that was written. |
 | ` warnings ` | ` array \| null ` | No | Save notices shown in the desktop app, including an omitted model cache. |
 

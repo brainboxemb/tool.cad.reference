@@ -35,7 +35,7 @@ The result of \`note.list\`.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` notes ` | ` array< `[` NoteItem `](#output-json-schema-type-noteitem)` > ` | Yes |  |
+| ` notes ` | ` array ` of ([` NoteItem `](#output-json-schema-type-noteitem)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -53,7 +53,7 @@ One note as \`note.list\` returns it.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` anchor ` | ` array< `` number `` > ` | Yes | The anchor point \`\[x, y, z\]\` (mm). minItems: ` 3 `; maxItems: ` 3 ` |
+| ` anchor ` | ` array ` of (` number `) | Yes | The anchor point \`\[x, y, z\]\` (mm). minItems: ` 3 `; maxItems: ` 3 ` |
 | ` hidden ` | ` boolean ` | Yes |  |
 | ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
 | ` text ` | ` string ` | Yes |  |

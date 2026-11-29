@@ -29,19 +29,19 @@ Find the pairs of solid bodies that share volume, in world placement, and how mu
 
 ### Structure: ` exclude_pairs `
 
-- ` Array item ` — ` array< `[` PartRef `](#input-json-schema-type-partref)` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` Array item ` — ` array ` of ([` PartRef `](#input-json-schema-type-partref)): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — [` PartRef `](#input-json-schema-type-partref)
 
 ### Referenced types
 
 #### Input JSON Schema type NameList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names (at most 10000).
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 #### Input JSON Schema type PartRef
@@ -146,7 +146,7 @@ What \`inspect.interference\` returns.
 | ` budget_s ` | ` number ` | Yes | The time budget, in seconds. format: ` "double" ` |
 | ` checked ` | ` integer ` | Yes | How many solid bodies were checked. minimum: ` 0 `; format: ` "uint" ` |
 | ` count ` | ` integer ` | Yes | How many: 0 isn't "no overlap" while \`unchecked\` lists pairs. minimum: ` 0 `; format: ` "uint" ` |
-| ` interferences ` | ` array< `[` PlacedOverlap `](#output-json-schema-type-placedoverlap)` > ` | Yes | The pairs that share volume, with the volume, its surface area, its box and its centre. |
+| ` interferences ` | ` array ` of ([` PlacedOverlap `](#output-json-schema-type-placedoverlap)) | Yes | The pairs that share volume, with the volume, its surface area, its box and its centre. |
 | ` ms ` | ` number ` | Yes | The time the whole call took, in ms. format: ` "double" ` |
 | ` pairs_candidate ` | ` integer ` | Yes | The pairs whose boxes overlap. minimum: ` 0 `; format: ` "uint" ` |
 | ` pairs_cleared ` | ` integer ` | Yes | Of those, the pairs cleared by their meshes, without a boolean. minimum: ` 0 `; format: ` "uint" ` |
@@ -154,13 +154,13 @@ What \`inspect.interference\` returns.
 | ` pairs_intersected ` | ` integer ` | Yes | The pairs intersected exactly. minimum: ` 0 `; format: ` "uint" ` |
 | ` pairs_not_checked ` | ` integer ` | Yes | The pairs not finished within the time budget. minimum: ` 0 `; format: ` "uint" ` |
 | ` skipped_pairs ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint" ` |
-| ` slowest ` | ` array< `[` PairTime `](#output-json-schema-type-pairtime)` > ` | Yes | The slowest pairs, at most 8, slowest first. |
+| ` slowest ` | ` array ` of ([` PairTime `](#output-json-schema-type-pairtime)) | Yes | The slowest pairs, at most 8, slowest first. |
 | ` tessellate_ms ` | ` number ` | Yes | format: ` "double" ` |
 | ` threads ` | ` integer ` | Yes | The worker threads the exact checks ran on; 0: on the calling thread. minimum: ` 0 `; format: ` "uint" ` |
 | ` truncated ` | ` boolean ` | Yes | Whether more than 20000 pairs had overlapping boxes, so \`skipped\_pairs\` were left out. |
-| ` unchecked ` | ` array< `[` PlacedUnchecked `](#output-json-schema-type-placedunchecked)` > ` | Yes | The pairs that couldn't be checked, with the reason (a boolean that failed, or the time budget ran out), and each mesh body (\`b\` is then \`null\`). |
+| ` unchecked ` | ` array ` of ([` PlacedUnchecked `](#output-json-schema-type-placedunchecked)) | Yes | The pairs that couldn't be checked, with the reason (a boolean that failed, or the time budget ran out), and each mesh body (\`b\` is then \`null\`). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` interferences `
@@ -189,8 +189,8 @@ A box, by its corners.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` max ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` min ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` max ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` min ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -219,8 +219,8 @@ Where a body of a reported pair sits in the assembly: in an assembly of copies, 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` component ` | ` string ` | Yes | The component the body is in ("" at the top level). |
-| ` path ` | ` array< `` string `` > ` | Yes | The occurrences it is placed through, from the top: their names. |
-| ` path_ids ` | ` array< `` integer `` > ` | Yes | The same occurrences' ids. |
+| ` path ` | ` array ` of (` string `) | Yes | The occurrences it is placed through, from the top: their names. |
+| ` path_ids ` | ` array ` of (` integer `) | Yes | The same occurrences' ids. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 
@@ -238,7 +238,7 @@ A pair that shares volume, and where each body sits in the assembly.
 | ` b ` | ` string ` | Yes |  |
 | ` b_part ` | [` PartPlace `](#output-json-schema-type-partplace) | Yes |  |
 | ` bbox ` | [` OverlapBounds `](#output-json-schema-type-overlapbounds) | Yes |  |
-| ` center ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` center ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` volume_mm3 ` | ` number ` | Yes | The volume they share (mm³). format: ` "double" ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 

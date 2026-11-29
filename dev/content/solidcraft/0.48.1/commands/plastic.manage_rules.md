@@ -305,13 +305,13 @@ What \`plastic.manage\_rules\` returns: the rule made or edited, with the active
 - ` anyOf 1 ` — ` object `
     - ` active ` — ` string \| null ` (required in this object): The active rule, if any.
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array< `` string `` > `: In the warn parameter-check mode: what the call's parameters got wrong.
+    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
         - ` Array item ` — ` string `
     - ` rule ` — [` RuleInfo `](#output-json-schema-type-ruleinfo) (required in this object)
 - ` anyOf 2 ` — ` object `
     - ` deleted ` — ` string ` (required in this object)
     - ` finished_sketch ` — ` string `: Name of the sketch finished before this edit started.
-    - ` param_warnings ` — ` array< `` string `` > `: In the warn parameter-check mode: what the call's parameters got wrong.
+    - ` param_warnings ` — ` array ` of (` string `): In the warn parameter-check mode: what the call's parameters got wrong.
         - ` Array item ` — ` string `
 
 ### Referenced types

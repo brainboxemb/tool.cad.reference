@@ -25,7 +25,7 @@ Set the display order of a Browser folder. An item that sits in a group belongs 
 
 #### Input JSON Schema type OrderEntries
 
-` array< `` string ` \| ` integer `` > `
+` array ` of (` string ` \| ` integer `)
 
 Item keys (strings) and top-level group ids (numbers); a number is always a group. minItems: ` 0 `; maxItems: ` 10000 `
 
@@ -114,7 +114,7 @@ What \`browser.order\` returns: nothing but the warnings.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -31,7 +31,7 @@ A component's id; 0 is the design. minimum: ` 0 `
 
 #### Input JSON Schema type FoldPath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 A placement, by the occurrence ids from the design down. minItems: ` 1 `; maxItems: ` 64 `
 
@@ -84,10 +84,10 @@ What \`browser.expand\_all\` and \`browser.collapse\_all\` return: which Browser
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` closed_by_default ` | ` array< `` string `` > ` | Yes | Tree keys of the rows that start closed (Origin, Named Views, Features…), sorted. |
+| ` closed_by_default ` | ` array ` of (` string `) | Yes | Tree keys of the rows that start closed (Origin, Named Views, Features…), sorted. |
 | ` open ` | ` boolean ` | Yes | True after \`browser.expand\_all\`, false after \`browser.collapse\_all\`. |
-| ` open_by_default ` | ` array< `` string `` > ` | Yes | Tree keys of the rows that start open, sorted. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` open_by_default ` | ` array ` of (` string `) | Yes | Tree keys of the rows that start open, sorted. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` closed_by_default `

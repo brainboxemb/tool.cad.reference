@@ -17,7 +17,7 @@ An image request. With \`progressive: true\` it is the GPU form, without it the 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` adaptive ` | ` object \| null ` | No | GPU: adaptive sampling: \`pilot\_samples\`, \`min\_samples\`, \`relative\_error\`, \`absolute\_error\` and \`coverage\_error\`. Default: none, the same samples for every pixel. |
-| ` aging ` | ` array< `` object `` > ` | No | Aging layers for the bodies, at most 8: with \`integrator: raytrace\` on the CPU, or on the GPU with \`progressive: true\`; the raster executor refuses them. Default: none. maxItems: ` 8 ` |
+| ` aging ` | ` array ` of (` object `) | No | Aging layers for the bodies, at most 8: with \`integrator: raytrace\` on the CPU, or on the GPU with \`progressive: true\`; the raster executor refuses them. Default: none. maxItems: ` 8 ` |
 | ` backdrop ` | ` object \| null ` | No | GPU: a gradient behind the product, as Regrade Linear Master's \`presentation\` takes it. Default: none. |
 | ` caustics ` | ` object \| null ` | No | GPU: photon caustics: \`photons\`, \`radius\_mm\`, \`max\_depth\`, \`seed\` and the optional \`area\_lights\`, \`environment\`, \`guided\_emission\` and \`refresh\_per\_pass\`. Default: none. |
 | ` clamp_indirect ` | ` number \| null ` | No | GPU: cap each contribution from the first bounce on at this value, from 0.000001 to 1000000, keeping its hue. Biased. Without \`progressive: true\`, only \`null\`. Default: none. |
@@ -733,7 +733,7 @@ How a denoised image is filtered.
 | ` passes ` | ` integer ` | Yes | How many passes the filter makes, 1 to 3. minimum: ` 0 `; format: ` "uint32" ` |
 | ` raw_linear_accumulator_preserved ` | ` boolean ` | Yes | Always true: the unfiltered linear image is kept. |
 | ` settings ` | ` object ` | Yes | The denoise settings, as the render crate gives them. |
-| ` steps ` | ` array< `` integer `` > ` | Yes | Each pass's step between taps, in pixels: 1, 2 and 4. |
+| ` steps ` | ` array ` of (` integer `) | Yes | Each pass's step between taps, in pixels: 1, 2 and 4. |
 | ` backend ` | ` string \| null ` | No | For CPU ray tracing: \`native\_cpu\`. |
 | ` checkpoints ` | ` string \| null ` | No | For CPU ray tracing: which checkpoint images are filtered, in words. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
@@ -750,7 +750,7 @@ Check Render Request for a GPU request (\`progressive: true\`).
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` admission ` | ` object ` | Yes | The cost the job was admitted with (triangles, scratch and total bytes, and the host's memory where it has one), as the render crate gives it. |
-| ` dielectric_boundaries ` | ` array< `` string `` > ` | Yes | The glass shapes the executor refracts through: \`thin\_sheet\`, \`closed\_box\` and \`closed\_mesh\`. Empty for an executor without glass, and for a runtime request without it. |
+| ` dielectric_boundaries ` | ` array ` of (` string `) | Yes | The glass shapes the executor refracts through: \`thin\_sheet\`, \`closed\_box\` and \`closed\_mesh\`. Empty for an executor without glass, and for a runtime request without it. |
 | ` environment ` | ` object \| null ` | Yes | The environment's metadata, as the render crate gives it: an HDR's, or for a GPU request also a gradient sky's. \`null\` without one, and for a CPU sky or constant environment, which are in \`request\`. |
 | ` host ` | ` string ` | Yes | The image host that would run it: \`native\_worker\` or \`cooperative\`. |
 | ` options ` | ` object ` | Yes | The job's options, as the render crate gives them. |
@@ -766,7 +766,7 @@ Check Render Request for a GPU request (\`progressive: true\`).
 | ` denoising ` | [` Denoising `](#output-json-schema-type-denoising) \| ` null ` | No | With denoising on: how the image is denoised. Left out otherwise. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` indirect_clamp ` | [` IndirectClamp `](#output-json-schema-type-indirectclamp) \| ` null ` | No | With \`clamp\_indirect\`: how indirect light is clamped. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 #### Output JSON Schema type IndirectClamp
@@ -796,10 +796,10 @@ Check Render Request for a runtime request (raster or CPU ray tracing).
 | ` admission ` | ` object ` | Yes | The cost the job was admitted with (triangles, scratch and total bytes, and the host's memory where it has one), as the render crate gives it. |
 | ` cpu_budget ` | ` string ` | Yes | The CPU resource profile: \`compact\`, \`studio\` or \`workstation\`. Always \`compact\` for a raster request. |
 | ` cpu_limits ` | ` object ` | Yes | That profile's image, geometry, memory and work limits, as the render crate gives them. |
-| ` dielectric_boundaries ` | ` array< `` string `` > ` | Yes | The glass shapes the executor refracts through: \`thin\_sheet\`, \`closed\_box\` and \`closed\_mesh\`. Empty for an executor without glass, and for a runtime request without it. |
+| ` dielectric_boundaries ` | ` array ` of (` string `) | Yes | The glass shapes the executor refracts through: \`thin\_sheet\`, \`closed\_box\` and \`closed\_mesh\`. Empty for an executor without glass, and for a runtime request without it. |
 | ` environment ` | ` object \| null ` | Yes | The environment's metadata, as the render crate gives it: an HDR's, or for a GPU request also a gradient sky's. \`null\` without one, and for a CPU sky or constant environment, which are in \`request\`. |
 | ` host ` | ` string ` | Yes | The image host that would run it: \`native\_worker\` or \`cooperative\`. |
-| ` ignored_controls ` | ` array< `` string `` > ` | Yes | The setup's controls the raster image executor leaves out: \`exposure\_ev\`, \`environment\_rotation\` and \`environment\_intensity\`, those not at their neutral value. Empty for CPU ray tracing, which refuses them. |
+| ` ignored_controls ` | ` array ` of (` string `) | Yes | The setup's controls the raster image executor leaves out: \`exposure\_ev\`, \`environment\_rotation\` and \`environment\_intensity\`, those not at their neutral value. Empty for CPU ray tracing, which refuses them. |
 | ` refraction ` | ` boolean ` | Yes | Whether glass in the scene refracts. |
 | ` request ` | ` object ` | Yes | The image request the job would run, as the render crate gives it. |
 | ` resolved ` | ` object ` | Yes | The backend and executor the request resolved to, with the image's size and format, as the render crate gives them. |
@@ -812,7 +812,7 @@ Check Render Request for a runtime request (raster or CPU ray tracing).
 | ` coats ` | ` array \| null ` | No | The setup's clear coats, as saved. Left out without any. |
 | ` denoising ` | [` Denoising `](#output-json-schema-type-denoising) \| ` null ` | No | With denoising on: how the image is denoised. Left out otherwise. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Exact Output JSON Schema

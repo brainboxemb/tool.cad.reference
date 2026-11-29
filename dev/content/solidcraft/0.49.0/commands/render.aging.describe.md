@@ -37,15 +37,15 @@ What \`render.aging.describe\` returns: the surface aging presets and what aging
 | --- | --- | --- | --- |
 | ` airborne ` | ` string ` | Yes | What to use for dust in the air instead. |
 | ` coordinate_space ` | ` string ` | Yes | The space the aging patterns are laid out in. |
-| ` limitations ` | ` array< `` string `` > ` | Yes |  |
+| ` limitations ` | ` array ` of (` string `) | Yes |  |
 | ` maximum_layers ` | ` integer ` | Yes | The most aging layers one job stacks. minimum: ` 0 `; format: ` "uint32" ` |
 | ` order ` | ` string ` | Yes | The order the layers apply in. |
-| ` preserves ` | ` array< `` string `` > ` | Yes | What aging never changes. |
-| ` presets ` | ` array< `` object `` > ` | Yes | One preset layer for each kind of aging. |
+| ` preserves ` | ` array ` of (` string `) | Yes | What aging never changes. |
+| ` presets ` | ` array ` of (` object `) | Yes | One preset layer for each kind of aging. |
 | ` storage ` | ` string ` | Yes | Where a render job keeps its aging stack. |
 | ` target ` | ` string ` | Yes | Which bodies a layer may apply to. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` limitations `

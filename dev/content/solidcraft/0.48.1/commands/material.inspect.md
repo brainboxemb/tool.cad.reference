@@ -70,7 +70,7 @@ What \`material.inspect\` returns. Unlike \[\`MaterialReply\`\], \`physical\_car
 | ` user ` | ` boolean ` | Yes | Whether this design defines it (\`false\`: a built-in material). |
 | ` density_comparison ` | [` DensityComparison `](#output-json-schema-type-densitycomparison) \| ` null ` | No | How the card's measured density compares with the assigned one, when the card gives one. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` physical_validation ` | [` CardValidation `](#output-json-schema-type-cardvalidation) \| ` null ` | No | The card's check, when it has a card. |
 
 
@@ -119,11 +119,11 @@ What checking a card found.
 | ` analysis_solver_available ` | ` boolean ` | Yes | Always false: there is no analysis solver. |
 | ` isotropic_moduli ` | [` CardModuli `](#output-json-schema-type-cardmoduli) \| ` null ` | Yes | The shear and bulk moduli an isotropic card's numbers imply. |
 | ` missing_condition_fields ` | ` object ` | Yes | Per property kind: the condition fields it lacks. |
-| ` property_kinds ` | ` array< `` string `` > ` | Yes | The kinds of property the card gives. |
+| ` property_kinds ` | ` array ` of (` string `) | Yes | The kinds of property the card gives. |
 | ` rendering_properties_available ` | ` boolean ` | Yes | Always false: a card holds no rendering properties. |
 | ` schema_version ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
-| ` source_review_required ` | ` array< `` string `` > ` | Yes | The sources the card's properties cite, which still need review. |
-| ` unspecified_conditions ` | ` array< `` string `` > ` | Yes | The property kinds given without every condition they hold at (temperature, state, and moisture for wood or strain rate for polymers). |
+| ` source_review_required ` | ` array ` of (` string `) | Yes | The sources the card's properties cite, which still need review. |
+| ` unspecified_conditions ` | ` array ` of (` string `) | Yes | The property kinds given without every condition they hold at (temperature, state, and moisture for wood or strain rate for polymers). |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

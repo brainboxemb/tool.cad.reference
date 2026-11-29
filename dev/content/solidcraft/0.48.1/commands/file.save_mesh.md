@@ -51,12 +51,12 @@ Save bodies as a mesh file: binary or ASCII STL, 3MF, or 3MF with a face tag on 
 
 #### Input JSON Schema type MeshBodies
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A body name, or a list of body names (at most 10000).
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 #### Input JSON Schema type MeshFormat
@@ -294,13 +294,13 @@ What \`file.save\_mesh\` returns.
 | ` format ` | ` string ` | Yes | The format written: StlBinary, StlAscii, ThreeMf or ThreeMfTagged. |
 | ` path ` | ` string ` | Yes | The file written, as given. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
-| ` print_faces ` | ` array< `` string `` > ` | No | With \`slicer\` or \`lay\_on\_print\_faces\` only: the bodies that were saved laid on their print face. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` print_faces ` | ` array ` of (` string `) | No | With \`slicer\` or \`lay\_on\_print\_faces\` only: the bodies that were saved laid on their print face. |
 | ` slicer ` | ` string \| null ` | No | The slicer's name: the file was opened there. |
 | ` slicer_error ` | ` string \| null ` | No | Why the program would not open the file. The file is saved either way. |
 | ` slicer_timeout ` | ` string \| null ` | No | The slicer's name: it was started but was not ready within 10 seconds, so the file was not sent. The file is saved. |
 | ` starting ` | ` string \| null ` | No | The slicer's name: the slicer had to be started first and was not ready (never for \`file.save\_mesh\`, which waits for it). |
-| ` warnings ` | ` array< `` string `` > ` | No | With \`slicer\` or \`lay\_on\_print\_faces\` only: a warning for each body that has a print face but was saved as it lies, and for each face the mesh path left short of its smallest angle or chord tolerance (led by its body's name). |
+| ` warnings ` | ` array ` of (` string `) | No | With \`slicer\` or \`lay\_on\_print\_faces\` only: a warning for each body that has a print face but was saved as it lies, and for each face the mesh path left short of its smallest angle or chord tolerance (led by its body's name). |
 
 
 ### Structure: ` param_warnings `

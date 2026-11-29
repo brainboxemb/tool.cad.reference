@@ -36,9 +36,9 @@ The rule list and effective active name.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` active ` | ` string ` | Yes |  |
-| ` rules ` | ` array< `[` ListedRule `](#output-json-schema-type-listedrule)` > ` | Yes |  |
+| ` rules ` | ` array ` of ([` ListedRule `](#output-json-schema-type-listedrule)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` param_warnings `

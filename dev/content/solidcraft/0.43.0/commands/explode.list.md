@@ -35,8 +35,8 @@ What \`explode.list\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` views ` | ` array< `[` ExplodedViewInfo `](#output-json-schema-type-explodedviewinfo)` > ` | Yes |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` views ` | ` array ` of ([` ExplodedViewInfo `](#output-json-schema-type-explodedviewinfo)) | Yes |  |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -58,7 +58,7 @@ An exploded view, as the design saves it.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` id ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint64" ` |
-| ` moves ` | ` array< `` array<not specified> `` > ` | Yes | \[occurrence id, translation in mm\] pairs. |
+| ` moves ` | ` array ` of (` array<not specified> `) | Yes | \[occurrence id, translation in mm\] pairs. |
 | ` name ` | ` string ` | Yes |  |
 
 

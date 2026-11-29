@@ -130,7 +130,7 @@ What \`sketch.drag\_end\` returns.
 | --- | --- | --- | --- |
 | ` constraint ` | ` not specified ` | Yes | What the constraint command returned; \`\{"error": message\}\` when it could not be added (it is not kept); null when no constraint was given. |
 | ` sketch ` | [` SketchSolve `](#output-json-schema-type-sketchsolve) \| ` null ` | Yes | The sketch's solve; null when it was not solved again. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

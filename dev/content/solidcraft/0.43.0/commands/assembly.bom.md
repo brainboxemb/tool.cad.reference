@@ -18,7 +18,7 @@ The bill of materials below a component: its parts, counted through subassemblie
 | --- | --- | --- | --- |
 | ` component ` | ` number \| string \| null ` | No | The component, by id or name (default: the design). default: ` null ` |
 | ` format ` | ` string \| null ` | No | With \`path\`: \`csv\` or \`json\`, in any case (default: from the path's extension). default: ` null ` |
-| ` group_by ` | ` enum ` \| ` array< `` enum `` > ` \| ` null ` | No |  |
+| ` group_by ` | ` enum ` \| ` array ` of (` enum `) \| ` null ` | No |  |
 | ` group_children ` | ` boolean \| null ` | No | A component with a part number is one row, the parts placed inside it listed under it as \`children\` rather than as rows of their own (default false). default: ` null ` |
 | ` levels ` | ` enum ` | No | \`flat\` (the default): every part at any depth, counted through its subassemblies; \`top\`: the component's direct children, subassemblies as one row each. default: ` null `; enum: ` ["flat", "top", null] ` |
 | ` path ` | ` string \| null ` | No | Also write the bill of materials to this \`.csv\` or \`.json\` file (children as items 1.1, 1.2…). default: ` null ` |
@@ -26,9 +26,9 @@ The bill of materials below a component: its parts, counted through subassemblie
 
 ### Structure: ` group_by `
 
-- ` anyOf 1 ` — ` enum ` \| ` array< `` enum `` > `: What makes two components one row: part\_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list.
+- ` anyOf 1 ` — ` enum ` \| ` array ` of (` enum `): What makes two components one row: part\_number (the default; components without a part number get a row per definition) or definition, as a word or a one-item list.
     - ` anyOf 1 ` — ` enum `: enum: ` ["part_number", "definition"] `
-    - ` anyOf 2 ` — ` array< `` enum `` > `: minItems: ` 1 `; maxItems: ` 1 `
+    - ` anyOf 2 ` — ` array ` of (` enum `): minItems: ` 1 `; maxItems: ` 1 `
         - ` Array item ` — ` enum `: enum: ` ["part_number", "definition"] `
 - ` anyOf 2 ` — ` null `
 
@@ -126,13 +126,13 @@ What \`assembly.bom\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` component ` | ` integer ` | Yes | The component listed, by id (0: the design). minimum: ` 0 `; format: ` "uint64" ` |
-| ` group_by ` | ` array< `` string `` > ` | Yes | \`\["part\_number"\]\` or \`\["definition"\]\`. |
+| ` group_by ` | ` array ` of (` string `) | Yes | \`\["part\_number"\]\` or \`\["definition"\]\`. |
 | ` group_children ` | ` boolean ` | Yes |  |
 | ` levels ` | ` string ` | Yes | \`flat\` or \`top\`. |
-| ` rows ` | ` array< `[` BomRow `](#output-json-schema-type-bomrow)` > ` | Yes | The rows, by part number; rows without one after them, by name. |
+| ` rows ` | ` array ` of ([` BomRow `](#output-json-schema-type-bomrow)) | Yes | The rows, by part number; rows without one after them, by name. |
 | ` total_occurrences ` | ` integer ` | Yes | How many occurrences the rows count, children included. minimum: ` 0 `; format: ` "uint64" ` |
 | ` format ` | ` string \| null ` | No | With \`path\`: \`csv\` or \`json\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` path ` | ` string \| null ` | No | With \`path\`: the file written. |
 
 
@@ -177,7 +177,7 @@ One row of a bill of materials.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` bom_type ` | ` string ` | Yes | \`normal\`, \`purchased\` or \`inseparable\`. |
-| ` components ` | ` array< `` integer `` > ` | Yes | The components' ids. |
+| ` components ` | ` array ` of (` integer `) | Yes | The components' ids. |
 | ` count ` | ` integer ` | Yes | How many are placed. minimum: ` 0 `; format: ` "uint64" ` |
 | ` definition ` | ` string ` | Yes | The components' names, \`; \` between them. |
 | ` description ` | ` string ` | Yes |  |

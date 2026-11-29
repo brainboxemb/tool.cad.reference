@@ -24,7 +24,7 @@ Make a contact set: occurrences whose bodies may touch but not pass through each
 
 #### Input JSON Schema type OccurrenceKeys
 
-` array< `` number \| string `` > `
+` array ` of (` number \| string `)
 
 Two or more occurrences, each by id (a number) or name; not the root. minItems: ` 2 `; maxItems: ` 10000 `
 
@@ -82,7 +82,7 @@ What \`contact.create\` returns.
 | --- | --- | --- | --- |
 | ` name ` | ` string ` | Yes |  |
 | ` set ` | ` integer ` | Yes | The new set's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -43,7 +43,7 @@ Move a sketch to another plane, keeping its geometry and its dimension names: an
 
 #### Input JSON Schema type AuthorPath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 Occurrence ids, outermost first: at most 64 whole numbers above 0. maxItems: ` 64 `
 
@@ -62,7 +62,7 @@ A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's
     - ` face ` — [` Point3 `](#input-json-schema-type-point3) (required in this object)
     - ` fixed ` — ` boolean `
     - ` index ` — ` integer `: Goes with \`body\`: give both or neither. minimum: ` 0 `
-    - ` path ` — ` array< `` integer `` > `: maxItems: ` 64 `
+    - ` path ` — ` array ` of (` integer `): maxItems: ` 64 `
         - ` Array item ` — ` integer `: minimum: ` 1 `
 - ` anyOf 4 ` — ` object `
     - ` origin ` — [` Point3 `](#input-json-schema-type-point3) \| ` null `
@@ -96,11 +96,11 @@ The coordinates an explicit plane \`\{origin, x\_dir, y\_dir\}\` is given in: \`
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -379,7 +379,7 @@ What \`sketch.redefine\` returns.
 | ` flip ` | [` FlipAxis `](#output-json-schema-type-flipaxis) \| ` null ` | No | When the new plane was turned half way: the in-plane axis it was turned about. |
 | ` frame ` | [` PlaneFrame `](#output-json-schema-type-planeframe) \| ` null ` | No | For an explicit plane: the coordinates it was read in. |
 | ` note ` | ` string \| null ` | No | For a world plane put into a component that is moved or turned: how it was stored. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` attachment `

@@ -16,7 +16,7 @@ Make a motion study, which drives joints along a timeline of steps: each key giv
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` keys ` | ` array< `` object `` > ` | No | The study's keys, replacing any it has (at most 1000). Each drives one value of one joint: \`joint\` by id or name, \`index\` the value (0 for a revolute's angle; default 0), and \`points\` as \[step, value\] pairs (1 to 10 000), a value being degrees for an angle and mm for a distance, or an expression. maxItems: ` 1000 ` |
+| ` keys ` | ` array ` of (` object `) | No | The study's keys, replacing any it has (at most 1000). Each drives one value of one joint: \`joint\` by id or name, \`index\` the value (0 for a revolute's angle; default 0), and \`points\` as \[step, value\] pairs (1 to 10 000), a value being degrees for an angle and mm for a distance, or an expression. maxItems: ` 1000 ` |
 | ` name ` | ` string \| null ` | No | The study's name; blank text keeps it. Default for a new one: "Motion Study" and the first number no study's name has. default: ` null ` |
 | ` steps ` | ` number ` | No | How many steps the timeline has: 1 to 100 000 (a fraction rounds). Default for a new one: 100. minimum: ` 1 `; maximum: ` 100000 `; format: ` "double" ` |
 | ` study ` | ` number \| string ` | No | A study to change, by id (a number) or name; left out, a new one is made. |
@@ -27,7 +27,7 @@ Make a motion study, which drives joints along a timeline of steps: each key giv
 - ` Array item ` — ` object `
     - ` index ` — ` integer `: minimum: ` 0 `
     - ` joint ` — ` number \| string ` (required in this object)
-    - ` points ` — ` array< `` array<not specified> `` > ` (required in this object): minItems: ` 1 `; maxItems: ` 10000 `
+    - ` points ` — ` array ` of (` array<not specified> `) (required in this object): minItems: ` 1 `; maxItems: ` 10000 `
         - ` Array item ` — ` array<not specified> `: minItems: ` 2 `
             - ` Item 1 ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
             - ` Item 2 ` — ` number ` \| ` string `
@@ -133,7 +133,7 @@ What \`motion.study\` returns: the study made or changed.
 | ` name ` | ` string ` | Yes |  |
 | ` steps ` | ` integer ` | Yes | minimum: ` 0 `; format: ` "uint32" ` |
 | ` study ` | ` integer ` | Yes | The study's id. minimum: ` 0 `; format: ` "uint64" ` |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

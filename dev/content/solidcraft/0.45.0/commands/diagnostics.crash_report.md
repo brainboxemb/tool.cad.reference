@@ -63,7 +63,7 @@ A crash report as saved, with where its files are. A report from an earlier rele
 | ` message ` | ` not specified ` | No | The internal error's message. |
 | ` minidump_path ` | ` string ` | No | Where the report's minidump is on this computer; only when it has one. |
 | ` notes ` | ` not specified ` | No | What the report could not record, and why. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` path ` | ` string ` | No | The report's folder on this computer. |
 | ` recent_commands ` | ` not specified ` | No | The commands run before it. |
 | ` replay_path ` | ` string ` | No | Where the report's replay (\`solidcraft-cli run \<replay\_path\> --in \<design\_path\>\`) is on this computer; only when it has one. |

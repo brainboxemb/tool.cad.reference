@@ -24,14 +24,14 @@ Puts cage vertices where they were dragged; undo step Drag in \<Form\>. Its refe
 | --- | --- | --- | --- |
 | ` cmd ` | ` "form.set_positions" ` | Yes |  |
 | ` form ` | ` string ` | Yes | The Form (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
-| ` positions ` | ` array< `` object `` > ` | Yes | Where each vertex goes |
+| ` positions ` | ` array ` of (` object `) | Yes | Where each vertex goes |
 | ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag; default: ` false ` |
 
 
 ### Structure: ` positions `
 
 - ` Array item ` — ` object `
-    - ` at ` — ` array< `` number `` > ` (required in this object): Where it goes, mm; minItems: ` 3 `; maxItems: ` 3 `
+    - ` at ` — ` array ` of (` number `) (required in this object): Where it goes, mm; minItems: ` 3 `; maxItems: ` 3 `
         - ` Array item ` — ` number `
     - ` vertex ` — ` integer ` (required in this object): A vertex: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them)
 

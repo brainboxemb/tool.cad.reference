@@ -41,7 +41,7 @@
 
 #### Input JSON Schema type FaceSpots
 
-` array< `[` Point3 `](#input-json-schema-type-point3) \| ` object `` > `
+` array ` of ([` Point3 `](#input-json-schema-type-point3) \| ` object `)
 
 Points in mm, one on each face: \[x, y, z\], or \{"point": \[x, y, z\], "body": name\} to say which body. maxItems: ` 10000 `
 
@@ -53,11 +53,11 @@ Points in mm, one on each face: \[x, y, z\], or \{"point": \[x, y, z\], "body": 
 
 #### Input JSON Schema type Point3
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -66,12 +66,12 @@ A point in mm: \[x, y, z\] or \{"x", "y", "z"\}.
 
 #### Input JSON Schema type StringList
 
-` string ` \| ` array< `` string `` > `
+` string ` \| ` array ` of (` string `)
 
 A name, or a list of names.
 
 - ` anyOf 1 ` — ` string `
-- ` anyOf 2 ` — ` array< `` string `` > `: maxItems: ` 10000 `
+- ` anyOf 2 ` — ` array ` of (` string `): maxItems: ` 10000 `
     - ` Array item ` — ` string `
 
 ### Exact Input JSON Schema
@@ -221,11 +221,11 @@ What \`appearance.assign\` returns: the targets, and the look they got (\`null\`
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` appearance ` | [` LookReply `](#output-json-schema-type-lookreply) \| ` null ` | Yes |  |
-| ` bodies ` | ` array< `` string `` > ` | Yes |  |
-| ` components ` | ` array< `` integer `` > ` | Yes | The components, by id. |
-| ` faces ` | ` array< `[` FaceSpot `](#output-json-schema-type-facespot)` > ` | Yes |  |
+| ` bodies ` | ` array ` of (` string `) | Yes |  |
+| ` components ` | ` array ` of (` integer `) | Yes | The components, by id. |
+| ` faces ` | ` array ` of ([` FaceSpot `](#output-json-schema-type-facespot)) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` appearance `
@@ -260,7 +260,7 @@ A face with a look of its own: its body and the point on it the look was given a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes |  |
-| ` point ` | ` array< `` number `` > ` | Yes | \`\[x, y, z\]\` in mm. minItems: ` 3 `; maxItems: ` 3 ` |
+| ` point ` | ` array ` of (` number `) | Yes | \`\[x, y, z\]\` in mm. minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

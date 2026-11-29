@@ -103,7 +103,7 @@ What \`render.result.copy\` returns. The app copies the image; a script gets its
 | --- | --- | --- | --- |
 | ` frame ` | [` Frame `](#output-json-schema-type-frame) | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

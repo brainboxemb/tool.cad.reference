@@ -29,13 +29,13 @@ Creates or replaces a table that expressions look values up in (Table.Column, XL
 
 ### Structure: ` table `
 
-- ` columns ` — ` array< `` object `` > `
+- ` columns ` — ` array ` of (` object `)
     - ` Array item ` — ` object `
         - ` name ` — ` string ` (required in this object)
         - ` unit ` — ` string ` (required in this object): Any unit a parameter takes (mm, in, deg, mm^2), "" for unitless, or Text
 - ` comment ` — ` string `: A comment; default: ` "" `
-- ` rows ` — ` array< `` array< `` number \| string \| null `` > `` > `: A cell per column: a number in the column's unit, a text, or null
-    - ` Array item ` — ` array< `` number \| string \| null `` > `
+- ` rows ` — ` array ` of (` array ` of (` number \| string \| null `)): A cell per column: a number in the column's unit, a text, or null
+    - ` Array item ` — ` array ` of (` number \| string \| null `)
         - ` Array item ` — ` number \| string \| null `
 
 ### Upstream examples (not replay-verified)

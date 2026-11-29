@@ -46,7 +46,7 @@ What the viewport display toggles answer: the flag they were given, and nothing 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` on ` | ` boolean \| null ` | No |  |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

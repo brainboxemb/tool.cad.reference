@@ -25,11 +25,11 @@ The line under a point of one sheet of the open drawing. Read-only.
 
 #### Input JSON Schema type Point2
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A sketch point in mm: \[x, y\] or \{"x", "y"\}.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 2 `; maxItems: ` 2 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 2 `; maxItems: ` 2 `
     - ` Array item ` — ` number `: exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object): exclusiveMinimum: ` -1000000000.0 `; exclusiveMaximum: ` 1000000000.0 `
@@ -113,7 +113,7 @@ What \`drawing.scene.line\` returns: the line, or null when the point names none
 | --- | --- | --- | --- |
 | ` line ` | [` LineHitResult `](#output-json-schema-type-linehitresult) \| ` null ` | Yes |  |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No |  |
+| ` param_warnings ` | ` array ` of (` string `) | No |  |
 
 
 ### Structure: ` line `
@@ -137,7 +137,7 @@ The line a point names: its view, what drew it in \`drawing.view.snapshot\`'s wo
 | --- | --- | --- | --- |
 | ` body ` | ` string ` | Yes | Its body's name in its definition. |
 | ` distance_mm ` | ` number ` | Yes | format: ` "double" ` |
-| ` occurrence ` | ` array< `` integer `` > ` | Yes | The occurrences that place its body, from the design's root. |
+| ` occurrence ` | ` array ` of (` integer `) | Yes | The occurrences that place its body, from the design's root. |
 | ` reference ` | ` boolean ` | Yes | Whether the body is a reference part. |
 | ` source ` | [` LineSourceResult `](#output-json-schema-type-linesourceresult) | Yes |  |
 | ` view ` | ` string ` | Yes |  |

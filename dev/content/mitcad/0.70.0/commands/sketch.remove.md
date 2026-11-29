@@ -23,7 +23,7 @@ Removes points, curves, texts, constraints, dimensions, patterns and offsets, wi
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "sketch.remove" ` | Yes |  |
-| ` items ` | ` array< `` string `` > ` | Yes | p\<n\>, c\<n\>, t\<n\>, k\<n\> |
+| ` items ` | ` array ` of (` string `) | Yes | p\<n\>, c\<n\>, t\<n\>, k\<n\> |
 | ` sketch ` | ` string ` | Yes | The sketch (a planar sketch's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 
 

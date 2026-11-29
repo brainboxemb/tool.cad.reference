@@ -16,8 +16,8 @@ Keep a trace as a spline in a new 3D sketch of the root component. One undo step
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` occurrence ` | ` number \| string ` \| ` array< `` integer `` > ` | Yes | The part the point is on: an occurrence's id (a number) or name (0 or "root": the root), at its first placement, or an occurrence path of ids (one instance inside sub-assemblies, at most 64). |
-| ` point ` | ` array< `` number `` > ` \| ` object ` | Yes | The traced point, in world coordinates (mm) where the parts are placed now: \[x, y, z\] or \{x, y, z\}, smaller than 1e7 mm from the origin. |
+| ` occurrence ` | ` number \| string ` \| ` array ` of (` integer `) | Yes | The part the point is on: an occurrence's id (a number) or name (0 or "root": the root), at its first placement, or an occurrence path of ids (one instance inside sub-assemblies, at most 64). |
+| ` point ` | ` array ` of (` number `) \| ` object ` | Yes | The traced point, in world coordinates (mm) where the parts are placed now: \[x, y, z\] or \{x, y, z\}, smaller than 1e7 mm from the origin. |
 | ` auto_update ` | ` boolean \| null ` | No | True: the spline follows later edits of the mechanism and of the motion. False: a fixed curve. Default: true. default: ` null ` |
 | ` from ` | [` JointValue `](#input-json-schema-type-jointvalue) | No | With \`joint\`: the value the motion starts at. |
 | ` index ` | ` integer \| null ` | No | With \`joint\`: which of its values is driven (0 for a revolute's angle), below the joint's value count. Default: 0. default: ` null `; minimum: ` 0 `; format: ` "uint64" ` |
@@ -32,12 +32,12 @@ Keep a trace as a spline in a new 3D sketch of the root component. One undo step
 ### Structure: ` occurrence `
 
 - ` anyOf 1 ` — ` number \| string `
-- ` anyOf 2 ` — ` array< `` integer `` > `: maxItems: ` 64 `
+- ` anyOf 2 ` — ` array ` of (` integer `): maxItems: ` 64 `
     - ` Array item ` — ` integer `: minimum: ` 0 `
 
 ### Structure: ` point `
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object)
@@ -615,7 +615,7 @@ What \`motion.trace.keep\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` curves ` | ` array< `` string `` > ` | Yes | The spline's curve id. |
+| ` curves ` | ` array ` of (` string `) | Yes | The spline's curve id. |
 | ` name ` | ` string ` | Yes | The new sketch's name. |
 | ` occurrence ` | ` string ` | Yes | The traced occurrence, by name ("root" for the root). |
 | ` points ` | ` integer ` | Yes | How many points the spline runs through: the samples, less those where the point stood still. minimum: ` 0 `; format: ` "uint" ` |
@@ -625,7 +625,7 @@ What \`motion.trace.keep\` returns.
 | ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | Where contact stopped the joints, or \`null\`. |
 | ` stopped_by_loop ` | [` LoopStop `](#output-json-schema-type-loopstop) \| ` null ` | Yes | Where a loop stopped the joints, or \`null\`. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` curves `

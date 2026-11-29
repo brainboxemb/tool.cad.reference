@@ -27,7 +27,7 @@ Change a contact set: its occurrences, its name, or whether it's suppressed; or 
 
 #### Input JSON Schema type OccurrenceKeys
 
-` array< `` number \| string `` > `
+` array ` of (` number \| string `)
 
 Two or more occurrences, each by id (a number) or name; not the root. minItems: ` 2 `; maxItems: ` 10000 `
 
@@ -107,7 +107,7 @@ What \`contact.edit\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

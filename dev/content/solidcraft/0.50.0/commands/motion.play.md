@@ -68,13 +68,13 @@ What \`motion.play\` returns.
 | --- | --- | --- | --- |
 | ` conflicts ` | ` integer ` | Yes | How many of the joints' conditions the solver couldn't meet. minimum: ` 0 `; format: ` "uint" ` |
 | ` moved ` | ` boolean ` | Yes | Whether any occurrence moved. |
-| ` positions ` | ` array< `[` PartPose `](#output-json-schema-type-partpose)` > ` | Yes | Where the occurrences are now: every one, or with \`quiet\` only those that moved. |
+| ` positions ` | ` array ` of ([` PartPose `](#output-json-schema-type-partpose)) | Yes | Where the occurrences are now: every one, or with \`quiet\` only those that moved. |
 | ` stopped_by_contact ` | [` ContactStop `](#output-json-schema-type-contactstop) \| ` null ` | Yes | Where contact stopped them, or \`null\`. |
 | ` stopped_by_loop ` | [` LoopStop `](#output-json-schema-type-loopstop) \| ` null ` | Yes | Where a loop stopped them, or \`null\`. |
-| ` unmoved ` | ` array< `[` UnmovedJoint `](#output-json-schema-type-unmovedjoint)` > ` | Yes | The keyed joints that can move nothing, such as a chain joined to nothing grounded. |
-| ` values ` | ` array< `[` DrivenJoint `](#output-json-schema-type-drivenjoint)` > ` | Yes | Each joint driven, with its values. |
+| ` unmoved ` | ` array ` of ([` UnmovedJoint `](#output-json-schema-type-unmovedjoint)) | Yes | The keyed joints that can move nothing, such as a chain joined to nothing grounded. |
+| ` values ` | ` array ` of ([` DrivenJoint `](#output-json-schema-type-drivenjoint)) | Yes | Each joint driven, with its values. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
@@ -181,10 +181,10 @@ A placement: its origin and axes, in world coordinates (mm).
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` origin ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` x ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` y ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
-| ` z ` | ` array< `` number `` > ` | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` origin ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` x ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` y ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
+| ` z ` | ` array ` of (` number `) | Yes | minItems: ` 3 `; maxItems: ` 3 ` |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 
 

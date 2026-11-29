@@ -66,10 +66,10 @@ What \`component.delete\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` deleted ` | ` array< `` integer `` > ` | Yes | The components removed, by id: it and everything inside it. |
-| ` features ` | ` array< `` integer `` > ` | Yes | The features that were inside them, by id. |
+| ` deleted ` | ` array ` of (` integer `) | Yes | The components removed, by id: it and everything inside it. |
+| ` features ` | ` array ` of (` integer `) | Yes | The features that were inside them, by id. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` deleted `

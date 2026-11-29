@@ -22,7 +22,7 @@ Adds a node to a Flex item, at an end or between two nodes. Result: flex, node (
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` at ` | ` array< `` number `` > ` | Yes | Where the node goes, \[x, y, z\] in mm; minItems: ` 3 `; maxItems: ` 3 ` |
+| ` at ` | ` array ` of (` number `) | Yes | Where the node goes, \[x, y, z\] in mm; minItems: ` 3 `; maxItems: ` 3 ` |
 | ` cmd ` | ` "flex.add_node" ` | Yes |  |
 | ` flex ` | ` string ` | Yes | The Flex item (the feature's uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` on ` | ` object ` | No | What the node is attached to, a reference: a face (\{"body", "face"\}), an edge, a vertex, a sketch point, a construction point or the origin; with occurrence and context for geometry of another component |

@@ -77,7 +77,7 @@ What \`explode.show\` returns.
 | --- | --- | --- | --- |
 | ` view ` | ` integer \| null ` | Yes | The view shown, by id; \`null\` when the assembled placement is shown. minimum: ` 0 `; format: ` "uint64" ` |
 | ` name ` | ` string \| null ` | No | The view's name; not there when the assembled placement is shown. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

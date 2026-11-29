@@ -83,7 +83,7 @@ What \`sketch.toggle\_diameter\` returns.
 | ` constraint ` | ` string ` | Yes | The dimension's constraint id (unchanged). |
 | ` diameter ` | ` boolean ` | Yes | Whether it now holds the diameter. |
 | ` sketch ` | ` not specified ` | Yes | The sketch's solve: \`\{solved, dof\}\`. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `

@@ -81,10 +81,10 @@ What \`sketch.loose\_ends\` returns.
 
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
-| ` open ` | ` array< `[` OpenEnd `](#output-json-schema-type-openend)` > ` | Yes | Ends that touch no other profile curve: no profile runs through them. |
-| ` untied ` | ` array< `[` UntiedEnd `](#output-json-schema-type-untiedend)` > ` | Yes | Ends that touch another curve only by position: the profile closes now, but nothing keeps it closed when a dimension changes. |
+| ` open ` | ` array ` of ([` OpenEnd `](#output-json-schema-type-openend)) | Yes | Ends that touch no other profile curve: no profile runs through them. |
+| ` untied ` | ` array ` of ([` UntiedEnd `](#output-json-schema-type-untiedend)) | Yes | Ends that touch another curve only by position: the profile closes now, but nothing keeps it closed when a dimension changes. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` open `

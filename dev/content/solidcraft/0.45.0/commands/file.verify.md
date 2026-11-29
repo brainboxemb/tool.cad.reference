@@ -50,7 +50,7 @@ Required flags describe the current object only. The exact JSON Schema remains a
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` path ` | ` string ` | Yes |  |
-| ` records ` | ` array< `[` SignatureRecord `](#output-json-schema-type-signaturerecord)` > ` | Yes | The records, oldest first; the last is the newest save. |
+| ` records ` | ` array ` of ([` SignatureRecord `](#output-json-schema-type-signaturerecord)) | Yes | The records, oldest first; the last is the newest save. |
 | ` status ` | ` string ` | Yes | \`unsigned\`, \`valid\`, \`not\_covered\`, \`invalid\` or \`unsupported\`. |
 | ` truncated ` | ` boolean ` | Yes | Older records were dropped: the history is incomplete but the newest record names this file's first record. |
 | ` reason ` | ` string \| null ` | No | Why the signature is invalid or unsupported. |

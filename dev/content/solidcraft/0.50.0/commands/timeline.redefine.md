@@ -118,7 +118,7 @@ What \`timeline.redefine\` returns.
 | ` rolled_back ` | ` boolean ` | Yes | Whether the feature is after the history marker, so the edit is not built yet. |
 | ` finished_sketch ` | ` string ` | No | Name of the sketch finished before this edit started. |
 | ` note ` | ` string \| null ` | No | With \`rolled\_back\`: that the feature is not built, and what to do about it. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 | ` warning ` | ` string \| null ` | No | What the feature's command noticed building it. Absent when there is nothing. |
 
 

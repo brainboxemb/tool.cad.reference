@@ -23,7 +23,7 @@ Fills the opening a boundary edge of the cage lies on, so that the cage closes t
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` cmd ` | ` "form.fill_hole" ` | Yes |  |
-| ` edge ` | ` array< `` integer `` > ` | Yes | An edge of the opening (boundary true in form\_cage): \[a, b\], its two vertices' ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them); minItems: ` 2 `; maxItems: ` 2 ` |
+| ` edge ` | ` array ` of (` integer `) | Yes | An edge of the opening (boundary true in form\_cage): \[a, b\], its two vertices' ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form\_cage lists them); minItems: ` 2 `; maxItems: ` 2 ` |
 | ` form ` | ` string ` | Yes | The Form (its uid); pattern: ` "^F(0\|[1-9][0-9]*)$" ` |
 | ` preview ` | ` boolean ` | No | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag; default: ` false ` |
 | ` quads ` | ` boolean ` | No | A grid of quads, as edge loops across one face would leave, when the opening has an even number of edges; default: ` false ` |

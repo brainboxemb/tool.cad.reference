@@ -44,14 +44,14 @@ Places a part: a profile on a side or an end of another, a mate on a frame, or t
 ### Structure: ` at `
 
 - ` across ` — ` string `: In parallel: centred on the side picked, or on the slot picked or nearest point; default: ` "middle" `; enum: ` ["middle", "slot"] `
-- ` direction ` — ` array< `` number `` > `: On an end: the new part's axis; for the first part the axis it runs along (+Z); minItems: ` 3 `; maxItems: ` 3 `
+- ` direction ` — ` array ` of (` number `): On an end: the new part's axis; for the first part the axis it runs along (+Z); minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` from ` — ` string `: What offset is measured from on a side; default: ` "a" `; enum: ` ["a", "b", "middle", "gap"] `
 - ` geometry ` — ` string `: What was picked: a face or a frame of a placed part, or for the first part a plane, a point or a face; left out: grounded at point
 - ` occurrence ` — ` string `: A path from the BUILD host (uids or names); "" for its own geometry
 - ` offset ` — ` number \| string `: On a side: the offset from \`from\`; on a turned end: the new part's end from the target's outer side: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg")
 - ` place ` — ` string `: A side or an end; auto: the pick decides; parallel: along the profile picked, a long face on its side (mitcad#2201); default: ` "auto" `; enum: ` ["auto", "side", "end", "parallel"] `
-- ` point ` — ` array< `` number `` > `: Where it was picked, in the host's coordinates, mm; minItems: ` 3 `; maxItems: ` 3 `
+- ` point ` — ` array ` of (` number `): Where it was picked, in the host's coordinates, mm; minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` snap ` — ` number `: The app's least snap distance, mm
 

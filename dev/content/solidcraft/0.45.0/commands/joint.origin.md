@@ -70,7 +70,7 @@ An occurrence by id or name (0 or \`root\`: the root), or the name of a componen
 
 #### Input JSON Schema type OccurrencePath
 
-` array< `` integer `` > `
+` array ` of (` integer `)
 
 An exact placement path: 1 to 64 occurrence ids from the root down. minItems: ` 1 `; maxItems: ` 64 `
 
@@ -131,11 +131,11 @@ A direction \[x, y, z\] in world coordinates (for a point origin also \{x, y, z\
 
 #### Input JSON Schema type WorldDirection
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A direction \[x, y, z\] or \{x, y, z\} of numbers below 1e9 in size, not the zero vector.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object)
@@ -144,11 +144,11 @@ A direction \[x, y, z\] or \{x, y, z\} of numbers below 1e9 in size, not the zer
 
 #### Input JSON Schema type WorldPoint
 
-` array< `` number `` > ` \| ` object `
+` array ` of (` number `) \| ` object `
 
 A point \[x, y, z\] in mm, or \{x, y, z\}, each number below 1e9 in size.
 
-- ` anyOf 1 ` — ` array< `` number `` > `: minItems: ` 3 `; maxItems: ` 3 `
+- ` anyOf 1 ` — ` array ` of (` number `): minItems: ` 3 `; maxItems: ` 3 `
     - ` Array item ` — ` number `
 - ` anyOf 2 ` — ` object `
     - ` x ` — ` number ` (required in this object)
@@ -507,7 +507,7 @@ What \`joint.origin\` returns.
 | Field | Type | Required here | Description / constraints |
 | --- | --- | --- | --- |
 | ` origin ` | ` string ` | Yes | The new joint origin's name, as joints take it for a side. |
-| ` param_warnings ` | ` array< `` string `` > ` | No | In the warn parameter-check mode: what the call's parameters got wrong. |
+| ` param_warnings ` | ` array ` of (` string `) | No | In the warn parameter-check mode: what the call's parameters got wrong. |
 
 
 ### Structure: ` param_warnings `
