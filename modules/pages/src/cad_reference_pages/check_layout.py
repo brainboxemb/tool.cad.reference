@@ -71,6 +71,35 @@ def verify(site, out):
                     page.wait_for_url("**/?namespace=solid#commands")
                     assert page.locator("#namespace").input_value() == "solid"
                     page.locator("#namespace").select_option("solid")
+                    page.locator("#filter").fill("solid.align")
+                    align = page.locator(".command:visible").filter(has=page.locator('a[href$="/commands/solid.align.html"]'))
+                    assert align.count() == 1
+                    summary = align.locator(".parameter-summary")
+                    assert not summary.evaluate("(e) => e.open")
+                    assert summary.locator(".parameter-preview").is_visible()
+                    assert not summary.locator(".parameter-full").is_visible()
+                    full_text = summary.locator(".parameter-full").text_content()
+                    assert len(full_text) > 400
+                    # Search a phrase near the end, not present in the collapsed preview.
+                    search_term = "target’s direction" if "target’s direction" in full_text else "target's direction"
+                    assert search_term in full_text
+                    assert search_term not in summary.locator(".parameter-preview").text_content()
+                    page.locator("#filter").fill(search_term)
+                    assert align.is_visible()
+                    page.locator("#filter").fill("solid.align")
+                    align.scroll_into_view_if_needed()
+                    collapsed = align.bounding_box()["height"]
+                    assert collapsed < 120, (size, collapsed)
+                    page.screenshot(path=str(out / f"{size}-compact-parameters.png"), animations="disabled")
+                    summary.locator("summary").focus()
+                    page.keyboard.press("Enter")
+                    assert summary.evaluate("(e) => e.open")
+                    assert summary.locator(".parameter-full").is_visible()
+                    assert summary.locator(".parameter-full").text_content() == full_text
+                    assert align.bounding_box()["height"] > collapsed * 2
+                    page.screenshot(path=str(out / f"{size}-expanded-parameters.png"), animations="disabled")
+                    summary.locator("summary").click()
+                    assert not summary.evaluate("(e) => e.open")
                     page.locator("#filter").fill("solid.box")
                     assert page.locator(".command:visible").count() >= 1
                     link = page.locator('.command a[href$="/commands/solid.box.html"]:visible')
