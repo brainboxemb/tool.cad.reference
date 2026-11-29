@@ -6,12 +6,13 @@ permissions:
   contents: read
 jobs:
   reference:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - run: python -m cad_reference build --out build/reference
       - uses: actions/setup-go@v5
@@ -32,6 +33,18 @@ jobs:
           python -m cad_reference.pages --build prepared-build --out generated-site --theme site --base-url "https://brainboxemb.github.io/tool.cad.reference/"
           grep -Fq 'Version history' generated-site/solidcraft/0.50.0/commands/solid.box.html
           grep -Fq 'Native command JSON Schema' generated-site/dev/mitcad/0.70.0/commands/add_feature.html
+      - name: Install Chromium layout checker
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Browser layout and interaction checks
+        run: python -m scripts.check_layout --site generated-site --out layout-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: layout-evidence
+          path: layout-evidence
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: cad-reference

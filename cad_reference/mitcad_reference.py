@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 
 from .compare import compare
+from .schema_view import schema_section
 from .mitcad import KINDS, validate_names, write
 
 
@@ -95,6 +96,11 @@ def json_block(value):
     return '<pre>' + escape(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True)) + '</pre>'
 
 
+def native_markdown(text):
+    from markdown_it import MarkdownIt
+    return MarkdownIt("commonmark", {"html": False}).enable("table").render(text)
+
+
 def render_version(base, item, page):
     version = item["version"]
     manifest = item["source"]
@@ -105,7 +111,7 @@ def render_version(base, item, page):
              f'<p>{manifest["command_schema_count"]} native command schemas. <a href="reference.md">Original command reference (Markdown)</a> · <a href="resource.json">Exact MCP resource (JSON)</a> · <a href="outline.json">Native outline</a> · <a href="LICENSE">Upstream license</a></p>',
              '<label for="filter">Find a native name</label><br><input id="filter" type="search" placeholder="e.g. extrude, box, sketch">']
     for plural, names in index.items():
-        parts.append(f'<section class="group"><h2>{escape(plural.title())} ({len(names)})</h2><ul>')
+        parts.append(f'<section class="group"><h2>{escape(plural.title())} ({len(names)})</h2><ul class="native-catalog">')
         gaps = manifest["lookup_gaps"].get(plural, [])
         for key in names:
             file = base / plural / f"{key}.json"
@@ -115,9 +121,9 @@ def render_version(base, item, page):
             if plural == "tools":
                 body.append(f'<p>{escape(value.get("description", ""))}</p>')
                 if "inputSchema" in value:
-                    body.extend(["<h2>MCP input schema</h2>", json_block(value["inputSchema"])])
+                    body.append(schema_section(value["inputSchema"], "MCP input schema"))
                 if "outputSchema" in value:
-                    body.extend(["<h2>MCP output schema</h2>", json_block(value["outputSchema"])])
+                    body.append(schema_section(value["outputSchema"], "MCP output schema"))
             elif key in gaps:
                 body.append("<p>Listed by the native vocabulary, but its reference lookup returns an error. No schema or description is inferred.</p>")
                 body.append(json_block(value))
@@ -126,17 +132,19 @@ def render_version(base, item, page):
                 body.append(f'<p>{escape(first.get("path", first.get("section", "")))}</p>')
                 schema = schema_for(value)
                 if schema is not None:
-                    body.append('<h2>Native command JSON Schema</h2>')
+                    body.append('<div class="api-eyebrow">Native input contract</div>')
                     if plural == "commands":
                         body.append(f'<p><a href="../schemas/{escape(key)}.json">Schema-only JSON</a></p>')
-                    body.append(json_block(schema))
+                    body.append(schema_section(schema, "Native command JSON Schema"))
                 elif plural == "commands":
                     body.append("<p>Native command reference has no JSON Schema for this entry.</p>")
                 if first.get("example"):
                     body.append(f'<h2>Upstream example (not replay-verified)</h2><pre>{escape(str(first["example"]))}</pre>')
                 body.append('<h2>Native reference text</h2>')
-                for n, chunk in enumerate(value, 1):
-                    body.append(f'<details {"open" if n == 1 else ""}><summary>Reference part {n}</summary><pre>{escape(chunk.get("text", ""))}</pre></details>')
+                # Join text fragments before parsing: pagination can split a table or fence.
+                text = "".join(part.get("text", "") for part in value)
+                opened = " open" if schema is None else ""
+                body.append(f'<details class="api-disclosure"{opened}><summary>Read native documentation</summary><div class="native-markdown">' + native_markdown(text) + "</div></details>")
             file.with_suffix(".html").write_text(page(f"Mitcad {key}", "".join(body)), encoding="utf-8")
             suffix = " — native lookup gap" if key in gaps else ""
             parts.append(f'<li class="entry"><a href="{escape(plural)}/{escape(key)}.html"><code>{escape(key)}</code></a>{suffix}</li>')

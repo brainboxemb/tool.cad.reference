@@ -58,11 +58,15 @@ def render_scope(source, target, lane):
                 records.append(record)
                 detail(base, backend, version, record, versions, target, page, history.get(key, []))
             registry = catalog(records)
+            sources = ['<a href="index.json">Command index (JSON)</a>', '<a href="SOURCE.md">Source evidence</a>']
             if (base / "commands.json").is_file():
-                registry = '<p><a href="commands.json">Full command registry (JSON)</a></p>' + registry
+                sources.append('<a href="commands.json">Full registry (JSON)</a>')
+            coverage_text = ""
             if "describe" in item:
                 coverage = item["describe"]
-                registry = (f'<p>Describe coverage: {coverage["command_count"]} commands; {coverage["input_schema_count"]} input and {coverage["output_schema_count"]} output schemas. <a href="DESCRIBE_SOURCE.json">Capture provenance</a>.</p>' + registry)
+                coverage_text = f'<p>{coverage["input_schema_count"]} input and {coverage["output_schema_count"]} output schemas.</p>'
+                sources.append('<a href="DESCRIBE_SOURCE.json">Capture provenance</a>')
+            evidence = '<details class="api-disclosure"><summary>Source data and capture coverage</summary>' + coverage_text + "<p>" + " · ".join(sources) + "</p><p>Registry metadata does not prove runtime behavior.</p></details>"
             changes = ""
             if "compared_to" in item:
                 old = item["compared_to"]
@@ -77,7 +81,17 @@ def render_scope(source, target, lane):
                 old = item["schema_compared_to"]
                 delta = json.loads((base / f"schema-changes-from-{old}.json").read_text(encoding="utf-8"))
                 changes += schema_diff_html(delta, old)
-            content = f'<nav><a href="../../">Reference index</a> · <a href="index.json">Command index (JSON)</a> · <a href="SOURCE.md">Source evidence</a></nav><h1>{escape(backend)} {escape(version)}</h1><p>{len(ids)} registered commands. Registry metadata does not prove runtime behavior.</p>{changes}{registry}'
+            if changes:
+                (base / "changes.html").write_text(page(f"{backend} {version} changes", '<nav><a href="./">Version catalog</a></nav><h1>Version changes</h1>' + changes), encoding="utf-8")
+                changes = '<p><a class="api-button" href="changes.html">Compare with previous release →</a></p>'
+            release_links = '<div class="section-links" aria-label="Captured releases">'
+            for other in reversed(versions):
+                if other.get("registry"):
+                    v = escape(other["version"])
+                    current = ' aria-current="page"' if other["version"] == version else ""
+                    release_links += f'<a href="../{v}/"{current}>{v}</a>'
+            release_links += "</div>"
+            content = f'<nav class="api-eyebrow"><a href="../../">Reference</a> / <a href="../">{escape(backend.title())}</a></nav><h1>{escape(backend.title())} {escape(version)}</h1><p>{len(ids)} registered commands.</p>{release_links}{changes}{evidence}{registry}'
             (base / "index.html").write_text(page(f"{backend} {version}", content), encoding="utf-8")
         parts.append("</ul>")
         backend_parts.append("</ul>")
