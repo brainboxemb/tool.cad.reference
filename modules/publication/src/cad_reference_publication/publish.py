@@ -5,6 +5,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+from .inputs import inputs_changed
+
 
 def git(repo, *args, env=None):
     return subprocess.check_output(["git", "-C", str(repo), *args], env=env, text=True).strip()
@@ -53,6 +55,22 @@ def publish_tree(repo, branch, tree, parent, message):
     return commit
 
 
+def source_current(repo, lane, source):
+    """Allow only maintenance-doc changes after the actual build checkout."""
+    tip = remote_sha(repo, lane)
+    if tip == source:
+        return True
+    if not tip:
+        return False
+    git(repo, "fetch", "--no-tags", "origin", f"refs/heads/{lane}")
+    tip = git(repo, "rev-parse", "FETCH_HEAD")
+    ancestor = subprocess.run(
+        ["git", "-C", str(repo), "merge-base", "--is-ancestor", source, tip],
+        check=False,
+    )
+    return ancestor.returncode == 0 and not inputs_changed(repo, source, tip)
+
+
 def publish(repo: Path, output: Path, lane: str):
     repo, output = repo.resolve(), output.resolve()
     if lane not in {"main", "dev"}:
@@ -63,11 +81,11 @@ def publish(repo: Path, output: Path, lane: str):
     (output / "SOURCE_COMMIT.txt").write_text(source + "\n", encoding="utf-8")
     tree = output_tree(repo, output)
     for attempt in range(5):
-        if remote_sha(repo, lane) != source:
+        if not source_current(repo, lane, source):
             raise RuntimeError("Source branch advanced; refusing to publish stale checkout")
         parent = fetch_parent(repo, "build")
         merged = scope_tree(repo, parent, lane, tree)
-        if remote_sha(repo, lane) != source:
+        if not source_current(repo, lane, source):
             raise RuntimeError("Source branch advanced during build")
         try:
             return publish_tree(repo, "build", merged, parent, f"Reference build from {lane} {source}")
