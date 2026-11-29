@@ -21,4 +21,4 @@
 - Migrate Forge and other consumers only after compatibility and access are verified.
 - Evaluate CLI search and optional MCP after file-based access is stable.
 
-Block 1 offline CI passed. Build-branch publication is implemented in block 3; verify actual push before claiming publication. Runtime Docker capture, Mitcad capture and the website remain outstanding.
+Baseline offline CI and both build-branch publications passed. Historical live capture and registry equality verification for SolidCraft 0.42.0 and 0.43.0 passed in run 46243920906. Remaining: Mitcad, typed-contract comparison, developer website and consumer integration.
