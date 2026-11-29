@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -164,7 +165,7 @@ def capture_describe_snapshot(
     """Capture one targeted typed command contract from the immutable runtime."""
 
     cli_version, result = capture_describe_runtime(image, command)
-    if version not in cli_version:
+    if not re.search(r'(?<![\w.])' + re.escape(version) + r'(?![\w.\-+])', cli_version):
         raise RuntimeError(
             f"runtime version mismatch: expected {version!r} in {cli_version!r}"
         )
@@ -182,7 +183,7 @@ def verify_describe_snapshot(
     """Require one checked engine.describe result to equal the pinned runtime."""
 
     cli_version, actual = capture_describe_runtime(image, command)
-    if version not in cli_version:
+    if not re.search(r'(?<![\w.])' + re.escape(version) + r'(?![\w.\-+])', cli_version):
         raise RuntimeError(
             f"runtime version mismatch: expected {version!r} in {cli_version!r}"
         )
@@ -333,7 +334,7 @@ def capture_snapshot(
     """Capture and write one canonical snapshot from an immutable runtime."""
 
     cli_version, commands = capture_runtime(image)
-    if version not in cli_version:
+    if not re.search(r'(?<![\w.])' + re.escape(version) + r'(?![\w.\-+])', cli_version):
         raise RuntimeError(
             f"runtime version mismatch: expected {version!r} in {cli_version!r}"
         )
@@ -353,7 +354,7 @@ def verify_snapshot(*, image: str, version: str, snapshot: Path) -> int:
     """Require one checked snapshot to equal the exact immutable runtime registry."""
 
     cli_version, actual = capture_runtime(image)
-    if version not in cli_version:
+    if not re.search(r'(?<![\w.])' + re.escape(version) + r'(?![\w.\-+])', cli_version):
         raise RuntimeError(
             f"runtime version mismatch: expected {version!r} in {cli_version!r}"
         )
