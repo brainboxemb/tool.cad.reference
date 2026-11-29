@@ -91,6 +91,13 @@ def verify(site, out):
                     clauses = summary.locator(".parameter-clause")
                     original = summary.locator(".parameter-full").text_content()
                     assert clauses.count() >= 9
+                    unenhanced = page.evaluate("""async () => {
+                        const html = await (await fetch(location.href)).text();
+                        const doc = new DOMParser().parseFromString(html, 'text/html');
+                        const link = doc.querySelector('.reference-markdown a[href$="/commands/appearance.assign.html"]');
+                        return link.closest('tr').cells[2].textContent;
+                    }""")
+                    assert original == unenhanced
                     assert "".join(clauses.all_text_contents()) == original
                     assert "pbr?: {metallic:0..1, roughness:0.045..1, dielectric_ior:1..3}" in clauses.filter(has_text="metallic:0..1").text_content()
                     assert summary.locator(".parameter-name").filter(has_text="bodies?:").count() == 1
