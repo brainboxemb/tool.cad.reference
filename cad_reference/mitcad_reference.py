@@ -141,11 +141,10 @@ def render_version(base, item, page):
                 if first.get("example"):
                     body.append(f'<h2>Upstream example (not replay-verified)</h2><pre>{escape(str(first["example"]))}</pre>')
                 body.append('<h2>Native reference text</h2>')
-                for n, chunk in enumerate(value, 1):
-                    # Join text fragments before Markdown parsing: pagination may split a table or code fence.
-                    if n == 1:
-                        text = "".join(part.get("text", "") for part in value)
-                        body.append('<details class="api-disclosure" open><summary>Read native documentation</summary><div class="native-markdown">' + native_markdown(text) + "</div></details>")
+                # Join text fragments before parsing: pagination can split a table or fence.
+                text = "".join(part.get("text", "") for part in value)
+                opened = " open" if schema is None else ""
+                body.append(f'<details class="api-disclosure"{opened}><summary>Read native documentation</summary><div class="native-markdown">' + native_markdown(text) + "</div></details>")
             file.with_suffix(".html").write_text(page(f"Mitcad {key}", "".join(body)), encoding="utf-8")
             suffix = " — native lookup gap" if key in gaps else ""
             parts.append(f'<li class="entry"><a href="{escape(plural)}/{escape(key)}.html"><code>{escape(key)}</code></a>{suffix}</li>')

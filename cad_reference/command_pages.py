@@ -46,12 +46,12 @@ def detail(base, backend, version, record, versions, target, page, history=None)
     body.append('<div id="history">')
     if history:
         body.append(history_html(history, version, key))
-    body.append("<h2>Other versions</h2><ul>")
+    body.append("<details class=\"api-disclosure\"><summary>Other available versions</summary><ul>")
     for item in versions:
         other = item["version"]
         if other != version and (target / backend / other / "commands" / f"{key}.json").is_file():
             body.append(f'<li><a href="../../{escape(other)}/commands/{escape(key)}.html">{escape(other)}</a></li>')
-    body.append("</ul></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p>")
+    body.append("</ul></details></div><p><small>Registry and schema metadata are not runtime behavior verification.</small></p>")
     (base / "commands" / f"{key}.html").write_text(page(f"{key} — {version}", "".join(body)), encoding="utf-8")
 
 

@@ -80,7 +80,14 @@ def render_scope(source, target, lane):
             if changes:
                 (base / "changes.html").write_text(page(f"{backend} {version} changes", '<nav><a href="./">Version catalog</a></nav><h1>Version changes</h1>' + changes), encoding="utf-8")
                 changes = '<p><a class="api-button" href="changes.html">Compare with previous release →</a></p>'
-            content = f'<nav><a href="../../">Reference index</a> · <a href="index.json">Command index (JSON)</a> · <a href="SOURCE.md">Source evidence</a></nav><h1>{escape(backend)} {escape(version)}</h1><p>{len(ids)} registered commands. Registry metadata does not prove runtime behavior.</p>{changes}{registry}'
+            release_links = '<div class="section-links" aria-label="Captured releases">'
+            for other in reversed(versions):
+                if other.get("registry"):
+                    v = escape(other["version"])
+                    current = ' aria-current="page"' if other["version"] == version else ""
+                    release_links += f'<a href="../{v}/"{current}>{v}</a>'
+            release_links += "</div>"
+            content = f'<nav><a href="../../">Reference index</a> · <a href="index.json">Command index (JSON)</a> · <a href="SOURCE.md">Source evidence</a></nav><h1>{escape(backend)} {escape(version)}</h1><p>{len(ids)} registered commands. Registry metadata does not prove runtime behavior.</p>{release_links}{changes}{registry}'
             (base / "index.html").write_text(page(f"{backend} {version}", content), encoding="utf-8")
         parts.append("</ul>")
         backend_parts.append("</ul>")
