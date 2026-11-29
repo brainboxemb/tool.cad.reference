@@ -1,0 +1,481 @@
+[
+  {
+    "id": "surface.trim",
+    "input": {
+      "$defs": {
+        "LengthExpr": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+              "type": "string"
+            }
+          ],
+          "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+        },
+        "Plane": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "anyOf": [
+                {
+                  "properties": {
+                    "x_dir": {
+                      "$ref": "#/$defs/Point3"
+                    },
+                    "y_dir": {
+                      "$ref": "#/$defs/Point3"
+                    }
+                  },
+                  "required": [
+                    "x_dir",
+                    "y_dir"
+                  ]
+                },
+                {
+                  "properties": {
+                    "normal": {
+                      "$ref": "#/$defs/Point3"
+                    }
+                  },
+                  "required": [
+                    "normal"
+                  ]
+                }
+              ],
+              "properties": {
+                "origin": {
+                  "$ref": "#/$defs/PointExpr3"
+                }
+              },
+              "type": "object"
+            }
+          ],
+          "description": "A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's name or feature id, or an explicit plane {\"origin\"?, \"x_dir\", \"y_dir\"} or {\"origin\"?, \"normal\"}: directions [x, y, z] (two that aren't parallel, or a normal that isn't zero; the two directions win over normal when both are points) and an origin in mm, each coordinate a number or a length expression (default: the origin)."
+        },
+        "Point3": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "z": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point in mm: [x, y, z] or {\"x\", \"y\", \"z\"}."
+        },
+        "PointExpr3": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/LengthExpr"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "$ref": "#/$defs/LengthExpr"
+                },
+                "y": {
+                  "$ref": "#/$defs/LengthExpr"
+                },
+                "z": {
+                  "$ref": "#/$defs/LengthExpr"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A point: [x, y, z] or {\"x\", \"y\", \"z\"}, each a number in mm or a length expression."
+        },
+        "StringList": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10000,
+              "type": "array"
+            }
+          ],
+          "description": "A name, or a list of names."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "plane"
+          ]
+        },
+        {
+          "required": [
+            "tool"
+          ]
+        },
+        {
+          "required": [
+            "curves"
+          ]
+        },
+        {
+          "required": [
+            "with"
+          ]
+        }
+      ],
+      "description": "Cut a surface body with a plane, a face or sketch curves and keep the side or regions asked\nfor, or trim two surfaces against each other. One undo step.",
+      "properties": {
+        "body": {
+          "description": "The surface body, by name.",
+          "type": "string"
+        },
+        "body_name": {
+          "default": null,
+          "description": "The new body's name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "body_names": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StringList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Names for the new bodies, in order."
+        },
+        "curves": {
+          "additionalProperties": false,
+          "description": "Sketch curves to cut with.",
+          "properties": {
+            "curves": {
+              "description": "Curve ids, chains meeting end to end. Default: every curve.",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 1000,
+              "type": "array"
+            },
+            "direction": {
+              "description": "`normal`, along the sketch's normal (the default), or a direction [x, y, z] to sweep the curves onto the surface along."
+            },
+            "sketch": {
+              "description": "The sketch: its id or name.",
+              "type": [
+                "integer",
+                "string"
+              ]
+            }
+          },
+          "required": [
+            "sketch"
+          ],
+          "type": "object"
+        },
+        "extend": {
+          "default": null,
+          "description": "Mutual trim: a surface that stops short of the other is extended to meet it.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "keep": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point3"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/Point3"
+              },
+              "maxItems": 10000,
+              "minItems": 1,
+              "type": "array"
+            }
+          ],
+          "description": "A point on the side to keep, or points on the regions to keep: the pieces that hang together once cut."
+        },
+        "keep_with": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point3"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/Point3"
+              },
+              "maxItems": 10000,
+              "minItems": 1,
+              "type": "array"
+            }
+          ],
+          "description": "A point on the side to keep, or points on the regions to keep: the pieces that hang together once cut."
+        },
+        "name": {
+          "default": null,
+          "description": "The feature's name in the timeline.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "participants": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StringList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The bodies taking part, each an existing body or `*`; what that changes depends on the\nfeature."
+        },
+        "plane": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Plane"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The plane to cut with."
+        },
+        "stitch": {
+          "default": null,
+          "description": "Mutual trim: the kept pieces are sewn into `body`, and `with` is then gone.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "tool": {
+          "additionalProperties": false,
+          "description": "A face to cut with, its surface extended.",
+          "properties": {
+            "body": {
+              "description": "The body, by name.",
+              "type": "string"
+            },
+            "point": {
+              "$ref": "#/$defs/Point3"
+            }
+          },
+          "required": [
+            "body",
+            "point"
+          ],
+          "type": "object"
+        },
+        "with": {
+          "description": "Mutual trim: another surface body, one face each; each is cut where the other's surface (extended) meets it. Leave out `plane`, `tool` and `curves`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "body",
+        "keep"
+      ],
+      "title": "SurfaceTrimParams",
+      "type": "object"
+    },
+    "label": "Trim",
+    "output": {
+      "$defs": {
+        "FeatureNotice": {
+          "description": "Something a feature's result tells the user without stopping them, with an action to take.",
+          "properties": {
+            "action": {
+              "$ref": "#/$defs/NoticeAction",
+              "description": "The command that changes the feature as the notice offers."
+            },
+            "contact": {
+              "description": "How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don't hold).",
+              "type": "string"
+            },
+            "message": {
+              "description": "The text to show.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "message",
+            "contact",
+            "action"
+          ],
+          "type": "object"
+        },
+        "NoticeAction": {
+          "description": "A command a notice offers to run.",
+          "properties": {
+            "command": {
+              "description": "The command's id.",
+              "type": "string"
+            },
+            "label": {
+              "description": "The action's label.",
+              "type": "string"
+            },
+            "params": {
+              "description": "Its parameters."
+            }
+          },
+          "required": [
+            "label",
+            "command",
+            "params"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What a feature command returns.",
+      "properties": {
+        "bodies": {
+          "description": "Every body after the feature.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "changed_bodies": {
+          "description": "Bodies that were there before and now have other geometry.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "created_bodies": {
+          "description": "The bodies the feature made.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "feature": {
+          "description": "The new feature's id.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ms": {
+          "description": "How long the feature took to evaluate, in milliseconds.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The new feature's name.",
+          "type": "string"
+        },
+        "notice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FeatureNotice"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body."
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "removed_bodies": {
+          "description": "Bodies that are gone.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "warning": {
+          "description": "A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "feature",
+        "name",
+        "bodies",
+        "created_bodies",
+        "changed_bodies",
+        "removed_bodies",
+        "warning",
+        "ms"
+      ],
+      "title": "FeatureResult",
+      "type": "object"
+    },
+    "params": "body: surface name; plane: XY|XZ|YZ|plane name|{origin, normal} or tool: {body, point} (a face, its surface extended) or curves: {sketch, curves?: [curve ids] (chains of curves meeting end to end; default every curve), direction?: normal|[x,y,z] (swept onto the surface along the sketch's normal, the default, or this direction)}; keep: [x,y,z] (a point on the side to keep) or [[x,y,z], ...] (points on the regions to keep: the pieces that hang together once cut). Mutual trim: with: another surface (one face each; leave out plane, tool and curves), keep_with: [x,y,z] or [[x,y,z], ...] (what to keep of it); each is cut where the other's surface (extended) meets it; extend?: bool (a surface that stops short of the other is extended to meet it); stitch?: bool (the kept pieces sewn into `body`; `with` is then gone)"
+  }
+]

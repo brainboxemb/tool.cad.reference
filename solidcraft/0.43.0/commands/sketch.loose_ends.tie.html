@@ -5,4 +5,173 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.loose_ends.tie.json">Raw command JSON</a></nav><h1>Tie Loose Ends</h1><p><code>sketch.loose_ends.tie</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>sketch?: id|name (default active); points?: [point ids] (default: every untied end): ties each untied end to what it touches, coincident with another curve&#x27;s end or on another curve. Returns constraints: [ids added], and the untied ends left</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;c_coincident&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.loose_ends.tie.html">0.42.0</a></li><li><a href="../../0.45.0/commands/sketch.loose_ends.tie.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.loose_ends.tie.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.loose_ends.tie.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.loose_ends.tie.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.loose_ends.tie.json">Raw command JSON</a></nav><h1>Tie Loose Ends</h1><p><code>sketch.loose_ends.tie</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>sketch?: id|name (default active); points?: [point ids] (default: every untied end): ties each untied end to what it touches, coincident with another curve&#x27;s end or on another curve. Returns constraints: [ids added], and the untied ends left</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;c_coincident&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/sketch.loose_ends.tie.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;PointIds&quot;: {
+      &quot;description&quot;: &quot;Point ids, such as `p3`.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;maxItems&quot;: 10000,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;SketchTarget&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch: its feature id or its name (default: the one being edited).&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Tie each untied end to what it touches: coincident with another curve&#x27;s end, or on another\ncurve. One undo step.&quot;,
+  &quot;properties&quot;: {
+    &quot;points&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/PointIds&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The untied ends to tie, by point id (default: every untied end). An id that isn&#x27;t an\nuntied end is left as it is.&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/SketchTarget&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  },
+  &quot;title&quot;: &quot;TieLooseEndsParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Touches&quot;: {
+      &quot;description&quot;: &quot;What an untied end touches.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;Another curve&#x27;s end, by point id.&quot;,
+          &quot;properties&quot;: {
+            &quot;point&quot;: {
+              &quot;type&quot;: [
+                &quot;string&quot;,
+                &quot;null&quot;
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;point&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;A curve, by id.&quot;,
+          &quot;properties&quot;: {
+            &quot;curve&quot;: {
+              &quot;type&quot;: [
+                &quot;string&quot;,
+                &quot;null&quot;
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;curve&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;UntiedEnd&quot;: {
+      &quot;description&quot;: &quot;An end that touches another curve only by position.&quot;,
+      &quot;properties&quot;: {
+        &quot;at&quot;: {
+          &quot;description&quot;: &quot;Where it is, in sketch coordinates.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;curve&quot;: {
+          &quot;description&quot;: &quot;The curve it ends.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;point&quot;: {
+          &quot;description&quot;: &quot;The end&#x27;s point id.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;touches&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Touches&quot;,
+          &quot;description&quot;: &quot;What it touches: another curve&#x27;s end, or a curve.&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;point&quot;,
+        &quot;curve&quot;,
+        &quot;at&quot;,
+        &quot;touches&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `sketch.loose_ends.tie` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;constraints&quot;: {
+      &quot;description&quot;: &quot;The ids of the constraints added, one per end tied.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch&#x27;s solve: `{solved, dof}`.&quot;
+    },
+    &quot;untied&quot;: {
+      &quot;description&quot;: &quot;The untied ends left.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/UntiedEnd&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;constraints&quot;,
+    &quot;sketch&quot;,
+    &quot;untied&quot;
+  ],
+  &quot;title&quot;: &quot;TiedLooseEnds&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.loose_ends.tie.html">0.42.0</a></li><li><a href="../../0.45.0/commands/sketch.loose_ends.tie.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.loose_ends.tie.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.loose_ends.tie.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.loose_ends.tie.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

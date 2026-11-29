@@ -1,0 +1,119 @@
+[
+  {
+    "id": "drawing.scene.hit",
+    "input": {
+      "$defs": {
+        "Point2": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "What is under a point of one sheet of the open drawing. Read-only.",
+      "properties": {
+        "band_mm": {
+          "default": 0.0,
+          "description": "How near a box's edge counts as on it, in paper millimetres: 0 or more (0 when not given).",
+          "format": "double",
+          "type": "number"
+        },
+        "point_mm": {
+          "$ref": "#/$defs/Point2",
+          "description": "The point, in paper millimetres from the sheet's lower-left corner."
+        },
+        "sheet": {
+          "description": "The sheet, by id or name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sheet",
+        "point_mm"
+      ],
+      "title": "SheetHitParams",
+      "type": "object"
+    },
+    "label": "What Is Under a Point",
+    "output": {
+      "$defs": {
+        "HitResult": {
+          "description": "The object a point hit, with its kind as `drawing.scene`'s objects give it, and whether the point\nis on its box's edge.",
+          "properties": {
+            "kind": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "on_edge": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "object",
+            "kind",
+            "on_edge"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `drawing.scene.hit` returns: the object, or null when the point hits nothing.",
+      "properties": {
+        "hit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HitResult"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "param_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "hit"
+      ],
+      "title": "SheetHitResult",
+      "type": "object"
+    },
+    "params": "sheet: id or name; point_mm: [x, y] on paper; band_mm?: how near a box's edge counts as on it (default 0) \u2192 {hit: {object, kind, on_edge} or null}: of the boxes round the objects drawing.scene lists (a view's is its boundary, so one that can't be drawn is there too) that hold the point within the band, the smallest, then the topmost, with its kind as that list gives it. The drawing border is never hit. Read-only; a view of another configuration evaluates a copy of the design; the design is unchanged."
+  }
+]

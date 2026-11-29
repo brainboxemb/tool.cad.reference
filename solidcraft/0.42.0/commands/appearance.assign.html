@@ -5,4 +5,372 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="appearance.assign.json">Raw command JSON</a></nav><h1>Appearance</h1><p><code>appearance.assign</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>bodies?: [names]; faces?: [[x,y,z] on faces] (body?: which body, default the nearest); components?: [names or ids, or occurrence names]; appearance?: library name or stable starter.* ID (appearance.library) | color: &quot;#rrggbb&quot; or [r, g, b] (0–255), opacity? (0–1, default 1); name?: inert copied look label (requires color, mutually exclusive with appearance); pbr?: {metallic:0..1, roughness:0.045..1, dielectric_ior:1..3} (requires color/appearance and opacity 1); a starter ID or registered starter name resolves its recipe before color overrides; omitted pbr retains that response and pbr: null explicitly clears it. Unavailable glass recipes refuse through either selector. Other custom labels with an explicit color retain legacy scalar behavior. Neither appearance nor color (or color: null): clear, so the face follows its body, the body its component, the component its material</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;appearance&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;MODIFY&quot;</code></td></tr><tr><th>shortcut</th><td><code>&quot;A&quot;</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/appearance.assign.html">0.43.0</a></li><li><a href="../../0.45.0/commands/appearance.assign.html">0.45.0</a></li><li><a href="../../0.48.1/commands/appearance.assign.html">0.48.1</a></li><li><a href="../../0.49.0/commands/appearance.assign.html">0.49.0</a></li><li><a href="../../0.50.0/commands/appearance.assign.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="appearance.assign.json">Raw command JSON</a></nav><h1>Appearance</h1><p><code>appearance.assign</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>bodies?: [names]; faces?: [[x,y,z] on faces] (body?: which body, default the nearest); components?: [names or ids, or occurrence names]; appearance?: library name or stable starter.* ID (appearance.library) | color: &quot;#rrggbb&quot; or [r, g, b] (0–255), opacity? (0–1, default 1); name?: inert copied look label (requires color, mutually exclusive with appearance); pbr?: {metallic:0..1, roughness:0.045..1, dielectric_ior:1..3} (requires color/appearance and opacity 1); a starter ID or registered starter name resolves its recipe before color overrides; omitted pbr retains that response and pbr: null explicitly clears it. Unavailable glass recipes refuse through either selector. Other custom labels with an explicit color retain legacy scalar behavior. Neither appearance nor color (or color: null): clear, so the face follows its body, the body its component, the component its material</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;appearance&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;MODIFY&quot;</code></td></tr><tr><th>shortcut</th><td><code>&quot;A&quot;</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/appearance.assign.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Color&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*#*(?:[0-9A-Fa-f]{2}|\\+[0-9A-Fa-f]){3}[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;maximum&quot;: 255,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A colour: \&quot;#rrggbb\&quot; or [r, g, b] with values 0–255.&quot;
+    },
+    &quot;FaceSpots&quot;: {
+      &quot;description&quot;: &quot;Points in mm, one on each face: [x, y, z], or {\&quot;point\&quot;: [x, y, z], \&quot;body\&quot;: name} to say which body.&quot;,
+      &quot;items&quot;: {
+        &quot;anyOf&quot;: [
+          {
+            &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+          },
+          {
+            &quot;properties&quot;: {
+              &quot;body&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;point&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;point&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          }
+        ]
+      },
+      &quot;maxItems&quot;: 10000,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;LookLabel&quot;: {
+      &quot;description&quot;: &quot;A label for a copied look, without control characters.&quot;,
+      &quot;maxLength&quot;: 128,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;PbrParameters&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;An opaque PBR response.&quot;,
+      &quot;properties&quot;: {
+        &quot;dielectric_ior&quot;: {
+          &quot;maximum&quot;: 3,
+          &quot;minimum&quot;: 1,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;metallic&quot;: {
+          &quot;maximum&quot;: 1,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;roughness&quot;: {
+          &quot;maximum&quot;: 1,
+          &quot;minimum&quot;: 0.045,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;metallic&quot;,
+        &quot;roughness&quot;,
+        &quot;dielectric_ior&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    },
+    &quot;StringList&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A name, or a list of names.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Give bodies, faces or components a look, or clear theirs: a library appearance or a starter\nrecipe by `appearance`, or a `color`. With neither (or `color: null`) the targets&#x27; own looks\nare cleared, so a face follows its body, a body its component and a component its material.\nOne undo step; no dialogs.&quot;,
+  &quot;properties&quot;: {
+    &quot;appearance&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;A library appearance&#x27;s name or a starter recipe&#x27;s name or stable `starter.*` id (see\n`appearance.library`). With `color` too, that colour under this name. A recipe that\nneeds refraction (the glass ones) is refused.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;bodies&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Bodies, by name (a placed copy&#x27;s name, `KB (K:2)`, means the body it shows).&quot;
+    },
+    &quot;body&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The body the `faces` points are on, for points that don&#x27;t name one. Default: the\nnearest body with a face there.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;color&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Color&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The colour, `\&quot;#rrggbb\&quot;` or `[r, g, b]` (0–255); with `appearance`, it replaces the\nrecipe&#x27;s colour. `null` (without `appearance`) clears the targets&#x27; looks.&quot;
+    },
+    &quot;components&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Components, by name or id, or a placement&#x27;s name (`K:2`).&quot;
+    },
+    &quot;faces&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/FaceSpots&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Faces, by a point on each, at most 10000.&quot;
+    },
+    &quot;name&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LookLabel&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A label for a copied look: needs `color`, not with `appearance`.&quot;
+    },
+    &quot;opacity&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;0 (clear) to 1 (opaque). Default: 1, or the appearance&#x27;s own. With `color` alone it\nmust be within 0–1; with `appearance` it is clamped there.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;pbr&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/PbrParameters&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The opaque PBR response (needs `color` or `appearance`, and opacity 1). Left out, a\nrecipe keeps its own; `null` clears it.&quot;
+    }
+  },
+  &quot;title&quot;: &quot;AppearanceAssignParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;FaceSpot&quot;: {
+      &quot;description&quot;: &quot;A face with a look of its own: its body and the point on it the look was given at.&quot;,
+      &quot;properties&quot;: {
+        &quot;body&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;point&quot;: {
+          &quot;description&quot;: &quot;`[x, y, z]` in mm.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;body&quot;,
+        &quot;point&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;LookReply&quot;: {
+      &quot;description&quot;: &quot;A look, as the appearance commands report it.&quot;,
+      &quot;properties&quot;: {
+        &quot;color&quot;: {
+          &quot;description&quot;: &quot;`\&quot;#rrggbb\&quot;`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;The library appearance&#x27;s or recipe&#x27;s name, or the look&#x27;s label (`Custom` for a plain\ncolour).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;opacity&quot;: {
+          &quot;description&quot;: &quot;0 (clear) to 1 (opaque).&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;pbr&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/PbrReply&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;Its opaque PBR response, when it has one.&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;name&quot;,
+        &quot;color&quot;,
+        &quot;opacity&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;PbrReply&quot;: {
+      &quot;description&quot;: &quot;A look&#x27;s PBR response, as the appearance commands report it.&quot;,
+      &quot;properties&quot;: {
+        &quot;dielectric_ior&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;metallic&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;roughness&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;metallic&quot;,
+        &quot;roughness&quot;,
+        &quot;dielectric_ior&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `appearance.assign` returns: the targets, and the look they got (`null`: cleared).&quot;,
+  &quot;properties&quot;: {
+    &quot;appearance&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LookReply&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;bodies&quot;: {
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;components&quot;: {
+      &quot;description&quot;: &quot;The components, by id.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;uint64&quot;,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;faces&quot;: {
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/FaceSpot&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;bodies&quot;,
+    &quot;faces&quot;,
+    &quot;components&quot;,
+    &quot;appearance&quot;
+  ],
+  &quot;title&quot;: &quot;AppearanceAssignResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/appearance.assign.html">0.43.0</a></li><li><a href="../../0.45.0/commands/appearance.assign.html">0.45.0</a></li><li><a href="../../0.48.1/commands/appearance.assign.html">0.48.1</a></li><li><a href="../../0.49.0/commands/appearance.assign.html">0.49.0</a></li><li><a href="../../0.50.0/commands/appearance.assign.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

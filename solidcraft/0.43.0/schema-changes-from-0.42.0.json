@@ -1,0 +1,4907 @@
+{
+  "added": {
+    "diagnostics.report_issue": {
+      "input": {
+        "$defs": {
+          "ReportKind": {
+            "description": "The kind of ticket.",
+            "enum": [
+              "bug",
+              "feature",
+              "question"
+            ],
+            "type": "string"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "description": "File a problem report on tickets.solidcraft.io for the person using SolidCraft, as the report\ndialog would: the app gathers system info, the failed operation, the log and a screenshot,\nsends them as a draft and opens it in the person's browser to review and file. Ask the person\nfirst. Their design and crash dumps are never sent on an agent's word: asking for them shows\nthe report dialog for the person to tick them.",
+        "properties": {
+          "app": {
+            "default": null,
+            "description": "The app the ticket is for, by slug. Default: solidcraft.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "crash": {
+            "default": null,
+            "description": "Ask to attach the latest crash report. Default: false. Only the person can agree to it.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "description": {
+            "default": null,
+            "description": "What happened and what was expected (Markdown).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "design": {
+            "default": null,
+            "description": "Ask to attach the design file. Default: false. Only the person can agree to it, in the\nreport dialog.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "log": {
+            "default": null,
+            "description": "Attach the last lines of the log. Default: true.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "repro": {
+            "default": null,
+            "description": "Attach the failed operation's details (the command, its parameters and error). Default: true.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "screenshot": {
+            "default": null,
+            "description": "Attach a screenshot of the window. Default: true.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "system": {
+            "default": null,
+            "description": "Attach system info (version, commit, OS, GPU). Default: true.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "title": {
+            "description": "A short title for the problem.",
+            "type": "string"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ReportKind"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "bug (default), feature or question."
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "ReportIssueParams",
+        "type": "object"
+      },
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Where a report is.",
+        "properties": {
+          "dropped": {
+            "description": "Attachments asked for and not sent, and why.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "message": {
+            "description": "What to tell the person.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "param_warnings": {
+            "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "report": {
+            "description": "The report's id, for `diagnostics.report_issue_status`.",
+            "type": "string"
+          },
+          "status": {
+            "description": "pending (the app is gathering it), awaiting_user (the report dialog is open for the person\nto agree to the design or crash report), sending, opened (the draft is open in the\nperson's browser to file), filed, queued (offline: it waits), failed.",
+            "type": "string"
+          },
+          "ticket": {
+            "description": "The ticket's number, once filed.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "url": {
+            "description": "The draft's page (opened) or the ticket's (filed).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "report",
+          "status"
+        ],
+        "title": "ReportIssueReply",
+        "type": "object"
+      }
+    },
+    "diagnostics.report_issue_status": {
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "description": "Where a report from `diagnostics.report_issue` is now.",
+        "properties": {
+          "report": {
+            "description": "The report's id, as `diagnostics.report_issue` returned it.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "report"
+        ],
+        "title": "ReportIssueStatusParams",
+        "type": "object"
+      },
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Where a report is.",
+        "properties": {
+          "dropped": {
+            "description": "Attachments asked for and not sent, and why.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "message": {
+            "description": "What to tell the person.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "param_warnings": {
+            "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "report": {
+            "description": "The report's id, for `diagnostics.report_issue_status`.",
+            "type": "string"
+          },
+          "status": {
+            "description": "pending (the app is gathering it), awaiting_user (the report dialog is open for the person\nto agree to the design or crash report), sending, opened (the draft is open in the\nperson's browser to file), filed, queued (offline: it waits), failed.",
+            "type": "string"
+          },
+          "ticket": {
+            "description": "The ticket's number, once filed.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "url": {
+            "description": "The draft's page (opened) or the ticket's (filed).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "report",
+          "status"
+        ],
+        "title": "ReportIssueReply",
+        "type": "object"
+      }
+    },
+    "plugin.remove": {
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "RemoveParams",
+        "type": "object"
+      },
+      "output": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "param_warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "removed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "removed"
+        ],
+        "title": "RemoveResult",
+        "type": "object"
+      }
+    },
+    "tab.view.activate": {
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "description": "`tab.view.activate`: show one view, by id or by place.",
+        "properties": {
+          "id": {
+            "default": null,
+            "description": "The view's id (`tab.view.list`). Give this or `index`.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "index": {
+            "default": null,
+            "description": "The view's place in tab order, 0 first. Give this or `id`.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "TabViewActivateParams",
+        "type": "object"
+      },
+      "output": {
+        "$defs": {
+          "TabViewInfo": {
+            "description": "One view in a `tab.view.list` reply.",
+            "properties": {
+              "active": {
+                "description": "Whether it is the view shown.",
+                "type": "boolean"
+              },
+              "id": {
+                "description": "Unique within the design while it is open.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "kind": {
+                "$ref": "#/$defs/TabViewKind"
+              },
+              "name": {
+                "type": "string"
+              },
+              "subject": {
+                "description": "The sketch or sheet it shows, when it shows one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "name",
+              "active"
+            ],
+            "type": "object"
+          },
+          "TabViewKind": {
+            "description": "What a view shows of its design.",
+            "enum": [
+              "model",
+              "sketch",
+              "sheet",
+              "render",
+              "animation"
+            ],
+            "type": "string"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What the `tab.view.*` commands return. The engine echoes the request it checked (the keys\nthe call gave); the window then fills in `id` (the view it opened, closed or now shows) and,\nfor `tab.view.list`, `views`. The design is not changed and nothing is added to undo.",
+        "properties": {
+          "from": {
+            "description": "The place asked to move from (`tab.view.move`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "The view acted on: asked for, or (from the window) the one opened, reopened, closed or\nnow shown.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "index": {
+            "description": "The place asked for (`tab.view.activate`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/TabViewKind"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The kind asked for."
+          },
+          "name": {
+            "description": "The name asked for, trimmed (`tab.view.rename`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "param_warnings": {
+            "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "reuse": {
+            "description": "Whether reuse was asked for (after the default).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "subject": {
+            "description": "The subject asked for.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to": {
+            "description": "The place asked to move to (`tab.view.move`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "views": {
+            "description": "The views of the shown design in tab order (`tab.view.list`, from the window).",
+            "items": {
+              "$ref": "#/$defs/TabViewInfo"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "title": "TabViewReply",
+        "type": "object"
+      }
+    },
+    "tab.view.close": {
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "description": "`tab.view.close`, `tab.view.duplicate`: act on one view.",
+        "properties": {
+          "id": {
+            "default": null,
+            "description": "The view's id (`tab.view.list`). Default: the active view.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "TabViewIdParams",
+        "type": "object"
+      },
+      "output": {
+        "$defs": {
+          "TabViewInfo": {
+            "description": "One view in a `tab.view.list` reply.",
+            "properties": {
+              "active": {
+                "description": "Whether it is the view shown.",
+                "type": "boolean"
+              },
+              "id": {
+                "description": "Unique within the design while it is open.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "kind": {
+                "$ref": "#/$defs/TabViewKind"
+              },
+              "name": {
+                "type": "string"
+              },
+              "subject": {
+                "description": "The sketch or sheet it shows, when it shows one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "name",
+              "active"
+            ],
+            "type": "object"
+          },
+          "TabViewKind": {
+            "description": "What a view shows of its design.",
+            "enum": [
+              "model",
+              "sketch",
+              "sheet",
+              "render",
+              "animation"
+            ],
+            "type": "string"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What the `tab.view.*` commands return. The engine echoes the request it checked (the keys\nthe call gave); the window then fills in `id` (the view it opened, closed or now shows) and,\nfor `tab.view.list`, `views`. The design is not changed and nothing is added to undo.",
+        "properties": {
+          "from": {
+            "description": "The place asked to move from (`tab.view.move`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "The view acted on: asked for, or (from the window) the one opened, reopened, closed or\nnow shown.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "index": {
+            "description": "The place asked for (`tab.view.activate`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/TabViewKind"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The kind asked for."
+          },
+          "name": {
+            "description": "The name asked for, trimmed (`tab.view.rename`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "param_warnings": {
+            "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "reuse": {
+            "description": "Whether reuse was asked for (after the default).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "subject": {
+            "description": "The subject asked for.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to": {
+            "description": "The place asked to move to (`tab.view.move`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "views": {
+            "description": "The views of the shown design in tab order (`tab.view.list`, from the window).",
+            "items": {
+              "$ref": "#/$defs/TabViewInfo"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "title": "TabViewReply",
+        "type": "object"
+      }
+    },
+    "tab.view.duplicate": {
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "description": "`tab.view.close`, `tab.view.duplicate`: act on one view.",
+        "properties": {
+          "id": {
+            "default": null,
+            "description": "The view's id (`tab.view.list`). Default: the active view.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "TabViewIdParams",
+        "type": "object"
+      },
+      "output": {
+        "$defs": {
+          "TabViewInfo": {
+            "description": "One view in a `tab.view.list` reply.",
+            "properties": {
+              "active": {
+                "description": "Whether it is the view shown.",
+                "type": "boolean"
+              },
+              "id": {
+                "description": "Unique within the design while it is open.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "kind": {
+                "$ref": "#/$defs/TabViewKind"
+              },
+              "name": {
+                "type": "string"
+              },
+              "subject": {
+                "description": "The sketch or sheet it shows, when it shows one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "name",
+              "active"
+            ],
+            "type": "object"
+          },
+          "TabViewKind": {
+            "description": "What a view shows of its design.",
+            "enum": [
+              "model",
+              "sketch",
+              "sheet",
+              "render",
+              "animation"
+            ],
+            "type": "string"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What the `tab.view.*` commands return. The engine echoes the request it checked (the keys\nthe call gave); the window then fills in `id` (the view it opened, closed or now shows) and,\nfor `tab.view.list`, `views`. The design is not changed and nothing is added to undo.",
+        "properties": {
+          "from": {
+            "description": "The place asked to move from (`tab.view.move`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "The view acted on: asked for, or (from the window) the one opened, reopened, closed or\nnow shown.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "index": {
+            "description": "The place asked for (`tab.view.activate`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/TabViewKind"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The kind asked for."
+          },
+          "name": {
+            "description": "The name asked for, trimmed (`tab.view.rename`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "param_warnings": {
+            "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "reuse": {
+            "description": "Whether reuse was asked for (after the default).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "subject": {
+            "description": "The subject asked for.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to": {
+            "description": "The place asked to move to (`tab.view.move`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "views": {
+            "description": "The views of the shown design in tab order (`tab.view.list`, from the window).",
+            "items": {
+              "$ref": "#/$defs/TabViewInfo"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "title": "TabViewReply",
+        "type": "object"
+      }
+    },
+    "tab.view.list": {
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "description": "`tab.view.reopen` and `tab.view.list` take no parameters.",
+        "title": "TabViewNoParams",
+        "type": "object"
+      },
+      "output": {
+        "$defs": {
+          "TabViewInfo": {
+            "description": "One view in a `tab.view.list` reply.",
+            "properties": {
+              "active": {
+                "description": "Whether it is the view shown.",
+                "type": "boolean"
+              },
+              "id": {
+                "description": "Unique within the design while it is open.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "kind": {
+                "$ref": "#/$defs/TabViewKind"
+              },
+              "name": {
+                "type": "string"
+              },
+              "subject": {
+                "description": "The sketch or sheet it shows, when it shows one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "name",
+              "active"
+            ],
+            "type": "object"
+          },
+          "TabViewKind": {
+            "description": "What a view shows of its design.",
+            "enum": [
+              "model",
+              "sketch",
+              "sheet",
+              "render",
+              "animation"
+            ],
+            "type": "string"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What the `tab.view.*` commands return. The engine echoes the request it checked (the keys\nthe call gave); the window then fills in `id` (the view it opened, closed or now shows) and,\nfor `tab.view.list`, `views`. The design is not changed and nothing is added to undo.",
+        "properties": {
+          "from": {
+            "description": "The place asked to move from (`tab.view.move`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "The view acted on: asked for, or (from the window) the one opened, reopened, closed or\nnow shown.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "index": {
+            "description": "The place asked for (`tab.view.activate`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/TabViewKind"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The kind asked for."
+          },
+          "name": {
+            "description": "The name asked for, trimmed (`tab.view.rename`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "param_warnings": {
+            "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "reuse": {
+            "description": "Whether reuse was asked for (after the default).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "subject": {
+            "description": "The subject asked for.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to": {
+            "description": "The place asked to move to (`tab.view.move`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "views": {
+            "description": "The views of the shown design in tab order (`tab.view.list`, from the window).",
+            "items": {
+              "$ref": "#/$defs/TabViewInfo"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "title": "TabViewReply",
+        "type": "object"
+      }
+    },
+    "tab.view.move": {
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "description": "`tab.view.move`: move a view to another place among the views of its design.",
+        "properties": {
+          "from": {
+            "description": "Its place now, 0 first.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "to": {
+            "description": "Its place after the move, 0 first.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "title": "TabViewMoveParams",
+        "type": "object"
+      },
+      "output": {
+        "$defs": {
+          "TabViewInfo": {
+            "description": "One view in a `tab.view.list` reply.",
+            "properties": {
+              "active": {
+                "description": "Whether it is the view shown.",
+                "type": "boolean"
+              },
+              "id": {
+                "description": "Unique within the design while it is open.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "kind": {
+                "$ref": "#/$defs/TabViewKind"
+              },
+              "name": {
+                "type": "string"
+              },
+              "subject": {
+                "description": "The sketch or sheet it shows, when it shows one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "name",
+              "active"
+            ],
+            "type": "object"
+          },
+          "TabViewKind": {
+            "description": "What a view shows of its design.",
+            "enum": [
+              "model",
+              "sketch",
+              "sheet",
+              "render",
+              "animation"
+            ],
+            "type": "string"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What the `tab.view.*` commands return. The engine echoes the request it checked (the keys\nthe call gave); the window then fills in `id` (the view it opened, closed or now shows) and,\nfor `tab.view.list`, `views`. The design is not changed and nothing is added to undo.",
+        "properties": {
+          "from": {
+            "description": "The place asked to move from (`tab.view.move`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "The view acted on: asked for, or (from the window) the one opened, reopened, closed or\nnow shown.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "index": {
+            "description": "The place asked for (`tab.view.activate`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/TabViewKind"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The kind asked for."
+          },
+          "name": {
+            "description": "The name asked for, trimmed (`tab.view.rename`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "param_warnings": {
+            "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "reuse": {
+            "description": "Whether reuse was asked for (after the default).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "subject": {
+            "description": "The subject asked for.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to": {
+            "description": "The place asked to move to (`tab.view.move`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "views": {
+            "description": "The views of the shown design in tab order (`tab.view.list`, from the window).",
+            "items": {
+              "$ref": "#/$defs/TabViewInfo"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "title": "TabViewReply",
+        "type": "object"
+      }
+    },
+    "tab.view.open": {
+      "input": {
+        "$defs": {
+          "TabViewKind": {
+            "description": "What a view shows of its design.",
+            "enum": [
+              "model",
+              "sketch",
+              "sheet",
+              "render",
+              "animation"
+            ],
+            "type": "string"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "description": "`tab.view.open`: open a view of the shown design and make it the active one.",
+        "properties": {
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/TabViewKind"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What the view shows. Default: the kind of the view that is active now."
+          },
+          "reuse": {
+            "default": null,
+            "description": "True shows a view that already has this kind and subject instead of opening another.\nDefault: true when a subject is given, else false.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "subject": {
+            "default": null,
+            "description": "The sketch or sheet the view shows (its id, at most 256 bytes); none for the other kinds.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "TabViewOpenParams",
+        "type": "object"
+      },
+      "output": {
+        "$defs": {
+          "TabViewInfo": {
+            "description": "One view in a `tab.view.list` reply.",
+            "properties": {
+              "active": {
+                "description": "Whether it is the view shown.",
+                "type": "boolean"
+              },
+              "id": {
+                "description": "Unique within the design while it is open.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "kind": {
+                "$ref": "#/$defs/TabViewKind"
+              },
+              "name": {
+                "type": "string"
+              },
+              "subject": {
+                "description": "The sketch or sheet it shows, when it shows one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "name",
+              "active"
+            ],
+            "type": "object"
+          },
+          "TabViewKind": {
+            "description": "What a view shows of its design.",
+            "enum": [
+              "model",
+              "sketch",
+              "sheet",
+              "render",
+              "animation"
+            ],
+            "type": "string"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What the `tab.view.*` commands return. The engine echoes the request it checked (the keys\nthe call gave); the window then fills in `id` (the view it opened, closed or now shows) and,\nfor `tab.view.list`, `views`. The design is not changed and nothing is added to undo.",
+        "properties": {
+          "from": {
+            "description": "The place asked to move from (`tab.view.move`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "The view acted on: asked for, or (from the window) the one opened, reopened, closed or\nnow shown.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "index": {
+            "description": "The place asked for (`tab.view.activate`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/TabViewKind"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The kind asked for."
+          },
+          "name": {
+            "description": "The name asked for, trimmed (`tab.view.rename`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "param_warnings": {
+            "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "reuse": {
+            "description": "Whether reuse was asked for (after the default).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "subject": {
+            "description": "The subject asked for.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to": {
+            "description": "The place asked to move to (`tab.view.move`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "views": {
+            "description": "The views of the shown design in tab order (`tab.view.list`, from the window).",
+            "items": {
+              "$ref": "#/$defs/TabViewInfo"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "title": "TabViewReply",
+        "type": "object"
+      }
+    },
+    "tab.view.rename": {
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "description": "`tab.view.rename`: give a view a new name.",
+        "properties": {
+          "id": {
+            "default": null,
+            "description": "The view's id (`tab.view.list`). Default: the active view.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "name": {
+            "default": null,
+            "description": "The new name: 1 to 64 characters after trimming, no control characters. Left out, the window\nopens the name field of the view for typing.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "TabViewRenameParams",
+        "type": "object"
+      },
+      "output": {
+        "$defs": {
+          "TabViewInfo": {
+            "description": "One view in a `tab.view.list` reply.",
+            "properties": {
+              "active": {
+                "description": "Whether it is the view shown.",
+                "type": "boolean"
+              },
+              "id": {
+                "description": "Unique within the design while it is open.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "kind": {
+                "$ref": "#/$defs/TabViewKind"
+              },
+              "name": {
+                "type": "string"
+              },
+              "subject": {
+                "description": "The sketch or sheet it shows, when it shows one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "name",
+              "active"
+            ],
+            "type": "object"
+          },
+          "TabViewKind": {
+            "description": "What a view shows of its design.",
+            "enum": [
+              "model",
+              "sketch",
+              "sheet",
+              "render",
+              "animation"
+            ],
+            "type": "string"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What the `tab.view.*` commands return. The engine echoes the request it checked (the keys\nthe call gave); the window then fills in `id` (the view it opened, closed or now shows) and,\nfor `tab.view.list`, `views`. The design is not changed and nothing is added to undo.",
+        "properties": {
+          "from": {
+            "description": "The place asked to move from (`tab.view.move`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "The view acted on: asked for, or (from the window) the one opened, reopened, closed or\nnow shown.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "index": {
+            "description": "The place asked for (`tab.view.activate`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/TabViewKind"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The kind asked for."
+          },
+          "name": {
+            "description": "The name asked for, trimmed (`tab.view.rename`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "param_warnings": {
+            "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "reuse": {
+            "description": "Whether reuse was asked for (after the default).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "subject": {
+            "description": "The subject asked for.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to": {
+            "description": "The place asked to move to (`tab.view.move`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "views": {
+            "description": "The views of the shown design in tab order (`tab.view.list`, from the window).",
+            "items": {
+              "$ref": "#/$defs/TabViewInfo"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "title": "TabViewReply",
+        "type": "object"
+      }
+    },
+    "tab.view.reopen": {
+      "input": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "description": "`tab.view.reopen` and `tab.view.list` take no parameters.",
+        "title": "TabViewNoParams",
+        "type": "object"
+      },
+      "output": {
+        "$defs": {
+          "TabViewInfo": {
+            "description": "One view in a `tab.view.list` reply.",
+            "properties": {
+              "active": {
+                "description": "Whether it is the view shown.",
+                "type": "boolean"
+              },
+              "id": {
+                "description": "Unique within the design while it is open.",
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "kind": {
+                "$ref": "#/$defs/TabViewKind"
+              },
+              "name": {
+                "type": "string"
+              },
+              "subject": {
+                "description": "The sketch or sheet it shows, when it shows one.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "name",
+              "active"
+            ],
+            "type": "object"
+          },
+          "TabViewKind": {
+            "description": "What a view shows of its design.",
+            "enum": [
+              "model",
+              "sketch",
+              "sheet",
+              "render",
+              "animation"
+            ],
+            "type": "string"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "What the `tab.view.*` commands return. The engine echoes the request it checked (the keys\nthe call gave); the window then fills in `id` (the view it opened, closed or now shows) and,\nfor `tab.view.list`, `views`. The design is not changed and nothing is added to undo.",
+        "properties": {
+          "from": {
+            "description": "The place asked to move from (`tab.view.move`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "The view acted on: asked for, or (from the window) the one opened, reopened, closed or\nnow shown.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "index": {
+            "description": "The place asked for (`tab.view.activate`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/TabViewKind"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The kind asked for."
+          },
+          "name": {
+            "description": "The name asked for, trimmed (`tab.view.rename`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "param_warnings": {
+            "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "reuse": {
+            "description": "Whether reuse was asked for (after the default).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "subject": {
+            "description": "The subject asked for.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to": {
+            "description": "The place asked to move to (`tab.view.move`).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "views": {
+            "description": "The views of the shown design in tab order (`tab.view.list`, from the window).",
+            "items": {
+              "$ref": "#/$defs/TabViewInfo"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "title": "TabViewReply",
+        "type": "object"
+      }
+    }
+  },
+  "changed": {
+    "appearance.copy": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "$defs": {
+                  "ChainTarget": {
+                    "anyOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "body": {
+                            "maxLength": 4096,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "body"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "body": {
+                            "maxLength": 4096,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "face": {
+                            "minimum": 0,
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "body",
+                          "face"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "component": {
+                            "anyOf": [
+                              {
+                                "maxLength": 4096,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              {
+                                "minimum": 0,
+                                "type": "integer"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "component"
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "description": "A body, one of its faces, or a component: {body}, {body, face} or {component}."
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "description": "`appearance.copy` takes one parameter, the `appearance.chain` target whose look goes into the\nsession's look clipboard. Unlike `appearance.pick_up`, which asks the UI to sample one, this call\nhas no form without a target.",
+                "properties": {
+                  "target": {
+                    "$ref": "#/$defs/ChainTarget",
+                    "description": "The body, face or component whose look to copy."
+                  }
+                },
+                "required": [
+                  "target"
+                ],
+                "title": "AppearanceCopyParams",
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": true,
+              "value": null
+            },
+            "path": ""
+          }
+        ],
+        "state": "introduced"
+      },
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "$defs": {
+                  "LookReply": {
+                    "description": "A look, as the appearance commands report it.",
+                    "properties": {
+                      "color": {
+                        "description": "`\"#rrggbb\"`.",
+                        "type": "string"
+                      },
+                      "name": {
+                        "description": "The library appearance's or recipe's name, or the look's label (`Custom` for a plain\ncolour).",
+                        "type": "string"
+                      },
+                      "opacity": {
+                        "description": "0 (clear) to 1 (opaque).",
+                        "format": "double",
+                        "type": "number"
+                      },
+                      "pbr": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/PbrReply"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Its opaque PBR response, when it has one."
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "color",
+                      "opacity"
+                    ],
+                    "type": "object"
+                  },
+                  "PbrReply": {
+                    "description": "A look's PBR response, as the appearance commands report it.",
+                    "properties": {
+                      "dielectric_ior": {
+                        "format": "double",
+                        "type": "number"
+                      },
+                      "metallic": {
+                        "format": "double",
+                        "type": "number"
+                      },
+                      "roughness": {
+                        "format": "double",
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "metallic",
+                      "roughness",
+                      "dielectric_ior"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "description": "What a copy request answers: the look that went into the clipboard, which is what\n`appearance.paste` then applies. The clipboard is transient session state: nothing is saved with\nthe design and no dialog opens.",
+                "properties": {
+                  "look": {
+                    "$ref": "#/$defs/LookReply",
+                    "description": "The look that was copied."
+                  },
+                  "param_warnings": {
+                    "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "look"
+                ],
+                "title": "AppearanceCopyResult",
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": true,
+              "value": null
+            },
+            "path": ""
+          }
+        ],
+        "state": "introduced"
+      }
+    },
+    "component.cycle_color": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "$defs": {
+                  "ComponentRef": {
+                    "description": "A component's id (a number) or its name.",
+                    "type": [
+                      "number",
+                      "string"
+                    ]
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "description": "Give a component the next colour of the Component Colors palette (`component.cycle_color`). The\ncolour is shared by every instance of the component and is separate from its appearances.",
+                "properties": {
+                  "component": {
+                    "$ref": "#/$defs/ComponentRef",
+                    "description": "The component, by id or name."
+                  }
+                },
+                "required": [
+                  "component"
+                ],
+                "title": "CycleColorParams",
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": true,
+              "value": null
+            },
+            "path": ""
+          }
+        ],
+        "state": "introduced"
+      },
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "description": "What `component.cycle_color` returns: the component it changed and the colour it has now.",
+                "properties": {
+                  "color": {
+                    "description": "Its identification colour now, as red, green and blue.",
+                    "items": {
+                      "format": "uint8",
+                      "maximum": 255,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "component": {
+                    "description": "The component, by id.",
+                    "format": "uint64",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "param_warnings": {
+                    "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "component",
+                  "color"
+                ],
+                "title": "CycleColorResult",
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": true,
+              "value": null
+            },
+            "path": ""
+          }
+        ],
+        "state": "introduced"
+      }
+    },
+    "component.insert_design": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                ],
+                "description": "A configuration row: its name, or its id as `config.table` lists it."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/RowRef"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/RowRef"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Source configuration row, by name or stable id. Omitted or null follows the source's\nsaved state. The link stores the resolved id, so renaming the row keeps the selection."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/configuration"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "Reuse an existing link to the same file and configuration when there is one, placing\nanother occurrence of it. Default: false."
+            },
+            "before": {
+              "present": true,
+              "value": "Reuse an existing link to the same file when there is one, placing another occurrence of\nit. Default: false."
+            },
+            "path": "/properties/reuse/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "component.links": {
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": [
+                {
+                  "description": "The file was looked for.",
+                  "properties": {
+                    "changed": {
+                      "description": "Whether the file is no longer what this design last read (`component.update_links`\nreads it again); null when it is not found or the link is older than this record.",
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "component": {
+                      "description": "The component, by id.",
+                      "format": "uint64",
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "configuration": {
+                      "description": "Selected source configuration row id; absent when following the saved source state.",
+                      "format": "uint64",
+                      "minimum": 0,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "file": {
+                      "description": "The file it resolves to.",
+                      "type": "string"
+                    },
+                    "found": {
+                      "description": "Whether the file is there; null when that can't be told.",
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "path": {
+                      "description": "The link as stored.",
+                      "type": "string"
+                    },
+                    "reason": {
+                      "description": "What to show about it. Left out with `state`.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "state": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/LinkState"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Why the file can't be reached: `missing`, `unreadable` or `not_allowed`. Left out\nwhen it can be read."
+                    }
+                  },
+                  "required": [
+                    "component",
+                    "name",
+                    "path",
+                    "file",
+                    "found",
+                    "changed"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "description": "The file is on a network location that is not allowed.",
+                  "properties": {
+                    "component": {
+                      "format": "uint64",
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "configuration": {
+                      "description": "Selected source configuration row id; absent when following the saved source state.",
+                      "format": "uint64",
+                      "minimum": 0,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "file": {
+                      "type": "string"
+                    },
+                    "found": {
+                      "description": "Always null: it is not looked for.",
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "host": {
+                      "description": "The network location.",
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "$ref": "#/$defs/LinkState",
+                      "description": "Always `not_allowed`."
+                    }
+                  },
+                  "required": [
+                    "component",
+                    "name",
+                    "path",
+                    "file",
+                    "found",
+                    "host",
+                    "state",
+                    "reason"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "description": "The path names a device.",
+                  "properties": {
+                    "component": {
+                      "format": "uint64",
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "configuration": {
+                      "description": "Selected source configuration row id; absent when following the saved source state.",
+                      "format": "uint64",
+                      "minimum": 0,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "file": {
+                      "type": "string"
+                    },
+                    "found": {
+                      "description": "Always null: it is not looked for.",
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "$ref": "#/$defs/LinkState",
+                      "description": "Always `unreadable`."
+                    }
+                  },
+                  "required": [
+                    "component",
+                    "name",
+                    "path",
+                    "file",
+                    "found",
+                    "state",
+                    "reason"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "before": {
+              "present": true,
+              "value": [
+                {
+                  "description": "The file was looked for.",
+                  "properties": {
+                    "changed": {
+                      "description": "Whether the file is no longer what this design last read (`component.update_links`\nreads it again); null when it is not found or the link is older than this record.",
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "component": {
+                      "description": "The component, by id.",
+                      "format": "uint64",
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "file": {
+                      "description": "The file it resolves to.",
+                      "type": "string"
+                    },
+                    "found": {
+                      "description": "Whether the file is there; null when that can't be told.",
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "path": {
+                      "description": "The link as stored.",
+                      "type": "string"
+                    },
+                    "reason": {
+                      "description": "What to show about it. Left out with `state`.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "state": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/LinkState"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Why the file can't be reached: `missing`, `unreadable` or `not_allowed`. Left out\nwhen it can be read."
+                    }
+                  },
+                  "required": [
+                    "component",
+                    "name",
+                    "path",
+                    "file",
+                    "found",
+                    "changed"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "description": "The file is on a network location that is not allowed.",
+                  "properties": {
+                    "component": {
+                      "format": "uint64",
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "file": {
+                      "type": "string"
+                    },
+                    "found": {
+                      "description": "Always null: it is not looked for.",
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "host": {
+                      "description": "The network location.",
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "$ref": "#/$defs/LinkState",
+                      "description": "Always `not_allowed`."
+                    }
+                  },
+                  "required": [
+                    "component",
+                    "name",
+                    "path",
+                    "file",
+                    "found",
+                    "host",
+                    "state",
+                    "reason"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "description": "The path names a device.",
+                  "properties": {
+                    "component": {
+                      "format": "uint64",
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "file": {
+                      "type": "string"
+                    },
+                    "found": {
+                      "description": "Always null: it is not looked for.",
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "$ref": "#/$defs/LinkState",
+                      "description": "Always `unreadable`."
+                    }
+                  },
+                  "required": [
+                    "component",
+                    "name",
+                    "path",
+                    "file",
+                    "found",
+                    "state",
+                    "reason"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "path": "/$defs/LinkInfo/anyOf"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "component.relink": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                ],
+                "description": "A configuration row: its name, or its id as `config.table` lists it."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/RowRef"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/RowRef"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Source configuration row, by name or stable id. Omitted preserves the selection for\nthe same source file; a different file follows its saved state. Null clears the selection."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/configuration"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "file.insert_step": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "exclusiveMaximum": 1000000000.0,
+                    "exclusiveMinimum": -1000000000.0,
+                    "type": "number"
+                  },
+                  {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                    "type": "string"
+                  }
+                ],
+                "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/LengthExpr"
+          },
+          {
+            "after": {
+              "present": false,
+              "value": null
+            },
+            "before": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 12,
+                    "minItems": 12,
+                    "type": "array"
+                  },
+                  {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 16,
+                    "minItems": 16,
+                    "type": "array"
+                  },
+                  {
+                    "items": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 4,
+                      "minItems": 4,
+                      "type": "array"
+                    },
+                    "maxItems": 4,
+                    "minItems": 3,
+                    "type": "array"
+                  }
+                ],
+                "description": "A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4."
+              }
+            },
+            "path": "/$defs/MoveMatrix"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "items": false,
+                    "maxItems": 12,
+                    "minItems": 12,
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "$ref": "#/$defs/LengthExpr"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "$ref": "#/$defs/LengthExpr"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "$ref": "#/$defs/LengthExpr"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "items": false,
+                    "maxItems": 16,
+                    "minItems": 16,
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "$ref": "#/$defs/LengthExpr"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "$ref": "#/$defs/LengthExpr"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "$ref": "#/$defs/LengthExpr"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "items": false,
+                    "maxItems": 4,
+                    "minItems": 3,
+                    "prefixItems": [
+                      {
+                        "items": false,
+                        "maxItems": 4,
+                        "minItems": 4,
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "$ref": "#/$defs/LengthExpr"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      {
+                        "items": false,
+                        "maxItems": 4,
+                        "minItems": 4,
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "$ref": "#/$defs/LengthExpr"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      {
+                        "items": false,
+                        "maxItems": 4,
+                        "minItems": 4,
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "$ref": "#/$defs/LengthExpr"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      {
+                        "items": {
+                          "type": "number"
+                        },
+                        "maxItems": 4,
+                        "minItems": 4,
+                        "type": "array"
+                      }
+                    ],
+                    "type": "array"
+                  }
+                ],
+                "description": "A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4. The translation column (the 4th entry of each of the first three rows) may be a number in mm or a length expression; one that names a parameter is kept, and the occurrence follows the parameter."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/MoveMatrixExprs"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": [
+                {
+                  "$ref": "#/$defs/MoveMatrixExprs"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "before": {
+              "present": true,
+              "value": [
+                {
+                  "$ref": "#/$defs/MoveMatrix"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "path": "/properties/matrix/anyOf"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "Where the import goes in the active component, as a rigid move applied after `up`: a\nrow-major 3×4 (12 numbers) or 4×4 (16 numbers) matrix, flat or as rows, as\n`occurrence.move` takes it; its translation column may be length expressions that name\nparameters, which the import then follows (#8192). The reply gives the placement it\nmade as `transform`."
+            },
+            "before": {
+              "present": true,
+              "value": "Where the import goes in the active component, as a rigid move applied after `up`: a\nrow-major 3×4 (12 numbers) or 4×4 (16 numbers) matrix, flat or as rows, as\n`occurrence.move` takes it. The reply gives the placement it made as `transform`."
+            },
+            "path": "/properties/matrix/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "occurrence.move": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "items": false,
+                    "maxItems": 12,
+                    "minItems": 12,
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "$ref": "#/$defs/LengthExpr"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "$ref": "#/$defs/LengthExpr"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "$ref": "#/$defs/LengthExpr"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "items": false,
+                    "maxItems": 16,
+                    "minItems": 16,
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "$ref": "#/$defs/LengthExpr"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "$ref": "#/$defs/LengthExpr"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "$ref": "#/$defs/LengthExpr"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "items": false,
+                    "maxItems": 4,
+                    "minItems": 3,
+                    "prefixItems": [
+                      {
+                        "items": false,
+                        "maxItems": 4,
+                        "minItems": 4,
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "$ref": "#/$defs/LengthExpr"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      {
+                        "items": false,
+                        "maxItems": 4,
+                        "minItems": 4,
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "$ref": "#/$defs/LengthExpr"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      {
+                        "items": false,
+                        "maxItems": 4,
+                        "minItems": 4,
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "$ref": "#/$defs/LengthExpr"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      {
+                        "items": {
+                          "type": "number"
+                        },
+                        "maxItems": 4,
+                        "minItems": 4,
+                        "type": "array"
+                      }
+                    ],
+                    "type": "array"
+                  }
+                ],
+                "description": "A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4. The translation column (the 4th entry of each of the first three rows) may be a number in mm or a length expression; one that names a parameter is kept, and the occurrence follows the parameter."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/MoveMatrixExprs"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "#/$defs/MoveMatrixExprs"
+            },
+            "before": {
+              "present": true,
+              "value": "#/$defs/MoveMatrix"
+            },
+            "path": "/properties/matrix/$ref"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a\ntranslation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or\nmirror is refused. Its translation column may be length expressions (#8192)."
+            },
+            "before": {
+              "present": true,
+              "value": "A rigid move instead of `translate`, `axis`, `angle` and `origin`: a rotation and a\ntranslation. One that is a rotation only up to `tolerance` is made exact; a scale, shear or\nmirror is refused."
+            },
+            "path": "/properties/matrix/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "#/$defs/PointExpr3"
+            },
+            "before": {
+              "present": true,
+              "value": "#/$defs/Point3"
+            },
+            "path": "/properties/origin/$ref"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "The point the turn is about, in mm, numbers or length expressions (kept when they name\nparameters, as `translate`'s are). Default: the origin. Not with `matrix`."
+            },
+            "before": {
+              "present": true,
+              "value": "The point the turn is about, in mm. Default: the origin. Not with `matrix`."
+            },
+            "path": "/properties/origin/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "Move by this much, in mm: numbers or length expressions. An occurrence moved by\nexpressions that name parameters keeps them and moves with them. Default: no move. Not with\n`matrix`."
+            },
+            "before": {
+              "present": true,
+              "value": "Move by this much, in mm. Default: no move. Not with `matrix`."
+            },
+            "path": "/properties/translate/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "parts.fastener": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "The family, as `parts.library` lists it: socket_head_cap_screw, button_head_cap_screw,\ncountersunk_socket_screw, hex_bolt, hex_nut, washer, set_screw, dowel_pin, bearing, hex_bolt_gost,\nsocket_head_cap_screw_gost, set_screw_gost, hex_nut_gost, hex_nut_thin_gost, washer_gost,\nwasher_large_gost, dowel_pin_gost, hex_cap_screw_inch, hex_nut_inch, washer_sae or washer_uss."
+            },
+            "before": {
+              "present": true,
+              "value": "The family, as `parts.library` lists it: socket_head_cap_screw, button_head_cap_screw,\ncountersunk_socket_screw, hex_bolt, hex_nut, washer, set_screw, dowel_pin, bearing, hex_cap_screw_inch,\nhex_nut_inch, washer_sae or washer_uss."
+            },
+            "path": "/properties/family/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "parts.insert": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "The family, as `parts.library` lists it: socket_head_cap_screw, button_head_cap_screw,\ncountersunk_socket_screw, hex_bolt, hex_nut, washer, set_screw, dowel_pin, bearing, hex_bolt_gost,\nsocket_head_cap_screw_gost, set_screw_gost, hex_nut_gost, hex_nut_thin_gost, washer_gost,\nwasher_large_gost, dowel_pin_gost, hex_cap_screw_inch, hex_nut_inch, washer_sae or washer_uss."
+            },
+            "before": {
+              "present": true,
+              "value": "The family, as `parts.library` lists it: socket_head_cap_screw, button_head_cap_screw,\ncountersunk_socket_screw, hex_bolt, hex_nut, washer, set_screw, dowel_pin, bearing, hex_cap_screw_inch,\nhex_nut_inch, washer_sae or washer_uss."
+            },
+            "path": "/properties/family/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "plugin.install": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "ApprovedFolder": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "description": "An existing absolute folder selected by the host user.",
+                      "type": "string"
+                    },
+                    "read": {
+                      "type": "boolean"
+                    },
+                    "write": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "path",
+                    "read",
+                    "write"
+                  ],
+                  "type": "object"
+                },
+                "InstallApproval": {
+                  "additionalProperties": false,
+                  "description": "A subset of the manifest's requested permissions; no unrequested access is accepted.",
+                  "properties": {
+                    "command_groups": {
+                      "default": [],
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "folders": {
+                      "items": {
+                        "$ref": "#/$defs/ApprovedFolder"
+                      },
+                      "type": "array"
+                    },
+                    "memory_mib": {
+                      "default": null,
+                      "description": "Memory in MiB to allow above the app's ceiling for plugins: exactly the manifest's\n`runtime.limits.memory_mib`. Omitted: the plugin runs under the app's ceiling.",
+                      "format": "uint",
+                      "minimum": 0,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "default": null,
+                "description": "Exact manifest-and-component hash from a reviewed dry run; a mismatch refuses installation.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/approval"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/InstallApproval"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Permissions approved by the host user. Omission grants nothing, even on replacement."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/approve"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "default": null,
+                "description": "Exact `.zip` hash (`archive`) from a reviewed dry run; any changed file in the archive refuses installation.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/archive"
+          }
+        ],
+        "state": "modified"
+      },
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "enum": [
+                  "read",
+                  "edit"
+                ],
+                "type": "string"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/Effect"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "properties": {
+                  "effect": {
+                    "$ref": "#/$defs/Effect"
+                  },
+                  "input_schema": true,
+                  "name": {
+                    "type": "string"
+                  },
+                  "slots": {
+                    "items": {
+                      "$ref": "#/$defs/UiSlot"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "name",
+                  "effect",
+                  "input_schema",
+                  "slots"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/Entry"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "additionalProperties": false,
+                "description": "User-owned ceilings, separate from the package's exact content-approved request.",
+                "properties": {
+                  "max_fuel": {
+                    "default": 100000000000,
+                    "format": "uint64",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "max_memory_mib": {
+                    "default": 128,
+                    "format": "uint",
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "max_fuel",
+                  "max_memory_mib"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/HostLimits"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "additionalProperties": false,
+                "properties": {
+                  "deadline_ms": {
+                    "format": "uint64",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "fuel": {
+                    "format": "uint64",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "memory_mib": {
+                    "format": "uint",
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "fuel",
+                  "memory_mib",
+                  "deadline_ms"
+                ],
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/Limits"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "Apps decide which named slots exist. Plugins only declare placement preferences.",
+                "oneOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "const": "menu",
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "const": "ribbon",
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "name"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/UiSlot"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "SHA-256 of the exact manifest and component. Send it as `approval` after reviewing this reply.",
+                "type": "string"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/approval"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "SHA-256 of the whole `.zip`. Send it as `archive` after reviewing this reply.",
+                "type": "string"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/archive"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "Entry declarations, including where the host will show them.",
+                "items": {
+                  "$ref": "#/$defs/Entry"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/entry_points"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "$ref": "#/$defs/HostLimits",
+                "description": "The app's ceilings for plugins, before any approval."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/host_limits"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Limits"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The fuel, memory and time it asks for. Memory above `host_limits` is approved at install\n(`approve.memory_mib`); fuel is not, and must fit `host_limits`."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/limits"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": [
+                "approval",
+                "archive",
+                "id",
+                "name",
+                "version",
+                "description",
+                "capabilities",
+                "permissions",
+                "host_limits",
+                "commands",
+                "entries",
+                "entry_points",
+                "installed",
+                "folder"
+              ]
+            },
+            "before": {
+              "present": true,
+              "value": [
+                "id",
+                "name",
+                "version",
+                "description",
+                "capabilities",
+                "permissions",
+                "commands",
+                "entries",
+                "installed",
+                "folder"
+              ]
+            },
+            "path": "/required"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "select.same_look": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "description": "Select the objects that use the same appearance as a body, or as one face of it. `body` names a\nbody in the design and defaults to the body of the current selection; `face` says which face to\ntake the appearance from and defaults to the selected face when the call doesn't name another\nbody. A call with neither and no selection is refused, as is a body or face that isn't there and\nmore than 10,000 matches. What it selects is `select.set`'s own reply. Not an undo step.",
+                "properties": {
+                  "body": {
+                    "description": "The name of a body in the design. Default: the body of the current selection.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "face": {
+                    "description": "Which face of that body to take the appearance from. Default: the face of the current\nselection, when the call doesn't name another body.",
+                    "format": "uint",
+                    "minimum": 0,
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "title": "SameLookParams",
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": true,
+              "value": null
+            },
+            "path": ""
+          }
+        ],
+        "state": "introduced"
+      },
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "description": "What `select.set` returns.",
+                "properties": {
+                  "param_warnings": {
+                    "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "selected": {
+                    "description": "How many items are selected now.",
+                    "format": "uint",
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "selected"
+                ],
+                "title": "SelectSetResult",
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": true,
+              "value": null
+            },
+            "path": ""
+          }
+        ],
+        "state": "introduced"
+      }
+    },
+    "sketch.create": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/LengthExpr"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  {
+                    "properties": {
+                      "x": {
+                        "$ref": "#/$defs/LengthExpr"
+                      },
+                      "y": {
+                        "$ref": "#/$defs/LengthExpr"
+                      },
+                      "z": {
+                        "$ref": "#/$defs/LengthExpr"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "z"
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "description": "A point: [x, y, z] or {\"x\", \"y\", \"z\"}, each a number in mm or a length expression."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/PointExpr3"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": [
+                {
+                  "type": "string"
+                },
+                {
+                  "maximum": 18446744073709551615,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "properties": {
+                    "body": {
+                      "description": "Goes with `index`: give both or neither.",
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "face": {
+                      "$ref": "#/$defs/Point3"
+                    },
+                    "fixed": {
+                      "type": "boolean"
+                    },
+                    "index": {
+                      "description": "Goes with `body`: give both or neither.",
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "path": {
+                      "items": {
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "maxItems": 64,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "face"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "not": {
+                    "required": [
+                      "face"
+                    ]
+                  },
+                  "properties": {
+                    "origin": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/PointExpr3"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "x_dir": {
+                      "$ref": "#/$defs/Point3"
+                    },
+                    "y_dir": {
+                      "$ref": "#/$defs/Point3"
+                    }
+                  },
+                  "required": [
+                    "x_dir",
+                    "y_dir"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "before": {
+              "present": true,
+              "value": [
+                {
+                  "type": "string"
+                },
+                {
+                  "maximum": 18446744073709551615,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "properties": {
+                    "body": {
+                      "description": "Goes with `index`: give both or neither.",
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "face": {
+                      "$ref": "#/$defs/Point3"
+                    },
+                    "fixed": {
+                      "type": "boolean"
+                    },
+                    "index": {
+                      "description": "Goes with `body`: give both or neither.",
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "path": {
+                      "items": {
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "maxItems": 64,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "face"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "not": {
+                    "required": [
+                      "face"
+                    ]
+                  },
+                  "properties": {
+                    "origin": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/Point3"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "x_dir": {
+                      "$ref": "#/$defs/Point3"
+                    },
+                    "y_dir": {
+                      "$ref": "#/$defs/Point3"
+                    }
+                  },
+                  "required": [
+                    "x_dir",
+                    "y_dir"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "path": "/$defs/SketchPlane/anyOf"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's name or feature id, a picked planar face {\"face\": [x, y, z], \"body\"?, \"index\"?, \"path\"?, \"fixed\"?}, or an explicit plane {\"origin\"?, \"x_dir\", \"y_dir\"}: two directions [x, y, z] that aren't parallel and an origin in mm, each coordinate a number or a length expression (default: the origin); an origin with parameters in it is kept, and the sketch follows them."
+            },
+            "before": {
+              "present": true,
+              "value": "A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane's name or feature id, a picked planar face {\"face\": [x, y, z], \"body\"?, \"index\"?, \"path\"?, \"fixed\"?}, or an explicit plane {\"origin\"?, \"x_dir\", \"y_dir\"}: two directions [x, y, z] that aren't parallel and an origin in mm, numbers only (default: the origin)."
+            },
+            "path": "/$defs/SketchPlane/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.move3d": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": [
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "wire"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "point"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "required": [
+                      "wire",
+                      "point"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "required": [
+                      "point",
+                      "index"
+                    ]
+                  }
+                },
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "to"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "by"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/allOf"
+          },
+          {
+            "after": {
+              "present": false,
+              "value": null
+            },
+            "before": {
+              "present": true,
+              "value": [
+                {
+                  "required": [
+                    "to"
+                  ]
+                },
+                {
+                  "required": [
+                    "by"
+                  ]
+                }
+              ]
+            },
+            "path": "/anyOf"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "Move one fit point of a drawn 3D curve or point, or a point on the sketch plane, to a world\npoint or by a world offset. The points joined to it move too. One undo step."
+            },
+            "before": {
+              "present": true,
+              "value": "Move one fit point of a drawn 3D curve or point, to a world point or by a world offset. The\npoints joined to it move too. One undo step."
+            },
+            "path": "/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "Instead of `wire`: a point on the sketch plane (`l1.end`, `p3`: a line's end, a fit point\nof a spline, a lone point). The lines and fit-point splines through it, or the lone\npoint, become drawn 3D curves through the same places first; their constraints and\ndimensions go. Needs 3D Sketch on.",
+                "type": "string"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/point"
+          },
+          {
+            "after": {
+              "present": false,
+              "value": null
+            },
+            "before": {
+              "present": true,
+              "value": [
+                "wire"
+              ]
+            },
+            "path": "/required"
+          }
+        ],
+        "state": "modified"
+      },
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "With `point`: the drawn 3D curves the plane geometry through it became.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/curves"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "With `point`: which fit point of `wire` it is, for moving it again with `wire` and `index`.",
+                "format": "uint",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/index"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "description": "With `point`: the drawn curve the moved point is on now (the first of `curves`).",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/wire"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.move_points": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "$defs": {
+                  "MoveOne": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "point"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "near"
+                        ]
+                      }
+                    ],
+                    "description": "One point of the move: where it goes, and either its id or a position whose nearest sketch point is meant.",
+                    "properties": {
+                      "near": {
+                        "$ref": "#/$defs/Point2"
+                      },
+                      "point": {
+                        "description": "The point, by id (`p3`, `l1.end`, `origin`).",
+                        "type": "string"
+                      },
+                      "to": {
+                        "$ref": "#/$defs/Point2"
+                      }
+                    },
+                    "required": [
+                      "to"
+                    ],
+                    "type": "object"
+                  },
+                  "Point2": {
+                    "anyOf": [
+                      {
+                        "items": {
+                          "exclusiveMaximum": 1000000000.0,
+                          "exclusiveMinimum": -1000000000.0,
+                          "type": "number"
+                        },
+                        "maxItems": 2,
+                        "minItems": 2,
+                        "type": "array"
+                      },
+                      {
+                        "properties": {
+                          "x": {
+                            "exclusiveMaximum": 1000000000.0,
+                            "exclusiveMinimum": -1000000000.0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "exclusiveMaximum": 1000000000.0,
+                            "exclusiveMinimum": -1000000000.0,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y"
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+                  },
+                  "SketchTarget": {
+                    "anyOf": [
+                      {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ],
+                    "description": "The sketch: its feature id or its name (default: the one being edited)."
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "description": "Move several sketch points, each to its own target, in one edit (one undo step), and solve the\nsketch within its constraints: every point goes as far toward its target as they allow. A\npoint that parameters place is refused, naming them.",
+                "properties": {
+                  "moves": {
+                    "description": "The points to move, each `{point | near, to}`.",
+                    "items": {
+                      "$ref": "#/$defs/MoveOne"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "sketch": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/SketchTarget"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The sketch. Default: the one being edited."
+                  },
+                  "tolerance": {
+                    "description": "How close a sketch point must be to `near` to be the one moved, mm (default 0.1).",
+                    "exclusiveMaximum": 1000000000.0,
+                    "exclusiveMinimum": 0.0,
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "moves"
+                ],
+                "title": "MovePointsParams",
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": true,
+              "value": null
+            },
+            "path": ""
+          }
+        ],
+        "state": "introduced"
+      },
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "$defs": {
+                  "MovedPoint": {
+                    "description": "One point of a `sketch.move_points` reply: where it was asked to go and where it ended up.",
+                    "properties": {
+                      "at": {
+                        "description": "Where it is after the solve: [x, y]; null when the sketch no longer has the point.",
+                        "items": {
+                          "format": "double",
+                          "type": "number"
+                        },
+                        "maxItems": 2,
+                        "minItems": 2,
+                        "type": [
+                          "array",
+                          "null"
+                        ]
+                      },
+                      "point": {
+                        "description": "The point's id; null when the sketch no longer has it.",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "reached": {
+                        "description": "Whether it reached `to` (constraints may stop it short of it).",
+                        "type": "boolean"
+                      },
+                      "to": {
+                        "description": "Where it was asked to go: [x, y].",
+                        "items": {
+                          "format": "double",
+                          "type": "number"
+                        },
+                        "maxItems": 2,
+                        "minItems": 2,
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "point",
+                      "to",
+                      "at",
+                      "reached"
+                    ],
+                    "type": "object"
+                  },
+                  "SketchSolve": {
+                    "description": "The sketch's solve after an edit.",
+                    "properties": {
+                      "dof": {
+                        "description": "The degrees of freedom left.",
+                        "format": "uint",
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "solved": {
+                        "description": "Whether the constraints solved, keeping the sketch's orientation.",
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "solved",
+                      "dof"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "description": "What `sketch.move_points` returns.",
+                "properties": {
+                  "moved": {
+                    "description": "The points it moved, in the order they were given.",
+                    "items": {
+                      "$ref": "#/$defs/MovedPoint"
+                    },
+                    "type": "array"
+                  },
+                  "param_warnings": {
+                    "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "sketch": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/SketchSolve"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The sketch's solve; null when it was not solved again."
+                  }
+                },
+                "required": [
+                  "moved",
+                  "sketch"
+                ],
+                "title": "MovePointsResult",
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": true,
+              "value": null
+            },
+            "path": ""
+          }
+        ],
+        "state": "introduced"
+      }
+    },
+    "sketch.slot.arc_center": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "exclusiveMaximum": 1000000000.0,
+                    "exclusiveMinimum": -1000000000.0,
+                    "type": "number"
+                  },
+                  {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                    "type": "string"
+                  }
+                ],
+                "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/LengthExpr"
+          },
+          {
+            "after": {
+              "present": false,
+              "value": null
+            },
+            "before": {
+              "present": true,
+              "value": {
+                "description": "The slot's width in mm: more than 0.000000001 and below 1 000 000 000.",
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": 1e-09,
+                "type": "number"
+              }
+            },
+            "path": "/$defs/SlotWidth"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "#/$defs/LengthExpr"
+            },
+            "before": {
+              "present": true,
+              "value": "#/$defs/SlotWidth"
+            },
+            "path": "/properties/width/$ref"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "The slot's width, in mm: a number, or an expression over the design's parameters, which\nmakes the width a dimension driven by them. Positive."
+            },
+            "before": {
+              "present": true,
+              "value": "The slot's width, in mm."
+            },
+            "path": "/properties/width/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.slot.arc_three_point": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "exclusiveMaximum": 1000000000.0,
+                    "exclusiveMinimum": -1000000000.0,
+                    "type": "number"
+                  },
+                  {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                    "type": "string"
+                  }
+                ],
+                "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/LengthExpr"
+          },
+          {
+            "after": {
+              "present": false,
+              "value": null
+            },
+            "before": {
+              "present": true,
+              "value": {
+                "description": "The slot's width in mm: more than 0.000000001 and below 1 000 000 000.",
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": 1e-09,
+                "type": "number"
+              }
+            },
+            "path": "/$defs/SlotWidth"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "#/$defs/LengthExpr"
+            },
+            "before": {
+              "present": true,
+              "value": "#/$defs/SlotWidth"
+            },
+            "path": "/properties/width/$ref"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "The slot's width, in mm: a number, or an expression over the design's parameters, which\nmakes the width a dimension driven by them. Positive."
+            },
+            "before": {
+              "present": true,
+              "value": "The slot's width, in mm."
+            },
+            "path": "/properties/width/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.slot.center_point": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "exclusiveMaximum": 1000000000.0,
+                    "exclusiveMinimum": -1000000000.0,
+                    "type": "number"
+                  },
+                  {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                    "type": "string"
+                  }
+                ],
+                "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/LengthExpr"
+          },
+          {
+            "after": {
+              "present": false,
+              "value": null
+            },
+            "before": {
+              "present": true,
+              "value": {
+                "description": "The slot's width in mm: more than 0.000000001 and below 1 000 000 000.",
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": 1e-09,
+                "type": "number"
+              }
+            },
+            "path": "/$defs/SlotWidth"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "#/$defs/LengthExpr"
+            },
+            "before": {
+              "present": true,
+              "value": "#/$defs/SlotWidth"
+            },
+            "path": "/properties/width/$ref"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "The slot's width, in mm: a number, or an expression over the design's parameters, which\nmakes the width a dimension driven by them. Positive."
+            },
+            "before": {
+              "present": true,
+              "value": "The slot's width, in mm."
+            },
+            "path": "/properties/width/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.slot.center_to_center": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "exclusiveMaximum": 1000000000.0,
+                    "exclusiveMinimum": -1000000000.0,
+                    "type": "number"
+                  },
+                  {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                    "type": "string"
+                  }
+                ],
+                "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/LengthExpr"
+          },
+          {
+            "after": {
+              "present": false,
+              "value": null
+            },
+            "before": {
+              "present": true,
+              "value": {
+                "description": "The slot's width in mm: the distance between its two straight sides, and the diameter of its round ends. Positive.",
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "path": "/$defs/SlotWidth"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "#/$defs/LengthExpr"
+            },
+            "before": {
+              "present": true,
+              "value": "#/$defs/SlotWidth"
+            },
+            "path": "/properties/width/$ref"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "The width of the slot, in mm: a number, or an expression over the design's parameters,\nwhich makes the width a dimension driven by them. Positive."
+            },
+            "before": {
+              "present": true,
+              "value": "The width of the slot, in mm."
+            },
+            "path": "/properties/width/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "sketch.slot.overall": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "exclusiveMaximum": 1000000000.0,
+                    "exclusiveMinimum": -1000000000.0,
+                    "type": "number"
+                  },
+                  {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+                    "type": "string"
+                  }
+                ],
+                "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/$defs/LengthExpr"
+          },
+          {
+            "after": {
+              "present": false,
+              "value": null
+            },
+            "before": {
+              "present": true,
+              "value": {
+                "description": "The slot's width in mm: the distance between its two straight sides, and the diameter of its round ends. Positive.",
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "path": "/$defs/SlotWidth"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "#/$defs/LengthExpr"
+            },
+            "before": {
+              "present": true,
+              "value": "#/$defs/SlotWidth"
+            },
+            "path": "/properties/width/$ref"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "The width of the slot, in mm: a number, or an expression over the design's parameters,\nwhich makes the width a dimension driven by them. Positive."
+            },
+            "before": {
+              "present": true,
+              "value": "The width of the slot, in mm."
+            },
+            "path": "/properties/width/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "solid.cell_grid": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/CellClipParam"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "What happens to cells a keep-out's edge crosses (a loop inside the field). Default: the\nsame as `clip`, so one mode serves every loop."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/keepout_clip"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/LengthExpr"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The least clearance from a cell to every edge of the field and its keep-outs, with\n`clip: whole`. Default 0: a cell may touch an edge."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/margin"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/NumberExpr"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "With `clip: snap`, how many lattice lines further in each straight field edge moves after\nit snaps: a whole number, default 0. The edge cells become whole cells and the rim a\nwhole number of grid rows thicker. Keep-outs are not moved."
+              }
+            },
+            "before": {
+              "present": false,
+              "value": null
+            },
+            "path": "/properties/snap_inset"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "view.back": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "Turn the view to the command's standard orientation (front, back, left, right, top, bottom\nor isometric), as the axes navigator does, keeping the camera's target, distance, projection and\nup axis. Display only: the design isn't changed and nothing is added to undo."
+            },
+            "before": {
+              "present": true,
+              "value": "Turn the view to the command's standard orientation (front, back, left, right, top, bottom\nor isometric), as the view cube does, keeping the camera's target, distance, projection and\nup axis. Display only: the design isn't changed and nothing is added to undo."
+            },
+            "path": "/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "view.bottom": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "Turn the view to the command's standard orientation (front, back, left, right, top, bottom\nor isometric), as the axes navigator does, keeping the camera's target, distance, projection and\nup axis. Display only: the design isn't changed and nothing is added to undo."
+            },
+            "before": {
+              "present": true,
+              "value": "Turn the view to the command's standard orientation (front, back, left, right, top, bottom\nor isometric), as the view cube does, keeping the camera's target, distance, projection and\nup axis. Display only: the design isn't changed and nothing is added to undo."
+            },
+            "path": "/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "view.front": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "Turn the view to the command's standard orientation (front, back, left, right, top, bottom\nor isometric), as the axes navigator does, keeping the camera's target, distance, projection and\nup axis. Display only: the design isn't changed and nothing is added to undo."
+            },
+            "before": {
+              "present": true,
+              "value": "Turn the view to the command's standard orientation (front, back, left, right, top, bottom\nor isometric), as the view cube does, keeping the camera's target, distance, projection and\nup axis. Display only: the design isn't changed and nothing is added to undo."
+            },
+            "path": "/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "view.isometric": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "Turn the view to the command's standard orientation (front, back, left, right, top, bottom\nor isometric), as the axes navigator does, keeping the camera's target, distance, projection and\nup axis. Display only: the design isn't changed and nothing is added to undo."
+            },
+            "before": {
+              "present": true,
+              "value": "Turn the view to the command's standard orientation (front, back, left, right, top, bottom\nor isometric), as the view cube does, keeping the camera's target, distance, projection and\nup axis. Display only: the design isn't changed and nothing is added to undo."
+            },
+            "path": "/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "view.left": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "Turn the view to the command's standard orientation (front, back, left, right, top, bottom\nor isometric), as the axes navigator does, keeping the camera's target, distance, projection and\nup axis. Display only: the design isn't changed and nothing is added to undo."
+            },
+            "before": {
+              "present": true,
+              "value": "Turn the view to the command's standard orientation (front, back, left, right, top, bottom\nor isometric), as the view cube does, keeping the camera's target, distance, projection and\nup axis. Display only: the design isn't changed and nothing is added to undo."
+            },
+            "path": "/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "view.navigator": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": [
+                "axes",
+                "custom"
+              ]
+            },
+            "before": {
+              "present": true,
+              "value": [
+                "axes",
+                "cube",
+                "custom"
+              ]
+            },
+            "path": "/$defs/NavigatorStyle/enum"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "The orbit and roll arrows around the custom navigator. Default: unchanged."
+            },
+            "before": {
+              "present": true,
+              "value": "The cube's orbit and roll arrows around the custom navigator. Default: unchanged."
+            },
+            "path": "/properties/arrows/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "A body of the open design for the custom navigator to draw; the app keeps a snapshot of\nit, so it stays when the design closes. `null`: no body (the signed axes again). A body over\n10,000 triangles, or whose thinnest width is under a fifth of its widest, is refused.\nDefault: unchanged."
+            },
+            "before": {
+              "present": true,
+              "value": "A body of the open design for the custom navigator to draw; the app keeps a snapshot of\nit, so it stays when the design closes. `null`: no body (the cube again). A body over\n10,000 triangles, or whose thinnest width is under a fifth of its widest, is refused.\nDefault: unchanged."
+            },
+            "path": "/properties/body/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "The Home button beside the custom navigator. Default: unchanged."
+            },
+            "before": {
+              "present": true,
+              "value": "The cube's Home button beside the custom navigator. Default: unchanged."
+            },
+            "path": "/properties/home/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "The navigator: signed axes, or a custom body (the signed axes until a body is\nchosen). Default: unchanged."
+            },
+            "before": {
+              "present": true,
+              "value": "The navigator: signed axes, the cube, or a custom body (the cube until a body is\nchosen). Default: unchanged."
+            },
+            "path": "/properties/style/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "The custom navigator's colours: the theme's (`themed`) or the body's own appearance and\nedge colour (`modeled`). Default: unchanged."
+            },
+            "before": {
+              "present": true,
+              "value": "The custom navigator's colours: the cube's (`themed`) or the body's own appearance and\nedge colour (`modeled`). Default: unchanged."
+            },
+            "path": "/properties/texture/description"
+          }
+        ],
+        "state": "modified"
+      },
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": [
+                "axes",
+                "custom"
+              ]
+            },
+            "before": {
+              "present": true,
+              "value": [
+                "axes",
+                "cube",
+                "custom"
+              ]
+            },
+            "path": "/$defs/NavigatorStyle/enum"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "The orbit and roll arrows around the custom navigator. Default: unchanged."
+            },
+            "before": {
+              "present": true,
+              "value": "The cube's orbit and roll arrows around the custom navigator. Default: unchanged."
+            },
+            "path": "/properties/arrows/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "A body of the open design for the custom navigator to draw; the app keeps a snapshot of\nit, so it stays when the design closes. `null`: no body (the signed axes again). A body over\n10,000 triangles, or whose thinnest width is under a fifth of its widest, is refused.\nDefault: unchanged."
+            },
+            "before": {
+              "present": true,
+              "value": "A body of the open design for the custom navigator to draw; the app keeps a snapshot of\nit, so it stays when the design closes. `null`: no body (the cube again). A body over\n10,000 triangles, or whose thinnest width is under a fifth of its widest, is refused.\nDefault: unchanged."
+            },
+            "path": "/properties/body/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "The Home button beside the custom navigator. Default: unchanged."
+            },
+            "before": {
+              "present": true,
+              "value": "The cube's Home button beside the custom navigator. Default: unchanged."
+            },
+            "path": "/properties/home/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "The navigator: signed axes, or a custom body (the signed axes until a body is\nchosen). Default: unchanged."
+            },
+            "before": {
+              "present": true,
+              "value": "The navigator: signed axes, the cube, or a custom body (the cube until a body is\nchosen). Default: unchanged."
+            },
+            "path": "/properties/style/description"
+          },
+          {
+            "after": {
+              "present": true,
+              "value": "The custom navigator's colours: the theme's (`themed`) or the body's own appearance and\nedge colour (`modeled`). Default: unchanged."
+            },
+            "before": {
+              "present": true,
+              "value": "The custom navigator's colours: the cube's (`themed`) or the body's own appearance and\nedge colour (`modeled`). Default: unchanged."
+            },
+            "path": "/properties/texture/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "view.perspective": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "description": "`view.perspective`: draw the view in perspective or orthographic. A display setting the app\nkeeps, not saved with the design; a sketch being edited is always drawn orthographic.",
+                "properties": {
+                  "enabled": {
+                    "description": "True draws the view in perspective, false orthographic.",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled"
+                ],
+                "title": "PerspectiveParams",
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": true,
+              "value": null
+            },
+            "path": ""
+          }
+        ],
+        "state": "introduced"
+      },
+      "output": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "description": "What `view.perspective` returns.",
+                "properties": {
+                  "enabled": {
+                    "description": "Whether the view is drawn in perspective now.",
+                    "type": "boolean"
+                  },
+                  "param_warnings": {
+                    "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "enabled"
+                ],
+                "title": "PerspectiveResult",
+                "type": "object"
+              }
+            },
+            "before": {
+              "present": true,
+              "value": null
+            },
+            "path": ""
+          }
+        ],
+        "state": "introduced"
+      }
+    },
+    "view.right": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "Turn the view to the command's standard orientation (front, back, left, right, top, bottom\nor isometric), as the axes navigator does, keeping the camera's target, distance, projection and\nup axis. Display only: the design isn't changed and nothing is added to undo."
+            },
+            "before": {
+              "present": true,
+              "value": "Turn the view to the command's standard orientation (front, back, left, right, top, bottom\nor isometric), as the view cube does, keeping the camera's target, distance, projection and\nup axis. Display only: the design isn't changed and nothing is added to undo."
+            },
+            "path": "/description"
+          }
+        ],
+        "state": "modified"
+      }
+    },
+    "view.top": {
+      "input": {
+        "paths": [
+          {
+            "after": {
+              "present": true,
+              "value": "Turn the view to the command's standard orientation (front, back, left, right, top, bottom\nor isometric), as the axes navigator does, keeping the camera's target, distance, projection and\nup axis. Display only: the design isn't changed and nothing is added to undo."
+            },
+            "before": {
+              "present": true,
+              "value": "Turn the view to the command's standard orientation (front, back, left, right, top, bottom\nor isometric), as the view cube does, keeping the camera's target, distance, projection and\nup axis. Display only: the design isn't changed and nothing is added to undo."
+            },
+            "path": "/description"
+          }
+        ],
+        "state": "modified"
+      }
+    }
+  },
+  "removed": {},
+  "unchanged": 618
+}

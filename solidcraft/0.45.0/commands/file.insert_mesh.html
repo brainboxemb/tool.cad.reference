@@ -5,4 +5,248 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="file.insert_mesh.json">Raw command JSON</a></nav><h1>Insert Mesh</h1><p><code>file.insert_mesh</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>path: .3mf, .stl, .obj, .ply (with faces), .glb or .gltf file (its meshes join the design as mesh bodies in a new component named after the file → component, component_name, occurrence; a glTF file&#x27;s node tree becomes nested components held as one rigid group until component.unlock, a mesh placed again another occurrence, its materials the bodies&#x27; appearances, and its metres millimetres); name?; up?: z|y for a glTF file (default y: glTF has Y up, so the import&#x27;s component is turned a quarter turn about X, Y becoming Z → stand_up: its occurrence; z: the file&#x27;s axes are kept); units?: mm|cm|m|in|ft for an STL or OBJ file, or a PLY file with faces (default mm): the unit its coordinates are in, scaled to millimetres as the file is read (a 3MF or glTF file states its own). The design keeps the millimetre mesh and not the unit, so insert the file again to try another; origin?: bool (default false: the mesh keeps its file&#x27;s coordinates; true: once read, scaled and stood up, the import&#x27;s occurrence is moved so the box around its bodies is centred on X and Y of the active component with its lowest point on Z = 0 → moved_to_origin: [x, y, z], the shift made); crease_angle_degrees?: 0..180 (0 clears imported shading normals for the previous flat-shading behavior; positive angles regenerate angle-weighted normals across manifold edges below this crease angle; omitted keeps authored OBJ normals/smoothing groups, or flat shading when absent; geometry stays unchanged)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;import&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSERT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/file.insert_mesh.html">0.42.0</a></li><li><a href="../../0.43.0/commands/file.insert_mesh.html">0.43.0</a></li><li><a href="../../0.48.1/commands/file.insert_mesh.html">0.48.1</a></li><li><a href="../../0.49.0/commands/file.insert_mesh.html">0.49.0</a></li><li><a href="../../0.50.0/commands/file.insert_mesh.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="file.insert_mesh.json">Raw command JSON</a></nav><h1>Insert Mesh</h1><p><code>file.insert_mesh</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>path: .3mf, .stl, .obj, .ply (with faces), .glb or .gltf file (its meshes join the design as mesh bodies in a new component named after the file → component, component_name, occurrence; a glTF file&#x27;s node tree becomes nested components held as one rigid group until component.unlock, a mesh placed again another occurrence, its materials the bodies&#x27; appearances, and its metres millimetres); name?; up?: z|y for a glTF file (default y: glTF has Y up, so the import&#x27;s component is turned a quarter turn about X, Y becoming Z → stand_up: its occurrence; z: the file&#x27;s axes are kept); units?: mm|cm|m|in|ft for an STL or OBJ file, or a PLY file with faces (default mm): the unit its coordinates are in, scaled to millimetres as the file is read (a 3MF or glTF file states its own). The design keeps the millimetre mesh and not the unit, so insert the file again to try another; origin?: bool (default false: the mesh keeps its file&#x27;s coordinates; true: once read, scaled and stood up, the import&#x27;s occurrence is moved so the box around its bodies is centred on X and Y of the active component with its lowest point on Z = 0 → moved_to_origin: [x, y, z], the shift made); crease_angle_degrees?: 0..180 (0 clears imported shading normals for the previous flat-shading behavior; positive angles regenerate angle-weighted normals across manifold edges below this crease angle; omitted keeps authored OBJ normals/smoothing groups, or flat shading when absent; geometry stays unchanged)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;import&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSERT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/file.insert_mesh.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;MeshUnits&quot;: {
+      &quot;description&quot;: &quot;`mm`, `cm`, `m`, `in` or `ft`, in any case.&quot;,
+      &quot;pattern&quot;: &quot;^([mM][mM]|[cC][mM]|[mM]|[iI][nN]|[fF][tT])$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;StepNamesParam&quot;: {
+      &quot;description&quot;: &quot;`auto`, `solid`, `product` or `instance`, in any case.&quot;,
+      &quot;pattern&quot;: &quot;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([aA][uU][tT][oO]|[sS][oO][lL][iI][dD]|[pP][rR][oO][dD][uU][cC][tT]|[iI][nN][sS][tT][aA][nN][cC][eE])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;UpAxis&quot;: {
+      &quot;description&quot;: &quot;`z` (the file&#x27;s axes are kept) or `y` (the file has Y up: its Y becomes Z), in any case.&quot;,
+      &quot;pattern&quot;: &quot;^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*([zZ]|[yY])[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]*$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;anyOf&quot;: [
+    {
+      &quot;properties&quot;: {
+        &quot;up&quot;: {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      }
+    },
+    {
+      &quot;properties&quot;: {
+        &quot;folder&quot;: {
+          &quot;description&quot;: &quot;Read only when `up` is given for a glTF or OpenUSD file, where it is checked and changes\nnothing: true or false. It is whether a STEP import goes into a history folder (`file.insert_step`).&quot;,
+          &quot;type&quot;: [
+            &quot;boolean&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;names&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/StepNamesParam&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;Read only when `up` is given for a glTF or OpenUSD file, where it is checked and changes\nnothing: `auto`, `solid`, `product` or `instance`, in any case. It is how a STEP file&#x27;s bodies are\nnamed (`file.insert_step`).&quot;
+        }
+      }
+    }
+  ],
+  &quot;description&quot;: &quot;Insert a 3MF, STL, OBJ, PLY or glTF mesh file into the design as mesh bodies, in a new component named after the file and placed in the active component. A glTF file&#x27;s node tree becomes nested components held as one rigid group until `component.unlock`, a mesh placed again becomes another occurrence, its materials become the bodies&#x27; appearances, and its metres become millimetres.&quot;,
+  &quot;properties&quot;: {
+    &quot;crease_angle_degrees&quot;: {
+      &quot;description&quot;: &quot;Shading crease angle in degrees, from 0 through 180. Zero clears imported normals for\nthe previous flat-shading behavior; positive angles regenerate angle-weighted normals\nacross manifold edges below this angle. Omitted or null keeps authored OBJ normals and\nsmoothing groups, or flat shading when absent. Geometry stays unchanged.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;maximum&quot;: 180.0,
+      &quot;minimum&quot;: 0.0,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;folder&quot;: {
+      &quot;description&quot;: &quot;Read only when `up` is given for a glTF or OpenUSD file, where it is checked and changes\nnothing: true or false. It is whether a STEP import goes into a history folder (`file.insert_step`).&quot;
+    },
+    &quot;name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The new component&#x27;s name, and the feature&#x27;s. Default (also when blank): the file&#x27;s name\nwithout its extension.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;names&quot;: {
+      &quot;description&quot;: &quot;Read only when `up` is given for a glTF or OpenUSD file, where it is checked and changes\nnothing: `auto`, `solid`, `product` or `instance`, in any case. It is how a STEP file&#x27;s bodies are\nnamed (`file.insert_step`).&quot;
+    },
+    &quot;origin&quot;: {
+      &quot;description&quot;: &quot;Whether, once the mesh is read, scaled and stood up, the import&#x27;s occurrence is moved so\nthe box around its bodies is centred on X and Y of the active component with its lowest\npoint on Z = 0 (the reply gives the shift as `moved_to_origin`). Default: false, so the\nmesh keeps the coordinates its file gives it.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;The file to insert: `.3mf`, `.stl`, `.obj`, `.ply` (with faces), `.glb`, `.gltf`, or\nOpenUSD&#x27;s `.usd`, `.usda`, `.usdc` or `.usdz` (any case), not blank and fewer than 4096 UTF-8 bytes. Any other kind of file is refused. Its\nmeshes join the design as mesh bodies in a new component, placed in the active component.&quot;,
+      &quot;maxLength&quot;: 4095,
+      &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;units&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/MeshUnits&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;For an STL, OBJ or PLY file: the unit its coordinates are in, scaled to millimetres as the\nfile is read: `mm`, `cm`, `m`, `in` or `ft`, in any case. Default: mm. A 3MF, glTF or\nOpenUSD file states its own, and is refused `units`. The design keeps the millimetre mesh and not the\nunit, so insert the file again to try another.&quot;
+    },
+    &quot;up&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/UpAxis&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;For a glTF or OpenUSD file only (any other file is refused it): `y` turns the import&#x27;s\ncomponent a quarter turn about X, so Y becomes Z, and the reply gives its occurrence as\n`stand_up`; `z` keeps the file&#x27;s axes. Any case. Default: `y` for glTF (glTF has Y up), and\nfor OpenUSD the axis the file says is up (Y when it says nothing).&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;path&quot;
+  ],
+  &quot;title&quot;: &quot;InsertMeshParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `file.insert_mesh` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;bodies&quot;: {
+      &quot;description&quot;: &quot;The bodies the import made, by name.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;component&quot;: {
+      &quot;description&quot;: &quot;The new component&#x27;s id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;component_name&quot;: {
+      &quot;description&quot;: &quot;The new component&#x27;s name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;created_bodies&quot;: {
+      &quot;description&quot;: &quot;The same names as `bodies`.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;feature&quot;: {
+      &quot;description&quot;: &quot;The mesh import feature&#x27;s id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;moved_to_origin&quot;: {
+      &quot;description&quot;: &quot;With `origin`: the shift, [x, y, z] in mm, that moved the import to the origin; absent\nwhen it was not moved.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;double&quot;,
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 3,
+      &quot;minItems&quot;: 3,
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The feature&#x27;s name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;occurrence&quot;: {
+      &quot;description&quot;: &quot;The component&#x27;s occurrence in the active component; null when it has none.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;The file, as given.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;rigid_members&quot;: {
+      &quot;description&quot;: &quot;How many occurrences its rigid group holds together. Only when `subcomponents` is given.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;stand_up&quot;: {
+      &quot;description&quot;: &quot;For a glTF file stood up from Y up to Z up: the occurrence that was turned.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;subcomponents&quot;: {
+      &quot;description&quot;: &quot;How many components were made below it (a glTF file&#x27;s nodes). Only when there are some.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;units&quot;: {
+      &quot;description&quot;: &quot;The unit the file&#x27;s coordinates were read in, when `units` was given.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;warnings&quot;: {
+      &quot;description&quot;: &quot;What the file reader noticed and put right.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;path&quot;,
+    &quot;feature&quot;,
+    &quot;name&quot;,
+    &quot;bodies&quot;,
+    &quot;created_bodies&quot;,
+    &quot;warnings&quot;,
+    &quot;component&quot;,
+    &quot;component_name&quot;,
+    &quot;occurrence&quot;
+  ],
+  &quot;title&quot;: &quot;MeshInserted&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/file.insert_mesh.html">0.42.0</a></li><li><a href="../../0.43.0/commands/file.insert_mesh.html">0.43.0</a></li><li><a href="../../0.48.1/commands/file.insert_mesh.html">0.48.1</a></li><li><a href="../../0.49.0/commands/file.insert_mesh.html">0.49.0</a></li><li><a href="../../0.50.0/commands/file.insert_mesh.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

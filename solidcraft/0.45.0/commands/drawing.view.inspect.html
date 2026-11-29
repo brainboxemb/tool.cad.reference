@@ -5,4 +5,781 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.view.inspect.json">Raw command JSON</a></nav><h1>Inspect Drawing View</h1><p><code>drawing.view.inspect</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>view: a saved view&#x27;s id → {view, sheet, kind: base|projected|flat, source, parent?, side?, direction, place: {at: [x, y]} or {aligned: n}, settings: {scale, visual_style, reference_style, reference_hides_model, tangent_edges, occurrences (null: every body), exploded (&quot;assembled&quot; or {view: id}), pose (&quot;designed&quot;, {joints: [...]} as saved, in radians and mm, or {study: {id, step}}; with drawn?, skipped? and study? for a position of its own), configuration (&quot;active&quot; or {row: id}, with drawn: {id, name} or null, and errors?), hide: {value, from: this|parent|default, parent?, set}}, reference_shown_percent, boundary_mm: {min, max} on the sheet (a 20 x 20 mm placeholder round the view&#x27;s centre when there&#x27;s nothing to measure), extents: {min, max, error_mm, status: approximate|exact (a flat pattern view&#x27;s)|placeholder, provenance (a placeholder&#x27;s reason: past_walk_limit, no_bodies, not_placed, nothing_chosen, no_exploded_view, not_posed, no_configuration, not_configured, no_flat or cut_away; a flat pattern view&#x27;s: flat_pattern)} in model mm on the view&#x27;s plane, linked? (a projected view&#x27;s display settings: true, false or &quot;partly&quot;), dimensions: [its dimensions&#x27; ids, in id order], balloons: [its balloons&#x27; ids, in id order], choices: {visual_style, scale}}. Read-only; a view of another configuration evaluates a copy of the design; the design is unchanged.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.48.1/commands/drawing.view.inspect.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.view.inspect.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.view.inspect.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.view.inspect.json">Raw command JSON</a></nav><h1>Inspect Drawing View</h1><p><code>drawing.view.inspect</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>view: a saved view&#x27;s id → {view, sheet, kind: base|projected|flat, source, parent?, side?, direction, place: {at: [x, y]} or {aligned: n}, settings: {scale, visual_style, reference_style, reference_hides_model, tangent_edges, occurrences (null: every body), exploded (&quot;assembled&quot; or {view: id}), pose (&quot;designed&quot;, {joints: [...]} as saved, in radians and mm, or {study: {id, step}}; with drawn?, skipped? and study? for a position of its own), configuration (&quot;active&quot; or {row: id}, with drawn: {id, name} or null, and errors?), hide: {value, from: this|parent|default, parent?, set}}, reference_shown_percent, boundary_mm: {min, max} on the sheet (a 20 x 20 mm placeholder round the view&#x27;s centre when there&#x27;s nothing to measure), extents: {min, max, error_mm, status: approximate|exact (a flat pattern view&#x27;s)|placeholder, provenance (a placeholder&#x27;s reason: past_walk_limit, no_bodies, not_placed, nothing_chosen, no_exploded_view, not_posed, no_configuration, not_configured, no_flat or cut_away; a flat pattern view&#x27;s: flat_pattern)} in model mm on the view&#x27;s plane, linked? (a projected view&#x27;s display settings: true, false or &quot;partly&quot;), dimensions: [its dimensions&#x27; ids, in id order], balloons: [its balloons&#x27; ids, in id order], choices: {visual_style, scale}}. Read-only; a view of another configuration evaluates a copy of the design; the design is unchanged.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/drawing.view.inspect.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;DrawingViewId&quot;: {
+      &quot;description&quot;: &quot;A view&#x27;s id: 13 characters of lowercase Crockford base32.&quot;,
+      &quot;pattern&quot;: &quot;^[0-9a-hjkmnp-tv-z]{13}$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;What `drawing.view.inspect` takes.&quot;,
+  &quot;properties&quot;: {
+    &quot;view&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/DrawingViewId&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;view&quot;
+  ],
+  &quot;title&quot;: &quot;InspectParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;BoxResult&quot;: {
+      &quot;description&quot;: &quot;A box on the sheet, in paper millimetres.&quot;,
+      &quot;properties&quot;: {
+        &quot;max&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;min&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;min&quot;,
+        &quot;max&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ChoicesResult&quot;: {
+      &quot;description&quot;: &quot;The values a window offers for a view&#x27;s settings.&quot;,
+      &quot;properties&quot;: {
+        &quot;scale&quot;: {
+          &quot;description&quot;: &quot;ISO 5455&#x27;s preset scales, largest first.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;visual_style&quot;: {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;visual_style&quot;,
+        &quot;scale&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ConfigurationResult&quot;: {
+      &quot;description&quot;: &quot;A view&#x27;s configuration as inspect shows it: the setting, and what it draws.&quot;,
+      &quot;properties&quot;: {
+        &quot;drawn&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/DrawnRowResult&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The row it draws: the one it names, or for `\&quot;active\&quot;` the design&#x27;s active row while the design\nmatches it. Null when it draws none: the row is no longer in the design or can&#x27;t be applied to\nit, or the design matches none of its rows.&quot;
+        },
+        &quot;errors&quot;: {
+          &quot;description&quot;: &quot;The features its row fails to build that the design builds, each as `name: error`, as\n`config.activate` lists them.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;from&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/FromResult&quot;
+        },
+        &quot;parent&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;set&quot;: true,
+        &quot;value&quot;: true
+      },
+      &quot;required&quot;: [
+        &quot;value&quot;,
+        &quot;from&quot;,
+        &quot;set&quot;,
+        &quot;drawn&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;DrawnJointResult&quot;: {
+      &quot;description&quot;: &quot;One joint as a view in a position of its own draws it.&quot;,
+      &quot;properties&quot;: {
+        &quot;joint&quot;: {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;name&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;values&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;joint&quot;,
+        &quot;name&quot;,
+        &quot;values&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;DrawnRowResult&quot;: {
+      &quot;description&quot;: &quot;A row of the design&#x27;s configuration table as a view draws it.&quot;,
+      &quot;properties&quot;: {
+        &quot;id&quot;: {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;name&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;name&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ExtentsResult&quot;: {
+      &quot;description&quot;: &quot;A view&#x27;s extents on its own plane, in model millimetres.&quot;,
+      &quot;properties&quot;: {
+        &quot;error_mm&quot;: {
+          &quot;description&quot;: &quot;How far the display mesh may lie inside a curved face: the largest display tolerance.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;max&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;min&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;provenance&quot;: {
+          &quot;description&quot;: &quot;`display_mesh` or `flat_pattern`; with a placeholder, why: `past_walk_limit`, `no_bodies`,\n`not_placed`, `nothing_chosen` or `no_flat`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;status&quot;: {
+          &quot;description&quot;: &quot;`approximate`: measured on the display mesh; `exact`: a flat pattern view&#x27;s flat; `placeholder`:\nnothing to measure, so the box is the placeholder&#x27;s.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;min&quot;,
+        &quot;max&quot;,
+        &quot;error_mm&quot;,
+        &quot;status&quot;,
+        &quot;provenance&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;FromResult&quot;: {
+      &quot;description&quot;: &quot;Where a setting&#x27;s value comes from.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;enum&quot;: [
+            &quot;this&quot;,
+            &quot;parent&quot;,
+            &quot;default&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;sheet&quot;,
+          &quot;description&quot;: &quot;No view of the chain sets it: the view&#x27;s sheet does.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;drawing&quot;,
+          &quot;description&quot;: &quot;No view of the chain nor its sheet sets it: the drawing does.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    },
+    &quot;LabelResult&quot;: {
+      &quot;description&quot;: &quot;A view&#x27;s label as inspect answers it (#13044).&quot;,
+      &quot;properties&quot;: {
+        &quot;box_mm&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/BoxResult&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The box round it on the sheet, when it is drawn and its text is set.&quot;
+        },
+        &quot;letter&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;name&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;needed&quot;: {
+          &quot;description&quot;: &quot;Whether the view needs its label: it is placed apart from its projection place.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;offset&quot;: {
+          &quot;description&quot;: &quot;From the view&#x27;s centre; none: above the view.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;scale_words&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;show_letter&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;show_scale&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;shown&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;text&quot;: {
+          &quot;description&quot;: &quot;What it reads on the sheet, a line for each part shown; null when it isn&#x27;t drawn.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;words&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;letter&quot;,
+        &quot;words&quot;,
+        &quot;scale_words&quot;,
+        &quot;name&quot;,
+        &quot;show_letter&quot;,
+        &quot;show_scale&quot;,
+        &quot;shown&quot;,
+        &quot;needed&quot;,
+        &quot;text&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;PlaceParam&quot;: {
+      &quot;description&quot;: &quot;Where a saved view&#x27;s centre sits on its sheet, in paper millimetres.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;At this point of the sheet, from its lower-left corner.&quot;,
+          &quot;properties&quot;: {
+            &quot;at&quot;: {
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;at&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;Lined up with its parent, this far along the free axis (a projected view only).&quot;,
+          &quot;properties&quot;: {
+            &quot;aligned&quot;: {
+              &quot;format&quot;: &quot;double&quot;,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;aligned&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;PoseResult&quot;: {
+      &quot;description&quot;: &quot;A view&#x27;s position as inspect shows it: the setting, and for a position of its own what it draws.&quot;,
+      &quot;properties&quot;: {
+        &quot;drawn&quot;: {
+          &quot;description&quot;: &quot;The joints it draws, at the values they take once driven (a value past a limit draws at the\nlimit), in degrees and mm. Empty when the joints can&#x27;t be driven.&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/DrawnJointResult&quot;
+          },
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;from&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/FromResult&quot;
+        },
+        &quot;parent&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;set&quot;: true,
+        &quot;skipped&quot;: {
+          &quot;description&quot;: &quot;The ids of the joints it names that the design no longer has.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;uint64&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;study&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/StudyStepResult&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The motion study step it draws, for a step of a study the design has: a saved step past the\nstudy&#x27;s end draws its last.&quot;
+        },
+        &quot;value&quot;: true
+      },
+      &quot;required&quot;: [
+        &quot;value&quot;,
+        &quot;from&quot;,
+        &quot;set&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;SettingResult&quot;: {
+      &quot;description&quot;: &quot;One of a saved view&#x27;s settings: its value, where it comes from (the parent&#x27;s id when it is a\nparent), and what the view sets itself (null when it follows).&quot;,
+      &quot;properties&quot;: {
+        &quot;from&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/FromResult&quot;
+        },
+        &quot;parent&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;set&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;value&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;value&quot;,
+        &quot;from&quot;,
+        &quot;set&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;SettingResult2&quot;: {
+      &quot;description&quot;: &quot;One of a saved view&#x27;s settings: its value, where it comes from (the parent&#x27;s id when it is a\nparent), and what the view sets itself (null when it follows).&quot;,
+      &quot;properties&quot;: {
+        &quot;from&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/FromResult&quot;
+        },
+        &quot;parent&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;set&quot;: {
+          &quot;type&quot;: [
+            &quot;boolean&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;value&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;value&quot;,
+        &quot;from&quot;,
+        &quot;set&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;SettingResult3&quot;: {
+      &quot;description&quot;: &quot;One of a saved view&#x27;s settings: its value, where it comes from (the parent&#x27;s id when it is a\nparent), and what the view sets itself (null when it follows).&quot;,
+      &quot;properties&quot;: {
+        &quot;from&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/FromResult&quot;
+        },
+        &quot;parent&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;set&quot;: {
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;format&quot;: &quot;uint64&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;value&quot;: {
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;format&quot;: &quot;uint64&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;value&quot;,
+        &quot;from&quot;,
+        &quot;set&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;SettingResult4&quot;: {
+      &quot;description&quot;: &quot;One of a saved view&#x27;s settings: its value, where it comes from (the parent&#x27;s id when it is a\nparent), and what the view sets itself (null when it follows).&quot;,
+      &quot;properties&quot;: {
+        &quot;from&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/FromResult&quot;
+        },
+        &quot;parent&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;set&quot;: true,
+        &quot;value&quot;: true
+      },
+      &quot;required&quot;: [
+        &quot;value&quot;,
+        &quot;from&quot;,
+        &quot;set&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;SettingsResult&quot;: {
+      &quot;description&quot;: &quot;A saved view&#x27;s settings.&quot;,
+      &quot;properties&quot;: {
+        &quot;configuration&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/ConfigurationResult&quot;,
+          &quot;description&quot;: &quot;The configuration of the design it draws: `\&quot;active\&quot;`, or `{\&quot;row\&quot;: id}` for a row of the\ndesign&#x27;s configuration table.&quot;
+        },
+        &quot;exploded&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/SettingResult4&quot;,
+          &quot;description&quot;: &quot;The state of the assembly it draws: `\&quot;assembled\&quot;`, or `{\&quot;view\&quot;: id}` for an exploded view.&quot;
+        },
+        &quot;hide&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/SettingResult3&quot;,
+          &quot;description&quot;: &quot;Occurrence paths it leaves out, with everything under them: none when null.&quot;
+        },
+        &quot;line_group&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/SettingResult&quot;,
+          &quot;description&quot;: &quot;The ISO 128 line group it is drawn in, by its wide line.&quot;
+        },
+        &quot;occurrences&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/SettingResult3&quot;,
+          &quot;description&quot;: &quot;The occurrence subtrees it draws: every body when null.&quot;
+        },
+        &quot;pose&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/PoseResult&quot;,
+          &quot;description&quot;: &quot;The position of its assembly it draws: `\&quot;designed\&quot;`, `{\&quot;joints\&quot;: [...]}` as saved (radians\nand mm), or `{\&quot;study\&quot;: {\&quot;id\&quot;: .., \&quot;step\&quot;: ..}}`.&quot;
+        },
+        &quot;reference_hides_model&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/SettingResult2&quot;
+        },
+        &quot;reference_style&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/SettingResult&quot;
+        },
+        &quot;scale&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/SettingResult&quot;
+        },
+        &quot;tangent_edges&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/SettingResult&quot;
+        },
+        &quot;visual_style&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/SettingResult&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;scale&quot;,
+        &quot;visual_style&quot;,
+        &quot;reference_style&quot;,
+        &quot;reference_hides_model&quot;,
+        &quot;tangent_edges&quot;,
+        &quot;line_group&quot;,
+        &quot;occurrences&quot;,
+        &quot;hide&quot;,
+        &quot;exploded&quot;,
+        &quot;pose&quot;,
+        &quot;configuration&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;StudyStepResult&quot;: {
+      &quot;description&quot;: &quot;A motion study&#x27;s step as a view draws it.&quot;,
+      &quot;properties&quot;: {
+        &quot;id&quot;: {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;name&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;step&quot;: {
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;step&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ViewResult&quot;: {
+      &quot;description&quot;: &quot;The view&#x27;s basis as resolved: its name when it has one, the line of sight and the paper axes.&quot;,
+      &quot;properties&quot;: {
+        &quot;direction&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;named&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;origin&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;x&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;y&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;direction&quot;,
+        &quot;x&quot;,
+        &quot;y&quot;,
+        &quot;origin&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `drawing.view.inspect` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;balloons&quot;: {
+      &quot;description&quot;: &quot;Its balloons&#x27; ids, in id order.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;boundary_mm&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/BoxResult&quot;,
+      &quot;description&quot;: &quot;Where it sits on its sheet: its extents grown by `reference_shown_percent`, at its scale,\nwith the model&#x27;s middle on its centre; a placeholder 20 mm each way when there&#x27;s nothing to measure.&quot;
+    },
+    &quot;choices&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ChoicesResult&quot;
+    },
+    &quot;dimensions&quot;: {
+      &quot;description&quot;: &quot;Its dimensions&#x27; ids, in id order.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;direction&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ViewResult&quot;,
+      &quot;description&quot;: &quot;Which way it looks, as resolved through its parents.&quot;
+    },
+    &quot;extents&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ExtentsResult&quot;,
+      &quot;description&quot;: &quot;The extents on its plane of what it shows.&quot;
+    },
+    &quot;kind&quot;: {
+      &quot;description&quot;: &quot;`base`, `projected`, `section`, `pictorial`, `auxiliary` or `flat`.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;label&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LabelResult&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Its label, when it has one.&quot;
+    },
+    &quot;linked&quot;: {
+      &quot;description&quot;: &quot;A projected or pictorial view&#x27;s display settings: `true` when all follow its parent, `false`\nwhen none does, `\&quot;partly\&quot;` otherwise. None for a base view.&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;parent&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;place&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/PlaceParam&quot;
+    },
+    &quot;reference_shown_percent&quot;: {
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;settings&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/SettingsResult&quot;
+    },
+    &quot;sheet&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;side&quot;: {
+      &quot;description&quot;: &quot;The side of its parent a projected view sits on, or the diagonal a pictorial view sits on.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;source&quot;: {
+      &quot;description&quot;: &quot;The design it draws: its own source, or its base view&#x27;s.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;toward&quot;: {
+      &quot;description&quot;: &quot;The side of its parent an auxiliary view sits on: a unit `[dx, dy]` on the parent&#x27;s paper.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;double&quot;,
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;view&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;view&quot;,
+    &quot;sheet&quot;,
+    &quot;kind&quot;,
+    &quot;source&quot;,
+    &quot;direction&quot;,
+    &quot;place&quot;,
+    &quot;settings&quot;,
+    &quot;reference_shown_percent&quot;,
+    &quot;boundary_mm&quot;,
+    &quot;extents&quot;,
+    &quot;dimensions&quot;,
+    &quot;balloons&quot;,
+    &quot;choices&quot;
+  ],
+  &quot;title&quot;: &quot;InspectResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.48.1/commands/drawing.view.inspect.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.view.inspect.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.view.inspect.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

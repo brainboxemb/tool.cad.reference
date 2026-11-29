@@ -5,4 +5,122 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sheet.export_bend_table.json">Raw command JSON</a></nav><h1>Export Bend Table</h1><p><code>sheet.export_bend_table</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>body?, format?: csv|json (default csv), path? → bend table in mm and degrees, including rule and flat centre-line coordinates; angle_deg is the bend angle and included_angle_deg the angle left between the bend&#x27;s sides (180° less it); a bend that cut-outs split has a row for each piece</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;bendtable&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/sheet.export_bend_table.html">0.43.0</a></li><li><a href="../../0.45.0/commands/sheet.export_bend_table.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sheet.export_bend_table.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sheet.export_bend_table.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sheet.export_bend_table.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sheet.export_bend_table.json">Raw command JSON</a></nav><h1>Export Bend Table</h1><p><code>sheet.export_bend_table</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>body?, format?: csv|json (default csv), path? → bend table in mm and degrees, including rule and flat centre-line coordinates; angle_deg is the bend angle and included_angle_deg the angle left between the bend&#x27;s sides (180° less it); a bend that cut-outs split has a row for each piece</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;bendtable&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/sheet.export_bend_table.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;BendTableFormat&quot;: {
+      &quot;description&quot;: &quot;csv or json, in any case.&quot;,
+      &quot;pattern&quot;: &quot;^([Cc][Ss][Vv]|[Jj][Ss][Oo][Nn])$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Export a sheet&#x27;s bend table: a row per bend, in mm and degrees, with the rule and the bend&#x27;s\ncentre line in flat coordinates. A bend that cut-outs split has a row for each piece.&quot;,
+  &quot;properties&quot;: {
+    &quot;body&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The sheet metal body. Default: the last sheet.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;format&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/BendTableFormat&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;csv (a header and a row per bend, quoted body and rule names, CRLF line ends) or json (the\nflat pattern that `sheet.flat_pattern` returns, as text). Default: csv.&quot;
+    },
+    &quot;path&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The file to write. Default (or blank): no file; the reply holds the table&#x27;s text.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;title&quot;: &quot;BendTableParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;BendTableFormat&quot;: {
+      &quot;description&quot;: &quot;The form of a bend table.&quot;,
+      &quot;enum&quot;: [
+        &quot;csv&quot;,
+        &quot;json&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;anyOf&quot;: [
+    {
+      &quot;description&quot;: &quot;The table went to `path`.&quot;,
+      &quot;properties&quot;: {
+        &quot;bends&quot;: {
+          &quot;description&quot;: &quot;How many rows the table has: one per bend, or per stretch of a bend that cut-outs split.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;format&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/BendTableFormat&quot;
+        },
+        &quot;param_warnings&quot;: {
+          &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;path&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;path&quot;,
+        &quot;format&quot;,
+        &quot;bends&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    {
+      &quot;description&quot;: &quot;No `path`: the table&#x27;s text.&quot;,
+      &quot;properties&quot;: {
+        &quot;bends&quot;: {
+          &quot;description&quot;: &quot;How many rows the table has: one per bend, or per stretch of a bend that cut-outs split.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;format&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/BendTableFormat&quot;
+        },
+        &quot;param_warnings&quot;: {
+          &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;text&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;format&quot;,
+        &quot;text&quot;,
+        &quot;bends&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  ],
+  &quot;description&quot;: &quot;What `sheet.export_bend_table` returns: the file it wrote, or the table&#x27;s text.&quot;,
+  &quot;title&quot;: &quot;BendTableResult&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/sheet.export_bend_table.html">0.43.0</a></li><li><a href="../../0.45.0/commands/sheet.export_bend_table.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sheet.export_bend_table.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sheet.export_bend_table.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sheet.export_bend_table.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

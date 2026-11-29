@@ -5,4 +5,109 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="timeline.redefine.json">Raw command JSON</a></nav><h1>Edit Feature</h1><p><code>timeline.redefine</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>feature: id|name, command: the feature&#x27;s command id, params: its parameters (the feature is rebuilt in place) → feature, recomputed, restored, rolled_back: bool (the feature is after the history marker, so the edit is not built yet; `note` then says so), warning?</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;edit&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/timeline.redefine.html">0.42.0</a></li><li><a href="../../0.45.0/commands/timeline.redefine.html">0.45.0</a></li><li><a href="../../0.48.1/commands/timeline.redefine.html">0.48.1</a></li><li><a href="../../0.49.0/commands/timeline.redefine.html">0.49.0</a></li><li><a href="../../0.50.0/commands/timeline.redefine.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="timeline.redefine.json">Raw command JSON</a></nav><h1>Edit Feature</h1><p><code>timeline.redefine</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>feature: id|name, command: the feature&#x27;s command id, params: its parameters (the feature is rebuilt in place) → feature, recomputed, restored, rolled_back: bool (the feature is after the history marker, so the edit is not built yet; `note` then says so), warning?</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;edit&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/timeline.redefine.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;CommandId&quot;: {
+      &quot;description&quot;: &quot;The id of the command that makes the feature (`solid.extrude`, `solid.fillet`, …). Only the commands that make features are taken.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;CommandParams&quot;: {
+      &quot;description&quot;: &quot;The parameters of the feature&#x27;s command, as `describe_command` shows them for it: the feature is rebuilt from them. Keys it takes that this leaves out take their defaults, except that some are kept from the feature being edited: an extrude&#x27;s or revolve&#x27;s `convention` and an extrude&#x27;s run-to body, a feature&#x27;s `participants`, a frame member&#x27;s `names` (when `body_name` is unchanged), a thread&#x27;s old size, a perforation&#x27;s outline and an emboss&#x27;s face. Any value is read here and passed on, and the command refuses what is not its parameters. `name` is ignored: the feature keeps its name.&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;FeatureRef&quot;: {
+      &quot;description&quot;: &quot;A feature by id (a whole number) or by name.&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;string&quot;
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Rebuild a feature in place from its command and parameters, keeping its place in the\ntimeline, its name and its folder. The feature&#x27;s type can&#x27;t change. Only the commands that\nmake features are taken. When the edited feature fails to build, the call returns that error\nand the design is left as it was.&quot;,
+  &quot;properties&quot;: {
+    &quot;command&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/CommandId&quot;,
+      &quot;description&quot;: &quot;The command that makes the feature, as `timeline.inspect` and the timeline name it.&quot;
+    },
+    &quot;feature&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/FeatureRef&quot;,
+      &quot;description&quot;: &quot;The feature, by id or name.&quot;
+    },
+    &quot;params&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/CommandParams&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;That command&#x27;s parameters. Default: none.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;feature&quot;,
+    &quot;command&quot;
+  ],
+  &quot;title&quot;: &quot;TimelineRedefineParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `timeline.redefine` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;feature&quot;: {
+      &quot;description&quot;: &quot;The feature, by id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;note&quot;: {
+      &quot;description&quot;: &quot;With `rolled_back`: that the feature is not built, and what to do about it.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;recomputed&quot;: {
+      &quot;description&quot;: &quot;How many features were rebuilt.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;restored&quot;: {
+      &quot;description&quot;: &quot;How many features took an earlier result for the same inputs instead of being rebuilt.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;rolled_back&quot;: {
+      &quot;description&quot;: &quot;Whether the feature is after the history marker, so the edit is not built yet.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;warning&quot;: {
+      &quot;description&quot;: &quot;What the feature&#x27;s command noticed building it. Absent when there is nothing.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;feature&quot;,
+    &quot;recomputed&quot;,
+    &quot;restored&quot;,
+    &quot;rolled_back&quot;
+  ],
+  &quot;title&quot;: &quot;TimelineRedefined&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/timeline.redefine.html">0.42.0</a></li><li><a href="../../0.45.0/commands/timeline.redefine.html">0.45.0</a></li><li><a href="../../0.48.1/commands/timeline.redefine.html">0.48.1</a></li><li><a href="../../0.49.0/commands/timeline.redefine.html">0.49.0</a></li><li><a href="../../0.50.0/commands/timeline.redefine.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

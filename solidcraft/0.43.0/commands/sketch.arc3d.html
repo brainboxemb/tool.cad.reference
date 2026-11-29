@@ -5,4 +5,182 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.arc3d.json">Raw command JSON</a></nav><h1>3D Arc</h1><p><code>sketch.arc3d</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>start, through, end: [x,y,z] world points: an exact circular arc through them, from start through through to end (needs 3D Sketch on). Stored exactly (centre, radius, angles), so path consumers can treat it as a true arc. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;arc3&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.arc3d.html">0.42.0</a></li><li><a href="../../0.45.0/commands/sketch.arc3d.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.arc3d.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.arc3d.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.arc3d.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.arc3d.json">Raw command JSON</a></nav><h1>3D Arc</h1><p><code>sketch.arc3d</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>start, through, end: [x,y,z] world points: an exact circular arc through them, from start through through to end (needs 3D Sketch on). Stored exactly (centre, radius, angles), so path consumers can treat it as a true arc. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;arc3&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/sketch.arc3d.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    },
+    &quot;SketchTarget&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch: its feature id or its name (default: the one being edited).&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Draw an exact circular arc through three world points: it starts at `start`, bends\nthrough `through` and ends at `end`. Needs 3D Sketch on for the sketch\n(`sketch.options` with `sketch_3d: true`). One undo step. Three points on one line, or\ntwo that are the same point, stay the handler&#x27;s to refuse.&quot;,
+  &quot;properties&quot;: {
+    &quot;end&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Point3&quot;,
+      &quot;description&quot;: &quot;The arc&#x27;s other end, as a world point [x, y, z] in mm.&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/SketchTarget&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch to draw in: its feature id or its name. Default: the one being edited.&quot;
+    },
+    &quot;start&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Point3&quot;,
+      &quot;description&quot;: &quot;The arc&#x27;s first end, as a world point [x, y, z] in mm.&quot;
+    },
+    &quot;through&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Point3&quot;,
+      &quot;description&quot;: &quot;A point the arc bends through, between its two ends, as a world point [x, y, z] in mm.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;start&quot;,
+    &quot;through&quot;,
+    &quot;end&quot;
+  ],
+  &quot;title&quot;: &quot;Arc3dParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Created&quot;: {
+      &quot;description&quot;: &quot;What a command added to its sketch: the ids that the sketch has now and did not before.&quot;,
+      &quot;properties&quot;: {
+        &quot;constraints&quot;: {
+          &quot;description&quot;: &quot;Constraint ids, dimensions not among them.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;curves&quot;: {
+          &quot;description&quot;: &quot;Curve ids.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;dimensions&quot;: {
+          &quot;description&quot;: &quot;Dimension ids.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;points&quot;: {
+          &quot;description&quot;: &quot;Point ids.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;wires&quot;: {
+          &quot;description&quot;: &quot;The ids of 3D curves, when the command made any.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;points&quot;,
+        &quot;curves&quot;,
+        &quot;constraints&quot;,
+        &quot;dimensions&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `sketch.line3d`, `sketch.spline3d` and `sketch.arc3d` return.&quot;,
+  &quot;properties&quot;: {
+    &quot;created&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Created&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Everything the call added to the sketch: `{points, curves, constraints, dimensions}`, and\n`wires` when there are any.&quot;
+    },
+    &quot;curves&quot;: {
+      &quot;description&quot;: &quot;The ids of the curves drawn: one per segment for a line, one for a spline or an arc.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch&#x27;s solve: `{solved, dof}`.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;curves&quot;,
+    &quot;sketch&quot;
+  ],
+  &quot;title&quot;: &quot;Curves3dResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.arc3d.html">0.42.0</a></li><li><a href="../../0.45.0/commands/sketch.arc3d.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.arc3d.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.arc3d.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.arc3d.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

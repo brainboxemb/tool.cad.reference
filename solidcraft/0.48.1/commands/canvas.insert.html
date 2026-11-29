@@ -5,4 +5,412 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="canvas.insert.json">Raw command JSON</a></nav><h1>Canvas</h1><p><code>canvas.insert</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>path: a PNG, JPEG or SVG file (an SVG is drawn into a PNG); resolution?: pixels (an SVG&#x27;s longest side, default 1024, at most 4096); plane?: XY|XZ|YZ|{face: [x,y,z]}|… (default XY); center?: [x,y] on the plane, or at?: [x,y,z]; width?: mm (default 100); angle?: deg; opacity?: 0…1 (default 0.5); flip?; name?; frame?: true ties the image to a construction rectangle around it (in the sketch being edited, which it must lie on, else in a new sketch), as canvas.frame_sketch does; &quot;auto&quot; frames it in the sketch being edited only when it lies on its plane</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;canvas&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSERT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/canvas.insert.html">0.42.0</a></li><li><a href="../../0.43.0/commands/canvas.insert.html">0.43.0</a></li><li><a href="../../0.45.0/commands/canvas.insert.html">0.45.0</a></li><li><a href="../../0.49.0/commands/canvas.insert.html">0.49.0</a></li><li><a href="../../0.50.0/commands/canvas.insert.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="canvas.insert.json">Raw command JSON</a></nav><h1>Canvas</h1><p><code>canvas.insert</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>path: a PNG, JPEG or SVG file (an SVG is drawn into a PNG); resolution?: pixels (an SVG&#x27;s longest side, default 1024, at most 4096); plane?: XY|XZ|YZ|{face: [x,y,z]}|… (default XY); center?: [x,y] on the plane, or at?: [x,y,z]; width?: mm (default 100); angle?: deg; opacity?: 0…1 (default 0.5); flip?; name?; frame?: true ties the image to a construction rectangle around it (in the sketch being edited, which it must lie on, else in a new sketch), as canvas.frame_sketch does; &quot;auto&quot; frames it in the sketch being edited only when it lies on its plane</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;canvas&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSERT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/canvas.insert.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;CanvasPlane&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;maximum&quot;: 18446744073709551615,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;body&quot;: {
+              &quot;description&quot;: &quot;Goes with `index`: give both or neither.&quot;,
+              &quot;minLength&quot;: 1,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;face&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            },
+            &quot;fixed&quot;: {
+              &quot;type&quot;: &quot;boolean&quot;
+            },
+            &quot;index&quot;: {
+              &quot;description&quot;: &quot;Goes with `body`: give both or neither.&quot;,
+              &quot;minimum&quot;: 0,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;path&quot;: {
+              &quot;items&quot;: {
+                &quot;minimum&quot;: 1,
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;maxItems&quot;: 64,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;face&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;not&quot;: {
+            &quot;required&quot;: [
+              &quot;face&quot;
+            ]
+          },
+          &quot;properties&quot;: {
+            &quot;origin&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ]
+            },
+            &quot;x_dir&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            },
+            &quot;y_dir&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x_dir&quot;,
+            &quot;y_dir&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane&#x27;s name or feature id, a picked planar face {\&quot;face\&quot;: [x, y, z], \&quot;body\&quot;?, \&quot;index\&quot;?, \&quot;path\&quot;?, \&quot;fixed\&quot;?}, or an explicit plane {\&quot;origin\&quot;?, \&quot;x_dir\&quot;, \&quot;y_dir\&quot;}: two directions [x, y, z] that aren&#x27;t parallel and an origin in mm, numbers only (default: the origin).&quot;
+    },
+    &quot;CanvasWidth&quot;: {
+      &quot;description&quot;: &quot;A width in mm: more than 0.000001 and below 10 000 000.&quot;,
+      &quot;exclusiveMaximum&quot;: 10000000.0,
+      &quot;exclusiveMinimum&quot;: 1e-06,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;FrameAuto&quot;: {
+      &quot;description&quot;: &quot;The one word `frame` takes besides true and false.&quot;,
+      &quot;enum&quot;: [
+        &quot;auto&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;FrameParam&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;description&quot;: &quot;Frame the image (true) or not (false).&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        {
+          &quot;$ref&quot;: &quot;#/$defs/FrameAuto&quot;,
+          &quot;description&quot;: &quot;Frame it in the sketch being edited when it lies on that sketch&#x27;s plane.&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;`frame`: true or false, or `\&quot;auto\&quot;`.&quot;
+    },
+    &quot;LengthExpr&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;maxLength&quot;: 4096,
+          &quot;minLength&quot;: 1,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A length: a number in the design&#x27;s length unit, or an expression such as \&quot;w / 2\&quot; or \&quot;30 mm\&quot;.&quot;
+    },
+    &quot;Point2&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A sketch point in mm: [x, y] or {\&quot;x\&quot;, \&quot;y\&quot;}.&quot;
+    },
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Place an image on a plane as a reference to trace, kept in the design. Give the image file as\n`path`; PNG, JPEG and SVG are taken, up to 16 MiB, an SVG drawn into a\nPNG. The image goes into the active component. One undo step.&quot;,
+  &quot;properties&quot;: {
+    &quot;angle&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Its rotation on the plane, in degrees (a number of 1e9 or more is ignored). Default: 0.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;at&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point [x, y, z] in mm, projected onto the plane, for the centre when `center` is not\ngiven. Default: the picked point when `plane` is a picked face, else the plane&#x27;s origin.&quot;
+    },
+    &quot;center&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Point2&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Where the image&#x27;s centre is, on the plane, in mm. Default: `at`; else the picked point when\n`plane` is a picked face; else the plane&#x27;s origin.&quot;
+    },
+    &quot;flip&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Mirror it left to right. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;frame&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/FrameParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Tie the image to a construction rectangle drawn exactly around it, as `canvas.frame_sketch`\ndoes: in the sketch being edited (the image must lie on its plane), else in a new sketch.\nDimensions and constraints on that rectangle then place, turn and size the image.\n`\&quot;auto\&quot;`: framed in the sketch being edited only when the image lies on its plane, else a\nfree image (as the image tools place it). Default: false.&quot;
+    },
+    &quot;name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Its name. Default: \&quot;Canvas\&quot; and the first number no canvas&#x27;s name has.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;offset&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Move the plane this far along its normal (mm or a length expression).&quot;
+    },
+    &quot;opacity&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Its opacity, 0 (clear) to 1 (opaque); a value outside is clamped (a number of 1e9 or more is ignored, as if left out). Default: 0.5.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;path&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The PNG, JPEG or SVG file to read (not blank, under 4096 characters).&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;plane&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/CanvasPlane&quot;,
+      &quot;description&quot;: &quot;The plane the image lies on. Default: XY. A picked face is read as `sketch.create` reads\none.&quot;
+    },
+    &quot;resolution&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;For an SVG image: the longest side of the PNG it is drawn into, in pixels, 1 to 4096.\nDefault: 1024. A PNG or JPEG is kept as it is.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;width&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/CanvasWidth&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The image&#x27;s width on the plane, in mm (above 0, below 1e7); its height follows the\nimage. Default: 100.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;path&quot;
+  ],
+  &quot;title&quot;: &quot;CanvasInsertParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;CanvasFrame&quot;: {
+      &quot;description&quot;: &quot;The construction rectangle a framed image follows.&quot;,
+      &quot;properties&quot;: {
+        &quot;bottom_left&quot;: {
+          &quot;description&quot;: &quot;The ids of the rectangle&#x27;s points at the image&#x27;s bottom-left, bottom-right and top-left\ncorners.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;bottom_right&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;That sketch&#x27;s name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;sketch&quot;: {
+          &quot;description&quot;: &quot;The sketch holding it, by feature id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;top_left&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;sketch&quot;,
+        &quot;name&quot;,
+        &quot;bottom_left&quot;,
+        &quot;bottom_right&quot;,
+        &quot;top_left&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `canvas.insert` and `canvas.decal` return.&quot;,
+  &quot;properties&quot;: {
+    &quot;canvas&quot;: {
+      &quot;description&quot;: &quot;The new canvas&#x27;s id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;frame&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/CanvasFrame&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;With `frame`: the rectangle the image follows.&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;Its name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;pixels&quot;: {
+      &quot;description&quot;: &quot;The image&#x27;s size in pixels, [width, height].&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;uint32&quot;,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;canvas&quot;,
+    &quot;name&quot;,
+    &quot;pixels&quot;
+  ],
+  &quot;title&quot;: &quot;CanvasPlaced&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/canvas.insert.html">0.42.0</a></li><li><a href="../../0.43.0/commands/canvas.insert.html">0.43.0</a></li><li><a href="../../0.45.0/commands/canvas.insert.html">0.45.0</a></li><li><a href="../../0.49.0/commands/canvas.insert.html">0.49.0</a></li><li><a href="../../0.50.0/commands/canvas.insert.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

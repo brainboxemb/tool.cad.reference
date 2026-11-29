@@ -5,4 +5,445 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.result.regrade.json">Raw command JSON</a></nav><h1>Regrade Linear Master</h1><p><code>render.result.regrade</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>job?: exact completed JobId (default selected result); presentation: {exposure_ev?,tone_map?,finishing?,backdrop?,background?,transparent_background?}. Queues cancellable nondestructive PNG presentation from that retained native FLOAT32 master, not from PNG. Captured geometry/camera/lighting and source EXR remain unchanged; no path tracing, denoising, external EXR import or automatic file writes. Returns a distinct job with source identity and original-master digest. Existing frame retention and export rules still apply.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;render_image&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.result.regrade.html">0.42.0</a></li><li><a href="../../0.43.0/commands/render.result.regrade.html">0.43.0</a></li><li><a href="../../0.45.0/commands/render.result.regrade.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.result.regrade.html">0.48.1</a></li><li><a href="../../0.50.0/commands/render.result.regrade.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.result.regrade.json">Raw command JSON</a></nav><h1>Regrade Linear Master</h1><p><code>render.result.regrade</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>job?: exact completed JobId (default selected result); presentation: {exposure_ev?,tone_map?,finishing?,backdrop?,background?,transparent_background?}. Queues cancellable nondestructive PNG presentation from that retained native FLOAT32 master, not from PNG. Captured geometry/camera/lighting and source EXR remain unchanged; no path tracing, denoising, external EXR import or automatic file writes. Returns a distinct job with source identity and original-master digest. Existing frame retention and export rules still apply.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;render_image&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/render.result.regrade.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;RenderJob&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;A render job, exactly as `render.start` returned it. It belongs to the open design: a job of another design, or of this one before it was opened again, is refused.&quot;,
+      &quot;properties&quot;: {
+        &quot;generation&quot;: {
+          &quot;description&quot;: &quot;The job&#x27;s render generation.&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;serial&quot;: {
+          &quot;description&quot;: &quot;The job&#x27;s number among that design&#x27;s jobs.&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;session&quot;: {
+          &quot;description&quot;: &quot;The open design&#x27;s render identity.&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;session&quot;,
+        &quot;serial&quot;,
+        &quot;generation&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;RenderPresentation&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;How to present the image again from its linear master. Every key is optional, and a key left out takes its default, not the first image&#x27;s value. Transparent output can&#x27;t have a backdrop, bloom or photographic effects.&quot;,
+      &quot;properties&quot;: {
+        &quot;backdrop&quot;: {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;A gradient behind the product, or `null` for none (the default): `mode` (`vertical`, `horizontal` or `radial`), `first_srgb` and `second_srgb` colours, and for `radial`, its `center` [x, y] as fractions of the image and its `radius`.&quot;,
+          &quot;properties&quot;: {
+            &quot;center&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;first_srgb&quot;: {
+              &quot;description&quot;: &quot;The first colour, [r, g, b] from 0 to 255.&quot;,
+              &quot;items&quot;: {
+                &quot;maximum&quot;: 255,
+                &quot;minimum&quot;: 0,
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;mode&quot;: {
+              &quot;enum&quot;: [
+                &quot;vertical&quot;,
+                &quot;horizontal&quot;,
+                &quot;radial&quot;
+              ],
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;radius&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;second_srgb&quot;: {
+              &quot;description&quot;: &quot;The second colour, [r, g, b] from 0 to 255.&quot;,
+              &quot;items&quot;: {
+                &quot;maximum&quot;: 255,
+                &quot;minimum&quot;: 0,
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;type&quot;: [
+            &quot;object&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;background&quot;: {
+          &quot;description&quot;: &quot;The background colour, [r, g, b] from 0 to 255. Default: [240, 243, 248].&quot;,
+          &quot;items&quot;: {
+            &quot;maximum&quot;: 255,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;exposure_ev&quot;: {
+          &quot;default&quot;: 0.0,
+          &quot;description&quot;: &quot;Exposure, in stops, from -32 to 32. Default: 0.&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;finishing&quot;: {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;Creative finishing: `looks` (at most 8 layers), `photographic`, `bloom`, `rgb_gain` [r, g, b], `contrast`, `saturation` and `vignette`. `render.effects.describe` lists the looks and the photographic defaults. Default: none.&quot;,
+          &quot;properties&quot;: {
+            &quot;bloom&quot;: {
+              &quot;type&quot;: [
+                &quot;object&quot;,
+                &quot;null&quot;
+              ]
+            },
+            &quot;contrast&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;looks&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;object&quot;
+              },
+              &quot;maxItems&quot;: 8,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;photographic&quot;: {
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;rgb_gain&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;saturation&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;vignette&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;tone_map&quot;: {
+          &quot;default&quot;: &quot;reinhard&quot;,
+          &quot;description&quot;: &quot;The tone response. Default: `reinhard`.&quot;,
+          &quot;enum&quot;: [
+            &quot;reinhard&quot;,
+            &quot;aces_fitted&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;transparent_background&quot;: {
+          &quot;default&quot;: false,
+          &quot;description&quot;: &quot;Leave the background transparent. Default: false.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Regrade Linear Master (`render.result.regrade`).&quot;,
+  &quot;properties&quot;: {
+    &quot;job&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/RenderJob&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The finished job whose linear master to regrade: it must have kept one (a CPU or GPU job\nwith `linear_exr`). Without it, or with `null`: the selected result.&quot;
+    },
+    &quot;presentation&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/RenderPresentation&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;presentation&quot;
+  ],
+  &quot;title&quot;: &quot;RegradeParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Frame&quot;: {
+      &quot;description&quot;: &quot;A finished image.&quot;,
+      &quot;properties&quot;: {
+        &quot;alpha&quot;: {
+          &quot;description&quot;: &quot;Its PNG&#x27;s alpha: `straight`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;backend&quot;: {
+          &quot;description&quot;: &quot;The render backend and executor that made it (`builtin`, `cpu-raytrace`, …).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;encoding&quot;: {
+          &quot;description&quot;: &quot;Its PNG&#x27;s colour encoding: `srgb`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;executor&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;height&quot;: {
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;job&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/RenderJob&quot;,
+          &quot;description&quot;: &quot;The job that made it.&quot;
+        },
+        &quot;png_bytes&quot;: {
+          &quot;description&quot;: &quot;The length of its PNG, in bytes.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;png_sha256&quot;: {
+          &quot;description&quot;: &quot;The SHA-256 of its PNG, in lowercase hex.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;scene_generation&quot;: {
+          &quot;description&quot;: &quot;The design revision its scene was captured from.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;width&quot;: {
+          &quot;description&quot;: &quot;Its size, in pixels.&quot;,
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;job&quot;,
+        &quot;scene_generation&quot;,
+        &quot;backend&quot;,
+        &quot;executor&quot;,
+        &quot;width&quot;,
+        &quot;height&quot;,
+        &quot;encoding&quot;,
+        &quot;alpha&quot;,
+        &quot;png_bytes&quot;,
+        &quot;png_sha256&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;JobFailure&quot;: {
+      &quot;description&quot;: &quot;Why a job failed.&quot;,
+      &quot;properties&quot;: {
+        &quot;code&quot;: {
+          &quot;description&quot;: &quot;The kind of failure, in snake_case: `invalid_request`, `limit_exceeded`, `cancelled`,\n`not_completed` and others.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;message&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;code&quot;,
+        &quot;message&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;JobPhase&quot;: {
+      &quot;description&quot;: &quot;Where a job is. It has finished once `cancelled`, `completed` (its image is done) or\n`failed` (see `error`).&quot;,
+      &quot;enum&quot;: [
+        &quot;queued&quot;,
+        &quot;preparing&quot;,
+        &quot;running&quot;,
+        &quot;encoding&quot;,
+        &quot;cancelling&quot;,
+        &quot;cancelled&quot;,
+        &quot;completed&quot;,
+        &quot;failed&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;JobProgress&quot;: {
+      &quot;description&quot;: &quot;A job&#x27;s progress.&quot;,
+      &quot;properties&quot;: {
+        &quot;done&quot;: {
+          &quot;description&quot;: &quot;The work done, of `total`, in the job&#x27;s own units (passes or tiles).&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;phase&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/JobPhase&quot;
+        },
+        &quot;total&quot;: {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;phase&quot;,
+        &quot;done&quot;,
+        &quot;total&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;RenderJob&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;A render job, exactly as `render.start` returned it. It belongs to the open design: a job of another design, or of this one before it was opened again, is refused.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;generation&quot;: {
+          &quot;description&quot;: &quot;The job&#x27;s render generation.&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;serial&quot;: {
+          &quot;description&quot;: &quot;The job&#x27;s number among that design&#x27;s jobs.&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;session&quot;: {
+          &quot;description&quot;: &quot;The open design&#x27;s render identity.&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;session&quot;,
+        &quot;serial&quot;,
+        &quot;generation&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: true,
+  &quot;description&quot;: &quot;A render job&#x27;s status: what Render Progress gives for a job, and what Cancel Render and\nRegrade Linear Master return.&quot;,
+  &quot;properties&quot;: {
+    &quot;error&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/JobFailure&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Why it failed, or `null`.&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;frame&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Frame&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Its finished image, or `null` until it completes.&quot;
+    },
+    &quot;job&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/RenderJob&quot;
+    },
+    &quot;options&quot;: {
+      &quot;additionalProperties&quot;: true,
+      &quot;description&quot;: &quot;Its options, as the render crate gives them.&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;preview_retention_skips&quot;: {
+      &quot;description&quot;: &quot;Preview passes left out because both preview images were still in use. The final image\nis complete all the same.&quot;,
+      &quot;format&quot;: &quot;uint32&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;progress&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/JobProgress&quot;
+    },
+    &quot;request&quot;: {
+      &quot;additionalProperties&quot;: true,
+      &quot;description&quot;: &quot;The image request it runs, as the render crate gives it.&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;resolved&quot;: {
+      &quot;additionalProperties&quot;: true,
+      &quot;description&quot;: &quot;The backend and executor the request resolved to, and their limits.&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;scene_generation&quot;: {
+      &quot;description&quot;: &quot;The design revision its scene was captured from.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;textures&quot;: {
+      &quot;additionalProperties&quot;: true,
+      &quot;description&quot;: &quot;The textures it uploaded, or `null`.&quot;,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;job&quot;,
+    &quot;scene_generation&quot;,
+    &quot;progress&quot;,
+    &quot;error&quot;,
+    &quot;frame&quot;,
+    &quot;request&quot;,
+    &quot;resolved&quot;,
+    &quot;options&quot;,
+    &quot;textures&quot;,
+    &quot;preview_retention_skips&quot;
+  ],
+  &quot;title&quot;: &quot;JobState&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.result.regrade.html">0.42.0</a></li><li><a href="../../0.43.0/commands/render.result.regrade.html">0.43.0</a></li><li><a href="../../0.45.0/commands/render.result.regrade.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.result.regrade.html">0.48.1</a></li><li><a href="../../0.50.0/commands/render.result.regrade.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

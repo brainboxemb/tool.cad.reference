@@ -1,0 +1,89 @@
+[
+  {
+    "id": "parts.resize",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Change an inserted standard part's size or length, rebuilding it in place; its joints keep it\nseated. One undo step.",
+      "properties": {
+        "component": {
+          "description": "The part's component, by id or name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "length": {
+          "default": null,
+          "description": "For screws, bolts, set screws and pins: the length in mm, inch parts too (default: a standard length near 2.5 diameters).",
+          "exclusiveMinimum": 0,
+          "maximum": 2000,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "size": {
+          "default": null,
+          "description": "The new size (default: the part's).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "component"
+      ],
+      "title": "PartsResizeParams",
+      "type": "object"
+    },
+    "label": "Change Part Size",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `parts.resize` returns.",
+      "properties": {
+        "component": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "length": {
+          "description": "Its length (mm), for a part that has one; else `null`.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The component's new name.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "size": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "name",
+        "size",
+        "length"
+      ],
+      "title": "ResizedPart",
+      "type": "object"
+    },
+    "params": "component: id|name of an inserted part; size?; length? \u2014 rebuilds it (joints keep it seated)"
+  }
+]

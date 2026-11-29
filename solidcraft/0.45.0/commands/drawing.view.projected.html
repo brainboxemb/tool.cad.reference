@@ -5,4 +5,207 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.view.projected.json">Raw command JSON</a></nav><h1>Projected View</h1><p><code>drawing.view.projected</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>parent: a saved view&#x27;s id; side: left, right, above or below, where it sits (the drawing&#x27;s projection says which side of the model it shows), or above_right, above_left, below_right or below_left for an isometric (pictorial) view on that diagonal, which shows what its two neighbours show and is never lined up; place?: {at: [x, y]} or {aligned: n} (a side&#x27;s default: lined up with its parent, its boundary 20 mm past the parent&#x27;s; a diagonal&#x27;s: at the point that puts its boundary 20 mm past the parent&#x27;s on both axes; a diagonal takes {at} only) → {view, sheet: its parent&#x27;s, scale: its parent&#x27;s, boundary_mm, outside?}. Its scale and display settings follow its parent; drawing.view.edit sets its own. No view is made from a pictorial or flat pattern view yet. One undo step; a view of another configuration evaluates a copy of the design; the design is unchanged.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;new&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.48.1/commands/drawing.view.projected.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.view.projected.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.view.projected.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.view.projected.json">Raw command JSON</a></nav><h1>Projected View</h1><p><code>drawing.view.projected</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>parent: a saved view&#x27;s id; side: left, right, above or below, where it sits (the drawing&#x27;s projection says which side of the model it shows), or above_right, above_left, below_right or below_left for an isometric (pictorial) view on that diagonal, which shows what its two neighbours show and is never lined up; place?: {at: [x, y]} or {aligned: n} (a side&#x27;s default: lined up with its parent, its boundary 20 mm past the parent&#x27;s; a diagonal&#x27;s: at the point that puts its boundary 20 mm past the parent&#x27;s on both axes; a diagonal takes {at} only) → {view, sheet: its parent&#x27;s, scale: its parent&#x27;s, boundary_mm, outside?}. Its scale and display settings follow its parent; drawing.view.edit sets its own. No view is made from a pictorial or flat pattern view yet. One undo step; a view of another configuration evaluates a copy of the design; the design is unchanged.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;new&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/drawing.view.projected.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;DrawingViewId&quot;: {
+      &quot;description&quot;: &quot;A view&#x27;s id: 13 characters of lowercase Crockford base32.&quot;,
+      &quot;pattern&quot;: &quot;^[0-9a-hjkmnp-tv-z]{13}$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;PlaceParam&quot;: {
+      &quot;description&quot;: &quot;Where a saved view&#x27;s centre sits on its sheet, in paper millimetres.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;At this point of the sheet, from its lower-left corner.&quot;,
+          &quot;properties&quot;: {
+            &quot;at&quot;: {
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;at&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;Lined up with its parent, this far along the free axis (a projected view only).&quot;,
+          &quot;properties&quot;: {
+            &quot;aligned&quot;: {
+              &quot;format&quot;: &quot;double&quot;,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;aligned&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    },
+    &quot;ProjectedSide&quot;: {
+      &quot;description&quot;: &quot;Where it sits by its parent: left, right, above or below for a projected view (the drawing&#x27;s projection says which side of the model it shows), or above_right, above_left, below_right or below_left for an isometric (pictorial) view on that diagonal.&quot;,
+      &quot;enum&quot;: [
+        &quot;left&quot;,
+        &quot;right&quot;,
+        &quot;above&quot;,
+        &quot;below&quot;,
+        &quot;above_right&quot;,
+        &quot;above_left&quot;,
+        &quot;below_right&quot;,
+        &quot;below_left&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;What `drawing.view.projected` takes: its parent, the side of it it sits on, and where.&quot;,
+  &quot;properties&quot;: {
+    &quot;parent&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/DrawingViewId&quot;
+    },
+    &quot;place&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/PlaceParam&quot;,
+      &quot;description&quot;: &quot;Where it sits (when not given, lined up with its parent, a gap past the parent&#x27;s boundary).&quot;
+    },
+    &quot;side&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ProjectedSide&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;parent&quot;,
+    &quot;side&quot;
+  ],
+  &quot;title&quot;: &quot;ProjectedParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;BoxResult&quot;: {
+      &quot;description&quot;: &quot;A box on the sheet, in paper millimetres.&quot;,
+      &quot;properties&quot;: {
+        &quot;max&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;min&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;min&quot;,
+        &quot;max&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;OutsideResult&quot;: {
+      &quot;description&quot;: &quot;A view whose boundary leaves its sheet&#x27;s drawing space, and where it sits.&quot;,
+      &quot;properties&quot;: {
+        &quot;boundary_mm&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/BoxResult&quot;
+        },
+        &quot;unmeasured&quot;: {
+          &quot;description&quot;: &quot;With nothing to measure, why its boundary is the placeholder&#x27;s, as `extents.provenance`\nnames it in `drawing.view.inspect`.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;view&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;view&quot;,
+        &quot;boundary_mm&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ScaleResult&quot;: {
+      &quot;description&quot;: &quot;The scale the view was drawn at.&quot;,
+      &quot;properties&quot;: {
+        &quot;factor&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;fitted&quot;: {
+          &quot;description&quot;: &quot;Whether the scale was worked out to fit the sheet rather than given.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;text&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;text&quot;,
+        &quot;factor&quot;,
+        &quot;fitted&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `drawing.view.base`, `drawing.view.projected`, `drawing.view.auxiliary`, `drawing.view.flat` and\n`drawing.view.section` return.&quot;,
+  &quot;properties&quot;: {
+    &quot;boundary_mm&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/BoxResult&quot;
+    },
+    &quot;letter&quot;: {
+      &quot;description&quot;: &quot;The letter it was given, placed apart from its projection place.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;outside&quot;: {
+      &quot;description&quot;: &quot;It, when its boundary leaves the sheet&#x27;s drawing space; it isn&#x27;t moved back in.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/OutsideResult&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;scale&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ScaleResult&quot;,
+      &quot;description&quot;: &quot;The scale it draws at: given or fitted for a base or flat pattern view, its parent&#x27;s for a\nprojected one.&quot;
+    },
+    &quot;sheet&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;view&quot;: {
+      &quot;description&quot;: &quot;The new view.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;view&quot;,
+    &quot;sheet&quot;,
+    &quot;scale&quot;,
+    &quot;boundary_mm&quot;
+  ],
+  &quot;title&quot;: &quot;CreateResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.48.1/commands/drawing.view.projected.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.view.projected.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.view.projected.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

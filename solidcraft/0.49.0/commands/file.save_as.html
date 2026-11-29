@@ -5,4 +5,197 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="file.save_as.json">Raw command JSON</a></nav><h1>Save As</h1><p><code>file.save_as</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>path (a design file name, .sc as a rule; one that opens as another kind of file, such as .step, .stl or .dxf, is refused: file.export writes those); format?: container|json (default: json for .json, otherwise container); compression?: fast|compact (default: fast); cache?: bool (the evaluated model, so the design opens without rebuilding; default: true; left out, without waiting, while an imported file&#x27;s check of its parts still runs); linked_bodies?: bool (the bodies of linked designs and linked STEP files, with a linked design&#x27;s mesh bodies; false: the file keeps each link without its bodies, opening the design reads them from the linked files again, and a container has no saved model; a link whose file cannot be read now keeps its bodies and is named in warnings; default: as the design was last saved or opened, true for a new design); preview?: bool (saved display meshes, default: false); overwrite?: bool (as file.save, when `path` is the design&#x27;s own file); sign?: bool and signing_key? (as file.save, and likewise only from the app&#x27;s own Save)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;save&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>&quot;Ctrl+Shift+S&quot;</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/file.save_as.html">0.42.0</a></li><li><a href="../../0.43.0/commands/file.save_as.html">0.43.0</a></li><li><a href="../../0.45.0/commands/file.save_as.html">0.45.0</a></li><li><a href="../../0.48.1/commands/file.save_as.html">0.48.1</a></li><li><a href="../../0.50.0/commands/file.save_as.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="file.save_as.json">Raw command JSON</a></nav><h1>Save As</h1><p><code>file.save_as</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>path (a design file name, .sc as a rule; one that opens as another kind of file, such as .step, .stl or .dxf, is refused: file.export writes those); format?: container|json (default: json for .json, otherwise container); compression?: fast|compact (default: fast); cache?: bool (the evaluated model, so the design opens without rebuilding; default: true; left out, without waiting, while an imported file&#x27;s check of its parts still runs); linked_bodies?: bool (the bodies of linked designs and linked STEP files, with a linked design&#x27;s mesh bodies; false: the file keeps each link without its bodies, opening the design reads them from the linked files again, and a container has no saved model; a link whose file cannot be read now keeps its bodies and is named in warnings; default: as the design was last saved or opened, true for a new design); preview?: bool (saved display meshes, default: false); overwrite?: bool (as file.save, when `path` is the design&#x27;s own file); sign?: bool and signing_key? (as file.save, and likewise only from the app&#x27;s own Save)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;save&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>&quot;Ctrl+Shift+S&quot;</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/file.save_as.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Write the design to a new file (a design file name, `.sc` as a rule) and make that file the\ndesign&#x27;s own. A name that opens as another kind of file (`.step`, `.stl`, `.dxf` and the like)\nis refused: `file.export` writes those. A design with no name of its own, or one borrowed from\nthe file it was saved as before, takes the new file&#x27;s name. Not an undo step.&quot;,
+  &quot;properties&quot;: {
+    &quot;cache&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Keep the evaluated model in the file, so the design opens without rebuilding. Default:\ntrue. Plain json has no room for it.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;compression&quot;: {
+      &quot;description&quot;: &quot;fast or compact. Default: fast. The handler refuses any other word.&quot;,
+      &quot;enum&quot;: [
+        &quot;fast&quot;,
+        &quot;compact&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;format&quot;: {
+      &quot;description&quot;: &quot;container (`.sc`) or json. Default: json for a path ending in `.json`, otherwise\ncontainer. The handler refuses any other word.&quot;,
+      &quot;enum&quot;: [
+        &quot;container&quot;,
+        &quot;json&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;linked_bodies&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Keep the bodies of linked designs (Insert Design) and linked STEP files (Insert STEP) in\nthe file, with the mesh bodies a linked design brings. false: the file keeps each link\nwithout its bodies, and opening the design reads them from the linked files again; a\ncontainer then has no saved model either. A link whose file cannot be read now\nkeeps its bodies, and the reply&#x27;s warnings name it. Default: as the design was last saved\nor opened; true for a new design.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;overwrite&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;As for `file.save`, when `path` is the design&#x27;s own file: replace it even though another\nprogram or computer changed it. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;The design file to write: text, not blank, under 4096 bytes.&quot;,
+      &quot;maxLength&quot;: 4095,
+      &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;preview&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Keep the display meshes in the file. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;sign&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Sign the saved design with GnuPG, appending one record to its provenance. Default: false.\nAccepted only from the app&#x27;s own Save (the user chose the key); a script or agent is\nrefused.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;signing_key&quot;: {
+      &quot;description&quot;: &quot;The GnuPG key to sign with: a fingerprint or user id. Default, or a blank value: GnuPG&#x27;s\ndefault signing key.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;path&quot;
+  ],
+  &quot;title&quot;: &quot;SaveAsParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;SignedSave&quot;: {
+      &quot;description&quot;: &quot;What a signed save put in the file.&quot;,
+      &quot;properties&quot;: {
+        &quot;fingerprint&quot;: {
+          &quot;description&quot;: &quot;The fingerprint of the (sub)key that signed, uppercase hex.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;method&quot;: {
+          &quot;description&quot;: &quot;The signature scheme: `gpg` for an OpenPGP record made by GnuPG.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;user_id&quot;: {
+          &quot;description&quot;: &quot;The primary user id of the signing key.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;method&quot;,
+        &quot;fingerprint&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `file.save` and `file.save_as` return.&quot;,
+  &quot;properties&quot;: {
+    &quot;bytes&quot;: {
+      &quot;description&quot;: &quot;Its size in bytes.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;cache_not_saved&quot;: {
+      &quot;description&quot;: &quot;A requested model cache was omitted and the next open will rebuild the design (#18815).\nAbsent when the cache was included, disabled, or the format does not support it.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;kept_format&quot;: {
+      &quot;description&quot;: &quot;A file a newer SolidCraft saved: the format number it keeps.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The design&#x27;s name once saved (a design with no name of its own takes the file&#x27;s).&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;not_kept&quot;: {
+      &quot;description&quot;: &quot;A newer file: what could not be kept, one item each, when something could not.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;The file written.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;signature&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/SignedSave&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;With `sign: true`: who signed the file that was written.&quot;
+    },
+    &quot;warnings&quot;: {
+      &quot;description&quot;: &quot;Save notices shown in the desktop app, including an omitted model cache.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;path&quot;,
+    &quot;bytes&quot;,
+    &quot;name&quot;
+  ],
+  &quot;title&quot;: &quot;SaveResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/file.save_as.html">0.42.0</a></li><li><a href="../../0.43.0/commands/file.save_as.html">0.43.0</a></li><li><a href="../../0.45.0/commands/file.save_as.html">0.45.0</a></li><li><a href="../../0.48.1/commands/file.save_as.html">0.48.1</a></li><li><a href="../../0.50.0/commands/file.save_as.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

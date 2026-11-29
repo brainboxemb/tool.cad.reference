@@ -5,4 +5,315 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="inspect.hole_stacks.json">Raw command JSON</a></nav><h1>Find Hole Stacks</h1><p><code>inspect.hole_stacks</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>bodies?: [names] (default all but standard parts); diameters?: [[min, max]] (mm; holes and slot widths in any range); slots?: bool (default true: obround slots count); touching?: mm (largest gap between layers, default 0.05); axis_tolerance?: mm (largest offset between hole axes, default 0.1) → stacks: [{axis (unit, from the start into the stack: −z for a vertical stack), start, end: [x,y,z] on the axis, grip_mm, layers: [{body, d_mm, t: [t0, t1] (mm from start), slot?: {length_mm, along}}]}] (two or more bodies each); lone: [{body, d_mm, at, axis, depth_mm, slot?}] (holes in no stack). Standard parts&#x27; bodies count only when named in `bodies`</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;measure&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.50.0/commands/inspect.hole_stacks.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="inspect.hole_stacks.json">Raw command JSON</a></nav><h1>Find Hole Stacks</h1><p><code>inspect.hole_stacks</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>bodies?: [names] (default all but standard parts); diameters?: [[min, max]] (mm; holes and slot widths in any range); slots?: bool (default true: obround slots count); touching?: mm (largest gap between layers, default 0.05); axis_tolerance?: mm (largest offset between hole axes, default 0.1) → stacks: [{axis (unit, from the start into the stack: −z for a vertical stack), start, end: [x,y,z] on the axis, grip_mm, layers: [{body, d_mm, t: [t0, t1] (mm from start), slot?: {length_mm, along}}]}] (two or more bodies each); lone: [{body, d_mm, at, axis, depth_mm, slot?}] (holes in no stack). Standard parts&#x27; bodies count only when named in `bodies`</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;measure&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/inspect.hole_stacks.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;StringList&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A name, or a list of names.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;`inspect.hole_stacks`: find the holes that line up through two or more touching bodies.&quot;,
+  &quot;properties&quot;: {
+    &quot;axis_tolerance&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The largest offset between the axes of one line of holes, in mm from 0 to 10\n(default 0.1).&quot;,
+      &quot;exclusiveMaximum&quot;: 1000000000.0,
+      &quot;maximum&quot;: 10.0,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;bodies&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The bodies to look at (default: every body but already placed standard parts).&quot;
+    },
+    &quot;diameters&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Diameter ranges in mm, `[[min, max], …]` with min ≤ max: only holes and slot widths\ninside a range count (default: every size).&quot;,
+      &quot;items&quot;: {
+        &quot;items&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;maxItems&quot;: 2,
+        &quot;minItems&quot;: 2,
+        &quot;type&quot;: &quot;array&quot;
+      },
+      &quot;maxItems&quot;: 64,
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;slots&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Whether obround slots count (default true).&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;touching&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The largest gap between the layers of one stack, in mm from 0 to 10 (default 0.05).&quot;,
+      &quot;exclusiveMaximum&quot;: 1000000000.0,
+      &quot;maximum&quot;: 10.0,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;title&quot;: &quot;HoleStacksParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Layer&quot;: {
+      &quot;description&quot;: &quot;One layer of a stack: the bores of one body that run together (a counterbore and its\nthrough hole are one layer, of their narrowest opening).&quot;,
+      &quot;properties&quot;: {
+        &quot;body&quot;: {
+          &quot;description&quot;: &quot;The body&#x27;s name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;d_mm&quot;: {
+          &quot;description&quot;: &quot;The layer&#x27;s narrowest diameter, in mm.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;slot&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/Slot&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The narrowest bore&#x27;s slot shape.&quot;
+        },
+        &quot;t&quot;: {
+          &quot;description&quot;: &quot;The extent from the stack&#x27;s start, in mm.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;body&quot;,
+        &quot;d_mm&quot;,
+        &quot;t&quot;,
+        &quot;slot&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;LoneHole&quot;: {
+      &quot;description&quot;: &quot;A hole in no stack.&quot;,
+      &quot;properties&quot;: {
+        &quot;at&quot;: {
+          &quot;description&quot;: &quot;A point on the hole&#x27;s axis.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;axis&quot;: {
+          &quot;description&quot;: &quot;The unit axis, either way round.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;body&quot;: {
+          &quot;description&quot;: &quot;The body&#x27;s name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;d_mm&quot;: {
+          &quot;description&quot;: &quot;The hole&#x27;s diameter, in mm.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;depth_mm&quot;: {
+          &quot;description&quot;: &quot;The wall&#x27;s extent along the axis, in mm.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;slot&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/Slot&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The slot&#x27;s shape.&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;body&quot;,
+        &quot;d_mm&quot;,
+        &quot;at&quot;,
+        &quot;axis&quot;,
+        &quot;depth_mm&quot;,
+        &quot;slot&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;Slot&quot;: {
+      &quot;description&quot;: &quot;An obround slot&#x27;s shape across the axis.&quot;,
+      &quot;properties&quot;: {
+        &quot;along&quot;: {
+          &quot;description&quot;: &quot;The unit direction of the length.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;length_mm&quot;: {
+          &quot;description&quot;: &quot;The overall length, end to end, in mm.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;length_mm&quot;,
+        &quot;along&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;Stack&quot;: {
+      &quot;description&quot;: &quot;One stack: holes that line up through two or more touching bodies.&quot;,
+      &quot;properties&quot;: {
+        &quot;axis&quot;: {
+          &quot;description&quot;: &quot;Unit axis, from the start into the stack (−z for a vertical stack).&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;end&quot;: {
+          &quot;description&quot;: &quot;The point on the axis the last layer ends at.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;grip_mm&quot;: {
+          &quot;description&quot;: &quot;The clamped thickness, in mm.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;layers&quot;: {
+          &quot;description&quot;: &quot;The stack&#x27;s layers, from its start along `axis`.&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/Layer&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;start&quot;: {
+          &quot;description&quot;: &quot;The point on the axis the first layer starts at.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;axis&quot;,
+        &quot;start&quot;,
+        &quot;end&quot;,
+        &quot;grip_mm&quot;,
+        &quot;layers&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;`inspect.hole_stacks`&#x27;s reply: the stacks, and the holes in no stack.&quot;,
+  &quot;properties&quot;: {
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;lone&quot;: {
+      &quot;description&quot;: &quot;Holes in no stack.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/LoneHole&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;stacks&quot;: {
+      &quot;description&quot;: &quot;Stacks of holes through two or more touching bodies, ordered by their start points.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Stack&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;stacks&quot;,
+    &quot;lone&quot;
+  ],
+  &quot;title&quot;: &quot;HoleStacks&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.50.0/commands/inspect.hole_stacks.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

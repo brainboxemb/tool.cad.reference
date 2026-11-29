@@ -5,4 +5,317 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="file.insert_gerber.json">Raw command JSON</a></nav><h1>Insert PCB (Gerber)</h1><p><code>file.insert_gerber</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>set?: a board&#x27;s files as one: a zip, a folder, or any file in the board&#x27;s folder; each file&#x27;s layer is found from what it says (Gerber X2, Excellon), the job file (.gbrjob, which also gives thickness and finish) and its name, and outline, drills and layers then name files in the set to use instead; outline: path of the board outline Gerber (RS-274X) layer | outline_text: its text; drills?: path or [paths] of Excellon drill files (up to 16) and/or drills_text?: text or [texts]; thickness?: mm (default 1.6, more than 0, at most 20); name?: the new component&#x27;s (default: the outline file&#x27;s name without its extension, or Board); origin?: file (default: keep the files&#x27; coordinates) | corner (the lower-left corner of the box around the outline at the origin); layers?: {top_copper?, bottom_copper?, top_mask?, bottom_mask?, top_silk?, bottom_silk?: path of that Gerber layer} and/or layers_text?: the same keys with the layers&#x27; text; finish?: hasl (default) | enig, how bare copper looks → {component, component_name, sketch, feature, body, bodies, holes, slots, skipped, thickness, offset: [x, y] added to the files&#x27; coordinates, layer_sketches?: ids, prints?: names, warnings}: a new component in the active one, named after the board, holding a sketch Outline on XY with the outline (closed loops inside it are cut-outs) and every hole and slot wholly inside the board, and one extrude of the board by its thickness as the body Board; its properties pcb.outline, pcb.drills and pcb.thickness name the files and the thickness; a hole or slot outside the board or across its edge is skipped with a warning; gaps in the outline up to 0.05 mm are closed with a line and a warning, a wider gap is refused, naming it; each layer given is kept exactly as hidden sketches in the component (Top copper, Bottom mask...) and the board gets each side&#x27;s printed look (solder mask, copper, finish, silkscreen) as an image on its face, Top print and Bottom print; component properties pcb.&lt;layer&gt; name the layer files. A sketch being edited is finished first. One undo step</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;import&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSERT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/file.insert_gerber.html">0.45.0</a></li><li><a href="../../0.48.1/commands/file.insert_gerber.html">0.48.1</a></li><li><a href="../../0.50.0/commands/file.insert_gerber.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="file.insert_gerber.json">Raw command JSON</a></nav><h1>Insert PCB (Gerber)</h1><p><code>file.insert_gerber</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>set?: a board&#x27;s files as one: a zip, a folder, or any file in the board&#x27;s folder; each file&#x27;s layer is found from what it says (Gerber X2, Excellon), the job file (.gbrjob, which also gives thickness and finish) and its name, and outline, drills and layers then name files in the set to use instead; outline: path of the board outline Gerber (RS-274X) layer | outline_text: its text; drills?: path or [paths] of Excellon drill files (up to 16) and/or drills_text?: text or [texts]; thickness?: mm (default 1.6, more than 0, at most 20); name?: the new component&#x27;s (default: the outline file&#x27;s name without its extension, or Board); origin?: file (default: keep the files&#x27; coordinates) | corner (the lower-left corner of the box around the outline at the origin); layers?: {top_copper?, bottom_copper?, top_mask?, bottom_mask?, top_silk?, bottom_silk?: path of that Gerber layer} and/or layers_text?: the same keys with the layers&#x27; text; finish?: hasl (default) | enig, how bare copper looks → {component, component_name, sketch, feature, body, bodies, holes, slots, skipped, thickness, offset: [x, y] added to the files&#x27; coordinates, layer_sketches?: ids, prints?: names, warnings}: a new component in the active one, named after the board, holding a sketch Outline on XY with the outline (closed loops inside it are cut-outs) and every hole and slot wholly inside the board, and one extrude of the board by its thickness as the body Board; its properties pcb.outline, pcb.drills and pcb.thickness name the files and the thickness; a hole or slot outside the board or across its edge is skipped with a warning; gaps in the outline up to 0.05 mm are closed with a line and a warning, a wider gap is refused, naming it; each layer given is kept exactly as hidden sketches in the component (Top copper, Bottom mask...) and the board gets each side&#x27;s printed look (solder mask, copper, finish, silkscreen) as an image on its face, Top print and Bottom print; component properties pcb.&lt;layer&gt; name the layer files. A sketch being edited is finished first. One undo step</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;import&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSERT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/file.insert_gerber.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Layers&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;A board&#x27;s image layers, each optional: a Gerber file&#x27;s path (or text, in `layers_text`).&quot;,
+      &quot;properties&quot;: {
+        &quot;bottom_copper&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;The bottom copper layer.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;bottom_mask&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;The bottom solder-mask layer.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;bottom_silk&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;The bottom silkscreen layer.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;top_copper&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;The top copper layer.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;top_mask&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;The top solder-mask layer (what it draws is where the mask is left open).&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;top_silk&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;The top silkscreen (legend) layer.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;StringList&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A name, or a list of names.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Insert a printed circuit board from its fabrication files into a new component named after\nthe board, in the active component: the board outline layer (Gerber, RS-274X) and any drill\nfiles (Excellon) become a sketch `Outline` on XY with the outline and every drilled hole and\nrouted slot, and one extrude of the board by its thickness as the body `Board`. Closed loops\ninside the outline are cut-outs. A hole or slot that is not wholly inside the board is skipped\nwith a warning; holes may overlap. The component&#x27;s properties say which file was which layer\n(`pcb.outline`, `pcb.drills`, `pcb.&lt;layer&gt;`) and the thickness (`pcb.thickness`).\n\nCopper, solder-mask and silkscreen layers (Gerber files) are optional. Each is read exactly into\nhidden sketches in the component (`Top copper`, `Bottom mask`...: the area the layer covers,\ntop layers on the top face, bottom ones on the bottom face, as seen from above), kept for later\nwork such as machining. The board is also given each side&#x27;s printed look, as an image on the\nface (`Top print`, `Bottom print`): solder mask, copper under it, bare copper in the chosen\nfinish and the print. One undo step.&quot;,
+  &quot;properties&quot;: {
+    &quot;drills&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Excellon drill files, by path: one or a list of up to 16 (plated and non-plated holes\noften come in separate files). Default: none.&quot;
+    },
+    &quot;drills_text&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Excellon drill files&#x27; text, instead of or as well as `drills`: one or a list of up to 16.&quot;
+    },
+    &quot;finish&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;How copper the solder mask leaves bare looks: `hasl` (tin, silver-grey; the default) or\n`enig` (gold).&quot;,
+      &quot;enum&quot;: [
+        &quot;hasl&quot;,
+        &quot;enig&quot;,
+        null
+      ]
+    },
+    &quot;layers&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Layers&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Copper, solder-mask and silkscreen Gerber files, by path. Default: none.&quot;
+    },
+    &quot;layers_text&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Layers&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The same layers&#x27; Gerber text, instead of files; a layer is given once, here or in `layers`.&quot;
+    },
+    &quot;name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The new component&#x27;s name. Default: the outline file&#x27;s name without its extension, or\n`Board` for `outline_text`.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;origin&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Where the board goes: `file` (the default) keeps the coordinates the files give; `corner`\nmoves the board so the lower-left corner of the box around its outline is at the origin.&quot;,
+      &quot;enum&quot;: [
+        &quot;file&quot;,
+        &quot;corner&quot;,
+        null
+      ]
+    },
+    &quot;outline&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The board outline layer, a Gerber file: its path. Give this or `outline_text`.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;outline_text&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The board outline layer&#x27;s Gerber text, instead of a file. Give this or `outline`.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;set&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;A board&#x27;s files as one: a zip, a folder, or any file in the board&#x27;s folder. Each file&#x27;s\nlayer is found from what it says (Gerber X2 attributes, an Excellon header), the job file\n(`.gbrjob`, which also gives the thickness and finish when they aren&#x27;t given) and its name.\nWith a set, `outline`, `drills` and `layers` name files in it, to use instead of those found.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;thickness&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The board&#x27;s thickness, in mm: more than 0, at most 20. Default: 1.6.&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;maximum&quot;: 20,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;title&quot;: &quot;InsertGerberParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `file.insert_gerber` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;bodies&quot;: {
+      &quot;description&quot;: &quot;Every body the extrude made: one per separate board in the outline, usually just one.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;body&quot;: {
+      &quot;description&quot;: &quot;The board body&#x27;s name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;component&quot;: {
+      &quot;description&quot;: &quot;The new component&#x27;s id: the board&#x27;s sketch, extrude and body are in it.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;component_name&quot;: {
+      &quot;description&quot;: &quot;The new component&#x27;s name: the board&#x27;s name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;feature&quot;: {
+      &quot;description&quot;: &quot;The extrude&#x27;s id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;holes&quot;: {
+      &quot;description&quot;: &quot;How many drilled holes the board has (vias not counted).&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;layer_sketches&quot;: {
+      &quot;description&quot;: &quot;The layers&#x27; hidden sketches, by id, in the order the layers were given (a large layer\nfills more than one).&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;uint64&quot;,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;offset&quot;: {
+      &quot;description&quot;: &quot;What was added to the files&#x27; coordinates to place the board, [x, y] in mm: [0, 0] with\n`origin: file`.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;double&quot;,
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;prints&quot;: {
+      &quot;description&quot;: &quot;The images laid on the board for its look (`Top print`, `Bottom print`).&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The new sketch&#x27;s id (`Outline`): the outline, holes and slots.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;skipped&quot;: {
+      &quot;description&quot;: &quot;How many holes and slots were left out (outside the board, across its edge, or repeated).&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;slots&quot;: {
+      &quot;description&quot;: &quot;How many routed slots the board has.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;thickness&quot;: {
+      &quot;description&quot;: &quot;The board&#x27;s thickness, in mm.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;vias&quot;: {
+      &quot;default&quot;: 0,
+      &quot;description&quot;: &quot;How many vias (holes the drill file marks as vias, or unmarked plated ones of 0.5 mm or\nless). They are still holes to drill, each at its size, in the hidden sketch `Vias`; the body\nonly shows them on its look, not cut, so it stays quick to build.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;warnings&quot;: {
+      &quot;description&quot;: &quot;What the readers and the import noticed, worded for a person (things skipped or guessed).&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;component&quot;,
+    &quot;component_name&quot;,
+    &quot;sketch&quot;,
+    &quot;feature&quot;,
+    &quot;body&quot;,
+    &quot;bodies&quot;,
+    &quot;holes&quot;,
+    &quot;vias&quot;,
+    &quot;slots&quot;,
+    &quot;skipped&quot;,
+    &quot;thickness&quot;,
+    &quot;offset&quot;,
+    &quot;warnings&quot;
+  ],
+  &quot;title&quot;: &quot;BoardImportResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.45.0/commands/file.insert_gerber.html">0.45.0</a></li><li><a href="../../0.48.1/commands/file.insert_gerber.html">0.48.1</a></li><li><a href="../../0.50.0/commands/file.insert_gerber.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

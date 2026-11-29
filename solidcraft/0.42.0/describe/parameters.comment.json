@@ -1,0 +1,55 @@
+[
+  {
+    "id": "parameters.comment",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Set a parameter's comment, a note shown with it. One undo step.",
+      "properties": {
+        "comment": {
+          "description": "The comment; empty text clears it.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The parameter, by name.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "comment"
+      ],
+      "title": "ParamCommentParams",
+      "type": "object"
+    },
+    "label": "Comment Parameter",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `parameters.comment` returns.",
+      "properties": {
+        "comment": {
+          "description": "The comment as given.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "comment"
+      ],
+      "title": "ParamCommented",
+      "type": "object"
+    },
+    "params": "name, comment"
+  }
+]

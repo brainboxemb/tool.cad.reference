@@ -5,4 +5,106 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.status.json">Raw command JSON</a></nav><h1>Drawing Status</h1><p><code>drawing.status</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>→ {views: [{view, sheet, status: current|out_of_date|placeholder|failed, reason?}], dimensions: [{dimension, status: ok|overridden|ambiguous|suppressed|lost|unmeasurable, why?, out_of_date?: true when its sheet shows it as it last was, or not at all}], waiting: how many views are out of date, held?: true when a deferred drawing&#x27;s views or dimensions out of date wait for drawing.update}. current: drawn, from the model and with the settings the view has now. current, out_of_date and waiting say what the sheet page shows: the page draws the views one at a time. drawing.scene and an export of an automatic drawing draw every view from the model at once and don&#x27;t change them, so without a sheet page (the CLI, MCP) views can stay out_of_date while scenes and exports show them whole.A dimension&#x27;s status is its reading from the model now; out_of_date says the sheet doesn&#x27;t show that yet: its view is out of date, or it was read from another model or record than it has now (as drawing.scene&#x27;s out_of_date lists it). Balloons aren&#x27;t listed: drawing.balloon.inspect reads each one. Read-only: nothing is drawn, and each body a dimension names is read once for the call.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.48.1/commands/drawing.status.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.status.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.status.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.status.json">Raw command JSON</a></nav><h1>Drawing Status</h1><p><code>drawing.status</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>→ {views: [{view, sheet, status: current|out_of_date|placeholder|failed, reason?}], dimensions: [{dimension, status: ok|overridden|ambiguous|suppressed|lost|unmeasurable, why?, out_of_date?: true when its sheet shows it as it last was, or not at all}], waiting: how many views are out of date, held?: true when a deferred drawing&#x27;s views or dimensions out of date wait for drawing.update}. current: drawn, from the model and with the settings the view has now. current, out_of_date and waiting say what the sheet page shows: the page draws the views one at a time. drawing.scene and an export of an automatic drawing draw every view from the model at once and don&#x27;t change them, so without a sheet page (the CLI, MCP) views can stay out_of_date while scenes and exports show them whole.A dimension&#x27;s status is its reading from the model now; out_of_date says the sheet doesn&#x27;t show that yet: its view is out of date, or it was read from another model or record than it has now (as drawing.scene&#x27;s out_of_date lists it). Balloons aren&#x27;t listed: drawing.balloon.inspect reads each one. Read-only: nothing is drawn, and each body a dimension names is read once for the call.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/drawing.status.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Where the drawing open stands. It takes nothing.&quot;,
+  &quot;title&quot;: &quot;DrawingStatusParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;DimensionStatusResult&quot;: {
+      &quot;description&quot;: &quot;One dimension, in the words `drawing.dimension.inspect` uses.&quot;,
+      &quot;properties&quot;: {
+        &quot;dimension&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;out_of_date&quot;: {
+          &quot;description&quot;: &quot;Its sheet shows it as it last was, or not at all: its view is out of date, or it was read from\nanother model or record than it has now.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;status&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;why&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;dimension&quot;,
+        &quot;status&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ViewStatusResult&quot;: {
+      &quot;description&quot;: &quot;One view: `current`, `out_of_date`, `placeholder` or `failed`, with why for the last two.&quot;,
+      &quot;properties&quot;: {
+        &quot;reason&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;sheet&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;status&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;view&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;view&quot;,
+        &quot;sheet&quot;,
+        &quot;status&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `drawing.status` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;dimensions&quot;: {
+      &quot;description&quot;: &quot;Each dimension, in id order.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/DimensionStatusResult&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;held&quot;: {
+      &quot;description&quot;: &quot;A deferred drawing: its views and dimensions out of date wait for `drawing.update`.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;views&quot;: {
+      &quot;description&quot;: &quot;Each view of the drawing, in id order.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/ViewStatusResult&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;waiting&quot;: {
+      &quot;description&quot;: &quot;How many views are out of date on the sheet page. An automatic drawing&#x27;s scenes and exports\ndraw from the model at once and don&#x27;t change it.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;views&quot;,
+    &quot;dimensions&quot;,
+    &quot;waiting&quot;
+  ],
+  &quot;title&quot;: &quot;DrawingStatusResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.48.1/commands/drawing.status.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.status.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.status.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

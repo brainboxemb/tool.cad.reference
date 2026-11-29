@@ -1,0 +1,119 @@
+[
+  {
+    "id": "view.save",
+    "input": {
+      "$defs": {
+        "SavedViewName": {
+          "description": "A name of at most 128 characters once surrounding spaces are cut.",
+          "type": "string"
+        },
+        "ViewCamera": {
+          "description": "An orbit camera. Angles are in radians, about the up axis.",
+          "properties": {
+            "distance": {
+              "description": "From the target to the eye, in mm.",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "fov": {
+              "default": 0.0,
+              "description": "Vertical field of view; 0 is orthographic. Default: 0.",
+              "type": "number"
+            },
+            "pitch": {
+              "description": "Elevation of the eye above the ground plane.",
+              "type": "number"
+            },
+            "roll": {
+              "default": 0.0,
+              "description": "Rotation about the view direction, in radians. Default: 0.",
+              "type": "number"
+            },
+            "target": {
+              "description": "The point the camera looks at, in mm: [x, y, z].",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "up": {
+              "default": "z",
+              "description": "The world axis pointing up. Default: z.",
+              "enum": [
+                "z",
+                "y"
+              ],
+              "type": "string"
+            },
+            "yaw": {
+              "description": "Turn about the up axis; 0 looks along +Y, from the front.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "target",
+            "yaw",
+            "pitch",
+            "distance"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Keep the camera as a named view of the design. One undo step. A view of the same name is\nreplaced.",
+      "properties": {
+        "camera": {
+          "$ref": "#/$defs/ViewCamera",
+          "description": "The camera to keep: `{target: [x, y, z], yaw, pitch, distance, fov?, roll?, up?}`,\nfinite, with a distance above 0. Up is \"z\" or \"y\"."
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SavedViewName"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The view's name, at most 128 characters once surrounding spaces are cut. Default: \"Named View\"\nand the first number no view's name has. A value that is not text is reported, though the\nhandler would read it as left out."
+        }
+      },
+      "required": [
+        "camera"
+      ],
+      "title": "ViewSaveParams",
+      "type": "object"
+    },
+    "label": "New Named View",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `view.save` returns.",
+      "properties": {
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "view": {
+          "description": "The name the view was kept under.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "view"
+      ],
+      "title": "ViewSaved",
+      "type": "object"
+    },
+    "params": "name?; camera: {target: [x,y,z], yaw, pitch, distance, fov?, roll?, up?: z|y} (replaces a view of the same name)"
+  }
+]

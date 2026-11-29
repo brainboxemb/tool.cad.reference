@@ -1,0 +1,111 @@
+[
+  {
+    "id": "sketch.solve",
+    "input": {
+      "$defs": {
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Report a sketch's solver status and degrees of freedom, as last evaluated. The design is not\nchanged.",
+      "properties": {
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch. Default: the one being edited."
+        }
+      },
+      "title": "SolveParams",
+      "type": "object"
+    },
+    "label": "Solve Sketch",
+    "output": {
+      "$defs": {
+        "SolveOutcome": {
+          "description": "Whether the solver satisfied the constraints: `solved` or `failed`.",
+          "enum": [
+            "solved",
+            "failed"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.solve` returns.",
+      "properties": {
+        "dof": {
+          "description": "The degrees of freedom left (0: fully constrained).",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "failing": {
+          "description": "The constraints still violated after a failed solve, by id.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "planar_dof": {
+          "description": "The planar sketch's own degrees of freedom, its drawn 3D curves' left out (#10608).",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "profiles": {
+          "description": "How many profiles the sketch has.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "status": {
+          "$ref": "#/$defs/SolveOutcome",
+          "description": "The solver's status."
+        },
+        "wires_solve": {
+          "additionalProperties": true,
+          "description": "The 3D constraints' solve (#10608): `{ok, dof, failing, ...}`, or null for a sketch with no\ndrawn 3D curves. Its freedoms are counted in `dof`.",
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "dof",
+        "planar_dof",
+        "failing",
+        "wires_solve",
+        "profiles"
+      ],
+      "title": "SolveResult",
+      "type": "object"
+    },
+    "params": "reports the solver status and degrees of freedom"
+  }
+]

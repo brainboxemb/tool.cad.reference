@@ -5,4 +5,391 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="inspect.interference.json">Raw command JSON</a></nav><h1>Interference</h1><p><code>inspect.interference</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>bodies?: [names] (default: all, in world placement; a name that is no body is refused); budget_s?: seconds (default 240, at most 86400: pairs not finished by then are listed in unchecked as &quot;not checked: the time budget … ran out&quot; and the call returns); exclude_pairs?: [[a, b]] (pairs left out, such as a pin in its hole: each side a body&#x27;s world name or an occurrence id|name, matching every body under it; pairs_excluded counts them) → interferences: pairs that overlap with the overlap volume, area, bounding box and centre, and a_part, b_part: {component, path: [occurrence names], path_ids} where each body sits (also on unchecked pairs); unchecked: [{a, b, reason}], the pairs that could not be checked, with the reason, and each mesh body (STL, 3MF or OBJ import: not intersected) as {a: name, b: null, reason: &quot;mesh body: not checked&quot;}, so count: 0 is not read as no overlap (checked counts the solid bodies). Bodies are pruned by bounding box first, then by their display meshes (pairs whose meshes stay apart by more than their chord tolerances, neither inside the other, are clear without a boolean), so any number of bodies is fine; the pairs left are intersected exactly, in parallel on desktop, the slowest first; at most 20000 pairs whose boxes overlap are intersected per call (truncated: true and skipped_pairs: n say when more were left out). Also: pairs_candidate (boxes overlap), pairs_cleared (by the meshes), pairs_intersected, pairs_not_checked, pairs_excluded, budget_exceeded, threads (worker threads; 0: on the calling thread), boolean_ms and tessellate_ms (kernel time summed over the pairs), slowest: [{a, b, ms, boolean_ms, tessellate_ms}] and ms</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;interference&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSPECT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/inspect.interference.html">0.43.0</a></li><li><a href="../../0.45.0/commands/inspect.interference.html">0.45.0</a></li><li><a href="../../0.48.1/commands/inspect.interference.html">0.48.1</a></li><li><a href="../../0.49.0/commands/inspect.interference.html">0.49.0</a></li><li><a href="../../0.50.0/commands/inspect.interference.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="inspect.interference.json">Raw command JSON</a></nav><h1>Interference</h1><p><code>inspect.interference</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>bodies?: [names] (default: all, in world placement; a name that is no body is refused); budget_s?: seconds (default 240, at most 86400: pairs not finished by then are listed in unchecked as &quot;not checked: the time budget … ran out&quot; and the call returns); exclude_pairs?: [[a, b]] (pairs left out, such as a pin in its hole: each side a body&#x27;s world name or an occurrence id|name, matching every body under it; pairs_excluded counts them) → interferences: pairs that overlap with the overlap volume, area, bounding box and centre, and a_part, b_part: {component, path: [occurrence names], path_ids} where each body sits (also on unchecked pairs); unchecked: [{a, b, reason}], the pairs that could not be checked, with the reason, and each mesh body (STL, 3MF or OBJ import: not intersected) as {a: name, b: null, reason: &quot;mesh body: not checked&quot;}, so count: 0 is not read as no overlap (checked counts the solid bodies). Bodies are pruned by bounding box first, then by their display meshes (pairs whose meshes stay apart by more than their chord tolerances, neither inside the other, are clear without a boolean), so any number of bodies is fine; the pairs left are intersected exactly, in parallel on desktop, the slowest first; at most 20000 pairs whose boxes overlap are intersected per call (truncated: true and skipped_pairs: n say when more were left out). Also: pairs_candidate (boxes overlap), pairs_cleared (by the meshes), pairs_intersected, pairs_not_checked, pairs_excluded, budget_exceeded, threads (worker threads; 0: on the calling thread), boolean_ms and tessellate_ms (kernel time summed over the pairs), slowest: [{a, b, ms, boolean_ms, tessellate_ms}] and ms</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;interference&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSPECT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/inspect.interference.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;NameList&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A name, or a list of names (at most 10000).&quot;
+    },
+    &quot;PartRef&quot;: {
+      &quot;description&quot;: &quot;An occurrence&#x27;s id (a number) or its name.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Find the pairs of solid bodies that share volume, in world placement, and how much. Pairs are\nruled out by their boxes, then by their meshes; the pairs left are intersected exactly,\nslowest first, within `budget_s`. Mesh bodies aren&#x27;t intersected: each is listed in\n`unchecked`.&quot;,
+  &quot;properties&quot;: {
+    &quot;bodies&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/NameList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The bodies to check, by name. Default (or `null`): every body. A name that is no body is\nrefused.&quot;
+    },
+    &quot;budget_s&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The seconds the exact checks may take, above 0, at most 86400 (a day). Pairs not finished\nby then are listed in `unchecked`, and the call returns. Default (or `null`): 240.&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;maximum&quot;: 86400.0,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;exclude_pairs&quot;: {
+      &quot;description&quot;: &quot;Pairs left out, such as a pin in its hole: `[a, b]`, each side a body&#x27;s world name or an\noccurrence&#x27;s id or name, matching every body under it. Default: none.&quot;,
+      &quot;items&quot;: {
+        &quot;items&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/PartRef&quot;
+        },
+        &quot;maxItems&quot;: 2,
+        &quot;minItems&quot;: 2,
+        &quot;type&quot;: &quot;array&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;title&quot;: &quot;InterferenceParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;OverlapBounds&quot;: {
+      &quot;description&quot;: &quot;A box, by its corners.&quot;,
+      &quot;properties&quot;: {
+        &quot;max&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;min&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;min&quot;,
+        &quot;max&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;PairTime&quot;: {
+      &quot;description&quot;: &quot;The time one pair&#x27;s exact check took, in ms.&quot;,
+      &quot;properties&quot;: {
+        &quot;a&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;b&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;boolean_ms&quot;: {
+          &quot;description&quot;: &quot;The kernel&#x27;s boolean time within it.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;ms&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;tessellate_ms&quot;: {
+          &quot;description&quot;: &quot;The kernel&#x27;s tessellation time within it.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;a&quot;,
+        &quot;b&quot;,
+        &quot;ms&quot;,
+        &quot;boolean_ms&quot;,
+        &quot;tessellate_ms&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;PartPlace&quot;: {
+      &quot;description&quot;: &quot;Where a body of a reported pair sits in the assembly: in an assembly of copies, which copy.&quot;,
+      &quot;properties&quot;: {
+        &quot;component&quot;: {
+          &quot;description&quot;: &quot;The component the body is in (\&quot;\&quot; at the top level).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;path&quot;: {
+          &quot;description&quot;: &quot;The occurrences it is placed through, from the top: their names.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;path_ids&quot;: {
+          &quot;description&quot;: &quot;The same occurrences&#x27; ids.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;uint64&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;component&quot;,
+        &quot;path&quot;,
+        &quot;path_ids&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;PlacedOverlap&quot;: {
+      &quot;description&quot;: &quot;A pair that shares volume, and where each body sits in the assembly.&quot;,
+      &quot;properties&quot;: {
+        &quot;a&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;a_part&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/PartPlace&quot;
+        },
+        &quot;area_mm2&quot;: {
+          &quot;description&quot;: &quot;The area of the shared volume&#x27;s surface (mm²).&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;b&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;b_part&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/PartPlace&quot;
+        },
+        &quot;bbox&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/OverlapBounds&quot;
+        },
+        &quot;center&quot;: {
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;volume_mm3&quot;: {
+          &quot;description&quot;: &quot;The volume they share (mm³).&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;a&quot;,
+        &quot;b&quot;,
+        &quot;volume_mm3&quot;,
+        &quot;area_mm2&quot;,
+        &quot;bbox&quot;,
+        &quot;center&quot;,
+        &quot;a_part&quot;,
+        &quot;b_part&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;PlacedUnchecked&quot;: {
+      &quot;description&quot;: &quot;A pair or mesh body not checked, and where each body sits in the assembly.&quot;,
+      &quot;properties&quot;: {
+        &quot;a&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;a_part&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/PartPlace&quot;
+        },
+        &quot;b&quot;: {
+          &quot;description&quot;: &quot;The other body; `null` for a mesh body.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;b_part&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/PartPlace&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;`null` for a mesh body.&quot;
+        },
+        &quot;reason&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;a&quot;,
+        &quot;b&quot;,
+        &quot;reason&quot;,
+        &quot;a_part&quot;,
+        &quot;b_part&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `inspect.interference` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;boolean_ms&quot;: {
+      &quot;description&quot;: &quot;The kernel&#x27;s boolean and tessellation time, summed over the pairs, in ms.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;budget_exceeded&quot;: {
+      &quot;description&quot;: &quot;Whether it ran out.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;budget_s&quot;: {
+      &quot;description&quot;: &quot;The time budget, in seconds.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;checked&quot;: {
+      &quot;description&quot;: &quot;How many solid bodies were checked.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;count&quot;: {
+      &quot;description&quot;: &quot;How many: 0 isn&#x27;t \&quot;no overlap\&quot; while `unchecked` lists pairs.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;interferences&quot;: {
+      &quot;description&quot;: &quot;The pairs that share volume, with the volume, its surface area, its box and its centre.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/PlacedOverlap&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;ms&quot;: {
+      &quot;description&quot;: &quot;The time the whole call took, in ms.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;pairs_candidate&quot;: {
+      &quot;description&quot;: &quot;The pairs whose boxes overlap.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;pairs_cleared&quot;: {
+      &quot;description&quot;: &quot;Of those, the pairs cleared by their meshes, without a boolean.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;pairs_excluded&quot;: {
+      &quot;description&quot;: &quot;The pairs left out by `exclude_pairs`.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;pairs_intersected&quot;: {
+      &quot;description&quot;: &quot;The pairs intersected exactly.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;pairs_not_checked&quot;: {
+      &quot;description&quot;: &quot;The pairs not finished within the time budget.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;skipped_pairs&quot;: {
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;slowest&quot;: {
+      &quot;description&quot;: &quot;The slowest pairs, at most 8, slowest first.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/PairTime&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;tessellate_ms&quot;: {
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;threads&quot;: {
+      &quot;description&quot;: &quot;The worker threads the exact checks ran on; 0: on the calling thread.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;truncated&quot;: {
+      &quot;description&quot;: &quot;Whether more than 20000 pairs had overlapping boxes, so `skipped_pairs` were left out.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;unchecked&quot;: {
+      &quot;description&quot;: &quot;The pairs that couldn&#x27;t be checked, with the reason (a boolean that failed, or the time\nbudget ran out), and each mesh body (`b` is then `null`).&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/PlacedUnchecked&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;interferences&quot;,
+    &quot;count&quot;,
+    &quot;checked&quot;,
+    &quot;unchecked&quot;,
+    &quot;truncated&quot;,
+    &quot;skipped_pairs&quot;,
+    &quot;pairs_candidate&quot;,
+    &quot;pairs_cleared&quot;,
+    &quot;pairs_intersected&quot;,
+    &quot;pairs_not_checked&quot;,
+    &quot;pairs_excluded&quot;,
+    &quot;budget_s&quot;,
+    &quot;budget_exceeded&quot;,
+    &quot;threads&quot;,
+    &quot;boolean_ms&quot;,
+    &quot;tessellate_ms&quot;,
+    &quot;slowest&quot;,
+    &quot;ms&quot;
+  ],
+  &quot;title&quot;: &quot;InterferenceResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/inspect.interference.html">0.43.0</a></li><li><a href="../../0.45.0/commands/inspect.interference.html">0.45.0</a></li><li><a href="../../0.48.1/commands/inspect.interference.html">0.48.1</a></li><li><a href="../../0.49.0/commands/inspect.interference.html">0.49.0</a></li><li><a href="../../0.50.0/commands/inspect.interference.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

@@ -5,4 +5,275 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.pattern.circular.json">Raw command JSON</a></nav><h1>Circular Pattern</h1><p><code>sketch.pattern.circular</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>entities: [ids], center: [x,y] or point ref, count: 2…500 (number or unitless expression, retained through edits), angle?: total deg, number or expression (default 360); alignment?: left|center|right (default right); reversed?: bool (default false). Quantity includes the original. Center balances copies around it; reversed flips the direction and extra side for even totals. Partial arcs span angle with angle/(count-1) spacing; full turns use angle/count. Adds associative pattern constraints; a coordinate center creates a constrainable point. Returns pattern and center ids. pattern?: existing pattern id to edit (omitted values retained; surviving instance ids retained). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;sketch_circ_pattern&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;PATTERN&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.pattern.circular.html">0.42.0</a></li><li><a href="../../0.43.0/commands/sketch.pattern.circular.html">0.43.0</a></li><li><a href="../../0.48.1/commands/sketch.pattern.circular.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.pattern.circular.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.pattern.circular.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.pattern.circular.json">Raw command JSON</a></nav><h1>Circular Pattern</h1><p><code>sketch.pattern.circular</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>entities: [ids], center: [x,y] or point ref, count: 2…500 (number or unitless expression, retained through edits), angle?: total deg, number or expression (default 360); alignment?: left|center|right (default right); reversed?: bool (default false). Quantity includes the original. Center balances copies around it; reversed flips the direction and extra side for even totals. Partial arcs span angle with angle/(count-1) spacing; full turns use angle/count. Adds associative pattern constraints; a coordinate center creates a constrainable point. Returns pattern and center ids. pattern?: existing pattern id to edit (omitted values retained; surviving instance ids retained). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete…)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;sketch_circ_pattern&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;PATTERN&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/sketch.pattern.circular.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Point2&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A sketch point in mm: [x, y] or {\&quot;x\&quot;, \&quot;y\&quot;}.&quot;
+    },
+    &quot;SketchPointOrId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Point2&quot;
+        },
+        {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point of the sketch: [x, y] or {\&quot;x\&quot;, \&quot;y\&quot;} in mm, or the id of an existing point.&quot;
+    },
+    &quot;SketchTarget&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch: its feature id or its name (default: the one being edited).&quot;
+    },
+    &quot;StringList&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A name, or a list of names.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;anyOf&quot;: [
+    {
+      &quot;required&quot;: [
+        &quot;pattern&quot;
+      ]
+    },
+    {
+      &quot;required&quot;: [
+        &quot;entities&quot;,
+        &quot;center&quot;,
+        &quot;count&quot;
+      ]
+    }
+  ],
+  &quot;description&quot;: &quot;Make copies of sketch curves and points evenly round a centre, as an associative pattern: the\ncopies follow the originals, and the pattern keeps its own constraints. The quantity includes\nthe original. With `pattern`, edit the pattern that id names instead of making a new one:\nkeys left out keep their values, surviving instance ids are kept, and the pattern&#x27;s type\ncannot change. A changed `entities` list rebuilds every copy with fresh ids. One undo step.&quot;,
+  &quot;properties&quot;: {
+    &quot;alignment&quot;: {
+      &quot;description&quot;: &quot;Where the original stands among the copies: `left`, `center` or `right`. Center\nbalances the copies round it. Default: right.&quot;,
+      &quot;enum&quot;: [
+        &quot;left&quot;,
+        &quot;center&quot;,
+        &quot;right&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;angle&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The total angle, in degrees: a number or an expression, nonzero and at most 360 in size.\nA full turn spaces the copies angle/count apart; a partial one angle/(count-1). Default:\n360.&quot;
+    },
+    &quot;center&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/SketchPointOrId&quot;,
+      &quot;description&quot;: &quot;The centre: a point [x, y] in mm (it makes a point you can constrain) or an existing\npoint&#x27;s id. Left out only with `pattern`.&quot;
+    },
+    &quot;count&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;How many, the original included: a whole number from 2 to 500 or a unitless expression\n(kept as an expression). Left out only with `pattern`.&quot;
+    },
+    &quot;entities&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/StringList&quot;,
+      &quot;description&quot;: &quot;The curves and points to copy, by id (one id is taken as a list of one). Left out only\nwith `pattern`.&quot;
+    },
+    &quot;pattern&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The id of an existing circular pattern to edit instead of making a new one.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;reversed&quot;: {
+      &quot;description&quot;: &quot;Flip the direction, and the extra side for an even total with `center`. Default: false.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/SketchTarget&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch (default: the one being edited).&quot;
+    }
+  },
+  &quot;title&quot;: &quot;CircularPatternParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Created&quot;: {
+      &quot;description&quot;: &quot;What a command added to its sketch: the ids that the sketch has now and did not before.&quot;,
+      &quot;properties&quot;: {
+        &quot;constraints&quot;: {
+          &quot;description&quot;: &quot;Constraint ids, dimensions not among them.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;curves&quot;: {
+          &quot;description&quot;: &quot;Curve ids.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;dimensions&quot;: {
+          &quot;description&quot;: &quot;Dimension ids.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;points&quot;: {
+          &quot;description&quot;: &quot;Point ids.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;wires&quot;: {
+          &quot;description&quot;: &quot;The ids of 3D curves, when the command made any.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;points&quot;,
+        &quot;curves&quot;,
+        &quot;constraints&quot;,
+        &quot;dimensions&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What the `sketch.pattern.*` commands return.&quot;,
+  &quot;properties&quot;: {
+    &quot;center&quot;: {
+      &quot;description&quot;: &quot;A circular pattern&#x27;s centre point id; `null` for a rectangular one.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;constraints&quot;: {
+      &quot;description&quot;: &quot;The constraints of every instance.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;created&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Created&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Everything the call added to the sketch: `{points, curves, constraints, dimensions}`.&quot;
+    },
+    &quot;curves&quot;: {
+      &quot;description&quot;: &quot;The curves of every instance.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;pattern&quot;: {
+      &quot;description&quot;: &quot;The pattern&#x27;s id: give it as `pattern` to edit it.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch&#x27;s solve: `{solved, dof}`.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;pattern&quot;,
+    &quot;center&quot;,
+    &quot;curves&quot;,
+    &quot;constraints&quot;,
+    &quot;sketch&quot;
+  ],
+  &quot;title&quot;: &quot;PatternResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/sketch.pattern.circular.html">0.42.0</a></li><li><a href="../../0.43.0/commands/sketch.pattern.circular.html">0.43.0</a></li><li><a href="../../0.48.1/commands/sketch.pattern.circular.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.pattern.circular.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.pattern.circular.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

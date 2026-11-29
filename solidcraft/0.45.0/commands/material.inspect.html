@@ -5,4 +5,278 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="material.inspect.json">Raw command JSON</a></nav><h1>Inspect Physical Material</h1><p><code>material.inspect</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>material: built-in or design-owned name. Returns assigned density, default appearance, optional physical_card, validation and density comparison. Read-only; missing engineering data remains unknown and card density does not change mass</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;material&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/material.inspect.html">0.42.0</a></li><li><a href="../../0.43.0/commands/material.inspect.html">0.43.0</a></li><li><a href="../../0.48.1/commands/material.inspect.html">0.48.1</a></li><li><a href="../../0.49.0/commands/material.inspect.html">0.49.0</a></li><li><a href="../../0.50.0/commands/material.inspect.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="material.inspect.json">Raw command JSON</a></nav><h1>Inspect Physical Material</h1><p><code>material.inspect</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>material: built-in or design-owned name. Returns assigned density, default appearance, optional physical_card, validation and density comparison. Read-only; missing engineering data remains unknown and card density does not change mass</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;material&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/material.inspect.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;MaterialRef&quot;: {
+      &quot;description&quot;: &quot;A material, by name (letter case doesn&#x27;t matter).&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Read a material, built-in or this design&#x27;s: its density, default look and physical card,\nwith the card&#x27;s check and how its density compares. The design doesn&#x27;t change.&quot;,
+  &quot;properties&quot;: {
+    &quot;material&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/MaterialRef&quot;,
+      &quot;description&quot;: &quot;A built-in material or one this design defines.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;material&quot;
+  ],
+  &quot;title&quot;: &quot;MaterialInspectParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;CardModuli&quot;: {
+      &quot;description&quot;: &quot;The isotropic moduli a card&#x27;s numbers imply.&quot;,
+      &quot;properties&quot;: {
+        &quot;bulk_pa&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;shear_pa&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;shear_pa&quot;,
+        &quot;bulk_pa&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;CardValidation&quot;: {
+      &quot;description&quot;: &quot;What checking a card found.&quot;,
+      &quot;properties&quot;: {
+        &quot;analysis_solver_available&quot;: {
+          &quot;description&quot;: &quot;Always false: there is no analysis solver.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;isotropic_moduli&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/CardModuli&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The shear and bulk moduli an isotropic card&#x27;s numbers imply.&quot;
+        },
+        &quot;missing_condition_fields&quot;: {
+          &quot;additionalProperties&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;description&quot;: &quot;Per property kind: the condition fields it lacks.&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;property_kinds&quot;: {
+          &quot;description&quot;: &quot;The kinds of property the card gives.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;rendering_properties_available&quot;: {
+          &quot;description&quot;: &quot;Always false: a card holds no rendering properties.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;schema_version&quot;: {
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;source_review_required&quot;: {
+          &quot;description&quot;: &quot;The sources the card&#x27;s properties cite, which still need review.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;unspecified_conditions&quot;: {
+          &quot;description&quot;: &quot;The property kinds given without every condition they hold at (temperature, state, and\nmoisture for wood or strain rate for polymers).&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;schema_version&quot;,
+        &quot;property_kinds&quot;,
+        &quot;isotropic_moduli&quot;,
+        &quot;unspecified_conditions&quot;,
+        &quot;missing_condition_fields&quot;,
+        &quot;source_review_required&quot;,
+        &quot;analysis_solver_available&quot;,
+        &quot;rendering_properties_available&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;DensityComparison&quot;: {
+      &quot;description&quot;: &quot;A card&#x27;s measured density against the material&#x27;s assigned one.&quot;,
+      &quot;properties&quot;: {
+        &quot;assigned_density_kg_m3&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;card_density_kg_m3&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;matches_within_relative_tolerance&quot;: {
+          &quot;description&quot;: &quot;Whether they agree within `relative_tolerance`.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;relative_difference&quot;: {
+          &quot;description&quot;: &quot;Their difference as a share of the larger.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;relative_tolerance&quot;: {
+          &quot;description&quot;: &quot;Always 1e-9.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;assigned_density_kg_m3&quot;,
+        &quot;card_density_kg_m3&quot;,
+        &quot;relative_difference&quot;,
+        &quot;matches_within_relative_tolerance&quot;,
+        &quot;relative_tolerance&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;LookReply&quot;: {
+      &quot;description&quot;: &quot;A look, as the appearance commands report it.&quot;,
+      &quot;properties&quot;: {
+        &quot;color&quot;: {
+          &quot;description&quot;: &quot;`\&quot;#rrggbb\&quot;`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;The library appearance&#x27;s or recipe&#x27;s name, or the look&#x27;s label (`Custom` for a plain\ncolour).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;opacity&quot;: {
+          &quot;description&quot;: &quot;0 (clear) to 1 (opaque).&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;pbr&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/PbrReply&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;Its opaque PBR response, when it has one.&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;name&quot;,
+        &quot;color&quot;,
+        &quot;opacity&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;PbrReply&quot;: {
+      &quot;description&quot;: &quot;A look&#x27;s PBR response, as the appearance commands report it.&quot;,
+      &quot;properties&quot;: {
+        &quot;dielectric_ior&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;metallic&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;roughness&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;metallic&quot;,
+        &quot;roughness&quot;,
+        &quot;dielectric_ior&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `material.inspect` returns. Unlike [`MaterialReply`], `physical_card` is always there,\n`null` without a card.&quot;,
+  &quot;properties&quot;: {
+    &quot;appearance&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LookReply&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The default look; `null` when it has none.&quot;
+    },
+    &quot;density_comparison&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/DensityComparison&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;How the card&#x27;s measured density compares with the assigned one, when the card gives one.&quot;
+    },
+    &quot;density_g_cm3&quot;: {
+      &quot;description&quot;: &quot;The assigned density (g/cm³), the one masses use.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;name&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;physical_card&quot;: {
+      &quot;description&quot;: &quot;Its physical card; `null` when it has none.&quot;
+    },
+    &quot;physical_validation&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/CardValidation&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The card&#x27;s check, when it has a card.&quot;
+    },
+    &quot;user&quot;: {
+      &quot;description&quot;: &quot;Whether this design defines it (`false`: a built-in material).&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;name&quot;,
+    &quot;density_g_cm3&quot;,
+    &quot;appearance&quot;,
+    &quot;user&quot;,
+    &quot;physical_card&quot;
+  ],
+  &quot;title&quot;: &quot;MaterialInspected&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/material.inspect.html">0.42.0</a></li><li><a href="../../0.43.0/commands/material.inspect.html">0.43.0</a></li><li><a href="../../0.48.1/commands/material.inspect.html">0.48.1</a></li><li><a href="../../0.49.0/commands/material.inspect.html">0.49.0</a></li><li><a href="../../0.50.0/commands/material.inspect.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

@@ -1,0 +1,260 @@
+[
+  {
+    "id": "joint.edit",
+    "input": {
+      "$defs": {
+        "AngleExpr": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+              "type": "string"
+            }
+          ],
+          "description": "An angle: a number of degrees, or an expression such as \"30 deg\" or \"a / 2\"."
+        },
+        "IdOrName": {
+          "description": "A feature's id (a number) or its name.",
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "JointOrigin": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "object"
+            }
+          ],
+          "description": "A joint origin, as joint.create takes a side: a joint origin's name, or an object with occurrence and face, circle, edge or point (world coordinates, or a face's name), with path?, z?, x?, end?, on?, corner?, or with a frame {origin, z, x?}."
+        },
+        "LengthExpr": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+              "type": "string"
+            }
+          ],
+          "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Edit a joint in place. The sides `a` and `b` take a joint origin as joint.create does; a side\nleft out keeps its place, and the two must stay on different occurrences. The joint re-solves\nand keeps its limits, its drive and the expressions it follows; a relation's values start\nagain where its parts are when its sides, type, offset, angle or flip change.",
+      "properties": {
+        "a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JointOrigin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Side a: a joint origin, as joint.create takes it. Default: a keeps its place."
+        },
+        "angle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AngleExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The turn about that distance: an angle, or an expression the joint follows."
+        },
+        "b": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JointOrigin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Side b: a joint origin, as joint.create takes it. Default: b keeps its place."
+        },
+        "flip": {
+          "default": null,
+          "description": "Whether b's z lies along a's instead of against it, as joint.create's `flip`.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "joint": {
+          "$ref": "#/$defs/IdOrName",
+          "description": "The joint, by id or name."
+        },
+        "name": {
+          "default": null,
+          "description": "The joint's new name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "offset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The distance from a's frame to b's along z: a length, or an expression the joint follows."
+        },
+        "quiet": {
+          "default": null,
+          "description": "Leave out the degrees of freedom and the fixed occurrences in the reply.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "suppressed": {
+          "default": null,
+          "description": "Suppress the joint (true) or bring it back (false).",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "type": {
+          "default": null,
+          "description": "The joint's type, as joint.create takes it (rigid, revolute, slider, ...).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "joint"
+      ],
+      "title": "EditJointParams",
+      "type": "object"
+    },
+    "label": "Edit Joint",
+    "output": {
+      "$defs": {
+        "JointProblem": {
+          "description": "A joint the solve reports: its id, name and why.",
+          "properties": {
+            "joint": {
+              "description": "The joint, by id.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "description": "The joint's name.",
+              "type": "string"
+            },
+            "why": {
+              "description": "Why it conflicts or could not be applied.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "joint",
+            "name",
+            "why"
+          ],
+          "type": "object"
+        },
+        "OccurrenceDof": {
+          "description": "The degrees of freedom one occurrence keeps (6 free, 0 fixed).",
+          "properties": {
+            "dof": {
+              "description": "Its remaining degrees of freedom.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "occurrence": {
+              "description": "The occurrence, by id (0 is the root).",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "occurrence",
+            "dof"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `joint.edit` returns: the joints that disagree with the solved placement, and those the\nsolve could not apply. Unless `quiet`, also each occurrence's degrees of freedom and the\noccurrences fixed in place.",
+      "properties": {
+        "conflicts": {
+          "items": {
+            "$ref": "#/$defs/JointProblem"
+          },
+          "type": "array"
+        },
+        "dof": {
+          "items": {
+            "$ref": "#/$defs/OccurrenceDof"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "errors": {
+          "items": {
+            "$ref": "#/$defs/JointProblem"
+          },
+          "type": "array"
+        },
+        "fixed": {
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "conflicts",
+        "errors"
+      ],
+      "title": "EditJointResult",
+      "type": "object"
+    },
+    "params": "joint; a?, b?: joint origins as joint.create takes them (a side left out keeps its place; the two must stay on different occurrences); type?, flip?, offset?, angle? (a number, or an expression the joint then follows), suppressed?, name?; the joint re-solves, keeping its limits and expressions (a relation's values start again where its parts are); an edit that places it again (not a rename alone) meets a loop it closes as joint.create does, turning an angle a half turn where only that meets it"
+  }
+]

@@ -5,4 +5,474 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="joint.sweep.json">Raw command JSON</a></nav><h1>Sweep Joint</h1><p><code>joint.sweep</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>joint: id|name; from, to: its value the sweep runs between (degrees for angles, mm for distances, or expressions); index? (which value, default 0); step? (between samples, in the joint&#x27;s unit; default: fine enough that no part passes through another between two); refine?: mm (the first contact is bisected until no part moves more than this between the last clear value and the touching one; default 0.01); occurrences?: [ids or names] (checked against each other; default every occurrence), with against?: [ids or names] (the parts that stay: each of `occurrences` only against these), or contact_sets?: true (the pairs of the design&#x27;s contact sets); exclude_pairs?: [[a, b]] (occurrences by id or name: pairs of bodies under a and b are not checked, such as a pin in its hole); budget_s?: seconds (at most 86400; past them the sweep stops with what it found; its work is then not capped. Without it the work caps, 4096 samples, 64 bisection steps and 500 million triangle tests, stop it the same way); report_gaps?: bool (the nearest gap at every sample, default false); apply?: bool (leave the design where the sweep stopped; default false: the design is not changed) → stopped_at (the last value clear of contact, or where a loop or limit stopped it; null: it reached `to`), stopped_by: {a, b, at: [x,y,z] (where they touch, world), a_part, b_part: {component, path: [occurrence names], path_ids} (where each touching body sits)} | &quot;loop&quot; | &quot;limit&quot; | &quot;budget&quot; (stopped_at: the last value checked clear) | null, samples: [{value, min_gap_mm?, pair?, parts?}], min_gap? (report_gaps: {part: {mm, at_value, to}}, the nearest each part came to another), unit, gap_method (&quot;mesh&quot;: distances between the tessellations), gap_tolerance_mm (how far those can be off: 0 when every face is flat), pairs (checked), touching_at_start: [[a, b]] (pairs already touching at `from`, such as parts joined face to face or a door on its frame: these stop it only once they pass into each other deeper than they start), touching_parts (where their bodies sit), budget_s, budget_exceeded, budget_ran_out: &quot;time&quot; | &quot;samples&quot; | &quot;bisections&quot; (a contact reported less refined than `refine`) | &quot;intersections&quot; | &quot;work&quot; | null, applied. The parts are tested at the samples and through the bisection; the motion is on a copy (closed loops follow, contact sets do not stop it)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;interference&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/joint.sweep.html">0.42.0</a></li><li><a href="../../0.45.0/commands/joint.sweep.html">0.45.0</a></li><li><a href="../../0.48.1/commands/joint.sweep.html">0.48.1</a></li><li><a href="../../0.49.0/commands/joint.sweep.html">0.49.0</a></li><li><a href="../../0.50.0/commands/joint.sweep.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="joint.sweep.json">Raw command JSON</a></nav><h1>Sweep Joint</h1><p><code>joint.sweep</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>joint: id|name; from, to: its value the sweep runs between (degrees for angles, mm for distances, or expressions); index? (which value, default 0); step? (between samples, in the joint&#x27;s unit; default: fine enough that no part passes through another between two); refine?: mm (the first contact is bisected until no part moves more than this between the last clear value and the touching one; default 0.01); occurrences?: [ids or names] (checked against each other; default every occurrence), with against?: [ids or names] (the parts that stay: each of `occurrences` only against these), or contact_sets?: true (the pairs of the design&#x27;s contact sets); exclude_pairs?: [[a, b]] (occurrences by id or name: pairs of bodies under a and b are not checked, such as a pin in its hole); budget_s?: seconds (at most 86400; past them the sweep stops with what it found; its work is then not capped. Without it the work caps, 4096 samples, 64 bisection steps and 500 million triangle tests, stop it the same way); report_gaps?: bool (the nearest gap at every sample, default false); apply?: bool (leave the design where the sweep stopped; default false: the design is not changed) → stopped_at (the last value clear of contact, or where a loop or limit stopped it; null: it reached `to`), stopped_by: {a, b, at: [x,y,z] (where they touch, world), a_part, b_part: {component, path: [occurrence names], path_ids} (where each touching body sits)} | &quot;loop&quot; | &quot;limit&quot; | &quot;budget&quot; (stopped_at: the last value checked clear) | null, samples: [{value, min_gap_mm?, pair?, parts?}], min_gap? (report_gaps: {part: {mm, at_value, to}}, the nearest each part came to another), unit, gap_method (&quot;mesh&quot;: distances between the tessellations), gap_tolerance_mm (how far those can be off: 0 when every face is flat), pairs (checked), touching_at_start: [[a, b]] (pairs already touching at `from`, such as parts joined face to face or a door on its frame: these stop it only once they pass into each other deeper than they start), touching_parts (where their bodies sit), budget_s, budget_exceeded, budget_ran_out: &quot;time&quot; | &quot;samples&quot; | &quot;bisections&quot; (a contact reported less refined than `refine`) | &quot;intersections&quot; | &quot;work&quot; | null, applied. The parts are tested at the samples and through the bisection; the motion is on a copy (closed loops follow, contact sets do not stop it)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;interference&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/joint.sweep.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;JointRef&quot;: {
+      &quot;description&quot;: &quot;A joint&#x27;s id (a number) or its name.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;JointValue&quot;: {
+      &quot;description&quot;: &quot;A joint value: a number, in degrees for an angle and in mm for a distance, smaller than 1e9 in size, or an expression (`\&quot;90 deg\&quot;`, `\&quot;Opening\&quot;`).&quot;,
+      &quot;exclusiveMaximum&quot;: 1000000000.0,
+      &quot;exclusiveMinimum&quot;: -1000000000.0,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;PartRef&quot;: {
+      &quot;description&quot;: &quot;An occurrence&#x27;s id (a number) or its name.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Drive one value of a joint from `from` toward `to` on a copy of the design, and stop at the\nfirst contact between the parts checked (bisected to `refine`), where a closed loop can&#x27;t\nclose, or at a limit. Closed loops follow; contact sets don&#x27;t stop it. The design is not\nchanged unless `apply` is true.&quot;,
+  &quot;properties&quot;: {
+    &quot;against&quot;: {
+      &quot;description&quot;: &quot;The parts that stay: each of `occurrences` is checked only against these.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/PartRef&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;apply&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Leave the design where the sweep stopped, in one undo step. Default: false: the design\nis not changed.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;budget_s&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Seconds the sweep may take (above 0, at most 86400): past them it stops and returns what\nit found, `stopped_by` `budget`, and its work is then not capped. Default: no time budget;\nthe work caps (4096 samples, 64 bisection steps, 500 million triangle tests) stop it the\nsame way.&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;maximum&quot;: 86400.0,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;contact_sets&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Check the pairs of the design&#x27;s contact sets instead (not with `occurrences`).&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;exclude_pairs&quot;: {
+      &quot;description&quot;: &quot;Pairs left out, such as a pin in its hole: `[a, b]`, each an occurrence&#x27;s id or name; a\npair of bodies is left out when one is under `a` and the other under `b`. Default: none.&quot;,
+      &quot;items&quot;: {
+        &quot;items&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/PartRef&quot;
+        },
+        &quot;maxItems&quot;: 2,
+        &quot;minItems&quot;: 2,
+        &quot;type&quot;: &quot;array&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;from&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/JointValue&quot;,
+      &quot;description&quot;: &quot;Where the sweep starts.&quot;
+    },
+    &quot;index&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Which value (0 for a revolute&#x27;s angle). Default: 0.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;joint&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/JointRef&quot;
+    },
+    &quot;occurrences&quot;: {
+      &quot;description&quot;: &quot;The parts checked against each other. Default: every occurrence.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/PartRef&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;refine&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;mm: the first contact is bisected until no part moves more than this between the last\nclear value and the touching one (above 0, at most 1000). Default: 0.01.&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;maximum&quot;: 1000.0,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;report_gaps&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Report the nearest gap at every sample, and the nearest each part came to another\n(`min_gap`). Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;step&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Between samples, in the value&#x27;s unit (degrees for angles, mm for distances; above 0, at\nmost 1e9). Default: fine enough that no part passes through another between two.&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;maximum&quot;: 1000000000.0,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;to&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/JointValue&quot;,
+      &quot;description&quot;: &quot;Where the sweep heads.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;joint&quot;,
+    &quot;from&quot;,
+    &quot;to&quot;
+  ],
+  &quot;title&quot;: &quot;SweepParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;NearestGap&quot;: {
+      &quot;description&quot;: &quot;The nearest one part came to another along the sweep.&quot;,
+      &quot;properties&quot;: {
+        &quot;at_value&quot;: {
+          &quot;description&quot;: &quot;The joint value where it was, in `unit`.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;mm&quot;: {
+          &quot;description&quot;: &quot;The gap, in mm.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;to&quot;: {
+          &quot;description&quot;: &quot;The other part.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;mm&quot;,
+        &quot;at_value&quot;,
+        &quot;to&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;PartPlace&quot;: {
+      &quot;description&quot;: &quot;Where a body of a reported pair sits in the assembly: in an assembly of copies, which copy.&quot;,
+      &quot;properties&quot;: {
+        &quot;component&quot;: {
+          &quot;description&quot;: &quot;The component the body is in (\&quot;\&quot; at the top level).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;path&quot;: {
+          &quot;description&quot;: &quot;The occurrences it is placed through, from the top: their names.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;path_ids&quot;: {
+          &quot;description&quot;: &quot;The same occurrences&#x27; ids.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;uint64&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;component&quot;,
+        &quot;path&quot;,
+        &quot;path_ids&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;Stop&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;description&quot;: &quot;Two parts touch.&quot;,
+          &quot;properties&quot;: {
+            &quot;a&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;a_part&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/PartPlace&quot;,
+              &quot;description&quot;: &quot;Where `a`&#x27;s touching body sits in the assembly.&quot;
+            },
+            &quot;at&quot;: {
+              &quot;description&quot;: &quot;Where they touch (world, mm).&quot;,
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;b&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;b_part&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/PartPlace&quot;,
+              &quot;description&quot;: &quot;Where `b`&#x27;s touching body sits in the assembly.&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;a&quot;,
+            &quot;b&quot;,
+            &quot;at&quot;,
+            &quot;a_part&quot;,
+            &quot;b_part&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Why&quot;,
+          &quot;description&quot;: &quot;`loop`: a closed loop can no longer close; `limit`: the limit of another of the joint&#x27;s\nvalues, or of another joint through a motion link; `turn`: no contact within one turn, so the side is a turn from the other;\n`range`: no contact within the parts&#x27; reach (a distance), so the side has no limit;\n`budget`: a time or work budget ran out first, so the side is the last value checked clear.&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;What stopped one side of a sweep.&quot;
+    },
+    &quot;SweepSample&quot;: {
+      &quot;description&quot;: &quot;One sample of the sweep.&quot;,
+      &quot;properties&quot;: {
+        &quot;min_gap_mm&quot;: {
+          &quot;description&quot;: &quot;The smallest gap between two parts checked, in mm, or `null` when no two come near.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;pair&quot;: {
+          &quot;description&quot;: &quot;The two parts with that gap, or `null`.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;parts&quot;: {
+          &quot;description&quot;: &quot;Where those two parts&#x27; bodies sit in the assembly, or `null`.&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/PartPlace&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;value&quot;: {
+          &quot;description&quot;: &quot;The joint value, in `unit`.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;value&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;Why&quot;: {
+      &quot;description&quot;: &quot;Why a side stopped short of contact.&quot;,
+      &quot;enum&quot;: [
+        &quot;loop&quot;,
+        &quot;limit&quot;,
+        &quot;turn&quot;,
+        &quot;range&quot;,
+        &quot;budget&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `joint.sweep` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;applied&quot;: {
+      &quot;description&quot;: &quot;Whether the design was left where the sweep stopped (`apply`, and it moved).&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;budget_exceeded&quot;: {
+      &quot;description&quot;: &quot;Whether a budget ran out before the sweep was done.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;budget_ran_out&quot;: {
+      &quot;description&quot;: &quot;Which: `time`, `samples`, `bisections` (the contact is reported but not refined to\n`refine`), `intersections` or `work`; `null`: none.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;budget_s&quot;: {
+      &quot;description&quot;: &quot;The time budget asked for, in seconds, or `null`.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;from&quot;: {
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;gap_method&quot;: {
+      &quot;description&quot;: &quot;`mesh`: distances between the parts&#x27; tessellations.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;gap_tolerance_mm&quot;: {
+      &quot;description&quot;: &quot;How far those can be off: 0 when every face is flat.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;index&quot;: {
+      &quot;description&quot;: &quot;Which value was swept.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;joint&quot;: {
+      &quot;description&quot;: &quot;The joint&#x27;s id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;min_gap&quot;: {
+      &quot;additionalProperties&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/NearestGap&quot;
+      },
+      &quot;description&quot;: &quot;With `report_gaps` only: by part name, the nearest it came to another.&quot;,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;pairs&quot;: {
+      &quot;description&quot;: &quot;How many pairs of parts were checked.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;refine_mm&quot;: {
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;samples&quot;: {
+      &quot;description&quot;: &quot;The values tested, `from` excluded, before the bisection.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/SweepSample&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;stopped_at&quot;: {
+      &quot;description&quot;: &quot;The last value clear of contact, or where a loop, limit or budget stopped it; `null`: it\nreached `to`.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;stopped_by&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Stop&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;What stopped it (two parts touching, a loop, a limit or a budget), or `null`.&quot;
+    },
+    &quot;to&quot;: {
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;touching_at_start&quot;: {
+      &quot;description&quot;: &quot;Pairs of parts touching at `from`, such as parts joined face to face: they stop it only\nonce they pass into each other deeper than they start.&quot;,
+      &quot;items&quot;: {
+        &quot;items&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;maxItems&quot;: 2,
+        &quot;minItems&quot;: 2,
+        &quot;type&quot;: &quot;array&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;touching_parts&quot;: {
+      &quot;description&quot;: &quot;Where the bodies of each of `touching_at_start` sit, in the same order.&quot;,
+      &quot;items&quot;: {
+        &quot;items&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/PartPlace&quot;
+        },
+        &quot;maxItems&quot;: 2,
+        &quot;minItems&quot;: 2,
+        &quot;type&quot;: &quot;array&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;unit&quot;: {
+      &quot;description&quot;: &quot;`deg` for an angle, `mm` for a distance: the unit of `from`, `to`, `stopped_at` and the\nsamples.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;joint&quot;,
+    &quot;name&quot;,
+    &quot;index&quot;,
+    &quot;unit&quot;,
+    &quot;from&quot;,
+    &quot;to&quot;,
+    &quot;stopped_at&quot;,
+    &quot;stopped_by&quot;,
+    &quot;samples&quot;,
+    &quot;refine_mm&quot;,
+    &quot;gap_method&quot;,
+    &quot;gap_tolerance_mm&quot;,
+    &quot;pairs&quot;,
+    &quot;touching_at_start&quot;,
+    &quot;touching_parts&quot;,
+    &quot;budget_s&quot;,
+    &quot;budget_exceeded&quot;,
+    &quot;budget_ran_out&quot;,
+    &quot;applied&quot;
+  ],
+  &quot;title&quot;: &quot;SweepResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/joint.sweep.html">0.42.0</a></li><li><a href="../../0.45.0/commands/joint.sweep.html">0.45.0</a></li><li><a href="../../0.48.1/commands/joint.sweep.html">0.48.1</a></li><li><a href="../../0.49.0/commands/joint.sweep.html">0.49.0</a></li><li><a href="../../0.50.0/commands/joint.sweep.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

@@ -5,4 +5,146 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="timeline.export_script.json">Raw command JSON</a></nav><h1>Export Command Script</h1><p><code>timeline.export_script</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>path?: write the script to this file → script: {commands: [...]} that rebuilds the design (solidcraft-cli eval/run), steps, path (as given), absolute_path (with path: the file written as an absolute path, left out when it can&#x27;t be worked out), bytes (with path: the size of the file written), omitted: what the script leaves out (appearances, folders, views, configurations a replay cannot rebuild, print-face assignments); components and assemblies are not supported yet</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;export&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/timeline.export_script.html">0.42.0</a></li><li><a href="../../0.43.0/commands/timeline.export_script.html">0.43.0</a></li><li><a href="../../0.48.1/commands/timeline.export_script.html">0.48.1</a></li><li><a href="../../0.49.0/commands/timeline.export_script.html">0.49.0</a></li><li><a href="../../0.50.0/commands/timeline.export_script.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="timeline.export_script.json">Raw command JSON</a></nav><h1>Export Command Script</h1><p><code>timeline.export_script</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>path?: write the script to this file → script: {commands: [...]} that rebuilds the design (solidcraft-cli eval/run), steps, path (as given), absolute_path (with path: the file written as an absolute path, left out when it can&#x27;t be worked out), bytes (with path: the size of the file written), omitted: what the script leaves out (appearances, folders, views, configurations a replay cannot rebuild, print-face assignments); components and assemblies are not supported yet</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;export&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/timeline.export_script.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Write the design&#x27;s history as a command script that rebuilds it (`solidcraft-cli eval` and\n`run` replay it): one step per setting and feature, and a list of what the script leaves out.\nA design with components or joints is refused for now. The design is not changed.&quot;,
+  &quot;properties&quot;: {
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;A file to write the script to, as JSON. Default: none, the script is only returned.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;title&quot;: &quot;ExportScriptParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Script&quot;: {
+      &quot;description&quot;: &quot;A command script. Fields stay in alphabetical order (see [`ScriptAbout`]).&quot;,
+      &quot;properties&quot;: {
+        &quot;about&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/ScriptAbout&quot;
+        },
+        &quot;commands&quot;: {
+          &quot;description&quot;: &quot;The steps that rebuild the design on an empty one.&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/ScriptStep&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;about&quot;,
+        &quot;commands&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ScriptAbout&quot;: {
+      &quot;description&quot;: &quot;Where a script came from and how to replay it. Fields stay in alphabetical order: a script file\nis written from this type, and its keys have always been sorted.&quot;,
+      &quot;properties&quot;: {
+        &quot;design&quot;: {
+          &quot;description&quot;: &quot;The design&#x27;s name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;format&quot;: {
+          &quot;description&quot;: &quot;The design file format the `timeline.add` steps hold features in.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;replay&quot;: {
+          &quot;description&quot;: &quot;How to replay the script.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;version&quot;: {
+          &quot;description&quot;: &quot;The version of SolidCraft that wrote it.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;design&quot;,
+        &quot;format&quot;,
+        &quot;replay&quot;,
+        &quot;version&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ScriptStep&quot;: {
+      &quot;description&quot;: &quot;One step of a command script.&quot;,
+      &quot;properties&quot;: {
+        &quot;command&quot;: {
+          &quot;description&quot;: &quot;The command the step runs.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;params&quot;: {
+          &quot;description&quot;: &quot;Its parameters.&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;command&quot;,
+        &quot;params&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `timeline.export_script` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;absolute_path&quot;: {
+      &quot;description&quot;: &quot;With `path`: the file written as an absolute path (a relative `path` resolved against the\nfolder SolidCraft runs in; on Linux and macOS a `..` is kept, as a symbolic link before\nit would make removing it name another file). Left out when it can&#x27;t be worked out: in browser storage,\nor when that folder&#x27;s name isn&#x27;t valid UTF-8.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;bytes&quot;: {
+      &quot;description&quot;: &quot;With `path`: the size of the file written, in bytes.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;omitted&quot;: {
+      &quot;description&quot;: &quot;What the script leaves out (appearances, folders, views, configurations a replay cannot rebuild, print-face\nassignments…).&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;The file written, as the call&#x27;s `path` gave it, or null.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;script&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Script&quot;,
+      &quot;description&quot;: &quot;The script.&quot;
+    },
+    &quot;steps&quot;: {
+      &quot;description&quot;: &quot;How many steps it has.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;omitted&quot;,
+    &quot;path&quot;,
+    &quot;script&quot;,
+    &quot;steps&quot;
+  ],
+  &quot;title&quot;: &quot;ExportScriptResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/timeline.export_script.html">0.42.0</a></li><li><a href="../../0.43.0/commands/timeline.export_script.html">0.43.0</a></li><li><a href="../../0.48.1/commands/timeline.export_script.html">0.48.1</a></li><li><a href="../../0.49.0/commands/timeline.export_script.html">0.49.0</a></li><li><a href="../../0.50.0/commands/timeline.export_script.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

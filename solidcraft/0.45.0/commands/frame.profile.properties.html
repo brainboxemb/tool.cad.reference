@@ -5,4 +5,841 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="frame.profile.properties.json">Raw command JSON</a></nav><h1>Profile Properties</h1><p><code>frame.profile.properties</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>profile: {kind: bar|round_bar|rect_tube|round_tube|angle|channel|i_beam, …its dimensions: each a number in the design&#x27;s units or a length expression over its parameters (&quot;tube_wall&quot;, &quot;2 in&quot;); a channel&#x27;s flange_slope is an angle (a number of degrees)} (frame.profile.list gives each kind&#x27;s dimensions and an example; dimensions left out take defaults from the profile&#x27;s size) | {size: a standard steel size by name, such as &quot;RSC 203x89&quot;, &quot;PFC 200x90x30&quot;, &quot;RSA 50x50x5&quot;, &quot;SHS 100x100x5&quot;, &quot;RHS 200x100x6.3&quot; or &quot;CHS 42.4x3.2&quot; (frame.profile.list lists them), alone: it brings its dimensions}; density?: kg/m³ (adds mass_per_m, kg/m). Returns profile (every default filled in), area (mm²), centroid [x,y] (mm, from the bounding box centre), ixx, iyy, ixy (mm⁴ about the centroid), width, height</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;measure&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/frame.profile.properties.html">0.42.0</a></li><li><a href="../../0.43.0/commands/frame.profile.properties.html">0.43.0</a></li><li><a href="../../0.48.1/commands/frame.profile.properties.html">0.48.1</a></li><li><a href="../../0.49.0/commands/frame.profile.properties.html">0.49.0</a></li><li><a href="../../0.50.0/commands/frame.profile.properties.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="frame.profile.properties.json">Raw command JSON</a></nav><h1>Profile Properties</h1><p><code>frame.profile.properties</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>profile: {kind: bar|round_bar|rect_tube|round_tube|angle|channel|i_beam, …its dimensions: each a number in the design&#x27;s units or a length expression over its parameters (&quot;tube_wall&quot;, &quot;2 in&quot;); a channel&#x27;s flange_slope is an angle (a number of degrees)} (frame.profile.list gives each kind&#x27;s dimensions and an example; dimensions left out take defaults from the profile&#x27;s size) | {size: a standard steel size by name, such as &quot;RSC 203x89&quot;, &quot;PFC 200x90x30&quot;, &quot;RSA 50x50x5&quot;, &quot;SHS 100x100x5&quot;, &quot;RHS 200x100x6.3&quot; or &quot;CHS 42.4x3.2&quot; (frame.profile.list lists them), alone: it brings its dimensions}; density?: kg/m³ (adds mass_per_m, kg/m). Returns profile (every default filled in), area (mm²), centroid [x,y] (mm, from the bounding box centre), ixx, iyy, ixy (mm⁴ about the centroid), width, height</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;measure&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/frame.profile.properties.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Density&quot;: {
+      &quot;description&quot;: &quot;A density in kg/m³: above 0 and at most 1e6.&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;maximum&quot;: 1000000.0,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;ProfileParam&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;corner_radius&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;height&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;bar&quot;
+              ]
+            },
+            &quot;width&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;width&quot;,
+            &quot;height&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;diameter&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;round_bar&quot;
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;diameter&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;height&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;inner_radius&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;rect_tube&quot;
+              ]
+            },
+            &quot;outer_radius&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;wall&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;width&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;width&quot;,
+            &quot;height&quot;,
+            &quot;wall&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;diameter&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;round_tube&quot;
+              ]
+            },
+            &quot;wall&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;diameter&quot;,
+            &quot;wall&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;height&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;angle&quot;
+              ]
+            },
+            &quot;root_radius&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;thickness&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;toe_radius&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;width&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;width&quot;,
+            &quot;height&quot;,
+            &quot;thickness&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;flange&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;flange_slope&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;height&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;channel&quot;
+              ]
+            },
+            &quot;root_radius&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;toe_radius&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;web&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;width&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;height&quot;,
+            &quot;width&quot;,
+            &quot;web&quot;,
+            &quot;flange&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;flange&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;height&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;i_beam&quot;
+              ]
+            },
+            &quot;root_radius&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;web&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;width&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;height&quot;,
+            &quot;width&quot;,
+            &quot;web&quot;,
+            &quot;flange&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;bar&quot;,
+                &quot;round_bar&quot;,
+                &quot;rect_tube&quot;,
+                &quot;round_tube&quot;,
+                &quot;angle&quot;,
+                &quot;channel&quot;,
+                &quot;i_beam&quot;
+              ]
+            },
+            &quot;size&quot;: {
+              &quot;maxLength&quot;: 64,
+              &quot;minLength&quot;: 1,
+              &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;size&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A built-in profile: {\&quot;kind\&quot;: bar | round_bar | rect_tube | round_tube | angle | channel | i_beam, …its dimensions}. Each dimension is a number in the design&#x27;s units or a length expression over its parameters (\&quot;tube_wall\&quot;, \&quot;2 in\&quot;); a channel&#x27;s `flange_slope` is an angle, a number of degrees or an angle expression. `frame.profile.list` gives each kind&#x27;s dimensions and an example. A dimension that is left out and isn&#x27;t required takes a default worked out from the profile&#x27;s size. Or a standard steel size by name, {\&quot;size\&quot;: \&quot;RSC 203x89\&quot;}, alone: it brings its own dimensions (`frame.profile.list` lists the sizes).&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Work out a built-in profile&#x27;s section: its area, centroid and second moments, about axes\nthrough the centroid, parallel to the profile&#x27;s x and y.&quot;,
+  &quot;properties&quot;: {
+    &quot;density&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Density&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The material&#x27;s density, which adds `mass_per_m`. Default: none, and no `mass_per_m`.&quot;
+    },
+    &quot;profile&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ProfileParam&quot;,
+      &quot;description&quot;: &quot;The profile, as `frame.profile.list` describes the kinds.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;profile&quot;
+  ],
+  &quot;title&quot;: &quot;ProfilePropertiesParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;ProfileOut&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;corner_radius&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;height&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;bar&quot;
+              ]
+            },
+            &quot;width&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;width&quot;,
+            &quot;height&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;diameter&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;round_bar&quot;
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;diameter&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;height&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;inner_radius&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;rect_tube&quot;
+              ]
+            },
+            &quot;outer_radius&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;wall&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;width&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;width&quot;,
+            &quot;height&quot;,
+            &quot;wall&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;diameter&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;round_tube&quot;
+              ]
+            },
+            &quot;wall&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;diameter&quot;,
+            &quot;wall&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;height&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;angle&quot;
+              ]
+            },
+            &quot;root_radius&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;thickness&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;toe_radius&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;width&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;width&quot;,
+            &quot;height&quot;,
+            &quot;thickness&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;flange&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;flange_slope&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;height&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;channel&quot;
+              ]
+            },
+            &quot;root_radius&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;toe_radius&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;web&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;width&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;height&quot;,
+            &quot;width&quot;,
+            &quot;web&quot;,
+            &quot;flange&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;flange&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;height&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;i_beam&quot;
+              ]
+            },
+            &quot;root_radius&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;web&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;width&quot;: {
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;height&quot;,
+            &quot;width&quot;,
+            &quot;web&quot;,
+            &quot;flange&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A built-in profile: {\&quot;kind\&quot;, …its dimensions}, each in mm but a channel&#x27;s `flange_slope`, in degrees.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `frame.profile.properties` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;area&quot;: {
+      &quot;description&quot;: &quot;The section&#x27;s area, mm².&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;centroid&quot;: {
+      &quot;description&quot;: &quot;The centroid [x, y], mm, in the profile&#x27;s own plane (x across, y up) from the centre of its\nbounding box.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;double&quot;,
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;height&quot;: {
+      &quot;description&quot;: &quot;The bounding box&#x27;s height, mm.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;ixx&quot;: {
+      &quot;description&quot;: &quot;∫ y² dA about the centroid: bending about the x axis, mm⁴.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;ixy&quot;: {
+      &quot;description&quot;: &quot;∫ x·y dA about the centroid, mm⁴.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;iyy&quot;: {
+      &quot;description&quot;: &quot;∫ x² dA about the centroid: bending about the y axis, mm⁴.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;mass_per_m&quot;: {
+      &quot;description&quot;: &quot;With a `density`: the mass of a metre of the profile, kg/m.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;profile&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ProfileOut&quot;,
+      &quot;description&quot;: &quot;The profile with every default filled in.&quot;
+    },
+    &quot;size&quot;: {
+      &quot;description&quot;: &quot;The standard size it is, by name, when it was given as one.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;width&quot;: {
+      &quot;description&quot;: &quot;The bounding box&#x27;s width, mm.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: &quot;number&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;profile&quot;,
+    &quot;area&quot;,
+    &quot;centroid&quot;,
+    &quot;ixx&quot;,
+    &quot;iyy&quot;,
+    &quot;ixy&quot;,
+    &quot;width&quot;,
+    &quot;height&quot;
+  ],
+  &quot;title&quot;: &quot;ProfilePropertiesResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/frame.profile.properties.html">0.42.0</a></li><li><a href="../../0.43.0/commands/frame.profile.properties.html">0.43.0</a></li><li><a href="../../0.48.1/commands/frame.profile.properties.html">0.48.1</a></li><li><a href="../../0.49.0/commands/frame.profile.properties.html">0.49.0</a></li><li><a href="../../0.50.0/commands/frame.profile.properties.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

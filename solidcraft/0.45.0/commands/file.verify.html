@@ -5,4 +5,111 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="file.verify.json">Raw command JSON</a></nav><h1>Verify Signature</h1><p><code>file.verify</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>path? (default: the design&#x27;s current file) → {path, status, reason?, truncated, records: [{method, key_id, user_id?, author?, created?, format, covered}]}: status is unsigned, valid, not_covered (signed earlier, saved since without a key), invalid or unsupported</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;shield&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/file.verify.html">0.42.0</a></li><li><a href="../../0.43.0/commands/file.verify.html">0.43.0</a></li><li><a href="../../0.48.1/commands/file.verify.html">0.48.1</a></li><li><a href="../../0.49.0/commands/file.verify.html">0.49.0</a></li><li><a href="../../0.50.0/commands/file.verify.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="file.verify.json">Raw command JSON</a></nav><h1>Verify Signature</h1><p><code>file.verify</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>path? (default: the design&#x27;s current file) → {path, status, reason?, truncated, records: [{method, key_id, user_id?, author?, created?, format, covered}]}: status is unsigned, valid, not_covered (signed earlier, saved since without a key), invalid or unsupported</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;shield&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/file.verify.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;`file.verify`&#x27;s parameters.&quot;,
+  &quot;properties&quot;: {
+    &quot;path&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The design file to verify. Default: the design&#x27;s current file.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;title&quot;: &quot;VerifyParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;SignatureRecord&quot;: {
+      &quot;description&quot;: &quot;One signed save, as a signature check reports it.&quot;,
+      &quot;properties&quot;: {
+        &quot;author&quot;: {
+          &quot;description&quot;: &quot;The name the signer wrote, if any.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;covered&quot;: {
+          &quot;description&quot;: &quot;This record covers the file&#x27;s current content.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;created&quot;: {
+          &quot;description&quot;: &quot;The signer&#x27;s clock, in Unix seconds, if it wrote one; not authenticated.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: [
+            &quot;integer&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;format&quot;: {
+          &quot;description&quot;: &quot;The design format that save wrote.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;key_id&quot;: {
+          &quot;description&quot;: &quot;The OpenPGP signing key&#x27;s fingerprint, or the COSE key&#x27;s SHA-256, in hex.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;method&quot;: {
+          &quot;description&quot;: &quot;`ed25519` for a COSE record, `openpgp` for a GnuPG one.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;user_id&quot;: {
+          &quot;description&quot;: &quot;The OpenPGP key&#x27;s primary user id.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;method&quot;,
+        &quot;key_id&quot;,
+        &quot;format&quot;,
+        &quot;covered&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;`file.verify`&#x27;s reply: the path checked and what verification found.&quot;,
+  &quot;properties&quot;: {
+    &quot;path&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;reason&quot;: {
+      &quot;description&quot;: &quot;Why the signature is invalid or unsupported.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;records&quot;: {
+      &quot;description&quot;: &quot;The records, oldest first; the last is the newest save.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/SignatureRecord&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;status&quot;: {
+      &quot;description&quot;: &quot;`unsigned`, `valid`, `not_covered`, `invalid` or `unsupported`.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;truncated&quot;: {
+      &quot;description&quot;: &quot;Older records were dropped: the history is incomplete but the newest record names this\nfile&#x27;s first record.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;path&quot;,
+    &quot;status&quot;,
+    &quot;truncated&quot;,
+    &quot;records&quot;
+  ],
+  &quot;title&quot;: &quot;VerifyResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/file.verify.html">0.42.0</a></li><li><a href="../../0.43.0/commands/file.verify.html">0.43.0</a></li><li><a href="../../0.48.1/commands/file.verify.html">0.48.1</a></li><li><a href="../../0.49.0/commands/file.verify.html">0.49.0</a></li><li><a href="../../0.50.0/commands/file.verify.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

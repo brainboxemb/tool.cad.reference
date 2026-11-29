@@ -5,4 +5,212 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.balloon.inspect.json">Raw command JSON</a></nav><h1>Inspect Balloon</h1><p><code>drawing.balloon.inspect</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>balloon: its id → {balloon, view, record: as saved, occurrence: the part it numbers, status: ok, ambiguous, suppressed, failed or lost, why?, point?: where its arrow ends (its edge&#x27;s middle, in the design&#x27;s frame), exact, candidates?: [{edge: {body, index}}] what an ambiguous edge&#x27;s name finds, or a lost one&#x27;s leads ({face: {body, index}} too), parts_list?: the list it reads, choices?: with none to go by, those it could name, item?: its row&#x27;s item (&quot;1.2&quot;), row_status: ok, no_list, reference, no_row, not_found or unread (its list&#x27;s design can&#x27;t be read), warnings?: such as its view edited since to leave its part out}. A lost row never removes it. Read-only; no model is evaluated.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.48.1/commands/drawing.balloon.inspect.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.balloon.inspect.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.balloon.inspect.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.balloon.inspect.json">Raw command JSON</a></nav><h1>Inspect Balloon</h1><p><code>drawing.balloon.inspect</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>balloon: its id → {balloon, view, record: as saved, occurrence: the part it numbers, status: ok, ambiguous, suppressed, failed or lost, why?, point?: where its arrow ends (its edge&#x27;s middle, in the design&#x27;s frame), exact, candidates?: [{edge: {body, index}}] what an ambiguous edge&#x27;s name finds, or a lost one&#x27;s leads ({face: {body, index}} too), parts_list?: the list it reads, choices?: with none to go by, those it could name, item?: its row&#x27;s item (&quot;1.2&quot;), row_status: ok, no_list, reference, no_row, not_found or unread (its list&#x27;s design can&#x27;t be read), warnings?: such as its view edited since to leave its part out}. A lost row never removes it. Read-only; no model is evaluated.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/drawing.balloon.inspect.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;DrawingBalloonId&quot;: {
+      &quot;description&quot;: &quot;A balloon&#x27;s id: 13 characters of lowercase Crockford base32.&quot;,
+      &quot;pattern&quot;: &quot;^[0-9a-hjkmnp-tv-z]{13}$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;What `drawing.balloon.inspect` takes.&quot;,
+  &quot;properties&quot;: {
+    &quot;balloon&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/DrawingBalloonId&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;balloon&quot;
+  ],
+  &quot;title&quot;: &quot;InspectParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;CandidateResult&quot;: {
+      &quot;description&quot;: &quot;One of the things an ambiguous reference&#x27;s name finds, or a lead a lost one lists: as it stands,\na repair&#x27;s pick.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;An edge, as `{body, index}` names it.&quot;,
+          &quot;properties&quot;: {
+            &quot;edge&quot;: {
+              &quot;properties&quot;: {
+                &quot;body&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;index&quot;: {
+                  &quot;format&quot;: &quot;uint&quot;,
+                  &quot;minimum&quot;: 0,
+                  &quot;type&quot;: &quot;integer&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;body&quot;,
+                &quot;index&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;edge&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;A point where the named edges meet, in the design&#x27;s frame.&quot;,
+          &quot;properties&quot;: {
+            &quot;corner&quot;: {
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;corner&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;description&quot;: &quot;A face, as `{body, index}` names it.&quot;,
+          &quot;properties&quot;: {
+            &quot;face&quot;: {
+              &quot;properties&quot;: {
+                &quot;body&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;index&quot;: {
+                  &quot;format&quot;: &quot;uint&quot;,
+                  &quot;minimum&quot;: 0,
+                  &quot;type&quot;: &quot;integer&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;body&quot;,
+                &quot;index&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;face&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;A balloon as the model has it now.&quot;,
+  &quot;properties&quot;: {
+    &quot;balloon&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;candidates&quot;: {
+      &quot;description&quot;: &quot;What its edge&#x27;s name finds when ambiguous, or the leads when lost: never taken but by a repair.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/CandidateResult&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;choices&quot;: {
+      &quot;description&quot;: &quot;With no parts list to go by, the ones it could name.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;exact&quot;: {
+      &quot;description&quot;: &quot;Its edge was found by exact history.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;item&quot;: {
+      &quot;description&quot;: &quot;Its row&#x27;s item in that list (\&quot;1.2\&quot;).&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;occurrence&quot;: {
+      &quot;description&quot;: &quot;The part it numbers: the ids of the occurrences its edge&#x27;s body is placed through.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;uint64&quot;,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;parts_list&quot;: {
+      &quot;description&quot;: &quot;The parts list it reads.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;point&quot;: {
+      &quot;description&quot;: &quot;Where its arrow ends, the middle of its edge, in the design&#x27;s frame.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;double&quot;,
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 3,
+      &quot;minItems&quot;: 3,
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;record&quot;: {
+      &quot;description&quot;: &quot;The record, as the drawing saves it.&quot;
+    },
+    &quot;row_status&quot;: {
+      &quot;description&quot;: &quot;`ok`, `no_list`, `reference`, `no_row`, `not_found` or `unread` (its list&#x27;s design can&#x27;t be read).&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;status&quot;: {
+      &quot;description&quot;: &quot;`ok`, `ambiguous`, `suppressed`, `failed` or `lost`.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;view&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;warnings&quot;: {
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;why&quot;: {
+      &quot;description&quot;: &quot;Why it failed or is lost.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;balloon&quot;,
+    &quot;view&quot;,
+    &quot;record&quot;,
+    &quot;occurrence&quot;,
+    &quot;status&quot;,
+    &quot;exact&quot;,
+    &quot;row_status&quot;
+  ],
+  &quot;title&quot;: &quot;BalloonResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.48.1/commands/drawing.balloon.inspect.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.balloon.inspect.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.balloon.inspect.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

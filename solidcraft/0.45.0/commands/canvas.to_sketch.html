@@ -5,4 +5,134 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="canvas.to_sketch.json">Raw command JSON</a></nav><h1>Canvas to Sketch</h1><p><code>canvas.to_sketch</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>canvas?: id or name (default: the last canvas); name?: the new sketch&#x27;s name. Traces the canvas image (dark drawing on a light background, or the reverse) into a new sketch on the canvas plane, lying exactly on the image: lines, splines and holes</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;canvas&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/canvas.to_sketch.html">0.42.0</a></li><li><a href="../../0.43.0/commands/canvas.to_sketch.html">0.43.0</a></li><li><a href="../../0.48.1/commands/canvas.to_sketch.html">0.48.1</a></li><li><a href="../../0.49.0/commands/canvas.to_sketch.html">0.49.0</a></li><li><a href="../../0.50.0/commands/canvas.to_sketch.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="canvas.to_sketch.json">Raw command JSON</a></nav><h1>Canvas to Sketch</h1><p><code>canvas.to_sketch</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>canvas?: id or name (default: the last canvas); name?: the new sketch&#x27;s name. Traces the canvas image (dark drawing on a light background, or the reverse) into a new sketch on the canvas plane, lying exactly on the image: lines, splines and holes</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;canvas&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/canvas.to_sketch.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Trace a canvas or decal image into a new sketch lying exactly on its plane: the drawing is\ntold from the background, its outlines become lines and cubic splines, and its holes stay\nholes. The picture is read at up to 512 pixels on a side, at most 40 megapixels.&quot;,
+  &quot;properties&quot;: {
+    &quot;canvas&quot;: {
+      &quot;description&quot;: &quot;The canvas, by id or name. Default: the last canvas in the design.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The new sketch&#x27;s name. Default: `&lt;the canvas&#x27;s name&gt; sketch`.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;title&quot;: &quot;CanvasToSketchParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;SketchSolve&quot;: {
+      &quot;description&quot;: &quot;The sketch&#x27;s solve after an edit.&quot;,
+      &quot;properties&quot;: {
+        &quot;dof&quot;: {
+          &quot;description&quot;: &quot;The degrees of freedom left, a sketch&#x27;s drawn 3D curves&#x27; included (#10608).&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;planar_dof&quot;: {
+          &quot;description&quot;: &quot;For a sketch with drawn 3D curves: the planar sketch&#x27;s own degrees of freedom.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: [
+            &quot;integer&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;solved&quot;: {
+          &quot;description&quot;: &quot;Whether the constraints solved, keeping the sketch&#x27;s orientation.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;wires_solved&quot;: {
+          &quot;description&quot;: &quot;For a sketch with drawn 3D curves: whether its 3D constraints hold.&quot;,
+          &quot;type&quot;: [
+            &quot;boolean&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;solved&quot;,
+        &quot;dof&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `canvas.to_sketch` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;canvas&quot;: {
+      &quot;description&quot;: &quot;The canvas that was traced, by id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;curves&quot;: {
+      &quot;description&quot;: &quot;How many curves the sketch was given.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;holes&quot;: {
+      &quot;description&quot;: &quot;How many of them were holes.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;info&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/SketchSolve&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch&#x27;s solve: `{solved, dof}`; null when it was not solved again.&quot;
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;Its name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;outlines&quot;: {
+      &quot;description&quot;: &quot;How many outlines the image held.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The new sketch&#x27;s feature id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;sketch&quot;,
+    &quot;name&quot;,
+    &quot;canvas&quot;,
+    &quot;curves&quot;,
+    &quot;outlines&quot;,
+    &quot;holes&quot;,
+    &quot;info&quot;
+  ],
+  &quot;title&quot;: &quot;CanvasTraced&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/canvas.to_sketch.html">0.42.0</a></li><li><a href="../../0.43.0/commands/canvas.to_sketch.html">0.43.0</a></li><li><a href="../../0.48.1/commands/canvas.to_sketch.html">0.48.1</a></li><li><a href="../../0.49.0/commands/canvas.to_sketch.html">0.49.0</a></li><li><a href="../../0.50.0/commands/canvas.to_sketch.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

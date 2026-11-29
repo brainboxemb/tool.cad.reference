@@ -5,4 +5,428 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.quality.prepare.json">Raw command JSON</a></nav><h1>Review Fixed Sampling Budget</h1><p><code>render.quality.prepare</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>id: Q-*; variant:fixed_samples_png for the existing GPU projection, or cpu_progressive_png for Q-001/002/003 CPU cost budgets; acknowledge_omissions:true. Optional cpu:{minimum_budget:compact|studio|workstation,adaptive?:captured AdaptiveSampling} selects the smallest existing profile admitting pilots plus production without lowering minimum_budget. CPU budgets use authored sizes, 16/32/64 production samples and seed21026; preserve transport depth, denoise, optics and effects. Read-only numerical projections, not convergence/time guarantees or complete quality acceptance. Never switches executor, adopts fixed CPU sampling or mutates a shot.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;settings&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.quality.prepare.html">0.42.0</a></li><li><a href="../../0.45.0/commands/render.quality.prepare.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.quality.prepare.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.quality.prepare.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.quality.prepare.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.quality.prepare.json">Raw command JSON</a></nav><h1>Review Fixed Sampling Budget</h1><p><code>render.quality.prepare</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>id: Q-*; variant:fixed_samples_png for the existing GPU projection, or cpu_progressive_png for Q-001/002/003 CPU cost budgets; acknowledge_omissions:true. Optional cpu:{minimum_budget:compact|studio|workstation,adaptive?:captured AdaptiveSampling} selects the smallest existing profile admitting pilots plus production without lowering minimum_budget. CPU budgets use authored sizes, 16/32/64 production samples and seed21026; preserve transport depth, denoise, optics and effects. Read-only numerical projections, not convergence/time guarantees or complete quality acceptance. Never switches executor, adopts fixed CPU sampling or mutates a shot.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;settings&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/render.quality.prepare.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;CpuQuality&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;CPU quality context, deserialized with the renderer&#x27;s original field types.&quot;,
+      &quot;properties&quot;: {
+        &quot;adaptive&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;type&quot;: &quot;null&quot;
+            },
+            {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;absolute_error&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;coverage_error&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;min_samples&quot;: {
+                  &quot;maximum&quot;: 4294967295,
+                  &quot;minimum&quot;: 0,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;pilot_samples&quot;: {
+                  &quot;maximum&quot;: 4294967295,
+                  &quot;minimum&quot;: 0,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;relative_error&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                }
+              },
+              &quot;type&quot;: &quot;object&quot;
+            }
+          ],
+          &quot;default&quot;: null
+        },
+        &quot;minimum_budget&quot;: {
+          &quot;default&quot;: &quot;compact&quot;,
+          &quot;enum&quot;: [
+            &quot;compact&quot;,
+            &quot;studio&quot;,
+            &quot;workstation&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Work out the GPU path tracer&#x27;s fixed sampling budget for a quality profile: the image size,\nsamples, depth and seed it asks for. Nothing is saved, and the design doesn&#x27;t change. A\nprofile the GPU path tracer can&#x27;t meet whole is refused, never silently reduced.&quot;,
+  &quot;properties&quot;: {
+    &quot;acknowledge_omissions&quot;: {
+      &quot;description&quot;: &quot;Agree that the budget leaves out what the profile asks for beyond a fixed budget (see\n`omitted` in the reply). Required as true.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;cpu&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/CpuQuality&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Optional CPU budget/adaptive context; refused for the GPU variant.&quot;
+    },
+    &quot;id&quot;: {
+      &quot;description&quot;: &quot;The quality profile: `Q-` and its number, as `render.library.list` with `kind: quality`\ngives it.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;variant&quot;: {
+      &quot;description&quot;: &quot;`fixed_samples_png` for GPU or `cpu_progressive_png` for CPU cost budgets.&quot;,
+      &quot;enum&quot;: [
+        &quot;fixed_samples_png&quot;,
+        &quot;cpu_progressive_png&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;id&quot;,
+    &quot;variant&quot;,
+    &quot;acknowledge_omissions&quot;
+  ],
+  &quot;title&quot;: &quot;QualityParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;CpuProgressive&quot;: {
+      &quot;properties&quot;: {
+        &quot;samples_per_pixel&quot;: {
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;seed&quot;: {
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;samples_per_pixel&quot;,
+        &quot;seed&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;CpuQualityContext&quot;: {
+      &quot;properties&quot;: {
+        &quot;adaptive&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;type&quot;: &quot;null&quot;
+            },
+            {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;absolute_error&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;coverage_error&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                &quot;min_samples&quot;: {
+                  &quot;maximum&quot;: 4294967295,
+                  &quot;minimum&quot;: 0,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;pilot_samples&quot;: {
+                  &quot;maximum&quot;: 4294967295,
+                  &quot;minimum&quot;: 0,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;relative_error&quot;: {
+                  &quot;type&quot;: &quot;number&quot;
+                }
+              },
+              &quot;type&quot;: &quot;object&quot;
+            }
+          ]
+        },
+        &quot;minimum_budget&quot;: {
+          &quot;enum&quot;: [
+            &quot;compact&quot;,
+            &quot;studio&quot;,
+            &quot;workstation&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;minimum_budget&quot;,
+        &quot;adaptive&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;CpuQualityOptions&quot;: {
+      &quot;properties&quot;: {
+        &quot;budget&quot;: {
+          &quot;enum&quot;: [
+            &quot;compact&quot;,
+            &quot;studio&quot;,
+            &quot;workstation&quot;
+          ],
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;progressive&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/CpuProgressive&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;progressive&quot;,
+        &quot;budget&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;CpuQualityPlan&quot;: {
+      &quot;properties&quot;: {
+        &quot;changed_fields&quot;: {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;cpu_context&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/CpuQualityContext&quot;
+        },
+        &quot;cpu_options&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/CpuQualityOptions&quot;
+        },
+        &quot;document_changed&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;id&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;name&quot;: {
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;omitted&quot;: {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;param_warnings&quot;: {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;preserves&quot;: {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;requires_progressive&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;revision&quot;: {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;settings&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/QualitySize&quot;
+        },
+        &quot;source&quot;: {
+          &quot;additionalProperties&quot;: true,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;source_unchanged&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;status&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;variant&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;variant&quot;,
+        &quot;status&quot;,
+        &quot;revision&quot;,
+        &quot;document_changed&quot;,
+        &quot;source_unchanged&quot;,
+        &quot;settings&quot;,
+        &quot;cpu_options&quot;,
+        &quot;cpu_context&quot;,
+        &quot;requires_progressive&quot;,
+        &quot;changed_fields&quot;,
+        &quot;preserves&quot;,
+        &quot;omitted&quot;,
+        &quot;source&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;QualityOptions&quot;: {
+      &quot;description&quot;: &quot;The GPU path tracer&#x27;s options of a quality budget.&quot;,
+      &quot;properties&quot;: {
+        &quot;denoise&quot;: {
+          &quot;description&quot;: &quot;Whether the profile asks for denoising; `null` when it doesn&#x27;t say.&quot;,
+          &quot;type&quot;: [
+            &quot;boolean&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;max_depth&quot;: {
+          &quot;description&quot;: &quot;The most bounces a path takes: 1 to 16.&quot;,
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;samples&quot;: {
+          &quot;description&quot;: &quot;Samples per pixel: 1 to 4096.&quot;,
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;seed&quot;: {
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;samples&quot;,
+        &quot;max_depth&quot;,
+        &quot;seed&quot;,
+        &quot;denoise&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;QualityPlan&quot;: {
+      &quot;description&quot;: &quot;What `render.quality.prepare` returns: the fixed budget, to give to the render commands.&quot;,
+      &quot;properties&quot;: {
+        &quot;document_changed&quot;: {
+          &quot;description&quot;: &quot;Always false.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;gpu_options&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/QualityOptions&quot;,
+          &quot;description&quot;: &quot;The GPU path tracer&#x27;s options the budget sets.&quot;
+        },
+        &quot;id&quot;: {
+          &quot;description&quot;: &quot;The quality profile.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;Its name.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;omitted&quot;: {
+          &quot;description&quot;: &quot;What the profile asks for that a fixed budget leaves out.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;param_warnings&quot;: {
+          &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;preserves&quot;: {
+          &quot;description&quot;: &quot;What the budget keeps as the setup has it.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;revision&quot;: {
+          &quot;description&quot;: &quot;The design&#x27;s revision when the budget was prepared.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;settings&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/QualitySize&quot;,
+          &quot;description&quot;: &quot;The render setup fields the budget sets.&quot;
+        },
+        &quot;source&quot;: {
+          &quot;additionalProperties&quot;: true,
+          &quot;description&quot;: &quot;The quality profile as its catalog holds it, unchanged.&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;source_unchanged&quot;: {
+          &quot;description&quot;: &quot;Always true: the profile itself isn&#x27;t changed.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;status&quot;: {
+          &quot;description&quot;: &quot;Always `fixed_budget_projection_not_full_quality_profile`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;variant&quot;: {
+          &quot;description&quot;: &quot;Always `fixed_samples_png`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;variant&quot;,
+        &quot;status&quot;,
+        &quot;revision&quot;,
+        &quot;document_changed&quot;,
+        &quot;source_unchanged&quot;,
+        &quot;settings&quot;,
+        &quot;gpu_options&quot;,
+        &quot;preserves&quot;,
+        &quot;omitted&quot;,
+        &quot;source&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;QualitySize&quot;: {
+      &quot;description&quot;: &quot;The image size of a quality budget (pixels).&quot;,
+      &quot;properties&quot;: {
+        &quot;height&quot;: {
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;width&quot;: {
+          &quot;format&quot;: &quot;uint32&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;width&quot;,
+        &quot;height&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;anyOf&quot;: [
+    {
+      &quot;$ref&quot;: &quot;#/$defs/QualityPlan&quot;
+    },
+    {
+      &quot;$ref&quot;: &quot;#/$defs/CpuQualityPlan&quot;
+    }
+  ],
+  &quot;description&quot;: &quot;Both quality command projections; each serialized branch retains its existing fields.&quot;,
+  &quot;title&quot;: &quot;QualityResult&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.quality.prepare.html">0.42.0</a></li><li><a href="../../0.45.0/commands/render.quality.prepare.html">0.45.0</a></li><li><a href="../../0.48.1/commands/render.quality.prepare.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.quality.prepare.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.quality.prepare.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

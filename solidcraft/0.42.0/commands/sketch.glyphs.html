@@ -5,4 +5,159 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.glyphs.json">Raw command JSON</a></nav><h1>Constraint Glyphs</h1><p><code>sketch.glyphs</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>sketch?: id|name: every constraint with where to draw its glyph (sketch coordinates)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;eye&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/sketch.glyphs.html">0.43.0</a></li><li><a href="../../0.45.0/commands/sketch.glyphs.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.glyphs.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.glyphs.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.glyphs.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="sketch.glyphs.json">Raw command JSON</a></nav><h1>Constraint Glyphs</h1><p><code>sketch.glyphs</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>sketch?: id|name: every constraint with where to draw its glyph (sketch coordinates)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;no sketch is being edited (Create Sketch or Edit Sketch first)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;eye&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/sketch.glyphs.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;SketchTarget&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch: its feature id or its name (default: the one being edited).&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;List every constraint of a sketch with where its glyph is drawn (sketch coordinates), what it\nis and whether it fails or is redundant, with the sketch&#x27;s freedom. Changes nothing.&quot;,
+  &quot;properties&quot;: {
+    &quot;sketch&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/SketchTarget&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch (default: the one being edited).&quot;
+    }
+  },
+  &quot;title&quot;: &quot;GlyphsParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Glyph&quot;: {
+      &quot;description&quot;: &quot;One constraint of `sketch.glyphs`, with where its glyph goes.&quot;,
+      &quot;properties&quot;: {
+        &quot;at&quot;: {
+          &quot;description&quot;: &quot;Where to draw the glyph, [x, y] in sketch coordinates; `null` when it has no place.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;dimension&quot;: {
+          &quot;description&quot;: &quot;Whether it is a dimension.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;driven&quot;: {
+          &quot;description&quot;: &quot;Whether it is driven (it measures; it does not constrain).&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;failing&quot;: {
+          &quot;description&quot;: &quot;Whether it is one of the constraints the solver could not satisfy.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;id&quot;: {
+          &quot;description&quot;: &quot;The constraint&#x27;s id.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;Its kind, such as `Horizontal` or `Radius`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;param&quot;: {
+          &quot;description&quot;: &quot;The parameter a driving dimension takes its value from; `null` for none.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;redundant&quot;: {
+          &quot;description&quot;: &quot;Whether the others imply it (it removes no freedom) though it holds: shown dimmed.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;value&quot;: {
+          &quot;description&quot;: &quot;A dimension&#x27;s value (mm, or radians for an angle); `null` for another constraint.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;dimension&quot;,
+        &quot;driven&quot;,
+        &quot;value&quot;,
+        &quot;param&quot;,
+        &quot;at&quot;,
+        &quot;failing&quot;,
+        &quot;redundant&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `sketch.glyphs` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;conflicts&quot;: {
+      &quot;description&quot;: &quot;The ids of the constraints that fail.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;dof&quot;: {
+      &quot;description&quot;: &quot;The degrees of freedom left.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;fully_constrained&quot;: {
+      &quot;description&quot;: &quot;Whether nothing is left free.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;glyphs&quot;: {
+      &quot;description&quot;: &quot;Its constraints, in order.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Glyph&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;description&quot;: &quot;The sketch&#x27;s feature id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;sketch&quot;,
+    &quot;glyphs&quot;,
+    &quot;dof&quot;,
+    &quot;fully_constrained&quot;,
+    &quot;conflicts&quot;
+  ],
+  &quot;title&quot;: &quot;GlyphsResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/sketch.glyphs.html">0.43.0</a></li><li><a href="../../0.45.0/commands/sketch.glyphs.html">0.45.0</a></li><li><a href="../../0.48.1/commands/sketch.glyphs.html">0.48.1</a></li><li><a href="../../0.49.0/commands/sketch.glyphs.html">0.49.0</a></li><li><a href="../../0.50.0/commands/sketch.glyphs.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

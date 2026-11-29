@@ -5,4 +5,175 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.table.inspect.json">Raw command JSON</a></nav><h1>Inspect Table</h1><p><code>drawing.table.inspect</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>table: its id → {table, sheet, status: ok|failed, why?, outline_mm?: [x0, y0, x1, y1] on the sheet, rows?: [{key, rect_mm, balloons?: how many point at it}] those it shows, listed: how many before its filter, overrides?: [{row, column, text, replaced}], warnings?: [{row?, column, warning: width|height|chars}]}, laid out in the drawing&#x27;s font as the sheet draws it. Read-only; a parts list showing a mass weighs the design.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.48.1/commands/drawing.table.inspect.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.table.inspect.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.table.inspect.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="drawing.table.inspect.json">Raw command JSON</a></nav><h1>Inspect Table</h1><p><code>drawing.table.inspect</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>table: its id → {table, sheet, status: ok|failed, why?, outline_mm?: [x0, y0, x1, y1] on the sheet, rows?: [{key, rect_mm, balloons?: how many point at it}] those it shows, listed: how many before its filter, overrides?: [{row, column, text, replaced}], warnings?: [{row?, column, warning: width|height|chars}]}, laid out in the drawing&#x27;s font as the sheet draws it. Read-only; a parts list showing a mass weighs the design.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>&quot;open a drawing first (drawing.open, or drawing.create)&quot;</code></td></tr><tr><th>enabled</th><td><code>false</code></td></tr><tr><th>icon</th><td><code>&quot;inspect&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/drawing.table.inspect.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;DrawingTableId&quot;: {
+      &quot;description&quot;: &quot;A table&#x27;s id: 13 characters of lowercase Crockford base32.&quot;,
+      &quot;pattern&quot;: &quot;^[0-9a-hjkmnp-tv-z]{13}$&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;What `drawing.table.inspect` takes.&quot;,
+  &quot;properties&quot;: {
+    &quot;table&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/DrawingTableId&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;table&quot;
+  ],
+  &quot;title&quot;: &quot;InspectParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;InspectOverride&quot;: {
+      &quot;description&quot;: &quot;One cell an override shows in place of its value.&quot;,
+      &quot;properties&quot;: {
+        &quot;column&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;replaced&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;row&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;text&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;row&quot;,
+        &quot;column&quot;,
+        &quot;text&quot;,
+        &quot;replaced&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;InspectRow&quot;: {
+      &quot;description&quot;: &quot;One row of a table placed.&quot;,
+      &quot;properties&quot;: {
+        &quot;balloons&quot;: {
+          &quot;description&quot;: &quot;How many balloons point at it: a parts list&#x27;s only.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: [
+            &quot;integer&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;key&quot;: {
+          &quot;description&quot;: &quot;What an override names it by.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;rect_mm&quot;: {
+          &quot;description&quot;: &quot;`[x0, y0, x1, y1]` on the sheet.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 4,
+          &quot;minItems&quot;: 4,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;key&quot;,
+        &quot;rect_mm&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;InspectWarning&quot;: {
+      &quot;description&quot;: &quot;One cell whose text doesn&#x27;t fit its column.&quot;,
+      &quot;properties&quot;: {
+        &quot;column&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;row&quot;: {
+          &quot;description&quot;: &quot;Its row&#x27;s key; none in the heading.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;warning&quot;: {
+          &quot;description&quot;: &quot;`width`: a word wider than the column; `height`: more lines than the row holds; `chars`: more\ncharacters than the fit allows.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;column&quot;,
+        &quot;warning&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `drawing.table.inspect` returns: where a table sits and what it shows, or why it can&#x27;t draw.&quot;,
+  &quot;properties&quot;: {
+    &quot;listed&quot;: {
+      &quot;description&quot;: &quot;The rows it lists before its filter.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;outline_mm&quot;: {
+      &quot;description&quot;: &quot;`[x0, y0, x1, y1]` on the sheet.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;double&quot;,
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 4,
+      &quot;minItems&quot;: 4,
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;overrides&quot;: {
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/InspectOverride&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;rows&quot;: {
+      &quot;description&quot;: &quot;The rows it shows, in their order.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/InspectRow&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;sheet&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;status&quot;: {
+      &quot;description&quot;: &quot;`ok`, or `failed` with why.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;table&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;warnings&quot;: {
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/InspectWarning&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;why&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;table&quot;,
+    &quot;sheet&quot;,
+    &quot;status&quot;,
+    &quot;listed&quot;
+  ],
+  &quot;title&quot;: &quot;InspectResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.48.1/commands/drawing.table.inspect.html">0.48.1</a></li><li><a href="../../0.49.0/commands/drawing.table.inspect.html">0.49.0</a></li><li><a href="../../0.50.0/commands/drawing.table.inspect.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

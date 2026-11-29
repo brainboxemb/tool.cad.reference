@@ -5,4 +5,149 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="view.isometric.json">Raw command JSON</a></nav><h1>Isometric View</h1><p><code>view.isometric</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>camera?: Camera (default: current session camera or home view) → camera; turns to that standard view as the view cube does, keeping target, distance and projection</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;camera&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>&quot;Ctrl+7&quot;</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/view.isometric.html">0.43.0</a></li><li><a href="../../0.45.0/commands/view.isometric.html">0.45.0</a></li><li><a href="../../0.48.1/commands/view.isometric.html">0.48.1</a></li><li><a href="../../0.49.0/commands/view.isometric.html">0.49.0</a></li><li><a href="../../0.50.0/commands/view.isometric.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="view.isometric.json">Raw command JSON</a></nav><h1>Isometric View</h1><p><code>view.isometric</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>camera?: Camera (default: current session camera or home view) → camera; turns to that standard view as the view cube does, keeping target, distance and projection</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;camera&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>&quot;Ctrl+7&quot;</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/view.isometric.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Camera&quot;: {
+      &quot;description&quot;: &quot;A camera orbiting a target point, as the view commands give it back. Angles are in radians, measured in the frame of the up axis.&quot;,
+      &quot;properties&quot;: {
+        &quot;distance&quot;: {
+          &quot;description&quot;: &quot;From the target to the eye, in mm.&quot;,
+          &quot;exclusiveMinimum&quot;: 0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;fov&quot;: {
+          &quot;default&quot;: 0.0,
+          &quot;description&quot;: &quot;Vertical field of view; 0 is orthographic. Default: 0.&quot;,
+          &quot;exclusiveMaximum&quot;: 3.141592653589793,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;pitch&quot;: {
+          &quot;description&quot;: &quot;Elevation above the ground plane, from -π/2 (looking up) to π/2 (looking down).&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;roll&quot;: {
+          &quot;default&quot;: 0.0,
+          &quot;description&quot;: &quot;Turn about the viewing direction; 0 keeps the up axis upright. Default: 0.&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;target&quot;: {
+          &quot;description&quot;: &quot;The point the camera looks at, in mm: [x, y, z].&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;up&quot;: {
+          &quot;default&quot;: &quot;z&quot;,
+          &quot;description&quot;: &quot;The world&#x27;s up axis. Default: z.&quot;,
+          &quot;enum&quot;: [
+            &quot;z&quot;,
+            &quot;y&quot;
+          ]
+        },
+        &quot;yaw&quot;: {
+          &quot;description&quot;: &quot;Turn about the up axis; 0 looks along +Y, from the front.&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;target&quot;,
+        &quot;yaw&quot;,
+        &quot;pitch&quot;,
+        &quot;distance&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Turn the view to the command&#x27;s standard orientation (front, back, left, right, top, bottom\nor isometric), as the view cube does, keeping the camera&#x27;s target, distance, projection and\nup axis. Display only: the design isn&#x27;t changed and nothing is added to undo.&quot;,
+  &quot;properties&quot;: {
+    &quot;camera&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Camera&quot;,
+      &quot;description&quot;: &quot;The camera to turn. Default: the session&#x27;s camera, or the home view when there is none.&quot;
+    }
+  },
+  &quot;title&quot;: &quot;StandardViewParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Camera&quot;: {
+      &quot;description&quot;: &quot;A camera orbiting a target point, as the view commands give it back. Angles are in radians, measured in the frame of the up axis.&quot;,
+      &quot;properties&quot;: {
+        &quot;distance&quot;: {
+          &quot;description&quot;: &quot;From the target to the eye, in mm.&quot;,
+          &quot;exclusiveMinimum&quot;: 0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;fov&quot;: {
+          &quot;default&quot;: 0.0,
+          &quot;description&quot;: &quot;Vertical field of view; 0 is orthographic. Default: 0.&quot;,
+          &quot;exclusiveMaximum&quot;: 3.141592653589793,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;pitch&quot;: {
+          &quot;description&quot;: &quot;Elevation above the ground plane, from -π/2 (looking up) to π/2 (looking down).&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;roll&quot;: {
+          &quot;default&quot;: 0.0,
+          &quot;description&quot;: &quot;Turn about the viewing direction; 0 keeps the up axis upright. Default: 0.&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;target&quot;: {
+          &quot;description&quot;: &quot;The point the camera looks at, in mm: [x, y, z].&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;up&quot;: {
+          &quot;default&quot;: &quot;z&quot;,
+          &quot;description&quot;: &quot;The world&#x27;s up axis. Default: z.&quot;,
+          &quot;enum&quot;: [
+            &quot;z&quot;,
+            &quot;y&quot;
+          ]
+        },
+        &quot;yaw&quot;: {
+          &quot;description&quot;: &quot;Turn about the up axis; 0 looks along +Y, from the front.&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;target&quot;,
+        &quot;yaw&quot;,
+        &quot;pitch&quot;,
+        &quot;distance&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What the standard views and `view.normal_to` return: the camera after the turn, which the\nsession keeps as its view.&quot;,
+  &quot;properties&quot;: {
+    &quot;camera&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Camera&quot;,
+      &quot;description&quot;: &quot;The camera now.&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;camera&quot;
+  ],
+  &quot;title&quot;: &quot;CameraReply&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/view.isometric.html">0.43.0</a></li><li><a href="../../0.45.0/commands/view.isometric.html">0.45.0</a></li><li><a href="../../0.48.1/commands/view.isometric.html">0.48.1</a></li><li><a href="../../0.49.0/commands/view.isometric.html">0.49.0</a></li><li><a href="../../0.50.0/commands/view.isometric.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

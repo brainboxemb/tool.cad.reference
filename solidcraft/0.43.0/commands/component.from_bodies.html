@@ -5,4 +5,84 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="component.from_bodies.json">Raw command JSON</a></nav><h1>Create Components from Bodies</h1><p><code>component.from_bodies</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>bodies: [names] → one new component per body, named after it</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;component&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/component.from_bodies.html">0.42.0</a></li><li><a href="../../0.45.0/commands/component.from_bodies.html">0.45.0</a></li><li><a href="../../0.48.1/commands/component.from_bodies.html">0.48.1</a></li><li><a href="../../0.49.0/commands/component.from_bodies.html">0.49.0</a></li><li><a href="../../0.50.0/commands/component.from_bodies.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="component.from_bodies.json">Raw command JSON</a></nav><h1>Create Components from Bodies</h1><p><code>component.from_bodies</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>bodies: [names] → one new component per body, named after it</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;component&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/component.from_bodies.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;DefinitionBodies&quot;: {
+      &quot;description&quot;: &quot;1 to 1000 different body names.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;maxItems&quot;: 1000,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;uniqueItems&quot;: true
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Make one new component per body, in the active component and named after the body, and move\neach body into its component, keeping it where it is in the world. All or nothing, one undo\nstep; refused while the timeline is rolled back.&quot;,
+  &quot;properties&quot;: {
+    &quot;bodies&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/DefinitionBodies&quot;,
+      &quot;description&quot;: &quot;The bodies, by name.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;bodies&quot;
+  ],
+  &quot;title&quot;: &quot;FromBodiesParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;BodyComponent&quot;: {
+      &quot;description&quot;: &quot;One component `component.from_bodies` made.&quot;,
+      &quot;properties&quot;: {
+        &quot;body&quot;: {
+          &quot;description&quot;: &quot;The body it holds, by name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;component&quot;: {
+          &quot;description&quot;: &quot;The new component, by id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;feature&quot;: {
+          &quot;description&quot;: &quot;The Body Transfer feature that moved the body, by id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;component&quot;,
+        &quot;body&quot;,
+        &quot;feature&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `component.from_bodies` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;components&quot;: {
+      &quot;description&quot;: &quot;The new components, in the order of `bodies`.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/BodyComponent&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;components&quot;
+  ],
+  &quot;title&quot;: &quot;FromBodiesResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/component.from_bodies.html">0.42.0</a></li><li><a href="../../0.45.0/commands/component.from_bodies.html">0.45.0</a></li><li><a href="../../0.48.1/commands/component.from_bodies.html">0.48.1</a></li><li><a href="../../0.49.0/commands/component.from_bodies.html">0.49.0</a></li><li><a href="../../0.50.0/commands/component.from_bodies.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

@@ -5,4 +5,404 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="plugin.install.json">Raw command JSON</a></nav><h1>Install Plugin</h1><p><code>plugin.install</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>path: plugin .zip, approval?: exact hash from a reviewed dry run (mismatch refuses installation), archive?: exact .zip hash from that dry run (any changed file refuses installation), replace?: bool (required to replace an installed plugin of the same id), dry_run?: bool, approve?: {command_groups, folders: [{name, path, read, write}], memory_mib?: exactly the manifest&#x27;s limits.memory_mib, allowed above the user&#x27;s ceiling for this package}; validates requested approvals and checks the .zip (one plugin, safe paths, size caps, manifest) and unpacks it into the plugins folder; runs no plugin code</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;import&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/plugin.install.html">0.42.0</a></li><li><a href="../../0.45.0/commands/plugin.install.html">0.45.0</a></li><li><a href="../../0.48.1/commands/plugin.install.html">0.48.1</a></li><li><a href="../../0.49.0/commands/plugin.install.html">0.49.0</a></li><li><a href="../../0.50.0/commands/plugin.install.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="plugin.install.json">Raw command JSON</a></nav><h1>Install Plugin</h1><p><code>plugin.install</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>path: plugin .zip, approval?: exact hash from a reviewed dry run (mismatch refuses installation), archive?: exact .zip hash from that dry run (any changed file refuses installation), replace?: bool (required to replace an installed plugin of the same id), dry_run?: bool, approve?: {command_groups, folders: [{name, path, read, write}], memory_mib?: exactly the manifest&#x27;s limits.memory_mib, allowed above the user&#x27;s ceiling for this package}; validates requested approvals and checks the .zip (one plugin, safe paths, size caps, manifest) and unpacks it into the plugins folder; runs no plugin code</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;import&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/plugin.install.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;ApprovedFolder&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;name&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;path&quot;: {
+          &quot;description&quot;: &quot;An existing absolute folder selected by the host user.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;read&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;write&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;name&quot;,
+        &quot;path&quot;,
+        &quot;read&quot;,
+        &quot;write&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;InstallApproval&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;A subset of the manifest&#x27;s requested permissions; no unrequested access is accepted.&quot;,
+      &quot;properties&quot;: {
+        &quot;command_groups&quot;: {
+          &quot;default&quot;: [],
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;uniqueItems&quot;: true
+        },
+        &quot;folders&quot;: {
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/ApprovedFolder&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;memory_mib&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;Memory in MiB to allow above the app&#x27;s ceiling for plugins: exactly the manifest&#x27;s\n`runtime.limits.memory_mib`. Omitted: the plugin runs under the app&#x27;s ceiling.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: [
+            &quot;integer&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Install a plugin from a `.zip`: `plugin.json` and its component at the top or in one folder.&quot;,
+  &quot;properties&quot;: {
+    &quot;approval&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Exact manifest-and-component hash from a reviewed dry run; a mismatch refuses installation.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;approve&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/InstallApproval&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Permissions approved by the host user. Omission grants nothing, even on replacement.&quot;
+    },
+    &quot;archive&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Exact `.zip` hash (`archive`) from a reviewed dry run; any changed file in the archive refuses installation.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;dry_run&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Check the `.zip` and describe the plugin; write nothing.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;The `.zip` to install; subject to the caller&#x27;s file scope.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;replace&quot;: {
+      &quot;default&quot;: false,
+      &quot;description&quot;: &quot;Replace an installed plugin with the same id. Without it, that is refused.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;path&quot;
+  ],
+  &quot;title&quot;: &quot;InstallParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Effect&quot;: {
+      &quot;enum&quot;: [
+        &quot;read&quot;,
+        &quot;edit&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;Entry&quot;: {
+      &quot;properties&quot;: {
+        &quot;effect&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Effect&quot;
+        },
+        &quot;input_schema&quot;: true,
+        &quot;name&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;slots&quot;: {
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/UiSlot&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;name&quot;,
+        &quot;effect&quot;,
+        &quot;input_schema&quot;,
+        &quot;slots&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;FilePermission&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;name&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;read&quot;: {
+          &quot;default&quot;: false,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;write&quot;: {
+          &quot;default&quot;: false,
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;name&quot;,
+        &quot;read&quot;,
+        &quot;write&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;HostLimits&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;User-owned ceilings, separate from the package&#x27;s exact content-approved request.&quot;,
+      &quot;properties&quot;: {
+        &quot;max_fuel&quot;: {
+          &quot;default&quot;: 100000000000,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;max_memory_mib&quot;: {
+          &quot;default&quot;: 128,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;max_fuel&quot;,
+        &quot;max_memory_mib&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;Limits&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;deadline_ms&quot;: {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;fuel&quot;: {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;memory_mib&quot;: {
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;fuel&quot;,
+        &quot;memory_mib&quot;,
+        &quot;deadline_ms&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;Permissions&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;clock&quot;: {
+          &quot;default&quot;: false,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;command_groups&quot;: {
+          &quot;default&quot;: [],
+          &quot;description&quot;: &quot;Sensitive command groups the plugin asks for, such as `file` or `doc`. Each is refused\nunless the app grants it too; which groups exist is the app&#x27;s.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;uniqueItems&quot;: true
+        },
+        &quot;files&quot;: {
+          &quot;default&quot;: [],
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/FilePermission&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;net&quot;: {
+          &quot;default&quot;: false,
+          &quot;description&quot;: &quot;Reserved: refused in this API regardless of app grants.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;files&quot;,
+        &quot;clock&quot;,
+        &quot;command_groups&quot;,
+        &quot;net&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;UiSlot&quot;: {
+      &quot;description&quot;: &quot;Apps decide which named slots exist. Plugins only declare placement preferences.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;menu&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;name&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;name&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;kind&quot;: {
+              &quot;const&quot;: &quot;ribbon&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;name&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;name&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;properties&quot;: {
+    &quot;approval&quot;: {
+      &quot;description&quot;: &quot;SHA-256 of the exact manifest and component. Send it as `approval` after reviewing this reply.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;archive&quot;: {
+      &quot;description&quot;: &quot;SHA-256 of the whole `.zip`. Send it as `archive` after reviewing this reply.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;capabilities&quot;: {
+      &quot;description&quot;: &quot;Host capabilities it needs, as `name@major.minor`.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;commands&quot;: {
+      &quot;description&quot;: &quot;App commands it calls.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;description&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;entries&quot;: {
+      &quot;description&quot;: &quot;Its entries, as namespaced commands (`id.entry`).&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;entry_points&quot;: {
+      &quot;description&quot;: &quot;Entry declarations, including where the host will show them.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Entry&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;folder&quot;: {
+      &quot;description&quot;: &quot;Its folder.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;host_limits&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/HostLimits&quot;,
+      &quot;description&quot;: &quot;The app&#x27;s ceilings for plugins, before any approval.&quot;
+    },
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;installed&quot;: {
+      &quot;description&quot;: &quot;Whether it was written (false for a dry run).&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;limits&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Limits&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The fuel, memory and time it asks for. Memory above `host_limits` is approved at install\n(`approve.memory_mib`); fuel is not, and must fit `host_limits`.&quot;
+    },
+    &quot;name&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;permissions&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Permissions&quot;,
+      &quot;description&quot;: &quot;What it asks for: command groups, named folders, the clock.&quot;
+    },
+    &quot;replaces&quot;: {
+      &quot;description&quot;: &quot;The installed plugin of the same id, `name version`, when there is one.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;version&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;approval&quot;,
+    &quot;archive&quot;,
+    &quot;id&quot;,
+    &quot;name&quot;,
+    &quot;version&quot;,
+    &quot;description&quot;,
+    &quot;capabilities&quot;,
+    &quot;permissions&quot;,
+    &quot;host_limits&quot;,
+    &quot;commands&quot;,
+    &quot;entries&quot;,
+    &quot;entry_points&quot;,
+    &quot;installed&quot;,
+    &quot;folder&quot;
+  ],
+  &quot;title&quot;: &quot;InstallResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/plugin.install.html">0.42.0</a></li><li><a href="../../0.45.0/commands/plugin.install.html">0.45.0</a></li><li><a href="../../0.48.1/commands/plugin.install.html">0.48.1</a></li><li><a href="../../0.49.0/commands/plugin.install.html">0.49.0</a></li><li><a href="../../0.50.0/commands/plugin.install.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

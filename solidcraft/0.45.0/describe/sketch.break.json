@@ -1,0 +1,195 @@
+[
+  {
+    "id": "sketch.break",
+    "input": {
+      "$defs": {
+        "Point2": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+        },
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "at"
+          ]
+        },
+        {
+          "required": [
+            "points"
+          ]
+        }
+      ],
+      "description": "Split a curve in two or more, at the boundaries around the pick (`at`) or at given\npositions (`points`). At a point where the curve ends and another curve meets, the curve\ngets its own end there and the two are no longer joined. One undo step.",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/Point2",
+          "description": "A point on the piece to split out, in mm. Each side ends at the nearest crossing\nor point constrained onto the curve. Used when `points` is not given."
+        },
+        "curve": {
+          "description": "The curve to break, by id.",
+          "type": "string"
+        },
+        "points": {
+          "description": "Positions to break at, 1 to 1000, in mm, projected onto the curve; duplicates are\nmerged. When this key is there, `at` is not used.",
+          "items": {
+            "$ref": "#/$defs/Point2"
+          },
+          "maxItems": 1000,
+          "type": "array"
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch (default: the one being edited)."
+        }
+      },
+      "required": [
+        "curve"
+      ],
+      "title": "BreakParams",
+      "type": "object"
+    },
+    "label": "Break",
+    "output": {
+      "$defs": {
+        "Created": {
+          "description": "What a command added to its sketch: the ids that the sketch has now and did not before.",
+          "properties": {
+            "constraints": {
+              "description": "Constraint ids, dimensions not among them.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "curves": {
+              "description": "Curve ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "dimensions": {
+              "description": "Dimension ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "points": {
+              "description": "Point ids.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "wires": {
+              "description": "The ids of 3D curves, when the command made any.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "points",
+            "curves",
+            "constraints",
+            "dimensions"
+          ],
+          "type": "object"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What `sketch.break` returns.",
+      "properties": {
+        "created": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Created"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Everything the call added to the sketch: `{points, curves, constraints, dimensions}`."
+        },
+        "curves": {
+          "description": "The curve's id and its new pieces' ids, in order along it.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The sketch's solve: `{solved, dof}`."
+        }
+      },
+      "required": [
+        "curves",
+        "sketch"
+      ],
+      "title": "BreakResult",
+      "type": "object"
+    },
+    "params": "curve: id, at: [x,y] (split at the nearest crossing or constrained point on each side, keeping all pieces. At a shared end, the selected curve gets its own end there.) | points: [[x,y]\u2026] (1\u20261000 positions projected onto the curve, with duplicates merged). A circle needs two distinct boundaries or projected points. Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete\u2026)"
+  }
+]

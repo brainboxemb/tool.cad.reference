@@ -5,4 +5,719 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="file.insert_step.json">Raw command JSON</a></nav><h1>Insert STEP</h1><p><code>file.insert_step</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>path: STEP, IGES, FreeCAD .FCStd or Rhino .3dm file (its bodies join the design as an Import base feature in a new component named after the file, placed in the active component; an assembly&#x27;s products become nested components, a repeated part one component with an occurrence per placement, all held as one rigid group until component.unlock → component, component_name, occurrence, subcomponents?, rigid_members?: the occurrences its rigid group holds, group?: the folder); folder?: bool (default false; true: an assembly&#x27;s import, which has subcomponents, goes into a new history folder named `Group #N`); flatten?: bool (default false; true: every solid comes in as a body of the import&#x27;s own component, with no subcomponents, occurrences, joints or rigid group: a part placed several times is one body per placement where the file places it, and, as no component says which part a body belongs to, its name is prefixed with the outermost named part holding it (`R63: Terminal`), a placeholder name (empty, a bare number, or an exporter&#x27;s `… STEP translator …`) giving way to its nearest named product&#x27;s); name? (the feature&#x27;s and the component&#x27;s); up?: z|y (default z: the file&#x27;s axes are kept; y: the file has Y up, so the import&#x27;s component is turned a quarter turn about X, Y becoming Z → stand_up: its occurrence); names?: auto|solid|product|instance (default auto: keep meaningful solid names, replace placeholders with the nearest named product, else instance; solid: the solid&#x27;s own name; product: the part&#x27;s name; instance: the occurrence&#x27;s name, else the product&#x27;s); history?: features|solids for a FreeCAD file (default features: its sketches and the Pad, Pocket, Revolution, Groove, Fillet, Chamfer and primitive features that use them are rebuilt as features in the new component, when every one can be and they build what the file holds → features_added, history: &quot;features&quot;; else, or with solids, the file&#x27;s solids come in as an Import feature, and a warning says why the history was not rebuilt); reader?: solidcraft|cadmpeg for a .step/.stp, FreeCAD or Rhino file (default solidcraft: SolidCraft&#x27;s own STEP reader, which keeps the STEP text, a FreeCAD or Rhino file&#x27;s solids restated as STEP by cadmpeg&#x27;s STEP writer first; cadmpeg: cadmpeg&#x27;s model read straight into B-rep records, with no STEP text in between, a STEP file decoded by cadmpeg&#x27;s STEP decoder, to compare the two; `flatten` works with either); matrix?: [12 or 16 numbers] (where the new component&#x27;s occurrence sits in the active component, after `up`: a rigid row-major 3x4 rotation-and-translation or 4x4 matrix, flat or as rows, as occurrence.move takes it, its translation column (entries 4, 8 and 12) numbers or length expressions: one that names a parameter is kept, and the import follows the parameter when it changes (a grounded one stays); a scale, shear or mirror is refused before the file is read); tolerance? (see occurrence.move; envelope?: &quot;box&quot; (also add the import&#x27;s envelope, a hidden box around every body it placed, in its component, as solid.bounding_solid with `component` makes it → envelope: the body; inspect.clearance and inspect.interference check it instead of the parts with `envelopes: true`)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;import&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSERT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/file.insert_step.html">0.42.0</a></li><li><a href="../../0.43.0/commands/file.insert_step.html">0.43.0</a></li><li><a href="../../0.48.1/commands/file.insert_step.html">0.48.1</a></li><li><a href="../../0.49.0/commands/file.insert_step.html">0.49.0</a></li><li><a href="../../0.50.0/commands/file.insert_step.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="file.insert_step.json">Raw command JSON</a></nav><h1>Insert STEP</h1><p><code>file.insert_step</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>path: STEP, IGES, FreeCAD .FCStd or Rhino .3dm file (its bodies join the design as an Import base feature in a new component named after the file, placed in the active component; an assembly&#x27;s products become nested components, a repeated part one component with an occurrence per placement, all held as one rigid group until component.unlock → component, component_name, occurrence, subcomponents?, rigid_members?: the occurrences its rigid group holds, group?: the folder); folder?: bool (default false; true: an assembly&#x27;s import, which has subcomponents, goes into a new history folder named `Group #N`); flatten?: bool (default false; true: every solid comes in as a body of the import&#x27;s own component, with no subcomponents, occurrences, joints or rigid group: a part placed several times is one body per placement where the file places it, and, as no component says which part a body belongs to, its name is prefixed with the outermost named part holding it (`R63: Terminal`), a placeholder name (empty, a bare number, or an exporter&#x27;s `… STEP translator …`) giving way to its nearest named product&#x27;s); name? (the feature&#x27;s and the component&#x27;s); up?: z|y (default z: the file&#x27;s axes are kept; y: the file has Y up, so the import&#x27;s component is turned a quarter turn about X, Y becoming Z → stand_up: its occurrence); names?: auto|solid|product|instance (default auto: keep meaningful solid names, replace placeholders with the nearest named product, else instance; solid: the solid&#x27;s own name; product: the part&#x27;s name; instance: the occurrence&#x27;s name, else the product&#x27;s); history?: features|solids for a FreeCAD file (default features: its sketches and the Pad, Pocket, Revolution, Groove, Fillet, Chamfer and primitive features that use them are rebuilt as features in the new component, when every one can be and they build what the file holds → features_added, history: &quot;features&quot;; else, or with solids, the file&#x27;s solids come in as an Import feature, and a warning says why the history was not rebuilt); reader?: solidcraft|cadmpeg for a .step/.stp, FreeCAD or Rhino file (default solidcraft: SolidCraft&#x27;s own STEP reader, which keeps the STEP text, a FreeCAD or Rhino file&#x27;s solids restated as STEP by cadmpeg&#x27;s STEP writer first; cadmpeg: cadmpeg&#x27;s model read straight into B-rep records, with no STEP text in between, a STEP file decoded by cadmpeg&#x27;s STEP decoder, to compare the two; `flatten` works with either); matrix?: [12 or 16 numbers] (where the new component&#x27;s occurrence sits in the active component, after `up`: a rigid row-major 3x4 rotation-and-translation or 4x4 matrix, flat or as rows, as occurrence.move takes it, its translation column (entries 4, 8 and 12) numbers or length expressions: one that names a parameter is kept, and the import follows the parameter when it changes (a grounded one stays); a scale, shear or mirror is refused before the file is read); tolerance? (see occurrence.move; envelope?: &quot;box&quot; (also add the import&#x27;s envelope, a hidden box around every body it placed, in its component, as solid.bounding_solid with `component` makes it → envelope: the body; inspect.clearance and inspect.interference check it instead of the parts with `envelopes: true`)</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;import&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSERT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SOLID&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/file.insert_step.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;EnvelopeParam&quot;: {
+      &quot;description&quot;: &quot;The envelopes `file.insert_step` can add.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;const&quot;: &quot;box&quot;,
+          &quot;description&quot;: &quot;A box around every body of the import, where each is placed.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    },
+    &quot;HistoryParam&quot;: {
+      &quot;description&quot;: &quot;`history` of `doc.open`: rebuild a FreeCAD file&#x27;s sketches and features, or bring in only\nits solids.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;const&quot;: &quot;features&quot;,
+          &quot;description&quot;: &quot;The file&#x27;s sketches and features, when every one rebuilds and they build what the file\nholds; otherwise the solids come in with a warning.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;solids&quot;,
+          &quot;description&quot;: &quot;Only the file&#x27;s solids, as one Import feature.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    },
+    &quot;LengthExpr&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;maxLength&quot;: 4096,
+          &quot;minLength&quot;: 1,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A length: a number in the design&#x27;s length unit, or an expression such as \&quot;w / 2\&quot; or \&quot;30 mm\&quot;.&quot;
+    },
+    &quot;MatrixTolerance&quot;: {
+      &quot;description&quot;: &quot;A number above 0 and at most 0.001.&quot;,
+      &quot;exclusiveMinimum&quot;: 0,
+      &quot;maximum&quot;: 0.001,
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;MoveMatrixExprs&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: false,
+          &quot;maxItems&quot;: 12,
+          &quot;minItems&quot;: 12,
+          &quot;prefixItems&quot;: [
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+            }
+          ],
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;items&quot;: false,
+          &quot;maxItems&quot;: 16,
+          &quot;minItems&quot;: 16,
+          &quot;prefixItems&quot;: [
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            },
+            {
+              &quot;type&quot;: &quot;number&quot;
+            }
+          ],
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;items&quot;: false,
+          &quot;maxItems&quot;: 4,
+          &quot;minItems&quot;: 3,
+          &quot;prefixItems&quot;: [
+            {
+              &quot;items&quot;: false,
+              &quot;maxItems&quot;: 4,
+              &quot;minItems&quot;: 4,
+              &quot;prefixItems&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;array&quot;
+            },
+            {
+              &quot;items&quot;: false,
+              &quot;maxItems&quot;: 4,
+              &quot;minItems&quot;: 4,
+              &quot;prefixItems&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;array&quot;
+            },
+            {
+              &quot;items&quot;: false,
+              &quot;maxItems&quot;: 4,
+              &quot;minItems&quot;: 4,
+              &quot;prefixItems&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;array&quot;
+            },
+            {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 4,
+              &quot;minItems&quot;: 4,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          ],
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A rigid move as a row-major 3x4 (12 numbers) or 4x4 (16 numbers) matrix, flat or as 3 or 4 rows of 4. The translation column (the 4th entry of each of the first three rows) may be a number in mm or a length expression; one that names a parameter is kept, and the occurrence follows the parameter.&quot;
+    },
+    &quot;NamesParam&quot;: {
+      &quot;description&quot;: &quot;auto (the default) keeps meaningful solid names and replaces placeholders with the nearest named product, else the instance&#x27;s; solid is the solid&#x27;s own name; product the part&#x27;s name; instance the occurrence&#x27;s name, else the product&#x27;s. Matching ignores case and surrounding spaces.&quot;,
+      &quot;enum&quot;: [
+        &quot;auto&quot;,
+        &quot;solid&quot;,
+        &quot;product&quot;,
+        &quot;instance&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;ReaderParam&quot;: {
+      &quot;description&quot;: &quot;solidcraft (the default) is SolidCraft&#x27;s own STEP reader, which keeps the STEP text (a FreeCAD or Rhino file is restated as STEP by cadmpeg&#x27;s STEP writer first); cadmpeg reads cadmpeg&#x27;s model straight into B-rep records, with no STEP text in between (a STEP file decoded by cadmpeg&#x27;s STEP decoder), to compare the two. Matching ignores case and surrounding spaces.&quot;,
+      &quot;enum&quot;: [
+        &quot;solidcraft&quot;,
+        &quot;cadmpeg&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;UpParam&quot;: {
+      &quot;description&quot;: &quot;z keeps the file&#x27;s axes (the default); y says the file has Y up, so what it brings is turned a quarter turn about X, its Y becoming Z. Matching ignores case and surrounding spaces.&quot;,
+      &quot;enum&quot;: [
+        &quot;z&quot;,
+        &quot;y&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;anyOf&quot;: [
+    {
+      &quot;properties&quot;: {
+        &quot;matrix&quot;: {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      }
+    },
+    {
+      &quot;properties&quot;: {
+        &quot;tolerance&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/MatrixTolerance&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;With `matrix` only: the largest accepted |RᵀR − I| per entry, above 0 and at most 0.001.\nDefault: 1e-9. Read nowhere else, and `matrix::rigid` is the one that refuses both.&quot;
+        }
+      }
+    }
+  ],
+  &quot;description&quot;: &quot;Insert a STEP, IGES, FreeCAD or Rhino file into the design as an Import base feature, in a new component named after the file and placed in the active component. An assembly&#x27;s products become nested components held as one rigid group until `component.unlock`, and a part the file places more than once becomes one component with an occurrence per placement. With `flatten`, every solid is a body of the import&#x27;s own component instead, with no subcomponents or joints.&quot;,
+  &quot;properties&quot;: {
+    &quot;envelope&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/EnvelopeParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;`box` also adds the import&#x27;s envelope: a Bounding Solid around every body it placed (its\nsubcomponents&#x27; at any depth), in the import&#x27;s component and axes, named `&lt;component&gt;\nEnvelope` and hidden. It moves with the import; `inspect.clearance` and\n`inspect.interference` check it instead of the parts with `envelopes: true`. Default: none.&quot;
+    },
+    &quot;flatten&quot;: {
+      &quot;description&quot;: &quot;true brings every solid in as a body of the import&#x27;s own component: no components below\nit, no occurrences and no joints, a part the file places several times one body per\nplacement where the file places it. Each body&#x27;s name is prefixed with the outermost named\npart holding it (`R63: Terminal`), a placeholder name (empty, a bare number, or an\nexporter&#x27;s `… STEP translator …`) giving way to its nearest named product&#x27;s. Default:\nfalse (the file&#x27;s assembly structure is kept).&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;folder&quot;: {
+      &quot;description&quot;: &quot;true puts an assembly&#x27;s import (one with subcomponents) into a new history folder named\n`Group #N`.\nDefault: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;history&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/HistoryParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;For a FreeCAD file: its sketches and features rebuilt as SolidCraft features (the\ndefault), or only its solids as one Import feature.&quot;
+    },
+    &quot;matrix&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/MoveMatrixExprs&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Where the import goes in the active component, as a rigid move applied after `up`: a\nrow-major 3×4 (12 numbers) or 4×4 (16 numbers) matrix, flat or as rows, as\n`occurrence.move` takes it; its translation column may be length expressions that name\nparameters, which the import then follows (#8192). The reply gives the placement it\nmade as `transform`.&quot;
+    },
+    &quot;name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The Import feature&#x27;s name, and the new component&#x27;s. Default (also when blank): the root\nproduct&#x27;s name in the file, else the file&#x27;s.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;names&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/NamesParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;What the file&#x27;s bodies are named after: `auto` (the default), `solid`, `product` or\n`instance`.&quot;
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;The file to insert: `.step`, `.stp`, `.igs`, `.iges`, `.fcstd` or `.3dm` (any case), not\nblank and fewer than 4096 UTF-8 bytes. Any other kind of file is refused.&quot;,
+      &quot;maxLength&quot;: 4095,
+      &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;reader&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/ReaderParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;For a STEP (`.step`, `.stp`), FreeCAD or Rhino file (ignored for other files): which\nreader reads it, `solidcraft` (the default) or `cadmpeg`.&quot;
+    },
+    &quot;tolerance&quot;: {
+      &quot;description&quot;: &quot;With `matrix` only: the largest accepted |RᵀR − I| per entry, above 0 and at most 0.001.\nDefault: 1e-9. Read nowhere else, and `matrix::rigid` is the one that refuses both.&quot;
+    },
+    &quot;up&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/UpParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Which way is up in the file: `z` (its axes are kept, the default) or `y` (the file has Y\nup, so the import&#x27;s component is turned a quarter turn about X and its Y becomes Z).&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;path&quot;
+  ],
+  &quot;title&quot;: &quot;InsertStepParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;ProfileCategory&quot;: {
+      &quot;description&quot;: &quot;One category&#x27;s share of the recorded self time.&quot;,
+      &quot;properties&quot;: {
+        &quot;category&quot;: {
+          &quot;description&quot;: &quot;`solidcore` (the kernel&#x27;s own calls), `kernel`, `feature`, `doc`, `command`, `import`, `io`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;self_ms&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;share&quot;: {
+          &quot;description&quot;: &quot;Of all recorded self time, 0–1.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;category&quot;,
+        &quot;self_ms&quot;,
+        &quot;share&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ProfileReport&quot;: {
+      &quot;description&quot;: &quot;What the profiler recorded: the reply of `diagnostics.profile`, and an import&#x27;s `profile`.&quot;,
+      &quot;properties&quot;: {
+        &quot;by_category&quot;: {
+          &quot;description&quot;: &quot;Self time per category, the most first.&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/ProfileCategory&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;compiled&quot;: {
+          &quot;description&quot;: &quot;The profiler is compiled into this build (the apps&#x27; `profile` feature).&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;dropped&quot;: {
+          &quot;description&quot;: &quot;Spans left out of the trace (past its cap); they are in the rows.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;enabled&quot;: {
+          &quot;description&quot;: &quot;It is recording (after this call&#x27;s `enabled`).&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;rows&quot;: {
+          &quot;description&quot;: &quot;The span names with the most self time, the most first.&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/ProfileRow&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;rows_total&quot;: {
+          &quot;description&quot;: &quot;Span names recorded (rows lists `top` of them).&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;spans&quot;: {
+          &quot;description&quot;: &quot;Spans recorded.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;trace&quot;: {
+          &quot;description&quot;: &quot;Where the Chrome trace was written, when `trace` asked for one.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;wall_ms&quot;: {
+          &quot;description&quot;: &quot;Wall time the report covers.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;compiled&quot;,
+        &quot;enabled&quot;,
+        &quot;wall_ms&quot;,
+        &quot;spans&quot;,
+        &quot;dropped&quot;,
+        &quot;by_category&quot;,
+        &quot;rows&quot;,
+        &quot;rows_total&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ProfileRow&quot;: {
+      &quot;description&quot;: &quot;One span name&#x27;s aggregate.&quot;,
+      &quot;properties&quot;: {
+        &quot;category&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;count&quot;: {
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;max_ms&quot;: {
+          &quot;description&quot;: &quot;Its longest single run.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;name&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;self_ms&quot;: {
+          &quot;description&quot;: &quot;Its time less the time of the spans inside it.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;total_ms&quot;: {
+          &quot;description&quot;: &quot;Its time, counting only its outermost occurrence on each thread&#x27;s stack.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;category&quot;,
+        &quot;name&quot;,
+        &quot;count&quot;,
+        &quot;total_ms&quot;,
+        &quot;self_ms&quot;,
+        &quot;max_ms&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `file.insert_step` returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;bodies&quot;: {
+      &quot;description&quot;: &quot;The bodies the import made, by name.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;component&quot;: {
+      &quot;description&quot;: &quot;The new component&#x27;s id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;component_name&quot;: {
+      &quot;description&quot;: &quot;The new component&#x27;s name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;content_sha256&quot;: {
+      &quot;description&quot;: &quot;The SHA-256 of the file&#x27;s exact bytes, as lower-case hex.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;created_bodies&quot;: {
+      &quot;description&quot;: &quot;The same names as `bodies`.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;envelope&quot;: {
+      &quot;description&quot;: &quot;With `envelope`: the envelope body&#x27;s name.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;exporter&quot;: {
+      &quot;description&quot;: &quot;The exporter the file names, and which way up its files are known to be (`y` or `z`). Only\nfor a program whose files are known to need standing up.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;exporter_up&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;feature&quot;: {
+      &quot;description&quot;: &quot;The Import feature&#x27;s id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;features_added&quot;: {
+      &quot;description&quot;: &quot;FreeCAD only, with `history: features`: the ids of the features the rebuild added.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;uint64&quot;,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;group&quot;: {
+      &quot;description&quot;: &quot;With `folder: true`: the history folder the import&#x27;s feature went into. Only for an\nassembly&#x27;s import.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;history&quot;: {
+      &quot;description&quot;: &quot;A FreeCAD file only: `\&quot;features\&quot;` when its sketches and features were rebuilt; absent\nwhen its solids came in as one Import feature.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The feature&#x27;s name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;occurrence&quot;: {
+      &quot;description&quot;: &quot;The component&#x27;s occurrence in the active component; null when it has none.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;path&quot;: {
+      &quot;description&quot;: &quot;The file, as given.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;profile&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/ProfileReport&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;While the profiler records: the import&#x27;s share of what it recorded, as `diagnostics.profile`\nreports it.&quot;
+    },
+    &quot;rigid_members&quot;: {
+      &quot;description&quot;: &quot;How many occurrences its rigid group holds together. Only when `subcomponents` is given.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;stand_up&quot;: {
+      &quot;description&quot;: &quot;With `up: y`: the occurrence that was turned.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;subcomponents&quot;: {
+      &quot;description&quot;: &quot;How many components were made below it (an assembly&#x27;s parts and sub-assemblies). Only when\nthere are some.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;system&quot;: {
+      &quot;description&quot;: &quot;The program the file&#x27;s header names as writing it.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;transform&quot;: {
+      &quot;description&quot;: &quot;With `matrix`: the import&#x27;s placement in the active component after the move, as the design\nstores a placement: 4 rows of 4 numbers, its translation in the last row.&quot;,
+      &quot;items&quot;: {
+        &quot;items&quot;: {
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;maxItems&quot;: 4,
+        &quot;minItems&quot;: 4,
+        &quot;type&quot;: &quot;array&quot;
+      },
+      &quot;maxItems&quot;: 4,
+      &quot;minItems&quot;: 4,
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;warnings&quot;: {
+      &quot;description&quot;: &quot;What the file reader noticed and put right.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;path&quot;,
+    &quot;feature&quot;,
+    &quot;name&quot;,
+    &quot;bodies&quot;,
+    &quot;created_bodies&quot;,
+    &quot;warnings&quot;,
+    &quot;system&quot;,
+    &quot;content_sha256&quot;,
+    &quot;component&quot;,
+    &quot;component_name&quot;,
+    &quot;occurrence&quot;
+  ],
+  &quot;title&quot;: &quot;StepInserted&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/file.insert_step.html">0.42.0</a></li><li><a href="../../0.43.0/commands/file.insert_step.html">0.43.0</a></li><li><a href="../../0.48.1/commands/file.insert_step.html">0.48.1</a></li><li><a href="../../0.49.0/commands/file.insert_step.html">0.49.0</a></li><li><a href="../../0.50.0/commands/file.insert_step.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

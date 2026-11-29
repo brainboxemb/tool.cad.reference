@@ -1,0 +1,185 @@
+[
+  {
+    "id": "expr.evaluate",
+    "input": {
+      "$defs": {
+        "ExpressionText": {
+          "description": "An expression as text, or a number.",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "What `expr.evaluate` takes, as the handler reads it: see [`ExprEvaluateParams`].",
+      "properties": {
+        "expression": {
+          "$ref": "#/$defs/ExpressionText",
+          "description": "The expression: text (`25 mm`, `W / 2`, `name = 3 * W`) or a number. With unit `text`, the\ntext a text parameter would hold."
+        },
+        "kind": {
+          "default": null,
+          "description": "What it must evaluate to: `length`, `angle` or `unitless` (`number` too). Default: the\nunit's kind, or what the expression is. Not read when `unit` is `text`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "default": null,
+          "description": "The unit the answer is shown in, and what bare numbers mean: `mm`, `cm`, `m`, `in`, `ft`,\n`deg`, `rad`, `\"\"` (none) or `text` (a text parameter's text). Default: none; bare numbers\nfollow the design's length unit.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "expression"
+      ],
+      "title": "ExprEvaluateParams",
+      "type": "object"
+    },
+    "label": "Evaluate Expression",
+    "output": {
+      "$defs": {
+        "EvalKind": {
+          "description": "What an evaluated expression is.",
+          "enum": [
+            "length",
+            "angle",
+            "unitless"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "anyOf": [
+        {
+          "description": "With unit `text`: the text a text parameter would hold.",
+          "properties": {
+            "kind": {
+              "description": "Always `text`.",
+              "type": "string"
+            },
+            "ok": {
+              "description": "Always true.",
+              "type": "boolean"
+            },
+            "references": {
+              "description": "Always empty.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "text": {
+              "description": "The text, without the quotes round it.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ok",
+            "kind",
+            "text",
+            "references"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The expression evaluated.",
+          "properties": {
+            "defines": {
+              "description": "For `name = expression`: the name it would define.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "display_value": {
+              "description": "Its value in the unit asked for; with none, degrees for an angle and the value itself\notherwise.",
+              "format": "double",
+              "type": "number"
+            },
+            "kind": {
+              "$ref": "#/$defs/EvalKind",
+              "description": "What it is."
+            },
+            "ok": {
+              "description": "Always true.",
+              "type": "boolean"
+            },
+            "references": {
+              "description": "The parameters it names.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "value": {
+              "description": "Its value: mm for a length, radians for an angle.",
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "ok",
+            "value",
+            "kind",
+            "display_value",
+            "references"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The expression didn't evaluate.",
+          "properties": {
+            "defines": {
+              "description": "For `name = expression`: the name it would define.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "error": {
+              "description": "Why.",
+              "type": "string"
+            },
+            "ok": {
+              "description": "Always false.",
+              "type": "boolean"
+            },
+            "references": {
+              "description": "The parameters it names.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "ok",
+            "error",
+            "references"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "What `expr.evaluate` returns: one of three shapes.",
+      "properties": {
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "ExprEvaluated",
+      "type": "object"
+    },
+    "params": "expression, kind?: length|angle|unitless (or unit?: mm|in|deg\u2026; text: the text a text parameter would hold, as `text`) \u2192 ok, value (mm/rad), display_value, references, error"
+  }
+]

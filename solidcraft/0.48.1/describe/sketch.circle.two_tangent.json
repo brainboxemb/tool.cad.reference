@@ -1,0 +1,193 @@
+[
+  {
+    "id": "sketch.circle.two_tangent",
+    "input": {
+      "$defs": {
+        "CurveIds2": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          ],
+          "description": "Exactly 2 curves of the sketch (lines, circles or arcs), by id."
+        },
+        "Diameter": {
+          "description": "A diameter in mm.",
+          "exclusiveMaximum": 1000000000.0,
+          "exclusiveMinimum": -1000000000.0,
+          "type": "number"
+        },
+        "LengthExpr": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1000000000.0,
+              "exclusiveMinimum": -1000000000.0,
+              "type": "number"
+            },
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]",
+              "type": "string"
+            }
+          ],
+          "description": "A length: a number in the design's length unit, or an expression such as \"w / 2\" or \"30 mm\"."
+        },
+        "Point2": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMaximum": 1000000000.0,
+                "exclusiveMinimum": -1000000000.0,
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "properties": {
+                "x": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                },
+                "y": {
+                  "exclusiveMaximum": 1000000000.0,
+                  "exclusiveMinimum": -1000000000.0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "A sketch point in mm: [x, y] or {\"x\", \"y\"}."
+        },
+        "SketchTarget": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The sketch: its feature id or its name (default: the one being edited)."
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "radius"
+          ]
+        },
+        {
+          "required": [
+            "diameter"
+          ]
+        }
+      ],
+      "description": "Draw a circle tangent to two curves, with a radius or a diameter, near a point; the radius is\nheld by a dimension.",
+      "properties": {
+        "curves": {
+          "$ref": "#/$defs/CurveIds2",
+          "description": "The two curves, by id: lines, circles or arcs of the sketch."
+        },
+        "diameter": {
+          "$ref": "#/$defs/Diameter",
+          "description": "The diameter in mm, a number; used when there is no `radius`."
+        },
+        "near": {
+          "$ref": "#/$defs/Point2",
+          "description": "Which of the solutions: the circle whose centre is nearest this point, [x, y] in mm."
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LengthExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The radius: a number in mm or a length expression. Wins over `diameter`."
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SketchTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The sketch (default: the one being edited)."
+        }
+      },
+      "required": [
+        "near",
+        "curves"
+      ],
+      "title": "TwoTangentCircleParams",
+      "type": "object"
+    },
+    "label": "2-Tangent Circle",
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "What the creation commands return: what they made and the sketch's solve.",
+      "properties": {
+        "constraints": {
+          "description": "The ids of the constraints made.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "created": {
+          "description": "What it added: `{points, curves, constraints, dimensions}`."
+        },
+        "curves": {
+          "description": "The ids of the curves made.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "finished_sketch": {
+          "description": "Name of the sketch finished before this edit started.",
+          "type": "string"
+        },
+        "param_warnings": {
+          "description": "In the warn parameter-check mode: what the call's parameters got wrong.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sketch": {
+          "description": "The sketch's solve: `{solved, dof}`."
+        }
+      },
+      "required": [
+        "curves",
+        "constraints",
+        "sketch"
+      ],
+      "title": "DrawResult",
+      "type": "object"
+    },
+    "params": "curves: [two lines/circles/arcs], radius | diameter: expr, near: [x,y] (which of the solutions). Returns created: {points, curves, constraints, dimensions}: the ids of what it added (stable and never reused: usable right away in sketch.dimension, sketch.constraint.*, sketch.delete\u2026)"
+  }
+]

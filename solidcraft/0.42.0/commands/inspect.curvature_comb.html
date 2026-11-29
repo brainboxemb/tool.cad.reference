@@ -5,4 +5,299 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="inspect.curvature_comb.json">Raw command JSON</a></nav><h1>Curvature Comb Analysis</h1><p><code>inspect.curvature_comb</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>curves?: [sketch curve ids] (sketch?: id|name, default active) | edges?: [[x,y,z] points on body edges: the edge whose exact curve passes nearest] | faces?: [[x,y,z] points on faces] with count?: isoparametric curves each way (default 4; combs along the face&#x27;s iso grid); density?: teeth per curve, 2…2000 (default 40; on an edge or an iso curve exactly that many, evenly spaced along its parameter); scale?: comb length per unit curvature (default auto: the longest tooth a fifth of the combs&#x27; size); length?: a multiplier on the automatic scale, 0.01…100 (default 1; ignored with `scale`); add?: true keeps the combs shown and adds these, every comb again at one scale (with nothing picked it draws those shown again with this call&#x27;s options, or turns the analysis on with none); clear?: true turns the analysis off. Every comb of a call shares one scale, so tooth lengths compare across curves; the viewport draws them. The curvature is exact: from each sketch curve, edge curve (line, circle, ellipse, B-spline, NURBS, intersection curve) or face surface&#x27;s own derivatives, never from the display mesh; a face&#x27;s teeth are the surface&#x27;s normal curvature along each iso curve, along the surface normal. → combs: [{curve, teeth: [[foot, tip]], envelope: [tip], max_curvature, min_radius}] (those shown, with `add`), scale</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;curvature_comb&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSPECT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/inspect.curvature_comb.html">0.43.0</a></li><li><a href="../../0.45.0/commands/inspect.curvature_comb.html">0.45.0</a></li><li><a href="../../0.48.1/commands/inspect.curvature_comb.html">0.48.1</a></li><li><a href="../../0.49.0/commands/inspect.curvature_comb.html">0.49.0</a></li><li><a href="../../0.50.0/commands/inspect.curvature_comb.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="inspect.curvature_comb.json">Raw command JSON</a></nav><h1>Curvature Comb Analysis</h1><p><code>inspect.curvature_comb</code> · solidcraft 0.42.0</p><h2>Parameters</h2><pre>curves?: [sketch curve ids] (sketch?: id|name, default active) | edges?: [[x,y,z] points on body edges: the edge whose exact curve passes nearest] | faces?: [[x,y,z] points on faces] with count?: isoparametric curves each way (default 4; combs along the face&#x27;s iso grid); density?: teeth per curve, 2…2000 (default 40; on an edge or an iso curve exactly that many, evenly spaced along its parameter); scale?: comb length per unit curvature (default auto: the longest tooth a fifth of the combs&#x27; size); length?: a multiplier on the automatic scale, 0.01…100 (default 1; ignored with `scale`); add?: true keeps the combs shown and adds these, every comb again at one scale (with nothing picked it draws those shown again with this call&#x27;s options, or turns the analysis on with none); clear?: true turns the analysis off. Every comb of a call shares one scale, so tooth lengths compare across curves; the viewport draws them. The curvature is exact: from each sketch curve, edge curve (line, circle, ellipse, B-spline, NURBS, intersection curve) or face surface&#x27;s own derivatives, never from the display mesh; a face&#x27;s teeth are the surface&#x27;s normal curvature along each iso curve, along the surface normal. → combs: [{curve, teeth: [[foot, tip]], envelope: [tip], max_curvature, min_radius}] (those shown, with `add`), scale</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;curvature_comb&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;INSPECT&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;SKETCH&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/inspect.curvature_comb.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    },
+    &quot;SketchRef&quot;: {
+      &quot;description&quot;: &quot;A sketch&#x27;s feature id (a number) or its name.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;StringList&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A name, or a list of names.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Curvature combs: teeth along each curve, edge or face isocurve, each as long as the curvature\nthere times `scale`, standing out on the convex side. Give `curves`, `edges` or `faces`, or\nmore than one.&quot;,
+  &quot;properties&quot;: {
+    &quot;add&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Keep the combs shown and add these, every comb again at one scale. With nothing picked it\ndraws those shown again with this call&#x27;s options.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;clear&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Turn the analysis off.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;count&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;With `faces`: how many isoparametric curves each way (default 4; 1 to 50).&quot;,
+      &quot;exclusiveMaximum&quot;: 1000000000.0,
+      &quot;exclusiveMinimum&quot;: -1000000000.0,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;curves&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Sketch curve ids (the first 1000 are used).&quot;
+    },
+    &quot;density&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Teeth per curve (default 40; 2 to 2000).&quot;,
+      &quot;exclusiveMaximum&quot;: 1000000000.0,
+      &quot;exclusiveMinimum&quot;: -1000000000.0,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;edges&quot;: {
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+      },
+      &quot;minItems&quot;: 0,
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;faces&quot;: {
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+      },
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;length&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;A multiplier on the automatic scale (default 1; 0.01 to 100). Ignored with `scale`.&quot;,
+      &quot;maximum&quot;: 100,
+      &quot;minimum&quot;: 0.01,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;scale&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Tooth length per unit of curvature (mm²). Default, or when not above 0: the longest tooth\nis a fifth of the size of everything combed.&quot;,
+      &quot;exclusiveMaximum&quot;: 1000000000.0,
+      &quot;exclusiveMinimum&quot;: -1000000000.0,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;sketch&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/SketchRef&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The sketch the curves are in (default: the one being edited). Read only with `curves`.&quot;
+    }
+  },
+  &quot;title&quot;: &quot;CurvatureCombParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;AnalysisCleared&quot;: {
+      &quot;description&quot;: &quot;What a view analysis&#x27;s `clear` returns.&quot;,
+      &quot;properties&quot;: {
+        &quot;analysis&quot;: {
+          &quot;description&quot;: &quot;The analysis turned off.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;cleared&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;param_warnings&quot;: {
+          &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;analysis&quot;,
+        &quot;cleared&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;Comb&quot;: {
+      &quot;description&quot;: &quot;One curvature comb.&quot;,
+      &quot;properties&quot;: {
+        &quot;curve&quot;: {
+          &quot;description&quot;: &quot;What it combs: a sketch curve&#x27;s id, `edge@x,y,z` or `face@x,y,z#k` (the point given, and\nthe face&#x27;s isocurve).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;envelope&quot;: {
+          &quot;description&quot;: &quot;The teeth&#x27;s tips, in order.&quot;,
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;format&quot;: &quot;double&quot;,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;maxItems&quot;: 3,
+            &quot;minItems&quot;: 3,
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;max_curvature&quot;: {
+          &quot;description&quot;: &quot;The largest curvature along it (1/mm).&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;min_radius&quot;: {
+          &quot;description&quot;: &quot;Its smallest radius of curvature (mm); `null` when it is straight.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;teeth&quot;: {
+          &quot;description&quot;: &quot;Each tooth, from the curve out to its tip.&quot;,
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;items&quot;: {
+                &quot;format&quot;: &quot;double&quot;,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 3,
+              &quot;minItems&quot;: 3,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;maxItems&quot;: 2,
+            &quot;minItems&quot;: 2,
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;curve&quot;,
+        &quot;teeth&quot;,
+        &quot;envelope&quot;,
+        &quot;max_curvature&quot;,
+        &quot;min_radius&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;CurvatureCombs&quot;: {
+      &quot;description&quot;: &quot;The combs `inspect.curvature_comb` shows.&quot;,
+      &quot;properties&quot;: {
+        &quot;combs&quot;: {
+          &quot;description&quot;: &quot;One comb per curve, edge and face isocurve (those shown, with `add`).&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/Comb&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;param_warnings&quot;: {
+          &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;scale&quot;: {
+          &quot;description&quot;: &quot;The tooth length per unit of curvature used for every comb (mm²).&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;combs&quot;,
+        &quot;scale&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;anyOf&quot;: [
+    {
+      &quot;$ref&quot;: &quot;#/$defs/CurvatureCombs&quot;
+    },
+    {
+      &quot;$ref&quot;: &quot;#/$defs/AnalysisCleared&quot;
+    }
+  ],
+  &quot;description&quot;: &quot;What `inspect.curvature_comb` returns: the combs, or the analysis turned off.&quot;,
+  &quot;title&quot;: &quot;CurvatureCombReply&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.43.0/commands/inspect.curvature_comb.html">0.43.0</a></li><li><a href="../../0.45.0/commands/inspect.curvature_comb.html">0.45.0</a></li><li><a href="../../0.48.1/commands/inspect.curvature_comb.html">0.48.1</a></li><li><a href="../../0.49.0/commands/inspect.curvature_comb.html">0.49.0</a></li><li><a href="../../0.50.0/commands/inspect.curvature_comb.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

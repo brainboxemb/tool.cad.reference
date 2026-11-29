@@ -5,4 +5,965 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="joint.list.json">Raw command JSON</a></nav><h1>List Joints</h1><p><code>joint.list</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>quiet?, filters (a joint is kept when it passes every one given): kinds?: [types], exclude_rigid?, exclude_rigid_groups? (the rigid joints holding a component&#x27;s contents together, as an imported assembly&#x27;s placements), moving_only? (no rigid or suppressed joints), occurrences?: [id|name] (an end at one of them or inside one; dof narrowed to them too); dof_free_only? (dof lists only occurrences that can still move); summary? → joints (type, occurrences, values, limits, offset_xy: [x,y] in mm; expressions: {offset_x?, offset_y?, offset?, angle?, values?} when they were typed as expressions), origins, links, degrees of freedom, conflicts, floating: [{occurrences, joints}] (joint chains joined to nothing grounded: the solver places none of them, so driving them moves nothing), omitted?: {joints, by_type, floating, dof} (what the filters left out), summary?: {joints, by_type, suppressed, rigid_groups: [{component, name, joints, members}] (the 20 largest), more_rigid_groups?: {groups, joints}}</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;list&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/joint.list.html">0.42.0</a></li><li><a href="../../0.43.0/commands/joint.list.html">0.43.0</a></li><li><a href="../../0.45.0/commands/joint.list.html">0.45.0</a></li><li><a href="../../0.49.0/commands/joint.list.html">0.49.0</a></li><li><a href="../../0.50.0/commands/joint.list.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="joint.list.json">Raw command JSON</a></nav><h1>List Joints</h1><p><code>joint.list</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>quiet?, filters (a joint is kept when it passes every one given): kinds?: [types], exclude_rigid?, exclude_rigid_groups? (the rigid joints holding a component&#x27;s contents together, as an imported assembly&#x27;s placements), moving_only? (no rigid or suppressed joints), occurrences?: [id|name] (an end at one of them or inside one; dof narrowed to them too); dof_free_only? (dof lists only occurrences that can still move); summary? → joints (type, occurrences, values, limits, offset_xy: [x,y] in mm; expressions: {offset_x?, offset_y?, offset?, angle?, values?} when they were typed as expressions), origins, links, degrees of freedom, conflicts, floating: [{occurrences, joints}] (joint chains joined to nothing grounded: the solver places none of them, so driving them moves nothing), omitted?: {joints, by_type, floating, dof} (what the filters left out), summary?: {joints, by_type, suppressed, rigid_groups: [{component, name, joints, members}] (the 20 largest), more_rigid_groups?: {groups, joints}}</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;list&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/joint.list.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;JointType&quot;: {
+      &quot;description&quot;: &quot;A joint&#x27;s type: rigid, revolute (turns), slider (slides), cylindrical (both), pin_slot, planar or ball; or a relation that ties only some directions or points, made where the parts are: parallel, perpendicular, angle, point_on_plane, point_on_line or line_on_plane. Case, spaces, `_` and `-` are ignored, and rotate, slide, square, point_on_face, point_on_axis and line_on_face are also taken.&quot;,
+      &quot;examples&quot;: [
+        &quot;rigid&quot;,
+        &quot;revolute&quot;,
+        &quot;slider&quot;,
+        &quot;cylindrical&quot;,
+        &quot;pin_slot&quot;,
+        &quot;planar&quot;,
+        &quot;ball&quot;,
+        &quot;parallel&quot;,
+        &quot;perpendicular&quot;,
+        &quot;angle&quot;,
+        &quot;point_on_plane&quot;,
+        &quot;point_on_line&quot;,
+        &quot;line_on_plane&quot;,
+        &quot;rotate&quot;,
+        &quot;slide&quot;,
+        &quot;square&quot;,
+        &quot;point_on_face&quot;,
+        &quot;point_on_axis&quot;,
+        &quot;line_on_face&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;OccurrenceKey&quot;: {
+      &quot;description&quot;: &quot;An occurrence by id or name (0 or `root`: the root), or the name of a component: its first occurrence.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;List the joints, motion links and joint origins, with the solve. With no filter every joint is\nlisted, as always; the filters keep a joint only when it passes all of them, and `omitted` then\ncounts what they left out.&quot;,
+  &quot;properties&quot;: {
+    &quot;dof_free_only&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;In `dof`, list only the occurrences that can still move (dof above 0); `omitted.dof`\ncounts the others. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;exclude_rigid&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Leave out every rigid joint. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;exclude_rigid_groups&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Leave out the rigid joints that hold a component&#x27;s contents together (an imported\nassembly&#x27;s placements: both ends inside the same component other than the root, as\n`component.unlock` removes them). Rigid joints between top-level parts stay. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;kinds&quot;: {
+      &quot;description&quot;: &quot;Keep only joints of these types (as the reply&#x27;s `type` names them). Default: every type.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/JointType&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;moving_only&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Keep only joints that let something move: leave out rigid joints and suppressed joints (a\nsuppressed joint places nothing). Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;occurrences&quot;: {
+      &quot;description&quot;: &quot;Keep only joints with an end at one of these occurrences (by id or name) or at an\noccurrence placed inside one, at any depth (a component placed twice shares its contents,\nso they count for both); `dof` then lists only those occurrences. The root (0) matches\nonly joints on the root itself. Default: every joint.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/OccurrenceKey&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;quiet&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Leave out `dof` and `fixed` in the reply. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;summary&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Add `summary`: every joint counted by type, the suppressed ones, and the rigid joints that\nhold components&#x27; contents, one row per component. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;title&quot;: &quot;ListJointsParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;CamLift&quot;: {
+      &quot;description&quot;: &quot;A cam&#x27;s follower travel over one turn of the cam.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;max&quot;: {
+          &quot;description&quot;: &quot;Its highest value.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;min&quot;: {
+          &quot;description&quot;: &quot;The follower&#x27;s lowest value, in `unit`.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;rise&quot;: {
+          &quot;description&quot;: &quot;`max` less `min`.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;unit&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/ValueUnit&quot;,
+          &quot;description&quot;: &quot;`deg` for an oscillating follower, `mm` for a translating one.&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;min&quot;,
+        &quot;max&quot;,
+        &quot;rise&quot;,
+        &quot;unit&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;Coupling&quot;: {
+      &quot;description&quot;: &quot;What the link&#x27;s ratio is worked out from: `type` is gear (ra, rb, internal?, reverse?), rack_pinion (radius, reverse?), screw (pitch, reverse?) or cam (profile, follower, tip?, reverse?), with the keys that type holds.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;type&quot;: {
+          &quot;enum&quot;: [
+            &quot;gear&quot;,
+            &quot;rack_pinion&quot;,
+            &quot;screw&quot;,
+            &quot;cam&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;type&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;FloatingChain&quot;: {
+      &quot;description&quot;: &quot;Joints joined to nothing grounded, which the solver places none of.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;joints&quot;: {
+          &quot;description&quot;: &quot;Its joints, by name. Driving them moves nothing.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;occurrences&quot;: {
+          &quot;description&quot;: &quot;The chain&#x27;s occurrences, by name.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;occurrences&quot;,
+        &quot;joints&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;JointExpressions&quot;: {
+      &quot;description&quot;: &quot;The expressions a joint&#x27;s numbers follow, over the design&#x27;s parameters.&quot;,
+      &quot;properties&quot;: {
+        &quot;angle&quot;: {
+          &quot;description&quot;: &quot;The angle&#x27;s expression.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;limits&quot;: {
+          &quot;description&quot;: &quot;The expressions of each value&#x27;s limits by index, as `[minimum, maximum]`, `null` for an\nend that is a number.&quot;,
+          &quot;items&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: [
+                &quot;string&quot;,
+                &quot;null&quot;
+              ]
+            },
+            &quot;maxItems&quot;: 2,
+            &quot;minItems&quot;: 2,
+            &quot;type&quot;: &quot;array&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;offset&quot;: {
+          &quot;description&quot;: &quot;The offset&#x27;s expression.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;offset_x&quot;: {
+          &quot;description&quot;: &quot;The lateral x offset&#x27;s expression.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;offset_y&quot;: {
+          &quot;description&quot;: &quot;The lateral y offset&#x27;s expression.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;values&quot;: {
+          &quot;description&quot;: &quot;The expression of each value by index, `null` for a value that is a number.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: [
+              &quot;string&quot;,
+              &quot;null&quot;
+            ]
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;JointFrame&quot;: {
+      &quot;description&quot;: &quot;A joint origin&#x27;s frame in the world.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;origin&quot;: {
+          &quot;description&quot;: &quot;The origin [x, y, z], in mm.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;z&quot;: {
+          &quot;description&quot;: &quot;The z axis [x, y, z].&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;origin&quot;,
+        &quot;z&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;JointKindName&quot;: {
+      &quot;description&quot;: &quot;A joint&#x27;s type as the replies name it.&quot;,
+      &quot;enum&quot;: [
+        &quot;rigid&quot;,
+        &quot;revolute&quot;,
+        &quot;slider&quot;,
+        &quot;cylindrical&quot;,
+        &quot;pin_slot&quot;,
+        &quot;planar&quot;,
+        &quot;ball&quot;,
+        &quot;parallel&quot;,
+        &quot;perpendicular&quot;,
+        &quot;angle&quot;,
+        &quot;point_on_plane&quot;,
+        &quot;point_on_line&quot;,
+        &quot;line_on_plane&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;JointProblem&quot;: {
+      &quot;description&quot;: &quot;A joint the solve reports: its id, name and why.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;joint&quot;: {
+          &quot;description&quot;: &quot;The joint, by id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;The joint&#x27;s name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;why&quot;: {
+          &quot;description&quot;: &quot;Why it conflicts or could not be applied.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;joint&quot;,
+        &quot;name&quot;,
+        &quot;why&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;JointSummary&quot;: {
+      &quot;description&quot;: &quot;Every joint in a few numbers, for an assembly too large to read row by row.&quot;,
+      &quot;properties&quot;: {
+        &quot;by_type&quot;: {
+          &quot;additionalProperties&quot;: {
+            &quot;format&quot;: &quot;uint&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;description&quot;: &quot;How many of each type (as `type` names them).&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;joints&quot;: {
+          &quot;description&quot;: &quot;How many joints there are.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;more_rigid_groups&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/MoreRigidGroups&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The components past the first 20 in `rigid_groups`, counted. Left out when there are none.&quot;
+        },
+        &quot;rigid_groups&quot;: {
+          &quot;description&quot;: &quot;The rigid joints that hold components&#x27; contents together (an imported assembly&#x27;s\nplacements), one row per component: the innermost component holding both ends of each.\nThe largest first, at most 20.&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/RigidGroupSummary&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;suppressed&quot;: {
+          &quot;description&quot;: &quot;How many are suppressed.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;joints&quot;,
+        &quot;by_type&quot;,
+        &quot;suppressed&quot;,
+        &quot;rigid_groups&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;LinkInfo&quot;: {
+      &quot;description&quot;: &quot;A motion link, as `joint.list` and `joint.inspect` give it: b&#x27;s value follows a&#x27;s.&quot;,
+      &quot;properties&quot;: {
+        &quot;a&quot;: {
+          &quot;description&quot;: &quot;The driving joint, by id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;b&quot;: {
+          &quot;description&quot;: &quot;The driven joint, by id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;coupling&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/Coupling&quot;,
+          &quot;description&quot;: &quot;What the ratio is worked out from, for a gear, a rack and pinion, a screw or a cam.&quot;
+        },
+        &quot;error&quot;: {
+          &quot;description&quot;: &quot;Why the coupling can&#x27;t be worked out now.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;ia&quot;: {
+          &quot;description&quot;: &quot;The driving value&#x27;s index.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;ib&quot;: {
+          &quot;description&quot;: &quot;The driven value&#x27;s index.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;lift&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/CamLift&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;A cam&#x27;s follower travel: `null` when its table is not whole (a hand-edited file). Only for\na cam.&quot;
+        },
+        &quot;offset&quot;: {
+          &quot;description&quot;: &quot;In b&#x27;s units (`unit`).&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;ratio&quot;: {
+          &quot;description&quot;: &quot;b&#x27;s units per a&#x27;s, per degree: b = ratio · a + offset. A cam has a `lift` instead.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: [
+            &quot;number&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;unit&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/ValueUnit&quot;,
+          &quot;description&quot;: &quot;b&#x27;s unit.&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;a&quot;,
+        &quot;ia&quot;,
+        &quot;b&quot;,
+        &quot;ib&quot;,
+        &quot;offset&quot;,
+        &quot;unit&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ListedJoint&quot;: {
+      &quot;description&quot;: &quot;A joint as `joint.list` gives it.&quot;,
+      &quot;properties&quot;: {
+        &quot;a&quot;: {
+          &quot;description&quot;: &quot;Side a&#x27;s occurrence, by id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;b&quot;: {
+          &quot;description&quot;: &quot;Side b&#x27;s occurrence, by id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;constraint&quot;: {
+          &quot;description&quot;: &quot;The assembly constraint the joint was made as (mate, flush…). Left out for a joint made\nas a joint.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;expressions&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/JointExpressions&quot;,
+          &quot;description&quot;: &quot;The expressions the joint follows. Left out when it has none.&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;flip&quot;: {
+          &quot;description&quot;: &quot;Whether b&#x27;s z lies along a&#x27;s.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;frame_a&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/JointFrame&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;Side a&#x27;s frame in the world, `null` when its origin is lost.&quot;
+        },
+        &quot;frame_b&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/JointFrame&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;Side b&#x27;s frame in the world, `null` when its origin is lost.&quot;
+        },
+        &quot;id&quot;: {
+          &quot;description&quot;: &quot;The joint, by id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;Its name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;offset&quot;: {
+          &quot;description&quot;: &quot;The distance from a&#x27;s frame to b&#x27;s along z, in mm.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        &quot;offset_xy&quot;: {
+          &quot;description&quot;: &quot;The offsets along a&#x27;s frame x and y, in mm, before the joint&#x27;s motion.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;suppressed&quot;: {
+          &quot;description&quot;: &quot;Whether the joint is suppressed (it places nothing).&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;type&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/JointKindName&quot;,
+          &quot;description&quot;: &quot;Its type.&quot;
+        },
+        &quot;values&quot;: {
+          &quot;description&quot;: &quot;Its values as the solver places them (after motion links), with their limits.&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/NamedValue&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;visible&quot;: {
+          &quot;description&quot;: &quot;Whether the joint is shown in the viewport.&quot;,
+          &quot;type&quot;: &quot;boolean&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;type&quot;,
+        &quot;a&quot;,
+        &quot;b&quot;,
+        &quot;values&quot;,
+        &quot;flip&quot;,
+        &quot;offset&quot;,
+        &quot;offset_xy&quot;,
+        &quot;suppressed&quot;,
+        &quot;visible&quot;,
+        &quot;frame_a&quot;,
+        &quot;frame_b&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ListedOrigin&quot;: {
+      &quot;description&quot;: &quot;A named joint origin.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;Its name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;occurrence&quot;: {
+          &quot;description&quot;: &quot;The occurrence it is on, by id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;name&quot;,
+        &quot;occurrence&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ListedRigidGroup&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;A rigid group as `joint.list` gives it.&quot;,
+      &quot;properties&quot;: {
+        &quot;component&quot;: {
+          &quot;description&quot;: &quot;The import&#x27;s component; `component.unlock` on it releases the parts.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;id&quot;: {
+          &quot;description&quot;: &quot;Its id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;members&quot;: {
+          &quot;description&quot;: &quot;How many occurrences it holds.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;Its name: the component&#x27;s when it was made.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;component&quot;,
+        &quot;members&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;MoreRigidGroups&quot;: {
+      &quot;description&quot;: &quot;The smaller rigid groups a summary counts instead of listing.&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;groups&quot;: {
+          &quot;description&quot;: &quot;How many components.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;joints&quot;: {
+          &quot;description&quot;: &quot;How many rigid joints they hold between them.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;groups&quot;,
+        &quot;joints&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;NamedValue&quot;: {
+      &quot;description&quot;: &quot;One of a joint&#x27;s values, as `joint.list` gives it (rounded for reading).&quot;,
+      &quot;properties&quot;: {
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;limits&quot;: {
+          &quot;description&quot;: &quot;Its limits [min, max] in `unit`, or `null` for none.&quot;,
+          &quot;items&quot;: {
+            &quot;format&quot;: &quot;double&quot;,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;The coordinate&#x27;s name (angle, distance, slide, …).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;unit&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/ValueUnit&quot;,
+          &quot;description&quot;: &quot;`deg` for an angle, `mm` for a distance.&quot;
+        },
+        &quot;value&quot;: {
+          &quot;description&quot;: &quot;Its value, in `unit`.&quot;,
+          &quot;format&quot;: &quot;double&quot;,
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;name&quot;,
+        &quot;value&quot;,
+        &quot;unit&quot;,
+        &quot;limits&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;OccurrenceDof&quot;: {
+      &quot;description&quot;: &quot;The degrees of freedom one occurrence keeps (6 free, 0 fixed).&quot;,
+      &quot;properties&quot;: {
+        &quot;dof&quot;: {
+          &quot;description&quot;: &quot;Its remaining degrees of freedom.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;occurrence&quot;: {
+          &quot;description&quot;: &quot;The occurrence, by id (0 is the root).&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;occurrence&quot;,
+        &quot;dof&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;Omitted&quot;: {
+      &quot;description&quot;: &quot;The rows a filter left out of a reply, counted so that a caller knows they are there.&quot;,
+      &quot;properties&quot;: {
+        &quot;by_type&quot;: {
+          &quot;additionalProperties&quot;: {
+            &quot;format&quot;: &quot;uint&quot;,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;description&quot;: &quot;Those joints by type (as `type` names them).&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;dof&quot;: {
+          &quot;description&quot;: &quot;How many occurrences were left out of `dof`.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;floating&quot;: {
+          &quot;description&quot;: &quot;How many floating chains were left out.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;joints&quot;: {
+          &quot;description&quot;: &quot;How many joints were left out.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      },
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;RigidGroupSummary&quot;: {
+      &quot;description&quot;: &quot;The rigid joints holding one component&#x27;s contents together.&quot;,
+      &quot;properties&quot;: {
+        &quot;component&quot;: {
+          &quot;description&quot;: &quot;The component, by id.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;joints&quot;: {
+          &quot;description&quot;: &quot;How many rigid joints hold its contents.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;members&quot;: {
+          &quot;description&quot;: &quot;How many occurrences they tie together.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;Its name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;component&quot;,
+        &quot;name&quot;,
+        &quot;joints&quot;,
+        &quot;members&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ValueUnit&quot;: {
+      &quot;description&quot;: &quot;The unit of a joint value.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;const&quot;: &quot;deg&quot;,
+          &quot;description&quot;: &quot;Degrees: an angle.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;mm&quot;,
+          &quot;description&quot;: &quot;Millimetres: a distance.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `joint.list` returns: the solve, then every joint, motion link and joint origin.&quot;,
+  &quot;properties&quot;: {
+    &quot;conflicts&quot;: {
+      &quot;description&quot;: &quot;The joints that disagree with the placement found through others.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/JointProblem&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;dof&quot;: {
+      &quot;description&quot;: &quot;Each occurrence&#x27;s remaining degrees of freedom (6 free, 0 fixed). Left out with `quiet`.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/OccurrenceDof&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;errors&quot;: {
+      &quot;description&quot;: &quot;The joints that could not be applied (a lost origin, an expression that no longer works).&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/JointProblem&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;fixed&quot;: {
+      &quot;description&quot;: &quot;The occurrences fixed in place (grounded, or the root), by id. Left out with `quiet`.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;uint64&quot;,
+        &quot;minimum&quot;: 0,
+        &quot;type&quot;: &quot;integer&quot;
+      },
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;floating&quot;: {
+      &quot;description&quot;: &quot;Joint chains joined to nothing grounded (with a joint filter, only the chains holding a\njoint it keeps).&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/FloatingChain&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;joints&quot;: {
+      &quot;description&quot;: &quot;Every joint.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/ListedJoint&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;links&quot;: {
+      &quot;description&quot;: &quot;Every motion link, by its index.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/LinkInfo&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;omitted&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/Omitted&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;What the filters left out. Left out when nothing was.&quot;
+    },
+    &quot;origins&quot;: {
+      &quot;description&quot;: &quot;Every named joint origin.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/ListedOrigin&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;rigid_groups&quot;: {
+      &quot;description&quot;: &quot;Every rigid group: the parts an import placed, held where they are in their parents, one\nrow however many parts it holds. Absent when there are none.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/ListedRigidGroup&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;summary&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/JointSummary&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Every joint in a few numbers, with `summary`.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;conflicts&quot;,
+    &quot;errors&quot;,
+    &quot;joints&quot;,
+    &quot;links&quot;,
+    &quot;origins&quot;,
+    &quot;floating&quot;
+  ],
+  &quot;title&quot;: &quot;ListJointsResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/joint.list.html">0.42.0</a></li><li><a href="../../0.43.0/commands/joint.list.html">0.43.0</a></li><li><a href="../../0.45.0/commands/joint.list.html">0.45.0</a></li><li><a href="../../0.49.0/commands/joint.list.html">0.49.0</a></li><li><a href="../../0.50.0/commands/joint.list.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

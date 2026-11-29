@@ -5,4 +5,206 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="config.row.json">Raw command JSON</a></nav><h1>Configuration Row</h1><p><code>config.row</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>name (a row&#x27;s name, or its id from config.table); from? (row to copy, by name or id; default current values); values?: {column key: expression, suppression, material name, appearance name or Look object}; rename?; delete?: bool</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;configuration_table&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/config.row.html">0.42.0</a></li><li><a href="../../0.45.0/commands/config.row.html">0.45.0</a></li><li><a href="../../0.48.1/commands/config.row.html">0.48.1</a></li><li><a href="../../0.49.0/commands/config.row.html">0.49.0</a></li><li><a href="../../0.50.0/commands/config.row.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="config.row.json">Raw command JSON</a></nav><h1>Configuration Row</h1><p><code>config.row</code> · solidcraft 0.43.0</p><h2>Parameters</h2><pre>name (a row&#x27;s name, or its id from config.table); from? (row to copy, by name or id; default current values); values?: {column key: expression, suppression, material name, appearance name or Look object}; rename?; delete?: bool</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;configuration_table&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/config.row.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;RowRef&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A configuration row: its name, or its id as `config.table` lists it.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Add a row to the configuration table, change one, rename it or delete it. A new row starts\nfrom `from`&#x27;s cells, or the design&#x27;s current values; `values` then sets cells. Rows are checked\nagainst the table&#x27;s rules, and a parameter value against the parameters it drives, before\nanything changes. The design keeps its active row&#x27;s values until a row is activated. One undo\nstep.&quot;,
+  &quot;properties&quot;: {
+    &quot;delete&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Delete the row instead; `from`, `values` and `rename` are then not used. The last row can&#x27;t\nbe deleted while the table has rules. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;from&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/RowRef&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A row to copy the cells of, by name or id. Default: the row&#x27;s own cells, or the design&#x27;s\ncurrent values for a new row.&quot;
+    },
+    &quot;name&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;maxLength&quot;: 128,
+          &quot;minLength&quot;: 1,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The row, by name (1 to 128 bytes once spaces at either end are dropped) or by id. A name the\ntable doesn&#x27;t have adds a row (at most 2000); an id must be one of its rows.&quot;
+    },
+    &quot;rename&quot;: {
+      &quot;description&quot;: &quot;A new name for the row, which must exist: 1 to 128 bytes once spaces at either end are\ndropped, not another row&#x27;s.&quot;,
+      &quot;maxLength&quot;: 128,
+      &quot;minLength&quot;: 1,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;values&quot;: {
+      &quot;additionalProperties&quot;: {
+        &quot;type&quot;: [
+          &quot;string&quot;,
+          &quot;boolean&quot;,
+          &quot;number&quot;,
+          &quot;object&quot;
+        ]
+      },
+      &quot;description&quot;: &quot;Cells to set, by column key as `config.table` lists it (`param:W`, `suppress:Block`, `material:Body1`…), or by a parameter&#x27;s or a suppressed feature&#x27;s name. A cell is an expression for a parameter, true or false (suppressed) for a feature, a material&#x27;s name for a material column, and a look&#x27;s name or a look object for a look column; at most 4096 bytes. Each key must be a column the table has.&quot;,
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;name&quot;
+  ],
+  &quot;title&quot;: &quot;ConfigRowEditParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;ConfigTableRow&quot;: {
+      &quot;description&quot;: &quot;One row of the table.&quot;,
+      &quot;properties&quot;: {
+        &quot;id&quot;: {
+          &quot;description&quot;: &quot;Its fixed id: a rename keeps it.&quot;,
+          &quot;format&quot;: &quot;uint64&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;name&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;values&quot;: {
+          &quot;additionalProperties&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;description&quot;: &quot;Its cell for each column, by column key.&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;values&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ConfigTarget&quot;: {
+      &quot;description&quot;: &quot;One column of the table.&quot;,
+      &quot;properties&quot;: {
+        &quot;key&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;label&quot;: {
+          &quot;description&quot;: &quot;What to show for it, such as `Component: Bracket`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;target&quot;: {
+          &quot;description&quot;: &quot;What it drives, as the design file saves it.&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;key&quot;,
+        &quot;label&quot;,
+        &quot;target&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `config.table` and `config.rules` return.&quot;,
+  &quot;properties&quot;: {
+    &quot;active&quot;: {
+      &quot;description&quot;: &quot;The active row&#x27;s name, or `null`.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;columns&quot;: {
+      &quot;description&quot;: &quot;Each column&#x27;s key: `param:&lt;name&gt;`, `suppress:&lt;feature&gt;`, or a material or appearance\ncolumn&#x27;s.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;matches&quot;: {
+      &quot;description&quot;: &quot;Whether the design still has the active row&#x27;s values.&quot;,
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;rows&quot;: {
+      &quot;description&quot;: &quot;The rows, in order.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/ConfigTableRow&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;rules&quot;: {
+      &quot;description&quot;: &quot;The rules, in the order they run: `{id, name, enabled, condition, effect}` each.&quot;,
+      &quot;items&quot;: true,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;style_error&quot;: {
+      &quot;description&quot;: &quot;Why the style columns&#x27; state couldn&#x27;t be worked out.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;style_status&quot;: {
+      &quot;description&quot;: &quot;Each style column&#x27;s state, when it could be worked out.&quot;,
+      &quot;items&quot;: true,
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;targets&quot;: {
+      &quot;description&quot;: &quot;Each column: its key, a label to show, and what it drives.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/ConfigTarget&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;columns&quot;,
+    &quot;targets&quot;,
+    &quot;rows&quot;,
+    &quot;rules&quot;,
+    &quot;active&quot;,
+    &quot;matches&quot;,
+    &quot;style_status&quot;,
+    &quot;style_error&quot;
+  ],
+  &quot;title&quot;: &quot;ConfigTableReply&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/config.row.html">0.42.0</a></li><li><a href="../../0.45.0/commands/config.row.html">0.45.0</a></li><li><a href="../../0.48.1/commands/config.row.html">0.48.1</a></li><li><a href="../../0.49.0/commands/config.row.html">0.49.0</a></li><li><a href="../../0.50.0/commands/config.row.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

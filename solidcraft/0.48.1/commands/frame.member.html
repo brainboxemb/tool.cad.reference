@@ -5,4 +5,1917 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="frame.member.json">Raw command JSON</a></nav><h1>Frame Member</h1><p><code>frame.member</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>sketch?: the frame sketch (id or name; 2D or 3D); lines?: [curve ids] (one member each; default: every straight line drawn in the sketch: not construction, not projected or otherwise linked, not of no length); pairs?: [{a, b}] (one straight member from point a to point b each, after the lines&#x27; members, found again whenever the design changes; a and b are point references: {vertex: [x,y,z]}, {sketch, point} (a 3D sketch node as `wire:index`), {construct_point: name}, a snap point or the origin, as saved ({type, …}) too; typed coordinates are not points here; each pair is named pair1, pair2… and a pair&#x27;s id is never given again; Edit Feature gives back the pairs it keeps with their `id` and `next_pair`, and an `id` without `next_pair` is refused); give `sketch`, `pairs` or both; profile: {kind: bar|round_bar|rect_tube|round_tube|angle|channel|i_beam, …its dimensions: each a number in the design&#x27;s units or a length expression over its parameters (&quot;tube_wall&quot;, &quot;2 in&quot;); a channel&#x27;s flange_slope is an angle (a number of degrees)} (frame.profile.list gives each kind&#x27;s dimensions and an example; dimensions left out take defaults from the profile&#x27;s size) | {size: a standard steel size by name, such as &quot;RSC 203x89&quot;, &quot;PFC 200x90x30&quot;, &quot;RSA 50x50x5&quot;, &quot;SHS 100x100x5&quot;, &quot;RHS 200x100x6.3&quot; or &quot;CHS 42.4x3.2&quot; (frame.profile.list lists them), alone: it brings its dimensions} | profile_sketch: a sketch whose profile is the section, in its own x and y around its origin, with profiles?: picks as solid.extrude takes them (default: its material, nested loops alternating, so two circles make a tube); anchor?: origin|center|centroid|top_left|top|top_right|left|right|bottom_left|bottom|bottom_right (the profile point that sits on each line, default origin); locate?: [x,y] (the profile point that sits on each line, in mm from the profile&#x27;s own origin: a bar&#x27;s or an angle&#x27;s bottom-left corner, a channel&#x27;s web back at mid-height, the centre of other profiles; takes precedence over `anchor` and keeps the member attached at that point when the profile size changes); corner?: auto|none|mitre|butt (how members ending at one point are cut; default none); flip?: bool (a butt&#x27;s other member runs through); fit_ends?: bool (fit free ends to earlier Frame Members&#x27; tubes; default false); coped?: bool (cut every butt joint to the other tube&#x27;s real shape, radii kept: butts, ends on a tube&#x27;s middle, crossings, overlaps and fitted ends, mitres left as they are; not under none; default false; an older `coped_butt`, the frame&#x27;s or an override&#x27;s, reads as butt with coped); corners?: [{members: [2 to 1000 line or pair ids, or {line}], kind: auto|none|mitre|butt, gap?: length expr}] (that corner&#x27;s, crossing&#x27;s or overlap&#x27;s own type, and its own weld gap; the members in order: the first runs through a butt, or stays whole at a crossing or overlap, and of three or more the first two make the corner; an older script&#x27;s `corner` reads as `kind`, and its `flip` is saved as the order today&#x27;s rules give with the first two swapped; an overlap takes no gap); gap?: length expr (the weld gap at every welded end, 0…1000 mm, default 0: each mitre plane half of it back, a butting or fitted end, a crossing&#x27;s pieces&#x27; included, that far off the member it meets; through members keep their length, overlaps are notched without it); angle?: angle expr (the profile turned about the line; default 0: its y as near world up as the line allows, a vertical member&#x27;s x along world X); mirror?: bool (the profile mirrored across its y axis); name?; body_name? (what the members are named after, then numbered: `Rail`, `Rail (2)`…; default the size&#x27;s name, `RSC 203x89`, the profile&#x27;s description, `Rect Tube 40x40x3`, or the profile sketch&#x27;s name); names?: {line or pair id: name} (names to keep, as Edit Feature keeps them). One body per line or pair, from its start to its end; each member keeps its name when other lines or pairs are added or deleted. Returns the feature and the bodies it made</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;frame_member&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;CREATE&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;WELDMENTS&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/frame.member.html">0.42.0</a></li><li><a href="../../0.43.0/commands/frame.member.html">0.43.0</a></li><li><a href="../../0.45.0/commands/frame.member.html">0.45.0</a></li><li><a href="../../0.49.0/commands/frame.member.html">0.49.0</a></li><li><a href="../../0.50.0/commands/frame.member.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="frame.member.json">Raw command JSON</a></nav><h1>Frame Member</h1><p><code>frame.member</code> · solidcraft 0.48.1</p><h2>Parameters</h2><pre>sketch?: the frame sketch (id or name; 2D or 3D); lines?: [curve ids] (one member each; default: every straight line drawn in the sketch: not construction, not projected or otherwise linked, not of no length); pairs?: [{a, b}] (one straight member from point a to point b each, after the lines&#x27; members, found again whenever the design changes; a and b are point references: {vertex: [x,y,z]}, {sketch, point} (a 3D sketch node as `wire:index`), {construct_point: name}, a snap point or the origin, as saved ({type, …}) too; typed coordinates are not points here; each pair is named pair1, pair2… and a pair&#x27;s id is never given again; Edit Feature gives back the pairs it keeps with their `id` and `next_pair`, and an `id` without `next_pair` is refused); give `sketch`, `pairs` or both; profile: {kind: bar|round_bar|rect_tube|round_tube|angle|channel|i_beam, …its dimensions: each a number in the design&#x27;s units or a length expression over its parameters (&quot;tube_wall&quot;, &quot;2 in&quot;); a channel&#x27;s flange_slope is an angle (a number of degrees)} (frame.profile.list gives each kind&#x27;s dimensions and an example; dimensions left out take defaults from the profile&#x27;s size) | {size: a standard steel size by name, such as &quot;RSC 203x89&quot;, &quot;PFC 200x90x30&quot;, &quot;RSA 50x50x5&quot;, &quot;SHS 100x100x5&quot;, &quot;RHS 200x100x6.3&quot; or &quot;CHS 42.4x3.2&quot; (frame.profile.list lists them), alone: it brings its dimensions} | profile_sketch: a sketch whose profile is the section, in its own x and y around its origin, with profiles?: picks as solid.extrude takes them (default: its material, nested loops alternating, so two circles make a tube); anchor?: origin|center|centroid|top_left|top|top_right|left|right|bottom_left|bottom|bottom_right (the profile point that sits on each line, default origin); locate?: [x,y] (the profile point that sits on each line, in mm from the profile&#x27;s own origin: a bar&#x27;s or an angle&#x27;s bottom-left corner, a channel&#x27;s web back at mid-height, the centre of other profiles; takes precedence over `anchor` and keeps the member attached at that point when the profile size changes); corner?: auto|none|mitre|butt (how members ending at one point are cut; default none); flip?: bool (a butt&#x27;s other member runs through); fit_ends?: bool (fit free ends to earlier Frame Members&#x27; tubes; default false); coped?: bool (cut every butt joint to the other tube&#x27;s real shape, radii kept: butts, ends on a tube&#x27;s middle, crossings, overlaps and fitted ends, mitres left as they are; not under none; default false; an older `coped_butt`, the frame&#x27;s or an override&#x27;s, reads as butt with coped); corners?: [{members: [2 to 1000 line or pair ids, or {line}], kind: auto|none|mitre|butt, gap?: length expr}] (that corner&#x27;s, crossing&#x27;s or overlap&#x27;s own type, and its own weld gap; the members in order: the first runs through a butt, or stays whole at a crossing or overlap, and of three or more the first two make the corner; an older script&#x27;s `corner` reads as `kind`, and its `flip` is saved as the order today&#x27;s rules give with the first two swapped; an overlap takes no gap); gap?: length expr (the weld gap at every welded end, 0…1000 mm, default 0: each mitre plane half of it back, a butting or fitted end, a crossing&#x27;s pieces&#x27; included, that far off the member it meets; through members keep their length, overlaps are notched without it); angle?: angle expr (the profile turned about the line; default 0: its y as near world up as the line allows, a vertical member&#x27;s x along world X); mirror?: bool (the profile mirrored across its y axis); name?; body_name? (what the members are named after, then numbered: `Rail`, `Rail (2)`…; default the size&#x27;s name, `RSC 203x89`, the profile&#x27;s description, `Rect Tube 40x40x3`, or the profile sketch&#x27;s name); names?: {line or pair id: name} (names to keep, as Edit Feature keeps them). One body per line or pair, from its start to its end; each member keeps its name when other lines or pairs are added or deleted. Returns the feature and the bodies it made</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;frame_member&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;CREATE&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;WELDMENTS&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/frame.member.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;AnchorParam&quot;: {
+      &quot;description&quot;: &quot;The profile point that is placed: its origin (the default; a built-in profile&#x27;s centre), `center` (its bounding box&#x27;s centre), `centroid`, or a corner or edge middle of its bounding box.&quot;,
+      &quot;enum&quot;: [
+        &quot;origin&quot;,
+        &quot;center&quot;,
+        &quot;centroid&quot;,
+        &quot;top_left&quot;,
+        &quot;top&quot;,
+        &quot;top_right&quot;,
+        &quot;left&quot;,
+        &quot;right&quot;,
+        &quot;bottom_left&quot;,
+        &quot;bottom&quot;,
+        &quot;bottom_right&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;AngleExpr&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;maxLength&quot;: 4096,
+          &quot;minLength&quot;: 1,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;An angle: a number of degrees, or an expression such as \&quot;30 deg\&quot; or \&quot;a / 2\&quot;.&quot;
+    },
+    &quot;CornerParam&quot;: {
+      &quot;description&quot;: &quot;How members ending at one point are cut.&quot;,
+      &quot;enum&quot;: [
+        &quot;auto&quot;,
+        &quot;none&quot;,
+        &quot;mitre&quot;,
+        &quot;butt&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;CornersParam&quot;: {
+      &quot;description&quot;: &quot;Corners, crossings and overlaps finished their own way: the 2 to 1000 members that meet there (lines&#x27; or pairs&#x27; ids), in order (the first runs through, or stays whole), and the corner type. An older script&#x27;s `corner` reads as `kind`, and its `flip` is saved as today&#x27;s order with the first two swapped.&quot;,
+      &quot;items&quot;: {
+        &quot;anyOf&quot;: [
+          {
+            &quot;not&quot;: {
+              &quot;required&quot;: [
+                &quot;corner&quot;
+              ]
+            },
+            &quot;required&quot;: [
+              &quot;kind&quot;
+            ]
+          },
+          {
+            &quot;not&quot;: {
+              &quot;required&quot;: [
+                &quot;kind&quot;
+              ]
+            },
+            &quot;required&quot;: [
+              &quot;corner&quot;
+            ]
+          }
+        ],
+        &quot;properties&quot;: {
+          &quot;corner&quot;: {
+            &quot;enum&quot;: [
+              &quot;auto&quot;,
+              &quot;none&quot;,
+              &quot;mitre&quot;,
+              &quot;butt&quot;
+            ],
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;flip&quot;: {
+            &quot;type&quot;: &quot;boolean&quot;
+          },
+          &quot;gap&quot;: {
+            &quot;type&quot;: [
+              &quot;string&quot;,
+              &quot;number&quot;
+            ]
+          },
+          &quot;kind&quot;: {
+            &quot;enum&quot;: [
+              &quot;auto&quot;,
+              &quot;none&quot;,
+              &quot;mitre&quot;,
+              &quot;butt&quot;
+            ],
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;members&quot;: {
+            &quot;items&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                {
+                  &quot;properties&quot;: {
+                    &quot;feature&quot;: {
+                      &quot;type&quot;: &quot;string&quot;
+                    },
+                    &quot;line&quot;: {
+                      &quot;type&quot;: &quot;string&quot;
+                    }
+                  },
+                  &quot;required&quot;: [
+                    &quot;line&quot;
+                  ],
+                  &quot;type&quot;: &quot;object&quot;
+                }
+              ]
+            },
+            &quot;maxItems&quot;: 1000,
+            &quot;minItems&quot;: 2,
+            &quot;type&quot;: &quot;array&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;members&quot;
+        ],
+        &quot;type&quot;: &quot;object&quot;
+      },
+      &quot;maxItems&quot;: 1000,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;GeoRef&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;properties&quot;: {
+            &quot;type&quot;: {
+              &quot;enum&quot;: [
+                &quot;point&quot;,
+                &quot;datum&quot;,
+                &quot;origin&quot;,
+                &quot;vertex&quot;,
+                &quot;edge&quot;,
+                &quot;face&quot;,
+                &quot;plane&quot;,
+                &quot;world&quot;,
+                &quot;axis&quot;,
+                &quot;construct_point&quot;,
+                &quot;sketch_point&quot;,
+                &quot;sketch_curve&quot;,
+                &quot;snap&quot;
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;type&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;not&quot;: {
+            &quot;required&quot;: [
+              &quot;type&quot;
+            ]
+          },
+          &quot;properties&quot;: {
+            &quot;face&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;face&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;not&quot;: {
+            &quot;required&quot;: [
+              &quot;type&quot;
+            ]
+          },
+          &quot;properties&quot;: {
+            &quot;edge&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;edge&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;not&quot;: {
+            &quot;required&quot;: [
+              &quot;type&quot;
+            ]
+          },
+          &quot;properties&quot;: {
+            &quot;vertex&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;vertex&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;anyOf&quot;: [
+            {
+              &quot;properties&quot;: {
+                &quot;point&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;point&quot;
+              ]
+            },
+            {
+              &quot;properties&quot;: {
+                &quot;curve&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;curve&quot;
+              ]
+            }
+          ],
+          &quot;not&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;required&quot;: [
+                  &quot;type&quot;
+                ]
+              }
+            ]
+          },
+          &quot;properties&quot;: {
+            &quot;sketch&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/SketchRef&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;sketch&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;not&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;required&quot;: [
+                  &quot;type&quot;
+                ]
+              },
+              {
+                &quot;required&quot;: [
+                  &quot;sketch&quot;
+                ]
+              }
+            ]
+          },
+          &quot;properties&quot;: {
+            &quot;point&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;point&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;not&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;required&quot;: [
+                  &quot;type&quot;
+                ]
+              },
+              {
+                &quot;required&quot;: [
+                  &quot;sketch&quot;
+                ]
+              }
+            ]
+          },
+          &quot;properties&quot;: {
+            &quot;plane&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/Plane&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;plane&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;not&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;required&quot;: [
+                  &quot;type&quot;
+                ]
+              },
+              {
+                &quot;required&quot;: [
+                  &quot;sketch&quot;
+                ]
+              },
+              {
+                &quot;required&quot;: [
+                  &quot;plane&quot;
+                ]
+              }
+            ]
+          },
+          &quot;properties&quot;: {
+            &quot;axis&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;axis&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;not&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;required&quot;: [
+                  &quot;type&quot;
+                ]
+              },
+              {
+                &quot;required&quot;: [
+                  &quot;sketch&quot;
+                ]
+              },
+              {
+                &quot;required&quot;: [
+                  &quot;plane&quot;
+                ]
+              }
+            ]
+          },
+          &quot;properties&quot;: {
+            &quot;construct_point&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;construct_point&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Geometry to build from, the first of these forms that fits: a reference as saved ({\&quot;type\&quot;: …}, as timeline.inspect gives one back); a point in mm on a face, edge or vertex of a body ({\&quot;face\&quot;: [x, y, z]}, {\&quot;edge\&quot;: …} or {\&quot;vertex\&quot;: …}), kept by its persistent name; a sketch&#x27;s point or curve ({\&quot;sketch\&quot;: id or name, \&quot;point\&quot; or \&quot;curve\&quot;: its id}); a fixed point {\&quot;point\&quot;: [x, y, z]}; a plane {\&quot;plane\&quot;: …}; an axis {\&quot;axis\&quot;: X, Y, Z or a construction axis&#x27;s name}; a construction point {\&quot;construct_point\&quot;: name}; or a plane&#x27;s name.&quot;
+    },
+    &quot;LengthExpr&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;exclusiveMaximum&quot;: 1000000000.0,
+          &quot;exclusiveMinimum&quot;: -1000000000.0,
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;maxLength&quot;: 4096,
+          &quot;minLength&quot;: 1,
+          &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A length: a number in the design&#x27;s length unit, or an expression such as \&quot;w / 2\&quot; or \&quot;30 mm\&quot;.&quot;
+    },
+    &quot;LineIds&quot;: {
+      &quot;description&quot;: &quot;Curve ids of the frame sketch&#x27;s lines, each once.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;maxItems&quot;: 1000,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;uniqueItems&quot;: true
+    },
+    &quot;MemberGroupParams&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;One group&#x27;s explicit lines and independent placement, in the feature&#x27;s shared section.&quot;,
+      &quot;properties&quot;: {
+        &quot;anchor&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/AnchorParam&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The profile point on each line. Default: origin.&quot;
+        },
+        &quot;angle&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/AngleExpr&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The profile&#x27;s rotation about each line. Default: zero.&quot;
+        },
+        &quot;body_name&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/MemberName&quot;
+            },
+            {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;The base name of this group&#x27;s members. Default: the profile&#x27;s description.&quot;
+        },
+        &quot;lines&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/LineIds&quot;,
+          &quot;description&quot;: &quot;The frame sketch&#x27;s line ids, each once; a group must list its lines.&quot;
+        },
+        &quot;locate&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;type&quot;: &quot;null&quot;
+            },
+            {
+              &quot;items&quot;: {
+                &quot;maximum&quot;: 10000.0,
+                &quot;minimum&quot;: -10000.0,
+                &quot;type&quot;: &quot;number&quot;
+              },
+              &quot;maxItems&quot;: 2,
+              &quot;minItems&quot;: 2,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          ],
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;The profile point on each line, [x, y] in mm from the profile&#x27;s own origin. Takes\nprecedence over `anchor`.&quot;
+        },
+        &quot;mirror&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;Mirror the section before turning it. Default: false.&quot;,
+          &quot;type&quot;: [
+            &quot;boolean&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;lines&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;MemberGroups&quot;: {
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/MemberGroupParams&quot;
+      },
+      &quot;maxItems&quot;: 1000,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;MemberName&quot;: {
+      &quot;description&quot;: &quot;A name: text that isn&#x27;t blank, at most 128 characters once trimmed of the whitespace around it.&quot;,
+      &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;MemberNames&quot;: {
+      &quot;additionalProperties&quot;: {
+        &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;description&quot;: &quot;Names to keep, by line id. A name is text that isn&#x27;t blank, at most 128 characters once trimmed.&quot;,
+      &quot;maxProperties&quot;: 1000,
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;MemberPairParam&quot;: {
+      &quot;additionalProperties&quot;: false,
+      &quot;description&quot;: &quot;One member between two points: from `a` to `b`.&quot;,
+      &quot;properties&quot;: {
+        &quot;a&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/GeoRef&quot;,
+          &quot;description&quot;: &quot;Where the member starts: a vertex, a sketch point (a 3D sketch node as `wire:index`), a\nconstruction point, a snap point or the origin. Not a fixed point.&quot;
+        },
+        &quot;b&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/GeoRef&quot;,
+          &quot;description&quot;: &quot;Where it ends, somewhere else; a point as `a` is.&quot;
+        },
+        &quot;id&quot;: {
+          &quot;default&quot;: null,
+          &quot;description&quot;: &quot;The pair&#x27;s id (`pair&lt;N&gt;`, below `next_pair`) as the feature has it, which Edit Feature\ngives back for each pair it keeps. Default: the next free one.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;a&quot;,
+        &quot;b&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;MemberPairs&quot;: {
+      &quot;description&quot;: &quot;Pairs of points, one member each, from `a` to `b`.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/MemberPairParam&quot;
+      },
+      &quot;maxItems&quot;: 1000,
+      &quot;minItems&quot;: 1,
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;NextPair&quot;: {
+      &quot;description&quot;: &quot;The number the next new pair&#x27;s id takes (`pair&lt;N&gt;`).&quot;,
+      &quot;maximum&quot;: 4294967295,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;Plane&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;maximum&quot;: 18446744073709551615,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;anyOf&quot;: [
+            {
+              &quot;properties&quot;: {
+                &quot;x_dir&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+                },
+                &quot;y_dir&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;x_dir&quot;,
+                &quot;y_dir&quot;
+              ]
+            },
+            {
+              &quot;properties&quot;: {
+                &quot;normal&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/Point3&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;normal&quot;
+              ]
+            }
+          ],
+          &quot;properties&quot;: {
+            &quot;origin&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/PointExpr3&quot;
+            }
+          },
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A plane: XY, XZ or YZ (or Top, Front or Right; any case), a construction plane&#x27;s name or feature id, or an explicit plane {\&quot;origin\&quot;?, \&quot;x_dir\&quot;, \&quot;y_dir\&quot;} or {\&quot;origin\&quot;?, \&quot;normal\&quot;}: directions [x, y, z] (two that aren&#x27;t parallel, or a normal that isn&#x27;t zero; the two directions win over normal when both are points) and an origin in mm, each coordinate a number or a length expression (default: the origin).&quot;
+    },
+    &quot;Point2&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 2,
+          &quot;minItems&quot;: 2,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A sketch point in mm: [x, y] or {\&quot;x\&quot;, \&quot;y\&quot;}.&quot;
+    },
+    &quot;Point3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;exclusiveMaximum&quot;: 1000000000.0,
+            &quot;exclusiveMinimum&quot;: -1000000000.0,
+            &quot;type&quot;: &quot;number&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;y&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            },
+            &quot;z&quot;: {
+              &quot;exclusiveMaximum&quot;: 1000000000.0,
+              &quot;exclusiveMinimum&quot;: -1000000000.0,
+              &quot;type&quot;: &quot;number&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point in mm: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}.&quot;
+    },
+    &quot;PointExpr3&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+          },
+          &quot;maxItems&quot;: 3,
+          &quot;minItems&quot;: 3,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;x&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+            },
+            &quot;y&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+            },
+            &quot;z&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;x&quot;,
+            &quot;y&quot;,
+            &quot;z&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A point: [x, y, z] or {\&quot;x\&quot;, \&quot;y\&quot;, \&quot;z\&quot;}, each a number in mm or a length expression.&quot;
+    },
+    &quot;ProfileParam&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;corner_radius&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;height&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;bar&quot;
+              ]
+            },
+            &quot;width&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;width&quot;,
+            &quot;height&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;diameter&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;round_bar&quot;
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;diameter&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;height&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;inner_radius&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;rect_tube&quot;
+              ]
+            },
+            &quot;outer_radius&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;wall&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;width&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;width&quot;,
+            &quot;height&quot;,
+            &quot;wall&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;diameter&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;round_tube&quot;
+              ]
+            },
+            &quot;wall&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;diameter&quot;,
+            &quot;wall&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;height&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;angle&quot;
+              ]
+            },
+            &quot;root_radius&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;thickness&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;toe_radius&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;width&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;width&quot;,
+            &quot;height&quot;,
+            &quot;thickness&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;flange&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;flange_slope&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;height&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;channel&quot;
+              ]
+            },
+            &quot;root_radius&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;toe_radius&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;web&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;width&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;height&quot;,
+            &quot;width&quot;,
+            &quot;web&quot;,
+            &quot;flange&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;flange&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;height&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;i_beam&quot;
+              ]
+            },
+            &quot;root_radius&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;web&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            },
+            &quot;width&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;number&quot;
+                },
+                {
+                  &quot;maxLength&quot;: 4096,
+                  &quot;minLength&quot;: 1,
+                  &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              ]
+            }
+          },
+          &quot;required&quot;: [
+            &quot;kind&quot;,
+            &quot;height&quot;,
+            &quot;width&quot;,
+            &quot;web&quot;,
+            &quot;flange&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        {
+          &quot;additionalProperties&quot;: false,
+          &quot;properties&quot;: {
+            &quot;kind&quot;: {
+              &quot;enum&quot;: [
+                &quot;bar&quot;,
+                &quot;round_bar&quot;,
+                &quot;rect_tube&quot;,
+                &quot;round_tube&quot;,
+                &quot;angle&quot;,
+                &quot;channel&quot;,
+                &quot;i_beam&quot;
+              ]
+            },
+            &quot;size&quot;: {
+              &quot;maxLength&quot;: 64,
+              &quot;minLength&quot;: 1,
+              &quot;pattern&quot;: &quot;[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;size&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A built-in profile: {\&quot;kind\&quot;: bar | round_bar | rect_tube | round_tube | angle | channel | i_beam, …its dimensions}. Each dimension is a number in the design&#x27;s units or a length expression over its parameters (\&quot;tube_wall\&quot;, \&quot;2 in\&quot;); a channel&#x27;s `flange_slope` is an angle, a number of degrees or an angle expression. `frame.profile.list` gives each kind&#x27;s dimensions and an example. A dimension that is left out and isn&#x27;t required takes a default worked out from the profile&#x27;s size. Or a standard steel size by name, {\&quot;size\&quot;: \&quot;RSC 203x89\&quot;}, alone: it brings its own dimensions (`frame.profile.list` lists the sizes).&quot;
+    },
+    &quot;Profiles&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;pattern&quot;: &quot;^[Aa][Ll][Ll]$&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;maximum&quot;: 18446744073709551615,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;maximum&quot;: 18446744073709551615,
+            &quot;minimum&quot;: 0,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;minItems&quot;: 1,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;properties&quot;: {
+              &quot;point&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/Point2&quot;
+              }
+            },
+            &quot;required&quot;: [
+              &quot;point&quot;
+            ],
+            &quot;type&quot;: &quot;object&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;minItems&quot;: 1,
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;items&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;minItems&quot;: 1,
+                &quot;type&quot;: &quot;array&quot;
+              },
+              {
+                &quot;properties&quot;: {
+                  &quot;curves&quot;: {
+                    &quot;anyOf&quot;: [
+                      {
+                        &quot;type&quot;: &quot;string&quot;
+                      },
+                      {
+                        &quot;items&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;minItems&quot;: 1,
+                        &quot;type&quot;: &quot;array&quot;
+                      }
+                    ]
+                  }
+                },
+                &quot;required&quot;: [
+                  &quot;curves&quot;
+                ],
+                &quot;type&quot;: &quot;object&quot;
+              },
+              {
+                &quot;not&quot;: {
+                  &quot;required&quot;: [
+                    &quot;curves&quot;
+                  ]
+                },
+                &quot;properties&quot;: {
+                  &quot;loops&quot;: {
+                    &quot;items&quot;: {
+                      &quot;properties&quot;: {
+                        &quot;curves&quot;: {
+                          &quot;anyOf&quot;: [
+                            {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            {
+                              &quot;items&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              },
+                              &quot;minItems&quot;: 1,
+                              &quot;type&quot;: &quot;array&quot;
+                            }
+                          ]
+                        },
+                        &quot;outer&quot;: {
+                          &quot;type&quot;: &quot;boolean&quot;
+                        }
+                      },
+                      &quot;required&quot;: [
+                        &quot;curves&quot;
+                      ],
+                      &quot;type&quot;: &quot;object&quot;
+                    },
+                    &quot;minItems&quot;: 1,
+                    &quot;type&quot;: &quot;array&quot;
+                  }
+                },
+                &quot;required&quot;: [
+                  &quot;loops&quot;
+                ],
+                &quot;type&quot;: &quot;object&quot;
+              }
+            ]
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;minItems&quot;: 1,
+          &quot;not&quot;: {
+            &quot;items&quot;: {
+              &quot;required&quot;: [
+                &quot;point&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        {
+          &quot;anyOf&quot;: [
+            {
+              &quot;properties&quot;: {
+                &quot;type&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;whole_boundaries&quot;
+                  ]
+                }
+              },
+              &quot;required&quot;: [
+                &quot;type&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            {
+              &quot;not&quot;: {
+                &quot;properties&quot;: {
+                  &quot;type&quot;: {
+                    &quot;enum&quot;: [
+                      &quot;whole_boundaries&quot;
+                    ]
+                  }
+                },
+                &quot;required&quot;: [
+                  &quot;type&quot;
+                ]
+              },
+              &quot;properties&quot;: {
+                &quot;offset_boundaries&quot;: {
+                  &quot;items&quot;: {
+                    &quot;maxLength&quot;: 512,
+                    &quot;minLength&quot;: 1,
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 128,
+                  &quot;minItems&quot;: 1,
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;uniqueItems&quot;: true
+                }
+              },
+              &quot;required&quot;: [
+                &quot;offset_boundaries&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            {
+              &quot;not&quot;: {
+                &quot;required&quot;: [
+                  &quot;offset_boundaries&quot;
+                ]
+              },
+              &quot;properties&quot;: {
+                &quot;associations&quot;: {
+                  &quot;items&quot;: {
+                    &quot;maxLength&quot;: 512,
+                    &quot;minLength&quot;: 1,
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 128,
+                  &quot;minItems&quot;: 1,
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;uniqueItems&quot;: true
+                },
+                &quot;type&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;offset_boundaries&quot;
+                  ]
+                }
+              },
+              &quot;required&quot;: [
+                &quot;type&quot;,
+                &quot;associations&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            }
+          ],
+          &quot;description&quot;: &quot;Internal selections written by the app.&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Which sketch profiles to use: \&quot;all\&quot; (the default, any case), an index, or a list of indices, of {\&quot;point\&quot;: [x, y]} inside a profile, or of curve selections (a list of curve ids, {\&quot;curves\&quot;: [ids]} or {\&quot;loops\&quot;: [...]}). Picks by index or point are stored by the curves around the profile.&quot;
+    },
+    &quot;SketchRef&quot;: {
+      &quot;description&quot;: &quot;A sketch&#x27;s feature id (a number) or its name.&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;string&quot;
+      ]
+    },
+    &quot;StringList&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A name, or a list of names.&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;allOf&quot;: [
+    {
+      &quot;anyOf&quot;: [
+        {
+          &quot;required&quot;: [
+            &quot;sketch&quot;
+          ]
+        },
+        {
+          &quot;required&quot;: [
+            &quot;pairs&quot;
+          ]
+        }
+      ]
+    },
+    {
+      &quot;anyOf&quot;: [
+        {
+          &quot;not&quot;: {
+            &quot;required&quot;: [
+              &quot;profile_sketch&quot;
+            ]
+          },
+          &quot;required&quot;: [
+            &quot;profile&quot;
+          ]
+        },
+        {
+          &quot;not&quot;: {
+            &quot;required&quot;: [
+              &quot;profile&quot;
+            ]
+          },
+          &quot;required&quot;: [
+            &quot;profile_sketch&quot;
+          ]
+        }
+      ]
+    },
+    {
+      &quot;anyOf&quot;: [
+        {
+          &quot;properties&quot;: {
+            &quot;groups&quot;: {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          }
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;anchor&quot;: {
+              &quot;type&quot;: &quot;null&quot;
+            },
+            &quot;angle&quot;: {
+              &quot;type&quot;: &quot;null&quot;
+            },
+            &quot;body_name&quot;: {
+              &quot;type&quot;: &quot;null&quot;
+            },
+            &quot;lines&quot;: {
+              &quot;type&quot;: &quot;null&quot;
+            },
+            &quot;locate&quot;: {
+              &quot;type&quot;: &quot;null&quot;
+            },
+            &quot;mirror&quot;: {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;sketch&quot;
+          ]
+        }
+      ]
+    },
+    {
+      &quot;anyOf&quot;: [
+        {
+          &quot;properties&quot;: {
+            &quot;groups&quot;: {
+              &quot;maxItems&quot;: 1
+            }
+          }
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;coped&quot;: {
+              &quot;enum&quot;: [
+                false,
+                null
+              ]
+            },
+            &quot;corner&quot;: {
+              &quot;enum&quot;: [
+                &quot;none&quot;,
+                null
+              ]
+            },
+            &quot;corners&quot;: {
+              &quot;maxItems&quot;: 0
+            },
+            &quot;fit_ends&quot;: {
+              &quot;enum&quot;: [
+                false,
+                null
+              ]
+            },
+            &quot;flip&quot;: {
+              &quot;enum&quot;: [
+                false,
+                null
+              ]
+            },
+            &quot;gap&quot;: {
+              &quot;type&quot;: &quot;null&quot;
+            },
+            &quot;pairs&quot;: {
+              &quot;type&quot;: &quot;null&quot;
+            }
+          }
+        }
+      ]
+    }
+  ],
+  &quot;description&quot;: &quot;Lay structural members along the lines of a frame sketch and between pairs of points: one\nbody per line or pair, from its start to its end, its cross-section square to it. The section\nis a built-in `profile` or the profiles of a `profile_sketch`, one of them. Each member keeps\nits name when other lines or pairs are added or deleted. Returns the feature and the bodies it\nmade.&quot;,
+  &quot;properties&quot;: {
+    &quot;anchor&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/AnchorParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The profile point that sits on each line. Default: origin.&quot;
+    },
+    &quot;angle&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/AngleExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;How far the profile turns about the line, a number of degrees or an expression. Default:\n0, which puts its y as near world up as the line allows (a vertical member&#x27;s x along\nworld X).&quot;
+    },
+    &quot;body_name&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/MemberName&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;What the members are named after, then numbered: `Rail`, `Rail (2)`… Default: the\nstandard size&#x27;s name (`RSC 203x89`), the profile&#x27;s description (`Rect Tube 40x40x3`), or\nthe profile sketch&#x27;s name.&quot;
+    },
+    &quot;coped&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Every butt joint cut to the other tube&#x27;s real shape (its outline, radii kept, hole filled):\nbutts, ends on a tube&#x27;s middle, crossings, overlaps and fitted ends. Mitres stay mitres; not\nunder `none`. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;corner&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/CornerParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;How two members ending at one point are cut: `none` (ends square to their lines),\n`mitre`, `butt` or `auto` (each corner by its angle). Default: none. An older script&#x27;s\n`coped_butt` reads as `butt` with `coped`.&quot;
+    },
+    &quot;corners&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/CornersParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Corners finished their own way, each named by its members&#x27; (2 to 1000) line or pair ids.&quot;
+    },
+    &quot;exact_regions&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;With `profile_sketch`: each index or point pick in `profiles` is exactly the region it\nnames, where it would otherwise take the whole drawn profile a face&#x27;s projected outline\ncuts into regions. Default: false. Not used with `profile`.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;fit_ends&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Free ends are fitted to the tubes of earlier Frame Members. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;flip&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;With a butt: the other member runs through. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;gap&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LengthExpr&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The weld gap left at every welded end (0 to 1000 mm, a length or an expression): each mitre plane moves half\nof it back along its member, a butting end stops this far off the member it meets, and every fitted or coped\nend, a crossing&#x27;s pieces&#x27; included, stands this far off; through members keep their length, and tubes notched\nwhere they overlap take none. A corner&#x27;s own `gap` takes precedence. Default: 0.&quot;
+    },
+    &quot;groups&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/MemberGroups&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Independently placed groups sharing the profile. Multi-group frames currently need\nsketch lines with corner none and no corner overrides, point pairs or finishing options.&quot;
+    },
+    &quot;lines&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/LineIds&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The lines to lay members along, by curve id, one member each. Default: every straight\nline drawn in the sketch that isn&#x27;t construction, projected or otherwise linked, or of no\nlength.&quot;
+    },
+    &quot;locate&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The profile point that sits on each line, [x, y] in mm from the profile&#x27;s own origin (a\nbar&#x27;s or an angle&#x27;s bottom-left corner, a channel&#x27;s web back at mid-height, the centre of\nother profiles). Takes precedence over `anchor`; the member stays attached at that point\nwhen the profile&#x27;s size changes.&quot;,
+      &quot;items&quot;: {
+        &quot;format&quot;: &quot;double&quot;,
+        &quot;type&quot;: &quot;number&quot;
+      },
+      &quot;maxItems&quot;: 2,
+      &quot;minItems&quot;: 2,
+      &quot;type&quot;: [
+        &quot;array&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;mirror&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The profile mirrored across its y axis, before it turns. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The feature&#x27;s name in the timeline.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;names&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/MemberNames&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Names to keep, by line id, as Edit Feature keeps them. A line not listed gets a name from\n`body_name`.&quot;
+    },
+    &quot;next_pair&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/NextPair&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The number the next new pair&#x27;s id takes, which Edit Feature gives back so that a removed\npair&#x27;s id is never given again. Default: one past the highest id given.&quot;
+    },
+    &quot;pairs&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/MemberPairs&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Members between two points, one each, after the lines&#x27; members; each point is found\nagain whenever the design changes, so the member follows it. Give it, `sketch` or both.&quot;
+    },
+    &quot;participants&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The bodies taking part, which every feature records; each an existing body or `*`. Members\nare new bodies, whatever this lists.&quot;
+    },
+    &quot;profile&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/ProfileParam&quot;,
+      &quot;description&quot;: &quot;The section as a built-in profile. Give it or `profile_sketch`, not both.&quot;
+    },
+    &quot;profile_sketch&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/SketchRef&quot;,
+      &quot;description&quot;: &quot;The section as a sketch: its profiles, in the sketch&#x27;s own x and y around its origin. It\ncan&#x27;t be the frame sketch. Give it or `profile`, not both.&quot;
+    },
+    &quot;profiles&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/Profiles&quot;,
+      &quot;description&quot;: &quot;With `profile_sketch`: which of its profiles are the section, as `solid.extrude` takes\nthem. Default: its material, nested loops alternating, so two circles make a tube. Not\nused with `profile`.&quot;
+    },
+    &quot;sketch&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/SketchRef&quot;,
+      &quot;description&quot;: &quot;The frame sketch, 2D or 3D, by id or name. Give it, `pairs` or both.&quot;
+    }
+  },
+  &quot;title&quot;: &quot;FrameMemberParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;FeatureNotice&quot;: {
+      &quot;description&quot;: &quot;Something a feature&#x27;s result tells the user without stopping them, with an action to take.&quot;,
+      &quot;properties&quot;: {
+        &quot;action&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/NoticeAction&quot;,
+          &quot;description&quot;: &quot;The command that changes the feature as the notice offers.&quot;
+        },
+        &quot;contact&quot;: {
+          &quot;description&quot;: &quot;How the bodies split off touched the others: `along_edge`, `at_point` or `touching` (along\na line or at a point their boundaries don&#x27;t hold).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;message&quot;: {
+          &quot;description&quot;: &quot;The text to show.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;message&quot;,
+        &quot;contact&quot;,
+        &quot;action&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;NoticeAction&quot;: {
+      &quot;description&quot;: &quot;A command a notice offers to run.&quot;,
+      &quot;properties&quot;: {
+        &quot;command&quot;: {
+          &quot;description&quot;: &quot;The command&#x27;s id.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;label&quot;: {
+          &quot;description&quot;: &quot;The action&#x27;s label.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;params&quot;: {
+          &quot;description&quot;: &quot;Its parameters.&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;label&quot;,
+        &quot;command&quot;,
+        &quot;params&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What a feature command returns.&quot;,
+  &quot;properties&quot;: {
+    &quot;bodies&quot;: {
+      &quot;description&quot;: &quot;Every body after the feature.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;changed_bodies&quot;: {
+      &quot;description&quot;: &quot;Bodies that were there before and now have other geometry.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;created_bodies&quot;: {
+      &quot;description&quot;: &quot;The bodies the feature made.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;feature&quot;: {
+      &quot;description&quot;: &quot;The new feature&#x27;s id.&quot;,
+      &quot;format&quot;: &quot;uint64&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;finished_sketch&quot;: {
+      &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;ms&quot;: {
+      &quot;description&quot;: &quot;How long the feature took to evaluate, in milliseconds.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;description&quot;: &quot;The new feature&#x27;s name.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;notice&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/FeatureNotice&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A join that split pieces into bodies of their own because they touch the others only along\nan edge or at a point (its `touching: separate`): what to tell the user, and the edit that\nmakes them one body instead. Left out otherwise, also when the join kept pieces that touch\nnothing in one body.&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;removed_bodies&quot;: {
+      &quot;description&quot;: &quot;Bodies that are gone.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;warning&quot;: {
+      &quot;description&quot;: &quot;A warning from the evaluation (a Boolean that needed a retry, a reference found again\nelsewhere), or `null`.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;feature&quot;,
+    &quot;name&quot;,
+    &quot;bodies&quot;,
+    &quot;created_bodies&quot;,
+    &quot;changed_bodies&quot;,
+    &quot;removed_bodies&quot;,
+    &quot;warning&quot;,
+    &quot;ms&quot;
+  ],
+  &quot;title&quot;: &quot;FeatureResult&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/frame.member.html">0.42.0</a></li><li><a href="../../0.43.0/commands/frame.member.html">0.43.0</a></li><li><a href="../../0.45.0/commands/frame.member.html">0.45.0</a></li><li><a href="../../0.49.0/commands/frame.member.html">0.49.0</a></li><li><a href="../../0.50.0/commands/frame.member.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

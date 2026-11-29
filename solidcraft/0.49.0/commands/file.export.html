@@ -5,4 +5,574 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="file.export.json">Raw command JSON</a></nav><h1>Export</h1><p><code>file.export</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>path; format?: stl|stla|obj|step|3mf|3mf-tagged|glb|usd|3dm|urdf|sdf|json, or plugin_id.entry for an installed exporter plugin (plugin.list exporters), which writes the whole design with options?: the slot&#x27;s declared options (default from extension; an extension SolidCraft doesn&#x27;t write goes to the exporter plugin that claims it; sdf: a Gazebo model folder, as file.export_sdf (the path is the folder, a `.sdf` ending dropped; name?, static?, model_uris?, quality?); docs/sdf.md; 3mf-tagged: 3MF whose triangles carry their B-rep face, at full precision, for meshing and analysis tools; docs/formats/3mf-face-tags.md; obj: the colours of the bodies go in a material library (`.mtl`) written next to the mesh file; glb: binary glTF in metres with Y up, each body placed and named, its colours, metallic, roughness and opacity as materials (a look that is not opaque is alpha blended), and the Glass a render setup gives a body as glTF transmission; Glass with subsurface scattering, Glass two setups give a body differently, or a body a render setup gives an image texture, is refused; urdf: the whole assembly as a robot, with STL meshes written next to it, or where mesh_prefix points with place_meshes; docs/urdf.md; 3dm: Rhino 8, written by cadmpeg: each body where the design shows it (no components), named and in its colour, as its exact shape when every face is planar and every edge straight, else as its mesh, with warnings for what the file leaves out; fcstd is refused, as cadmpeg cannot write a new FreeCAD file yet); bodies?: [names] (JSON and URDF export the complete design); writer?: solidcraft|cadmpeg (STEP and IGES only, refused for the other formats; default solidcraft: SolidCraft&#x27;s own writers; cadmpeg: written from the design by cadmpeg, STEP AP242 with the components and colours but no solid names, IGES 5.3 with each body where the design shows it, named and coloured; warnings say what the file leaves out); urdf only: mesh_prefix? (before each mesh file name, e.g. package://robot/meshes/), place_meshes? (default false: the meshes next to the .urdf whatever mesh_prefix says; true: written where mesh_prefix points, its folder made), effort? (default 1000), velocity? (default 10), mimic? (default false; true: motion links as &lt;mimic&gt;), images?: bool (URDF and OpenUSD, default false, true for OpenUSD with purpose: distribution; true: each shown canvas and decal is written as a textured quad, its image next to the URDF or, for OpenUSD, in the .usdz package, a .usda or .usdc file leaving them out with a warning; an OpenUSD export of chosen bodies writes none, with a warning); quality?: standard|fine|finest (STL, OBJ, 3MF, GLB, OpenUSD and Rhino: how closely the mesh follows curved faces, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body&#x27;s size; default standard); objects?: body|component (3MF only: one object per body, the default, or one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts); lay_on_print_faces?: bool (STL and 3MF only, default false: each body with a print face (body.print_face) is written laid on it, as a slicer export lays it → print_faces: the bodies laid, warnings: each body that has a print face but was written as it lies); solids?: body|face (ASCII STL, format stla only, default body: face writes one `solid &lt;name&gt;` block per B-rep face, named by the face&#x27;s persistent name, for CFD meshers; docs/formats/stl-face-solids.md); physics?: bool (OpenUSD only, default false: true also writes the joints, gears and racks as PhysX couplings of their joints, the grounded placements, each placement as a rigid body and each component&#x27;s mass as OpenUSD physics, for a simulator, for the whole design with its components only, else none with a warning; a jointed placement moved without capturing the move is written where its joints place it, with a warning); render_setup?: name (OpenUSD only, default none: the saved render setup whose image textures (base colour, roughness, metallic, and a normal map the file can show as the renderer does) a .usdz package holds on each body&#x27;s mesh; a .usda or .usdc file is written without them, with a warning; and the optics it gives bodies, written as glass in every encoding: the index of refraction, and full transmission on the MaterialX OpenPBR shader); purpose?: interchange|distribution (OpenUSD only, default interchange: each body&#x27;s exact shape beside its mesh, for another CAD program; distribution: meshes only, with the pictures shown on the model, for a viewer or a game engine); exact_brep?: bool (OpenUSD only, default true for interchange, false for distribution: each body&#x27;s exact shape beside its mesh); a given images or exact_brep overrides the purpose&#x27;s default</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;export&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/file.export.html">0.42.0</a></li><li><a href="../../0.43.0/commands/file.export.html">0.43.0</a></li><li><a href="../../0.45.0/commands/file.export.html">0.45.0</a></li><li><a href="../../0.48.1/commands/file.export.html">0.48.1</a></li><li><a href="../../0.50.0/commands/file.export.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="file.export.json">Raw command JSON</a></nav><h1>Export</h1><p><code>file.export</code> · solidcraft 0.49.0</p><h2>Parameters</h2><pre>path; format?: stl|stla|obj|step|3mf|3mf-tagged|glb|usd|3dm|urdf|sdf|json, or plugin_id.entry for an installed exporter plugin (plugin.list exporters), which writes the whole design with options?: the slot&#x27;s declared options (default from extension; an extension SolidCraft doesn&#x27;t write goes to the exporter plugin that claims it; sdf: a Gazebo model folder, as file.export_sdf (the path is the folder, a `.sdf` ending dropped; name?, static?, model_uris?, quality?); docs/sdf.md; 3mf-tagged: 3MF whose triangles carry their B-rep face, at full precision, for meshing and analysis tools; docs/formats/3mf-face-tags.md; obj: the colours of the bodies go in a material library (`.mtl`) written next to the mesh file; glb: binary glTF in metres with Y up, each body placed and named, its colours, metallic, roughness and opacity as materials (a look that is not opaque is alpha blended), and the Glass a render setup gives a body as glTF transmission; Glass with subsurface scattering, Glass two setups give a body differently, or a body a render setup gives an image texture, is refused; urdf: the whole assembly as a robot, with STL meshes written next to it, or where mesh_prefix points with place_meshes; docs/urdf.md; 3dm: Rhino 8, written by cadmpeg: each body where the design shows it (no components), named and in its colour, as its exact shape when every face is planar and every edge straight, else as its mesh, with warnings for what the file leaves out; fcstd is refused, as cadmpeg cannot write a new FreeCAD file yet); bodies?: [names] (JSON and URDF export the complete design); writer?: solidcraft|cadmpeg (STEP and IGES only, refused for the other formats; default solidcraft: SolidCraft&#x27;s own writers; cadmpeg: written from the design by cadmpeg, STEP AP242 with the components and colours but no solid names, IGES 5.3 with each body where the design shows it, named and coloured; warnings say what the file leaves out); urdf only: mesh_prefix? (before each mesh file name, e.g. package://robot/meshes/), place_meshes? (default false: the meshes next to the .urdf whatever mesh_prefix says; true: written where mesh_prefix points, its folder made), effort? (default 1000), velocity? (default 10), mimic? (default false; true: motion links as &lt;mimic&gt;), images?: bool (URDF and OpenUSD, default false, true for OpenUSD with purpose: distribution; true: each shown canvas and decal is written as a textured quad, its image next to the URDF or, for OpenUSD, in the .usdz package, a .usda or .usdc file leaving them out with a warning; an OpenUSD export of chosen bodies writes none, with a warning); quality?: standard|fine|finest (STL, OBJ, 3MF, GLB, OpenUSD and Rhino: how closely the mesh follows curved faces, a chord tolerance of 2e-4, 5e-5 or 1e-5 of each body&#x27;s size; default standard); objects?: body|component (3MF only: one object per body, the default, or one object for each placed component with two or more bodies, with those bodies as its parts, so a slicer loads them as one object with parts); lay_on_print_faces?: bool (STL and 3MF only, default false: each body with a print face (body.print_face) is written laid on it, as a slicer export lays it → print_faces: the bodies laid, warnings: each body that has a print face but was written as it lies); solids?: body|face (ASCII STL, format stla only, default body: face writes one `solid &lt;name&gt;` block per B-rep face, named by the face&#x27;s persistent name, for CFD meshers; docs/formats/stl-face-solids.md); physics?: bool (OpenUSD only, default false: true also writes the joints, gears and racks as PhysX couplings of their joints, the grounded placements, each placement as a rigid body and each component&#x27;s mass as OpenUSD physics, for a simulator, for the whole design with its components only, else none with a warning; a jointed placement moved without capturing the move is written where its joints place it, with a warning); render_setup?: name (OpenUSD only, default none: the saved render setup whose image textures (base colour, roughness, metallic, and a normal map the file can show as the renderer does) a .usdz package holds on each body&#x27;s mesh; a .usda or .usdc file is written without them, with a warning; and the optics it gives bodies, written as glass in every encoding: the index of refraction, and full transmission on the MaterialX OpenPBR shader); purpose?: interchange|distribution (OpenUSD only, default interchange: each body&#x27;s exact shape beside its mesh, for another CAD program; distribution: meshes only, with the pictures shown on the model, for a viewer or a game engine); exact_brep?: bool (OpenUSD only, default true for interchange, false for distribution: each body&#x27;s exact shape beside its mesh); a given images or exact_brep overrides the purpose&#x27;s default</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;export&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/file.export.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;ExportWriter&quot;: {
+      &quot;description&quot;: &quot;Which program writes a STEP or IGES file.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;const&quot;: &quot;solidcraft&quot;,
+          &quot;description&quot;: &quot;SolidCraft&#x27;s own STEP and IGES writers (the default).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;cadmpeg&quot;,
+          &quot;description&quot;: &quot;cadmpeg&#x27;s, from the design written into its neutral model.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    },
+    &quot;MeshQualityParam&quot;: {
+      &quot;description&quot;: &quot;How closely an exported mesh follows curved faces.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;const&quot;: &quot;standard&quot;,
+          &quot;description&quot;: &quot;A chord tolerance of 2e-4 of each body&#x27;s size.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;fine&quot;,
+          &quot;description&quot;: &quot;5e-5 of each body&#x27;s size.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;finest&quot;,
+          &quot;description&quot;: &quot;1e-5 of each body&#x27;s size.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    },
+    &quot;ObjectsParam&quot;: {
+      &quot;description&quot;: &quot;What each 3MF object holds.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;const&quot;: &quot;body&quot;,
+          &quot;description&quot;: &quot;One object per body.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;component&quot;,
+          &quot;description&quot;: &quot;One object for each placed component with two or more bodies, with those bodies as its\nparts, so a slicer loads them as one object with parts; other bodies stay objects of their own.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    },
+    &quot;SolidsParam&quot;: {
+      &quot;description&quot;: &quot;What `solids` splits an STL export into.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;const&quot;: &quot;body&quot;,
+          &quot;description&quot;: &quot;One solid for the file, as always.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;face&quot;,
+          &quot;description&quot;: &quot;One named solid for each B-rep face (ASCII STL only).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    },
+    &quot;StringList&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;maxItems&quot;: 10000,
+          &quot;type&quot;: &quot;array&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A name, or a list of names.&quot;
+    },
+    &quot;UsdPurpose&quot;: {
+      &quot;description&quot;: &quot;What an OpenUSD file is for: the defaults of what it holds.&quot;,
+      &quot;oneOf&quot;: [
+        {
+          &quot;const&quot;: &quot;interchange&quot;,
+          &quot;description&quot;: &quot;For another CAD program: each body&#x27;s exact shape beside its mesh (the default).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;const&quot;: &quot;distribution&quot;,
+          &quot;description&quot;: &quot;For a viewer, a game engine or a store: meshes only, with the pictures shown on the model.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      ]
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;description&quot;: &quot;Export bodies, or the whole design, to a file. `format` names the format; without it the\npath&#x27;s extension does. STL, OBJ and 3MF take `quality` (and 3MF `objects`); URDF takes\n`mesh_prefix`, `effort`, `velocity`, `mimic`, `place_meshes` and `images` and exports the whole\nassembly; SDF takes `name`, `static`, `model_uris` and `quality` and writes a model folder;\ndesign JSON the complete document.&quot;,
+  &quot;properties&quot;: {
+    &quot;bodies&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/StringList&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;The bodies to export, by name. Default: every body. Design JSON and URDF export the\ncomplete design, so they refuse a list.&quot;
+    },
+    &quot;effort&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;URDF only: each joint&#x27;s effort limit, a positive number. Default: 1000.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;exact_brep&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;OpenUSD only: write each body&#x27;s exact shape (B-rep) beside its mesh. Default: from\n`purpose` (true for interchange, false for distribution).&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;format&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The format: stl, stla, obj, step, 3mf, 3mf-tagged, glb, usd, 3dm, urdf, sdf or json, or a\nfile name whose extension names it, or an installed exporter plugin as `plugin_id.entry`\n(`plugin.list`&#x27;s `exporters`). Default: from the path&#x27;s extension; an extension SolidCraft\ndoes not write goes to the exporter plugin that claims it.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;hierarchy&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;GLB only: true writes each component occurrence as a node named after it, holding its\npart&#x27;s bodies in the part&#x27;s frame, so a viewer can move each part on its own; false writes\nevery body directly under the root in world coordinates, named as the model names it (as\nSolidCraft 0.40 did). Default: true. Not read for the other formats.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;images&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;URDF and OpenUSD only: also write each picture shown on the model as a textured visual\n(OpenUSD: in a `.usdz` package). Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;lay_on_print_faces&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;STL and 3MF only: true writes each body with a print face laid on it, as\n`file.export_stl` has it; refused for the other formats. Default: false. Not read for URDF.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;mesh_prefix&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;URDF only: put before each mesh file name, such as `package://robot/meshes/`. Default: none.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;mimic&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;URDF only: write motion links as `&lt;mimic&gt;`. Default: false, each joint free.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;model_uris&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;SDF only: true names each file as `model://&lt;name&gt;/&lt;file&gt;`. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;SDF only: the model&#x27;s name. Default: the folder&#x27;s name.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;objects&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/ObjectsParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;What each object in a 3MF file holds. Default: body; `component` is refused for the other\nformats. Not read for URDF.&quot;
+    },
+    &quot;options&quot;: {
+      &quot;additionalProperties&quot;: true,
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;An exporter plugin&#x27;s options, as its slot declares them. Refused for SolidCraft&#x27;s own\nformats. Default: the slot&#x27;s defaults.&quot;,
+      &quot;type&quot;: [
+        &quot;object&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;path&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;The file to write.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;physics&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;OpenUSD only: also write the joints, the grounded placements and each component&#x27;s mass as\nOpenUSD physics, for a simulator. Default: false.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;place_meshes&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;URDF only: write the meshes where `mesh_prefix` points, making the folder. Default: false,\nnext to the `.urdf` whatever the prefix says.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;purpose&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/UsdPurpose&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;OpenUSD only: what the file is for. `interchange` (for another CAD program: each body&#x27;s\nexact shape beside its mesh) or `distribution` (for a viewer or a game engine: meshes only,\nwith the pictures shown on the model). `exact_brep` and `images` override it. Default:\ninterchange.&quot;
+    },
+    &quot;quality&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/MeshQualityParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;How closely the mesh follows curved faces (STL, OBJ, 3MF, GLB, OpenUSD and Rhino). Default: standard. Not read\nfor URDF.&quot;
+    },
+    &quot;render_setup&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;OpenUSD only: the saved render setup whose image textures a `.usdz` package holds.\nDefault: none, each body written with its look.&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;solids&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/SolidsParam&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;ASCII STL (`stla`) only: `face` writes one named solid for each B-rep face, as\n`file.export_stl` has it; refused for the other formats. Default: body.&quot;
+    },
+    &quot;static&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;SDF only: true for scenery Gazebo never moves, false gives the link its mass. Default: true.&quot;,
+      &quot;type&quot;: [
+        &quot;boolean&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;velocity&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;URDF only: each joint&#x27;s velocity limit, a positive number. Default: 10.&quot;,
+      &quot;format&quot;: &quot;double&quot;,
+      &quot;type&quot;: [
+        &quot;number&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;writer&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/ExportWriter&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;STEP and IGES only: which program writes the file. Default: solidcraft, SolidCraft&#x27;s own\nwriters; cadmpeg writes it from the design through cadmpeg&#x27;s neutral model (STEP AP242 with\nthe components, IGES 5.3 with each body where the design shows it), with warnings for what\nit leaves out. Refused for the other formats.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;path&quot;
+  ],
+  &quot;title&quot;: &quot;ExportParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;ExportResult&quot;: {
+      &quot;description&quot;: &quot;What `file.export_step`, `file.export_stl`, `file.export_3mf` and `file.export_obj` return.&quot;,
+      &quot;properties&quot;: {
+        &quot;bytes&quot;: {
+          &quot;description&quot;: &quot;Its size in bytes.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;files&quot;: {
+          &quot;description&quot;: &quot;OBJ only: every file written, the material library first and the mesh file last.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;format&quot;: {
+          &quot;description&quot;: &quot;The format written: Step, StlBinary, ThreeMf or Obj (and for `file.export` and\n`file.save_mesh` also StlAscii or ThreeMfTagged, and for `file.export` also Design, Glb, Usd\nand Rhino).&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;param_warnings&quot;: {
+          &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;path&quot;: {
+          &quot;description&quot;: &quot;The file written.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;print_faces&quot;: {
+          &quot;description&quot;: &quot;With `lay_on_print_faces` only: the bodies that were written laid on their print face.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;skipped&quot;: {
+          &quot;description&quot;: &quot;Bodies that could not be meshed and were skipped in the export (#18780).&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;warnings&quot;: {
+          &quot;description&quot;: &quot;STL, OBJ and 3MF: a warning for each face the mesh path left short of its smallest angle\nor chord tolerance (and each edge whose sampling stopped off it), led by its body&#x27;s name.\nWith `lay_on_print_faces`, also one for each body that has a print face but was written\nas it lies.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;path&quot;,
+        &quot;bytes&quot;,
+        &quot;format&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ExportedFile&quot;: {
+      &quot;description&quot;: &quot;What an exporter plugin wrote: `file.export` with a format an exporter plugin writes.&quot;,
+      &quot;properties&quot;: {
+        &quot;bytes&quot;: {
+          &quot;description&quot;: &quot;Its size in bytes.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;format&quot;: {
+          &quot;description&quot;: &quot;The exporter that wrote it, as `plugin_id.entry`.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;param_warnings&quot;: {
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;path&quot;: {
+          &quot;description&quot;: &quot;The file written.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;plugin&quot;: {
+          &quot;description&quot;: &quot;That exporter plugin&#x27;s name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;warnings&quot;: {
+          &quot;description&quot;: &quot;The slot asks for the design&#x27;s plugin data, which no export passes yet: a note saying so.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;path&quot;,
+        &quot;bytes&quot;,
+        &quot;format&quot;,
+        &quot;plugin&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;SdfExportResult&quot;: {
+      &quot;description&quot;: &quot;What `file.export_sdf` returns.&quot;,
+      &quot;properties&quot;: {
+        &quot;bodies&quot;: {
+          &quot;description&quot;: &quot;How many bodies and decals the model draws.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;decals&quot;: {
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;files&quot;: {
+          &quot;description&quot;: &quot;Every file written, the meshes and images first, `model.config` and `model.sdf` last.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;format&quot;: {
+          &quot;description&quot;: &quot;Always Sdf.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;The model&#x27;s name.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;param_warnings&quot;: {
+          &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;path&quot;: {
+          &quot;description&quot;: &quot;The model folder written.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;warnings&quot;: {
+          &quot;description&quot;: &quot;What the export could not carry over as it is in the design.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;path&quot;,
+        &quot;format&quot;,
+        &quot;name&quot;,
+        &quot;files&quot;,
+        &quot;bodies&quot;,
+        &quot;decals&quot;,
+        &quot;warnings&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;UrdfExportResult&quot;: {
+      &quot;description&quot;: &quot;What `file.export_urdf` returns.&quot;,
+      &quot;properties&quot;: {
+        &quot;files&quot;: {
+          &quot;description&quot;: &quot;Every file written, the meshes first and the `.urdf` last.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;finished_sketch&quot;: {
+          &quot;description&quot;: &quot;Name of the sketch finished before this edit started.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;format&quot;: {
+          &quot;description&quot;: &quot;Always Urdf.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;joints&quot;: {
+          &quot;description&quot;: &quot;How many joints the robot has.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;links&quot;: {
+          &quot;description&quot;: &quot;How many links the robot has.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;param_warnings&quot;: {
+          &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        },
+        &quot;path&quot;: {
+          &quot;description&quot;: &quot;The `.urdf` file written.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;warnings&quot;: {
+          &quot;description&quot;: &quot;What the export could not carry over as it is in the design.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: &quot;array&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;path&quot;,
+        &quot;format&quot;,
+        &quot;files&quot;,
+        &quot;links&quot;,
+        &quot;joints&quot;,
+        &quot;warnings&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;anyOf&quot;: [
+    {
+      &quot;$ref&quot;: &quot;#/$defs/ExportResult&quot;,
+      &quot;description&quot;: &quot;STL, OBJ, STEP, 3MF, GLB or design JSON.&quot;
+    },
+    {
+      &quot;$ref&quot;: &quot;#/$defs/UrdfExportResult&quot;,
+      &quot;description&quot;: &quot;URDF.&quot;
+    },
+    {
+      &quot;$ref&quot;: &quot;#/$defs/ExportedFile&quot;,
+      &quot;description&quot;: &quot;A format an exporter plugin writes.&quot;
+    },
+    {
+      &quot;$ref&quot;: &quot;#/$defs/SdfExportResult&quot;,
+      &quot;description&quot;: &quot;A Gazebo model folder (SDF).&quot;
+    }
+  ],
+  &quot;description&quot;: &quot;What `file.export` returns: what the export command of the format returns.&quot;,
+  &quot;title&quot;: &quot;FileExportResult&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/file.export.html">0.42.0</a></li><li><a href="../../0.43.0/commands/file.export.html">0.43.0</a></li><li><a href="../../0.45.0/commands/file.export.html">0.45.0</a></li><li><a href="../../0.48.1/commands/file.export.html">0.48.1</a></li><li><a href="../../0.50.0/commands/file.export.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>

@@ -5,4 +5,339 @@ body{font:16px/1.6 system-ui,sans-serif;max-width:76rem;margin:2rem auto;padding
 a{color:#1261a0} code{overflow-wrap:anywhere} table{border-collapse:collapse;width:100%}
 td,th{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #d5dce2}
 pre{background:#f1f5f8;padding:1rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere} input{width:min(100%,36rem);padding:.6rem;font:inherit} details{margin:.7rem 0} nav{padding-bottom:1rem;border-bottom:1px solid #d5dce2} small{color:#526371}
-</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.library.list.json">Raw command JSON</a></nav><h1>Browse Render Library</h1><p><code>render.library.list</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>kind?: surfaces, selene_appearances, hdr, rigs, scenes, materials, lighting, environments, quality, native_scenes, selene_shots or capabilities; query?: bounded search; availability?: all/usable/specification/blocked; offset?:0; limit?:48 (1..128). Returns source status and explicit implemented projections separately. No device, file IO or design change.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;list&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p>Typed schema not captured for this version and command. The registry parameter summary above is not a full JSON Schema.</p><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.library.list.html">0.42.0</a></li><li><a href="../../0.43.0/commands/render.library.list.html">0.43.0</a></li><li><a href="../../0.48.1/commands/render.library.list.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.library.list.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.library.list.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
+</style></head><body><nav><a href="../">Version catalog</a> · <a href="../../../">Reference index</a> · <a href="render.library.list.json">Raw command JSON</a></nav><h1>Browse Render Library</h1><p><code>render.library.list</code> · solidcraft 0.45.0</p><h2>Parameters</h2><pre>kind?: surfaces, selene_appearances, hdr, rigs, scenes, materials, lighting, environments, quality, native_scenes, selene_shots or capabilities; query?: bounded search; availability?: all/usable/specification/blocked; offset?:0; limit?:48 (1..128). Returns source status and explicit implemented projections separately. No device, file IO or design change.</pre><h2>Registry metadata</h2><table><tr><th>disabled_reason</th><td><code>null</code></td></tr><tr><th>enabled</th><td><code>true</code></td></tr><tr><th>icon</th><td><code>&quot;list&quot;</code></td></tr><tr><th>panel</th><td><code>&quot;&quot;</code></td></tr><tr><th>shortcut</th><td><code>null</code></td></tr><tr><th>tab</th><td><code>&quot;&quot;</code></td></tr></table><h2>Typed command contract</h2><p><a href="../describe/render.library.list.json">Exact engine.describe response (JSON)</a></p><h3>Input JSON Schema</h3><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;anyOf&quot;: [
+    {
+      &quot;properties&quot;: {
+        &quot;availability&quot;: {
+          &quot;enum&quot;: [
+            &quot;all&quot;,
+            &quot;usable&quot;,
+            null
+          ]
+        },
+        &quot;kind&quot;: {
+          &quot;enum&quot;: [
+            &quot;physical_profiles&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;kind&quot;
+      ]
+    },
+    {
+      &quot;properties&quot;: {
+        &quot;availability&quot;: {
+          &quot;enum&quot;: [
+            &quot;all&quot;,
+            &quot;usable&quot;,
+            &quot;specification&quot;,
+            &quot;blocked&quot;
+          ]
+        },
+        &quot;kind&quot;: {
+          &quot;enum&quot;: [
+            &quot;capabilities&quot;,
+            &quot;environments&quot;,
+            &quot;hdr&quot;,
+            &quot;lighting&quot;,
+            &quot;materials&quot;,
+            &quot;native_scenes&quot;,
+            &quot;quality&quot;,
+            &quot;rigs&quot;,
+            &quot;scenes&quot;,
+            &quot;selene_appearances&quot;,
+            &quot;selene_shots&quot;,
+            &quot;surface_manifest&quot;,
+            &quot;surfaces&quot;
+          ]
+        }
+      }
+    }
+  ],
+  &quot;description&quot;: &quot;List a page of one catalog of the built-in render library: each resource&#x27;s id and name, its\nfamily, its source&#x27;s status, and what the app can do with it. Nothing is changed, read from a\nfile or rendered.&quot;,
+  &quot;properties&quot;: {
+    &quot;availability&quot;: {
+      &quot;default&quot;: null,
+      &quot;description&quot;: &quot;Which resources: `all`, `usable` (the app can use them now), `specification` (described,\nnot usable) or `blocked`. Physical profiles take only `all`, `usable` or `null`; the other\ncatalogs don&#x27;t take `null`. Default: all.&quot;,
+      &quot;enum&quot;: [
+        &quot;all&quot;,
+        &quot;usable&quot;,
+        &quot;specification&quot;,
+        &quot;blocked&quot;,
+        null
+      ],
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;kind&quot;: {
+      &quot;default&quot;: &quot;surfaces&quot;,
+      &quot;description&quot;: &quot;The catalog. Default: surfaces.&quot;,
+      &quot;enum&quot;: [
+        &quot;capabilities&quot;,
+        &quot;environments&quot;,
+        &quot;hdr&quot;,
+        &quot;lighting&quot;,
+        &quot;materials&quot;,
+        &quot;native_scenes&quot;,
+        &quot;physical_profiles&quot;,
+        &quot;quality&quot;,
+        &quot;rigs&quot;,
+        &quot;scenes&quot;,
+        &quot;selene_appearances&quot;,
+        &quot;selene_shots&quot;,
+        &quot;surface_manifest&quot;,
+        &quot;surfaces&quot;
+      ],
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;limit&quot;: {
+      &quot;default&quot;: 48,
+      &quot;description&quot;: &quot;The most resources on the page: 1 to 128. Default: 48.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;maximum&quot;: 128,
+      &quot;minimum&quot;: 1,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;offset&quot;: {
+      &quot;default&quot;: 0,
+      &quot;description&quot;: &quot;How many matching resources to skip: at most 4096. Default: 0.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;maximum&quot;: 4096,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;query&quot;: {
+      &quot;default&quot;: &quot;&quot;,
+      &quot;description&quot;: &quot;Text to look for, ignoring case: in a resource&#x27;s id, name, family, description, domains,\nprocess, intended use and tags, or a physical profile&#x27;s id, designation, family and\nmaterial form. At most 256 bytes, without control characters. Default: every resource.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;title&quot;: &quot;LibraryListParams&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h3>Output JSON Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;LibraryItem&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/ResourceSummary&quot;
+        },
+        {
+          &quot;$ref&quot;: &quot;#/$defs/ProfileSummary&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;A resource on a page: of a catalog, or a physical profile.&quot;
+    },
+    &quot;ProfileSummary&quot;: {
+      &quot;description&quot;: &quot;A physical profile, as a page lists it: a reference material&#x27;s measured properties to choose\nfrom. It is never assigned to a body by itself.&quot;,
+      &quot;properties&quot;: {
+        &quot;family&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;id&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;name&quot;: {
+          &quot;description&quot;: &quot;Its designation.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;projection&quot;: {
+          &quot;description&quot;: &quot;What the app can do with the resource: its `status`, and the forms it can take or why it can&#x27;t.&quot;,
+          &quot;properties&quot;: {
+            &quot;omitted&quot;: {
+              &quot;description&quot;: &quot;What the app leaves out of it.&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;reason&quot;: {
+              &quot;description&quot;: &quot;Why it is blocked or only a specification.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;status&quot;: {
+              &quot;description&quot;: &quot;`implemented_pending_batch_validation`: the app can use it. `native_composition`: a studio scene the app builds. `blocked`: not in this build, or not usable as authored. `specification_only`: described, not usable. `reference_only`: a physical profile, read but never assigned.&quot;,
+              &quot;enum&quot;: [
+                &quot;implemented_pending_batch_validation&quot;,
+                &quot;native_composition&quot;,
+                &quot;blocked&quot;,
+                &quot;specification_only&quot;,
+                &quot;reference_only&quot;
+              ],
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;variants&quot;: {
+              &quot;description&quot;: &quot;The forms it can be used in.&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;status&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;property_count&quot;: {
+          &quot;description&quot;: &quot;How many properties it gives.&quot;,
+          &quot;format&quot;: &quot;uint&quot;,
+          &quot;minimum&quot;: 0,
+          &quot;type&quot;: &quot;integer&quot;
+        },
+        &quot;source_status&quot;: {
+          &quot;description&quot;: &quot;Always `reference_selection_required`: someone has to choose it.&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;family&quot;,
+        &quot;source_status&quot;,
+        &quot;projection&quot;,
+        &quot;property_count&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;ResourceSummary&quot;: {
+      &quot;description&quot;: &quot;A resource of a catalog, as a page lists it.&quot;,
+      &quot;properties&quot;: {
+        &quot;domains&quot;: {
+          &quot;description&quot;: &quot;The kinds of product it suits; `null` when its catalog gives none.&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;type&quot;: [
+            &quot;array&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;family&quot;: {
+          &quot;description&quot;: &quot;Its family; `null` when its catalog gives none.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        },
+        &quot;id&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;name&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;projection&quot;: {
+          &quot;description&quot;: &quot;What the app can do with the resource: its `status`, and the forms it can take or why it can&#x27;t.&quot;,
+          &quot;properties&quot;: {
+            &quot;omitted&quot;: {
+              &quot;description&quot;: &quot;What the app leaves out of it.&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;reason&quot;: {
+              &quot;description&quot;: &quot;Why it is blocked or only a specification.&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;status&quot;: {
+              &quot;description&quot;: &quot;`implemented_pending_batch_validation`: the app can use it. `native_composition`: a studio scene the app builds. `blocked`: not in this build, or not usable as authored. `specification_only`: described, not usable. `reference_only`: a physical profile, read but never assigned.&quot;,
+              &quot;enum&quot;: [
+                &quot;implemented_pending_batch_validation&quot;,
+                &quot;native_composition&quot;,
+                &quot;blocked&quot;,
+                &quot;specification_only&quot;,
+                &quot;reference_only&quot;
+              ],
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;variants&quot;: {
+              &quot;description&quot;: &quot;The forms it can be used in.&quot;,
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;status&quot;
+          ],
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;source_status&quot;: {
+          &quot;description&quot;: &quot;The status its source gives it; `null` when the source gives none.&quot;,
+          &quot;type&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;domains&quot;,
+        &quot;family&quot;,
+        &quot;source_status&quot;,
+        &quot;projection&quot;
+      ],
+      &quot;type&quot;: &quot;object&quot;
+    }
+  },
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;description&quot;: &quot;What `render.library.list` returns: a page of one catalog.&quot;,
+  &quot;properties&quot;: {
+    &quot;items&quot;: {
+      &quot;description&quot;: &quot;The page&#x27;s resources. A physical profile&#x27;s has its own fields.&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/LibraryItem&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;kind&quot;: {
+      &quot;description&quot;: &quot;The catalog listed.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;next_offset&quot;: {
+      &quot;description&quot;: &quot;The `offset` of the next page; `null` on the last page.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;offset&quot;: {
+      &quot;description&quot;: &quot;How many matching resources come before this page.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;param_warnings&quot;: {
+      &quot;description&quot;: &quot;In the warn parameter-check mode: what the call&#x27;s parameters got wrong.&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;type&quot;: &quot;array&quot;
+    },
+    &quot;total&quot;: {
+      &quot;description&quot;: &quot;How many resources match, on all pages together.&quot;,
+      &quot;format&quot;: &quot;uint&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;kind&quot;,
+    &quot;total&quot;,
+    &quot;offset&quot;,
+    &quot;next_offset&quot;,
+    &quot;items&quot;
+  ],
+  &quot;title&quot;: &quot;LibraryPage&quot;,
+  &quot;type&quot;: &quot;object&quot;
+}</pre><h2>Other versions</h2><ul><li><a href="../../0.42.0/commands/render.library.list.html">0.42.0</a></li><li><a href="../../0.43.0/commands/render.library.list.html">0.43.0</a></li><li><a href="../../0.48.1/commands/render.library.list.html">0.48.1</a></li><li><a href="../../0.49.0/commands/render.library.list.html">0.49.0</a></li><li><a href="../../0.50.0/commands/render.library.list.html">0.50.0</a></li></ul><p><small>Registry and schema metadata are not runtime behavior verification.</small></p></body></html>
