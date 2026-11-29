@@ -53,7 +53,7 @@ def type_markdown(schema, refs):
                 separator = " & " if keyword == "allOf" else r" \| "
                 return separator.join(type_markdown(child, refs) for child in schema[keyword])
         if schema.get("type") == "array" and isinstance(schema.get("items"), dict):
-            return code("array<") + type_markdown(schema["items"], refs) + code(">")
+            return code("array") + " of (" + type_markdown(schema["items"], refs) + ")"
     return code(type_text(schema))
 
 

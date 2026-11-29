@@ -39,3 +39,7 @@ class MarkdownTests(unittest.TestCase):
         self.assertNotIn("Length.;", body)
         output = "\n".join(schema_markdown(schema, "Output JSON Schema"))
         self.assertIn("#output-json-schema-type-lengthexpr", output)
+
+    def test_array_type_markup(self):
+        from cad_reference.schema_markdown import type_markdown
+        self.assertEqual(type_markdown({"type": "array", "items": {"type": "string"}}, {}), "` array ` of (` string `)")
