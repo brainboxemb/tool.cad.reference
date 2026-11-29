@@ -1,0 +1,87 @@
+[
+  {
+    "brief": false,
+    "command": "sketch3d.add_dimension",
+    "path": "3D sketches: `spatial_sketch` and `sketch3d`",
+    "permitted": true,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "description": "Adds a dimension, driving or driven. Result: made. Its reference: model_reference {\"command\": \"sketch3d.add_dimension\"}.",
+      "examples": [
+        {
+          "cmd": "sketch3d.add_dimension",
+          "dimension": {
+            "line": "c3",
+            "type": "length"
+          },
+          "sketch": "F1",
+          "value": 40
+        }
+      ],
+      "properties": {
+        "cmd": {
+          "const": "sketch3d.add_dimension"
+        },
+        "dimension": {
+          "description": "What it measures, as in the definition without id and value",
+          "properties": {
+            "type": {
+              "enum": [
+                "length",
+                "offset",
+                "radius",
+                "diameter",
+                "arc_length",
+                "spline_length",
+                "major_radius",
+                "minor_radius",
+                "angle",
+                "tangent_magnitude",
+                "offset_along"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        "driven": {
+          "default": false,
+          "description": "Only measures (takes no value)",
+          "type": "boolean"
+        },
+        "sketch": {
+          "description": "The 3D sketch (its uid)",
+          "pattern": "^F(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "value": {
+          "description": "Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (\"40 mm\", \"w / 2\", \"90 deg\")",
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "cmd",
+        "sketch",
+        "dimension"
+      ],
+      "title": "sketch3d.add_dimension",
+      "type": "object",
+      "x-mitcad-restrictions": [
+        "Headless: the document handle is required.",
+        "In a model_command array an entry may also name its result with \"as\": \"<name>\", and a later entry may give a value as {\"ref\": \"<name>.<path>\"} (model_reference {\"section\": \"Array\"}); the array resolves both before this schema applies."
+      ],
+      "x-mitcad-server": "headless"
+    },
+    "section": "3D sketches: `spatial_sketch` and `sketch3d`",
+    "sections": [],
+    "text": "3D sketches: `spatial_sketch` and `sketch3d`\n\n| Command | Fields | Result |\n|---|---|---|\n| `sketch3d.add_dimension` | `dimension`: as in the definition without `id` and `value`: `length` (`line`), `offset` (`a`, `b`: points, `axis`: the signed `b - a`), `radius`, `diameter`, `arc_length` (`curve`), `spline_length` (`curve`: driving or driven, mitcad#1661), `angle` (`a`, `b`: two lines, or a line and an arc or circle whose normal is the direction, or two normals; radians strictly between 0 and pi, a person's value in degrees; no intersection implied, mitcad#1661), `tangent_magnitude` (`curve`: an open spline, `end`: `start` or `end`; `abs(C'(t))` in its parameter, the stored tangent's length, mm; a fit-point spline's end must be free or held by a tangency or curvature continuity, mitcad#1661); `value` (default: what it measures now), `driven` (default false; a driven one takes no `value`; it gets a read-only reference parameter `d<n>` that the features after the sketch and the sketch's own driving dimensions may use, mitcad#1661) | `made` the dimension; a driving one's value is a parameter owned by the sketch, or the named parameter given |\n\n## 3D sketches: `spatial_sketch` and `sketch3d`\n\nCurves: `line` (`start`, `end`), `arc` (`center`, `start`, `end`, `normal`,\n`plane` {`axis`, `sense`} for a plane-bound one), `circle` (`center`,\n`radius`, `normal`, `plane`), `spline` (`degree`, `control`, `weights`,\n`knots`), `fitted_spline` (`points`, `closed`, `ends`, `tangents`: the\nend tangents C'(t) [start, end] the last solve left at a free or tangent\nend, null at another; the next solve starts from them, so a dragged\nhandle stays, mitcad#1526), and a converted\nsketch's `ellipse`, `elliptical_arc` and `reference`; each with\n`construction` when it is one. Relations as `sketch3d.add_constraint` takes\nthem, with `id` (and a Fix's `at`, a tangency's `sense`); a converted\nsketch's `in_plane` and `in_plane_fixed`. Dimensions as\n`sketch3d.add_dimension` takes them, with `id` and, when driving, `value`\n(the parameter's name); a driven one with `reference` (its reference\nparameter's name, mitcad#1661).\n\n**The drawing tools** of the application (mitcad#1525, app/COMMANDS.md\n\"3D sketch drawing tools\") send these commands as an API client would:\na Line's typed Offsets as `offsets` (a field not typed `null`, a typed 0\nkept as a driving 0), Axis and Length as `axis`, `sense` and `length`,\nKeep Axis as `axis` and `sense`, Keep Plane as `normal_axis` and\n`normal_sense`, a snap's source as `start_source`, `end_source` or\n`source`; what a curve's command does not take follows it in the same\nundo step, merged with `merge_undo` (`Add Line in 3DSketch1`): an\nattachment of a spline point or an arc's centre (`sketch3d.attach`), a\nrelation of a new point with the sketch's own curve (`point_on`,\n`midpoint`), an offset typed for an arc's or a spline's point\n(`sketch3d.add_dimension` of type `offset` from the point before it).\nNo command is only the tools'. Tests: `core/model-tests/api/src/sketch3d_tests.rs`\n(`the_drawing_tools_commands_make_one_step_each`: offsets with an\nexplicit zero, Axis and Length, a free end's two degrees of freedom, a\nmerged Point on Curve undone as one step, a spline point's offset, a\nCenter Point Arc with Keep Plane, radius and arc length) and CLI\n`sketch3d_tools` (the same on the geometry kernel with a Midpoint snap of\na box edge that follows the box).\n\n**Editing** in the application (mitcad#1526, app/COMMANDS.md \"3D sketch\nediting\") sends these commands as an API client would: a relation or a\ndimension added from the selection (`sketch3d.add_constraint`,\n`sketch3d.add_dimension` without `value`: at what it measures; several\nalignments merged into one step), `sketch3d.set_dimension` and\n`sketch3d.set_driven` from the list, `sketch3d.remove` of a relation, a\ndimension or the selection (`dependents` once the user takes them),\n`sketch3d.fix`, `sketch3d.detach`, `sketch3d.attach` and\n`sketch3d.replace_reference` with a source picked in the view, and\n`sketch3d.drag` with `preview` while a point, a curve (its points by one\noffset) or a tangent handle is dragged, without it on release. Tests:\n`core/model-tests/api/src/sketch3d_tests.rs`\n(`tangent_handles_curves_and_dimensions_are_edited`),\n`core/model/src/spatial_sketch_tests.rs` (`a_dragged_tangent_handle_stays`)\nand CLI `sketch3d_edit` (W2, W3 and W17 through the commands).\n\n### 3D sketches: `spatial_sketch` and `sketch3d` > 3D relations and dimensions\n\nDimensions: `angle`, `spline_length` (driving or driven) and\n`tangent_magnitude`, as `sketch3d.add_dimension` above. The solve\nmeasures a spline's length with the formula a driving one holds\n(Gauss-Legendre quadrature of `abs(C')` on its knot spans), so a driving\nlength measures its value.\n",
+    "truncated": false
+  }
+]

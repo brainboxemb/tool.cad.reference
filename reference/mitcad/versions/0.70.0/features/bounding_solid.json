@@ -1,0 +1,11 @@
+[
+  {
+    "example": "{\"type\": \"bounding_solid\", \"bodies\": [\"F2.b0\", \"F4.b0\"], \"margin\": 5}\n{\"type\": \"bounding_solid\", \"margin\": 0}",
+    "feature": "bounding_solid",
+    "path": "Feature definitions > bounding_solid",
+    "permitted": true,
+    "section": "bounding_solid",
+    "text": "### bounding_solid\n\n```json\n{\"type\": \"bounding_solid\", \"bodies\": [\"F2.b0\", \"F4.b0\"], \"margin\": 5}\n{\"type\": \"bounding_solid\", \"margin\": 0}\n```\n\nA new body (`BoundingSolid<n>`, mitcad#460): the box around the bodies,\ngrown by `margin` on every side (a negative margin shrinks it; one that\nleaves no box fails the feature). `bodies` empty or left out: every body\nof the feature's component at its point of the timeline (an earlier\nbounding solid too). The box is aligned with the component's axes and\nholds the bodies' exact geometry (`Kernel::bounding_box`, the tight box\nof their faces, not of a display mesh); it is built with the box\nprimitive (`Kernel::primitive`), so its faces are named as a box's:\n`<feature>:bottom` at the lowest z, `top` at the highest, `side0` at the\nlowest y, `side1` at the highest x, `side2` at the highest y and `side3`\nat the lowest x. The bodies are only read: the box is built again from\nthem on every recompute and follows their edits and the margin's. A body\nis listed once and must be of the feature's component; no bodies at all\nfails the feature. Patterns and mirrors cannot repeat it as a feature (it\nhas no tool); its body is patterned, mirrored or moved like any other.\n\nTests: `core.model` (`features::bounding_solid`, mock kernel),\n`cli.bounding_solid` (OCCT) and the `.solidcraft` import's\n`bounding-solid` test design.\n",
+    "truncated": false
+  }
+]
